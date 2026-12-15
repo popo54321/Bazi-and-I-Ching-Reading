@@ -1,6 +1,6 @@
 # Roadmap: Destiny Atlas
 
-Updated 15 December 2026, 22:15 Bangkok time. This is the to-do list. Work from the top down: the first step that is not ticked is the next job. `HANDOVER.md` explains how the app is built; this file says what to do next.
+Updated 15 December 2026, 23:00 Bangkok time. This is the to-do list. Work from the top down: the first step that is not ticked is the next job. `HANDOVER.md` explains how the app is built; this file says what to do next.
 
 ## How to pick this up in a new chat
 
@@ -84,6 +84,14 @@ Po's words: there are many ways to form the trigrams in Plum Blossom, even from 
 - [ ] Move every reading text into per-language text files, so rules and words are kept apart. This is the biggest job.
 - [ ] Thai ภาษาไทย for the whole app, plain-English mode included, with a language switch. Thai terms the Thai art already uses stay as they are.
 - [ ] Chinese 中文 beside it. Ask Po first: traditional or simplified characters (the app uses traditional for the Chinese arts today).
+
+### 11. Self-updating Android app (Po asked, 15 December 2026; do this last)
+
+Po's words: it "just need to be able to auto update the way tally and money tracking is. But on install for the first time the button basically let you download the whole APK." Po also said it is not about getting around any Google check. Look at Po's Tally and money tracking apps for how they do it.
+
+- [ ] A "Download for Android" button that gives the full APK on first install (builds on step 7's APK and GitHub release).
+- [ ] After that, the app updates itself with no reinstall: the APK is a thin shell that loads the web app, keeps a small core on board so it opens fast, and fetches new pages and each new version as needed and caches them.
+- [ ] Ask Po before the signing-key part, as in step 7.
 
 ## Working rules (from HANDOVER section 4)
 
