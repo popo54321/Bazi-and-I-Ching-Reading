@@ -1,0 +1,12 @@
+/* Good days finder: the art choice and the per-art verdicts on each day. */
+.gd-arts { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-bottom: 0.5rem; }
+.gd-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.35rem 0; }
+.gd-chip { font-size: 0.78rem; border: 1px solid var(--border); border-radius: 999px; padding: 0.05rem 0.5rem; white-space: nowrap; }
+.gd-chip.excellent { border-color: var(--wood); color: var(--wood); }
+.gd-chip.good { border-color: var(--gold); color: var(--gold); }
+.gd-chip.fair { color: var(--muted); }
+.gd-chip.avoid { border-color: var(--fire); color: var(--fire); }
+.gd-art { border-top: 1px dashed var(--border); margin-top: 0.4rem; padding-top: 0.35rem; }
+.gd-art:first-of-type { border-top: none; }
+.gd-art-head { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; }
+.gd-art ul { margin: 0.25rem 0; padding-left: 1.2rem; }
