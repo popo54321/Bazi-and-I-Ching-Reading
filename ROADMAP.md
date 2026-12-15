@@ -81,7 +81,7 @@ Po's words: there are many ways to form the trigrams in Plum Blossom, even from 
 - [ ] Other arts in the same tab. Po chose (15 December 2026): 六爻 three-coin casting with 納甲, 小六壬 finger reckoning, and 大六壬 (the big one, build it last). Po did not pick fortune sticks, Tarot or 測字.
   - [x] 六爻 three coins (see HANDOVER "六爻 three coins")
   - [x] 小六壬 finger reckoning (see HANDOVER "小六壬 finger reckoning")
-  - [ ] 大六壬
+  - [x] 大六壬 (see HANDOVER "大六壬 Great Six Ren")
 
 ### 8b. Refine the wording of the whole app (Po asked, 15 December 2026)
 

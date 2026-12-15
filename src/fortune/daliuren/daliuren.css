@@ -1,0 +1,19 @@
+/* The 大六壬 page. Colours come from the page theme variables. */
+.lr-plate { display: grid; grid-template-columns: repeat(4, minmax(0, 4.6rem)); grid-template-rows: repeat(4, auto); gap: 4px; justify-content: center; margin: 0.6rem 0; }
+.lr-cell { display: grid; justify-items: center; border: 1px solid var(--border); border-radius: 6px; padding: 0.25rem 0; font-family: var(--cjk); background: var(--card); }
+.lr-cell.used { background: color-mix(in srgb, var(--accent) 14%, var(--card)); border-color: var(--accent); }
+.lr-gen { font-size: 0.7rem; color: var(--muted); }
+.lr-heaven { font-size: 1.25rem; }
+.lr-earth { font-size: 0.7rem; color: var(--muted); }
+.lr-centre { grid-row: 2 / 4; grid-column: 2 / 4; display: flex; align-items: center; justify-content: center; text-align: center; font-family: var(--cjk); }
+.lr-lessons { display: flex; gap: 0.4rem; }
+.lr-lesson { display: grid; justify-items: center; gap: 0.1rem; border: 1px solid var(--border); border-radius: 6px; padding: 0.35rem 0.3rem; font-family: var(--cjk); flex: 1 1 0; min-width: 3.4rem; max-width: 5.5rem; }
+.lr-lesson .small { font-size: 0.7rem; }
+.lr-lesson b { font-size: 1.2rem; }
+.lr-trans { padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+.lr-tone.good { color: var(--wood); }
+.lr-tone.mixed { color: var(--earth); }
+.lr-tone.poor { color: var(--fire); }
+.lr-verdict.good { border-left: 4px solid var(--wood); }
+.lr-verdict.mixed { border-left: 4px solid var(--earth); }
+.lr-verdict.poor { border-left: 4px solid var(--fire); }
