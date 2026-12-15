@@ -6,9 +6,11 @@ import type { FormState } from './formState'
 interface Props {
   value: FormState
   onChange: (f: FormState) => void
+  /** What the sun-time and 23:00 choices do to this particular birth. */
+  timeNotes?: { solar?: string; zi?: string }
 }
 
-export default function ChartForm({ value: f, onChange }: Props) {
+export default function ChartForm({ value: f, onChange, timeNotes }: Props) {
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => onChange({ ...f, [k]: v })
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<Place[]>([])
@@ -44,7 +46,7 @@ export default function ChartForm({ value: f, onChange }: Props) {
           <input type="date" value={f.date} min="1800-01-01" max="2200-12-31" onChange={(e) => set('date', e.target.value)} required />
         </label>
         <label>
-          Birth time
+          Birth time <span className="muted small">(as on the clock)</span>
           <input type="time" value={f.time} disabled={f.timeUnknown} onChange={(e) => set('time', e.target.value)} />
           <span className="check small">
             <input type="checkbox" checked={f.timeUnknown} onChange={(e) => set('timeUnknown', e.target.checked)} /> Time unknown
@@ -120,19 +122,48 @@ export default function ChartForm({ value: f, onChange }: Props) {
             </div>
           )}
         </div>
-        <fieldset>
-          <legend>Options</legend>
-          <span className="check">
-            <input type="checkbox" checked={f.useTrueSolarTime} onChange={(e) => set('useTrueSolarTime', e.target.checked)} /> Use
-            true solar time
-          </span>
-          <label className="small">
-            Hour 23:00–00:00 belongs to
-            <select value={f.ziHourRule} onChange={(e) => set('ziHourRule', e.target.value as ZiHourRule)}>
-              <option value="next-day">the next day (day changes at 23:00)</option>
-              <option value="same-day">the same day (day changes at midnight)</option>
-            </select>
-          </label>
+        <fieldset className="time-options">
+          <legend>How to count the birth time</legend>
+          <div className="option-block">
+            <span className="check">
+              <input type="checkbox" checked={f.useTrueSolarTime} onChange={(e) => set('useTrueSolarTime', e.target.checked)} />{' '}
+              <b>Use sun time</b> (true solar time)
+            </span>
+            <details className="explain small">
+              <summary>What is this, and should I tick it?</summary>
+              <p>
+                Clocks follow a time zone, so everyone in a zone shares one clock time. The sun does not: it reaches its highest point a few minutes
+                earlier in the east of a zone and later in the west, and the Earth's tilted orbit shifts it by up to 16 minutes through the year.
+              </p>
+              <p>
+                Chinese astrology was built on sun time. Ticking this box moves your birth time to where the sun actually was. Most traditional masters
+                tick it; many popular websites do not, which is why two sites can give different hour pillars.
+              </p>
+              <p>
+                It only matters when the birth time is close to the start of a two-hour period (an odd hour such as 09:00 or 11:00). The line below
+                tells you whether it changes anything for this birth. Thai, Western and Nine Star Ki readings always use the real sky, so this box only
+                affects Bazi.
+              </p>
+            </details>
+            {timeNotes?.solar && <div className="time-note small">{timeNotes.solar}</div>}
+          </div>
+          <div className="option-block">
+            <label className="small">
+              <b>Births between 23:00 and midnight</b> count as
+              <select value={f.ziHourRule} onChange={(e) => set('ziHourRule', e.target.value as ZiHourRule)}>
+                <option value="next-day">the next day (classical rule)</option>
+                <option value="same-day">the same day (modern rule)</option>
+              </select>
+            </label>
+            <details className="explain small">
+              <summary>Why is there a choice?</summary>
+              <p>
+                The Chinese day starts with the 子 (Rat) hour, which runs from 23:00 to 01:00. The classical rule therefore starts the new day at
+                23:00. Some modern schools keep the calendar day until midnight. This is shared with the calendar.
+              </p>
+            </details>
+            {timeNotes?.zi && <div className="time-note small">{timeNotes.zi}</div>}
+          </div>
         </fieldset>
       </div>
     </form>
