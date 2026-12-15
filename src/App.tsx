@@ -3,6 +3,7 @@ import ProfilePage from './people/ProfilePage'
 import ReadPage from './systems/ReadPage'
 import CalendarPage from './calendar/CalendarPage'
 import GoodDaysView from './calendar/GoodDaysView'
+import PlumPage from './iching/PlumPage'
 import { useSyncMe } from './people/useSyncMe'
 
 const TABS = [
@@ -10,6 +11,7 @@ const TABS = [
   { id: 'read', label: 'Readings 解讀' },
   { id: 'calendar', label: 'Calendar 日历' },
   { id: 'gooddays', label: 'Good days 擇日' },
+  { id: 'iching', label: 'I Ching 梅花' },
 ] as const
 type TabId = (typeof TABS)[number]['id']
 
@@ -50,6 +52,7 @@ export default function App() {
         {tab === 'read' && <ReadPage onEdit={() => choose('people')} />}
         {tab === 'calendar' && <CalendarPage />}
         {tab === 'gooddays' && <GoodDaysView />}
+        {tab === 'iching' && <PlumPage />}
       </main>
       <footer className="app-footer">For reflection, not fate. Everything is calculated in your browser.</footer>
     </div>
