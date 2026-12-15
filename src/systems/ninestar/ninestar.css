@@ -1,0 +1,22 @@
+.ns-boards { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.5rem; }
+.ns-board { margin: 0; }
+.ns-board figcaption { font-size: 0.85rem; margin-bottom: 0.3rem; color: var(--muted, #6b5d4f); }
+.ns-grid { display: grid; grid-template-columns: repeat(3, 4.2rem); grid-template-rows: repeat(3, 4.2rem); border: 2px solid #8b6f47; background: #fffdf7; }
+.ns-cell { border: 1px solid #d9c9a8; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; font-size: 1rem; }
+.ns-cell .ns-dir { position: absolute; top: 2px; left: 3px; font-size: 0.6rem; color: #8b7a66; }
+.ns-cell .ns-num { font-size: 0.7rem; color: #8b7a66; }
+.ns-cell.mine { outline: 3px solid #b8860b; outline-offset: -3px; }
+.ns-cell.best { background: #e3f1df; }
+.ns-cell.good { background: #f1f7ec; }
+.ns-cell.bad { background: #f8e1dd; }
+.ns-cal .day .ns-star { font-size: 0.75rem; }
+.ns-cal .day .ns-rokuyo { font-size: 0.7rem; color: #6b5d4f; }
+.ns-cal .day.rok-taian { background: #f3f8ef; }
+.ns-cal .day.rok-butsumetsu { background: #f7f0ee; }
+.ns-mark { display: inline-block; font-size: 0.65rem; padding: 0 0.25rem; border-radius: 3px; margin: 1px; }
+.ns-mark.good { background: #f4e2a6; color: #5a4300; }
+.ns-mark.bad { background: #ecd0cb; color: #6d1f14; }
+.ns-cal .day.feel-good { border-left: 4px solid var(--wood); }
+.ns-cal .day.feel-bad { border-left: 4px solid var(--fire); }
+.ns-month { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: 0.8rem; }
+.ns-month p { flex: 1; min-width: 220px; }
