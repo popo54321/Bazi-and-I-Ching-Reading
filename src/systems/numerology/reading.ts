@@ -29,6 +29,7 @@ import {
   type YMD,
   type YRule,
 } from './numerology'
+import { numerologyPlain } from './plainTexts'
 import { kalakini, thaiName, type Kalakini, type ThaiName } from './thaiNumbers'
 import { THAI_TOTAL, VERDICT_EN } from './thaiTexts'
 import {
@@ -455,7 +456,15 @@ export function numerologyReading(c: NumerologyChart): Reading {
   S.push({ id: 'advice', title: 'Practical advice', paragraphs: adv, tone: 'favourable' })
 
   const headline = `Life Path ${label(lp)}, ${L.name}${f ? `, with Expression ${label(f.expression)} and Soul Urge ${label(f.soul)}` : ''}. ${y0.year} is your Personal Year ${cycleLabel(y0.py)}: ${PERSONAL_YEAR[y0.py.value].theme.toLowerCase()}.`
-  return { system: 'numerology', headline, sections: S }
+  const plain = numerologyPlain(c, debts)
+  for (const s of S) {
+    const pt = plain.sections[s.id]
+    if (pt) {
+      s.plainTitle = pt.title
+      s.plain = pt.plain
+    }
+  }
+  return { system: 'numerology', headline, plainHeadline: plain.headline, sections: S }
 }
 
 /** Groups consecutive years with the same three letters. */

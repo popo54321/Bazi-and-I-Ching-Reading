@@ -3,6 +3,10 @@ import { ELEMENT_CN, STEM_INFO, BRANCH_INFO, STEMS, BRANCHES, type Element } fro
 import { RELATION_INFO, STRENGTH_EN, type PlumReading, type Relation } from './cast'
 import type { Hexagram, Trigram } from './data'
 import { HEX_TEXT, LINE_POSITION, TOPIC_EN, TOPIC_RELATION, TRIGRAM_IMAGE, type Topic } from './texts'
+import {
+  END_SHORT, LINE_PLAIN, NOW_SHORT, OUTLOOK_PLAIN, RELATION_END, RELATION_NOW, SEASON_OF, STRENGTH_PLAIN, TOPIC_OVERRIDE, TOPIC_PLAIN,
+  castPlain, gistPlain, middlePlain, sentences,
+} from './plainTexts'
 
 const GEN_BY: Record<Element, Element> = { Wood: 'Water', Fire: 'Wood', Earth: 'Fire', Metal: 'Earth', Water: 'Metal' }
 const tri = (t: Trigram) => `${t.zh} ${t.en} (${t.element} ${ELEMENT_CN[t.element]})`
@@ -23,6 +27,9 @@ export function plumReading(r: PlumReading, topic: Topic = 'general', question?:
   const mt = HEX_TEXT[r.main.num]
   const ct = HEX_TEXT[r.changed.num]
   const it = HEX_TEXT[r.mutual.num]
+  const topicLine = (rel: Relation) => sentences(TOPIC_OVERRIDE[topic]?.[rel] ?? TOPIC_RELATION[topic][rel])
+  const lowFirst = (t: string) => t.charAt(0).toLowerCase() + t.slice(1)
+  const picture = (h: Hexagram) => `${h.upper.imageEn.toLowerCase()} over ${h.lower.imageEn.toLowerCase()}`
 
   sections.push({
     id: 'verdict',
@@ -35,6 +42,12 @@ export function plumReading(r: PlumReading, topic: Topic = 'general', question?:
       `In the end: ${TOPIC_RELATION[topic][r.changedRelation]}`,
       `Advice: ${mt.advice}`,
     ],
+    plainTitle: 'The short answer',
+    plain: [
+      `${OUTLOOK_PLAIN[r.outlook].line} Right now, ${lowFirst(topicLine(r.useRelation))}`,
+      `In the end, ${lowFirst(topicLine(r.changedRelation))}${topic === 'health' ? ' This is tradition, not medical advice.' : ''}`,
+      `What to do: ${sentences(mt.advice)}`,
+    ],
   })
 
   sections.push({
@@ -45,6 +58,11 @@ export function plumReading(r: PlumReading, topic: Topic = 'general', question?:
       'Plum Blossom I Ching (梅花易數) turns the moment or the numbers of a question into a hexagram, following the rules of Shao Yong (邵雍, 1011 to 1077). Each trigram has a number from 1 to 8 in the Early Heaven order: 乾1 兌2 離3 震4 巽5 坎6 艮7 坤8.',
     ],
     bullets: r.steps.working,
+    plainTitle: 'How your answer was drawn',
+    plain: [
+      castPlain(r.input),
+      `Each number picks one of eight simple pictures from nature. Yours came out as ${picture(r.main)}.`,
+    ],
   })
 
   sections.push({
@@ -58,6 +76,8 @@ export function plumReading(r: PlumReading, topic: Topic = 'general', question?:
       mt.gist,
       `The moving line is line ${r.movingLine}, ${LINE_POSITION[r.movingLine]}. This is where the change in the situation comes from.`,
     ],
+    plainTitle: 'Where things stand now',
+    plain: [`Your situation is called “${r.main.en}”. ${gistPlain(mt.gist, r.main.en)}`, LINE_PLAIN[r.movingLine]],
   })
 
   sections.push({
@@ -71,6 +91,11 @@ export function plumReading(r: PlumReading, topic: Topic = 'general', question?:
       `For a question about ${TOPIC_EN[topic].toLowerCase()}: ${TOPIC_RELATION[topic][r.useRelation]}`,
       `What the use trigram can point to: ${TRIGRAM_IMAGE[r.use.zh]}.`,
     ],
+    plainTitle: 'You and the other side',
+    plain: [
+      RELATION_NOW[r.useRelation],
+      `Clues to who or what is involved: ${TRIGRAM_IMAGE[r.use.zh].split(', ').slice(0, 4).join(', ')}.`,
+    ],
   })
 
   sections.push({
@@ -80,6 +105,11 @@ export function plumReading(r: PlumReading, topic: Topic = 'general', question?:
     paragraphs: [
       `The nuclear hexagram, made from lines 2 to 4 and 3 to 5, shows the middle of the matter: ${hexName(r.mutual)}. ${it.gist}`,
       `Its lower trigram ${tri(r.mutual.lower)} ${DOES[r.mutualRelations.lower]}, and its upper trigram ${tri(r.mutual.upper)} ${DOES[r.mutualRelations.upper]}. Helpful trigrams here mean support along the way; controlling ones mean hold-ups.`,
+    ],
+    plainTitle: 'How it unfolds',
+    plain: [
+      `The middle of the matter looks like “${r.mutual.en}”. ${gistPlain(it.gist, r.mutual.en)}`,
+      middlePlain([r.mutualRelations.lower, r.mutualRelations.upper].map((x) => RELATION_INFO[x].tone)),
     ],
   })
 
@@ -93,6 +123,8 @@ export function plumReading(r: PlumReading, topic: Topic = 'general', question?:
       ct.gist,
       `The new trigram ${tri(r.changedTrigram)} ${DOES[r.changedRelation]} (${RELATION_INFO[r.changedRelation].zh}). ${RELATION_INFO[r.changedRelation].meaning}`,
     ],
+    plainTitle: 'Where it ends up',
+    plain: [`It moves towards “${r.changed.en}”. ${gistPlain(ct.gist, r.changed.en)}`, RELATION_END[r.changedRelation]],
   })
 
   if (r.season) {
@@ -107,6 +139,8 @@ export function plumReading(r: PlumReading, topic: Topic = 'general', question?:
           ? 'A strong body can carry a hard situation, so even difficulties are manageable.'
           : 'A weak body needs help, so good news is smaller than it looks and bad news weighs more.',
       ],
+      plainTitle: 'Your strength right now',
+      plain: [STRENGTH_PLAIN[s.bodyStrength].join(' ')],
     })
   }
 
@@ -114,6 +148,9 @@ export function plumReading(r: PlumReading, topic: Topic = 'general', question?:
   const stems = STEMS.filter((x) => STEM_INFO[x].element === feed)
   const branches = BRANCHES.filter((x) => BRANCH_INFO[x].element === feed)
   const same = STEMS.filter((x) => STEM_INFO[x].element === r.body.element)
+  const pair = [r.body.zh, r.use.zh]
+  const quick = pair.some((z) => z === '震' || z === '巽')
+  const slow = pair.some((z) => z === '艮' || z === '坤')
   sections.push({
     id: 'timing',
     title: 'When it happens',
@@ -122,11 +159,17 @@ export function plumReading(r: PlumReading, topic: Topic = 'general', question?:
       `Shao Yong times events by the element that helps the body. Your body is ${r.body.element}, fed by ${feed}: watch days and months of ${stems.join('')} and ${branches.join('')}, and also ${same.join('')} days, which share your element.`,
       `The trigram numbers give a count: body ${r.body.num} plus use ${r.use.num} makes ${r.body.num + r.use.num}. For a fast-moving matter read it as days, for a slower one as months. A trigram of movement (震, 巽) makes things quicker, one of stillness (艮, 坤) slower.`,
     ],
+    plainTitle: 'When to expect it',
+    plain: [
+      `A rough count for timing is ${r.body.num + r.use.num}: about ${r.body.num + r.use.num} days for a quick matter, or ${r.body.num + r.use.num} months for a slower one.${quick && !slow ? ' Signs of movement here suggest it could come sooner.' : slow && !quick ? ' Signs of stillness here suggest it may take longer.' : ''}`,
+      `The time of year that helps your side most is ${SEASON_OF[feed]}, so watch for things to move then.`,
+    ],
   })
 
   return {
     system: 'plum',
     headline: `${r.main.fullZh} changing to ${r.changed.fullZh}: ${OUTLOOK_EN[r.outlook]}`,
+    plainHeadline: `The signs look ${OUTLOOK_PLAIN[r.outlook].word} for ${TOPIC_PLAIN[topic]}: ${NOW_SHORT[r.useRelation]}, then ${END_SHORT[r.changedRelation]}.`,
     sections,
   }
 }

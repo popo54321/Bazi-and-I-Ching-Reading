@@ -50,6 +50,7 @@ import {
   VARA_TEXT,
   YOGA_GLOSS,
 } from './texts'
+import { vedicPlain } from './plainTexts'
 
 const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
@@ -427,7 +428,15 @@ export function vedicReading(c: VedicChart, opts: { gender?: 'male' | 'female'; 
   })
 
   const headline = `${RASHI[L]} ${c.lagnaKnown ? 'lagna' : 'Moon (no lagna)'}, Moon in ${RASHI[moon.sign]} in ${nakName(moon.nak)}${now ? `; ${now.maha.lord}–${now.antar.lord} period now` : ''}${curr?.kind === 'sade-sati' ? '; Sade Sati running' : ''}`
-  return { system: 'vedic', headline, sections }
+  const plain = vedicPlain(c, ex, { gender: opts.gender, today, strength })
+  for (const s of sections) {
+    const p = plain.sections[s.id]
+    if (p) {
+      s.plainTitle = p.title
+      s.plain = p.plain
+    }
+  }
+  return { system: 'vedic', headline, plainHeadline: plain.headline, sections }
 }
 
 export function dashaLine(m: Period, tz: string) {
