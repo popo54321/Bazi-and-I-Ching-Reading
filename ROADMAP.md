@@ -34,9 +34,9 @@ To do:
 - [x] Open a draft pull request (Before / After / How), wait for the "build" check, squash-merge: #35.
 - [ ] Check the map page and Good days at phone width on the live site (moved into step 9; this session's browser can't open the live site).
 
-### 2. Today page
+### 2. Today page: merged
 
-- [ ] Opens on today for the "me" person: good and poor times across every art, with a marker for right now, built from the Good days time slots that already exist. Show its tab (`ready: true`) and make it reachable from the map.
+- [x] Opens on today for the "me" person: good and poor times across every art, with a marker for right now, built from the Good days time slots that already exist. Show its tab (`ready: true`) and make it reachable from the map. Done in #36: see HANDOVER "Today 今日".
 
 ### 3. Install as a phone app that works offline
 

@@ -3,7 +3,8 @@ import { DAY_FROM, DAY_TO, hm, wakingSlots, type SlotRating, type TimeSlot } fro
 
 const WORD: Record<SlotRating, string> = { good: 'Good', fair: 'Fair', poor: 'Poor' }
 
-export default function SlotTimeline({ slots, note, waking }: { slots?: TimeSlot[]; note?: string; waking: boolean }) {
+/** `now`, in minutes after local midnight, draws a "now" line on the bar and marks the slot it falls in. */
+export default function SlotTimeline({ slots, note, waking, now }: { slots?: TimeSlot[]; note?: string; waking: boolean; now?: number }) {
   if (!slots || !slots.length) return note ? <p className="small muted gd-noslots">{note}</p> : null
   const shown = waking ? wakingSlots(slots) : slots
   const start = waking ? DAY_FROM : 0
@@ -20,6 +21,7 @@ export default function SlotTimeline({ slots, note, waking }: { slots?: TimeSlot
             title={`${hm(s.from)}–${hm(s.to)} ${s.label}: ${WORD[s.rating]}`}
           />
         ))}
+        {now != null && now >= start && now <= start + span && <span className="gd-now" style={{ left: `${((now - start) / span) * 100}%` }} />}
       </div>
       <div className="gd-bar-scale small muted" aria-hidden="true">
         <span>{hm(start)}</span>
@@ -28,12 +30,13 @@ export default function SlotTimeline({ slots, note, waking }: { slots?: TimeSlot
       </div>
       <ul className="gd-slot-list small">
         {shown.map((s, i) => (
-          <li key={i} className={s.rating}>
+          <li key={i} className={`${s.rating}${now != null && now >= s.from && now < s.to ? ' now' : ''}`}>
             <span className="gd-slot-time">
               {hm(s.from)}–{s.to >= 1440 ? '24:00' : hm(s.to)}
             </span>
             <span className={`gd-slot-rate ${s.rating}`}>{WORD[s.rating]}</span>
             <span className="gd-slot-label">
+              {now != null && now >= s.from && now < s.to && <b className="gd-now-tag">Now </b>}
               {s.label}
               {s.note ? <span className="muted">: {s.note}</span> : null}
             </span>
