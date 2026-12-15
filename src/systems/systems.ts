@@ -80,7 +80,7 @@ export const SYSTEMS: SystemInfo[] = [
     id: 'ninestar',
     name: 'Nine Star Ki',
     native: '九星気学 · Kyūsei Kigaku',
-    ready: false,
+    ready: true,
     origin: 'Japan, from Chinese roots. Based on the Lo Shu magic square and the nine stars of Chinese Flying Star feng shui; Sonoda Shinjirō shaped it into Kyūsei Kigaku in the 1920s. Widely used in Japan for moving house, travel directions and timing.',
     how: 'Your birth year and month each give one of nine stars, linked to the eight trigrams and the five elements. Every year, month and day the stars move round the nine squares, which shows lucky and unlucky directions and times.',
     goodAt: [
