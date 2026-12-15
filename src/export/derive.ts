@@ -1,0 +1,131 @@
+// Standard Bazi lookup tables and derived facts.
+import type { Element, Stem, Branch, PillarInput, BaziChartInput, LuckPillarInput } from "./types";
+import { STEM_INFO, BRANCH_INFO } from "../shared/ganzhi";
+
+// Tables are shared with the chart generator so both use the same hidden stems.
+export const STEMS = STEM_INFO;
+export const BRANCHES = BRANCH_INFO;
+
+const STEM_ORDER = Object.keys(STEMS) as Stem[];
+const BRANCH_ORDER = Object.keys(BRANCHES) as Branch[];
+const ELEMENTS: Element[] = ["Wood", "Fire", "Earth", "Metal", "Water"];
+const produces = (e: Element): Element => ELEMENTS[(ELEMENTS.indexOf(e) + 1) % 5];
+const controls = (e: Element): Element => ELEMENTS[(ELEMENTS.indexOf(e) + 2) % 5];
+
+export type TenGod =
+  | "Friend 比肩" | "Rob Wealth 劫財"
+  | "Eating God 食神" | "Hurting Officer 傷官"
+  | "Indirect Wealth 偏財" | "Direct Wealth 正財"
+  | "Seven Killings 七殺" | "Direct Officer 正官"
+  | "Indirect Resource 偏印" | "Direct Resource 正印";
+
+/** Ten God of `other` relative to the Day Master `dm`. */
+export function tenGod(dm: Stem, other: Stem): TenGod {
+  const a = STEMS[dm], b = STEMS[other];
+  const same = a.polarity === b.polarity;
+  if (b.element === a.element) return same ? "Friend 比肩" : "Rob Wealth 劫財";
+  if (b.element === produces(a.element)) return same ? "Eating God 食神" : "Hurting Officer 傷官";
+  if (b.element === controls(a.element)) return same ? "Indirect Wealth 偏財" : "Direct Wealth 正財";
+  if (a.element === controls(b.element)) return same ? "Seven Killings 七殺" : "Direct Officer 正官";
+  return same ? "Indirect Resource 偏印" : "Direct Resource 正印";
+}
+
+export interface DerivedPillar {
+  stem: Stem;
+  branch: Branch;
+  stemPinyin: string;
+  branchPinyin: string;
+  stemElement: string; // e.g. "Yang Wood"
+  branchElement: string;
+  animal: string;
+  /** Ten God of the stem; null for the Day pillar stem (it is the Day Master). */
+  stemTenGod: TenGod | null;
+  hiddenStems: { stem: Stem; element: string; tenGod: TenGod }[];
+}
+
+export function derivePillar(p: PillarInput, dm: Stem, isDay = false): DerivedPillar {
+  const s = STEMS[p.stem], b = BRANCHES[p.branch];
+  return {
+    stem: p.stem,
+    branch: p.branch,
+    stemPinyin: s.pinyin,
+    branchPinyin: b.pinyin,
+    stemElement: `${s.polarity} ${s.element}`,
+    branchElement: `${b.polarity} ${b.element}`,
+    animal: b.animal,
+    stemTenGod: isDay ? null : tenGod(dm, p.stem),
+    hiddenStems: b.hidden.map((h) => ({
+      stem: h,
+      element: `${STEMS[h].polarity} ${STEMS[h].element}`,
+      tenGod: tenGod(dm, h),
+    })),
+  };
+}
+
+/**
+ * Two simple element tallies:
+ * - visible: the stems plus each branch's own element (8 characters, 6 if no hour)
+ * - withHidden: stems count 1, hidden stems weighted main 1 / middle 0.5 / residual 0.3
+ *   (a common weighting; schools differ, so treat as a rough guide).
+ */
+export function elementCounts(pillars: PillarInput[]) {
+  const visible: Record<Element, number> = { Wood: 0, Fire: 0, Earth: 0, Metal: 0, Water: 0 };
+  const withHidden: Record<Element, number> = { Wood: 0, Fire: 0, Earth: 0, Metal: 0, Water: 0 };
+  const weights = [1, 0.5, 0.3];
+  for (const p of pillars) {
+    visible[STEMS[p.stem].element]++;
+    visible[BRANCHES[p.branch].element]++;
+    withHidden[STEMS[p.stem].element]++;
+    BRANCHES[p.branch].hidden.forEach((h, i) => {
+      withHidden[STEMS[h].element] = Math.round((withHidden[STEMS[h].element] + weights[i]) * 10) / 10;
+    });
+  }
+  return { visible, withHidden };
+}
+
+/**
+ * Year pillar for a Gregorian date. The Bazi year starts at Li Chun, which falls
+ * on 3–5 February; we approximate it as 4 February, so dates on 3–5 Feb may be
+ * off by one year.
+ */
+export function yearPillarFor(date: Date): PillarInput {
+  let y = date.getUTCFullYear();
+  const beforeLiChun = date.getUTCMonth() === 0 || (date.getUTCMonth() === 1 && date.getUTCDate() < 4);
+  if (beforeLiChun) y--;
+  return { stem: STEM_ORDER[(((y - 4) % 10) + 10) % 10], branch: BRANCH_ORDER[(((y - 4) % 12) + 12) % 12] };
+}
+
+export function currentLuckPillar(luck: LuckPillarInput[] | undefined, asOf: Date): LuckPillarInput | null {
+  if (!luck?.length) return null;
+  const year = asOf.getUTCFullYear();
+  const sorted = [...luck].sort((a, b) => a.startYear - b.startYear);
+  let current: LuckPillarInput | null = null;
+  for (const l of sorted) if (l.startYear <= year) current = l;
+  return current;
+}
+
+export function deriveChart(chart: BaziChartInput, asOf: Date) {
+  const dm = chart.pillars.day.stem;
+  const present = [chart.pillars.year, chart.pillars.month, chart.pillars.day, chart.pillars.hour].filter(
+    (p): p is PillarInput => p !== null,
+  );
+  const thisYear = yearPillarFor(asOf);
+  const luck = currentLuckPillar(chart.luckPillars, asOf);
+  return {
+    dayMaster: { stem: dm, pinyin: STEMS[dm].pinyin, element: `${STEMS[dm].polarity} ${STEMS[dm].element}` },
+    pillars: {
+      year: derivePillar(chart.pillars.year, dm),
+      month: derivePillar(chart.pillars.month, dm),
+      day: derivePillar(chart.pillars.day, dm, true),
+      hour: chart.pillars.hour ? derivePillar(chart.pillars.hour, dm) : null,
+    },
+    elementCounts: elementCounts(present),
+    luckPillars: (chart.luckPillars ?? []).map((l) => ({
+      startAge: l.startAge,
+      startYear: l.startYear,
+      ...derivePillar(l, dm),
+    })),
+    currentLuckPillar: luck ? { startAge: luck.startAge, startYear: luck.startYear, ...derivePillar(luck, dm) } : null,
+    currentYear: { gregorianYear: asOf.getUTCFullYear(), ...derivePillar(thisYear, dm) },
+  };
+}
