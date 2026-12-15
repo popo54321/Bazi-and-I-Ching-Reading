@@ -38,9 +38,13 @@ To do:
 
 - [x] Opens on today for the "me" person: good and poor times across every art, with a marker for right now, built from the Good days time slots that already exist. Show its tab (`ready: true`) and make it reachable from the map. Done in #36: see HANDOVER "Today 今日".
 
-### 3. Install as a phone app that works offline
+### 3. Install as a phone app that works offline: merged
 
-- [ ] Web app manifest, icons, and a service worker that caches the built files, so it can be added to a phone home screen, opens full screen and works with no connection. Add an "Install" button that uses the browser's install prompt where the browser offers one, and short steps for iPhone (Share, then Add to Home Screen).
+- [x] Web app manifest, icons, and a service worker that caches the built files, so it can be added to a phone home screen, opens full screen and works with no connection. Add an "Install" button that uses the browser's install prompt where the browser offers one, and short steps for iPhone (Share, then Add to Home Screen). Done in #37: see HANDOVER "Install as an app, offline". Check on a real phone in step 9.
+
+### 3b. More purposes in Good days "What for" (Po asked, 15 December 2026)
+
+- [ ] Add as many purposes as the arts' own day-choosing books cover, as detailed as possible (for example: proposal, wedding banquet, bridal bed, house-warming, ground-breaking, roof beam, opening a door or gate, kitchen and stove, signing a lease, buying a car, collecting debts, applying for a loan, hiring staff, resigning, surgery, dental work, starting medicine, cosmetic work, cutting a baby's hair, naming a baby, travel by air or sea, emigrating, exams, enrolment, ordination and merit-making, buying gold or jewellery, starting a diet or training, first day of a project, product launch online, posting a big announcement, court hearing, burial and cremation). Map each to the Chinese almanac terms (宜 and 忌), the Thai, Japanese, Korean, Hindu and Western rules and the Zi Wei palace, so every art judges it its own way. Group the list into sections in the menu.
 
 ### 4. Year ahead
 
@@ -66,6 +70,11 @@ Po's words: there are many ways to form the trigrams in Plum Blossom, even from 
 - [ ] More Plum Blossom casting methods, each with its source: from what you see or hear around you (外應: an object, colour, direction, animal or person mapped to a trigram by the 八卦類象 lists), by counting sounds, by the strokes or characters of a word or name, by a person's position or direction, by the time a question arrives (already built) and by numbers (already built).
 - [ ] Other arts in the same tab. Proposed first: 六爻 three-coin casting, 小六壬 finger reckoning, and temple fortune sticks (求籤 / เซียมซี). Check with Po which ones before building more than one.
 
+### 8b. Refine the wording of the whole app (Po asked, 15 December 2026)
+
+- [ ] Go over every English text in the app (readings, plain-English mode, notes under each art, Good days reasons, help) with the write-like-a-human-english skill: cut filler and inflated words, keep the facts and the arts' own terms.
+- [ ] Go over every Thai text the same way with the write-like-a-human-thai skill (Thai labels, purposes, Thai art notes). Do this again for the Thai translation in step 10.
+
 ### 9. Check everything at phone width on the live site
 
 - [ ] Every tab, every art, both on a narrow phone width and a tablet width.
@@ -81,4 +90,5 @@ Po's words: there are many ways to form the trigrams in Plum Blossom, even from 
 - One branch per change (`claude/<name>`), a draft pull request, wait for the "build" check, then squash-merge. Several branches at once can conflict in `src/App.tsx`; merge them one by one, merging `main` back in each time.
 - `npm test`, `npm run lint` (must be 0 warnings) and `npm run build` must pass before merging.
 - Plain British English; explain each term the first time it appears.
+- Po's rule (15 December 2026): refine English text with the write-like-a-human-english skill and Thai text with the write-like-a-human-thai skill before merging. See CLAUDE.md.
 - Everything runs in the browser: no server, no paid AI, no MCP connector.

@@ -1,5 +1,7 @@
 // The first page: an old adventure map of the traditions. Each culture is a
 // place on the map; tap one to read your chart the way that culture does.
+import InstallButton from '../install/InstallButton'
+import '../install/install.css'
 import type { KeyboardEvent } from 'react'
 import { GROUPS, saveGroupChoice, type GroupId } from '../systems/groups'
 import { usePageArt } from '../systems/pageTheme'
@@ -91,6 +93,7 @@ export default function AtlasHome({ links, onGo }: { links: AtlasLink[]; onGo: (
             Enter birth details
           </button>
         )}
+        <InstallButton />
       </div>
 
       <div className="atlas-map-wrap">

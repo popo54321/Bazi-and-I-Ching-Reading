@@ -1,0 +1,24 @@
+{
+  "name": "Destiny Atlas",
+  "short_name": "Destiny Atlas",
+  "description": "Your chart and your good days, from six traditions.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f1e2bf",
+  "theme_color": "#a8281e",
+  "lang": "en",
+  "categories": ["lifestyle", "education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Today", "url": "./#today", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Good days", "url": "./#gooddays", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -203,3 +203,12 @@ The Today tab (`#today`, `src/today/`) reads the current day for the person mark
 - `TodayPage.tsx`: today's overall grade (the same `combine` rule as Good days), "Right now" from the combined bar, the next good stretch, each art's slot right now, and each art's own bar with a "now" line, grouped by culture. The clock refreshes every 30 seconds; the arts are recomputed on each tick (about 25 ms). Choices (purpose, place, waking hours) are kept in `localStorage` key `bazi.today.v1`.
 - `SlotTimeline` takes an optional `now` (minutes after midnight) to draw the line and mark the current slot. `useGdPerson` (`src/calendar/gooddays/useGdPerson.ts`) is the person hook shared by Good days and Today.
 - Limits: numerology has no hours, so it counts for the day's grade but not the hour bar; Zi Wei needs a birth time.
+
+## Install as an app, offline (added 15 December 2026)
+
+Destiny Atlas is a progressive web app: it can be added to a phone or computer home screen, opens full screen and works with no connection after the first visit.
+
+- `public/manifest.webmanifest`: name, colours, `start_url` and `scope` `./` (so it works under `/Destiny-Atlas/` or any other path), icons and shortcuts to Today and Good days. Icons in `public/icons/` are drawn by `scripts/make-icons.py` from the compass in `favicon.svg` (192 and 512 px, a 512 px maskable one with a paper background, and a 180 px Apple touch icon).
+- `public/sw.js`: the service worker, registered in production only (`setUpInstall` in `src/install/install.ts`, called from `main.tsx`). On install it fetches the page, stores it and every same-origin file it links to, and drops built files the new page no longer uses. The page is network-first (updates arrive when online), built files and Google Fonts are cache-first. Change `CACHE` in `sw.js` only to throw the whole cache away.
+- `src/install/InstallButton.tsx` (on the atlas page): uses the browser's install prompt where there is one (Chrome, Edge, Samsung Internet), shows Safari's Share, then Add to Home Screen steps on iPhone and iPad, and general steps elsewhere. Hidden text says "Installed" when the app is already running from the home screen.
+- Saved people stay in the browser's storage for the site, which the installed app shares with the browser on Android and computers. On iPhone, the home-screen app has its own storage, so people saved in Safari need to be downloaded and loaded into the app once (Birth details, download and load).
