@@ -112,7 +112,7 @@ export function formatChartForClaude(chart: BaziChartInput, opts: ExportOptions 
     "### Luck pillars",
     luck,
     "",
-    `Current year ${d.currentYear.gregorianYear}: ${d.currentYear.stem}${d.currentYear.branch} ${d.currentYear.stemPinyin} ${d.currentYear.branchPinyin}, stem ${d.currentYear.stemTenGod}`,
+    `Current year ${d.currentYear.gregorianYear} (Bazi year from 立春 Start of Spring): ${d.currentYear.stem}${d.currentYear.branch} ${d.currentYear.stemPinyin} ${d.currentYear.branchPinyin}, stem ${d.currentYear.stemTenGod}`,
     payload.notes.length ? `\nCalculation notes:\n${payload.notes.map((n) => `- ${n}`).join("\n")}` : null,
     "",
     "### Machine-readable data",

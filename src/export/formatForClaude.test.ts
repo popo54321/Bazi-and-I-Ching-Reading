@@ -53,6 +53,11 @@ describe("yearPillarFor", () => {
   it("uses the previous year before Li Chun", () => {
     expect(yearPillarFor(new Date("2026-01-20Z"))).toEqual({ stem: "乙", branch: "巳" });
   });
+  it("turns at the exact Start of Spring, not a fixed 4 February", () => {
+    // 立春 2027 is on 4 February at 09:46 Beijing time (01:46 UTC).
+    expect(yearPillarFor(new Date("2027-02-04T01:30Z"))).toEqual({ stem: "丙", branch: "午" });
+    expect(yearPillarFor(new Date("2027-02-04T02:00Z"))).toEqual({ stem: "丁", branch: "未" });
+  });
 });
 
 describe("elementCounts", () => {

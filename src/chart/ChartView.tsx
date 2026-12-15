@@ -124,8 +124,13 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
             {chart.luck.startDate.year}-{pad(chart.luck.startDate.month)}-{pad(chart.luck.startDate.day)}.
           </p>
           <div className="luck">
-            {chart.luck.pillars.map((l) => {
-              const now = currentYear >= l.startYear && currentYear <= l.endYear
+            {chart.luck.pillars.map((l, i, all) => {
+              // Exact changeover: each pillar starts on the same day of the year, ten years apart.
+              const md = `${pad(chart.luck!.startDate.month)}-${pad(chart.luck!.startDate.day)}`
+              const today = new Date().toISOString().slice(0, 10)
+              const starts = (p: { startYear: number }) => `${p.startYear}-${md}`
+              const next = all[i + 1]
+              const now = currentYear > 0 && starts(l) <= today && (!next || today < starts(next))
               return (
                 <div key={l.index} className={`luck-col${now ? ' now' : ''}`}>
                   <div className="small muted">

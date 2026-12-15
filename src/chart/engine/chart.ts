@@ -20,12 +20,8 @@ import {
 
 export type Gender = 'male' | 'female' | 'unspecified'
 
-/**
- * How to treat 23:00–00:00 (the late Zi hour).
- * - 'next-day': the day pillar changes at 23:00 (classical rule).
- * - 'same-day': the day pillar changes at midnight; the hour is still 子.
- */
-export type ZiHourRule = 'next-day' | 'same-day'
+import type { ZiHourRule } from '../../shared/settings'
+export type { ZiHourRule } from '../../shared/settings'
 
 export interface ChartInput {
   date: { year: number; month: number; day: number }

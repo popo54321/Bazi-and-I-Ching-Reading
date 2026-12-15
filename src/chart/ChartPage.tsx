@@ -5,6 +5,7 @@ import ChartView from './ChartView'
 import { computeChart, type ChartResult } from './engine/chart'
 import { toExportChart } from './engine/toExport'
 import { CopyForClaudeButton } from '../components/CopyForClaudeButton'
+import { useZiHourRule } from '../shared/settings'
 import './chart.css'
 
 const STORAGE_KEY = 'bazi.chartForm.v1'
@@ -20,12 +21,19 @@ function loadForm(): FormState {
 }
 
 export default function ChartPage() {
-  const [form, setForm] = useState<FormState>(loadForm)
+  const [stored, setForm] = useState<FormState>(loadForm)
+  const [ziHourRule, setZiHourRule] = useZiHourRule()
+  // The 23:00 rule is shared with the calendar, so it lives in shared settings.
+  const form = useMemo(() => ({ ...stored, ziHourRule }), [stored, ziHourRule])
+  const onChange = (f: FormState) => {
+    if (f.ziHourRule !== ziHourRule) setZiHourRule(f.ziHourRule)
+    setForm(f)
+  }
   const [currentYear] = useState(() => new Date().getFullYear())
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(form))
-  }, [form])
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(stored))
+  }, [stored])
 
   const result = useMemo((): { chart?: ChartResult; error?: string } => {
     try {
@@ -37,7 +45,7 @@ export default function ChartPage() {
 
   return (
     <div className="chart-page">
-      <ChartForm value={form} onChange={setForm} />
+      <ChartForm value={form} onChange={onChange} />
       {result.error && <div className="card error">{result.error}</div>}
       {result.chart && <ChartView chart={result.chart} currentYear={currentYear} />}
       {result.chart && (

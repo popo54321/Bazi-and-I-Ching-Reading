@@ -16,6 +16,8 @@ export interface LuckPillarInput extends PillarInput {
   startAge: number;
   /** Gregorian year in which it starts. */
   startYear: number;
+  /** Optional exact start date, "YYYY-MM-DD". When every luck pillar has one, the current pillar is picked by date. */
+  startDate?: string;
 }
 
 export interface BaziChartInput {
