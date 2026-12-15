@@ -54,3 +54,8 @@ tr.jie td:first-child { font-weight: 600; color: var(--accent); }
 .personal.v-challenging b { color: var(--fire); }
 .personal.v-mixed b { color: var(--gold); }
 .lucky { color: var(--wood); }
+
+/* Keep controls inside the screen: a select is as wide as its longest option otherwise. */
+.controls label { min-width: 0; max-width: 100%; }
+.controls select, .controls input:not([type='checkbox']):not([type='radio']) { max-width: 100%; min-width: 0; }
+.controls .wide { min-width: min(240px, 100%); }
