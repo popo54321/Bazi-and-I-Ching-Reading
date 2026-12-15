@@ -24,6 +24,7 @@ Birth details are entered once on the first tab and shared by every art. Several
 | Western astrology | Wheel, houses, aspects, dignities, patterns, returns, transits, profile reading | Moon sign each day, Moon phases, sign changes, stations, retrogrades, eclipses, planetary hours | `src/astro/ephemeris.ts`, `src/systems/western/` |
 | Thai astrology โหราศาสตร์ไทย | Rasi chart (สุริยยาตร์, sidereal), ลัคนา, planets, dignities, ตนุเศษ, ทักษา, มหาทักษา life periods, transits, profile reading | Thai lunar dates, วันพระ, กาลโยค, ดิถี rules, ฤกษ์, ยามอัฐกาล, your ทักษา days, Buddhist holy days | `src/systems/thai/` |
 | Nine Star Ki 九星気学 | Main, month and day stars, tilt palace, year and month boards with lucky and unlucky directions, compatibility, year and month outlook, profile reading | Day stars, 六曜, 天赦日, 一粒万倍日, 不成就日, 寅の日, 巳の日, 三隣亡, your month and day directions | `src/systems/ninestar/` |
+| Korean Saju 사주팔자 | The Bazi pillars read the Korean way: 십성, 지장간 with 월률분야 days and the ruling stem at birth (사령), 12운성 (봉법 and 자좌), 득령·득지·득세, 신강/신약, 용신 by 억부 and 조후 (궁통보감), 합충형파해 and 원진, 12신살 from year and day branch, special 신살, 공망, 대운 with 만 나이 and 세는나이, 세운, 삼재, full profile reading | Korean almanac (만세력): Korean lunar dates computed in KST, 일진, 24절기, 12직, 손 없는 날, Korean holidays, days that clash (충) with your day branch | `src/systems/saju/` |
 | Plum Blossom I Ching 梅花易數 | Own tab: cast by time or numbers; main, nuclear and changed hexagrams; body and use, season strength, outcome and timing for ten kinds of question; the classic judgement of all 64 hexagrams; history kept in the browser | none | `src/iching/` |
 
 Other parts:
@@ -36,11 +37,22 @@ Other parts:
 
 Libraries: Vite 8, React 19, TypeScript, Vitest, oxlint, `lunar-typescript` (Chinese calendar), `astronomy-engine` (Western positions), `suriyayatra` (Thai สุริยยาตร์ calculations; Po approved it for accuracy).
 
+## Korean Saju (`src/systems/saju/`)
+
+- `saju.ts` takes the shared `ChartResult` and never recomputes pillars. It adds the Korean layer: 지장간 by 월률분야 (`korean.ts`, e.g. 辰 = 乙9 癸3 戊18), the ruling stem at birth from days since the month's 절 (astronomy-engine), 12운성 (양순음역), 득령/득지/득세, 용신, relations, 12신살, special 신살, 대운 and 세운 verdicts (via `shared/flow.ts` with the 용신/희신 as favourable and 기신/구신 as unfavourable).
+- 용신: 억부 comes from the shared strength result; 조후 from the 窮通寶鑑 table (`JOHU_ROWS`). Rule: in 巳午未 or 亥子丑 months 조후 decides, otherwise 억부; then 희신 feeds the 용신, 기신 attacks it, 구신 feeds the 기신, 한신 is the rest.
+- `almanac.ts` builds the Korean lunar calendar itself from new moons and solar terms in KST (UTC+9), because lunar-typescript uses Beijing time and Korean dates differ in some years (설날 2027: 7 Feb in Korea, 6 Feb in China). It also gives 일진, 12직 (month branch from the 절 in KST), 손 없는 날, 한식 (동지 + 105 days) and holidays. Calendar range 1900 to 2100.
+- Verified (sources in `saju.test.ts`): 설날 2027 (kholidayz.com), 지장간 days and the 12운성 장생 row (Daum cafe 2040 table), 12신살 겁살 per group and order and 삼재 groups (tools.devcomma.com), 조후 cells (窮通寶鑑 table excerpt), 윤2월 2023, 윤6월 2025, 추석 2026, 한식 2025 and 2026, 12직 against lunar-typescript for December 2026.
+- Po: 신미 일주, 신강 (득령 and 득지, not 득세), 용신 목 by 억부 (조후 壬甲 agrees), 희신 수, 기신 금; 대운 forward, 대운수 7, now 辛未 대운 (2021 to 2030, 복음 with the day pillar); 삼재 2028 to 2030; 신살 백호살 (月), 현침살, 귀문관살 and 원진살 (戌巳), yin-stem 양인; 공망 戌亥 hits the year branch.
+- School choices: mainstream 자평 school; 12신살 shown from both year and day branch; 양인 for yin stems shown with a caution; 괴강 = 경진 경술 임진 임술 무술 on the day pillar; 현침 counted when in the day pillar or twice; 천을귀인 from the day stem, with the year stem as a secondary base; 삼재 counted from 입춘.
+- Known limits: Korea used UTC+8:30 for its calendar in 1954 to 1961; the almanac uses UTC+9 throughout, so lunar dates in those years may differ by a day from KASI's. Substitute holidays (대체공휴일) and one-off holidays are not listed. The 대운 verdicts are a rule-of-thumb score, not a master's judgement of every combination.
+
 ## 3. How each calculation was checked
 
 - Bazi: Po's chart (15 April 1994, 09:31, Bangkok, male: 甲戌 戊辰 辛未 癸巳) compared with bazi.fengshuix.com.
 - Thai: Po's chart gives a Friday birth, Taurus rising, Sun in Aries, Saturn kaset, ขึ้น 5 ค่ำ เดือน 5, ปีจอ.
 - Nine Star Ki: December 2026 matches a published Japanese calendar for 六曜 and every special day; the day star on 16 December 2026 is 一白, as Japanese almanacs give. Po: 六白金星, month 三碧, 艮宮傾斜.
+- Korean Saju: see the Korean Saju section above.
 - Plum Blossom: reproduces Shao Yong's plum-watching example (觀梅占): 澤火革, moving line 1, nuclear 天風姤, changed 澤山咸.
 
 ## 4. How to run and work
@@ -68,7 +80,6 @@ Workflow used so far: one branch per change (`claude/<name>`), a draft pull requ
 
 - **Zi Wei Dou Shu 紫微斗數**: the other great Chinese birth-chart system, with twelve palaces and over 100 stars. Pairs well with Bazi.
 - **Vedic astrology (Jyotish)**: Indian sidereal astrology with dashas and divisional charts; close to Thai astrology, so much of the maths is shared.
-- **Korean Saju 사주**: the Korean form of Bazi; mostly a Korean-language layer on the existing engine.
 - **Numerology**: Pythagorean life path and name numbers; simple, popular, needs no birth time.
 - **Mayan Tzolk'in day sign**: a 260-day calendar sign; light but popular.
 - **Feng Shui Flying Stars 玄空飛星** for a home, reusing the Nine Star boards already built.
@@ -77,6 +88,14 @@ Workflow used so far: one branch per change (`claude/<name>`), a draft pull requ
 
 Paste or attach this file into a Claude chat or Claude Code session and say what you want to work on. For a reading rather than development, use any art's Copy chart data button and paste the result into the chat.
 
+## Numerology (Pythagorean, Chaldean, Thai เลขศาสตร์)
+
+- Code: `src/systems/numerology/`. `numerology.ts` (Pythagorean and Chaldean maths, cycles, transits), `thaiNumbers.ts` (Thai letter table, name sum, กาลกิณี check, phone and plate check), `texts.ts` and `thaiTexts.ts` (meanings), `reading.ts` (profile reading and copy text), `names.ts` (full birth name, name used now, Thai name and Y setting, kept in localStorage `bazi.numerologyNames.v1` per person id), `calendarDays.ts` and `NumerologyCalendar.tsx` (Personal Day calendar for the "me" person). `ReadPage` passes `personId` to the view.
+- Method: Hans Decoz's procedures. Month, day and year are reduced separately for the Life Path; each name is reduced on its own for Expression, Soul Urge and Personality; 11, 22 and 33 are kept; karmic debt is any 13, 14, 16 or 19 met on the way down. Pinnacles: first ends at 36 minus the single-digit Life Path, then 9, 9, rest; challenges are differences of single digits. Personal Year runs 1 January to 31 December. Transits: first name Physical, middle names strung together Mental, last name Spiritual; no middle name means the last name gives both Mental and Spiritual. Chaldean: Cheiro's table, the name in use, totals over 52 reduced by digit sum, Cheiro compounds 10 to 52.
+- Y rule: a vowel unless a vowel comes just before it, or it opens the name before a vowel (the user can override). W is a consonant.
+- Verified in `numerology.test.ts`: Decoz's Life Path examples (12 Aug 1990 → 3; 22 Nov 1983 → 11 + 22 + 3 = 36/9; 15 Oct 1998 → 16/7), his pinnacle example (15 May 1949 → 11, 11, 22, 1), his Tom Cruise workshop example (Thomas Cruise Mapother: 22 + 3 + 6 = 31/4, Balance 9, no Karmic Lessons, Hidden Passion 1, transits A I H at 20 with Essence 18/9, karmic 19 at 22 and 23), Thai name examples from sinsae.com (ปิยปราชญ์ 36 + วัจนะประสิทธิ์ 64 = 100) and boonbaramee.com (มิลิน 24 + ถิ่นไทใจดี 41 = 65), plate examples from sinsae.com, and a phone example from muutelu.com.
+- Thai letter table: agreed by sinsae.com, s-momclub.com and programcalculator.com. ไม้ตรี is missing from those; 7 is used. ฅ, ฦ, ๅ, ๆ have no agreed value and are listed as not counted. Thai total meanings follow Sanook Horoscope's 1 to 100 list (other teachers grade some totals differently); phone pairs follow simdeedonjai.com, checked against muutelu.com.
+- Known limits: Thai names must be romanised for the Pythagorean numbers (the user chooses the spelling). Calendar "test" days (red) are this app's own simple rule: Personal Day equal to the current Challenge number. Rational Thought and Planes of Expression are not shown.
 ## Feng shui Flying Stars 玄空飛星 (added December 2026)
 
 Code: `src/systems/flyingstars/`. `flyingstars.ts` has the 24 mountains, the natal chart (下卦 and 替卦), formations, yearly and monthly overlays, 太歲 / 歲破 / 三煞, and the Ming Gua with the Eight Mansions directions. `home.ts` reads each sector and stores homes in localStorage (`bazi.flyingstars.homes.v1`, keyed by person id; several homes per person). `calendarDays.ts` builds the calendar from the daily star (reused from `ninestar.ts`) and the Bazi almanac's 建除 officer and 宜忌 lists. The year, month and day star code is imported from `src/systems/ninestar/ninestar.ts` unchanged.
