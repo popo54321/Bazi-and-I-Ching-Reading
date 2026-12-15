@@ -3,6 +3,7 @@ import { CalendarView } from './CalendarView'
 import ThaiCalendar from '../systems/thai/ThaiCalendar'
 import WesternCalendar from '../systems/western/WesternCalendar'
 import NineStarCalendar from '../systems/ninestar/NineStarCalendar'
+import NumerologyCalendar from '../systems/numerology/NumerologyCalendar'
 import '../systems/thai/thai.css'
 import '../people/people.css'
 
@@ -11,6 +12,7 @@ const ARTS = [
   { id: 'thai', name: 'Thai', native: 'ปฏิทินไทย' },
   { id: 'western', name: 'Western', native: '☉ ☽' },
   { id: 'ninestar', name: 'Japanese', native: '九星 六曜' },
+  { id: 'numerology', name: 'Numerology', native: '1–9' },
 ] as const
 type Art = (typeof ARTS)[number]['id']
 const KEY = 'bazi.calendarArt'
@@ -35,6 +37,7 @@ export default function CalendarPage() {
       {art === 'thai' && <ThaiCalendar />}
       {art === 'western' && <WesternCalendar />}
       {art === 'ninestar' && <NineStarCalendar />}
+      {art === 'numerology' && <NumerologyCalendar />}
     </>
   )
 }

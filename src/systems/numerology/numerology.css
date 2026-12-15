@@ -1,0 +1,55 @@
+.nu-fields { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 0.5rem 0; }
+.nu-fields label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.82rem; color: var(--muted); flex: 1; min-width: 200px; }
+.nu-fields label input, .nu-fields label select { color: var(--text); font-size: 1rem; }
+.nu-note { color: var(--gold); }
+.nu-chart h3 { margin: 1rem 0 0.5rem; }
+.nu-chart h3:first-child { margin-top: 0; }
+.nu-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.6rem; }
+.nu-tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.1rem; padding: 0.6rem 0.4rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); text-align: center; }
+.nu-tile.master { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.nu-tile-title { font-size: 0.8rem; color: var(--muted); }
+.nu-tile-num { font-size: 1.6rem; font-weight: 700; font-family: var(--serif); color: var(--accent); }
+.nu-tile-name { font-size: 0.85rem; font-weight: 600; }
+.nu-badge { display: inline-block; font-size: 0.65rem; padding: 0 0.3rem; border-radius: 3px; margin: 2px; }
+.nu-badge.gold { background: #f4e2a6; color: #5a4300; }
+.nu-badge.red { background: #ecd0cb; color: #6d1f14; }
+.nu-letters { display: flex; flex-wrap: wrap; gap: 0.8rem 1.4rem; }
+.nu-word { display: flex; flex-direction: column; gap: 0.2rem; }
+.nu-word-row { display: flex; flex-wrap: wrap; gap: 2px; }
+.nu-letter { display: flex; flex-direction: column; align-items: center; min-width: 1.6rem; padding: 0.15rem 0.2rem; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); font-size: 0.75rem; }
+.nu-letter b { font-size: 1rem; }
+.nu-letter.vowel { background: #f3e7c9; }
+.nu-letter.thai b { font-size: 1.1rem; font-family: var(--sans); }
+.nu-row { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }
+.nu-row > div:first-child { max-width: 260px; }
+.nu-facts { flex: 1; min-width: 220px; }
+.nu-facts p { margin: 0.3rem 0; }
+.nu-grid { display: grid; grid-template-columns: repeat(3, 3.6rem); grid-template-rows: repeat(3, 3.6rem); border: 2px solid #8b6f47; background: #fffdf7; width: max-content; }
+.nu-cell { border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+.nu-cell-n { position: absolute; top: 2px; left: 4px; font-size: 0.65rem; color: var(--muted); }
+.nu-cell-c { font-size: 1.3rem; font-weight: 700; }
+.nu-cell.empty { background: #f8e1dd; }
+.nu-cell.passion { outline: 3px solid var(--gold); outline-offset: -3px; }
+.nu-table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.nu-table th, .nu-table td { border-bottom: 1px solid var(--border); padding: 0.3rem 0.5rem; text-align: left; vertical-align: top; }
+.nu-table tr.now { background: #f4ead0; font-weight: 600; }
+.thai-table td:last-child { font-size: 1.05rem; letter-spacing: 0.1em; }
+.nu-years { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.nu-year { display: flex; flex-direction: column; align-items: center; min-width: 3.6rem; padding: 0.3rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); }
+.nu-year b { font-size: 1.15rem; }
+.nu-year.now { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.nu-v { display: inline-block; font-size: 0.75rem; padding: 0 0.35rem; border-radius: 3px; margin-right: 0.2rem; }
+.nu-v.good { background: #dcefd9; color: #1f5a33; }
+.nu-v.mixed { background: #f4e2a6; color: #5a4300; }
+.nu-v.bad { background: #ecd0cb; color: #6d1f14; }
+.nu-pairs { list-style: none; padding: 0; margin: 0.3rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.2rem 1rem; font-size: 0.9rem; }
+.nu-check p { margin: 0.4rem 0; }
+.nu-chart .good-text, .nu-cal .good-text { color: var(--wood); }
+.nu-chart .bad-text, .nu-cal .bad-text { color: var(--fire); }
+.nu-cal .nu-pd { font-size: 1.4rem; font-weight: 700; font-family: var(--serif); color: var(--accent); line-height: 1; }
+.nu-cal .nu-ud { font-size: 0.7rem; color: var(--muted); }
+.nu-cal .day.feel-mine { background: #f8efd2; box-shadow: inset 0 0 0 2px var(--gold); }
+.nu-cal .day.feel-good { border-left: 4px solid var(--wood); }
+.nu-cal .day.feel-test { border-left: 4px solid var(--fire); }
+.nu-cal .day.today { outline: 2px dashed var(--accent); outline-offset: -2px; }
+.nu-cal .day.today.selected { outline-style: solid; }
