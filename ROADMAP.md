@@ -58,6 +58,10 @@ To do:
 
 - [x] Sun time and the 23:00 rule used to be set once for Bazi, and Korean Saju and Zi Wei silently followed them. Now Korean Saju and Zi Wei each have their own choice of both, set to "same as Bazi" by default. Thai has its own choice of when the birth day starts: 06:00 (the textbook rule, the default), sunrise at the birth place, or midnight. Western, Hindu, Nine Star Ki, feng shui and numerology have nothing to choose, and the form says why. Done in #43: see HANDOVER "How each art counts the birth time".
 
+### 5c. About the arts page (Po asked, 15 December 2026): built
+
+- [x] A tab with one long article per art (the nine chart arts and the I Ching), switched with buttons: history, what people use it for, how it works, schools, limits, what the app does for it, words to know and further reading. Also in this round: the Year ahead "Theme" mark became "Not rated", with a key to all the marks (#44). See HANDOVER "About the arts".
+
 ### 6. Add good days to a phone calendar
 
 - [ ] From Good days and Today, download chosen days and times as an `.ics` file that a phone calendar can open.

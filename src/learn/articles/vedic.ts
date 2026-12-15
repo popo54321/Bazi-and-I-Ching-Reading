@@ -62,7 +62,7 @@ export const vedic: Article = {
       paras: [
         'The panchang (पञ्चाङ्ग, “five limbs”) describes each day by five measures: tithi, the lunar day, 30 to a lunar month; vara, the weekday; nakshatra, the Moon’s mansion; yoga, a measure from the combined longitudes of the Sun and Moon, 27 in all; and karana, half a tithi. Each has good and bad values, and one karana, Vishti (also called Bhadra), is avoided for new work.',
         'Muhurta, the choosing of times, puts these together with the planets of the moment and with the person’s own chart. Tara Bala counts the day’s nakshatra from the person’s birth nakshatra, and Chandra Bala counts the day’s Moon sign from their Moon sign. Each weekday also has stretches to avoid, such as Rahu Kalam, an eighth of the daylight observed most strictly in South India, while Abhijit, around local noon, is counted good for most things.',
-        'Marriage matching uses the Ashtakoota or Guna Milan system, comparing the Moons of the two charts in eight tests (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot and Nadi) worth 36 points in all. Many families treat 18 as the pass mark. A Nadi dosha, where both score zero on Nadi, is taken seriously, and so is Mangal dosha in one chart and not the other.',
+        'Marriage matching uses the Ashtakoota or Guna Milan system, comparing the Moons of the two charts in eight tests (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot and Nadi) worth 36 points in all. Many families treat 18 as the pass mark; Drik Panchang, whose scale this app follows, counts 21 or more as good. A Nadi dosha, where both score zero on Nadi, is taken seriously, and so is Mangal dosha in one chart and not the other.',
       ],
     },
     {
