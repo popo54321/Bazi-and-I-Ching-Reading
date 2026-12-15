@@ -266,3 +266,9 @@ Po asked for the birth-time choices to work for every art, not only Bazi. Set on
 The `learn` tab (`src/learn/`). Each art has one article in `src/learn/articles/<id>.ts`, shaped by `Article` in `src/learn/types.ts`: a summary, sections of paragraphs (with an optional list), terms and further reading. `articles/index.ts` sets the order of the buttons. The page remembers the last art read in `bazi.learn.v1` and takes that art's colours (the I Ching uses the Bazi look).
 
 Every article has an "In Destiny Atlas" section. When a feature changes, update that section in the same pull request so the article never promises something the app does not do. `learn.test.tsx` checks that every art in `SYSTEMS` has an article, that each is long enough, and that the text avoids the usual AI filler words.
+
+## Calendar files (.ics) (added 15 December 2026)
+
+`src/calendar/ics.ts` writes iCalendar files by hand (no library): `toIcs` with CRLF line ends, text escaping and folding at 75 bytes (Thai text is several bytes a letter, so folding counts bytes, not letters). Timed events are written in UTC: `zonedTime` turns a local date and minute at an IANA zone into a moment, checking the offset twice so a clock-change day comes out right. All-day events use `VALUE=DATE` and are marked free time (`TRANSP:TRANSPARENT`).
+
+`src/calendar/gooddays/calendarFile.ts` turns results into events. `dayEvents` (Good days): one event per ticked day, at the day's longest good stretch (across the arts with `combinedSlots`, or the one art's own slots; cut to 07:00–21:00 when waking hours are on) or all day when the user chooses it or no stretch is good. `todayEvents` (Today): one event per good stretch still ahead. Each event's notes list every art's grade, best time and first reasons. Each event has a fixed UID made from the date, purpose and art choice, so opening a file again updates the events rather than doubling them. Tests: `src/calendar/__tests__/ics.test.ts`.

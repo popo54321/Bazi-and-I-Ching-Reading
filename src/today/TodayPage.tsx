@@ -15,6 +15,8 @@ import { GROUPS, groupOfArt } from '../systems/groups'
 import { usePageArt } from '../systems/pageTheme'
 import { BANGKOK } from '../systems/vedic/panchang'
 import { combinedSlots, nextGood, nowIn, slotAt } from './today'
+import { todayEvents } from '../calendar/gooddays/calendarFile'
+import { downloadIcs, toIcs } from '../calendar/ics'
 
 const KEY = 'bazi.today.v1'
 const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
@@ -90,6 +92,7 @@ export default function TodayPage() {
   const next = nextGood(together, now.minute)
   const byGroup = GROUPS.map((g) => ({ g, arts: arts.filter((a) => groupOfArt(a.art) === g.id) })).filter((x) => x.arts.length)
   const noSlots = arts.filter((a) => !a.slots?.length)
+  const events = todayEvents(now.date, together, now.minute, arts, { purpose, place, name: who && person ? who.name : undefined, waking })
 
   return (
     <div className="calendar good-days today-page">
@@ -150,6 +153,14 @@ export default function TodayPage() {
                 : `Next good stretch: ${hm(next.from)}–${end(next.to)}.`
               : 'No stretch later today is good across the arts. The Good days tab can look further ahead.'}
           </div>
+          {events.length > 0 && (
+            <div className="small today-ics">
+              <button className="btn secondary" onClick={() => downloadIcs(`good-times-${iso}.ics`, toIcs(events, `Good times: ${purpose.en}`))}>
+                Add today’s {events.length === 1 ? 'good stretch' : `${events.length} good stretches`} to my calendar
+              </button>{' '}
+              <span className="muted">Downloads a calendar file (.ics) that a phone calendar can open.</span>
+            </div>
+          )}
           <h4>All arts together through the day</h4>
           <SlotTimeline slots={together} waking={saved.waking} now={now.minute} note="Each stretch counts the arts that rate it good, less those that rate it poor." />
         </div>
