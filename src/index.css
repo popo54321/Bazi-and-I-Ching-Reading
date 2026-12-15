@@ -103,3 +103,15 @@ fieldset { min-width: 0; }
 .seal-numerology { font-family: var(--serif); font-size: 1.2rem; letter-spacing: 0; }
 .seal-saju { font-family: var(--serif); font-size: 1.1rem; letter-spacing: 0; }
 .app-header .seal { transition: background-color 0.3s; }
+
+/* Destiny Atlas brand: one fixed seal, the name, the tagline and the culture marks. */
+.app-header h1 .brand { display: flex; align-items: center; gap: 0.7rem; padding: 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; }
+.app-header h1 .brand > span:last-child { font-family: 'IM Fell English SC', var(--serif); font-weight: 400; font-size: 1.5rem; letter-spacing: 0.03em; }
+.app-header h1 .brand small { font-family: var(--sans); letter-spacing: 0; }
+.app-header .culture-marks { font-family: var(--cjk) !important; font-size: 0.78rem !important; color: var(--accent) !important; letter-spacing: 0.08em !important; }
+.seal-atlas { font-size: 1.6rem; border-radius: 50%; }
+@media (max-width: 700px) {
+  /* One row of tabs that scrolls sideways, instead of four rows of buttons. */
+  .app-tabs { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 0.3rem; scrollbar-width: thin; }
+  .app-tabs button { flex: 0 0 auto; }
+}

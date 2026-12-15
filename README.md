@@ -1,8 +1,8 @@
-# Bazi & I Ching Reading
+# Destiny Atlas
 
-Web app that reads a person through nine traditional arts, grouped by where they came from so each tradition is read together on one page: Chinese (Bazi, Zi Wei Dou Shu, Feng shui Flying Stars), Japanese (Nine Star Ki), Korean (Saju), Thai, Indian (Vedic) and Western (astrology, numerology). Each art has its own calendar and its own light colour theme, plus Plum Blossom I Ching (梅花易數) casting and an Export tab that writes a person's charts and calendar for a chosen period as one document for Claude to read. Everything runs in the browser.
+Your chart and your good days, from six traditions. Web app that reads a person through nine traditional arts, grouped by where they came from so each tradition is read together on one page: Chinese (Bazi, Zi Wei Dou Shu, Feng shui Flying Stars), Japanese (Nine Star Ki), Korean (Saju), Thai, Indian (Vedic) and Western (astrology, numerology). Each art has its own calendar and its own light colour theme, plus Plum Blossom I Ching (梅花易數) casting and an Export tab that writes a person's charts and calendar for a chosen period as one document for Claude to read. Everything runs in the browser.
 
-Live: https://popo54321.github.io/Bazi-and-I-Ching-Reading/ · Full project notes: [HANDOVER.md](HANDOVER.md)
+Live: https://popo54321.github.io/Destiny-Atlas/ · Full project notes: [HANDOVER.md](HANDOVER.md)
 
 Stack: Vite + React + TypeScript, tests with Vitest, calendar maths with [lunar-typescript](https://github.com/6tail/lunar-typescript), planets with [astronomy-engine](https://github.com/cosinekitty/astronomy), Thai calculations with [suriyayatra](https://www.npmjs.com/package/suriyayatra).
 
@@ -22,7 +22,8 @@ npm run build    # production build
 - `src/people/` – saved people, download and load
 - `src/systems/` – each art in its own folder, the groups by tradition (`groups.ts`), the group page with its "Read together" summary (`GroupPage.tsx`, `together.ts`) and the per-art themes (`themes.ts`)
 - `src/astro/` – Western planet positions and houses
-- `src/iching/` – Plum Blossom I Ching
+- `src/home/` – the atlas: the map first page
+- `src/iching/` – Plum Blossom I Ching; `src/fortune/` – the Fortune telling tab
 - `src/shared/settings.ts` – settings shared by every page (the 23:00 day rule)
 - `docs/decisions.md` – the rules and defaults chosen, and why
 

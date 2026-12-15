@@ -18,9 +18,9 @@ Po has given full authority to decide details and keep going until everything is
 
 ## Steps
 
-### 1. Finish the work already built on branch `claude/atlas-home` (commit `b2e2cca`)
+### 1. Finish the work already built on branch `claude/atlas-home` (commit `b2e2cca`): merged
 
-This branch is pushed but has no pull request yet. It holds:
+Done in #35 (15 December 2026). It held:
 
 - the rename to **Destiny Atlas** (title, header, favicon, README, HANDOVER), tagline "Your chart and your good days, from six traditions";
 - the first tab as an old pulp-adventure map with a compass, each culture a place to tap (`src/home/AtlasHome.tsx`, `atlas.css`); "Oracle Isle" opens the Fortune telling tab;
@@ -30,9 +30,9 @@ This branch is pushed but has no pull request yet. It holds:
 - empty placeholder pages for Today, Year ahead and Compatibility (their tabs are hidden with `ready: false` in `src/App.tsx` until built), and a Fortune telling tab that holds Plum Blossom for now.
 
 To do:
-- [ ] Merge `main` into the branch, run `npm test`, `npm run lint` (0 warnings) and `npm run build`.
-- [ ] Open a draft pull request (Before / After / How), wait for the "build" check, squash-merge.
-- [ ] Check the map page and Good days at phone width on the live site.
+- [x] Merge `main` into the branch, run `npm test`, `npm run lint` (0 warnings) and `npm run build`: 611 tests pass.
+- [x] Open a draft pull request (Before / After / How), wait for the "build" check, squash-merge: #35.
+- [ ] Check the map page and Good days at phone width on the live site (moved into step 9; this session's browser can't open the live site).
 
 ### 2. Today page
 

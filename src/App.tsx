@@ -1,28 +1,40 @@
 import { useEffect, useState } from 'react'
-import { PageArtContext, SEALS, applyPageTheme } from './systems/pageTheme'
+import { PageArtContext, applyPageTheme } from './systems/pageTheme'
 import type { SystemId } from './systems/systems'
 import ProfilePage from './people/ProfilePage'
 import ReadPage from './systems/ReadPage'
 import CalendarPage from './calendar/CalendarPage'
 import GoodDaysView from './calendar/GoodDaysView'
-import PlumPage from './iching/PlumPage'
 import ExportPage from './export/calendar/ExportPage'
+import AtlasHome from './home/AtlasHome'
+import TodayPage from './today/TodayPage'
+import YearAheadPage from './yearahead/YearAheadPage'
+import MatchPage from './match/MatchPage'
+import FortunePage from './fortune/FortunePage'
 import { useSyncMe } from './people/useSyncMe'
 
-const TABS = [
-  { id: 'people', label: 'Birth details 生辰' },
-  { id: 'read', label: 'Readings 解讀' },
-  { id: 'calendar', label: 'Calendar 日历' },
-  { id: 'gooddays', label: 'Good days 擇日' },
-  { id: 'iching', label: 'I Ching 梅花' },
-  { id: 'export', label: 'Export 匯出' },
+// Every tab of the app. A tab whose page is still being built has ready: false
+// and stays hidden. `note` and `icon` are for the links on the atlas page.
+const ALL_TABS = [
+  { id: 'home', label: 'Atlas', icon: '🧭', note: 'The map of every tradition', ready: true },
+  { id: 'today', label: 'Today', icon: '☀️', note: 'Good and poor times right now, across every art', ready: false },
+  { id: 'people', label: 'Birth details', icon: '✍️', note: 'Enter and save the people you read for', ready: true },
+  { id: 'read', label: 'Readings', icon: '📜', note: 'Your chart in each tradition, in plain English', ready: true },
+  { id: 'year', label: 'Year ahead', icon: '🗓️', note: 'The next twelve months, art by art', ready: false },
+  { id: 'match', label: 'Compatibility', icon: '🤝', note: 'Compare two saved people in each art', ready: false },
+  { id: 'calendar', label: 'Calendar', icon: '📅', note: 'Each tradition’s almanac, day by day', ready: true },
+  { id: 'gooddays', label: 'Good days', icon: '⭐', note: 'Find the best days and times for a plan', ready: true },
+  { id: 'fortune', label: 'Fortune telling', icon: '☯️', note: 'Ask a question: Plum Blossom I Ching and more', ready: true },
+  { id: 'export', label: 'Export', icon: '📤', note: 'One document of your charts for an AI chat', ready: true },
 ] as const
-type TabId = (typeof TABS)[number]['id']
+type TabId = (typeof ALL_TABS)[number]['id']
+const TABS = ALL_TABS.filter((t) => t.ready)
 
 function fromHash(): TabId {
   const h = location.hash.slice(1)
   if (h === 'chart') return 'read'
-  return TABS.find((t) => t.id === h)?.id ?? 'people'
+  if (h === 'iching') return 'fortune'
+  return TABS.find((t) => t.id === h)?.id ?? 'home'
 }
 
 export default function App() {
@@ -40,6 +52,7 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
   const choose = (id: TabId) => {
+    if (!TABS.some((t) => t.id === id)) return
     setTab(id)
     history.replaceState(null, '', `#${id}`)
     window.scrollTo({ top: 0 })
@@ -49,11 +62,16 @@ export default function App() {
     <div className="app">
       <header className="app-header">
         <h1>
-          <span className={`seal seal-${pageArt ?? 'bazi'}`} aria-hidden="true">{SEALS[pageArt ?? 'bazi']}</span>
-          <span>
-            Bazi &amp; I Ching Reading
-            <small>四柱八字 · 萬年曆 · 梅花易數</small>
-          </span>
+          <button className="brand" onClick={() => choose('home')} aria-label="Destiny Atlas: back to the map">
+            <span className="seal seal-atlas" aria-hidden="true">命</span>
+            <span>
+              Destiny Atlas
+              <small>Your chart and your good days, from six traditions</small>
+              <small className="culture-marks" aria-hidden="true">
+                中 · 日 · 한 · ไทย · भा · W
+              </small>
+            </span>
+          </button>
         </h1>
         <nav className="app-tabs">
           {TABS.map((t) => (
@@ -64,11 +82,20 @@ export default function App() {
         </nav>
       </header>
       <main>
+        {tab === 'home' && (
+          <AtlasHome
+            links={TABS.filter((t) => t.id !== 'home' && t.id !== 'read').map(({ id, label, note, icon }) => ({ id, label, note, icon }))}
+            onGo={(id) => choose(id as TabId)}
+          />
+        )}
+        {tab === 'today' && <TodayPage />}
         {tab === 'people' && <ProfilePage onRead={() => choose('read')} />}
         {tab === 'read' && <ReadPage onEdit={() => choose('people')} />}
         {tab === 'calendar' && <CalendarPage />}
         {tab === 'gooddays' && <GoodDaysView />}
-        {tab === 'iching' && <PlumPage />}
+        {tab === 'year' && <YearAheadPage />}
+        {tab === 'match' && <MatchPage />}
+        {tab === 'fortune' && <FortunePage />}
         {tab === 'export' && <ExportPage />}
       </main>
       <footer className="app-footer">For reflection, not fate. Everything is calculated in your browser.</footer>

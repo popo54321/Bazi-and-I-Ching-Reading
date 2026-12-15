@@ -1,10 +1,12 @@
-# Handover: Bazi and I Ching Reading
+# Handover: Destiny Atlas
 
 Updated 15 December 2026. This file is the single source of truth for whoever (person or Claude) picks the project up next. Read it before changing anything.
 
 Owner: Po (GitHub `popo54321`), based in Bangkok (UTC+7). Po prefers plain, direct British English, and wants every page readable by anyone who can read English: explain each term the first time it appears.
 
-Live site: https://popo54321.github.io/Bazi-and-I-Ching-Reading/ (GitHub Pages, deployed on every push to `main`).
+Live site: https://popo54321.github.io/Destiny-Atlas/ (GitHub Pages, deployed on every push to `main`). Repository: `popo54321/Destiny-Atlas` (renamed from `Bazi-and-I-Ching-Reading` on 15 December 2026; GitHub redirects the old repository address). Saved data lives in the browser under the same `popo54321.github.io` site, so it carried over; the storage keys still start with `bazi.` and must stay that way.
+
+Name: **Destiny Atlas** (Po's choice, 15 December 2026), tagline "Your chart and your good days, from six traditions". The first tab is the atlas: an old adventure map with a compass, where each culture is a place to tap (`src/home/`). Oracle Isle on the map opens the Fortune telling tab.
 
 ## 1. The goal
 
@@ -99,7 +101,13 @@ Workflow used so far: one branch per change (`claude/<name>`), a draft pull requ
 - Plum Blossom timing (應期) is the tradition's guide (helpful element and trigram numbers), not a single date.
 - The Bazi open questions in `docs/decisions.md` still stand where Po has not answered them.
 
-## 6. Ideas for more arts (for Po to choose)
+## 6. Future plan
+
+- **Thai translation ภาษาไทย** (Po asked, 15 December 2026): the whole app in Thai, readings and plain-English mode included, with a language switch. Thai terms already used in the Thai art stay as they are.
+- **Chinese translation 中文** (Po asked, 15 December 2026): the whole app in Chinese, in a language switch beside Thai. Decide traditional or simplified characters first (the app uses traditional for Chinese arts today).
+- Both need every reading text moved into per-language text files first, so the rules and the words are kept apart. That is the biggest job, so it comes after the features in progress.
+
+## 6b. Ideas for more arts (for Po to choose)
 
 - **Zi Wei Dou Shu 紫微斗數**: the other great Chinese birth-chart system, with twelve palaces and over 100 stars. Pairs well with Bazi.
 - **Vedic astrology (Jyotish)**: Indian sidereal astrology with dashas and divisional charts; close to Thai astrology, so much of the maths is shared.
