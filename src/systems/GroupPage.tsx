@@ -41,16 +41,6 @@ function ArtView({ id, chart, name, personId }: { id: SystemId; chart: ChartResu
   }
 }
 
-const GUA_GENDER_KEY = 'bazi.flyingstars.gender.v1'
-function storedGuaGender(personId: string): 'male' | 'female' | null {
-  try {
-    const v = JSON.parse(globalThis.localStorage?.getItem(GUA_GENDER_KEY) ?? '{}')[personId]
-    return v === 'male' || v === 'female' ? v : null
-  } catch {
-    return null
-  }
-}
-
 const scrollTo = (id: string) => {
   // Wait a frame so a section that was just opened has its content.
   requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
@@ -80,7 +70,7 @@ export default function GroupPage({
   const birthName = entry.birth ?? name
   const { current, thai, y } = entry
   const together = useMemo(
-    () => readTogether(group.id, arts, chart, { today, personId, names: { birth: birthName, current, thai, y }, guaGender: storedGuaGender(personId) }),
+    () => readTogether(group.id, arts, chart, { today, personId, names: { birth: birthName, current, thai, y } }),
     [group.id, arts, chart, today, personId, birthName, current, thai, y],
   )
 

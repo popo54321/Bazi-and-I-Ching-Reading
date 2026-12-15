@@ -64,8 +64,6 @@ export interface TogetherOptions {
   personId?: string
   /** Numerology names for this person, as the numerology page keeps them. */
   names?: NameEntry
-  /** Male or female count for the Gua number when the birth details give neither. */
-  guaGender?: 'male' | 'female' | null
 }
 
 const list = (xs: string[]): string => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
@@ -117,15 +115,7 @@ class Context {
       const t = this.today
       return periodFor(c, lunarOf(t.getFullYear(), t.getMonth() + 1, t.getDate()).year)
     })
-  guaGender = (): 'male' | 'female' | null => {
-    const g = this.base.input.gender
-    return g === 'male' || g === 'female' ? g : (this.opts.guaGender ?? null)
-  }
-  kua = () =>
-    this.once('kua', () => {
-      const g = this.guaGender()
-      return g ? kuaProfile(solarYearMonth(this.base.utcMillis).year, g) : null
-    })
+  kua = () => this.once('kua', () => kuaProfile(solarYearMonth(this.base.utcMillis).year, this.base.input.gender === 'female' ? 'female' : 'male'))
   homes = () => this.once('homes', () => (this.opts.personId ? loadHomes(this.opts.personId) : []))
   nineStar = () => this.once('ns', () => nineStarChart(this.base))
   saju = () => this.once('saju', () => sajuChart(this.base))
@@ -189,11 +179,9 @@ function summaryOf(id: SystemId, x: Context): Omit<ArtSummary, 'id' | 'name' | '
       const k = x.kua()
       const homes = x.homes()
       const facts: Fact[] = []
-      if (k) {
-        facts.push({ label: '命卦 Gua number', value: `${k.kua}, ${KUA_TEXT[k.kua].trigram}, ${k.group} group` })
-        facts.push({ label: 'Good directions', value: mansionList(k, GOOD_MANSIONS) })
-        facts.push({ label: 'Directions to avoid', value: mansionList(k, BAD_MANSIONS) })
-      } else facts.push({ label: '命卦 Gua number', value: 'Pick the male or female count in the Feng shui section to see it.' })
+      facts.push({ label: '命卦 Gua number', value: `${k.kua}, ${KUA_TEXT[k.kua].trigram}, ${k.group} group` })
+      facts.push({ label: 'Good directions', value: mansionList(k, GOOD_MANSIONS) })
+      facts.push({ label: 'Directions to avoid', value: mansionList(k, BAD_MANSIONS) })
       for (const h of homes.slice(0, 2)) facts.push({ label: h.name, value: chartSummary(homeChart(h)) })
       if (!homes.length) facts.push({ label: 'Home', value: 'No home added yet. Add one in the Feng shui section for its Flying Star chart.' })
       return { headline: flyingStarsReading({ kua: k, homes, today: x.today }).headline, facts }
