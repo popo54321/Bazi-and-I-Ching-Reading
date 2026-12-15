@@ -194,3 +194,12 @@ Po asked for one page that exports a person's calendar so Claude can read the wh
 - **Fixed on the way**: the Thai calendar showed the Moon's นักษัตร one step late (suriyayatra numbers them from 1; `ThaiCalendar.tsx` read the list from 0), so 18 December 2026 said เรวตี where the Moon is in อุตตรภัททะ. The ฤกษ์ group was already right.
 - **Limits**: the Thai calendar always uses Thai time and the Korean one Korean time, whatever place is chosen; the Chinese solar-term times use the place's UTC offset at the start of each month, so a daylight-saving change inside a month shifts later times by an hour; Western planetary hours and Thai planet sign changes are not listed; Zi Wei has no day lines without a birth time.
 - **Tests**: `src/export/calendar/export.test.tsx` (every art section and seven day lines for Po over 15 to 21 December 2026, spot checks against the arts' own tests, ranges, the cap, options and the page rendered with `react-dom/server`).
+
+## Today 今日 (added 15 December 2026)
+
+The Today tab (`#today`, `src/today/`) reads the current day for the person marked "me" (or the active person; with nobody saved it gives a general reading), using the Good days scorers for every art with the purpose "Any important matter" by default.
+
+- `today.ts`: `nowIn(timeZone)` gives the date and minute at the chosen place (Bangkok or the birth place); `combinedSlots(arts)` lays every art's rated time slots over each other, rates each piece by (good − poor) ÷ arts with hours (good at a third or more, poor at minus a third or less) and joins neighbouring pieces of the same rating; `nextGood` finds the good stretch running now or next.
+- `TodayPage.tsx`: today's overall grade (the same `combine` rule as Good days), "Right now" from the combined bar, the next good stretch, each art's slot right now, and each art's own bar with a "now" line, grouped by culture. The clock refreshes every 30 seconds; the arts are recomputed only when the date changes. Choices (purpose, place, waking hours) are kept in `localStorage` key `bazi.today.v1`.
+- `SlotTimeline` takes an optional `now` (minutes after midnight) to draw the line and mark the current slot. `useGdPerson` (`src/calendar/gooddays/useGdPerson.ts`) is the person hook shared by Good days and Today.
+- Limits: numerology has no hours, so it counts for the day's grade but not the hour bar; Zi Wei needs a birth time.

@@ -4,18 +4,15 @@ import './gooddays/gooddays.css'
 import '../people/people.css'
 import { PURPOSES } from './goodDays'
 import { enActivity } from './almanac'
-import { activePerson, personLabel, usePeople } from '../people/people'
-import { chartFor } from '../people/personChart'
-import { useZiHourRule } from '../shared/settings'
 import { BANGKOK } from '../systems/vedic/panchang'
-import { gdPerson } from './gooddays/person'
 import { findDays, rankDays, type DayResult } from './gooddays/finder'
-import { ART_NAMES, ART_ORDER, type ArtDay, type ArtId, type Place } from './gooddays/types'
+import { ART_NAMES, ART_ORDER, type ArtDay, type ArtId } from './gooddays/types'
 import { PURPOSE_PALACE } from './gooddays/ziwei'
 import { usePageArt } from '../systems/pageTheme'
 import { GROUPS, groupOfArt, type GroupId } from '../systems/groups'
 import { GROUP_THEME } from '../systems/themes'
 import SlotTimeline from './gooddays/SlotTimeline'
+import { useGdPerson } from './gooddays/useGdPerson'
 
 const ART_KEY = 'bazi.goodDaysArt'
 const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
@@ -58,22 +55,6 @@ const ART_METHOD: Record<ArtId, string> = {
   flyingstars: 'Feng shui day choosing: the daily flying star, the day officer, the year and month breakers, and the directions held by 五黃 (Five Yellow), 二黑 (Two Black), 三煞 (Three Killings) and the breakers this year and month, which matter most when moving and building.',
   ziwei: 'Zi Wei Dou Shu: the palace the day falls in (流日) and the day stem’s 四化 (four transformations) against the palace that governs the purpose, then the double hour (流時) that lights that palace best. Needs a birth time.',
   vedic: 'Hindu muhurta: tithi (lunar day), a nakshatra suited to the activity, weekday, yoga and karana (avoiding Vishti, also called Bhadra), Tara Bala and Chandra Bala for your birth Moon, season bars on weddings and house-warming, and a time window clear of Rahu Kalam.',
-}
-
-function usePerson() {
-  const s = usePeople()
-  const [zi] = useZiHourRule()
-  return useMemo(() => {
-    const p = s.people.find((x) => x.id === s.meId) ?? activePerson(s)
-    if (!p) return null
-    const { chart } = chartFor(p.form, zi)
-    if (!chart) return null
-    const name = personLabel(p, s.people.indexOf(p))
-    const { latitude, longitude, timeZone, placeName } = chart.input
-    const birthPlace: Place | null = latitude != null && longitude != null ? { name: placeName || 'birth place', latitude, longitude, timeZone } : null
-    const birth = `${p.form.date}${chart.input.time ? ` ${p.form.time}` : ''}`
-    return { person: gdPerson(chart, name), name, isMe: p.id === s.meId, birthPlace, birth }
-  }, [s, zi])
 }
 
 function ArtBlock({ a, showName, waking }: { a: ArtDay; showName: boolean; waking: boolean }) {
@@ -191,7 +172,7 @@ function DayCard({ d, all, waking }: { d: DayResult; all: boolean; waking: boole
 }
 
 export default function GoodDaysView() {
-  const who = usePerson()
+  const who = useGdPerson()
   const [art, setArtState] = useState<Choice>(loadArt)
   const chosenGroup = art.startsWith('group:') ? (art.slice(6) as GroupId) : null
   usePageArt(art === 'all' ? null : chosenGroup ? GROUP_THEME[chosenGroup] : (art as ArtId))

@@ -38,3 +38,8 @@
 .gd-slot-rate.fair { color: var(--muted); }
 .gd-slot-rate.poor { color: var(--fire); }
 @media (max-width: 520px) { .gd-slot-list li { grid-template-columns: 5.8rem 2.6rem minmax(0, 1fr); } }
+
+/* The "now" line on a day bar (Today page) and the slot it falls in. */
+.gd-now { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: var(--heading); box-shadow: 0 0 0 1px var(--card); }
+.gd-slot-list li.now { background: color-mix(in srgb, var(--gold) 18%, transparent); border-radius: 0.25rem; opacity: 1; }
+.gd-now-tag { color: var(--accent); }

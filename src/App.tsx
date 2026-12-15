@@ -17,7 +17,7 @@ import { useSyncMe } from './people/useSyncMe'
 // and stays hidden. `note` and `icon` are for the links on the atlas page.
 const ALL_TABS = [
   { id: 'home', label: 'Atlas', icon: '🧭', note: 'The map of every tradition', ready: true },
-  { id: 'today', label: 'Today', icon: '☀️', note: 'Good and poor times right now, across every art', ready: false },
+  { id: 'today', label: 'Today', icon: '☀️', note: 'Good and poor times right now, across every art', ready: true },
   { id: 'people', label: 'Birth details', icon: '✍️', note: 'Enter and save the people you read for', ready: true },
   { id: 'read', label: 'Readings', icon: '📜', note: 'Your chart in each tradition, in plain English', ready: true },
   { id: 'year', label: 'Year ahead', icon: '🗓️', note: 'The next twelve months, art by art', ready: false },
