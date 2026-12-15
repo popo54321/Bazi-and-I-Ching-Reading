@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { _resetPeopleCache, addPerson, exportPeople, getPeople, importPeople, removePerson, setMe, updatePerson } from './people'
+import { _resetPeopleCache, addPerson, exportPeople, getPeople, importPeople, removePerson, setLocked, setMe, updatePerson } from './people'
 import { _resetMyChartCache, getMyChart } from '../shared/myChart'
 import { timeNotes } from './personChart'
 import { DEFAULT_FORM } from '../chart/formState'
@@ -86,5 +86,24 @@ describe('time notes', () => {
   it('flags a birth where sun time changes the hour', () => {
     const n = timeNotes({ ...DEFAULT_FORM, date: '1994-04-15', time: '11:05' }, 'next-day')
     expect(n.solar).toMatch(/This changes the chart/)
+  })
+})
+
+describe('locked people', () => {
+  it('cannot be edited, removed or overwritten by a file until unlocked', () => {
+    const id = addPerson({ ...DEFAULT_FORM, name: 'Po', date: '1994-04-15' })
+    setLocked(id, true)
+    updatePerson(id, { ...DEFAULT_FORM, name: 'Changed', date: '2000-01-01' })
+    expect(getPeople().people.find((p) => p.id === id)!.form.name).toBe('Po')
+    removePerson(id)
+    expect(getPeople().people.some((p) => p.id === id)).toBe(true)
+    const file = JSON.parse(exportPeople())
+    expect(file.people.find((p: { id: string }) => p.id === id).locked).toBe(true)
+    file.people.find((p: { id: string }) => p.id === id).form.name = 'From file'
+    importPeople(JSON.stringify(file))
+    expect(getPeople().people.find((p) => p.id === id)!.form.name).toBe('Po')
+    setLocked(id, false)
+    updatePerson(id, { ...DEFAULT_FORM, name: 'Po Changed', date: '1994-04-15' })
+    expect(getPeople().people.find((p) => p.id === id)!.form.name).toBe('Po Changed')
   })
 })

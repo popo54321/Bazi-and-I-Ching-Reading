@@ -8,9 +8,11 @@ interface Props {
   onChange: (f: FormState) => void
   /** What the sun-time and 23:00 choices do to this particular birth. */
   timeNotes?: { solar?: string; zi?: string }
+  /** Show the details read-only (a locked person). */
+  locked?: boolean
 }
 
-export default function ChartForm({ value: f, onChange, timeNotes }: Props) {
+export default function ChartForm({ value: f, onChange, timeNotes, locked = false }: Props) {
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => onChange({ ...f, [k]: v })
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<Place[]>([])
@@ -35,7 +37,8 @@ export default function ChartForm({ value: f, onChange, timeNotes }: Props) {
   const manual = f.place === null
 
   return (
-    <form className="card chart-form" onSubmit={(e) => e.preventDefault()}>
+    <form className={`card chart-form${locked ? ' locked' : ''}`} onSubmit={(e) => e.preventDefault()}>
+      <fieldset className="lock-fieldset" disabled={locked}>
       <div className="row">
         <label>
           Name <span className="muted small">(optional)</span>
@@ -170,6 +173,7 @@ export default function ChartForm({ value: f, onChange, timeNotes }: Props) {
           </div>
         </fieldset>
       </div>
+      </fieldset>
     </form>
   )
 }
