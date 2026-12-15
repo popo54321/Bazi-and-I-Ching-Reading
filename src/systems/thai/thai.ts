@@ -1,5 +1,7 @@
 import * as S from 'suriyayatra'
 import type { ChartResult } from '../../chart/engine/chart'
+import { artTimeOf, type ThaiDayStart } from '../../chart/engine/artTime'
+import { zoneOffsetMinutes } from '../../chart/engine/time'
 
 export type Body = S.Body
 export type DayPlanet = S.DayPlanet
@@ -61,6 +63,8 @@ export interface ThaiChart {
   aspects?: S.ChartAspect[]
   tanusesh?: DayPlanet
   weekday: S.BirthWeekday
+  /** When the birth day was taken to start, on the birth clock (minutes after midnight). */
+  dayStart: { rule: ThaiDayStart; minute: number; note?: string }
   taksa: Record<S.TaksaPlace, DayPlanet>
   lunar: ReturnType<typeof S.toThaiLunar>
   animal: string
@@ -93,6 +97,23 @@ export function lunarEn(l: { day: number; phase: string; month: number; secondEi
 
 const addDays = (d: YMD, n: number): YMD => S.fromJdn(S.toJdn(d) + n)
 
+/**
+ * When the Thai birth day starts, on the birth clock: 06:00 by the textbook (ตำราพื้นฐาน),
+ * sunrise at the birth place, or midnight as the calendar counts it (Birth details).
+ */
+export function thaiDayStart(base: ChartResult): ThaiChart['dayStart'] {
+  const rule = artTimeOf(base.input).thaiDayStart
+  if (rule === 'midnight') return { rule, minute: 0 }
+  if (rule === 'sunrise') {
+    const { latitude, longitude, timeZone } = base.input
+    const sr = latitude != null && longitude != null ? S.sunriseMinute(base.input.date, latitude, longitude) : null
+    // suriyayatra gives sunrise on its UTC+06:42 clock; move it to the birth place's clock.
+    if (sr != null) return { rule, minute: Math.round(sr + zoneOffsetMinutes(timeZone, base.utcMillis) - 402) }
+    return { rule, minute: 360, note: 'Sunrise needs the birth place, so 06:00 was used.' }
+  }
+  return { rule, minute: 360 }
+}
+
 export function thaiChart(base: ChartResult, today: Date = new Date()): ThaiChart {
   const { input } = base
   const timeKnown = !!input.time
@@ -100,7 +121,8 @@ export function thaiChart(base: ChartResult, today: Date = new Date()): ThaiChar
   // Planets follow the real moment of birth, read on the Thai clock. With no time, use noon local.
   const t = thaiDateOf(base.utcMillis)
   const at = S.fromThaiTime({ year: t.year, month: t.month, day: t.day }, t.hour, t.minute)
-  const weekday = timeKnown ? S.birthWeekday(local, input.time!.hour, input.time!.minute) : S.birthWeekday(local, 12, 0)
+  const dayStart = thaiDayStart(base)
+  const weekday = timeKnown ? S.birthWeekday(local, input.time!.hour, input.time!.minute, dayStart.minute) : S.birthWeekday(local, 12, 0)
 
   let natal: S.NatalChart | undefined
   let lagnaFrom: ThaiChart['lagnaFrom']
@@ -188,6 +210,7 @@ export function thaiChart(base: ChartResult, today: Date = new Date()): ThaiChar
     aspects: natal ? S.chartAspects(natal) : undefined,
     tanusesh: natal ? S.tanusesh(natal) : undefined,
     weekday,
+    dayStart,
     taksa: S.taksa(birthPlanet),
     lunar,
     animal: S.yearAnimal(local).th,

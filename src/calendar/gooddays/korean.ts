@@ -73,9 +73,9 @@ export function koreanDay(ctx: DayCtx): ArtDay {
   // 충 with the person.
   const p = ctx.person
   if (p) {
-    if (clash(d.ilJin.branch, p.dayBranch)) {
-      if (pid === 'funeral' || pid === 'prayer') t.bad(1, `The day ${d.ilJin.stem}${d.ilJin.branch} clashes (충) with your day branch ${p.dayBranch}.`)
-      else t.block(`The day ${d.ilJin.stem}${d.ilJin.branch} clashes (충) with your day branch ${p.dayBranch}: avoid big personal decisions, signing or moving.`)
+    if (clash(d.ilJin.branch, p.sajuDayBranch)) {
+      if (pid === 'funeral' || pid === 'prayer') t.bad(1, `The day ${d.ilJin.stem}${d.ilJin.branch} clashes (충) with your day branch ${p.sajuDayBranch}.`)
+      else t.block(`The day ${d.ilJin.stem}${d.ilJin.branch} clashes (충) with your day branch ${p.sajuDayBranch}: avoid big personal decisions, signing or moving.`)
     }
     if (clash(d.ilJin.branch, p.yearBranch)) t.bad(2, `The day branch ${d.ilJin.branch} clashes (충) with your year branch ${p.yearBranch} (your animal).`)
     const sy = solarYearMonth(Date.UTC(ctx.date.year, ctx.date.month - 1, ctx.date.day, 3))
@@ -165,8 +165,8 @@ function koreanSlots(ctx: DayCtx, stem: Stem, branch: Branch, shift: number): Ti
       notes.push(`clashes the day ${branch} (일파)`)
     }
     if (p) {
-      if (clash(h.branch, p.dayBranch)) {
-        notes.push(`clashes (충) your day branch ${p.dayBranch}`)
+      if (clash(h.branch, p.sajuDayBranch)) {
+        notes.push(`clashes (충) your day branch ${p.sajuDayBranch}`)
         if (pid === 'funeral' || pid === 'prayer') score -= 1
         else poor = true
       }

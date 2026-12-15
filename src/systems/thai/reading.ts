@@ -19,6 +19,10 @@ import {
 import { PLAIN_AREA, PLAIN_BODY, PLAIN_DAY, PLAIN_HOUSE, PLAIN_MAHA, PLAIN_REUK, andList, fromSemi } from './plainTexts'
 import { ASPECT_TEXT, DIGNITY_TEXT, DIRECTION_EN, HOUSE_TEXT, LETTERS, MAHA_TEXT, PAIR_TEXT, PLANET_TEXT, REUK_TEXT, SIGN_TEXT, TAKSA_TEXT, WEEKDAY_TEXT } from './texts'
 
+/** When the birth day starts, in words: the textbook 06:00 or the sunrise time used. */
+const startWords = (c: ThaiChart) =>
+  c.dayStart.rule === 'sunrise' ? `sunrise (${String(Math.floor(c.dayStart.minute / 60)).padStart(2, '0')}:${String(c.dayStart.minute % 60).padStart(2, '0')} that day)` : '06:00'
+
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 export const fmtDate = (d: YMD) => `${d.day} ${MONTHS[d.month - 1]} ${d.year}`
 const ordinal = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`
@@ -61,7 +65,7 @@ export function thaiReading(c: ThaiChart): Reading {
   const core: string[] = [
     `You were born on a ${wd.day} (${c.weekday.dayTh}), on the ${lunarEn(c.lunar)} of the Thai calendar (${c.lunar.label}), in the year of the ${c.animalEn} (ปี${c.animal}), Buddhist Era ${c.be}. ${wd.profile} Strengths: ${wd.strengths}. Cautions: ${wd.cautions}.`,
   ]
-  if (c.weekday.previousDay) core.push('You were born before 06:00, so by Thai custom your birth day is the day before the calendar date.')
+  if (c.weekday.previousDay) core.push(`You were born before ${startWords(c)}, so by Thai custom your birth day is the day before the calendar date.`)
   if (lagnaSign != null) {
     core.push(
       `Your rising sign (ลัคนา) is ${SIGN_EN[lagnaSign]} (${S.SIGN_TH[lagnaSign]}), ${SIGN_TEXT[lagnaSign].element === 'earth' || SIGN_TEXT[lagnaSign].element === 'air' ? 'an' : 'a'} ${SIGN_TEXT[lagnaSign].element} sign of the ${SIGN_TEXT[lagnaSign].quality} kind. ${SIGN_TEXT[lagnaSign].lagna}`,
@@ -73,7 +77,7 @@ export function thaiReading(c: ThaiChart): Reading {
   const pd = PLAIN_DAY[c.weekday.planet]
   const corePlain = [
     `You were born on a ${pd.name}. Thai tradition sees ${pd.name} people as ${pd.traits}.`,
-    `${c.weekday.previousDay ? 'You were born before 6 in the morning, so by Thai custom your birth day counts as the day before. ' : ''}Your strengths are ${fromSemi(wd.strengths)}. Watch out for ${fromSemi(wd.cautions)}.`,
+    `${c.weekday.previousDay ? `You were born before ${startWords(c)}, so by Thai custom your birth day counts as the day before. ` : ''}Your strengths are ${fromSemi(wd.strengths)}. Watch out for ${fromSemi(wd.cautions)}.`,
     lagnaSign != null
       ? `How you come across to others: ${SIGN_TEXT[lagnaSign].lagna.charAt(0).toLowerCase()}${SIGN_TEXT[lagnaSign].lagna.slice(1)}`
       : `Add your birth ${c.timeKnown ? 'place' : 'time'} to see how you come across to others.`,

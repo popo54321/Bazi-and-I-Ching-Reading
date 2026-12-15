@@ -2,12 +2,21 @@ import { useEffect, useRef, useState } from 'react'
 import type { Gender, ZiHourRule } from './engine/chart'
 import { BUILT_IN_PLACES, searchPlaces, type Place } from './engine/places'
 import type { FormState } from './formState'
+import { artTimeOf, type ArtTime } from './engine/artTime'
+
+export interface TimeNotes {
+  solar?: string
+  zi?: string
+  saju?: string
+  ziwei?: string
+  thai?: string
+}
 
 interface Props {
   value: FormState
   onChange: (f: FormState) => void
-  /** What the sun-time and 23:00 choices do to this particular birth. */
-  timeNotes?: { solar?: string; zi?: string }
+  /** What the time choices do to this particular birth. */
+  timeNotes?: TimeNotes
   /** Show the details read-only (a locked person). */
   locked?: boolean
 }
@@ -148,8 +157,8 @@ export default function ChartForm({ value: f, onChange, timeNotes, locked = fals
               </p>
               <p>
                 It only matters when the birth time is close to the start of a two-hour period (an odd hour such as 09:00 or 11:00). The line below
-                tells you whether it changes anything for this birth. Thai, Western and Nine Star Ki readings always use the real sky, so this box only
-                affects Bazi.
+                tells you whether it changes anything for this birth. Korean Saju and Zi Wei follow this box unless you set them below. Thai,
+                Western, Hindu and Nine Star Ki readings use the real sky, so it does not touch them.
               </p>
             </details>
             {timeNotes?.solar && <div className="time-note small">{timeNotes.solar}</div>}
@@ -166,14 +175,86 @@ export default function ChartForm({ value: f, onChange, timeNotes, locked = fals
               <summary>Why is there a choice?</summary>
               <p>
                 The Chinese day starts with the 子 (Rat) hour, which runs from 23:00 to 01:00. The classical rule therefore starts the new day at
-                23:00. Some modern schools keep the calendar day until midnight. This is shared with the calendar.
+                23:00. Some modern schools keep the calendar day until midnight. This is shared with the calendar, and Korean Saju and Zi Wei
+                follow it unless you set them below.
               </p>
             </details>
             {timeNotes?.zi && <div className="time-note small">{timeNotes.zi}</div>}
           </div>
+          <ArtTimeChoices value={artTimeOf(f)} onChange={(k, v) => set('artTime', { ...f.artTime, [k]: v })} notes={timeNotes} />
         </fieldset>
       </div>
       </fieldset>
     </form>
+  )
+}
+
+/** Korean Saju, Zi Wei and Thai each have their own way of counting the birth time. */
+function ArtTimeChoices({ value: t, onChange, notes }: { value: ArtTime; onChange: <K extends keyof ArtTime>(k: K, v: ArtTime[K]) => void; notes?: TimeNotes }) {
+  const sameAs = (art: 'saju' | 'ziwei', label: string, explain: string) => (
+    <div className="option-block">
+      <b>{label}</b>
+      <div className="art-time-row small">
+        <label>
+          Sun time
+          <select value={t[`${art}Solar`]} onChange={(e) => onChange(`${art}Solar`, e.target.value as ArtTime['sajuSolar'])}>
+            <option value="bazi">same as Bazi</option>
+            <option value="on">use sun time</option>
+            <option value="off">use clock time</option>
+          </select>
+        </label>
+        <label>
+          23:00 to midnight
+          <select value={t[`${art}Zi`]} onChange={(e) => onChange(`${art}Zi`, e.target.value as ArtTime['sajuZi'])}>
+            <option value="bazi">same as Bazi</option>
+            <option value="next-day">the next day</option>
+            <option value="same-day">the same day</option>
+          </select>
+        </label>
+      </div>
+      <details className="explain small">
+        <summary>Why might this differ from Bazi?</summary>
+        <p>{explain}</p>
+      </details>
+      {notes?.[art] && <div className="time-note small">{notes[art]}</div>}
+    </div>
+  )
+  return (
+    <fieldset className="art-time">
+      <legend>Each art’s own way</legend>
+      {sameAs(
+        'saju',
+        'Korean Saju 사주',
+        'Most Korean 만세력 apps use sun time: Korea’s clocks follow 135°E while Seoul lies near 127°E, so the hours start about 30 minutes late (23:30, 01:30 and so on). Korean schools also split on 야자시 (night 子 hour): some keep a birth between 23:00 and midnight on the same day, others move it to the next.',
+      )}
+      {sameAs(
+        'ziwei',
+        'Zi Wei 紫微斗數',
+        'Zi Wei uses only the lunar date and the two-hour period of birth. Some Zi Wei teachers read clock time where Bazi masters use sun time, and books disagree on whether a birth after 23:00 belongs to the next lunar day (早子 and 晚子).',
+      )}
+      <div className="option-block">
+        <label className="small">
+          <b>Thai ไทย:</b> the birth day starts at
+          <select value={t.thaiDayStart} onChange={(e) => onChange('thaiDayStart', e.target.value as ArtTime['thaiDayStart'])}>
+            <option value="six">06:00 (the textbook rule)</option>
+            <option value="sunrise">sunrise at the birth place</option>
+            <option value="midnight">midnight (the calendar date)</option>
+          </select>
+        </label>
+        <details className="explain small">
+          <summary>Why does this matter?</summary>
+          <p>
+            Thai astrology reads your birth day for วันเกิด and ทักษา. The textbook starts the day at 06:00, so a birth at 03:00 on a Friday counts as
+            Thursday. Some astrologers start it at the real sunrise, and many apps simply use the calendar date. Wednesday after 18:00 is ราหู
+            under every rule.
+          </p>
+        </details>
+        {notes?.thai && <div className="time-note small">{notes.thai}</div>}
+      </div>
+      <p className="small muted">
+        Nothing to choose for the others: Western, Hindu and Nine Star Ki read the exact moment of birth, the Hindu day already starts at sunrise
+        as the tradition sets it, and feng shui and numerology use only the date.
+      </p>
+    </fieldset>
   )
 }

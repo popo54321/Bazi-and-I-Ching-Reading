@@ -1,4 +1,8 @@
 import { computeChart, type ChartInput, type ChartResult } from '../chart/engine/chart'
+import { chartForArt, type ThaiDayStart } from '../chart/engine/artTime'
+import type { TimeNotes } from '../chart/ChartForm'
+import { birthWeekday } from 'suriyayatra'
+import { thaiDayStart } from '../systems/thai/thai'
 import { formToInput, type FormState } from '../chart/formState'
 import { BRANCH_INFO } from '../shared/ganzhi'
 import type { ZiHourRule } from '../shared/settings'
@@ -28,9 +32,9 @@ const pillarText = (c: ChartResult, k: 'day' | 'hour') => {
 }
 
 /** Plain-English notes on whether sun time and the 23:00 rule change this birth's chart. */
-export function timeNotes(form: FormState, ziHourRule: ZiHourRule): { solar?: string; zi?: string } {
+export function timeNotes(form: FormState, ziHourRule: ZiHourRule): TimeNotes {
   if (form.timeUnknown) return { solar: 'Birth time unknown, so this setting has no effect.' }
-  const out: { solar?: string; zi?: string } = {}
+  const out: TimeNotes = {}
   try {
     const clock = computeChart(personInput({ ...form, useTrueSolarTime: false }, ziHourRule))
     const sun = computeChart(personInput({ ...form, useTrueSolarTime: true }, ziHourRule))
@@ -55,10 +59,35 @@ export function timeNotes(form: FormState, ziHourRule: ZiHourRule): { solar?: st
     } else {
       out.zi = 'This birth is not between 23:00 and midnight, so this choice does not affect it.'
     }
+    const bazi = form.useTrueSolarTime ? sun : clock
+    for (const [art, name] of [['saju', 'Korean Saju'], ['ziwei', 'Zi Wei']] as const) {
+      const own = chartForArt(bazi, art)
+      if (own === bazi) continue
+      const same = pillarText(own, 'day') === pillarText(bazi, 'day') && pillarText(own, 'hour') === pillarText(bazi, 'hour')
+      out[art] = same
+        ? `For this birth ${name}'s own choices give the same day and hour as Bazi.`
+        : `${name} counts this birth as the ${pillarText(own, 'day')} day and ${pillarText(own, 'hour')} hour; Bazi gives the ${pillarText(bazi, 'day')} day and ${pillarText(bazi, 'hour')} hour.`
+    }
+    out.thai = thaiNote(bazi)
   } catch {
     /* form not complete yet */
   }
   return out
+}
+
+const THAI_RULE: Record<ThaiDayStart, string> = { six: '06:00', sunrise: 'sunrise', midnight: 'midnight' }
+
+/** The Thai birth day under each rule, so the choice can be seen to matter or not. */
+function thaiNote(c: ChartResult): string | undefined {
+  const t = c.input.time
+  if (!t) return undefined
+  const day = (rule: ThaiDayStart) => {
+    const start = thaiDayStart({ ...c, input: { ...c.input, artTime: { ...c.input.artTime, thaiDayStart: rule } } })
+    return birthWeekday(c.input.date, t.hour, t.minute, start.minute).dayTh
+  }
+  const rules = (['six', 'sunrise', 'midnight'] as const).map((r) => ({ r, d: day(r) }))
+  if (rules.every((x) => x.d === rules[0].d)) return `Every rule gives the same Thai birth day for this birth: วัน${rules[0].d}.`
+  return `For this birth: ${rules.map((x) => `วัน${x.d} by ${THAI_RULE[x.r]}`).join(', ')}.`
 }
 
 import type { MyChart } from '../shared/myChart'

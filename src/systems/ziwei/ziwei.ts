@@ -3,6 +3,7 @@
 import { Lunar, Solar } from 'lunar-typescript'
 import type { ChartResult } from '../../chart/engine/chart'
 import { naYinOf } from '../../chart/engine/chart'
+import { chartForArt } from '../../chart/engine/artTime'
 import { BRANCHES, STEMS, type Branch, type Stem } from '../../shared/ganzhi'
 
 export type MainStar = '紫微' | '天機' | '太陽' | '武曲' | '天同' | '廉貞' | '天府' | '太陰' | '貪狼' | '巨門' | '天相' | '天梁' | '七殺' | '破軍'
@@ -361,8 +362,10 @@ export function lunarOf(y: number, m: number, d: number): LunarDate {
 export const lunarText = (l: LunarDate) => `${l.yearStem}${l.yearBranch} year, ${l.isLeap ? 'leap ' : ''}month ${l.month}, day ${l.day}`
 
 /** Builds the chart from the app's birth chart. Null when the birth time is unknown. */
-export function ziweiChart(chart: ChartResult): ZiweiChart | null {
-  if (!chart.input.time) return null
+export function ziweiChart(bazi: ChartResult): ZiweiChart | null {
+  if (!bazi.input.time) return null
+  // Zi Wei can count sun time and the 23:00 hour differently from Bazi (Birth details).
+  const chart = chartForArt(bazi, 'ziwei')
   const u = chart.usedLocalTime
   // The hour from 23:00 is 子; with the next-day rule it also moves the date on (as for the Bazi day pillar).
   let date = { year: u.year, month: u.month, day: u.day }
@@ -381,7 +384,7 @@ export function ziweiChart(chart: ChartResult): ZiweiChart | null {
     gender: chart.input.gender,
     lunarYear: l.year,
   })
-  const t = chart.input.time
+  const t = bazi.input.time
   c.birth = {
     solar: `${chart.input.date.year}-${pad(chart.input.date.month)}-${pad(chart.input.date.day)}`,
     clock: `${pad(t.hour)}:${pad(t.minute)}${chart.solarCorrectionMinutes ? ` (sun time ${pad(u.hour)}:${pad(u.minute)})` : ''}`,
