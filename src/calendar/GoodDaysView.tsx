@@ -247,26 +247,26 @@ export default function GoodDaysView() {
         </button>
       </div>
       <div className="gd-cultures">
-        {GD_GROUPS.map((g) => (
+        {GD_GROUPS.filter((g) => g.gdArts.length > 1).map((g) => (
           <div key={g.id} className={`gd-culture-row${chosenGroup === g.id || g.gdArts.includes(art as ArtId) ? ' active' : ''}`}>
-            {g.gdArts.length > 1 ? (
-              <>
-                <button className={`person-chip${art === `group:${g.id}` ? ' active' : ''}`} onClick={() => setArt(`group:${g.id}`)}>
-                  {g.name} <span className="small">{g.native}</span> · all {g.gdArts.length}
-                </button>
-                {g.gdArts.map((a) => (
-                  <button key={a} className={`person-chip sub${art === a ? ' active' : ''}`} onClick={() => setArt(a)}>
-                    {IN_GROUP[a] ?? ART_NAMES[a].name} <span className="small">{ART_NAMES[a].native}</span>
-                  </button>
-                ))}
-              </>
-            ) : (
-              <button className={`person-chip${art === g.gdArts[0] ? ' active' : ''}`} onClick={() => setArt(g.gdArts[0])}>
-                {g.name} <span className="small">{g.native}</span>
+            <button className={`person-chip${art === `group:${g.id}` ? ' active' : ''}`} onClick={() => setArt(`group:${g.id}`)}>
+              {g.name}
+              {g.native !== g.name && <span className="small"> {g.native}</span>} · all {g.gdArts.length}
+            </button>
+            {g.gdArts.map((a) => (
+              <button key={a} className={`person-chip sub${art === a ? ' active' : ''}`} onClick={() => setArt(a)}>
+                {IN_GROUP[a] ?? ART_NAMES[a].name} <span className="small">{ART_NAMES[a].native}</span>
               </button>
-            )}
+            ))}
           </div>
         ))}
+        <div className="gd-culture-row">
+          {GD_GROUPS.filter((g) => g.gdArts.length === 1).map((g) => (
+            <button key={g.id} className={`person-chip${art === g.gdArts[0] ? ' active' : ''}`} onClick={() => setArt(g.gdArts[0])}>
+              {g.name} <span className="small">{g.native}</span>
+            </button>
+          ))}
+        </div>
       </div>
       <p className="small muted">
         {art === 'all'
