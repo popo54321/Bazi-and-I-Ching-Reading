@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-export type SystemId = 'bazi' | 'thai' | 'western' | 'ninestar' | 'saju' | 'numerology'
+export type SystemId = 'bazi' | 'thai' | 'western' | 'ninestar' | 'saju' | 'numerology' | 'flyingstars'
 
 export interface SystemInfo {
   id: SystemId
@@ -135,6 +135,26 @@ export const SYSTEMS: SystemInfo[] = [
       'Says little about the outer events of life compared with astrology',
     ],
     needs: 'Date of birth and the full name at birth. A Thai-script name is optional.',
+  },
+  {
+    id: 'flyingstars',
+    name: 'Feng shui Flying Stars',
+    native: '玄空飛星 · Xuan Kong',
+    ready: true,
+    origin: 'China. Grew from the Lo Shu square and the Yellow River map; Jiang Dahong wrote down Xuan Kong in the 17th century, and Shen Zhurong\'s school (沈氏玄空, about 1900) gave the method most teachers use today. The Eight Mansions school (八宅) that gives your Gua number is older and simpler, and the two are often used together.',
+    how: 'Each twenty-year period has its own ruling star. The way a home faces and the period it was built or moved into fix three stars in each of nine sectors: one for the period, one for people and health, one for money. Each year and month new stars visit the sectors. Your birth year also gives a Gua number with four good and four bad directions.',
+    goodAt: [
+      'Which room suits sleep, work or the front door, and which to keep quiet',
+      'Seeing how each year and month changes a home, and where not to renovate',
+      'Simple personal directions for your desk and bed from your Gua number',
+      'Choosing days to move, renovate or start work with the Tong Shu almanac',
+    ],
+    limits: [
+      'Needs an accurate compass reading of the facing and the right period',
+      'Schools differ on replacement charts, the Gua 5 rule and how to judge flats',
+      'Says nothing about the land outside unless you look at it yourself',
+    ],
+    needs: 'Date of birth and sex for the Gua number; for a home, its facing in compass degrees and the year it was built or moved into.',
   },
 ]
 

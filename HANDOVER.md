@@ -96,3 +96,16 @@ Paste or attach this file into a Claude chat or Claude Code session and say what
 - Verified in `numerology.test.ts`: Decoz's Life Path examples (12 Aug 1990 → 3; 22 Nov 1983 → 11 + 22 + 3 = 36/9; 15 Oct 1998 → 16/7), his pinnacle example (15 May 1949 → 11, 11, 22, 1), his Tom Cruise workshop example (Thomas Cruise Mapother: 22 + 3 + 6 = 31/4, Balance 9, no Karmic Lessons, Hidden Passion 1, transits A I H at 20 with Essence 18/9, karmic 19 at 22 and 23), Thai name examples from sinsae.com (ปิยปราชญ์ 36 + วัจนะประสิทธิ์ 64 = 100) and boonbaramee.com (มิลิน 24 + ถิ่นไทใจดี 41 = 65), plate examples from sinsae.com, and a phone example from muutelu.com.
 - Thai letter table: agreed by sinsae.com, s-momclub.com and programcalculator.com. ไม้ตรี is missing from those; 7 is used. ฅ, ฦ, ๅ, ๆ have no agreed value and are listed as not counted. Thai total meanings follow Sanook Horoscope's 1 to 100 list (other teachers grade some totals differently); phone pairs follow simdeedonjai.com, checked against muutelu.com.
 - Known limits: Thai names must be romanised for the Pythagorean numbers (the user chooses the spelling). Calendar "test" days (red) are this app's own simple rule: Personal Day equal to the current Challenge number. Rational Thought and Planes of Expression are not shown.
+## Feng shui Flying Stars 玄空飛星 (added December 2026)
+
+Code: `src/systems/flyingstars/`. `flyingstars.ts` has the 24 mountains, the natal chart (下卦 and 替卦), formations, yearly and monthly overlays, 太歲 / 歲破 / 三煞, and the Ming Gua with the Eight Mansions directions. `home.ts` reads each sector and stores homes in localStorage (`bazi.flyingstars.homes.v1`, keyed by person id; several homes per person). `calendarDays.ts` builds the calendar from the daily star (reused from `ninestar.ts`) and the Bazi almanac's 建除 officer and 宜忌 lists. The year, month and day star code is imported from `src/systems/ninestar/ninestar.ts` unchanged.
+
+Verified (see `flyingstars.test.ts`):
+- All 24 Period 9 normal charts match Wikibooks "Flying Star Feng Shui/Period 9"; Period 8 壬山丙向 matches the Skillon calculator; Period 9 has no 旺山旺向 (Master Sean Chan); the Period 8 旺山旺向, 上山下水, 三般卦 and 合十 charts match the classic lists.
+- Replacement charts match 陳益峰's worked examples (163.com), fengshuied.com's substitute-star example and aqioo.com's Period 7 example. The replacement verse table is checked mountain by mountain.
+- Gua numbers agree with the Bazi `mingGua` for every year from 1920 to 2039; the eight directions follow the 大遊年歌.
+- Po: Gua 6 乾, West group; 生氣 west, 天醫 north-east, 延年 south-west, 伏位 north-west; 絕命 south.
+
+School choices: Shen school (沈氏玄空). Five borrows the period's palace for its flight. 替卦 is used when the facing is more than 4.5° from the middle of its mountain (any 兼, inside or across a palace); the replacement star flies by the original mountain's yin or yang; five is never replaced. Within 1.5° of a mountain line the chart is flagged 空亡 (大 between palaces, 小 inside one). The Gua 5 rule is male 2, female 8. A star is 當旺 in its period, 生氣 for the next two, 退氣 for the one before.
+
+Known limits: no hourly stars; no 城門訣, 七星打劫 or 收山出煞; the outside landforms (mountain and water) are only mentioned in words; the calendar's move / build / start verdicts come from the almanac's 宜忌 and the officer, not a full 擇日 system against the home's chart.
