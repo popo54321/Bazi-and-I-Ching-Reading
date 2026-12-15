@@ -18,6 +18,10 @@ import {
   toMarkdown,
 } from './index.ts';
 import { browserUtcOffset, useZiHourRule, type ZiHourRule } from '../shared/settings';
+import { analyseMyChart, myChartText, useMyChart } from '../shared/myChart';
+import { assessPillar, type Verdict } from '../shared/flow';
+import type { SimplePillar, StrengthResult } from '../shared/analysis';
+import { almanacFor, enActivity } from './almanac';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -61,12 +65,15 @@ function download(name: string, text: string, type: string) {
 
 const el = (s: Stem) => `el-${stemElement(s).toLowerCase()}`;
 
-function DayCell({ d, chart, selected, onSelect }: { d: CalendarDay; chart?: NatalChart; selected: boolean; onSelect: () => void }) {
+type Personal = { pillars: SimplePillar[]; strength: StrengthResult };
+
+function DayCell({ d, chart, personal, selected, onSelect }: { d: CalendarDay; chart?: NatalChart; personal?: Personal; selected: boolean; onSelect: () => void }) {
   const i = chart ? interact(d.day, chart) : undefined;
+  const v: Verdict | undefined = personal ? assessPillar(d.day.stem, d.day.branch, personal.pillars, personal.strength).verdict : undefined;
   const tension = i?.relations.some((r) => r.tone === 'tension');
   const harmony = i?.relations.some((r) => r.tone === 'harmony');
   return (
-    <button className={`day ${selected ? 'selected' : ''}`} onClick={onSelect}>
+    <button className={`day ${selected ? 'selected' : ''} ${v ? `v-${v}` : ''}`} onClick={onSelect} title={v ? `For you: ${v}` : undefined}>
       <span className="date">{Number(d.date.slice(8))}</span>
       <span className="lunar">{d.lunar.day === '初一' ? `${d.lunar.leap ? '闰' : ''}${d.lunar.month}月` : d.lunar.day}</span>
       <span className={`pillar ${el(d.day.stem)}`}>{pillarText(d.day)}</span>
@@ -84,8 +91,11 @@ function DayCell({ d, chart, selected, onSelect }: { d: CalendarDay; chart?: Nat
   );
 }
 
-function DayDetail({ d, chart, rule }: { d: CalendarDay; chart?: NatalChart; rule: ZiHourRule }) {
+function DayDetail({ d, chart, personal, rule }: { d: CalendarDay; chart?: NatalChart; personal?: Personal; rule: ZiHourRule }) {
   const i = chart ? interact(d.day, chart) : undefined;
+  const [y, m, dd] = d.date.split('-').map(Number);
+  const a = almanacFor(y, m, dd);
+  const f = personal ? assessPillar(d.day.stem, d.day.branch, personal.pillars, personal.strength) : undefined;
   return (
     <section className="detail">
       <h3>
@@ -100,6 +110,22 @@ function DayDetail({ d, chart, rule }: { d: CalendarDay; chart?: NatalChart; rul
       <p>
         Lunar {d.lunar.leap ? '闰' : ''}{d.lunar.month}月{d.lunar.day} · Officer {d.officer} · Clashes {d.clash} · Na Yin {d.naYin}
       </p>
+      <h4>Almanac 通勝</h4>
+      <p>
+        <b>Suitable 宜:</b> {a.yi.map((x) => `${x} ${enActivity(x)}`).join(', ')}
+      </p>
+      <p>
+        <b>Avoid 忌:</b> {a.ji.map((x) => `${x} ${enActivity(x)}`).join(', ')}
+      </p>
+      <p>
+        {a.yellowPath ? 'Yellow Path (good) day' : 'Black Path (weak) day'}, god {a.god} · Officer {a.officer} {a.officerEn} · Mansion {a.mansion} ({a.mansionLucky ? 'lucky' : 'unlucky'}) · Sha {a.shaDirection} · Joy god {a.directions.joy}, Wealth god {a.directions.wealth}, Nobleman {a.directions.nobleman}
+      </p>
+      <p className="small">Good spirits: {a.goodSpirits.join(' ')} · Bad spirits: {a.badSpirits.join(' ')} · {a.pengZu.join(' ')}</p>
+      {f && (
+        <p className={`personal v-${f.verdict}`}>
+          <b>For you: {f.verdict}.</b> {f.notes.join('; ')}.
+        </p>
+      )}
       {d.terms.map((t) => (
         <p key={t.zh}>
           Solar term: {t.zh} {t.en} at {t.time} ({t.kind === 'jie' ? 'starts a new Bazi month' : 'mid-month'})
@@ -130,6 +156,7 @@ function DayDetail({ d, chart, rule }: { d: CalendarDay; chart?: NatalChart; rul
         {hourPillars(d.day.stem, rule).map((h) => (
           <span key={h.range}>
             {h.range} <b className={el(h.pillar.stem)}>{pillarText(h.pillar)}</b>
+            {a.hours.find((x) => x.branch === h.pillar.branch)?.lucky ? <small className="lucky"> 黃道</small> : <small className="muted"> 黑道</small>}
             {h.nextDay && <small> (counts as the next day)</small>}
           </span>
         ))}
@@ -149,7 +176,13 @@ export function CalendarView() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
   };
 
-  const { chart, error: chartError } = parseChartText(s.chart);
+  const my = useMyChart();
+  const mine = useMemo(() => (my ? analyseMyChart(my) : null), [my]);
+  // An empty box means "use my chart" when one is saved.
+  const chartText = s.chart.trim() || (my ? myChartText(my) : '');
+  const usingMine = !!my && chartText === myChartText(my);
+  const personal: Personal | undefined = usingMine && mine ? { pillars: mine.pillars, strength: mine.analysis.strength } : undefined;
+  const { chart, error: chartError } = parseChartText(chartText);
   const yearOk = Number.isInteger(s.year) && s.year >= MIN_YEAR && s.year <= MAX_YEAR;
   const days = useMemo(() => (yearOk ? getCalendar(s.year, { utcOffset: s.utcOffset, month: s.month }) : []), [s.year, s.month, s.utcOffset, yearOk]);
   const terms = useMemo(() => (yearOk ? getSolarTerms(s.year, s.utcOffset) : []), [s.year, s.utcOffset, yearOk]);
@@ -192,11 +225,13 @@ export function CalendarView() {
           </select>
         </label>
         <label className="wide">
-          Your chart (year month day hour) <input placeholder="庚午 戊寅 甲子 丙寅" value={s.chart} onChange={(e) => update({ chart: e.target.value })} />
+          Chart to compare (year month day hour) <input placeholder={my ? myChartText(my) : '庚午 戊寅 甲子 丙寅'} value={s.chart} onChange={(e) => update({ chart: e.target.value })} />
         </label>
+        {my && !usingMine && <button className="btn" onClick={() => update({ chart: '' })}>Use my chart</button>}
       </div>
       {!yearOk && <p className="error">Year must be from {MIN_YEAR} to {MAX_YEAR}.</p>}
       {chartError && <p className="error">{chartError}</p>}
+      {usingMine && <p className="small muted">Using your chart {myChartText(my!)}. Green days suit you, red days are harder; tap a day for the almanac and why.</p>}
 
       <div className="grid">
         {WEEK.map((w) => (
@@ -204,10 +239,10 @@ export function CalendarView() {
         ))}
         {Array.from({ length: lead }, (_, k) => <div key={`x${k}`} />)}
         {days.map((d) => (
-          <DayCell key={d.date} d={d} chart={chart} selected={d.date === selected} onSelect={() => setSelected(d.date)} />
+          <DayCell key={d.date} d={d} chart={chart} personal={personal} selected={d.date === selected} onSelect={() => setSelected(d.date)} />
         ))}
       </div>
-      {sel && <DayDetail d={sel} chart={chart} rule={ziHourRule} />}
+      {sel && <DayDetail d={sel} chart={chart} personal={personal} rule={ziHourRule} />}
 
       <div className="export">
         <button onClick={() => copy(false)}>Copy month for Claude</button>
