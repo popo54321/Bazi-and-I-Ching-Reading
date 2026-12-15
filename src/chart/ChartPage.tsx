@@ -7,6 +7,10 @@ import { toExportChart } from './engine/toExport'
 import { CopyForClaudeButton } from '../components/CopyForClaudeButton'
 import { useZiHourRule } from '../shared/settings'
 import { getMyChart, myChartText, setMyChart, useMyChart, type MyChart } from '../shared/myChart'
+import { baziReading } from '../reading/baziReading'
+import ReadingView from '../reading/ReadingView'
+import SystemPicker from '../systems/SystemPicker'
+import { useSystem } from '../systems/systems'
 import './chart.css'
 
 const STORAGE_KEY = 'bazi.chartForm.v1'
@@ -44,6 +48,8 @@ export default function ChartPage() {
     }
   }, [form])
 
+  const [system, setSystem] = useSystem()
+  const reading = useMemo(() => (result.chart ? baziReading(result.chart) : null), [result.chart])
   const my = useMyChart()
   const asMine = (c: ChartResult): MyChart => {
     const gz = (k: 'year' | 'month' | 'day' | 'hour') => {
@@ -75,7 +81,7 @@ export default function ChartPage() {
       {result.chart && current && (
         <div className="card my-chart-bar small">
           {isMine ? (
-            <span>This is your chart. The Calendar, Good days and Reading tabs use it.</span>
+            <span>This is your chart. The Calendar and Good days tabs use it.</span>
           ) : (
             <>
               <span className="muted">
@@ -88,11 +94,15 @@ export default function ChartPage() {
           )}
         </div>
       )}
-      {result.chart && <ChartView chart={result.chart} currentYear={currentYear} />}
-      {result.chart && (
-        <div className="card copy-for-claude">
-          <CopyForClaudeButton chart={toExportChart(result.chart, { name: form.name || undefined })} />
-        </div>
+      {result.chart && <SystemPicker value={system} onChange={setSystem} />}
+      {result.chart && system === 'bazi' && (
+        <>
+          <ChartView chart={result.chart} currentYear={currentYear} />
+          {reading && <ReadingView reading={reading} title="Your Bazi profile reading 八字批命" />}
+          <div className="card copy-for-claude">
+            <CopyForClaudeButton chart={toExportChart(result.chart, { name: form.name || undefined })} />
+          </div>
+        </>
       )}
     </div>
   )
