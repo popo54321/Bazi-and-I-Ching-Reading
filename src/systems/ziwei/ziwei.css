@@ -1,6 +1,6 @@
 .zw-board-wrap { overflow-x: auto; margin: 0.6rem 0; }
-.zw-board { display: grid; grid-template-columns: repeat(4, minmax(8.2rem, 1fr)); grid-template-rows: repeat(4, minmax(8.6rem, auto)); gap: 0; min-width: 33rem; border: 2px solid #8b6f47; background: #fffdf7; font-family: var(--cjk); }
-.zw-cell { display: flex; flex-direction: column; justify-content: space-between; gap: 2px; padding: 3px 4px; border: 1px solid #d9c9a8; background: transparent; text-align: left; font: inherit; color: var(--text); cursor: pointer; position: relative; min-width: 0; }
+.zw-board { display: grid; grid-template-columns: repeat(4, minmax(8.2rem, 1fr)); grid-template-rows: repeat(4, minmax(8.6rem, auto)); gap: 0; min-width: 33rem; border: 2px solid var(--board-line); background: var(--card); font-family: var(--cjk); }
+.zw-cell { display: flex; flex-direction: column; justify-content: space-between; gap: 2px; padding: 3px 4px; border: 1px solid var(--border); background: transparent; text-align: left; font: inherit; color: var(--text); cursor: pointer; position: relative; min-width: 0; }
 .zw-cell:hover { background: #fbf3e2; }
 .zw-cell.is-decade { background: #eaf1f9; }
 .zw-cell.is-year { background: #e8f3e6; }
@@ -33,7 +33,7 @@
 .zw-body { display: inline-block; margin-left: 2px; padding: 0 2px; background: var(--gold); color: #fff; border-radius: 2px; font-size: 0.62rem; }
 .zw-gz { text-align: right; color: var(--muted); }
 .zw-dec { font-family: var(--sans); }
-.zw-centre { grid-row: 2 / 4; grid-column: 2 / 4; border: 1px solid #d9c9a8; padding: 0.5rem 0.7rem; font-size: 0.8rem; font-family: var(--sans); display: flex; flex-direction: column; justify-content: center; gap: 2px; background: #fbf6ec; }
+.zw-centre { grid-row: 2 / 4; grid-column: 2 / 4; border: 1px solid var(--border); padding: 0.5rem 0.7rem; font-size: 0.8rem; font-family: var(--sans); display: flex; flex-direction: column; justify-content: center; gap: 2px; background: var(--card); }
 .zw-c-title { font-family: var(--cjk); font-size: 1.05rem; color: var(--accent); font-weight: 700; }
 .zw-c-now { margin-top: 0.3rem; color: var(--wood); }
 .zw-detail { border-left: 4px solid var(--gold); padding: 0.3rem 0.7rem; margin: 0.4rem 0; background: var(--card); }

@@ -13,7 +13,7 @@ button.link { border: 0; background: none; padding: 0; color: var(--accent); tex
 .pillars > div { padding: 0.45rem 0.4rem; border-bottom: 1px solid var(--border); text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .pillars .rowhead { text-align: left; align-items: flex-start; color: var(--muted); font-size: 0.85rem; }
 .pillars .colhead { font-family: var(--serif); font-weight: 600; background: #efe0c0; color: var(--accent); }
-.pillars .char { background: linear-gradient(180deg, transparent, rgb(168 122 31 / 0.06)); }
+.pillars .char { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--gold) 6%, transparent)); }
 .big { font-size: 2.4rem; line-height: 1.1; }
 .char .small { opacity: 0.85; }
 .god .small { color: var(--muted); }
@@ -58,7 +58,7 @@ button.link { border: 0; background: none; padding: 0; color: var(--accent); tex
 .verdict-tag.favourable { color: var(--wood); }
 .verdict-tag.challenging { color: var(--fire); }
 .verdict-tag.mixed { color: var(--gold); }
-tr.this-year { background: rgb(168 40 30 / 0.07); }
+tr.this-year { background: color-mix(in srgb, var(--accent) 7%, transparent); }
 .void { color: var(--muted); font-style: italic; }
 
 .time-options { display: grid; gap: 0.6rem; max-width: 34rem; }

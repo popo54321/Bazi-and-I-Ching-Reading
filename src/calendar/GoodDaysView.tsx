@@ -12,6 +12,7 @@ import { gdPerson } from './gooddays/person'
 import { findDays, rankDays, type DayResult } from './gooddays/finder'
 import { ART_NAMES, ART_ORDER, type ArtDay, type ArtId, type Place } from './gooddays/types'
 import { PURPOSE_PALACE } from './gooddays/ziwei'
+import { usePageArt } from '../systems/pageTheme'
 
 const ART_KEY = 'bazi.goodDaysArt'
 const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
@@ -161,6 +162,7 @@ function DayCard({ d, all }: { d: DayResult; all: boolean }) {
 export default function GoodDaysView() {
   const who = usePerson()
   const [art, setArtState] = useState<Choice>(loadArt)
+  usePageArt(art === 'all' ? null : art)
   const setArt = (a: Choice) => {
     setArtState(a)
     try {

@@ -5,7 +5,8 @@ import { useZiHourRule } from '../shared/settings'
 import SystemsPage from './SystemsPage'
 import GroupPage from './GroupPage'
 import { GROUPS, groupInfo, groupOfArt, useGroupChoice } from './groups'
-import { groupThemeStyle } from './themes'
+import { GROUP_THEME, groupThemeStyle } from './themes'
+import { usePageArt } from './pageTheme'
 import '../chart/chart.css'
 import '../people/people.css'
 
@@ -17,6 +18,7 @@ export default function ReadPage({ onEdit }: { onEdit: () => void }) {
   const result = useMemo(() => chartFor(person.form, zi), [person.form, zi])
   const name = person.form.name.trim() || undefined
   const group = choice.group ? groupInfo(choice.group) : null
+  usePageArt(choice.group ? GROUP_THEME[choice.group] : null)
 
   return (
     <div className="read-page">

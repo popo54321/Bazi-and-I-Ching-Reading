@@ -10,6 +10,7 @@ import ZiweiCalendar from '../systems/ziwei/ZiweiCalendar'
 import VedicCalendar from '../systems/vedic/VedicCalendar'
 import { GROUPS, groupOfArt } from '../systems/groups'
 import { groupThemeStyle, themeStyle } from '../systems/themes'
+import { usePageArt } from '../systems/pageTheme'
 import '../systems/thai/thai.css'
 import '../systems/themes.css'
 import '../people/people.css'
@@ -38,6 +39,7 @@ export default function CalendarPage() {
     setArt(a)
     localStorage.setItem(KEY, a)
   }
+  usePageArt(art)
   const group = groupOfArt(art)
   // Calendars of the chosen group, in the group's order.
   const inGroup = GROUPS.find((g) => g.id === group)!.arts.map((id) => ARTS.find((a) => a.id === id)!)

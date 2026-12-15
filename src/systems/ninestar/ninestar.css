@@ -1,8 +1,8 @@
 .ns-boards { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.5rem; }
 .ns-board { margin: 0; }
 .ns-board figcaption { font-size: 0.85rem; margin-bottom: 0.3rem; color: var(--muted, #6b5d4f); }
-.ns-grid { display: grid; grid-template-columns: repeat(3, 4.2rem); grid-template-rows: repeat(3, 4.2rem); border: 2px solid #8b6f47; background: #fffdf7; }
-.ns-cell { border: 1px solid #d9c9a8; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; font-size: 1rem; }
+.ns-grid { display: grid; grid-template-columns: repeat(3, 4.2rem); grid-template-rows: repeat(3, 4.2rem); border: 2px solid var(--board-line); background: var(--card); }
+.ns-cell { border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; font-size: 1rem; }
 .ns-cell .ns-dir { position: absolute; top: 2px; left: 3px; font-size: 0.6rem; color: #8b7a66; }
 .ns-cell .ns-num { font-size: 0.7rem; color: #8b7a66; }
 .ns-cell.mine { outline: 3px solid #b8860b; outline-offset: -3px; }

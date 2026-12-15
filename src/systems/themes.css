@@ -1,7 +1,7 @@
 /* Per-art light themes. The colours come from themes.ts as CSS custom
    properties on the wrapper; existing per-art styles already read
    --accent, --gold, --bg, --card and --border, so they follow the theme. */
-.art-theme { color: var(--text); }
+.art-theme { color: var(--text); --board-line: color-mix(in srgb, var(--gold) 55%, #3a2c1a); }
 .art-theme:not(.card) { background: var(--bg); }
 .art-theme h2, .art-theme h3, .art-theme h4 { color: var(--heading, var(--accent)); font-family: var(--heading-font, var(--serif)); }
 /* Gold used as small text needs a darker shade to stay readable. */
@@ -14,7 +14,7 @@
 .group-head p { margin: 0.35rem 0; line-height: 1.55; }
 .group-head a { color: var(--accent); font-weight: 600; }
 
-.jump-bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; padding: 0.5rem 0.2rem; margin-bottom: 0.8rem; background: rgb(244 236 220 / 0.94); border-bottom: 1px solid var(--border); backdrop-filter: blur(4px); }
+.jump-bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; padding: 0.5rem 0.2rem; margin-bottom: 0.8rem; background: color-mix(in srgb, var(--bg) 94%, transparent); border-bottom: 1px solid var(--border); backdrop-filter: blur(4px); }
 .jump-chip { border-color: var(--accent); color: var(--accent); background: var(--card); }
 .jump-chip:hover { background: var(--accent); color: #fff; }
 
