@@ -1,0 +1,58 @@
+/* Per-art light themes. The colours come from themes.ts as CSS custom
+   properties on the wrapper; existing per-art styles already read
+   --accent, --gold, --bg, --card and --border, so they follow the theme. */
+.art-theme { color: var(--text); }
+.art-theme:not(.card) { background: var(--bg); }
+.art-theme h2, .art-theme h3, .art-theme h4 { color: var(--heading, var(--accent)); font-family: var(--heading-font, var(--serif)); }
+/* Gold used as small text needs a darker shade to stay readable. */
+.art-theme .verdict-tag.mixed { color: color-mix(in srgb, var(--gold) 70%, #000); }
+
+.group-page { display: grid; gap: 0; }
+.group-head { border-top: 5px solid var(--accent); background: linear-gradient(180deg, var(--bg), var(--card)); }
+.group-head h2 { font-size: 1.4rem; margin-bottom: 0.4rem; }
+.group-head .native, .art-head .native, .together-art .native { font-weight: 400; opacity: 0.8; margin-left: 0.3rem; }
+.group-head p { margin: 0.35rem 0; line-height: 1.55; }
+.group-head a { color: var(--accent); font-weight: 600; }
+
+.jump-bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; padding: 0.5rem 0.2rem; margin-bottom: 0.8rem; background: rgb(244 236 220 / 0.94); border-bottom: 1px solid var(--border); backdrop-filter: blur(4px); }
+.jump-chip { border-color: var(--accent); color: var(--accent); background: var(--card); }
+.jump-chip:hover { background: var(--accent); color: #fff; }
+
+.together { scroll-margin-top: 3.8rem; }
+.together h2 { margin-bottom: 0.2rem; }
+.together-grid { display: grid; gap: 0.7rem; grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr)); margin: 0.6rem 0 0.4rem; }
+.together-art { background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 8px; padding: 0.6rem 0.8rem; }
+.together-art h3 { margin: 0 0 0.3rem; font-size: 1.05rem; color: var(--heading); font-family: var(--heading-font); }
+.together-art button.together-jump { color: var(--heading); font: inherit; font-weight: 600; text-decoration: none; border-bottom: 1px dotted currentColor; }
+.together-headline { margin: 0.2rem 0 0.5rem; font-weight: 600; font-size: 0.92rem; }
+.together-art dl { margin: 0; display: grid; gap: 0.25rem; font-size: 0.86rem; }
+.together-fact { display: grid; grid-template-columns: minmax(7.5rem, 40%) 1fr; gap: 0.5rem; }
+.together-fact dt { color: var(--muted); }
+.together-fact dd { margin: 0; }
+.together-sub { margin: 0.9rem 0 0.4rem; font-size: 1.02rem; }
+.together-notes { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 0.5rem; }
+.together-notes li { line-height: 1.5; }
+.tn-tag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0 0.45rem; border-radius: 999px; vertical-align: 1px; }
+.tn-tag.agree { background: #dcefd6; color: #24572c; }
+.tn-tag.differ { background: #f3dcd6; color: #7a2419; }
+.tn-tag.note { background: #f4e2a6; color: #5a4300; }
+
+.art-section { position: relative; border: 1px solid var(--border); border-radius: 12px; padding: 0 0.9rem 0.2rem; margin: 0.6rem 0 1.4rem; scroll-margin-top: 3.8rem; box-shadow: 0 6px 18px -14px rgb(60 40 10 / 0.45); }
+.art-section::before { content: ''; position: absolute; inset: 0 0 auto; height: 5px; border-radius: 11px 11px 0 0; background: linear-gradient(90deg, var(--accent) 0 50%, var(--gold) 50% 80%, var(--accent3, var(--gold)) 80%); }
+.art-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.9rem 0 0.6rem; margin-bottom: 0.8rem; border-bottom: 1px solid var(--border); }
+.art-head h2 { margin: 0; font-size: 1.35rem; }
+.art-toggle { padding: 0.25rem 0.8rem; font-size: 0.85rem; }
+.art-section.closed { padding-bottom: 0; }
+.art-section.closed .art-head { border-bottom: 0; margin-bottom: 0; }
+
+/* The calendar of one art, in its theme. */
+.cal-theme { border: 1px solid var(--border); border-radius: 12px; padding: 0.8rem; position: relative; }
+.cal-theme::before { content: ''; position: absolute; inset: 0 0 auto; height: 5px; border-radius: 11px 11px 0 0; background: linear-gradient(90deg, var(--accent) 0 50%, var(--gold) 50% 80%, var(--accent3, var(--gold)) 80%); }
+.cal-groups { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin-bottom: 0.4rem; }
+.cal-arts { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin-bottom: 0.8rem; }
+
+@media (max-width: 640px) {
+  .art-section { padding: 0 0.5rem 0.2rem; }
+  .together-fact { grid-template-columns: 1fr; gap: 0; }
+}
+.systems-group { margin-bottom: 1.6rem; }
