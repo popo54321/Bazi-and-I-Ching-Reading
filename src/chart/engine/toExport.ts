@@ -22,7 +22,7 @@ export interface ExportChart {
     }
   }
   pillars: { year: ExportPillar; month: ExportPillar; day: ExportPillar; hour: ExportPillar | null }
-  luckPillars?: { startAge: number; startYear: number; stem: Stem; branch: Branch }[]
+  luckPillars?: { startAge: number; startYear: number; startDate?: string; stem: Stem; branch: Branch }[]
   notes?: string[]
 }
 
@@ -57,7 +57,14 @@ export function toExportChart(r: ChartResult, extra: { name?: string; latitude?:
       },
     },
     pillars: { year: by.year, month: by.month, day: by.day, hour: by.hour ?? null },
-    luckPillars: r.luck?.pillars.map((p) => ({ startAge: p.startAge, startYear: p.startYear, stem: p.stem, branch: p.branch })),
+    luckPillars: r.luck?.pillars.map((p) => ({
+      startAge: p.startAge,
+      startYear: p.startYear,
+      // Each luck pillar starts on the same day of the year, ten years apart.
+      startDate: `${p.startYear}-${pad(r.luck!.startDate.month)}-${pad(r.luck!.startDate.day)}`,
+      stem: p.stem,
+      branch: p.branch,
+    })),
     notes,
   }
 }

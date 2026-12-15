@@ -17,6 +17,7 @@ import {
   toCsv,
   toMarkdown,
 } from './index.ts';
+import { browserUtcOffset, useZiHourRule, type ZiHourRule } from '../shared/settings';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -31,7 +32,7 @@ interface Settings {
 
 function loadSettings(): Settings {
   const now = new Date();
-  const fallback = { year: now.getFullYear(), month: now.getMonth() + 1, utcOffset: 7, chart: '' };
+  const fallback = { year: now.getFullYear(), month: now.getMonth() + 1, utcOffset: browserUtcOffset(), chart: '' };
   try {
     return { ...fallback, ...JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') };
   } catch {
@@ -83,7 +84,7 @@ function DayCell({ d, chart, selected, onSelect }: { d: CalendarDay; chart?: Nat
   );
 }
 
-function DayDetail({ d, chart }: { d: CalendarDay; chart?: NatalChart }) {
+function DayDetail({ d, chart, rule }: { d: CalendarDay; chart?: NatalChart; rule: ZiHourRule }) {
   const i = chart ? interact(d.day, chart) : undefined;
   return (
     <section className="detail">
@@ -126,9 +127,10 @@ function DayDetail({ d, chart }: { d: CalendarDay; chart?: NatalChart }) {
       )}
       <h4>Hour pillars (local clock)</h4>
       <div className="hours">
-        {hourPillars(d.day.stem).map((h) => (
+        {hourPillars(d.day.stem, rule).map((h) => (
           <span key={h.range}>
             {h.range} <b className={el(h.pillar.stem)}>{pillarText(h.pillar)}</b>
+            {h.nextDay && <small> (counts as the next day)</small>}
           </span>
         ))}
       </div>
@@ -138,6 +140,7 @@ function DayDetail({ d, chart }: { d: CalendarDay; chart?: NatalChart }) {
 
 export function CalendarView() {
   const [s, setS] = useState<Settings>(loadSettings);
+  const [ziHourRule, setZiHourRule] = useZiHourRule();
   const [selected, setSelected] = useState<string>();
   const [note, setNote] = useState('');
   const update = (patch: Partial<Settings>) => {
@@ -156,7 +159,7 @@ export function CalendarView() {
   const exportInput = (whole: boolean) => {
     const ds = whole ? getCalendar(s.year, { utcOffset: s.utcOffset }) : days;
     const ts = whole ? terms : terms.filter((t) => t.at.month === s.month);
-    return { year: s.year, utcOffset: s.utcOffset, days: ds, terms: ts, chart };
+    return { year: s.year, utcOffset: s.utcOffset, days: ds, terms: ts, chart, ziHourRule };
   };
   const copy = async (whole: boolean) => {
     await navigator.clipboard.writeText(toMarkdown(exportInput(whole)));
@@ -181,6 +184,13 @@ export function CalendarView() {
         <label>
           Time zone (UTC±hours) <input type="number" step="0.5" value={s.utcOffset} onChange={(e) => update({ utcOffset: Number(e.target.value) })} />
         </label>
+        <label>
+          Hour 23:00–00:00 belongs to
+          <select value={ziHourRule} onChange={(e) => setZiHourRule(e.target.value as ZiHourRule)}>
+            <option value="next-day">the next day</option>
+            <option value="same-day">the same day</option>
+          </select>
+        </label>
         <label className="wide">
           Your chart (year month day hour) <input placeholder="庚午 戊寅 甲子 丙寅" value={s.chart} onChange={(e) => update({ chart: e.target.value })} />
         </label>
@@ -197,7 +207,7 @@ export function CalendarView() {
           <DayCell key={d.date} d={d} chart={chart} selected={d.date === selected} onSelect={() => setSelected(d.date)} />
         ))}
       </div>
-      {sel && <DayDetail d={sel} chart={chart} />}
+      {sel && <DayDetail d={sel} chart={chart} rule={ziHourRule} />}
 
       <div className="export">
         <button onClick={() => copy(false)}>Copy month for Claude</button>

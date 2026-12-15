@@ -10,6 +10,8 @@ export interface ExportInput {
   days: CalendarDay[];
   terms: SolarTermMoment[];
   chart?: NatalChart;
+  /** Shared 23:00 rule. Default 'next-day'. */
+  ziHourRule?: 'next-day' | 'same-day';
 }
 
 function dayRow(d: CalendarDay, chart?: NatalChart): string[] {
@@ -33,11 +35,11 @@ const HEAD = ['Date', 'Wkday', 'Day', 'Month', 'Year', 'Lunar', 'Officer', 'Clas
 const CHART_HEAD = ['Day stem god', 'Day branch god', 'Interactions with chart'];
 
 /** A Markdown document meant to be pasted into a Claude chat. */
-export function toMarkdown({ year, utcOffset, days, terms, chart }: ExportInput): string {
+export function toMarkdown({ year, utcOffset, days, terms, chart, ziHourRule = 'next-day' }: ExportInput): string {
   const lines: string[] = [];
   lines.push(`# Bazi calendar ${year}`);
   lines.push('');
-  lines.push(`Times are local clock time, ${formatOffset(utcOffset)}. Month pillars change at the exact "jie" solar term moment; the year pillar changes at 立春 (Start of Spring). Day pillars change at midnight. No true-solar-time correction.`);
+  lines.push(`Times are local clock time, ${formatOffset(utcOffset)}. Month pillars change at the exact "jie" solar term moment; the year pillar changes at 立春 (Start of Spring). ${ziHourRule === 'next-day' ? 'Day pillars change at 23:00 (the 子 hour starts the new day); the dates below show the pillar from 00:00 to 23:00.' : 'Day pillars change at midnight; 23:00–24:00 is a late 子 hour on the same day.'} No true-solar-time correction.`);
   if (chart) {
     lines.push('');
     lines.push(`My natal chart: ${(['year', 'month', 'day', 'hour'] as const).filter((k) => chart[k]).map((k) => `${k} ${pillarText(chart[k]!)}`).join(', ')}. Day Master ${chart.day.stem} — ${describePillar(chart.day)}.`);

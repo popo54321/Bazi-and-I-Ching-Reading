@@ -126,3 +126,10 @@ describe('export', () => {
     expect(() => getCalendar(1500)).toThrow(/1583/);
   });
 });
+
+describe('shared 23:00 rule', () => {
+  it('marks 23:00–24:00 as the next day only under the next-day rule', () => {
+    expect(hourPillars('甲', 'next-day')[12].nextDay).toBe(true);
+    expect(hourPillars('甲', 'same-day')[12].nextDay).toBeUndefined();
+  });
+});

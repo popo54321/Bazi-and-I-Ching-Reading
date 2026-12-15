@@ -1,6 +1,7 @@
 // Standard Bazi lookup tables and derived facts.
 import type { Element, Stem, Branch, PillarInput, BaziChartInput, LuckPillarInput } from "./types";
-import { STEM_INFO, BRANCH_INFO } from "../shared/ganzhi";
+import { STEM_INFO, BRANCH_INFO, splitGanZhi } from "../shared/ganzhi";
+import { Solar } from "lunar-typescript";
 
 // Tables are shared with the chart generator so both use the same hidden stems.
 export const STEMS = STEM_INFO;
@@ -84,23 +85,39 @@ export function elementCounts(pillars: PillarInput[]) {
 }
 
 /**
- * Year pillar for a Gregorian date. The Bazi year starts at Li Chun, which falls
- * on 3–5 February; we approximate it as 4 February, so dates on 3–5 Feb may be
- * off by one year.
+ * Year pillar in force at an instant. The Bazi year starts at the exact moment of
+ * 立春 (Start of Spring, 3–5 February). lunar-typescript reckons solar terms in
+ * Beijing time, so the instant is read there.
  */
 export function yearPillarFor(date: Date): PillarInput {
-  let y = date.getUTCFullYear();
-  const beforeLiChun = date.getUTCMonth() === 0 || (date.getUTCMonth() === 1 && date.getUTCDate() < 4);
-  if (beforeLiChun) y--;
-  return { stem: STEM_ORDER[(((y - 4) % 10) + 10) % 10], branch: BRANCH_ORDER[(((y - 4) % 12) + 12) % 12] };
+  const bj = new Date(date.getTime() + 8 * 3600_000);
+  const lunar = Solar.fromYmdHms(
+    bj.getUTCFullYear(), bj.getUTCMonth() + 1, bj.getUTCDate(),
+    bj.getUTCHours(), bj.getUTCMinutes(), bj.getUTCSeconds(),
+  ).getLunar();
+  return splitGanZhi(lunar.getYearInGanZhiExact());
 }
 
+/** The Gregorian year whose Start of Spring began the Bazi year in force at `date`. */
+export function baziYearFor(date: Date): number {
+  const y = date.getUTCFullYear();
+  const p = yearPillarFor(date);
+  const sameAsCalendar = STEM_ORDER[(((y - 4) % 10) + 10) % 10] === p.stem && BRANCH_ORDER[(((y - 4) % 12) + 12) % 12] === p.branch;
+  return sameAsCalendar ? y : y - 1;
+}
+
+/**
+ * Current 10-year luck pillar. Uses exact start dates when every pillar has one,
+ * otherwise the start year.
+ */
 export function currentLuckPillar(luck: LuckPillarInput[] | undefined, asOf: Date): LuckPillarInput | null {
   if (!luck?.length) return null;
-  const year = asOf.getUTCFullYear();
   const sorted = [...luck].sort((a, b) => a.startYear - b.startYear);
+  const byDate = sorted.every((l) => l.startDate);
+  const today = asOf.toISOString().slice(0, 10);
+  const year = asOf.getUTCFullYear();
   let current: LuckPillarInput | null = null;
-  for (const l of sorted) if (l.startYear <= year) current = l;
+  for (const l of sorted) if (byDate ? l.startDate! <= today : l.startYear <= year) current = l;
   return current;
 }
 
@@ -126,6 +143,6 @@ export function deriveChart(chart: BaziChartInput, asOf: Date) {
       ...derivePillar(l, dm),
     })),
     currentLuckPillar: luck ? { startAge: luck.startAge, startYear: luck.startYear, ...derivePillar(luck, dm) } : null,
-    currentYear: { gregorianYear: asOf.getUTCFullYear(), ...derivePillar(thisYear, dm) },
+    currentYear: { gregorianYear: baziYearFor(asOf), ...derivePillar(thisYear, dm) },
   };
 }

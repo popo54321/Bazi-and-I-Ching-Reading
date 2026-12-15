@@ -1,6 +1,7 @@
 import { Solar } from 'lunar-typescript';
 import { BRANCHES, STEMS, type Pillar, type Stem, parsePillar, stemIndex } from './ganzhi.ts';
 import { getSolarTermsSpan, type SolarTermMoment } from './solarTerms.ts';
+import type { ZiHourRule } from '../shared/settings.ts';
 import { LIBRARY_UTC_OFFSET, type LocalDateTime, addMinutes, daysInMonth, formatDate, shiftOffset } from './time.ts';
 
 export const MIN_YEAR = 1583; // first full Gregorian year; earlier dates mix Julian/Gregorian rules
@@ -17,6 +18,8 @@ export interface HourPillar {
   /** Local clock range, e.g. "01:00–03:00". */
   range: string;
   pillar: Pillar;
+  /** Set on 23:00–24:00 when the day rule counts it as the next day. */
+  nextDay?: boolean;
 }
 
 export interface CalendarDay {
@@ -48,10 +51,11 @@ function pillarsAt(local: LocalDateTime, utcOffset: number): { month: Pillar; ye
 
 /**
  * Twelve double-hour pillars for a day, using local clock time (no true-solar-time correction).
- * Follows the "day changes at midnight" convention: 00:00–01:00 is early Zi using this day's stem,
- * 23:00–24:00 is late Zi using the next day's stem cycle.
+ * 00:00–01:00 is early Zi using this day's stem; 23:00–24:00 is Zi using the next day's stem
+ * cycle. Under the 'next-day' rule (the default, shared with the chart) 23:00–24:00 also takes
+ * the next day's day pillar; under 'same-day' it stays on this day ("late Zi").
  */
-export function hourPillars(dayStem: Stem): HourPillar[] {
+export function hourPillars(dayStem: Stem, rule: ZiHourRule = 'next-day'): HourPillar[] {
   const base = (stemIndex(dayStem) % 5) * 2; // Five Rats rule
   const out: HourPillar[] = [];
   const pad = (n: number) => String(n).padStart(2, '0');
@@ -60,7 +64,7 @@ export function hourPillars(dayStem: Stem): HourPillar[] {
     const start = b * 2 - 1;
     out.push({ range: `${pad(start)}:00–${pad(start + 2)}:00`, pillar: { stem: STEMS[(base + b) % 10], branch: BRANCHES[b] } });
   }
-  out.push({ range: '23:00–24:00', pillar: { stem: STEMS[(base + 12) % 10], branch: '子' } });
+  out.push({ range: '23:00–24:00', pillar: { stem: STEMS[(base + 12) % 10], branch: '子' }, ...(rule === 'next-day' ? { nextDay: true } : {}) });
   return out;
 }
 
