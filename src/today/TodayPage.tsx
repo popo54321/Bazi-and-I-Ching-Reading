@@ -1,13 +1,14 @@
 // The Today page: today's verdict from every art, which hours are good or poor,
 // and where right now falls, for the person marked "me".
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import '../calendar/calendar.css'
 import '../calendar/gooddays/gooddays.css'
 import './today.css'
 import { PURPOSES } from '../calendar/goodDays'
 import { combine, findDays } from '../calendar/gooddays/finder'
 import SlotTimeline from '../calendar/gooddays/SlotTimeline'
-import { ART_NAMES, ART_ORDER, hm, type ArtDay, type ArtId } from '../calendar/gooddays/types'
+import { ART_NAMES, ART_ORDER, hm, type ArtDay, type ArtId, type Place } from '../calendar/gooddays/types'
+import type { GdPerson } from '../calendar/gooddays/person'
 import { useGdPerson } from '../calendar/gooddays/useGdPerson'
 import { GROUPS, groupOfArt } from '../systems/groups'
 import { usePageArt } from '../systems/pageTheme'
@@ -51,6 +52,13 @@ function useClock(): Date {
 
 const artName = (a: ArtId) => IN_GROUP[a] ?? ART_NAMES[a].name
 
+/** Every art's verdict on one day (ISO date) at a place. */
+function artsFor(iso: string, purposeId: string, place: Place, waking: boolean, person: GdPerson | null): ArtDay[] {
+  const [year, month, day] = iso.split('-').map(Number)
+  const purpose = PURPOSES.find((p) => p.id === purposeId) ?? PURPOSES[0]
+  return findDays(ART_ORDER, { purpose, from: { year, month, day }, days: 1, person, place, daytimeOnly: waking })[0]?.arts ?? []
+}
+
 export default function TodayPage() {
   usePageArt(null)
   const who = useGdPerson()
@@ -66,17 +74,17 @@ export default function TodayPage() {
   }
   const place = saved.place === 'birth' && who?.birthPlace ? who.birthPlace : BANGKOK
   const purpose = PURPOSES.find((p) => p.id === saved.purpose) ?? PURPOSES[0]
-  const now = nowIn(place.timeZone, useClock())
-  const person = who?.person ?? null
+  const clock = useClock()
+  const now = nowIn(place.timeZone, clock)
   const iso = now.iso
+  const { purpose: purposeId, place: placeChoice, waking } = saved
+  const birthPlace = who?.birthPlace ?? null
+  const person = who?.person ?? null
 
-  // Recomputed when the date changes, not every time the clock ticks.
-  const arts: ArtDay[] = useMemo(() => {
-    const [year, month, day] = iso.split('-').map(Number)
-    return findDays(ART_ORDER, { purpose, from: { year, month, day }, days: 1, person, place, daytimeOnly: saved.waking })[0]?.arts ?? []
-  }, [iso, purpose, person, place, saved.waking])
+  // About 25 ms for all nine arts, so recomputing on each 30-second clock tick is fine.
+  const arts = artsFor(iso, purposeId, placeChoice === 'birth' && birthPlace ? birthPlace : BANGKOK, waking, person)
   const verdict = arts.length ? combine(arts) : null
-  const together = useMemo(() => combinedSlots(arts), [arts])
+  const together = combinedSlots(arts)
   const here = slotAt(together, now.minute)
   const next = nextGood(together, now.minute)
   const byGroup = GROUPS.map((g) => ({ g, arts: arts.filter((a) => groupOfArt(a.art) === g.id) })).filter((x) => x.arts.length)
