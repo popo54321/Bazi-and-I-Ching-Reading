@@ -91,9 +91,12 @@ describe('options', () => {
     expect(r.pillars).toHaveLength(3)
     expect(r.notes.join(' ')).toMatch(/unknown/)
   })
-  test('no gender, no luck pillars', () => {
-    const r = computeChart({ ...base, gender: 'unspecified', date: { year: 2000, month: 1, day: 1 }, time: null, timeZone: 'Asia/Shanghai' })
-    expect(r.luck).toBeNull()
+  test('luck pillars and Gua always compute, even with an unknown time', () => {
+    // 己卯 (Yin) year: a woman runs forward.
+    const r = computeChart({ ...base, gender: 'female', date: { year: 2000, month: 1, day: 1 }, time: null, timeZone: 'Asia/Shanghai' })
+    expect(r.luck.forward).toBe(true)
+    expect(r.luck.pillars.length).toBeGreaterThan(0)
+    expect(r.analysis.mingGua).toBeDefined()
   })
 })
 
@@ -101,19 +104,19 @@ describe('luck pillars', () => {
   test('Yang-year male runs forward from the month pillar', () => {
     // Bruce Lee: 庚 (Yang) year, male, month 丁亥 -> 戊子, 己丑, 庚寅...
     const r = computeChart({ ...base, date: { year: 1940, month: 11, day: 27 }, time: { hour: 7, minute: 12 }, timeZone: 'America/Los_Angeles' })
-    expect(r.luck!.forward).toBe(true)
-    expect(r.luck!.pillars.slice(0, 3).map((p) => p.stem + p.branch)).toEqual(['戊子', '己丑', '庚寅'])
+    expect(r.luck.forward).toBe(true)
+    expect(r.luck.pillars.slice(0, 3).map((p) => p.stem + p.branch)).toEqual(['戊子', '己丑', '庚寅'])
   })
   test('Yang-year female runs backward', () => {
     const r = computeChart({ ...base, gender: 'female', date: { year: 1940, month: 11, day: 27 }, time: { hour: 7, minute: 12 }, timeZone: 'America/Los_Angeles' })
-    expect(r.luck!.forward).toBe(false)
-    expect(r.luck!.pillars.slice(0, 3).map((p) => p.stem + p.branch)).toEqual(['丙戌', '乙酉', '甲申'])
+    expect(r.luck.forward).toBe(false)
+    expect(r.luck.pillars.slice(0, 3).map((p) => p.stem + p.branch)).toEqual(['丙戌', '乙酉', '甲申'])
   })
   test('pillars are ten years apart', () => {
     const r = computeChart({ ...base, date: { year: 2005, month: 12, day: 23 }, time: { hour: 8, minute: 37 }, timeZone: 'Asia/Shanghai' })
-    const years = r.luck!.pillars.map((p) => p.startYear)
+    const years = r.luck.pillars.map((p) => p.startYear)
     years.slice(1).forEach((y, i) => expect(y - years[i]).toBe(10))
-    expect(r.luck!.pillars).toHaveLength(8)
+    expect(r.luck.pillars).toHaveLength(8)
   })
 })
 

@@ -136,13 +136,14 @@ describe('rules and settings', () => {
     expect(same.input.hourBranch).toBe('子')
     expect(next.input.lunarDay).toBe(same.input.lunarDay + 1)
   })
-  it('needs a birth time and handles a missing gender', () => {
+  it('needs a birth time, and always runs the periods: a woman goes the other way', () => {
     expect(ziweiChart(computeChart({ ...base, time: null }))).toBeNull()
-    const u = ziweiChart(computeChart({ ...base, gender: 'unspecified' }))!
-    expect(u.forward).toBeNull()
-    expect(u.palaces.some((p) => p.decade)).toBe(false)
-    expect(periodFor(u, 2026).decade).toBeUndefined()
-    expect(ziweiReading(u, today).sections.some((s) => s.id === 'decade')).toBe(false)
+    const m = ziweiChart(computeChart({ ...base, gender: 'male' }))!
+    const f = ziweiChart(computeChart({ ...base, gender: 'female' }))!
+    expect(f.forward).toBe(!m.forward)
+    expect(f.palaces.every((p) => p.decade)).toBe(true)
+    expect(periodFor(f, 2026).decade).toBeDefined()
+    expect(ziweiReading(f, today).sections.some((s) => s.id === 'decade')).toBe(true)
   })
   it('keeps the main-star geometry for every birth day and bureau', () => {
     for (const n of [2, 3, 4, 5, 6]) {

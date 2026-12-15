@@ -30,6 +30,7 @@ Birth details are entered once on the first tab and shared by every art. Several
 Other parts:
 
 - `src/people/`: saved people, the "me" person used by calendars, download and load of the people file (`bazi-iching-people` format).
+- Gender is male or female only (Po's call, December 2026), so luck pillars, 大運/대운, 大限 and the Gua number always compute. Older saved people, the saved "my chart" and imported people files with `'unspecified'` or no gender load as male (`normaliseForm` in `people.ts`, `normaliseGender` in `chart.ts`); the old Flying Stars per-person count choice (`bazi.flyingstars.gender.v1`) is deleted on load.
 - `src/systems/systems.ts` and `SystemsPage.tsx`: the picking page with each art's origin, how it works, strengths and limits.
 - `src/shared/settings.ts`: the one 23:00 day rule shared by chart and calendar.
 - `src/export/`: the Bazi `bazi-chart/v1` text export (see `docs/claude-export.md`).

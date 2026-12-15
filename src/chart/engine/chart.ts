@@ -19,7 +19,10 @@ import {
   type LocalDateTime,
 } from './time'
 
-export type Gender = 'male' | 'female' | 'unspecified'
+export type Gender = 'male' | 'female'
+
+/** Reads a stored or imported gender. Anything other than 'female' (old 'unspecified', missing, junk) becomes 'male'. */
+export const normaliseGender = (g: unknown): Gender => (g === 'female' ? 'female' : 'male')
 
 import type { ZiHourRule } from '../../shared/settings'
 export type { ZiHourRule } from '../../shared/settings'
@@ -93,7 +96,7 @@ export interface ChartResult {
     startDate: { year: number; month: number; day: number }
     startAfter: { years: number; months: number; days: number }
     pillars: LuckPillar[]
-  } | null
+  }
   /** Strength, favourable elements, pattern, stars, interactions, Ming Gua. */
   analysis: ChartAnalysis
   /** Conception, Breath, Life and Body palaces. */
@@ -177,36 +180,31 @@ export function computeChart(input: ChartInput): ChartResult {
   const analysis = analyseChart(simple, { gender: input.gender, birthYear: input.date.year, lifeStage })
   const elements = scoreElements(pillars, analysis)
 
-  let luck: ChartResult['luck'] = null
-  if (input.gender === 'unspecified') {
-    notes.push('Gender not given: luck pillars need it for direction, so they are left out.')
-  } else {
-    const yun = bjEc.getYun(input.gender === 'male' ? 1 : 0, 1)
-    const birthYear = input.date.year
-    const start = yun.getStartSolar()
-    luck = {
-      forward: yun.isForward(),
-      startDate: { year: start.getYear(), month: start.getMonth(), day: start.getDay() },
-      startAfter: { years: yun.getStartYear(), months: yun.getStartMonth(), days: yun.getStartDay() },
-      pillars: yun
-        .getDaYun(9)
-        .slice(1)
-        .map((d) => {
-          const { stem, branch } = splitGanZhi(d.getGanZhi())
-          return {
-            index: d.getIndex(),
-            stem,
-            branch,
-            stemTenGod: tenGod(dm, stem),
-            branchTenGod: tenGod(dm, BRANCH_INFO[branch].hidden[0]),
-            startYear: d.getStartYear(),
-            endYear: d.getEndYear(),
-            startAge: d.getStartYear() - birthYear,
-          }
-        }),
-    }
-    if (!timeKnown) notes.push('Luck pillar start date is approximate because the birth time is unknown.')
+  const yun = bjEc.getYun(input.gender === 'female' ? 0 : 1, 1)
+  const birthYear = input.date.year
+  const start = yun.getStartSolar()
+  const luck: ChartResult['luck'] = {
+    forward: yun.isForward(),
+    startDate: { year: start.getYear(), month: start.getMonth(), day: start.getDay() },
+    startAfter: { years: yun.getStartYear(), months: yun.getStartMonth(), days: yun.getStartDay() },
+    pillars: yun
+      .getDaYun(9)
+      .slice(1)
+      .map((d) => {
+        const { stem, branch } = splitGanZhi(d.getGanZhi())
+        return {
+          index: d.getIndex(),
+          stem,
+          branch,
+          stemTenGod: tenGod(dm, stem),
+          branchTenGod: tenGod(dm, BRANCH_INFO[branch].hidden[0]),
+          startYear: d.getStartYear(),
+          endYear: d.getEndYear(),
+          startAge: d.getStartYear() - birthYear,
+        }
+      }),
   }
+  if (!timeKnown) notes.push('Luck pillar start date is approximate because the birth time is unknown.')
 
   return {
     input,
