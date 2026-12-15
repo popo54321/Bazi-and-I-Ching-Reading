@@ -31,6 +31,9 @@ export default function InstallButton({ compact = false }: { compact?: boolean }
             <b>Android:</b> open this page in Chrome, tap the <b>⋮</b> menu, then <b>Add to Home screen</b> or <b>Install app</b>.
           </li>
           <li>
+            <b>Samsung Internet:</b> tap the <b>☰</b> menu, then <b>Add page to</b> and <b>Home screen</b>.
+          </li>
+          <li>
             <b>Computer:</b> in Chrome or Edge, use the install icon at the right of the address bar.
           </li>
           <li>
