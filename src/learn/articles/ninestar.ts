@@ -36,7 +36,7 @@ export const ninestar: Article = {
       paras: [
         'The grid is the Lo Shu 洛書, the “writing from the river Luo”. Legend says it appeared on the back of a turtle that came out of the river in the time of Yu the Great. It is a magic square: the numbers one to nine are set out so that every row, column and diagonal adds up to fifteen, with five in the centre. The legend cannot be dated, but the nine-palace (九宮) layout is old. A diviner’s board laid out in nine palaces was found in a Han dynasty tomb at Shuanggudui, closed in 165 BC.',
         'In China the nine colour-and-number stars (紫白九星) became part of the calendar and of feng shui. Almanacs listed the ruling star of the year, month and day, and feng shui masters used the same stars, flown around the nine palaces, to judge buildings and directions. The Flying Stars school of feng shui still works with these stars today.',
-        'The stars came to Japan with Chinese calendar learning and were printed in Japanese almanacs. Japan already had a strong habit of attending to directions: in the Heian court, people would set out the day before in another direction (方違え) to avoid travelling straight towards a direction that was closed that day.',
+        'The stars came to Japan with Chinese calendar learning and were printed in Japanese almanacs. Japan already had a strong habit of attending to directions: in the Heian court, someone who had to travel towards a direction that was closed that day would first go somewhere else, stay the night, and set off again from there (方違え).',
         'The system as it is now taught in Japan was put together in the Taishō era (1912–1926) by Sonoda Shinjirō 園田真次郎, who called it 気学, “the study of ki”. Most accounts date his founding of 気学 to around 1924. He brought the year, month and day stars together with the trigrams and the five elements into a method for reading people and, above all, for choosing directions. The name 九星気学 and most of the rules taught in Japan today go back to him and his students.',
       ],
     },
@@ -98,8 +98,8 @@ export const ninestar: Article = {
     {
       heading: 'How it is used today',
       paras: [
-        'In Japan 九星気学 is everyday knowledge. Yearly almanacs and fortune books are sorted by the nine stars, magazines run star forecasts, and some people still check the year’s lucky direction before buying a house or picking a school. It sits beside 六曜, the six-day cycle that decides which days are good for weddings and funerals, in the same almanacs.',
-        'In the West, Nine Star Ki spread mostly through the macrobiotic movement. Michio Kushi 久司道夫 (1926–2014), who taught macrobiotics in Boston from the 1950s on, taught Nine Star Ki as part of the same Japanese view of ki, food and the seasons, and wrote a book on it. Much English writing on the subject comes from his students and is gentler on the direction rules than Japanese practice.',
+        'In Japan 九星気学 is everyday knowledge. Yearly almanacs and fortune books are sorted by the nine stars, magazines run star forecasts, and some people still check the year’s lucky direction before buying a house. It sits beside 六曜, the six-day cycle that decides which days are good for weddings and funerals, in the same almanacs.',
+        'In the West, Nine Star Ki spread mostly through the macrobiotic movement. Michio Kushi 久司道夫 (1926–2014), who settled in the United States after the Second World War and taught macrobiotics from Boston, taught Nine Star Ki as part of the same Japanese view of ki, food and the seasons, and wrote a book on it. Much English writing on the subject comes from his students.',
       ],
     },
     {
@@ -134,7 +134,7 @@ export const ninestar: Article = {
     { term: '暗剣殺 (ankensatsu)', meaning: 'The Dark Sword: the direction opposite Five Yellow.' },
     { term: '本命殺 and 本命的殺', meaning: 'The direction where your own star sits, and the one opposite it; both bad for you.' },
     { term: '歳破 and 月破', meaning: 'The direction opposite the year’s or month’s animal sign, said to be broken.' },
-    { term: '方違え (katatagae)', meaning: 'The old Heian court habit of setting out in another direction first to avoid a closed one.' },
+    { term: '方違え (katatagae)', meaning: 'The old Heian court habit of stopping the night somewhere else first, so as not to travel straight towards a closed direction.' },
     { term: '六曜 (rokuyō)', meaning: 'A six-day cycle of lucky and unlucky days printed in Japanese calendars beside the stars.' },
   ],
   sources: [
