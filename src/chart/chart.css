@@ -36,3 +36,27 @@ button.link { border: 0; background: none; padding: 0; color: var(--accent); tex
   .pillars { grid-template-columns: 5rem repeat(4, 1fr) !important; font-size: 0.85rem; }
   .el-row { grid-template-columns: 5.5rem 1fr 7rem; }
 }
+
+/* Analysis */
+.verdict { font-size: 1.05rem; }
+.chips-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0.3rem 0; }
+.chip { border: 1px solid currentColor; border-radius: 999px; padding: 0.05rem 0.6rem; font-size: 0.9rem; background: var(--card); }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+.two-col h3 { margin-top: 0; }
+.bg-accent { background: var(--accent); }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.table th { color: var(--accent); font-family: var(--serif); font-weight: 600; }
+.tone-harmony::marker { color: var(--wood); }
+.tone-tension::marker { color: var(--fire); }
+.luck-col { cursor: pointer; }
+.luck-col.v-favourable { border-top: 4px solid var(--wood); }
+.luck-col.v-challenging { border-top: 4px solid var(--fire); }
+.luck-col.v-mixed { border-top: 4px solid var(--gold); }
+.luck-col.selected { outline: 2px dashed var(--gold); }
+.verdict-tag { font-size: 0.75rem; font-weight: 600; }
+.verdict-tag.favourable { color: var(--wood); }
+.verdict-tag.challenging { color: var(--fire); }
+.verdict-tag.mixed { color: var(--gold); }
+tr.this-year { background: rgb(168 40 30 / 0.07); }
+.void { color: var(--muted); font-style: italic; }

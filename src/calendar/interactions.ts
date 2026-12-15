@@ -3,27 +3,27 @@
 
 import { type Branch, type Pillar, type Stem, type TenGod, hiddenStems, parsePillar, tenGod } from './ganzhi.ts';
 
-const pairKey = (a: string, b: string) => [a, b].sort().join('');
+export const pairKey = (a: string, b: string) => [a, b].sort().join('');
 const pairs = (list: [string, string, string?][]) => new Map(list.map(([a, b, note]) => [pairKey(a, b), note ?? '']));
 
-const STEM_COMBINE = pairs([['甲', '己', 'Earth'], ['乙', '庚', 'Metal'], ['丙', '辛', 'Water'], ['丁', '壬', 'Wood'], ['戊', '癸', 'Fire']]);
-const STEM_CLASH = pairs([['甲', '庚'], ['乙', '辛'], ['丙', '壬'], ['丁', '癸']]);
+export const STEM_COMBINE = pairs([['甲', '己', 'Earth'], ['乙', '庚', 'Metal'], ['丙', '辛', 'Water'], ['丁', '壬', 'Wood'], ['戊', '癸', 'Fire']]);
+export const STEM_CLASH = pairs([['甲', '庚'], ['乙', '辛'], ['丙', '壬'], ['丁', '癸']]);
 
-const SIX_COMBINE = pairs([['子', '丑', 'Earth'], ['寅', '亥', 'Wood'], ['卯', '戌', 'Fire'], ['辰', '酉', 'Metal'], ['巳', '申', 'Water'], ['午', '未', 'Fire/Earth']]);
-const SIX_CLASH = pairs([['子', '午'], ['丑', '未'], ['寅', '申'], ['卯', '酉'], ['辰', '戌'], ['巳', '亥']]);
-const SIX_HARM = pairs([['子', '未'], ['丑', '午'], ['寅', '巳'], ['卯', '辰'], ['申', '亥'], ['酉', '戌']]);
-const DESTRUCTION = pairs([['子', '酉'], ['卯', '午'], ['辰', '丑'], ['未', '戌'], ['寅', '亥'], ['巳', '申']]);
-const PUNISHMENT = pairs([
+export const SIX_COMBINE = pairs([['子', '丑', 'Earth'], ['寅', '亥', 'Wood'], ['卯', '戌', 'Fire'], ['辰', '酉', 'Metal'], ['巳', '申', 'Water'], ['午', '未', 'Fire/Earth']]);
+export const SIX_CLASH = pairs([['子', '午'], ['丑', '未'], ['寅', '申'], ['卯', '酉'], ['辰', '戌'], ['巳', '亥']]);
+export const SIX_HARM = pairs([['子', '未'], ['丑', '午'], ['寅', '巳'], ['卯', '辰'], ['申', '亥'], ['酉', '戌']]);
+export const DESTRUCTION = pairs([['子', '酉'], ['卯', '午'], ['辰', '丑'], ['未', '戌'], ['寅', '亥'], ['巳', '申']]);
+export const PUNISHMENT = pairs([
   ['寅', '巳', 'ungrateful'], ['巳', '申', 'ungrateful'], ['寅', '申', 'ungrateful'],
   ['丑', '戌', 'bullying'], ['戌', '未', 'bullying'], ['丑', '未', 'bullying'],
   ['子', '卯', 'rude'],
 ]);
-const SELF_PUNISH = new Set(['辰', '午', '酉', '亥']);
+export const SELF_PUNISH = new Set(['辰', '午', '酉', '亥']);
 
-const THREE_HARMONY: [Branch[], string][] = [
+export const THREE_HARMONY: [Branch[], string][] = [
   [['申', '子', '辰'], 'Water'], [['亥', '卯', '未'], 'Wood'], [['寅', '午', '戌'], 'Fire'], [['巳', '酉', '丑'], 'Metal'],
 ];
-const DIRECTIONAL: [Branch[], string][] = [
+export const DIRECTIONAL: [Branch[], string][] = [
   [['寅', '卯', '辰'], 'Wood'], [['巳', '午', '未'], 'Fire'], [['申', '酉', '戌'], 'Metal'], [['亥', '子', '丑'], 'Water'],
 ];
 
