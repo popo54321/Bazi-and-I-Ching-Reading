@@ -58,10 +58,14 @@ To do:
 
 - [ ] From Good days and Today, download chosen days and times as an `.ics` file that a phone calendar can open.
 
-### 7. Android install button and a downloadable APK (Po asked)
+### 7. Android APK with auto-updating content (Po asked; keep for last)
 
-- [ ] Step 3's install button covers Android in Chrome.
-- [ ] For a real APK: wrap the web app as a Trusted Web Activity (for example with Bubblewrap), build it in GitHub Actions and attach the APK to a GitHub release, with a "Download for Android" link in the app. This needs a signing key kept as a GitHub secret, which only Po can add, so ask Po before this part. Installing needs "install unknown apps" allowed on the phone; say so next to the link.
+Po wants the APK to update itself the way Tally and the money tracker do, so a new version does not need reinstalling, and the app to open fast. This is the ordinary web-in-an-app pattern, not any way of getting around Google's checks (Po confirmed, 15 December 2026).
+
+- [ ] Step 3's install button already covers Android in Chrome (add to home screen).
+- [ ] For a real APK: wrap the web app as a Trusted Web Activity (for example with Bubblewrap), build it in GitHub Actions and attach the APK to a GitHub release, with a "Download for Android" button in the app for the first install. This needs a signing key kept as a GitHub secret, which only Po can add, so ask Po before this part. Installing needs "install unknown apps" allowed on the phone; say so next to the button.
+- [ ] A Trusted Web Activity shows the live web app, so once the APK is installed each new version appears by itself when the site is updated, with no reinstall. That is the auto-update Po means. The APK itself changes only when the wrapper or the icons change.
+- [ ] Make it open fast: split the web bundle so a tab's code loads only when it is opened (lazy `import`), rather than all arts loading on first paint. This helps every platform, not only Android.
 
 ### 8. Fortune telling tab: more Plum Blossom methods and other arts (Po asked)
 
