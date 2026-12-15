@@ -1,0 +1,44 @@
+.vd-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0.5rem 0; }
+.vd-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.vd-chart { margin: 0; }
+.vd-chart svg { width: 100%; height: auto; display: block; background: #fffdf7; }
+.vd-chart figcaption { font-size: 0.85rem; text-align: center; color: var(--muted); margin-top: 0.2rem; }
+.vd-frame, .vd-cell { fill: none; stroke: #8b6f47; stroke-width: 1.5; }
+.vd-line { stroke: #8b6f47; stroke-width: 1; fill: none; }
+.vd-asc { fill: #f6ecd2; stroke: #8b6f47; stroke-width: 1; }
+.vd-centre { fill: #fbf6ec; stroke: #8b6f47; stroke-width: 1; }
+.vd-num { font-size: 10px; fill: #8b7a66; font-family: var(--sans); }
+.vd-pl { font-size: 12px; fill: var(--text, #2b2118); font-family: var(--sans); font-weight: 600; }
+.vd-pl .vd-strong { fill: var(--wood); }
+.vd-pl .vd-weak { fill: var(--fire); }
+.vd-pl .vd-lagna { fill: var(--accent); }
+.vd-title { font-size: 15px; fill: var(--accent); font-family: var(--serif); }
+.vd-table td { vertical-align: top; }
+.table-wrap { overflow-x: auto; }
+.vd-dasha { display: grid; gap: 0.3rem; }
+.vd-maha { border: 1px solid var(--border); border-radius: 6px; background: var(--card); }
+.vd-maha.current { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+.vd-maha-head { display: flex; gap: 0.6rem; align-items: baseline; width: 100%; padding: 0.35rem 0.6rem; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.vd-antars { margin: 0 0 0.4rem; padding-left: 1.6rem; }
+.vd-antars li.current { font-weight: 700; color: var(--accent); }
+.good-text { color: var(--wood); }
+.bad-text { color: var(--fire); }
+/* Calendar */
+.vd-cal .day .vd-tithi { font-size: 0.72rem; }
+.vd-cal .day .vd-nak { font-size: 0.68rem; color: var(--muted); }
+.vd-cal .day.today { outline: 2px solid var(--gold); outline-offset: -2px; }
+.vd-cal .day.today.selected { outline-color: var(--accent); }
+.vd-cal .day.feel-good { border-left: 4px solid var(--wood); }
+.vd-cal .day.feel-bad { border-left: 4px solid var(--fire); }
+.vd-mark { display: inline-block; font-size: 0.65rem; padding: 0 0.25rem; border-radius: 3px; margin: 1px; }
+.vd-mark.holy { background: #f4e2a6; color: #5a4300; }
+.vd-mark.bad { background: #ecd0cb; color: #6d1f14; }
+.vd-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.8rem; margin: 0.5rem 0; }
+.vd-legend span { display: inline-flex; align-items: center; gap: 0.3rem; }
+.vd-key { display: inline-block; width: 1rem; height: 0.8rem; border: 1px solid var(--border); border-radius: 2px; background: var(--card); }
+.vd-key.good { border-left: 4px solid var(--wood); }
+.vd-key.bad { border-left: 4px solid var(--fire); }
+.vd-key.gen-good { box-shadow: inset 0 -3px 0 var(--wood); }
+.vd-key.gen-bad { box-shadow: inset 0 -3px 0 var(--fire); }
+.vd-key.today { outline: 2px solid var(--gold); }
+.vd-times { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.2rem 1rem; font-size: 0.88rem; }
