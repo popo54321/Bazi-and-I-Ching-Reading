@@ -5,8 +5,8 @@
 .fs-mansions { columns: 2; column-gap: 1.2rem; padding-left: 1.1rem; margin: 0.4rem 0; }
 .fs-home-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0; }
 
-.fs-sgrid { display: grid; grid-template-columns: repeat(3, 4rem); grid-template-rows: repeat(3, 4rem); border: 2px solid #8b6f47; background: #fffdf7; }
-.fs-scell { border: 1px solid #d9c9a8; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; font-size: 1.05rem; }
+.fs-sgrid { display: grid; grid-template-columns: repeat(3, 4rem); grid-template-rows: repeat(3, 4rem); border: 2px solid var(--board-line); background: var(--card); }
+.fs-scell { border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; font-size: 1.05rem; }
 .fs-scell .fs-dir { position: absolute; top: 2px; left: 3px; font-size: 0.58rem; color: #8b7a66; }
 .fs-scell.good { background: #e3f1df; }
 .fs-scell.bad { background: #f8e1dd; }
@@ -16,8 +16,8 @@
 .fs-board { margin: 0; }
 .fs-board figcaption { font-size: 0.82rem; margin-bottom: 0.3rem; color: var(--muted); max-width: 13rem; }
 
-.fs-grid { display: grid; grid-template-columns: repeat(3, 6.2rem); grid-template-rows: repeat(3, 6.2rem); border: 2px solid #8b6f47; background: #fffdf7; }
-.fs-cell { position: relative; border: 1px solid #d9c9a8; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; font: inherit; color: var(--text); padding: 0; cursor: pointer; }
+.fs-grid { display: grid; grid-template-columns: repeat(3, 6.2rem); grid-template-rows: repeat(3, 6.2rem); border: 2px solid var(--board-line); background: var(--card); }
+.fs-cell { position: relative; border: 1px solid var(--border); background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; font: inherit; color: var(--text); padding: 0; cursor: pointer; }
 .fs-cell:hover { border-color: var(--gold); }
 .fs-cell.selected { outline: 3px solid var(--accent); outline-offset: -3px; }
 .fs-cell.facing { box-shadow: inset 0 0 0 2px var(--gold); }
@@ -41,10 +41,10 @@
 .fs-form-body > div { flex: 1; min-width: 240px; }
 .fs-form-buttons { margin-top: 0.4rem; }
 
-.fs-ring .ring-out { fill: #fffdf7; stroke: #8b6f47; stroke-width: 2; }
+.fs-ring .ring-out { fill: var(--card); stroke: var(--board-line); stroke-width: 2; }
 .fs-ring .ring-in { fill: #f6efe0; stroke: #c9b48f; }
-.fs-ring .edge { stroke: #d9c9a8; stroke-width: 0.8; }
-.fs-ring .edge.major { stroke: #8b6f47; stroke-width: 1.6; }
+.fs-ring .edge { stroke: var(--border); stroke-width: 0.8; }
+.fs-ring .edge.major { stroke: var(--board-line); stroke-width: 1.6; }
 .fs-ring .mt { font-family: var(--cjk); font-size: 10px; }
 .fs-ring .mt.yang { fill: var(--fire); }
 .fs-ring .mt.yin { fill: #3a332c; }

@@ -24,7 +24,7 @@
 .nu-row > div:first-child { max-width: 260px; }
 .nu-facts { flex: 1; min-width: 220px; }
 .nu-facts p { margin: 0.3rem 0; }
-.nu-grid { display: grid; grid-template-columns: repeat(3, 3.6rem); grid-template-rows: repeat(3, 3.6rem); border: 2px solid #8b6f47; background: #fffdf7; width: max-content; }
+.nu-grid { display: grid; grid-template-columns: repeat(3, 3.6rem); grid-template-rows: repeat(3, 3.6rem); border: 2px solid var(--board-line); background: var(--card); width: max-content; }
 .nu-cell { border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
 .nu-cell-n { position: absolute; top: 2px; left: 4px; font-size: 0.65rem; color: var(--muted); }
 .nu-cell-c { font-size: 1.3rem; font-weight: 700; }

@@ -8,6 +8,7 @@ import { PURPOSES } from '../../calendar/goodDays'
 import { GROUPS } from '../../systems/groups'
 import type { SystemId } from '../../systems/systems'
 import { groupThemeStyle, themeStyle } from '../../systems/themes'
+import { usePageArt } from '../../systems/pageTheme'
 import { loadHomes } from '../../systems/flyingstars/home'
 import { useNameEntry, type NameEntry } from '../../systems/numerology/names'
 import { copyText } from '../copyToClipboard'
@@ -107,6 +108,7 @@ export default function ExportPage() {
   const s = usePeople()
   const [zi] = useZiHourRule()
   const [opts, setOpts] = useState<Options>(loadOptions)
+  usePageArt(opts.arts.length === 1 ? opts.arts[0] : null)
   const [chosenId, setChosenId] = useState<string>(() => activePerson(s).id)
   const [secondId, setSecondId] = useState<string>('')
   const [result, setResult] = useState<{ key: string; parts: Part[]; name: string; from: string; to: string } | null>(null)

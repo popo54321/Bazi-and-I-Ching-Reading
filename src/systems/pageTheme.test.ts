@@ -1,0 +1,24 @@
+// The whole page takes an art's theme: the root variables, the seal and the
+// browser's theme colour follow the art, and null brings back the Bazi look.
+import { describe, expect, it } from 'vitest'
+import { SEALS, rootVars } from './pageTheme'
+import { THEMES } from './themes'
+import { SYSTEMS } from './systems'
+
+describe('page theme', () => {
+  it('gives every art a seal and full root colours', () => {
+    for (const s of SYSTEMS) {
+      expect(SEALS[s.id]).toBeTruthy()
+      const v = rootVars(s.id)
+      expect(v['--bg']).toBe(THEMES[s.id].paper)
+      expect(v['--accent']).toBe(THEMES[s.id].accent)
+      expect(v['--serif']).toBe(THEMES[s.id].font)
+    }
+  })
+  it('falls back to the Bazi look', () => {
+    expect(rootVars(null)).toEqual(rootVars('bazi'))
+  })
+  it('differs between arts', () => {
+    expect(rootVars('vedic')['--bg']).not.toBe(rootVars('western')['--bg'])
+  })
+})

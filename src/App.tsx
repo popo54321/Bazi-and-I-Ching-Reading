@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { PageArtContext, SEALS, applyPageTheme } from './systems/pageTheme'
+import type { SystemId } from './systems/systems'
 import ProfilePage from './people/ProfilePage'
 import ReadPage from './systems/ReadPage'
 import CalendarPage from './calendar/CalendarPage'
@@ -26,6 +28,8 @@ function fromHash(): TabId {
 export default function App() {
   const [tab, setTab] = useState<TabId>(fromHash)
   useSyncMe()
+  const [pageArt, setPageArt] = useState<SystemId | null>(null)
+  useEffect(() => applyPageTheme(pageArt), [pageArt])
   // Links such as <a href="#iching"> switch tabs too.
   useEffect(() => {
     const onHash = () => {
@@ -41,10 +45,11 @@ export default function App() {
     window.scrollTo({ top: 0 })
   }
   return (
+    <PageArtContext.Provider value={setPageArt}>
     <div className="app">
       <header className="app-header">
         <h1>
-          <span className="seal" aria-hidden="true">八字</span>
+          <span className={`seal seal-${pageArt ?? 'bazi'}`} aria-hidden="true">{SEALS[pageArt ?? 'bazi']}</span>
           <span>
             Bazi &amp; I Ching Reading
             <small>四柱八字 · 萬年曆 · 梅花易數</small>
@@ -68,5 +73,6 @@ export default function App() {
       </main>
       <footer className="app-footer">For reflection, not fate. Everything is calculated in your browser.</footer>
     </div>
+    </PageArtContext.Provider>
   )
 }
