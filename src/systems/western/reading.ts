@@ -1,6 +1,7 @@
 import { POINT_GLYPH, SIGN_GLYPH, fmtDeg, type Point } from '../../astro/ephemeris'
 import type { Reading, ReadingSection } from '../../reading/types'
 import { SIGN_ELEMENT, progressed, returns, transits, type WesternChart } from './western'
+import { PLAIN_ELEMENT, PLAIN_FORCE, PLAIN_LINK, PLAIN_MODE, PLAIN_MOON_NEED, PLAIN_PHASE, PLAIN_POINT, PLAIN_TRANSIT_VERB } from './plainTexts'
 import { ASPECT_TEXT, DIGNITY_TEXT, ELEMENT_TEXT, HOUSE_TEXT, MODALITY_TEXT, POINT_TEXT, SIGN_TEXT } from './texts'
 
 const kw = (x: string) => x.replace(/, ([^,]+)$/, ' and $1')
@@ -44,6 +45,12 @@ export function westernReading(c: WesternChart, today = new Date()): Reading {
         : 'Rising sign: add an exact birth time and place to see your ascendant and houses.',
       `The Moon was a ${c.moonPhase.name} (${c.moonPhase.illumination}% lit) when you were born. ${phaseText(c.moonPhase.name)}`,
     ],
+    plainTitle: 'Who you are at heart',
+    plain: [
+      `Your star sign is ${sun.sign}. ${SIGN_TEXT[sun.sign].profile} Watch out for ${SIGN_TEXT[sun.sign].shadow}.`,
+      `On the inside, ${PLAIN_MOON_NEED[moon.sign]}. Under stress you may slip into ${SIGN_TEXT[moon.sign].shadow}.${!c.timeKnown ? ' Without a birth time this part is a little less certain.' : ''}`,
+      `${c.asc ? `People meeting you for the first time see someone ${kw(SIGN_TEXT[c.asc.sign].keywords)}.` : 'Add your exact birth time and place to see how you come across to others.'} ${PLAIN_PHASE[c.moonPhase.name] ?? ''}`.trim(),
+    ],
   })
 
   sections.push({
@@ -52,6 +59,8 @@ export function westernReading(c: WesternChart, today = new Date()): Reading {
     native: 'Planets in signs and houses',
     paragraphs: ['Each planet is a part of you; its sign shows the style and its house shows where in life it acts.'],
     bullets: (['Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'] as Point[]).map((k) => planetPara(c, k)),
+    plainTitle: 'Your different sides',
+    plain: planetsPlain(c),
   })
 
   const els = Object.entries(c.elements).sort((a, b) => b[1] - a[1])
@@ -70,6 +79,16 @@ export function westernReading(c: WesternChart, today = new Date()): Reading {
           ]
         : []),
     ],
+    plainTitle: 'Your natural mix',
+    plain: [
+      `${PLAIN_ELEMENT[els[0][0]].high}${els[3][1] / total < 0.12 ? ` ${PLAIN_ELEMENT[els[3][0]].low}` : ''}`,
+      PLAIN_MODE[mods[0][0]],
+      ...(c.hemispheres
+        ? [
+            `${c.hemispheres.above > c.hemispheres.below ? 'You live a public, outward life and are shaped by the world around you.' : 'Your private life, home and inner world come first.'} ${c.hemispheres.east > c.hemispheres.west ? 'You tend to make your own chances.' : 'You grow most through other people.'}`,
+          ]
+        : []),
+    ],
   })
 
   const strong = c.aspects.filter((a) => a.orb <= 4 && a.a !== 'Lilith' && a.b !== 'Lilith').slice(0, 12)
@@ -78,6 +97,8 @@ export function westernReading(c: WesternChart, today = new Date()): Reading {
     title: 'Key aspects',
     native: 'How the planets talk to each other',
     paragraphs: ['The tightest angles between planets are the strongest patterns in your personality.'],
+    plainTitle: 'How your sides get along',
+    plain: aspectsPlain(strong),
     bullets: strong.map((a) => `${name(a.a)} ${a.glyph} ${name(a.b)} (${a.name}, ${a.orb}°): ${POINT_TEXT[a.a].role} and ${POINT_TEXT[a.b].role} ${ASPECT_TEXT[a.name]}.`),
   })
 
@@ -96,6 +117,12 @@ export function westernReading(c: WesternChart, today = new Date()): Reading {
       `Mars in ${mars.sign}: desire and pursuit are ${kw(SIGN_TEXT[mars.sign].keywords)}.`,
       c.cusps ? `Your 7th house of partnership starts in ${signOf(c.cusps[6])}: you are drawn to partners who are ${kw(SIGN_TEXT[signOf(c.cusps[6])].keywords)}.` : '',
     ].filter(Boolean),
+    plainTitle: 'Love and relationships',
+    plain: [
+      `In love you are ${kw(SIGN_TEXT[venus.sign].keywords)}, and you are drawn to ${SIGN_TEXT[venus.sign].gift}.`,
+      `When you want something or someone, you go after it in ${art(kw(SIGN_TEXT[mars.sign].keywords))} way.`,
+      c.cusps ? `You are drawn to partners who are ${kw(SIGN_TEXT[signOf(c.cusps[6])].keywords)}.` : 'Add your birth time to see the kind of partner you are drawn to.',
+    ],
   })
   sections.push({
     id: 'career',
@@ -107,6 +134,12 @@ export function westernReading(c: WesternChart, today = new Date()): Reading {
       `Jupiter in ${jupiter.sign}${jupiter.house ? ` in the ${ordinal(jupiter.house)} house` : ''}: luck and growth come through ${SIGN_TEXT[jupiter.sign].gift}.`,
       c.fortune ? `Your Part of Fortune is at ${fmtDeg(c.fortune)}, pointing to where wellbeing and material luck come most easily.` : '',
     ].filter(Boolean),
+    plainTitle: 'Work and calling',
+    plain: [
+      c.mc ? `Your working life goes best when you can be ${kw(SIGN_TEXT[c.mc.sign].keywords)}.` : 'Add your birth time to see more about the work that suits you.',
+      `Success comes slowly through ${SIGN_TEXT[saturn.sign].gift}${saturn.house ? `, especially in matters of ${HOUSE_TEXT[saturn.house - 1]}` : ''}. Stick with it, because it builds over the years.`,
+      `Luck and growth tend to come through ${SIGN_TEXT[jupiter.sign].gift}${jupiter.house ? `, often in matters of ${HOUSE_TEXT[jupiter.house - 1]}` : ''}.`,
+    ],
   })
   sections.push({
     id: 'path',
@@ -114,6 +147,11 @@ export function westernReading(c: WesternChart, today = new Date()): Reading {
     native: '☊ North Node',
     paragraphs: [
       `North Node in ${node.sign}${node.house ? ` (${ordinal(node.house)} house)` : ''}: your growth lies in becoming more ${kw(SIGN_TEXT[node.sign].keywords)}, and leaving behind the comfort zone of the opposite sign.`,
+    ],
+    plainTitle: 'Where your life is heading',
+    plain: [
+      `You grow most by becoming more ${kw(SIGN_TEXT[node.sign].keywords)}${node.house ? `, especially in matters of ${HOUSE_TEXT[node.house - 1]}` : ''}. It may feel unfamiliar at first, and that is the point.`,
+      `Out of habit you may fall back on being ${kw(SIGN_TEXT[opposite(node.sign)].keywords)}. Notice when you do, and take one small step the other way.`,
     ],
   })
 
@@ -130,13 +168,67 @@ export function westernReading(c: WesternChart, today = new Date()): Reading {
     title: 'Now: transits and progressions',
     native: 'Timing',
     paragraphs: timing,
+    plainTitle: 'This year for you',
+    plain: nowPlain(c, prog.moon.sign, tr, sat),
     bullets: tr.length ? tr.map((a) => `${name(a.a)} ${a.glyph} your ${name(a.b)} (${a.name.toLowerCase()}, ${a.applying ? 'building' : 'fading'}): ${name(a.a)}, ${POINT_TEXT[a.a].role}, ${TRANSIT_VERB[a.name]} ${POINT_TEXT[a.b].role}.`) : ['No major slow-planet transits are exact right now: a steady period.'],
   })
 
-  return { system: 'western', headline: `${list(big3)}. Strongest element: ${els[0][0]}.`, sections }
+  const plainHeadline = `You are ${kw(SIGN_TEXT[sun.sign].keywords)} at heart (your star sign is ${sun.sign}), and to feel at ease ${PLAIN_MOON_NEED[moon.sign]}. You have a strong streak of ${PLAIN_ELEMENT[els[0][0]].streak}.`
+  return { system: 'western', headline: `${list(big3)}. Strongest element: ${els[0][0]}.`, plainHeadline, sections }
 }
 
 const signOf = (lon: number) => (['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'] as const)[Math.floor((((lon % 360) + 360) % 360) / 30)]
+
+const SIGN_ORDER = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'] as const
+const opposite = (s: string) => SIGN_ORDER[(SIGN_ORDER.indexOf(s as (typeof SIGN_ORDER)[number]) + 6) % 12]
+const your = (k: string) => `your ${PLAIN_POINT[k as keyof typeof PLAIN_POINT]}`
+const capFirst = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
+
+function planetsPlain(c: WesternChart): string[] {
+  const ps = c.planets.filter((p) => (['Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'] as string[]).includes(p.key))
+  const mercury = ps.find((p) => p.key === 'Mercury')!
+  const easy = ps.filter((p) => p.dignity === 'domicile' || p.dignity === 'exaltation')
+  const hard = ps.filter((p) => p.dignity === 'detriment' || p.dignity === 'fall')
+  const back = ps.filter((p) => p.retrograde)
+  const out = [`You think and talk in ${art(kw(SIGN_TEXT[mercury.sign].keywords))} way.`]
+  const dig: string[] = []
+  if (easy.length) dig.push(`Your ${list(easy.map((p) => PLAIN_POINT[p.key]))} ${easy.length > 1 ? 'work' : 'works'} especially smoothly.`)
+  if (hard.length) dig.push(`Your ${list(hard.map((p) => PLAIN_POINT[p.key]))} ${hard.length > 1 ? 'take' : 'takes'} more conscious effort, and that brings hard-won wisdom.`)
+  out.push(dig.length ? dig.join(' ') : 'None of these sides is especially strong or weak, so they balance each other out.')
+  if (back.length) out.push(`Your ${list(back.slice(0, 4).map((p) => PLAIN_POINT[p.key]))} ${back.length > 1 ? 'work' : 'works'} more inwardly, so you tend to rethink before you act there.`)
+  return out
+}
+
+function aspectsPlain(strong: { a: string; b: string; name: string; nature: string }[]): string[] {
+  if (!strong.length) return ['No two sides of you are tightly locked together, so your traits stay fairly separate and easy to work with one at a time.']
+  const first = strong[0]
+  const out = [`Your strongest pattern links ${your(first.a)} and ${your(first.b)}: they ${PLAIN_LINK[first.name]}.`]
+  const easy = strong.slice(1).find((a) => a.nature === 'harmony')
+  const hard = strong.slice(1).find((a) => a.nature === 'tension')
+  if (easy) out.push(`An easy pairing: ${your(easy.a)} and ${your(easy.b)} ${PLAIN_LINK[easy.name]}.`)
+  if (hard) out.push(`A harder pairing: ${your(hard.a)} and ${your(hard.b)} ${PLAIN_LINK[hard.name]}. Give it patience, because this is where you grow.`)
+  return out
+}
+
+function nowPlain(c: WesternChart, progMoon: keyof typeof SIGN_TEXT, tr: { a: string; b: string; name: string; applying: boolean }[], sat: Date[]): string[] {
+  const out = [`Right now your inner focus is on being ${kw(SIGN_TEXT[progMoon].keywords)}. This mood shifts every two to three years.`]
+  if (tr.length) {
+    out.push(
+      tr
+        .slice(0, 2)
+        .map((a) => `${PLAIN_FORCE[a.a] ?? capFirst(PLAIN_POINT[a.a as keyof typeof PLAIN_POINT])} ${PLAIN_TRANSIT_VERB[a.name]} ${your(a.b)}, ${a.applying ? 'and it is building' : 'though it is fading'}.`)
+        .join(' '),
+    )
+  } else out.push('No big outside pressures are at work right now, so this is a steady time to build.')
+  const born = c.utc.getUTCFullYear()
+  const ages: number[] = []
+  for (const d of sat) {
+    const age = d.getUTCFullYear() - born
+    if (!ages.some((x) => Math.abs(x - age) <= 2)) ages.push(age)
+  }
+  if (ages.length) out.push(`Big turning points of growing up and taking on responsibility fall around age${ages.length > 1 ? 's' : ''} ${list(ages.map(String))}.`)
+  return out
+}
 
 function phaseText(n: string): string {
   return ({

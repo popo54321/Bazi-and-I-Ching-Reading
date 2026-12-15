@@ -2,7 +2,7 @@
 import type { Reading } from './types'
 
 /** Scripts and words a newcomer would not know. */
-const FOREIGN = /[฀-๿ऀ-ॿ぀-ヿ㐀-鿿가-힯]/
+const FOREIGN = /[\p{Script=Thai}\p{Script=Devanagari}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u
 const MAX_SENTENCE_WORDS = 32
 
 /** Returns a list of problems; empty when the reading passes. */
