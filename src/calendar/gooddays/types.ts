@@ -14,6 +14,20 @@ export interface Place {
   timeZone: string
 }
 
+export type SlotRating = 'good' | 'fair' | 'poor'
+
+/** One stretch of the day in an art's own hour system, rated for the purpose. */
+export interface TimeSlot {
+  /** Minutes after local midnight, 0 to 1440. A stretch that crosses midnight is split in two. */
+  from: number
+  to: number
+  rating: SlotRating
+  /** The art's name for the stretch, e.g. "午 Horse hour", "Day watch 3", "Hour of Venus". */
+  label: string
+  /** Why it is rated so, in a few plain words. */
+  note?: string
+}
+
 /** One art's verdict on one day. */
 export interface ArtDay {
   art: ArtId
@@ -23,6 +37,14 @@ export interface ArtDay {
   warnings: string[]
   /** Best time of day, where the art has one, in plain words. */
   best?: string
+  /**
+   * The whole day broken into the art's own time slots, each rated for the
+   * purpose, in time order from 00:00 to 24:00. Missing when the art has no
+   * hour system; then slotsNote says why.
+   */
+  slots?: TimeSlot[]
+  /** A plain note on the breakdown: what the slots are, or why there are none. */
+  slotsNote?: string
   /** The Chinese almanac for the day (Chinese art only), for the detail view. */
   almanac?: Almanac
 }
@@ -35,7 +57,7 @@ export interface DayCtx {
   purpose: Purpose
   person: GdPerson | null
   place: Place
-  /** Only suggest times between 07:00 and 21:00. */
+  /** Pick the best time between 07:00 and 21:00 (slots still cover the whole day). */
   daytimeOnly: boolean
 }
 
@@ -86,4 +108,14 @@ export class Tally {
   done(art: ArtId, cut: [number, number, number], extra: Partial<ArtDay> = {}): ArtDay {
     return { art, score: this.blocked ? -99 : round1(this.score), grade: gradeOf(this.score, this.blocked, cut), reasons: this.reasons, warnings: this.warnings, ...extra }
   }
+}
+
+export const DAY_FROM = 7 * 60
+export const DAY_TO = 21 * 60
+
+/** The slots that fall in waking hours, clipped to 07:00 to 21:00. */
+export function wakingSlots(slots: TimeSlot[]): TimeSlot[] {
+  return slots
+    .filter((s) => s.to > DAY_FROM && s.from < DAY_TO)
+    .map((s) => ({ ...s, from: Math.max(s.from, DAY_FROM), to: Math.min(s.to, DAY_TO) }))
 }

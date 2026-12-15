@@ -13,13 +13,25 @@ import { findDays, rankDays, type DayResult } from './gooddays/finder'
 import { ART_NAMES, ART_ORDER, type ArtDay, type ArtId, type Place } from './gooddays/types'
 import { PURPOSE_PALACE } from './gooddays/ziwei'
 import { usePageArt } from '../systems/pageTheme'
+import { GROUPS, groupOfArt, type GroupId } from '../systems/groups'
+import { GROUP_THEME } from '../systems/themes'
+import SlotTimeline from './gooddays/SlotTimeline'
 
 const ART_KEY = 'bazi.goodDaysArt'
 const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const MAX_ALL = 120
 const MAX_ONE = 400
 
-type Choice = ArtId | 'all'
+type Choice = ArtId | 'all' | `group:${GroupId}`
+
+/** The good-day arts of one culture, in the order the reading page uses. */
+const groupArts = (g: GroupId): ArtId[] => ART_ORDER.filter((a) => groupOfArt(a) === g)
+const GD_GROUPS = GROUPS.map((g) => ({ ...g, gdArts: groupArts(g.id) })).filter((g) => g.gdArts.length)
+const isChoice = (v: string): v is Choice =>
+  v === 'all' || (ART_ORDER as string[]).includes(v) || GD_GROUPS.some((g) => `group:${g.id}` === v)
+const artsOf = (c: Choice): ArtId[] => (c === 'all' ? ART_ORDER : c.startsWith('group:') ? groupArts(c.slice(6) as GroupId) : [c as ArtId])
+/** The name of an art inside its culture's row (the Chinese almanac row would otherwise just say "Chinese"). */
+const IN_GROUP: Partial<Record<ArtId, string>> = { bazi: 'Almanac and Bazi' }
 
 const today = () => {
   const d = new Date()
@@ -29,7 +41,7 @@ const today = () => {
 const loadArt = (): Choice => {
   try {
     const v = localStorage.getItem(ART_KEY)
-    return v && (v === 'all' || (ART_ORDER as string[]).includes(v)) ? (v as Choice) : 'all'
+    return v && isChoice(v) ? v : 'all'
   } catch {
     return 'all'
   }
@@ -64,7 +76,7 @@ function usePerson() {
   }, [s, zi])
 }
 
-function ArtBlock({ a, showName }: { a: ArtDay; showName: boolean }) {
+function ArtBlock({ a, showName, waking }: { a: ArtDay; showName: boolean; waking: boolean }) {
   const [open, setOpen] = useState(false)
   const al = a.almanac
   return (
@@ -76,6 +88,7 @@ function ArtBlock({ a, showName }: { a: ArtDay; showName: boolean }) {
         </div>
       )}
       {a.best && <div className="small">Best time: {a.best}</div>}
+      <SlotTimeline slots={a.slots} note={a.slotsNote} waking={waking} />
       <ul className="small">
         {a.reasons.map((r) => (
           <li key={r} className="harmony">
@@ -121,7 +134,8 @@ function ArtBlock({ a, showName }: { a: ArtDay; showName: boolean }) {
 
 const MARK: Record<string, string> = { Excellent: '★', Good: '✓', Fair: '·', Avoid: '✗' }
 
-function DayCard({ d, all }: { d: DayResult; all: boolean }) {
+function DayCard({ d, all, waking }: { d: DayResult; all: boolean; waking: boolean }) {
+  const byGroup = GD_GROUPS.map((g) => ({ g, arts: d.arts.filter((a) => groupOfArt(a.art) === g.id) })).filter((x) => x.arts.length)
   const [open, setOpen] = useState(false)
   return (
     <div className={`good-day grade-${d.grade.toLowerCase()}`}>
@@ -141,19 +155,36 @@ function DayCard({ d, all }: { d: DayResult; all: boolean }) {
       {all ? (
         <>
           <div className="gd-chips">
-            {d.arts.map((a) => (
-              <span key={a.art} className={`gd-chip ${a.grade.toLowerCase()}`} title={`${ART_NAMES[a.art].name}: ${a.grade}`}>
-                {ART_NAMES[a.art].name} <b>{MARK[a.grade]}</b>
+            {byGroup.map(({ g, arts }) => (
+              <span key={g.id} className="gd-chip-group">
+                {arts.length > 1 && <span className="gd-chip-culture small muted">{g.name}</span>}
+                {arts.map((a) => (
+                  <span key={a.art} className={`gd-chip ${a.grade.toLowerCase()}`} title={`${ART_NAMES[a.art].name}: ${a.grade}`}>
+                    {arts.length > 1 ? (IN_GROUP[a.art] ?? ART_NAMES[a.art].name) : g.name} <b>{MARK[a.grade]}</b>
+                  </span>
+                ))}
               </span>
             ))}
           </div>
           <button className="link-btn small" onClick={() => setOpen(!open)}>
-            {open ? 'Hide each art’s reasons' : 'Show each art’s reasons and best times'}
+            {open ? 'Hide each art’s reasons and times' : 'Show each art’s reasons and good times'}
           </button>
-          {open && d.arts.map((a) => <ArtBlock key={a.art} a={a} showName />)}
+          {open &&
+            byGroup.map(({ g, arts }) => (
+              <div key={g.id} className="gd-culture">
+                {byGroup.length > 1 && (
+                  <h4 className="gd-culture-name">
+                    {g.name} <span className="small muted">{g.native}</span>
+                  </h4>
+                )}
+                {arts.map((a) => (
+                  <ArtBlock key={a.art} a={a} showName waking={waking} />
+                ))}
+              </div>
+            ))}
         </>
       ) : (
-        <ArtBlock a={d.arts[0]} showName={false} />
+        <ArtBlock a={d.arts[0]} showName={false} waking={waking} />
       )}
     </div>
   )
@@ -162,7 +193,8 @@ function DayCard({ d, all }: { d: DayResult; all: boolean }) {
 export default function GoodDaysView() {
   const who = usePerson()
   const [art, setArtState] = useState<Choice>(loadArt)
-  usePageArt(art === 'all' ? null : art)
+  const chosenGroup = art.startsWith('group:') ? (art.slice(6) as GroupId) : null
+  usePageArt(art === 'all' ? null : chosenGroup ? GROUP_THEME[chosenGroup] : (art as ArtId))
   const setArt = (a: Choice) => {
     setArtState(a)
     try {
@@ -181,7 +213,8 @@ export default function GoodDaysView() {
   const [placeChoice, setPlaceChoice] = useState<'bangkok' | 'birth'>('bangkok')
   const purpose = PURPOSES.find((p) => p.id === purposeId)!
   const place = placeChoice === 'birth' && who?.birthPlace ? who.birthPlace : BANGKOK
-  const all = art === 'all'
+  const arts = artsOf(art)
+  const all = arts.length > 1
   const max = all ? MAX_ALL : MAX_ONE
   const span = Math.min(Math.max(days || 1, 1), max)
   const person = useChart && who ? who.person : null
@@ -189,7 +222,7 @@ export default function GoodDaysView() {
   const results = useMemo(() => {
     const [y, m, d] = from.split('-').map(Number)
     if (!y || !m || !d) return []
-    return findDays(art === 'all' ? ART_ORDER : [art], {
+    return findDays(artsOf(art), {
       purpose,
       from: { year: y, month: m, day: d },
       days: span,
@@ -209,20 +242,38 @@ export default function GoodDaysView() {
     <div className="calendar good-days">
       <h2>Good day finder 擇日</h2>
       <div className="gd-arts">
-        <span className="small muted">Read by</span>
-        <button className={`person-chip${all ? ' active' : ''}`} onClick={() => setArt('all')}>
-          All arts together
+        <button className={`person-chip${art === 'all' ? ' active' : ''}`} onClick={() => setArt('all')}>
+          All cultures together
         </button>
-        {ART_ORDER.map((a) => (
-          <button key={a} className={`person-chip${art === a ? ' active' : ''}`} onClick={() => setArt(a)}>
-            {ART_NAMES[a].name} <span className="small">{ART_NAMES[a].native}</span>
-          </button>
+      </div>
+      <div className="gd-cultures">
+        {GD_GROUPS.map((g) => (
+          <div key={g.id} className={`gd-culture-row${chosenGroup === g.id || g.gdArts.includes(art as ArtId) ? ' active' : ''}`}>
+            {g.gdArts.length > 1 ? (
+              <>
+                <button className={`person-chip${art === `group:${g.id}` ? ' active' : ''}`} onClick={() => setArt(`group:${g.id}`)}>
+                  {g.name} <span className="small">{g.native}</span> · all {g.gdArts.length}
+                </button>
+                {g.gdArts.map((a) => (
+                  <button key={a} className={`person-chip sub${art === a ? ' active' : ''}`} onClick={() => setArt(a)}>
+                    {IN_GROUP[a] ?? ART_NAMES[a].name} <span className="small">{ART_NAMES[a].native}</span>
+                  </button>
+                ))}
+              </>
+            ) : (
+              <button className={`person-chip${art === g.gdArts[0] ? ' active' : ''}`} onClick={() => setArt(g.gdArts[0])}>
+                {g.name} <span className="small">{g.native}</span>
+              </button>
+            )}
+          </div>
         ))}
       </div>
       <p className="small muted">
-        {all
-          ? 'Each of the nine arts judges every day by its own classical day-choosing rules. Days are ranked by how many arts call the day good, less how many say avoid. Open a day to read each art’s reasons and best time. The arts often disagree; a day most of them accept is the safest choice.'
-          : ART_METHOD[art]}
+        {art === 'all'
+          ? 'Each art judges every day by its own classical day-choosing rules, grouped here by the culture it comes from. Days are ranked by how many arts call the day good, less how many say avoid. Open a day to see each art’s reasons and how its hours of the day rate. The arts often disagree; a day most of them accept is the safest choice.'
+          : all
+            ? `The ${GD_GROUPS.find((g) => g.id === chosenGroup)?.name} arts read together: ${arts.map((a) => ART_METHOD[a]).join(' ')}`
+            : ART_METHOD[art as ArtId]}
       </p>
       <div className="controls">
         <label>
@@ -259,7 +310,7 @@ export default function GoodDaysView() {
           </select>
         </label>
         <label className="check">
-          <input type="checkbox" checked={daytime} onChange={(e) => setDaytime(e.target.checked)} /> Daytime hours only (07:00–21:00)
+          <input type="checkbox" checked={daytime} onChange={(e) => setDaytime(e.target.checked)} /> Waking hours only (07:00–21:00): hide night-time slots
         </label>
         <label className="check">
           <input type="checkbox" checked={useChart} disabled={!who} onChange={(e) => setUseChart(e.target.checked)} /> Use my chart
@@ -270,7 +321,7 @@ export default function GoodDaysView() {
       {!who && <p className="small">Enter birth details on the Birth details tab, and press "This person is me", to make the picks personal.</p>}
       {who && useChart && !who.isMe && <p className="small muted">No one is marked as "me", so this reads for the person on the reading page.</p>}
       {!person && <p className="small muted">Without a chart, the personal rules (your clashes, your weekday, your numbers, your birth Moon) are left out.</p>}
-      {noZiwei && (all || art === 'ziwei') && <p className="small muted">Zi Wei needs a birth time, so it is left out for this person.</p>}
+      {noZiwei && arts.includes('ziwei') && <p className="small muted">Zi Wei needs a birth time, so it is left out for this person.</p>}
       {art === 'ziwei' && <p className="small muted">For this purpose Zi Wei reads your {(PURPOSE_PALACE[purposeId] ?? PURPOSE_PALACE.any).map((n) => (n.endsWith('宮') ? n : `${n}宮`)).join(' and ')} palace.</p>}
       <p>
         {ranked.length} good or fair days found in {results.length} searched.{' '}
@@ -280,7 +331,7 @@ export default function GoodDaysView() {
       </p>
       <div className="good-list">
         {shown.map((d) => (
-          <DayCard key={`${art}-${d.iso}`} d={d} all={all} />
+          <DayCard key={`${art}-${d.iso}`} d={d} all={all} waking={daytime} />
         ))}
       </div>
       <p className="small muted">

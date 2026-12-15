@@ -10,3 +10,31 @@
 .gd-art:first-of-type { border-top: none; }
 .gd-art-head { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; }
 .gd-art ul { margin: 0.25rem 0; padding-left: 1.2rem; }
+
+/* Arts grouped by culture. */
+.gd-cultures { display: grid; gap: 0.35rem; margin-bottom: 0.5rem; }
+.gd-culture-row { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; padding: 0.3rem 0.4rem; border-radius: 0.6rem; border: 1px solid transparent; }
+.gd-culture-row.active { border-color: var(--border); background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.person-chip.sub { font-size: 0.85rem; }
+.gd-chip-group { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; align-items: center; margin-right: 0.4rem; }
+.gd-chip-culture { font-weight: 600; }
+.gd-culture { border-top: 1px solid var(--border); margin-top: 0.5rem; padding-top: 0.3rem; }
+.gd-culture-name { margin: 0.2rem 0; font-size: 1rem; color: var(--heading, var(--accent)); }
+
+/* The day broken into time slots. */
+.gd-slots { margin: 0.4rem 0; }
+.gd-bar { position: relative; height: 0.9rem; border-radius: 0.3rem; overflow: hidden; background: color-mix(in srgb, var(--border) 50%, transparent); }
+.gd-seg { position: absolute; top: 0; bottom: 0; border-right: 1px solid var(--card); }
+.gd-seg.good { background: var(--wood); }
+.gd-seg.fair { background: color-mix(in srgb, var(--gold) 45%, var(--card)); }
+.gd-seg.poor { background: color-mix(in srgb, var(--fire) 70%, var(--card)); }
+.gd-bar-scale { display: flex; justify-content: space-between; font-size: 0.7rem; }
+.gd-slot-list { list-style: none; padding: 0; margin: 0.3rem 0; display: grid; gap: 0.15rem; }
+.gd-slot-list li { display: grid; grid-template-columns: 6.6rem 2.8rem minmax(0, 1fr); gap: 0.4rem; align-items: baseline; }
+.gd-slot-list li.poor { opacity: 0.75; }
+.gd-slot-time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gd-slot-rate { font-weight: 600; }
+.gd-slot-rate.good { color: var(--wood); }
+.gd-slot-rate.fair { color: var(--muted); }
+.gd-slot-rate.poor { color: var(--fire); }
+@media (max-width: 520px) { .gd-slot-list li { grid-template-columns: 5.8rem 2.6rem minmax(0, 1fr); } }
