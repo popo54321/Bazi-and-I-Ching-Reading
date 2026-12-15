@@ -149,14 +149,17 @@ export function sajuMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose): Art
   if (yw > 0) pts.push(good(ytext, yw))
   else if (yw < 0) pts.push(hard(ytext, -yw))
   else pts.push(note(ytext))
-  // 속궁합: the day pillars, the inner match.
-  const da = dayStem(a)
-  const db = dayStem(b)
+  // 속궁합: the day pillars, the inner match, as Korean Saju counts them.
+  const dayOf = (c: SajuChart) => c.pillars.find((x) => x.key === 'day')!
+  const da = dayOf(sa).stem
+  const db = dayOf(sb).stem
+  const dba = dayOf(sa).branch
+  const dbb = dayOf(sb).branch
   if (STEM_COMBINE.has(pairKey(da, db))) pts.push(good(`속궁합 (the inner match, by day pillar): the day stems ${STEM_KO[da]}(${da}) and ${STEM_KO[db]}(${db}) form 천간합 (天干合), a close natural bond.`, byPurpose(purpose, 12, 6)))
-  const dk = branchRelation(a.dayBranch, b.dayBranch, true)
+  const dk = branchRelation(dba, dbb, true)
   const dw = { combine: 10, trine: 6, same: 2, clash: -10, wonjin: -8, punish: -5, harm: -4, destroy: -2, none: 0 }[dk] * byPurpose(purpose, 1, 0.5)
   if (dw) {
-    const t = `속궁합: the day branches (${purpose === 'love' ? 'the spouse seat 배우자궁' : 'the private self'}) ${BRANCH_KO[a.dayBranch]}(${a.dayBranch}) and ${BRANCH_KO[b.dayBranch]}(${b.dayBranch}) are ${GROUP_KO[dk]}.`
+    const t = `속궁합: the day branches (${purpose === 'love' ? 'the spouse seat 배우자궁' : 'the private self'}) ${BRANCH_KO[dba]}(${dba}) and ${BRANCH_KO[dbb]}(${dbb}) are ${GROUP_KO[dk]}.`
     pts.push(dw > 0 ? good(t, dw) : hard(t, -dw))
   }
   pts.push(yongsinPoint(a, sa, b, sb), yongsinPoint(b, sb, a, sa))

@@ -19,8 +19,8 @@ export default function SajuView({ chart: base, name }: { chart: ChartResult; na
   const years = useMemo(() => seun(c, yNow, 5), [c, yNow])
   const cols = [...c.pillars].reverse() // Korean charts read 시 일 월 년 from left to right
   const y = c.yongsin
-  const i = base.input
-  const corr = base.solarCorrectionMinutes
+  const i = c.base.input
+  const corr = c.base.solarCorrectionMinutes
   return (
     <>
       <section className="card saju-chart">
@@ -155,7 +155,7 @@ export default function SajuView({ chart: base, name }: { chart: ChartResult; na
         </table>
 
         <p className="small muted">
-          <b>Time:</b> Korean practice reads the hour by true solar time (진태양시). Korea's clocks follow 135°E, but Seoul lies near 127°E, so the sun in Seoul runs about 32 minutes behind the clock. For this reason Korean 만세력 apps move the hour boundaries about 30 minutes later (23:30, 01:30 and so on). This app applies the same correction for any birth place when "true solar time" is ticked in the birth details.{' '}
+          <b>Time:</b> Korean practice reads the hour by true solar time (진태양시). Korea's clocks follow 135°E, but Seoul lies near 127°E, so the sun in Seoul runs about 32 minutes behind the clock. For this reason Korean 만세력 apps move the hour boundaries about 30 minutes later (23:30, 01:30 and so on). This app applies the same correction for any birth place when sun time is on for Korean Saju in Birth details (it follows the Bazi choice unless you set it separately).{' '}
           {i.useTrueSolarTime && i.time ? <>For this chart it is on: {Math.abs(corr)} minutes {corr < 0 ? 'behind' : 'ahead of'} the clock.</> : <>For this chart it is off, so clock time is used.</>}
         </p>
         <p className="small muted">

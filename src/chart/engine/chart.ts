@@ -1,3 +1,4 @@
+import type { ArtTime } from './artTime'
 import { LunarUtil, Solar } from 'lunar-typescript'
 import { analyseChart, palaces as palacesOf, type ChartAnalysis, type Palace } from '../../shared/analysis'
 import {
@@ -38,6 +39,8 @@ export interface ChartInput {
   gender: Gender
   useTrueSolarTime: boolean
   ziHourRule: ZiHourRule
+  /** Each art's own way of counting the birth time, where it has one (see artTime.ts). */
+  artTime?: Partial<ArtTime>
 }
 
 export interface HiddenStem {

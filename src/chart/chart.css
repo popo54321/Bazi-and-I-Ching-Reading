@@ -66,3 +66,8 @@ tr.this-year { background: color-mix(in srgb, var(--accent) 7%, transparent); }
 .explain summary { cursor: pointer; color: var(--accent); }
 .explain p { margin: 0.35rem 0; }
 .time-note { background: #f1e6cf; border-radius: 6px; padding: 0.35rem 0.5rem; }
+.art-time { display: grid; gap: 0.6rem; border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.7rem; margin: 0; min-width: 0; }
+.art-time legend { font-weight: 600; padding: 0 0.3rem; }
+.art-time-row { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; }
+.art-time-row label { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+.art-time select { max-width: 100%; }

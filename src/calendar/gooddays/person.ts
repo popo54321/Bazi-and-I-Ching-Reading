@@ -9,6 +9,7 @@ import { dateNumbers, type DateNumbers } from '../../systems/numerology/numerolo
 import { vedicFromChart } from '../../systems/vedic/reading'
 import { ziweiChart, type ZiweiChart } from '../../systems/ziwei/ziwei'
 import { kuaProfile, yearBranchOf, type KuaProfile } from '../../systems/flyingstars/flyingstars'
+import { chartForArt } from '../../chart/engine/artTime'
 import type { YMD } from './types'
 
 export interface GdPerson {
@@ -19,6 +20,8 @@ export interface GdPerson {
   pillars: SimplePillar[]
   strength: StrengthResult
   dayBranch: Branch
+  /** Day branch as Korean Saju counts it, which can differ when its time choices differ from Bazi's. */
+  sajuDayBranch: Branch
   yearBranch: Branch
   /** Year branch by the solar year (立春), as feng shui counts it. */
   solarYearBranch: string
@@ -52,6 +55,7 @@ export function gdPerson(chart: ChartResult, name = 'you'): GdPerson {
     pillars,
     strength: chart.analysis.strength,
     dayBranch: pillars.find((p) => p.key === 'day')!.branch,
+    sajuDayBranch: chartForArt(chart, 'saju').pillars.find((p) => p.key === 'day')!.branch,
     yearBranch: pillars.find((p) => p.key === 'year')!.branch,
     solarYearBranch: yearBranchOf(sy),
     thaiPlanet: safe(() => thaiChart(chart).weekday.planet),

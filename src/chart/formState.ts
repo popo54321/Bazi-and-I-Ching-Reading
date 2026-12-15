@@ -1,3 +1,4 @@
+import type { ArtTime } from './engine/artTime'
 import type { ChartInput, Gender, ZiHourRule } from './engine/chart'
 import { BUILT_IN_PLACES, type Place } from './engine/places'
 
@@ -13,6 +14,8 @@ export interface FormState {
   gender: Gender
   useTrueSolarTime: boolean
   ziHourRule: ZiHourRule
+  /** Korean, Zi Wei and Thai ways of counting the birth time; missing means the defaults. */
+  artTime?: Partial<ArtTime>
 }
 
 export const DEFAULT_FORM: FormState = {
@@ -72,6 +75,7 @@ export function formToInput(f: FormState): ChartInput {
     gender: f.gender,
     useTrueSolarTime: f.useTrueSolarTime,
     ziHourRule: f.ziHourRule,
+    artTime: f.artTime,
   }
 }
 

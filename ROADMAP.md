@@ -54,6 +54,10 @@ To do:
 
 - [x] Compare two saved people in each art (Bazi, Saju, Nine Star Ki, Zi Wei, Thai, Vedic matching, Western synastry, numerology), for a partner or a business match, with a plain-English summary. Done in #43: all nine arts (feng shui's Gua match added), see HANDOVER "Compatibility 合婚".
 
+### 5b. Each art's own way of counting the birth time (Po asked, 15 December 2026): built
+
+- [x] Sun time and the 23:00 rule used to be set once for Bazi, and Korean Saju and Zi Wei silently followed them. Now Korean Saju and Zi Wei each have their own choice of both, set to "same as Bazi" by default. Thai has its own choice of when the birth day starts: 06:00 (the textbook rule, the default), sunrise at the birth place, or midnight. Western, Hindu, Nine Star Ki, feng shui and numerology have nothing to choose, and the form says why. Done in #43: see HANDOVER "How each art counts the birth time".
+
 ### 6. Add good days to a phone calendar
 
 - [ ] From Good days and Today, download chosen days and times as an `.ics` file that a phone calendar can open.

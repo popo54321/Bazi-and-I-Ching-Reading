@@ -6,6 +6,7 @@
 import * as A from 'astronomy-engine'
 import type { ChartResult } from '../../chart/engine/chart'
 import { lifeStage } from '../../chart/engine/chart'
+import { chartForArt } from '../../chart/engine/artTime'
 import { STRUCTURE_OF, kongWang, type PillarKey, type SimplePillar, type Structure } from '../../shared/analysis'
 import { assessPillar, yearGanZhi, type Verdict } from '../../shared/flow'
 import { CONTROLS, ELEMENTS, GENERATES, STEM_INFO, tenGod, type Branch, type Element, type Stem, type TenGod } from '../../shared/ganzhi'
@@ -371,7 +372,9 @@ export function samjaeOf(yearBranch: Branch, branch: Branch): SeunYear['samjae']
 
 // ---------- Main ----------
 
-export function sajuChart(base: ChartResult): SajuChart {
+export function sajuChart(bazi: ChartResult): SajuChart {
+  // Korean practice can count sun time and the 23:00 hour differently from Bazi (Birth details).
+  const base = chartForArt(bazi, 'saju')
   const simple: SimplePillar[] = base.pillars.map((p) => ({ key: p.key, stem: p.stem, branch: p.branch }))
   const dm = base.dayMaster.stem
   const year = simple.find((p) => p.key === 'year')!

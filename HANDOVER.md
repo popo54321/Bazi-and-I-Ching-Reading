@@ -248,3 +248,15 @@ Two saved people compared in every art, for a partner or for business. `src/matc
 - **Numerology**: Life Path and birthday numbers by number family (1-5-7, 2-4-8, 3-6-9), Expression and (for a partner) Soul Urge when both full birth names are saved on the Numerology page, and whether this year's Personal Years match.
 - Checked in `match/match.test.tsx`: Rohini groom with Swati bride gives 1, 0.5, 1.5, 1, 5, 6, 0, 0 = 15 of 36 (worked by hand from the tables), Tara, Bhakoot, Varna, Graha Maitri and Vashya edge cases, branch relations, Po with a sample partner in all nine arts, business weighting, Zi Wei left out only with no birth time, and the page rendered with one and two people.
 - Limits: Bhakoot and Nadi cancellations are mentioned, not worked out; the Ashtakoota has no published worked example in the tests (none of the sources read had one); the weights inside each art are this app's own judgement of what the art's books stress, not a master's full reading.
+
+## How each art counts the birth time (added 15 December 2026)
+
+Po asked for the birth-time choices to work for every art, not only Bazi. Set on Birth details, under "How to count the birth time" and then "Each art's own way". The choices are saved with each person (`FormState.artTime`, copied to `ChartInput.artTime`), so they travel in the people file. A missing value means the default, and the defaults keep every art as it was.
+
+- Code: `src/chart/engine/artTime.ts` (`ArtTime`, `DEFAULT_ART_TIME`, `artTimeOf`, `resolvedTime`, `chartForArt`). `chartForArt(chart, 'saju' | 'ziwei')` returns the Bazi chart itself when the art follows Bazi, or else works the pillars out again with the art's own sun-time and 23:00 choices (cached per chart in a WeakMap).
+- **Korean Saju**: sun time (same as Bazi, on or off) and 야자시 (same as Bazi, next day or same day). `sajuChart` calls `chartForArt` first, so every page that reads Saju follows it: the Saju view, Read together, Export, Year ahead and Compatibility. Good days reads the Korean day branch from `GdPerson.sajuDayBranch`.
+- **Zi Wei**: the same two choices. `ziweiChart` calls `chartForArt` first.
+- **Thai**: the birth day (วันเกิด, ทักษา) starts at 06:00 (ตำราพื้นฐาน, the default), at sunrise at the birth place (suriyayatra's `sunriseMinute`, moved from its UTC+06:42 clock to the birth clock; 06:00 is used when there is no place), or at midnight. It is worked out in `thaiDayStart` in `thai.ts`, stored as `ThaiChart.dayStart` and passed to `birthWeekday`. Wednesday after 18:00 is ราหู under every rule.
+- **No choice**: Western, Hindu and Nine Star Ki read the exact moment of birth (the Hindu vara already runs from sunrise), and feng shui and numerology use the date.
+- The form shows, for the birth being edited, what the Korean and Zi Wei choices give when they differ from Bazi, and the Thai birth day under each of the three rules (`timeNotes` in `personChart.ts`).
+- Tests: `src/chart/engine/artTime.test.ts`.
