@@ -81,7 +81,7 @@ Workflow used so far: one branch per change (`claude/<name>`), a draft pull requ
 - Nine Star Ki day stars switch at the 甲子 day nearest each solstice. In the rare years where the gap between switches is 240 days, Japanese schools handle the jump differently; this app applies no special rule.
 - Nine Star Ki tilt palace is left out when both main and month star are 五黄, because schools disagree.
 - The Western returns list is not grouped by year.
-- The Good days finder covers Bazi only; it could take in Thai, Western and Japanese day rules.
+- The Good days finder covers all nine arts (see "Good days 擇日 across every art" below); its limits are listed there.
 - Plum Blossom timing (應期) is the tradition's guide (helpful element and trigram numbers), not a single date.
 - The Bazi open questions in `docs/decisions.md` still stand where Po has not answered them.
 
@@ -126,3 +126,36 @@ Known limits: no hourly stars; no 城門訣, 七星打劫 or 收山出煞; the o
 - School choices (stated in the app): the year starts at Chinese New Year (not 立春); days 1 to 15 of a leap month count as that month and days 16 on as the next; 庚 stem 四化 is 太陽 武曲 太陰 天同 (陽武陰同); 天魁天鉞 follow 甲戊庚牛羊; 火星鈴星 count forward by hour; brightness follows the table used by the open-source iztro library. The birth hour comes from `ChartResult.usedLocalTime`, so the sun-time and 23:00 settings apply as for Bazi (next-day rule moves a 23:00 birth to the next lunar day).
 - Verified: two worked examples by TokyoCat on vocus.cc (甲 year 5/10 酉 hour; 乙 year 5th month 寅 hour) match 命宮, 身宮, 五行局, 紫微 and all 14 main stars, plus the 乙 四化; the 起紫微訣 and 火鈴 examples from iztro's documentation. Po: 命宮 乙亥 (empty, borrows 廉貞 貪狼 from 巳), 身宮 酉 in the Spouse palace, 火六局, 紫微 in 丑, 府相朝垣; 大限 26 to 35 in 福德 (丑); 2026 丙午 year palace 疾厄 (午).
 - Limits: the calendar's good and caution marks are a simple guide built on the day stem's 四化 and the 流日 palace, not a full 擇日 method. Patterns cover about 30 well-known 格局; 破格 is noted in general terms rather than pattern by pattern. 流月 uses the 斗君 rule only (some schools start the month palace elsewhere). Brightness tables differ between books.
+
+## Good days 擇日 across every art (added December 2026)
+
+The Good days tab (`src/calendar/GoodDaysView.tsx`) now reads by any of the nine arts, or by **All arts together** (the default; the choice is kept in `localStorage` key `bazi.goodDaysArt`). The code is in `src/calendar/gooddays/`: one scorer per art (`chinese.ts`, `thai.ts`, `western.ts`, `japanese.ts`, `korean.ts`, `numerology.ts`, `flyingstars.ts`, `ziwei.ts`, `vedic.ts`), `person.ts` (each art's view of one birth chart), `finder.ts` (`findDays`, `combine`, `rankDays`) and `types.ts`. `src/calendar/goodDays.ts` (the Chinese finder) is unchanged and is wrapped by `chinese.ts`. It reads for the person marked "me", or else the active person, and gives times for Bangkok or the birth place.
+
+Each scorer returns an `ArtDay`: a score, a grade (Excellent, Good, Fair, Avoid), plain-English reasons and warnings, and a best time where the art has one. A rule that the art treats as a ban (for example วันอุบาทว์ for a wedding, 不成就日 for a start, 歲破日, 化忌 on the purpose's own palace, Naidhana tara) makes the day Avoid outright. "All arts together" counts the arts that say Good or Excellent less those that say Avoid: Excellent when two-thirds agree with at most one against, Good when the net is at least a third of the arts, Fair when it is not negative. Ties are broken by the grade points. "All arts" searches up to 120 days (about 0.7 s for 30 days); a single art up to 400.
+
+What each art weighs:
+- **Chinese**: the existing finder (almanac 宜/忌, Yellow/Black Path, 建除, 28 Mansions, the person's useful elements and clashes). Its Avoid is shown as Fair unless the day is ruled out or clearly poor.
+- **Thai**: the year's กาลโยค (ธงชัย, อธิบดี, อุบาทว์, โลกาวินาศ from suriyayatra), textbook ดิถี rules and bans, ดิถีอัคนิโรธ only when it names this kind of undertaking, the person's ทักษา weekday (กาลกิณี bans), customs from Silpa Wattanatham (no wedding on Wednesday, no move on Saturday, no haircut on Wednesday, no funeral on Friday, วันพระ), the Moon's ฤกษ์ group at 09:00, and the best ยามอัฐกาล watch.
+- **Western**: Moon sign, dignity and phase, Moon void of course, Mercury/Venus/Mars retrograde, eclipses within 3.5 days, transits to the natal Sun, Moon and Ascendant; best time is a fitting planetary hour while the Moon is not void.
+- **Japanese**: 六曜 (with its time windows), 天赦日, 一粒万倍日, 不成就日, 三隣亡, 寅の日, 巳の日, the day star against the main Nine Star Ki star, lucky directions for travel and (year, month and day together) moving.
+- **Korean**: 손 없는 날, 12직 lists (破 bans), 충 with the day branch (ban) and year branch, 삼재, 윤달 customs, holidays.
+- **Numerology**: Personal Day against the purpose, Universal Day at half weight, Personal Year and Month notes. No hour.
+- **Flying Stars**: daily star, day officer, 歲破日 and the person's year clash, afflicted directions (year and month 五黃, 二黑, 三煞, breakers) and clear Ming Gua directions.
+- **Zi Wei**: 流日 palace and the day stem's 四化 against the palace for the purpose (夫妻 for weddings, 田宅 for moving…), best 流時 hour. Needs a birth time.
+- **Vedic**: tithi, nakshatra class (Muhurta Chintamani), weekday, yoga, Vishti, Tara and Chandra Bala, Kharmas, Chaturmas, Adhika masa, combust Venus or Jupiter, Panchaka, and a window clear of Rahu Kalam, Yamaganda, Gulika and Vishti (Abhijit preferred, not on Wednesday).
+
+School choices (one sentence of these shows in the app):
+- Thai: the standard textbook (ตำราพื้นฐาน) as suriyayatra codes it. In 2569 Monday is both วันธงชัย and วันโลกาวินาศ; the ban wins, as the textbook puts misfortune days first.
+- Western: the Moon is void of course after its last Ptolemaic aspect to any body from the Sun to Pluto (the modern majority; Lilly used only the seven planets).
+- Vedic: season bars (Kharmas, Chaturmas) follow North Indian practice; the South often does not apply Chaturmas to house-warming.
+- Korean 손 없는 날 counts by the lunar day ending in 9 or 0 (the common rule).
+
+Checked against sources (tests in `src/calendar/gooddays/gooddays.test.ts`):
+- Western void-of-course Moon: all 14 periods of December 2026 match Cafe Astrology's table within a minute; Mercury retrograde 9 Feb – 3 Mar 2027 (almanac.com).
+- Thai กาลโยค 2569: ธงชัย Monday, อธิบดี Saturday, อุบาทว์ Sunday, โลกาวินาศ Monday (ennxo.com).
+- Japanese: 大安 15 Dec, 天赦日 16 Dec, 不成就日 13 Dec 2026 (the published calendar already in ninestar.test).
+- Korean 손 없는 날 January 2027: 6, 7, 16, 17, 26, 27 (dallyeok.com).
+- Vedic: Bhadra on Holika Dahan 2026 starts 17:56 IST (goodreturns.in gives 17:55).
+- Numerology: Po's Personal Day 6 on 2 January 2027 by hand.
+
+Limits: no Korean 생기복덕 (personal lucky days by age); Flying Stars has no hourly stars; numerology has no time of day; the Thai customs are folk rules and vary by region; the Chinese art keeps its own scale, so its grades are mapped rather than recomputed.
