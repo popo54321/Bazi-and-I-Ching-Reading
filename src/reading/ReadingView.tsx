@@ -1,19 +1,58 @@
-import type { Reading } from './types'
+import type { Reading, ReadingSection } from './types'
+import { useReadingMode } from './readingMode'
 import './reading.css'
 
-export default function ReadingView({ reading, title = 'Your reading' }: { reading: Reading; title?: string }) {
+function Detail({ s }: { s: ReadingSection }) {
   return (
-    <section className="reading">
+    <>
+      {s.paragraphs.map((p, i) => (
+        <p key={i}>{p}</p>
+      ))}
+      {s.bullets && s.bullets.length > 0 && (
+        <ul>
+          {s.bullets.map((b, i) => (
+            <li key={i}>{b}</li>
+          ))}
+        </ul>
+      )}
+    </>
+  )
+}
+
+export function ModeSwitch() {
+  const [mode, setMode] = useReadingMode()
+  return (
+    <div className="mode-switch small" role="group" aria-label="How to show the reading">
+      <button type="button" className={mode === 'plain' ? 'on' : ''} aria-pressed={mode === 'plain'} onClick={() => setMode('plain')}>
+        Plain English
+      </button>
+      <button type="button" className={mode === 'detail' ? 'on' : ''} aria-pressed={mode === 'detail'} onClick={() => setMode('detail')}>
+        Full detail
+      </button>
+    </div>
+  )
+}
+
+export default function ReadingView({ reading, title = 'Your reading' }: { reading: Reading; title?: string }) {
+  const [mode] = useReadingMode()
+  const plain = mode === 'plain'
+  const titleOf = (s: ReadingSection) => (plain && s.plainTitle) || s.title
+  return (
+    <section className={`reading${plain ? ' plain' : ''}`}>
       <div className="card reading-head">
-        <h2>{title}</h2>
-        <p className="reading-headline">{reading.headline}</p>
+        <div className="reading-head-top">
+          <h2>{title}</h2>
+          <ModeSwitch />
+        </div>
+        <p className="reading-headline">{(plain && reading.plainHeadline) || reading.headline}</p>
+        {plain && <p className="small muted">Everyday words first. Tap “Show the detail” under any part for the full traditional reading.</p>}
         <nav className="reading-toc small">
           {reading.sections.map((s) => (
             <a key={s.id} href={`#r-${reading.system}-${s.id}`} onClick={(e) => {
               e.preventDefault()
               document.getElementById(`r-${reading.system}-${s.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
             }}>
-              {s.title}
+              {titleOf(s)}
             </a>
           ))}
         </nav>
@@ -21,18 +60,23 @@ export default function ReadingView({ reading, title = 'Your reading' }: { readi
       {reading.sections.map((s) => (
         <article key={s.id} id={`r-${reading.system}-${s.id}`} className={`card reading-section${s.tone ? ` v-${s.tone}` : ''}`}>
           <h3>
-            {s.title}
-            {s.native && <span className="native">{s.native}</span>}
+            {titleOf(s)}
+            {!plain && s.native && <span className="native">{s.native}</span>}
           </h3>
-          {s.paragraphs.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
-          {s.bullets && s.bullets.length > 0 && (
-            <ul>
-              {s.bullets.map((b, i) => (
-                <li key={i}>{b}</li>
-              ))}
-            </ul>
+          {plain && s.plain && s.plain.length > 0 ? (
+            <>
+              <div className="plain-text">
+                {s.plain.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </div>
+              <details className="plain-detail">
+                <summary>Show the detail{s.native ? ` · ${s.native}` : ''}</summary>
+                <Detail s={s} />
+              </details>
+            </>
+          ) : (
+            <Detail s={s} />
           )}
         </article>
       ))}
