@@ -35,6 +35,7 @@ Other parts:
 - `src/systems/groups.ts`, `GroupPage.tsx`, `together.ts`, `TogetherCard.tsx`, `themes.ts`, `themes.css`: the Readings tab by tradition, the "Read together" summary and the per-art themes (see "Groups and themes" below).
 - `src/shared/settings.ts`: the one 23:00 day rule shared by chart and calendar.
 - `src/export/`: the Bazi `bazi-chart/v1` text export (see `docs/claude-export.md`).
+- `src/export/calendar/`: the **Export 匯出** tab, one Markdown document for Claude with profiles, periods and a day-by-day calendar across any of the nine arts (see "Export 匯出 for Claude" below).
 - `docs/decisions.md`: rules and defaults chosen for Bazi, and why.
 
 Libraries: Vite 8, React 19, TypeScript, Vitest, oxlint, `lunar-typescript` (Chinese calendar), `astronomy-engine` (Western positions), `suriyayatra` (Thai สุริยยาตร์ calculations; Po approved it for accuracy).
@@ -172,3 +173,16 @@ Checked against sources (tests in `src/calendar/gooddays/gooddays.test.ts`):
 - Numerology: Po's Personal Day 6 on 2 January 2027 by hand.
 
 Limits: no Korean 생기복덕 (personal lucky days by age); Flying Stars has no hourly stars; numerology has no time of day; the Thai customs are folk rules and vary by region; the Chinese art keeps its own scale, so its grades are mapped rather than recomputed.
+
+## Export 匯出 for Claude (added December 2026)
+
+Po asked for one page that exports a person's calendar so Claude can read the whole period together with the profiles. The Export tab (`#export`, `src/export/calendar/ExportPage.tsx`) builds one Markdown document:
+
+- **Choices**: any saved person (default the active one) and an optional second person for compatibility; any of the nine arts, with shortcuts per group, All and None; presets (today, this week Monday to Sunday, this month, next 30 days, next 3 months, this year, next 12 months) or custom dates, at most 366 days; calendar times for the birth place or Bangkok; what to include (profile chart data, profile readings, periods, day-by-day lines, Good days verdicts for one purpose). Choices are kept in `localStorage` key `bazi.calendarExport.v1`; the person is not.
+- **Document**: header and birth details, one line of school choices per art, then per art its timing note, profile, periods in the range and one line per day with the fields listed once above the lines (ISO dates, 24-hour times), then optional Good days, then an editable suggested prompt. The second person gets birth details, profiles and periods; day lines are for the first person only.
+- **Code**: `document.ts` (`exportTasks`, `buildExport`, `checkRequest`, `estimateChars`), `range.ts` (presets, day lists), `context.ts` (place, time helpers), and one `ArtExport` per art in `arts/` (`chinese.ts`, `eastAsia.ts`, `south.ts`, `west.ts`). Each reuses the art's own month calendar, chart and text functions (the "Copy chart data" text is the profile); nothing is recalculated. The page runs the tasks one at a time with a progress bar and a Stop button; the preview shows each art in its theme colours, with Copy and Download .md.
+- **Size and speed** (Po, all arts, profiles, periods and days, Bangkok): 7 days about 45,000 characters, 30 days about 98,000, built in roughly 0.5 s and 1 s in tests. The size estimate uses per-art averages measured on these exports. Past 300,000 characters the page suggests attaching the file instead of pasting.
+- **Older export**: the Bazi "Copy for Claude" (`bazi-chart/v1`, `docs/claude-export.md`) is unchanged; the new page links to it for its machine-readable block, which the new profile text leaves out.
+- **Fixed on the way**: the Thai calendar showed the Moon's นักษัตร one step late (suriyayatra numbers them from 1; `ThaiCalendar.tsx` read the list from 0), so 18 December 2026 said เรวตี where the Moon is in อุตตรภัททะ. The ฤกษ์ group was already right.
+- **Limits**: the Thai calendar always uses Thai time and the Korean one Korean time, whatever place is chosen; the Chinese solar-term times use the place's UTC offset at the start of each month, so a daylight-saving change inside a month shifts later times by an hour; Western planetary hours and Thai planet sign changes are not listed; Zi Wei has no day lines without a birth time.
+- **Tests**: `src/export/calendar/export.test.tsx` (every art section and seven day lines for Po over 15 to 21 December 2026, spot checks against the arts' own tests, ranges, the cap, options and the page rendered with `react-dom/server`).
