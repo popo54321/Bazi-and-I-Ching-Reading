@@ -260,3 +260,9 @@ Po asked for the birth-time choices to work for every art, not only Bazi. Set on
 - **No choice**: Western, Hindu and Nine Star Ki read the exact moment of birth (the Hindu vara already runs from sunrise), and feng shui and numerology use the date.
 - The form shows, for the birth being edited, what the Korean and Zi Wei choices give when they differ from Bazi, and the Thai birth day under each of the three rules (`timeNotes` in `personChart.ts`).
 - Tests: `src/chart/engine/artTime.test.ts`.
+
+## About the arts (added 15 December 2026)
+
+The `learn` tab (`src/learn/`). Each art has one article in `src/learn/articles/<id>.ts`, shaped by `Article` in `src/learn/types.ts`: a summary, sections of paragraphs (with an optional list), terms and further reading. `articles/index.ts` sets the order of the buttons. The page remembers the last art read in `bazi.learn.v1` and takes that art's colours (the I Ching uses the Bazi look).
+
+Every article has an "In Destiny Atlas" section. When a feature changes, update that section in the same pull request so the article never promises something the app does not do. `learn.test.tsx` checks that every art in `SYSTEMS` has an article, that each is long enough, and that the text avoids the usual AI filler words.
