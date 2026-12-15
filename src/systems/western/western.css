@@ -1,0 +1,6 @@
+.western-top { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+.wheel { width: min(100%, 360px); height: auto; }
+.western-side { flex: 1 1 14rem; }
+.western-side h2 { margin-top: 0; }
+.planet-table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.95rem; }
+.planet-table th, .planet-table td { text-align: left; padding: 0.25rem 0.4rem; border-bottom: 1px solid var(--border); }
