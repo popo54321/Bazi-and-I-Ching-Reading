@@ -83,7 +83,7 @@ function ArtBlock({ a, showName, waking }: { a: ArtDay; showName: boolean; wakin
     <div className="gd-art">
       {showName && (
         <div className="gd-art-head">
-          <b>{ART_NAMES[a.art].name}</b> <span className="small muted">{ART_NAMES[a.art].native}</span>{' '}
+          <b>{IN_GROUP[a.art] ?? ART_NAMES[a.art].name}</b> <span className="small muted">{ART_NAMES[a.art].native}</span>{' '}
           <span className={`grade ${a.grade.toLowerCase()}`}>{a.grade}</span>
         </div>
       )}
@@ -174,7 +174,7 @@ function DayCard({ d, all, waking }: { d: DayResult; all: boolean; waking: boole
               <div key={g.id} className="gd-culture">
                 {byGroup.length > 1 && (
                   <h4 className="gd-culture-name">
-                    {g.name} <span className="small muted">{g.native}</span>
+                    {g.name} {g.native !== g.name && <span className="small muted">{g.native}</span>}
                   </h4>
                 )}
                 {arts.map((a) => (
