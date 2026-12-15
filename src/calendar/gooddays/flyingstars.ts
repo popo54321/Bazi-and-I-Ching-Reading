@@ -2,12 +2,15 @@
 // suitable and unsuitable lists, the year breaker (歲破日) and month breaker (月破日), and where
 // 五黃, 二黑, 三煞 and the breakers sit this year and month, which matters most for moving and
 // renovation. With a Ming Gua, it also names the person's good directions that are clear this month.
-import { STARS } from '../../systems/ninestar/ninestar'
+import { STARS, type Star } from '../../systems/ninestar/ninestar'
 import { solarYearMonth } from '../../systems/ninestar/ninestar'
 import { fsDay, type Activity } from '../../systems/flyingstars/calendarDays'
 import { BRANCHES, monthOverlay, yearOverlay, type Palace } from '../../systems/flyingstars/flyingstars'
 import { PALACE_EN } from '../../systems/ninestar/ninestar'
-import { Tally, type ArtDay, type DayCtx } from './types'
+import { A } from '../../astro/ephemeris'
+import { BRANCH_INFO, type Branch } from '../../shared/ganzhi'
+import { doubleHours } from './chinese'
+import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot, type YMD } from './types'
 
 const ACT: Record<string, Activity | undefined> = {
   move: 'move', property: 'move', bed: 'move',
@@ -96,5 +99,92 @@ export function flyingStarsDay(ctx: DayCtx): ArtDay {
       else t.bad(1, `All your good Ming Gua ${kua.kua} directions are afflicted this month.`)
     }
   }
-  return t.done('flyingstars', [5, 3, -1.5])
+  return t.done('flyingstars', [5, 3, -1.5], {
+    slots: hourSlots(ctx, d.branch),
+    slotsNote: 'The day\'s twelve double hours (clock time) with their hourly flying star (時家紫白, rising after the winter solstice and falling after the summer one), rated by that star for this purpose, the hour breaker that clashes the day branch and clashes with your birth year; there is no sound hourly officer, so none is used.',
+  })
+}
+
+// ---------- Hour stars (時家紫白) ----------
+
+/** Solstice dates (China time, as almanacs count them) as yyyymmdd numbers. */
+const solCache = new Map<number, { june: number; dec: number }>()
+function solstices(year: number) {
+  let s = solCache.get(year)
+  if (!s) {
+    const ymd = (d: Date) => {
+      const t = new Date(d.getTime() + 8 * 3_600_000)
+      return t.getUTCFullYear() * 10000 + (t.getUTCMonth() + 1) * 100 + t.getUTCDate()
+    }
+    const x = A.Seasons(year)
+    s = { june: ymd(x.jun_solstice.date), dec: ymd(x.dec_solstice.date) }
+    solCache.set(year, s)
+  }
+  return s
+}
+
+/**
+ * The hour star of a double hour. From the winter solstice day the 子 hour starts at 1, 4 or 7
+ * (on 子午卯酉, 辰戌丑未 and 寅申巳亥 days) and rises hour by hour; from the summer solstice day it
+ * starts at 9, 6 or 3 and falls.
+ */
+export function hourStar(d: YMD, dayBranch: string, hourIndex: number): Star {
+  const n = d.year * 10000 + d.month * 100 + d.day
+  const s = solstices(d.year)
+  const rising = n >= s.dec || n < s.june
+  const g = BRANCHES.indexOf(dayBranch) % 3
+  const v = rising ? [1, 4, 7][g] - 1 + hourIndex : [9, 6, 3][g] - 1 - hourIndex
+  return ((((v % 9) + 9) % 9) + 1) as Star
+}
+
+function rateStar(star: Star, pid: string): { rating: SlotRating; why: string } {
+  switch (star) {
+    case 9:
+      return { rating: 'good', why: 'ruling star of Period 9' }
+    case 1:
+    case 6:
+    case 8:
+      return { rating: 'good', why: 'a white star' }
+    case 4:
+      return ['study', 'wedding', 'engagement', 'interview'].includes(pid) ? { rating: 'good', why: 'scholar and romance star, good for this' } : { rating: 'fair', why: 'gentle scholar star' }
+    case 3:
+      return { rating: ['contract', 'lawsuit', 'interview'].includes(pid) ? 'poor' : 'fair', why: 'quarrel star' }
+    case 7:
+      return { rating: ['money', 'business', 'contract', 'launch'].includes(pid) ? 'poor' : 'fair', why: 'robbery star' }
+    case 2:
+      return { rating: pid === 'medical' ? 'poor' : 'fair', why: 'sickness star' }
+    default:
+      return { rating: 'poor', why: 'the Five Yellow' }
+  }
+}
+
+const DOWN: Record<SlotRating, SlotRating> = { good: 'fair', fair: 'poor', poor: 'poor' }
+
+function hourSlots(ctx: DayCtx, dayBranch: string): TimeSlot[] {
+  const pid = ctx.purpose.id
+  const nd = new Date(Date.UTC(ctx.date.year, ctx.date.month - 1, ctx.date.day + 1))
+  const next: YMD = { year: nd.getUTCFullYear(), month: nd.getUTCMonth() + 1, day: nd.getUTCDate() }
+  const nextBranch = BRANCHES[(BRANCHES.indexOf(dayBranch) + 1) % 12]
+  const mine = ctx.person?.solarYearBranch
+  return doubleHours(0).map((p) => {
+    // 23:00–24:00 is the next day's 子 hour (子初換日).
+    const late = p.part === 1
+    const i = BRANCHES.indexOf(p.branch)
+    const db = late ? nextBranch : dayBranch
+    const star = hourStar(late ? next : ctx.date, db, i)
+    const r = rateStar(star, pid)
+    let rating = r.rating
+    const notes = [`${STARS[star].ja.slice(0, 2)} ${r.why}`]
+    if (BRANCHES[(BRANCHES.indexOf(db) + 6) % 12] === p.branch) {
+      rating = 'poor'
+      notes.push(`hour breaker, clashes the day ${db}`)
+    }
+    if (mine && BRANCHES[(BRANCHES.indexOf(mine) + 6) % 12] === p.branch) {
+      rating = DOWN[rating]
+      notes.push(`clashes your birth year ${mine}`)
+    }
+    const name = `${p.branch} ${BRANCH_INFO[p.branch as Branch].animal} hour, star ${star} ${STARS[star].ja.slice(0, 2)}`
+    const label = late ? `${name} (late 子, the next day's)` : p.branch === '子' ? `${name} (early 子)` : name
+    return { from: p.from, to: p.to, rating, label, note: notes.join('; ') }
+  })
 }

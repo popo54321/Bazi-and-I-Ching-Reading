@@ -5,7 +5,8 @@
 import { A, norm, placePoint, pointLon, SIGNS, type Body, type Sign } from '../../astro/ephemeris'
 import { fmtTime } from '../../systems/vedic/vedic'
 import { sunDay } from './sun'
-import { Tally, type ArtDay, type DayCtx } from './types'
+import { zoneOffsetMinutes } from '../../chart/engine/time'
+import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from './types'
 
 const H = 3_600_000
 const DAY = 86_400_000
@@ -296,5 +297,99 @@ export function westernDay(ctx: DayCtx): ArtDay {
       break
     }
   }
-  return t.done('western', [6, 3, -1.5], { best })
+  return t.done('western', [6, 3, -1.5], {
+    best,
+    slots: planetarySlots(ctx, rule, hours, vocs),
+    slotsNote: 'The planetary hours: daylight and darkness each cut into twelve equal hours from sunrise and sunset, each ruled by a planet, rated by that planet for the purpose and by the Moon void of course.',
+  })
+}
+
+// ---------- Planetary hours as time slots ----------
+
+/** What each planet's hour brings, in a few words (Lilly, Christian Astrology, on the hours). */
+const HOUR_GLOSS: Record<string, string> = {
+  Sun: 'honours, standing, dealing with superiors',
+  Moon: 'journeys, the public, home matters',
+  Mercury: 'writing, signing, trade, messages',
+  Venus: 'love, marriage, beauty, pleasure',
+  Mars: 'quarrels, cutting, haste',
+  Jupiter: 'gain, law, good fortune',
+  Saturn: 'delays, burdens, endings',
+}
+const WEEKDAY_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+
+interface PlanetHour {
+  from: number
+  to: number
+  ruler: Body
+}
+
+/**
+ * The civil day (local midnight to midnight) as planetary hours. Before sunrise run the last night hours of
+ * yesterday's planetary day (yesterday's sunset to today's sunrise); the hour that spans midnight at either end is cut in two.
+ * A suitable ruler is good, Mars and Saturn (the malefics) are poor unless the purpose wants them, the rest are fair;
+ * while the Moon is void of course a stretch is poor for anything meant to bring a result (fair at best otherwise).
+ */
+function planetarySlots(ctx: DayCtx, rule: Rule, today: PlanetHour[], dayVocs: Voc[]): TimeSlot[] {
+  const tz = ctx.place.timeZone
+  const sun = sunDay(ctx.date, ctx.place)
+  const prevT = new Date(Date.UTC(ctx.date.year, ctx.date.month - 1, ctx.date.day) - DAY)
+  const prevDate = { year: prevT.getUTCFullYear(), month: prevT.getUTCMonth() + 1, day: prevT.getUTCDate() }
+  const prev = sunDay(prevDate, ctx.place)
+  const nextT = new Date(prevT.getTime() + 2 * DAY)
+  const nextMidnight = sunDay({ year: nextT.getUTCFullYear(), month: nextT.getUTCMonth() + 1, day: nextT.getUTCDate() }, ctx.place).midnight
+  const prevDay = (ctx.weekday + 6) % 7
+  const vocs = nextMidnight === sun.midnight + DAY ? dayVocs : vocPeriods(sun.midnight, nextMidnight)
+
+  // Yesterday's night: its first hour follows the 12 day hours of yesterday's ruler.
+  type Labeled = PlanetHour & { name: string }
+  const all: Labeled[] = []
+  const len = (sun.sunrise - prev.sunset) / 12
+  let k = CHALDEAN.indexOf(DAY_RULER[prevDay]) + 12
+  for (let i = 0; i < 12; i++, k++) all.push({ from: prev.sunset + i * len, to: prev.sunset + (i + 1) * len, ruler: CHALDEAN[k % 7], name: `night hour ${i + 1} of ${WEEKDAY_EN[prevDay]}` })
+  today.forEach((h, i) => all.push({ ...h, name: i < 12 ? `day hour ${i + 1}` : `night hour ${i - 11}` }))
+
+  // Wall-clock minutes after local midnight (handles a change of clocks during the day).
+  const base = Date.UTC(ctx.date.year, ctx.date.month - 1, ctx.date.day)
+  const fixed = zoneOffsetMinutes(tz, sun.midnight) === zoneOffsetMinutes(tz, nextMidnight - MIN)
+  const toMin = (ms: number) => (ms <= sun.midnight ? 0 : ms >= nextMidnight ? 1440 : Math.floor(fixed ? (ms - sun.midnight) / MIN : (ms + zoneOffsetMinutes(tz, ms) * MIN - base) / MIN))
+
+  const rate = (ruler: Body): [SlotRating, string] => {
+    if (rule.hours.includes(ruler)) return ['good', `${ruler} suits this: ${HOUR_GLOSS[ruler]}`]
+    if (ruler === 'Mars' || ruler === 'Saturn') return ['poor', `${ruler} is a malefic: ${HOUR_GLOSS[ruler]}`]
+    return ['fair', `${ruler}: ${HOUR_GLOSS[ruler]}`]
+  }
+  const out: TimeSlot[] = []
+  for (const h of all) {
+    const a = Math.max(h.from, sun.midnight)
+    const b = Math.min(h.to, nextMidnight)
+    if (b <= a) continue
+    let label = `Hour of ${h.ruler} (${h.name}`
+    if (h.from < sun.midnight) label += ', from before midnight'
+    if (h.to > nextMidnight) label += ', on past midnight'
+    label += ')'
+    // Cut the hour where the Moon goes void of course or leaves it.
+    const cuts = [a, b, ...vocs.flatMap((v) => [v.from, v.to]).filter((x) => x > a && x < b)].sort((x, y) => x - y)
+    for (let i = 0; i + 1 < cuts.length; i++) {
+      const [c, d] = [cuts[i], cuts[i + 1]]
+      let [rating, note] = rate(h.ruler)
+      if (vocs.some((v) => v.from < d && v.to > c)) {
+        if (rule.voc) [rating, note] = ['poor', 'Moon void of course: what starts now comes to nothing']
+        else if (rating === 'good') [rating, note] = ['fair', `${note}; Moon void of course`]
+      }
+      const from = toMin(c)
+      const to = toMin(d)
+      const last = out[out.length - 1]
+      if (last && last.label === label && last.rating === rating && last.note === note) last.to = to
+      else if (to > from) out.push({ from, to, rating, label, note })
+    }
+  }
+  // Close any rounding seams (or a clock change) so the slots run 0 to 1440 without gaps or overlaps.
+  const clean: TimeSlot[] = []
+  for (const x of out) {
+    const from = clean.length ? clean[clean.length - 1].to : 0
+    if (x.to > from) clean.push({ ...x, from })
+  }
+  if (clean.length) clean[clean.length - 1].to = 1440
+  return clean
 }

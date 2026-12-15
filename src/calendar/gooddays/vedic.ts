@@ -2,11 +2,11 @@
 // for the activity by the classical rules (Muhurta Chintamani and the common panchang practice),
 // Tara Bala and Chandra Bala for the person, the season bars on weddings and house-warming
 // (Kharmas, Chaturmas, Adhika masa, Venus or Jupiter combust), Panchaka, and the best window of
-// the day clear of Rahu Kalam, Yamaganda, Gulika and Vishti (Bhadra).
+// the day in good choghadiya (or Abhijit), clear of Rahu Kalam, Yamaganda, Gulika and Vishti (Bhadra).
 import { LUNAR_MONTHS, TARAS, panchangMonth, personalDay, type Limb, type PanchangDay } from '../../systems/vedic/panchang'
 import { NAKSHATRAS, YOGAS, fmtTime, karanaName, siderealLon, sunMoon, tithiName } from '../../systems/vedic/vedic'
 import { sunDay } from './sun'
-import { Tally, type ArtDay, type DayCtx, type Place } from './types'
+import { Tally, type ArtDay, type DayCtx, type Place, type SlotRating, type TimeSlot } from './types'
 
 const cache = new Map<string, PanchangDay[]>()
 export function panchangDay(d: { year: number; month: number; day: number }, place: Place): PanchangDay {
@@ -168,16 +168,21 @@ export function vedicDay(ctx: DayCtx): ArtDay {
     if (pid === 'travel') t.warnings.push('Panchaka: do not set out towards the south.')
   }
 
-  // Best window: inside the usable hours, clear of Rahu Kalam, Yamaganda, Gulika and Vishti.
-  const blocked: [number, number][] = [d.rahuKalam, d.yamaganda, d.gulika, ...ks.filter((k) => isVishti(k.index)).map((k) => [k.from, k.to] as [number, number])]
+  // Best window: inside the usable hours, clear of Rahu Kalam, Yamaganda, Gulika and Vishti, and
+  // within good choghadiya (or Abhijit muhurta), so it falls on slots rated good.
+  const prevDay = panchangDay(addDays(ctx.date, -1), ctx.place)
+  const slots = muhurtaSlots(ctx, d, prevDay, localMid, ks)
   const ns = spans(d.nakshatras, d.sunrise, d.nextSunrise)
   const free: [number, number][] = []
-  let cur = from
-  for (const [a, b] of blocked.filter(([a, b]) => b > from && a < to).sort((x, y) => x[0] - y[0])) {
-    if (a > cur) free.push([cur, a])
-    cur = Math.max(cur, b)
+  for (const sl of slots) {
+    if (sl.rating !== 'good') continue
+    const a = Math.max(from, localMid + sl.from * 60_000)
+    const b = Math.min(to, localMid + sl.to * 60_000)
+    if (b <= a) continue
+    const last = free[free.length - 1]
+    if (last && last[1] === a) last[1] = b
+    else free.push([a, b])
   }
-  if (cur < to) free.push([cur, to])
   let best: string | undefined
   let bestScore = -Infinity
   for (const [a, b] of free) {
@@ -185,7 +190,7 @@ export function vedicDay(ctx: DayCtx): ArtDay {
     const mid = (a + b) / 2
     let s = (b - a) / H / 4
     const ab = d.abhijit
-    const hasAbhijit = wd !== 3 && ab[0] >= a && ab[1] <= b
+    const hasAbhijit = wd !== 3 && ab[0] >= a - 60_000 && ab[1] <= b + 60_000
     if (hasAbhijit) s += 2
     if (list.includes(at(ns, mid))) s += 2
     if (s > bestScore) {
@@ -196,6 +201,105 @@ export function vedicDay(ctx: DayCtx): ArtDay {
     }
   }
   t.reasons.unshift(`Panchang at sunrise (${fmtTime(d.sunrise, tz)}): ${tn}, ${NAKSHATRAS[nak]}, ${YOGAS[yoga]} yoga, ${karanaName(d.karanas[0].index)} karana.`)
-  return t.done('vedic', [6, 3, -1.5], { best })
+  return t.done('vedic', [6, 3, -1.5], { best, slots, slotsNote: SLOTS_NOTE })
+}
+
+const SLOTS_NOTE =
+  'The day and night choghadiya (eight each, from sunrise and from sunset, as most North Indian panchangs give them), with Rahu Kalam, Yamaganda, Gulika and Vishti (Bhadra) marked poor and Abhijit muhurta good; before sunrise it is still the previous Hindu day\'s night.'
+
+const addDays = (d: { year: number; month: number; day: number }, n: number) => {
+  const t = new Date(Date.UTC(d.year, d.month - 1, d.day + n))
+  return { year: t.getUTCFullYear(), month: t.getUTCMonth() + 1, day: t.getUTCDate() }
+}
+
+/** The seven choghadiya in their running order, each with its planet and plain meaning. */
+const CHOG = [
+  { name: 'Udveg', en: 'anxiety', lord: 'Sun' },
+  { name: 'Chal', en: 'moving', lord: 'Venus' },
+  { name: 'Labh', en: 'gain', lord: 'Mercury' },
+  { name: 'Amrit', en: 'nectar', lord: 'Moon' },
+  { name: 'Kaal', en: 'loss', lord: 'Saturn' },
+  { name: 'Shubh', en: 'auspicious', lord: 'Jupiter' },
+  { name: 'Rog', en: 'illness', lord: 'Mars' },
+] as const
+// The day sequence runs Udveg, Chal, Labh, Amrit, Kaal, Shubh, Rog and starts with the weekday
+// lord's choghadiya; the night sequence runs Udveg, Shubh, Amrit, Chal, Rog, Kaal, Labh and starts
+// with the choghadiya of the lord of the fifth weekday on.
+const DAY_SEQ = [0, 1, 2, 3, 4, 5, 6]
+const NIGHT_SEQ = [0, 5, 3, 1, 6, 4, 2]
+const DAY_START = [0, 3, 6, 2, 5, 1, 4] // Sunday … Saturday, index into CHOG
+const WEEKDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+
+function chogRating(c: number, pid: string): { rating: SlotRating; note: string } {
+  const n = CHOG[c].name
+  if (n === 'Amrit') return { rating: 'good', note: 'the best choghadiya, good for all work' }
+  if (n === 'Shubh') return { rating: 'good', note: 'auspicious, good for ceremonies and starts' }
+  if (n === 'Labh') return { rating: 'good', note: 'gain, good for business and study' }
+  if (n === 'Chal') return pid === 'travel' ? { rating: 'good', note: 'moving, the choghadiya for travel' } : { rating: 'fair', note: 'moving: neutral, best for travel' }
+  if (n === 'Udveg') return ['job', 'interview', 'lawsuit'].includes(pid) ? { rating: 'fair', note: 'anxiety, but held good for dealings with government' } : { rating: 'poor', note: 'anxiety: avoided for new work' }
+  if (n === 'Kaal') return { rating: 'poor', note: 'loss: avoided for new work' }
+  return { rating: 'poor', note: 'illness: avoided for new work' }
+}
+
+type Span = { from: number; to: number; c: number; night: boolean; vara: number }
+/** The eight choghadiya between two moments, the sequence starting at `first`. */
+function eight(a: number, b: number, first: number, seq: number[], night: boolean, vara: number): Span[] {
+  const len = (b - a) / 8
+  const k = seq.indexOf(first)
+  return Array.from({ length: 8 }, (_, i) => ({ from: a + i * len, to: a + (i + 1) * len, c: seq[(k + i) % 7], night, vara }))
+}
+
+/**
+ * The civil day (local midnight to midnight) as choghadiya: the end of the previous Hindu day's night
+ * until sunrise, the eight day choghadiya, then the night ones until midnight. Rahu Kalam, Yamaganda,
+ * Gulika and Vishti karana override to poor; Abhijit muhurta (not on Wednesday) to good.
+ */
+function muhurtaSlots(ctx: DayCtx, d: PanchangDay, prev: PanchangDay, mid: number, ks: ReturnType<typeof spans>): TimeSlot[] {
+  const pid = ctx.purpose.id
+  const wd = ctx.weekday
+  const pw = (wd + 6) % 7
+  const chog: Span[] = [
+    ...eight(prev.sunset, d.sunrise, DAY_START[(pw + 4) % 7], NIGHT_SEQ, true, pw),
+    ...eight(d.sunrise, d.sunset, DAY_START[wd], DAY_SEQ, false, wd),
+    ...eight(d.sunset, d.nextSunrise, DAY_START[(wd + 4) % 7], NIGHT_SEQ, true, wd),
+  ]
+  const pks = spans(prev.karanas, prev.sunrise, d.sunrise)
+  // A karana running over sunrise shows in both lists, its true start in yesterday's and its true end in today's.
+  const pv = pks.filter((k) => isVishti(k.index))
+  const vishti = [...pv.filter((k) => k.to <= d.sunrise), ...ks.filter((k) => isVishti(k.index))].map((k) => {
+    const y = pv.find((p) => p.index === k.index && p.to > d.sunrise)
+    return [y ? Math.max(y.from, k.from) : k.from, k.to] as [number, number]
+  })
+  const bars: { name: string; note: string; at: [number, number][] }[] = [
+    { name: 'Rahu Kalam', note: "Rahu's period: no new starts", at: [d.rahuKalam] },
+    { name: 'Yamaganda', note: "Yama's period: no new starts", at: [d.yamaganda] },
+    { name: 'Gulika Kalam', note: "Gulika's period (Saturn's son): avoided for new starts", at: [d.gulika] },
+    { name: 'Vishti (Bhadra)', note: 'Vishti karana: no auspicious work', at: vishti },
+  ]
+  const abhijit = wd !== 3 ? d.abhijit : null
+  const toMin = (t: number) => Math.min(1440, Math.max(0, Math.floor((t - mid) / 60_000)))
+  const cuts = new Set<number>([0, 1440])
+  for (const c of chog) cuts.add(toMin(c.from)).add(toMin(c.to))
+  for (const b of bars) for (const [a, z] of b.at) cuts.add(toMin(a)).add(toMin(z))
+  if (abhijit) cuts.add(toMin(abhijit[0])).add(toMin(abhijit[1]))
+  const pts = [...cuts].sort((a, b) => a - b)
+  const inside = (m: number, [a, z]: [number, number]) => toMin(a) <= m && m < toMin(z)
+  const out: TimeSlot[] = []
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const from = pts[i]
+    const to = pts[i + 1]
+    const c = chog.find((x) => from >= toMin(x.from) && from < toMin(x.to)) ?? chog[chog.length - 1]
+    const cName = `${CHOG[c.c].name} choghadiya (${CHOG[c.c].en})`
+    const whose = c.vara !== wd ? `, ${WEEKDAY[c.vara]}'s night` : c.night ? ', night' : ''
+    const hit = bars.filter((b) => b.at.some((r) => inside(from, r)))
+    let slot: TimeSlot
+    if (hit.length) slot = { from, to, rating: 'poor', label: hit.map((b) => b.name).join(' + '), note: hit[0].note }
+    else if (abhijit && inside(from, abhijit)) slot = { from, to, rating: 'good', label: 'Abhijit muhurta', note: 'the victorious midday muhurta, good for any start' }
+    else slot = { from, to, label: `${cName}${whose}`, ...chogRating(c.c, pid) }
+    const last = out[out.length - 1]
+    if (last && last.label === slot.label && last.rating === slot.rating && last.note === slot.note && last.to === from) last.to = to
+    else out.push(slot)
+  }
+  return out
 }
 

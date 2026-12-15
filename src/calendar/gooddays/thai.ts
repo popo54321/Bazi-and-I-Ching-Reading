@@ -4,7 +4,7 @@
 import { DAY_PLANET_EN, DAY_PLANET_TH, S, type DayPlanet } from '../../systems/thai/thai'
 import { dayPlanetOf, taksaFeel, yamAttakan, THAI_CLOCK_SHIFT } from '../../systems/thai/thaiDays'
 import { REUK_TEXT, TAKSA_TEXT } from '../../systems/thai/texts'
-import { Tally, hm, type ArtDay, type DayCtx } from './types'
+import { Tally, hm, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from './types'
 
 type Place = S.TaksaPlace
 type Reuk = S.ReukGroup
@@ -136,31 +136,73 @@ export function thaiDay(ctx: DayCtx): ArtDay {
   for (const y of yamAttakan(d)) {
     const from = toMin(y.from)
     const to = from + 90
-    if (y.night && from < 18 * 60) continue // the night watches after midnight belong to the next day
+    if (y.night && from < 18 * 60) continue // night watches 5–8 fall after midnight, on the next civil day
     if (ctx.daytimeOnly && (from < 7 * 60 || to > 21 * 60)) continue
-    let s = 0
-    const why: string[] = []
-    if (ctx.person?.thaiPlanet) {
-      const { place, feel } = taksaFeel(ctx.person.thaiPlanet, y.planet as DayPlanet)
-      if (place === 'กาลกิณี') continue
-      if (fit.places.includes(place)) {
-        s += 2
-        why.push(`your ${place} planet`)
-      } else if (feel === 'good') {
-        s += 1
-        why.push(`your ${place} planet`)
-      }
-    }
-    const rr = reukAt(spans, from + 45)
-    if (rr && fit.reuk.includes(rr)) {
-      s += 2
-      why.push(S.REUK_TH[rr])
-    } else if (rr && BAD_REUK.includes(rr)) s -= 2
-    else if (rr) s += 0.5
-    if (s > bestScore) {
-      bestScore = s
-      best = `${y.from}–${hm(to)} (${y.night ? 'night' : 'day'} watch ${y.index}, ruled by ${DAY_PLANET_TH[y.planet as DayPlanet]} ${DAY_PLANET_EN[y.planet as DayPlanet]}${why.length ? `: ${why.join(', ')}` : ''})`
+    const w = watchScore(ctx, fit, y.planet as DayPlanet, reukAt(spans, from + 45))
+    if (w.kalakini) continue
+    if (w.s > bestScore) {
+      bestScore = w.s
+      best = `${y.from}–${hm(to)} (${y.night ? 'night' : 'day'} watch ${y.index}, ruled by ${DAY_PLANET_TH[y.planet as DayPlanet]} ${DAY_PLANET_EN[y.planet as DayPlanet]}${w.why.length ? `: ${w.why.join(', ')}` : ''})`
     }
   }
-  return t.done('thai', [6, 3, -1.5], { best })
+  return t.done('thai', [6, 3, -1.5], { best, slots: watchSlots(ctx, fit, spans), slotsNote: SLOTS_NOTE })
+}
+
+const SLOTS_NOTE =
+  'The ยามอัฐกาล watches, eight by day from 06:00 and eight by night from 18:00, each 1.5 hours and ruled by a planet, rated by your ทักษา and the Moon\'s ฤกษ์; before 06:00 the watches are the previous Thai day\'s night.'
+
+/** One watch's score, as the best-watch search counts it. */
+function watchScore(ctx: DayCtx, fit: { places: Place[]; reuk: Reuk[] }, planet: DayPlanet, rr: Reuk | undefined) {
+  let s = 0
+  const why: string[] = []
+  let kalakini = false
+  if (ctx.person?.thaiPlanet) {
+    const { place, feel } = taksaFeel(ctx.person.thaiPlanet, planet)
+    if (place === 'กาลกิณี') kalakini = true
+    else if (fit.places.includes(place)) {
+      s += 2
+      why.push(`your ${place} planet`)
+    } else if (feel === 'good') {
+      s += 1
+      why.push(`your ${place} planet`)
+    }
+  }
+  let harsh = false
+  if (rr && fit.reuk.includes(rr)) {
+    s += 2
+    why.push(S.REUK_TH[rr])
+  } else if (rr && BAD_REUK.includes(rr)) {
+    s -= 2
+    harsh = true
+  } else if (rr) s += 0.5
+  return { s, why, kalakini, harsh }
+}
+
+/**
+ * The civil day as ยามอัฐกาล watches: 00:00–06:00 is the last four night watches of the previous
+ * Thai day (the Thai day runs from 06:00), then today's eight day watches and first four night watches.
+ * Rated with the same score as the best watch: good from 1.5 (the best watch needs more than 1),
+ * poor for the person's กาลกิณี planet or a net score of 0 or less (a harsh ฤกษ์ not outweighed).
+ */
+function watchSlots(ctx: DayCtx, fit: { places: Place[]; reuk: Reuk[] }, spans: S.NakshatraSpan[]): TimeSlot[] {
+  const d = ctx.date
+  const prev = new Date(Date.UTC(d.year, d.month - 1, d.day - 1))
+  const prevDate = { year: prev.getUTCFullYear(), month: prev.getUTCMonth() + 1, day: prev.getUTCDate() }
+  const prevName = DAY_NAME[prev.getUTCDay()]
+  const watches = [...yamAttakan(prevDate).filter((y) => y.night && y.index >= 5).map((y) => ({ y, prev: true })), ...yamAttakan(d).filter((y) => !y.night || y.index <= 4).map((y) => ({ y, prev: false }))]
+  return watches.map(({ y, prev }) => {
+    const from = toMin(y.from)
+    const to = from + 90
+    const planet = y.planet as DayPlanet
+    const rr = reukAt(spans, from + 45)
+    const w = watchScore(ctx, fit, planet, rr)
+    const rating: SlotRating = w.kalakini || w.s <= 0 ? 'poor' : w.s >= 1.5 ? 'good' : 'fair'
+    const bits: string[] = []
+    if (w.kalakini) bits.push('your กาลกิณี planet')
+    bits.push(...w.why)
+    if (w.harsh && rr) bits.push(`harsh ${S.REUK_TH[rr]}`)
+    else if (rr && !fit.reuk.includes(rr)) bits.push(S.REUK_TH[rr])
+    const label = `${y.night ? 'ยามกลางคืน' : 'ยามกลางวัน'} ${y.night ? 'Night' : 'Day'} watch ${y.index} (${DAY_PLANET_TH[planet]} ${DAY_PLANET_EN[planet]})${prev ? `, ${prevName}'s night` : ''}`
+    return { from, to, rating, label, note: bits.join(', ') }
+  })
 }

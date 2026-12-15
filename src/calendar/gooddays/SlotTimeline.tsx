@@ -1,0 +1,45 @@
+// The day broken into an art's own time slots, as a coloured bar and a list.
+import { DAY_FROM, DAY_TO, hm, wakingSlots, type SlotRating, type TimeSlot } from './types'
+
+const WORD: Record<SlotRating, string> = { good: 'Good', fair: 'Fair', poor: 'Poor' }
+
+export default function SlotTimeline({ slots, note, waking }: { slots?: TimeSlot[]; note?: string; waking: boolean }) {
+  if (!slots || !slots.length) return note ? <p className="small muted gd-noslots">{note}</p> : null
+  const shown = waking ? wakingSlots(slots) : slots
+  const start = waking ? DAY_FROM : 0
+  const span = (waking ? DAY_TO : 1440) - start
+  return (
+    <div className="gd-slots">
+      {note && <p className="small muted">{note}</p>}
+      <div className="gd-bar" aria-hidden="true">
+        {shown.map((s, i) => (
+          <span
+            key={i}
+            className={`gd-seg ${s.rating}`}
+            style={{ left: `${((s.from - start) / span) * 100}%`, width: `${((s.to - s.from) / span) * 100}%` }}
+            title={`${hm(s.from)}–${hm(s.to)} ${s.label}: ${WORD[s.rating]}`}
+          />
+        ))}
+      </div>
+      <div className="gd-bar-scale small muted" aria-hidden="true">
+        <span>{hm(start)}</span>
+        <span>{hm(start + span / 2)}</span>
+        <span>{waking ? hm(DAY_TO) : '24:00'}</span>
+      </div>
+      <ul className="gd-slot-list small">
+        {shown.map((s, i) => (
+          <li key={i} className={s.rating}>
+            <span className="gd-slot-time">
+              {hm(s.from)}–{s.to >= 1440 ? '24:00' : hm(s.to)}
+            </span>
+            <span className={`gd-slot-rate ${s.rating}`}>{WORD[s.rating]}</span>
+            <span className="gd-slot-label">
+              {s.label}
+              {s.note ? <span className="muted">: {s.note}</span> : null}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

@@ -1,11 +1,13 @@
 // Korean 택일: 손 없는 날 for moving, the 12직 (建除十二神) good-for and avoid lists, the day's clash
 // (충) with the person's day and year branches, 윤달 (leap month) customs, 삼재 years and holidays.
 import { SIX_CLASH, pairKey } from '../interactions'
-import type { Branch } from '../../shared/ganzhi'
 import { koreanMonth, type KoreanDay } from '../../systems/saju/almanac'
 import { samjaeOf } from '../../systems/saju/saju'
 import { solarYearMonth } from '../../systems/ninestar/ninestar'
-import { Tally, type ArtDay, type DayCtx } from './types'
+import { BRANCHES, STEMS, type Branch, type Stem } from '../../shared/ganzhi'
+import { zoneOffsetMinutes } from '../../chart/engine/time'
+import { doubleHours } from './chinese'
+import { Tally, type ArtDay, type DayCtx, type Place, type SlotRating, type TimeSlot, type YMD } from './types'
 
 const cache = new Map<string, KoreanDay[]>()
 export function koreanDayOf(y: number, m: number, d: number): KoreanDay {
@@ -91,5 +93,89 @@ export function koreanDay(ctx: DayCtx): ArtDay {
     else if (h.traditional && (pid === 'wedding' || pid === 'move') && (h.ko === '설날' || h.ko === '추석')) t.bad(1, `${h.ko} ${h.en}: a family holiday, not used for weddings or moves.`)
     else if (h.traditional && pid === 'prayer') t.good(1, `${h.ko} ${h.en}: a traditional day for rites.`)
   }
-  return t.done('saju', [5, 3, -1.5])
+  const shift = lmtShift(ctx.date, ctx.place)
+  return t.done('saju', [5, 3, -1.5], {
+    slots: koreanSlots(ctx, d.ilJin.stem, d.ilJin.branch, shift),
+    slotsNote: `The day's twelve 시 (double hours) by local solar time, so each starts ${Math.abs(shift)} minutes ${shift >= 0 ? 'after' : 'before'} the odd clock hour here (Korean almanacs shift them 30 minutes for Seoul), rated by 황도시 and 흑도시, the 귀인시 of the day stem and clashes${p ? ' with the day and your chart' : ' with the day'}.`,
+  })
+}
+
+// ---------- The twelve 시 ----------
+
+/** 시 names: 자시 子時 … 해시 亥時. */
+const SI_KO = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해']
+const ANIMAL = ['Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig']
+
+/** The twelve hour gods (十二神) from 청룡, the 황도 six marked. 청룡 sits at 申 on 子午 days and moves two branches per day branch. */
+const HOUR_GODS: { ko: string; hanja: string; en: string; yellow: boolean }[] = [
+  { ko: '청룡', hanja: '靑龍', en: 'Green Dragon', yellow: true },
+  { ko: '명당', hanja: '明堂', en: 'Bright Hall', yellow: true },
+  { ko: '천형', hanja: '天刑', en: 'Heavenly Punishment', yellow: false },
+  { ko: '주작', hanja: '朱雀', en: 'Red Bird', yellow: false },
+  { ko: '금궤', hanja: '金匱', en: 'Golden Coffer', yellow: true },
+  { ko: '천덕', hanja: '天德', en: 'Heavenly Virtue', yellow: true },
+  { ko: '백호', hanja: '白虎', en: 'White Tiger', yellow: false },
+  { ko: '옥당', hanja: '玉堂', en: 'Jade Hall', yellow: true },
+  { ko: '천뢰', hanja: '天牢', en: 'Heavenly Prison', yellow: false },
+  { ko: '현무', hanja: '玄武', en: 'Black Tortoise', yellow: false },
+  { ko: '사명', hanja: '司命', en: 'Life Keeper', yellow: true },
+  { ko: '구진', hanja: '勾陳', en: 'Hooked Array', yellow: false },
+]
+export function hourGod(dayBranch: Branch, hourBranch: Branch) {
+  const start = (8 + 2 * (BRANCHES.indexOf(dayBranch) % 6)) % 12
+  return HOUR_GODS[(BRANCHES.indexOf(hourBranch) - start + 12) % 12]
+}
+
+/** 천을귀인 (天乙貴人) by day stem: 甲戊庚 丑未, 乙己 子申, 丙丁 亥酉, 壬癸 卯巳, 辛 寅午. */
+const GWIIN: Record<Stem, Branch[]> = {
+  甲: ['丑', '未'], 戊: ['丑', '未'], 庚: ['丑', '未'], 乙: ['子', '申'], 己: ['子', '申'],
+  丙: ['亥', '酉'], 丁: ['亥', '酉'], 壬: ['卯', '巳'], 癸: ['卯', '巳'], 辛: ['寅', '午'],
+}
+
+/**
+ * Minutes the 시 boundaries sit after the clock's odd hours at this place: the zone's meridian
+ * against the local one, to the nearest 5 minutes (Seoul: 32 → 30, as Korean almanacs give it).
+ */
+export function lmtShift(d: YMD, place: Place): number {
+  const noon = Date.UTC(d.year, d.month - 1, d.day, 12)
+  const zone = zoneOffsetMinutes(place.timeZone, noon - 7 * 3_600_000)
+  return Math.round((zone - place.longitude * 4) / 5) * 5
+}
+
+function koreanSlots(ctx: DayCtx, stem: Stem, branch: Branch, shift: number): TimeSlot[] {
+  const pid = ctx.purpose.id
+  const p = ctx.person
+  const dayStem = STEMS.indexOf(stem)
+  return doubleHours(shift).map((h): TimeSlot => {
+    const i = BRANCHES.indexOf(h.branch)
+    // 시 stems by 시두법 (甲己 days begin 甲子): a piece past midnight is the next day's 자시.
+    const hs = STEMS[((dayStem % 5) * 2 + i + (h.part === 1 ? 2 : 0)) % 10]
+    const god = hourGod(branch, h.branch)
+    const notes = [`${god.yellow ? '황도시' : '흑도시'} ${god.ko} ${god.hanja} (${god.en})`]
+    let score = god.yellow ? 2 : -1
+    let poor = false
+    if (GWIIN[stem].includes(h.branch)) {
+      score += 1
+      notes.push('귀인시 (nobleman hour of the day stem)')
+    }
+    if (clash(h.branch, branch)) {
+      score -= 2
+      notes.push(`clashes the day ${branch} (일파)`)
+    }
+    if (p) {
+      if (clash(h.branch, p.dayBranch)) {
+        notes.push(`clashes (충) your day branch ${p.dayBranch}`)
+        if (pid === 'funeral' || pid === 'prayer') score -= 1
+        else poor = true
+      }
+      if (clash(h.branch, p.yearBranch)) {
+        score -= 1
+        notes.push(`clashes (충) your year branch ${p.yearBranch}`)
+      }
+    }
+    const rating: SlotRating = poor || score < 0 ? 'poor' : score >= 2 ? 'good' : 'fair'
+    const name = `${SI_KO[i]}시 ${hs}${h.branch}時 (${ANIMAL[i]} hour)`
+    const label = h.branch === '子' ? (h.part === 1 ? `야자시 夜子時, late ${name}` : `조자시 朝子時, early ${name}`) : name
+    return { from: h.from, to: h.to, rating, label, note: notes.join('; ') }
+  })
 }

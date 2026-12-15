@@ -2,10 +2,11 @@
 // natal palace that governs the purpose (夫妻 for a wedding, 財帛 for money, 遷移 for travel, 官祿
 // for work…), then the hour (流時) whose stem brings 化祿 to that palace.
 import { HOUR_RANGES } from '../almanac'
-import { BRANCHES, STEMS, type Branch, type Stem } from '../../shared/ganzhi'
+import { BRANCHES, BRANCH_INFO, STEMS, type Branch, type Stem } from '../../shared/ganzhi'
 import { flowDay, huaOf, mod, palaceOf, sanFang, type Hua, type PalaceName, type ZiweiChart } from '../../systems/ziwei/ziwei'
 import { PALACE_TEXT } from '../../systems/ziwei/texts'
-import { Tally, type ArtDay, type DayCtx } from './types'
+import { doubleHours } from './chinese'
+import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from './types'
 
 /** The natal palaces that govern each purpose, the main one first. */
 export const PURPOSE_PALACE: Record<string, PalaceName[]> = {
@@ -69,17 +70,15 @@ export function ziweiDay(ctx: DayCtx): ArtDay | null {
   if (f.feel === 'caution') t.bad(1, `A day to take care in general: ${f.reasons.join('; ')}.`)
 
   // The hour (流時): counted on from the day's palace, 子 hour first; hour stems by 五鼠遁.
-  const base = (STEMS.indexOf(f.dayStem) % 5) * 2
-  let best: string | undefined
-  let bestScore = 1
-  BRANCHES.forEach((br, i) => {
-    if (ctx.daytimeOnly && !DAYTIME.includes(br)) return
-    const stem = STEMS[(base + i) % 10] as Stem
-    const hourPos = mod(f.dayPos + i)
+  const hour = (stem: Stem, hourPos: number) => {
     let s = 0
     const why: string[] = []
+    const bad: string[] = []
     for (const h of huaOf(c, stem)) {
-      if (h.hua === '忌' && targets.includes(h.pos)) s -= 3
+      if (h.hua === '忌' && targets.includes(h.pos)) {
+        s -= 3
+        bad.push(`${h.star} 化忌 on your ${c.palaces[h.pos].name}`)
+      }
       if (h.hua === '祿' && targets.includes(h.pos)) {
         s += 2
         why.push(`${h.star} 化祿`)
@@ -93,10 +92,47 @@ export function ziweiDay(ctx: DayCtx): ArtDay | null {
       s += 1
       why.push(`hour palace ${c.palaces[hourPos].name}`)
     }
+    return { s, why, bad }
+  }
+  const base = (STEMS.indexOf(f.dayStem) % 5) * 2
+  let best: string | undefined
+  let bestScore = 1
+  BRANCHES.forEach((br, i) => {
+    if (ctx.daytimeOnly && !DAYTIME.includes(br)) return
+    const stem = STEMS[(base + i) % 10] as Stem
+    const { s, why } = hour(stem, mod(f.dayPos + i))
     if (s > bestScore) {
       bestScore = s
       best = `${HOUR_RANGES[br as Branch]} (${stem}${br} hour: ${why.join(', ')})`
     }
   })
-  return t.done('ziwei', [5, 3, -1.5], { best })
+
+  // Every hour of the civil day; 23:00–24:00 is the next day's 子 hour, counted from the next day's palace.
+  const nd = new Date(Date.UTC(ctx.date.year, ctx.date.month - 1, ctx.date.day + 1))
+  let next: { pos: number; base: number } | undefined
+  const slots: TimeSlot[] = doubleHours(0).map((p) => {
+    const i = BRANCHES.indexOf(p.branch)
+    let stem = STEMS[(base + i) % 10] as Stem
+    let pos = mod(f.dayPos + i)
+    if (p.part === 1) {
+      if (!next) {
+        const g = flowDay(c, nd.getUTCFullYear(), nd.getUTCMonth() + 1, nd.getUTCDate())
+        next = { pos: g.dayPos, base: (STEMS.indexOf(g.dayStem) % 5) * 2 }
+      }
+      stem = STEMS[next.base] as Stem
+      pos = next.pos
+    }
+    const { s, why, bad } = hour(stem, pos)
+    const rating: SlotRating = s >= 2 ? 'good' : s < 0 ? 'poor' : 'fair'
+    const note = [...why, ...bad].join('; ') || 'no transformation touches this matter'
+    const name = `${stem}${p.branch} ${BRANCH_INFO[p.branch].animal} hour in your ${pname(c, pos)}`
+    const label = p.part === 1 ? `${name} (late 子, the next day's first hour)` : p.branch === '子' ? `${name} (early 子)` : name
+    return { from: p.from, to: p.to, rating, label, note }
+  })
+  const palaces = names.map((n) => `${n} ${PALACE_TEXT[n].en}`).join(' and ')
+  return t.done('ziwei', [5, 3, -1.5], {
+    best,
+    slots,
+    slotsNote: `The day's twelve 流時 double hours (clock time), rated by whether the hour's stem brings 化祿, 化權 or 化科 to your ${palaces} palace or 化忌 onto it, and whether the hour lights that palace.`,
+  })
 }
