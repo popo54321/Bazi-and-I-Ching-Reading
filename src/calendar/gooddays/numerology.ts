@@ -65,5 +65,7 @@ export function numerologyDay(ctx: DayCtx): ArtDay {
     if (fit.best.includes(pm.value)) t.good(1, `Your Personal Month ${cycleLabel(pm)} also suits this.`)
   }
   judge(ud, 'Universal', p?.numerology ? 0.5 : 1)
-  return t.done('numerology', p?.numerology ? [4.5, 3, -1.5] : [3, 1.5, -1])
+  return t.done('numerology', p?.numerology ? [4.5, 3, -1.5] : [3, 1.5, -1], {
+    slotsNote: 'Numerology rates whole days, not hours: the Personal and Universal Day numbers hold from midnight to midnight.',
+  })
 }
