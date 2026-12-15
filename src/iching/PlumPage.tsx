@@ -121,16 +121,16 @@ export default function PlumPage() {
             <div className="row">
               <label>
                 First number
-                <input type="number" min={1} value={nums.a} onChange={(e) => setNums({ ...nums, a: e.target.value })} />
+                <input type="text" inputMode="numeric" size={6} value={nums.a} onChange={(e) => setNums({ ...nums, a: e.target.value.replace(/\D/g, '') })} />
               </label>
               <label>
                 Second number
-                <input type="number" min={1} value={nums.b} onChange={(e) => setNums({ ...nums, b: e.target.value })} />
+                <input type="text" inputMode="numeric" size={6} value={nums.b} onChange={(e) => setNums({ ...nums, b: e.target.value.replace(/\D/g, '') })} />
               </label>
               {method === 'three-numbers' && (
                 <label>
                   Third number
-                  <input type="number" min={1} value={nums.c} onChange={(e) => setNums({ ...nums, c: e.target.value })} />
+                  <input type="text" inputMode="numeric" size={6} value={nums.c} onChange={(e) => setNums({ ...nums, c: e.target.value.replace(/\D/g, '') })} />
                 </label>
               )}
             </div>

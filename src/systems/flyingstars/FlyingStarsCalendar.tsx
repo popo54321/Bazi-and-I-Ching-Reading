@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import NumberInput from '../../shared/NumberInput'
 import { enActivity } from '../../calendar/almanac'
 import { usePeople } from '../../people/people'
 import { chartFor } from '../../people/personChart'
@@ -75,7 +76,7 @@ export default function FlyingStarsCalendar() {
       <h2>Flying Star calendar 玄空擇日 · 通勝</h2>
       <div className="controls">
         <label>
-          Year <input type="number" value={ym.year} onChange={(e) => set({ year: Number(e.target.value) })} />
+          Year <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
         </label>
         <label>
           Month

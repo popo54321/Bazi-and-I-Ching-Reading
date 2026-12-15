@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import NumberInput from '../../shared/NumberInput'
 import { usePeople } from '../../people/people'
 import { ageOn, cycleAt, cycleLabel, dateNumbers, label, personalMonth, personalYear, single, universalMonth, universalYear, type DateNumbers, type YMD } from './numerology'
 import { numerologyMonth, type NumDay } from './calendarDays'
@@ -59,7 +60,7 @@ export default function NumerologyCalendar() {
       <h2>Numerology calendar</h2>
       <div className="controls">
         <label>
-          Year <input type="number" value={ym.year} onChange={(e) => set({ year: Number(e.target.value) })} />
+          Year <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
         </label>
         <label>
           Month

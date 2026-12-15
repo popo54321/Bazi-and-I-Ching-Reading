@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import NumberInput from '../../shared/NumberInput'
 import { lifeStage, naYinOf } from '../../chart/engine/chart'
 import { activePerson, usePeople } from '../../people/people'
 import { chartFor } from '../../people/personChart'
@@ -73,7 +74,7 @@ export default function SajuCalendar() {
       <h2>Korean calendar 만세력 · 음력, 일진 and 손 없는 날</h2>
       <div className="controls">
         <label>
-          Year <input type="number" value={ym.year} onChange={(e) => set({ year: Number(e.target.value) })} />
+          Year <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
         </label>
         <label>
           Month
