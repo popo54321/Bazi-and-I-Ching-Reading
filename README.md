@@ -1,8 +1,10 @@
 # Bazi & I Ching Reading
 
-Web app for Bazi (Four Pillars) charts, a Bazi calendar, and Plum Blossom I Ching readings.
+Web app that reads a person through Bazi (Four Pillars), Western astrology, Thai astrology (โหราศาสตร์ไทย) and Japanese Nine Star Ki (九星気学), each with a calendar, plus Plum Blossom I Ching (梅花易數) casting. Everything runs in the browser.
 
-Stack: Vite + React + TypeScript, tests with Vitest, calendar maths with [lunar-typescript](https://github.com/6tail/lunar-typescript).
+Live: https://popo54321.github.io/Bazi-and-I-Ching-Reading/ · Full project notes: [HANDOVER.md](HANDOVER.md)
+
+Stack: Vite + React + TypeScript, tests with Vitest, calendar maths with [lunar-typescript](https://github.com/6tail/lunar-typescript), planets with [astronomy-engine](https://github.com/cosinekitty/astronomy), Thai calculations with [suriyayatra](https://www.npmjs.com/package/suriyayatra).
 
 ```bash
 npm install
@@ -16,7 +18,11 @@ npm run build    # production build
 - `src/shared/ganzhi.ts` – stems, branches, elements, hidden stems, ten gods (shared by all features)
 - `src/chart/` – Bazi chart page; maths in `src/chart/engine/`
 - `src/calendar/` – Bazi calendar for any year
-- `src/export/` – Copy for Claude export
+- `src/export/` – Bazi chart text export
+- `src/people/` – saved people, download and load
+- `src/systems/` – the picking page and each art (`bazi`, `western`, `thai`, `ninestar`)
+- `src/astro/` – Western planet positions and houses
+- `src/iching/` – Plum Blossom I Ching
 - `src/shared/settings.ts` – settings shared by every page (the 23:00 day rule)
 - `docs/decisions.md` – the rules and defaults chosen, and why
 
