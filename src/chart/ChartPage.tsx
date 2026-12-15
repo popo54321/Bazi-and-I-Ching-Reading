@@ -3,6 +3,8 @@ import ChartForm from './ChartForm'
 import { DEFAULT_FORM, formToInput, type FormState } from './formState'
 import ChartView from './ChartView'
 import { computeChart, type ChartResult } from './engine/chart'
+import { toExportChart } from './engine/toExport'
+import { CopyForClaudeButton } from '../components/CopyForClaudeButton'
 import './chart.css'
 
 const STORAGE_KEY = 'bazi.chartForm.v1'
@@ -38,6 +40,11 @@ export default function ChartPage() {
       <ChartForm value={form} onChange={setForm} />
       {result.error && <div className="card error">{result.error}</div>}
       {result.chart && <ChartView chart={result.chart} currentYear={currentYear} />}
+      {result.chart && (
+        <div className="card copy-for-claude">
+          <CopyForClaudeButton chart={toExportChart(result.chart, { name: form.name || undefined })} />
+        </div>
+      )}
     </div>
   )
 }
