@@ -94,7 +94,7 @@ export function thaiReading(c: ThaiChart): Reading {
       title: 'Lord of the rising sign',
       native: 'เจ้าเรือนลัคนา',
       paragraphs: [
-        `${dayPlanetName(lord)} rules your rising sign, so it acts as the steward of your whole life. It sits in ${SIGN_EN[lp.sign]} in the ${houseName(lp.house!)}: your energy flows towards ${HOUSE_TEXT[lp.house! - 1].about}.`,
+        `${dayPlanetName(lord)} rules your rising sign, so it looks after your life as a whole. It sits in ${SIGN_EN[lp.sign]} in the ${houseName(lp.house!)}: your energy flows towards ${HOUSE_TEXT[lp.house! - 1].about}.`,
         score > 0
           ? `It is strong where it stands (${lp.dignities.map((d) => DIGNITY_TEXT[d].en).join(', ')}), which Thai textbooks read as a life that stands on firm ground.`
           : score < 0
@@ -144,7 +144,7 @@ export function thaiReading(c: ThaiChart): Reading {
   if (weak.length) balPlain.push(`Go gently with your ${andList(weak.slice(-3).map((p) => PLAIN_BODY[p.key].label))}. Watch for ${PLAIN_BODY[weak[weak.length - 1].key].watch}.`)
   if (kendra.length) {
     const ben = kendra.some((p) => (S.BENEFICS as readonly number[]).includes(p.num))
-    balPlain.push(ben ? 'Kindly influences sit at the key corners of your life, which Thai tradition reads as a protected life.' : 'Your security comes mainly through your own effort, so steady work pays off.')
+    balPlain.push(ben ? 'Gentle forces sit in the four main corners of your chart, which Thai tradition reads as a protected life.' : 'Your security comes mainly through your own effort, so steady work pays off.')
   }
   if (bal.length) sections.push({ id: 'strength', title: 'Strengths and weak points', native: 'กำลังดาว', paragraphs: bal, plainTitle: 'What comes easily and what needs care', plain: balPlain })
 
@@ -308,7 +308,7 @@ export function thaiReading(c: ThaiChart): Reading {
   }
   adv.push(`Your birth colour is ${wd.colour}. Your Fortune planet is ${DAY_PLANET_EN[c.taksa['ศรี']]}, so its day (${WEEKDAY_TEXT[c.taksa['ศรี']].day}) favours asking for money or luck; your Power planet ${DAY_PLANET_EN[c.taksa['เดช']]} rules ${WEEKDAY_TEXT[c.taksa['เดช']].day}, a good day to negotiate.`)
   const lagnaLord = c.houses ? c.houses[0].lord : null
-  if (lagnaLord) adv.push(`Strengthen your rising-sign lord ${DAY_PLANET_EN[lagnaLord]}: ${PLANET_TEXT[DAY_PLANET_BODY[lagnaLord]].gift} are the qualities to grow.`)
+  if (lagnaLord) adv.push(`Strengthen your rising-sign lord ${DAY_PLANET_EN[lagnaLord]} by growing its qualities: ${PLANET_TEXT[DAY_PLANET_BODY[lagnaLord]].gift}.`)
   const advPlain: string[] = []
   if (c.houses) {
     const dirOf = (h: number) => DIRECTION_EN[c.houses![h - 1].direction]
@@ -380,7 +380,7 @@ function transitsPlain(tr: ReturnType<typeof upcomingTransits>): string[] {
   const out: string[] = []
   if (top.length) out.push(`Over the next six months, the parts of your life getting the most attention are ${andList(top)}.`)
   out.push(`The first stretch to watch runs from ${fmtDate(first.window.from)} to ${fmtDate(first.window.to)}${firstAreas.length ? `, touching ${andList(firstAreas)}` : ''}.`)
-  out.push('Give these areas a little extra care and planning while they are in focus.')
+  out.push('Plan a little more carefully in these areas while they are in focus.')
   return out
 }
 

@@ -102,7 +102,7 @@ export function flyingStarsDay(ctx: DayCtx): ArtDay {
   }
   return t.done('flyingstars', [5, 3, -1.5], {
     slots: hourSlots(ctx, d.branch),
-    slotsNote: 'The day\'s twelve double hours (clock time) with their hourly flying star (時家紫白, rising after the winter solstice and falling after the summer one), rated by that star for this purpose, the hour breaker that clashes the day branch and clashes with your birth year; there is no sound hourly officer, so none is used.',
+    slotsNote: 'The day\'s twelve double hours (clock time) with their hourly flying star (時家紫白, rising after the winter solstice and falling after the summer one), rated by that star for this purpose, by the hour breaker (the hour that clashes the day branch) and by any clash with your birth year. There is no reliable hourly officer, so none is used.',
   })
 }
 

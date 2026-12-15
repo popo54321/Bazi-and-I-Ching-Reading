@@ -85,8 +85,9 @@ Po's words: there are many ways to form the trigrams in Plum Blossom, even from 
 
 ### 8b. Refine the wording of the whole app (Po asked, 15 December 2026)
 
-- [ ] Go over every English text in the app (readings, plain-English mode, notes under each art, Good days reasons, help) with the write-like-a-human-english skill: cut filler and inflated words, keep the facts and the arts' own terms.
-- [ ] Go over every Thai text the same way with the write-like-a-human-thai skill (Thai labels, purposes, Thai art notes). Do this again for the Thai translation in step 10.
+- [x] Go over every English text in the app (readings, plain-English mode, notes under each art, Good days reasons, help) with the write-like-a-human-english skill: cut filler and inflated words, keep the facts and the arts' own terms.
+- [x] Go over every Thai text the same way with the write-like-a-human-thai skill (Thai labels, purposes, Thai art notes). Do this again for the Thai translation in step 10.
+- Done in seven parts, one per area of the app: about 120 strings changed in 38 files. The existing Thai labels already read naturally, so none changed. One fact was also fixed: 天赦日 comes round several times a year, so it is no longer called "the best day of the year".
 
 ### 9. Check everything at phone width on the live site
 

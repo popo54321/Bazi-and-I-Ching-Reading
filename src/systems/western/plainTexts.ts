@@ -54,7 +54,7 @@ export const PLAIN_MODE: Record<string, string> = {
 export const PLAIN_PHASE: Record<string, string> = {
   'New Moon': 'You were born at a new moon, linked with people who start things on instinct.',
   'Waxing Crescent': 'You were born as the moon was growing, linked with people who push past the old to build something new.',
-  'First Quarter': 'You were born at a half moon, linked with builders who thrive on challenges and decisions.',
+  'First Quarter': 'You were born at a half moon, linked with builders who do well with challenges and decisions.',
   'Waxing Gibbous': 'You were born as the moon was nearly full, linked with people who keep improving things.',
   'Full Moon': 'You were born at a full moon, linked with people who see both sides and live through their relationships.',
   'Waning Gibbous': 'You were born just after a full moon, linked with people who share what they have learned.',

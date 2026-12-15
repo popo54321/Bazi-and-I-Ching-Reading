@@ -1,6 +1,8 @@
 # Destiny Atlas
 
-Your chart and your good days, from six traditions. Web app that reads a person through nine traditional arts, grouped by where they came from so each tradition is read together on one page: Chinese (Bazi, Zi Wei Dou Shu, Feng shui Flying Stars), Japanese (Nine Star Ki), Korean (Saju), Thai, Indian (Vedic) and Western (astrology, numerology). Each art has its own calendar and its own light colour theme, plus Plum Blossom I Ching (梅花易數) casting and an Export tab that writes a person's charts and calendar for a chosen period as one document for Claude to read. Everything runs in the browser.
+Your chart and your good days, from six traditions. Destiny Atlas is a web app that reads a person's birth chart in nine traditional arts, grouped by where they come from: Chinese (Bazi, Zi Wei Dou Shu, Feng shui Flying Stars), Japanese (Nine Star Ki), Korean (Saju), Thai, Indian (Vedic) and Western (astrology, numerology). Each tradition has one page where its arts are read together.
+
+Every art has its own calendar and its own light colour theme. Other tabs show today's good and poor hours, the year ahead month by month, compatibility between two people, a good-day finder, and a page on where each art comes from. The Fortune telling tab casts Plum Blossom I Ching (梅花易數), three coins (六爻), finger reckoning (小六壬) and Great Six Ren (大六壬). The Export tab writes a person's charts and calendar for a chosen period as one document for Claude to read. Everything runs in the browser.
 
 Live: https://popo54321.github.io/Destiny-Atlas/ · Full project notes: [HANDOVER.md](HANDOVER.md)
 
@@ -22,8 +24,11 @@ npm run build    # production build
 - `src/people/` – saved people, download and load
 - `src/systems/` – each art in its own folder, the groups by tradition (`groups.ts`), the group page with its "Read together" summary (`GroupPage.tsx`, `together.ts`) and the per-art themes (`themes.ts`)
 - `src/astro/` – Western planet positions and houses
-- `src/home/` – the atlas: the map first page
-- `src/iching/` – Plum Blossom I Ching; `src/fortune/` – the Fortune telling tab
+- `src/home/` – the atlas: the map on the first page
+- `src/today/` – the Today tab; `src/yearahead/` – the Year ahead tab; `src/match/` – the Compatibility tab
+- `src/iching/` – Plum Blossom I Ching; `src/fortune/` – the Fortune telling tab (three coins, finger reckoning, Great Six Ren)
+- `src/learn/` – the About the arts tab
+- `src/install/` – the Install the app button
 - `src/shared/settings.ts` – settings shared by every page (the 23:00 day rule)
 - `docs/decisions.md` – the rules and defaults chosen, and why
 
@@ -32,6 +37,6 @@ npm run build    # production build
 - The birth time is converted to an exact moment using the birth place's time zone (daylight saving and historical offsets included).
 - Year and month pillars change at solar terms, which are fixed moments, so they are read in Beijing time (lunar-typescript's reference frame). A birth in Bangkok at 16:00 on 4 Feb 2024 is therefore after the Start of Spring (15:27 Bangkok time).
 - Day and hour pillars follow the local clock, or true solar time if that option is ticked (longitude plus the equation of time).
-- The 23:00–00:00 hour can count towards the next day (default) or the same day. This is one setting shared with the calendar.
+- The 23:00–00:00 hour can count towards the next day (default) or the same day. This one setting is shared with the calendar.
 - Luck pillars use the classical "3 days = 1 year" rule. Ages shown are Western (completed years) in the pillar's start year.
-- Element percentages weight hidden stems 1 / 0.5 / 0.3 (main / middle / residual qi). This is a first guess, not a seasonal strength score.
+- Element percentages weight hidden stems 1 / 0.5 / 0.3 (main / middle / residual qi). This is a rough first guess. It does not score seasonal strength.

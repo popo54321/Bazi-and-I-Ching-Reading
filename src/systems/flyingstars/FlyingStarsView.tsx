@@ -214,7 +214,7 @@ function HomeForm({ home, onSave, onCancel }: { home: Home; onSave: (h: Home) =>
             {c.voidLine && ` This is on the line between mountains (${c.voidLine === 'major' ? '大空亡' : '小空亡'}): measure again.`}
           </p>
           <p className="muted">
-            How to measure: stand outside the main door (or at the front of the building, for a flat use the building's main face or your balcony side, as your teacher prefers) and point a compass straight out, away from the house. Take a few readings away from cars and metal. The facing is the side with the most light, view or activity, usually the main door side. The period is when the home was built, or when you moved in; some teachers also reset it after a major renovation. Years change at 立春, about 4 February.
+            How to measure: stand outside the main door (or at the front of the building; for a flat, use the building's main face or your balcony side, as your teacher prefers) and point a compass straight out, away from the house. Take a few readings away from cars and metal. The facing is the side with the most light, view or activity, usually the main door side. The period is when the home was built, or when you moved in; some teachers also reset it after a major renovation. Years change at 立春, about 4 February.
           </p>
         </div>
       </div>

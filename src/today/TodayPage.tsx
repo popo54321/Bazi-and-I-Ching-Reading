@@ -229,7 +229,7 @@ function TodayArt({ a, waking, now }: { a: ArtDay; waking: boolean; now: number 
       {a.best && <div className="small">Best time: {a.best}</div>}
       <SlotTimeline slots={a.slots} note={a.slotsNote} waking={waking} now={now} />
       <button className="link-btn small" onClick={() => setOpen(!open)}>
-        {open ? 'Hide the reasons' : 'Why the day is rated so'}
+        {open ? 'Hide the reasons' : 'Why this rating?'}
       </button>
       {open && (
         <ul className="small">

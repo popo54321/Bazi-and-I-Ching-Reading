@@ -238,7 +238,7 @@ export function westernDay(ctx: DayCtx): ArtDay {
     if (rule.venus === 2) t.bad(4, 'Venus is retrograde: the classic time not to marry or commit; old loves and doubts return.')
     else t.bad(1.5, 'Venus is retrograde: not a time for beauty changes or big purchases.')
   }
-  if (rule.mars && retro('Mars')) t.bad(rule.mars === 2 ? 3 : 1.5, 'Mars is retrograde: energy turns back on itself; avoid surgery, fights and heavy building starts.')
+  if (rule.mars && retro('Mars')) t.bad(rule.mars === 2 ? 3 : 1.5, 'Mars is retrograde: effort stalls or backfires; avoid surgery, fights and heavy building starts.')
 
   // Eclipses: avoid new starts within three days.
   if (pid !== 'funeral' && pid !== 'prayer') {

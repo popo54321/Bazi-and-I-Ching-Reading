@@ -81,7 +81,7 @@ export function ziweiDay(ctx: DayCtx): ArtDay | null {
     if (h.pos < 0) continue
     const label = `the day stem ${f.dayStem} turns ${h.star} 化${h.hua} (${HUA_EN[h.hua]})`
     if (h.hua === '忌') {
-      if (h.pos === main) t.block(`${label} in your ${pname(c, main)} palace: an obstacle sits on the very matter.`)
+      if (h.pos === main) t.block(`${label} in your ${pname(c, main)} palace: an obstacle falls right on this matter.`)
       else if (targets.includes(h.pos)) t.bad(2, `${label} in your ${pname(c, h.pos)} palace.`)
       else if (sanFang(main).includes(h.pos)) t.bad(1, `${label}, pressing on the ${pname(c, main)} palace from ${pname(c, h.pos)}.`)
     } else if (targets.includes(h.pos)) t.good(h.hua === '祿' ? 3 : 1.5, `${label} in your ${pname(c, h.pos)} palace.`)

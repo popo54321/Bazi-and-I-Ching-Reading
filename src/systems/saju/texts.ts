@@ -21,7 +21,7 @@ export const ILGAN: Record<Stem, { ko: string; image: string }> = {
 export const GROUP_TEXT: Record<Structure, { heavy: string; none: string; work: string; money: string }> = {
   Companion: {
     heavy: '비겁 (比劫, peers) is heavy: you are self-willed, independent and competitive, loyal to friends but reluctant to take orders',
-    none: 'there is no 비겁 (peers) in sight, so you may lack backup and push on alone; partners and teams matter more than you think',
+    none: 'there is no 비겁 (peers) in sight, so you may lack backup and push on alone; partners and teams count for more than you may think',
     work: 'independent work, your own business, sport, sales against targets, or any role where you answer to yourself',
     money: 'money is shared with or contested by others, so keep finances separate from friendship and avoid lending or guaranteeing loans (보증)',
   },
@@ -114,7 +114,7 @@ export const SHINSAL12_TEXT: Record<Shinsal12, string> = {
 export const SHINSAL_TEXT: Record<string, string> = {
   천을귀인: 'the greatest of the noble stars: helpers appear in time of need and trouble tends to turn out well',
   문창귀인: 'a scholar star: quick learning, writing and success in exams',
-  양인살: 'the blade: courage, drive and a fierce temper; good in medicine, law, the forces or surgery-like precise work, and a reason to drive carefully',
+  양인살: 'the blade: courage, drive and a fierce temper; suits medicine, law, the armed forces or other precise, surgical work, and is a reason to drive carefully',
   백호살: 'the white tiger: strong energy that can bring sudden accidents or blood-related events to the relative of that pillar; channel it into demanding, precise work',
   괴강살: 'a commanding star: strong will, intelligence and leadership; extremes of fortune, and a need for give and take in marriage',
   귀문관살: 'the ghost gate: sharp intuition, sensitivity and nervous energy; sleep, rest and a steady routine keep it in balance',
@@ -134,9 +134,9 @@ export const RELATION_TEXT: Record<string, string> = {
   파: 'breaking: plans or ties that crack and need repair',
   해: 'harm: hidden irritations and misunderstandings',
   원진: 'resentment: love-hate tension that needs space and patience',
-  삼합: 'a full three-way union: a strong shared aim and great teamwork',
+  삼합: 'a full three-way union: a strong shared aim and good teamwork',
   반합: 'a half union: a partial bond that brings the element forward',
-  방합: 'a seasonal union: the element gains great force',
+  방합: 'a seasonal union: the element becomes very strong',
   삼형: 'a full punishment: a serious test that toughens you, in law, health or power',
 }
 

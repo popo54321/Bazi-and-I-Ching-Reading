@@ -94,7 +94,7 @@ export function westernReading(c: WesternChart, today = new Date()): Reading {
   const strong = c.aspects.filter((a) => a.orb <= 4 && a.a !== 'Lilith' && a.b !== 'Lilith').slice(0, 12)
   sections.push({
     id: 'aspects',
-    title: 'Key aspects',
+    title: 'Strongest aspects',
     native: 'How the planets talk to each other',
     paragraphs: ['The tightest angles between planets are the strongest patterns in your personality.'],
     plainTitle: 'How your sides get along',
@@ -162,7 +162,7 @@ export function westernReading(c: WesternChart, today = new Date()): Reading {
   const timing: string[] = [
     `Progressed Sun in ${prog.sun.sign} and progressed Moon in ${prog.moon.sign} at age ${Math.floor(prog.age)}. The progressed Moon changes sign about every two and a half years; in ${prog.moon.sign} your emotional focus is on being ${kw(SIGN_TEXT[prog.moon.sign].keywords)}.`,
   ]
-  if (sat.length) timing.push(`Saturn returns to its birth place around ${list(sat.map((d) => d.toISOString().slice(0, 7)))}. These are major turning points of maturity and responsibility.`)
+  if (sat.length) timing.push(`Saturn returns to its birth place around ${list(sat.map((d) => d.toISOString().slice(0, 7)))}. Each one is a turning point, when life asks you to grow up and take on more responsibility.`)
   sections.push({
     id: 'now',
     title: 'Now: transits and progressions',
@@ -170,7 +170,7 @@ export function westernReading(c: WesternChart, today = new Date()): Reading {
     paragraphs: timing,
     plainTitle: 'This year for you',
     plain: nowPlain(c, prog.moon.sign, tr, sat),
-    bullets: tr.length ? tr.map((a) => `${name(a.a)} ${a.glyph} your ${name(a.b)} (${a.name.toLowerCase()}, ${a.applying ? 'building' : 'fading'}): ${name(a.a)}, ${POINT_TEXT[a.a].role}, ${TRANSIT_VERB[a.name]} ${POINT_TEXT[a.b].role}.`) : ['No major slow-planet transits are exact right now: a steady period.'],
+    bullets: tr.length ? tr.map((a) => `${name(a.a)} ${a.glyph} your ${name(a.b)} (${a.name.toLowerCase()}, ${a.applying ? 'building' : 'fading'}): ${name(a.a)}, ${POINT_TEXT[a.a].role}, ${TRANSIT_VERB[a.name]} ${POINT_TEXT[a.b].role}.`) : ['No slow planet is in an exact aspect to your chart right now, so this is a steady period.'],
   })
 
   const plainHeadline = `You are ${kw(SIGN_TEXT[sun.sign].keywords)} at heart (your star sign is ${sun.sign}), and to feel at ease ${PLAIN_MOON_NEED[moon.sign]}. You have a strong streak of ${PLAIN_ELEMENT[els[0][0]].streak}.`
@@ -234,12 +234,12 @@ function phaseText(n: string): string {
   return ({
     'New Moon': 'New Moon people are instinctive starters, acting on vision before evidence.',
     'Waxing Crescent': 'Crescent Moon people push past the old to establish something new.',
-    'First Quarter': 'First Quarter people are builders who thrive on challenge and decisions.',
+    'First Quarter': 'First Quarter people are builders who do well with challenges and decisions.',
     'Waxing Gibbous': 'Gibbous Moon people refine and perfect, always asking how it could be better.',
     'Full Moon': 'Full Moon people see both sides and live through relationships and awareness.',
-    'Waning Gibbous': 'Disseminating Moon people share what they have learned and teach.',
-    'Last Quarter': 'Last Quarter people question old systems and reorient their beliefs.',
-    'Waning Crescent': 'Balsamic Moon people are visionaries who finish cycles and prepare the future.',
+    'Waning Gibbous': 'Disseminating Moon people pass on what they have learned.',
+    'Last Quarter': 'Last Quarter people question old systems and rethink their beliefs.',
+    'Waning Crescent': 'Balsamic Moon people finish cycles and prepare the ground for what comes next.',
   } as Record<string, string>)[n] ?? ''
 }
 

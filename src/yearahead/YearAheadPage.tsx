@@ -137,7 +137,7 @@ export default function YearAheadPage() {
 
       {ya.events.length > 0 && (
         <>
-          <h3>Key dates</h3>
+          <h3>Dates to note</h3>
           <ul className="ya-events">
             {ya.events.map((e, k) => (
               <li key={k}>

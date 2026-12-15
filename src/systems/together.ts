@@ -352,7 +352,7 @@ function japaneseNotes(x: Context): TogetherNote[] {
   out.push({
     kind: nsEl === dm ? 'agree' : 'note',
     title: 'Across traditions: your element',
-    text: `Your main star ${h.ja} is ${nsEl}, from your birth year. Your Chinese Bazi Day Master ${x.base.dayMaster.stem}, from your birth day, is ${dm}. ${nsEl === dm ? 'Both arts give you the same element, so its qualities run deep in you.' : 'Nine Star Ki speaks of your outer, year-born nature and Bazi of your inner self, so both elements show in you.'}`,
+    text: `Your main star ${h.ja} is ${nsEl}, from your birth year. Your Chinese Bazi Day Master ${x.base.dayMaster.stem}, from your birth day, is ${dm}. ${nsEl === dm ? 'Both arts give you the same element, so its qualities are strong in you.' : 'Nine Star Ki speaks of your outer, year-born nature and Bazi of your inner self, so both elements show in you.'}`,
   })
   const k = x.kua()
   if (k) {

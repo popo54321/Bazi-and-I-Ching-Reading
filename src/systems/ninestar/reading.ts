@@ -86,7 +86,7 @@ export function nineStarReading(c: NineStarChart, today: Date = new Date()): Rea
     paragraphs: [`Work: ${ht.work}.`, `Love: ${ht.love}.`, `Wellbeing: Nine Star Ki links ${h.ja} to the ${ht.body}.`],
     plainTitle: 'Work, love and wellbeing',
     plain: [
-      `At work you shine in ${ht.work}.`,
+      `At work you do well in ${ht.work}.`,
       `In love you are ${ht.love}.`,
       `Tradition links your sign with the ${ht.body}. This is a traditional idea, not medical advice.`,
     ],
@@ -181,7 +181,7 @@ export function nineStarReading(c: NineStarChart, today: Date = new Date()): Rea
     ],
     plainTitle: 'Everyday tips',
     plain: [
-      `Your lucky colour is ${h.colour}. Wearing it, or keeping it in ${homeSpot(PALACE_EN[h.home])}, is the traditional way to boost your luck.`,
+      `Your lucky colour is ${h.colour}. Wearing it, or keeping it in ${homeSpot(PALACE_EN[h.home])}, is the traditional way to strengthen your luck.`,
       bestDir ? `For a lucky trip this year, head ${PALACE_EN[bestDir.palace]} and stay at least one night.` : 'No direction is fully lucky for you this year, so keep trips short and avoid moving house if you can.',
       'Before moving house, check the good and bad directions for both the year and the month, measured from where you sleep.',
     ],

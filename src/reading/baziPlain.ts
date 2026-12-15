@@ -44,7 +44,7 @@ export const STEM_TIP: Record<Stem, string> = {
   戊: 'Do not let calm turn into standing still. Try one new thing each season.',
   己: 'Set limits, so caring for others never wears you out.',
   庚: 'Soften how you say hard things, and people will hear you better.',
-  辛: 'Take criticism as polish rather than an attack, and let good enough be good enough.',
+  辛: 'Treat criticism as polish, not an attack, and let good enough be good enough.',
   壬: 'Pick clear goals, so your energy flows somewhere useful.',
   癸: 'Trust your instincts and speak up, even when staying quiet feels easier.',
 }
@@ -56,9 +56,9 @@ export const POLARITY_PLAIN = {
 
 export const PATTERN_PLAIN: Record<TenGod, string[]> = {
   比肩: ['You are self-made and independent.', 'You do best running your own show or as a trusted specialist, with a clear goal to aim your strength at.'],
-  劫财: ['You are fierce, competitive and brave, and you thrive under pressure.', 'Roles with real responsibility suit you. Guard your money from snap decisions.'],
+  劫财: ['You are fierce, competitive and brave, and you do well under pressure.', 'Roles with real responsibility suit you. Guard your money from snap decisions.'],
   食神: ['You are talented, easy-going and expressive.', 'Creative work, food or teaching suit you, and what you enjoy can turn into income.'],
-  伤官: ['You are bright, outspoken and original.', 'You shine with new ideas and independent work, so mind your words with bosses and rules.'],
+  伤官: ['You are bright, outspoken and original.', 'New ideas and working on your own suit you; just mind your words with bosses and rules.'],
   偏财: ['You are generous, sociable and quick to spot an opportunity.', 'Business and sales suit you. Money tends to come in waves, so plan for the quiet spells.'],
   正财: ['You are practical, hard-working and careful with money.', 'Steady careers and step-by-step progress suit you best.'],
   七杀: ['You are bold, decisive and drawn to a challenge.', 'You rise through pressure and competition once you learn to steer that drive.'],
@@ -114,7 +114,7 @@ export const AREA_SHORT: Record<PillarKey, string> = {
 export const VERDICT_PLAIN: Record<Verdict, { stretch: string; year: string; tip: string }> = {
   favourable: { stretch: 'supportive', year: 'a good year for you', tip: 'Effort tends to pay off, so push ahead with plans that matter.' },
   mixed: { stretch: 'mixed', year: 'a mixed year', tip: 'Results depend on timing and choices, so pick your moments.' },
-  challenging: { stretch: 'demanding', year: 'a year to tread carefully', tip: 'Move carefully, look after your health and money, and build skills rather than take big risks.' },
+  challenging: { stretch: 'demanding', year: 'a year to tread carefully', tip: 'Move carefully, look after your health and money, and build skills instead of taking big risks.' },
 }
 
 /** Symbolic stars as everyday phrases. */

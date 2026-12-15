@@ -115,7 +115,7 @@ export function rateDay(a: Almanac, stem: Stem, branch: Branch, opts: FindOption
       const helpers = g.filter((t) => purpose.helps!.includes(role(t)))
       if (helpers.length) {
         score += helpers.length * 0.5
-        reasons.push(`Brings ${[...new Set(helpers.map(role))].join(' and ')} energy, which suits this purpose.`)
+        reasons.push(`The day's Ten Gods bring ${[...new Set(helpers.map(role))].join(' and ')}, which helps this purpose.`)
       }
     }
   }

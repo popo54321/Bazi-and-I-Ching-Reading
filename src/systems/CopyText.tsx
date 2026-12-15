@@ -15,7 +15,7 @@ export default function CopyText({ text, label = 'Copy chart data' }: { text: st
       >
         {done ? 'Copied' : label}
       </button>
-      <span className="small muted"> Paste it into any AI chat to ask deeper questions.</span>
+      <span className="small muted"> Paste it into any AI chat to ask follow-up questions.</span>
     </div>
   )
 }

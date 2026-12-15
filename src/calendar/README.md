@@ -14,7 +14,7 @@ Day pillar, month and year pillars in force at 00:00 local time (and the new one
 
 - Solar-term moments come from lunar-typescript in China Standard Time (UTC+8) and are shifted to the chosen UTC offset (default: the browser's own offset). No daylight-saving rules and no true-solar-time correction.
 - The 23:00–24:00 hour always uses the next day's Zi stem. Whether it also takes the next day's day pillar follows the shared setting (default: yes, the day changes at 23:00), the same setting the chart uses.
-- Half three-harmony frames are counted only when the middle branch (子午卯酉) is present — schools differ.
+- Half three-harmony frames are counted only when the middle branch (子午卯酉) is present (schools differ).
 - Punishment set: 寅巳申, 丑戌未, 子卯, and self-punishment 辰午酉亥.
 - 午未 six-combination is labelled Fire/Earth because sources disagree.
 - Officer (建除) and clash come straight from the library, which judges them on the Beijing date.
