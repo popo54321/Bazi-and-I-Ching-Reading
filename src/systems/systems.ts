@@ -40,7 +40,7 @@ export const SYSTEMS: SystemInfo[] = [
     id: 'thai',
     name: 'Thai astrology',
     native: 'โหราศาสตร์ไทย',
-    ready: false,
+    ready: true,
     origin: 'Thailand. Came from Indian Jyotish through Khmer and Mon courts and was adapted at the Ayutthaya and Rattanakosin courts, where court astrologers (โหรหลวง) set royal ceremonies. Still used across Thailand for names, weddings, ordinations and house moves.',
     how: 'Planets are placed in the sidereal zodiac (fixed against the stars) and numbered 1 to 9 and 0. The ascendant (ลัคนา) fixes the twelve houses. Your birth weekday sets your ทักษา, the eight roles each planet plays in your life.',
     goodAt: [
