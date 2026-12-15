@@ -7,6 +7,7 @@ import BaziView from './bazi/BaziView'
 import WesternView from './western/WesternView'
 import ThaiView from './thai/ThaiView'
 import NineStarView from './ninestar/NineStarView'
+import FlyingStarsView from './flyingstars/FlyingStarsView'
 import { SYSTEMS, useSystem } from './systems'
 import '../chart/chart.css'
 import '../people/people.css'
@@ -51,6 +52,7 @@ export default function ReadPage({ onEdit }: { onEdit: () => void }) {
       {system === 'western' && result.chart && <WesternView chart={result.chart} name={name} />}
       {system === 'thai' && result.chart && <ThaiView chart={result.chart} name={name} />}
       {system === 'ninestar' && result.chart && <NineStarView chart={result.chart} name={name} />}
+      {system === 'flyingstars' && result.chart && <FlyingStarsView chart={result.chart} name={name} />}
     </div>
   )
 }

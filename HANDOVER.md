@@ -76,3 +76,17 @@ Workflow used so far: one branch per change (`claude/<name>`), a draft pull requ
 ## 7. Picking this up
 
 Paste or attach this file into a Claude chat or Claude Code session and say what you want to work on. For a reading rather than development, use any art's Copy chart data button and paste the result into the chat.
+
+## Feng shui Flying Stars 玄空飛星 (added December 2026)
+
+Code: `src/systems/flyingstars/`. `flyingstars.ts` has the 24 mountains, the natal chart (下卦 and 替卦), formations, yearly and monthly overlays, 太歲 / 歲破 / 三煞, and the Ming Gua with the Eight Mansions directions. `home.ts` reads each sector and stores homes in localStorage (`bazi.flyingstars.homes.v1`, keyed by person id; several homes per person). `calendarDays.ts` builds the calendar from the daily star (reused from `ninestar.ts`) and the Bazi almanac's 建除 officer and 宜忌 lists. The year, month and day star code is imported from `src/systems/ninestar/ninestar.ts` unchanged.
+
+Verified (see `flyingstars.test.ts`):
+- All 24 Period 9 normal charts match Wikibooks "Flying Star Feng Shui/Period 9"; Period 8 壬山丙向 matches the Skillon calculator; Period 9 has no 旺山旺向 (Master Sean Chan); the Period 8 旺山旺向, 上山下水, 三般卦 and 合十 charts match the classic lists.
+- Replacement charts match 陳益峰's worked examples (163.com), fengshuied.com's substitute-star example and aqioo.com's Period 7 example. The replacement verse table is checked mountain by mountain.
+- Gua numbers agree with the Bazi `mingGua` for every year from 1920 to 2039; the eight directions follow the 大遊年歌.
+- Po: Gua 6 乾, West group; 生氣 west, 天醫 north-east, 延年 south-west, 伏位 north-west; 絕命 south.
+
+School choices: Shen school (沈氏玄空). Five borrows the period's palace for its flight. 替卦 is used when the facing is more than 4.5° from the middle of its mountain (any 兼, inside or across a palace); the replacement star flies by the original mountain's yin or yang; five is never replaced. Within 1.5° of a mountain line the chart is flagged 空亡 (大 between palaces, 小 inside one). The Gua 5 rule is male 2, female 8. A star is 當旺 in its period, 生氣 for the next two, 退氣 for the one before.
+
+Known limits: no hourly stars; no 城門訣, 七星打劫 or 收山出煞; the outside landforms (mountain and water) are only mentioned in words; the calendar's move / build / start verdicts come from the almanac's 宜忌 and the officer, not a full 擇日 system against the home's chart.
