@@ -1,21 +1,31 @@
 import { useState } from 'react'
-import ChartPage from './chart/ChartPage'
+import ProfilePage from './people/ProfilePage'
+import ReadPage from './systems/ReadPage'
 import { CalendarView } from './calendar/CalendarView'
 import GoodDaysView from './calendar/GoodDaysView'
+import { useSyncMe } from './people/useSyncMe'
 
-// App shell. Other pages (I Ching, export) add tabs here.
 const TABS = [
-  { id: 'chart', label: 'Chart 八字' },
+  { id: 'people', label: 'Birth details 生辰' },
+  { id: 'read', label: 'Readings 解讀' },
   { id: 'calendar', label: 'Calendar 日历' },
   { id: 'gooddays', label: 'Good days 擇日' },
 ] as const
 type TabId = (typeof TABS)[number]['id']
 
+function fromHash(): TabId {
+  const h = location.hash.slice(1)
+  if (h === 'chart') return 'read'
+  return TABS.find((t) => t.id === h)?.id ?? 'people'
+}
+
 export default function App() {
-  const [tab, setTab] = useState<TabId>(() => (TABS.find((t) => `#${t.id}` === location.hash)?.id ?? 'chart'))
+  const [tab, setTab] = useState<TabId>(fromHash)
+  useSyncMe()
   const choose = (id: TabId) => {
     setTab(id)
     history.replaceState(null, '', `#${id}`)
+    window.scrollTo({ top: 0 })
   }
   return (
     <div className="app">
@@ -36,11 +46,12 @@ export default function App() {
         </nav>
       </header>
       <main>
-        {tab === 'chart' && <ChartPage />}
+        {tab === 'people' && <ProfilePage onRead={() => choose('read')} />}
+        {tab === 'read' && <ReadPage onEdit={() => choose('people')} />}
         {tab === 'calendar' && <CalendarView />}
         {tab === 'gooddays' && <GoodDaysView />}
       </main>
-      <footer className="app-footer">For reflection, not fate. Calculations use the lunar-typescript library.</footer>
+      <footer className="app-footer">For reflection, not fate. Everything is calculated in your browser.</footer>
     </div>
   )
 }

@@ -138,7 +138,7 @@ export default function GoodDaysView() {
           {my ? ` (${myChartText(my)})` : ''}
         </label>
       </div>
-      {!my && <p className="small">Set your chart on the Chart tab (the "This is my chart" button) to make the picks personal.</p>}
+      {!my && <p className="small">On the Birth details tab, press "This person is me" to make the picks personal.</p>}
       {mine && useChart && (
         <p className="small muted">
           Your useful elements: {mine.analysis.strength.favourable.join(', ')}. Days with these elements, and days that combine with your
