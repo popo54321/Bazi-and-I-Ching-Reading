@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-export type SystemId = 'bazi' | 'thai' | 'western' | 'ninestar' | 'numerology'
+export type SystemId = 'bazi' | 'thai' | 'western' | 'ninestar' | 'saju' | 'numerology'
 
 export interface SystemInfo {
   id: SystemId
@@ -95,6 +95,26 @@ export const SYSTEMS: SystemInfo[] = [
       'The six-day 六曜 cycle is popular custom rather than deep theory',
     ],
     needs: 'Date of birth. Time and place are not needed.',
+  },
+  {
+    id: 'saju',
+    name: 'Korean Saju',
+    native: '사주팔자 · 四柱八字',
+    ready: true,
+    origin: 'Korea, from Chinese Ziping astrology. It was taught in the Joseon dynasty\'s 음양과 (yin-yang exam), whose 명과학 (fate science) section trained court fortune-tellers. Today it is the most consulted fortune system in Korea, from 철학관 (saju parlours) to phone apps, and is checked before weddings, house moves and the new year.',
+    how: 'The same four pillars as Bazi, read the Korean way: each character becomes one of the ten 십성 against your day stem, with hidden stems weighed by days (월률분야), twelve life stages, the twelve 신살 stars, and a 용신 (useful element) found by balancing strength (억부) and climate (조후).',
+    goodAt: [
+      'A detailed, practical reading of character, work, money and marriage (배우자궁)',
+      'Timing: ten-year 대운, each year\'s 세운 and the 삼재 years Koreans still watch',
+      'The Korean almanac: lunar dates, 손 없는 날 for moving house, and Korean holidays',
+      'Lucky elements, colours and directions from your 용신',
+    ],
+    limits: [
+      'Shares Bazi\'s dependence on an accurate birth time',
+      'Schools differ on some 신살 and on 용신 method; this follows the mainstream 자평 school',
+      'Korean apps mix 만 나이 and 세는나이 when giving ages, which can confuse',
+    ],
+    needs: 'Date and time of birth, birth place (true solar time is the Korean practice), and gender for the 대운.',
   },
   {
     id: 'numerology',
