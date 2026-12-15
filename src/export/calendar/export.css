@@ -1,0 +1,22 @@
+/* The Export tab. The page itself stays neutral; art ticks and preview blocks take their art's colours. */
+.export-page { display: grid; gap: 1rem; }
+.export-page h2 { margin-top: 0; }
+.export-fs { border: 1px solid var(--border); border-radius: 8px; margin: 0.8rem 0; padding: 0.5rem 0.8rem 0.7rem; }
+.export-fs legend { font-weight: 600; padding: 0 0.3rem; }
+.export-fs label { display: inline-flex; gap: 0.3rem; align-items: center; flex-wrap: wrap; }
+.export-shortcuts { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.2rem 0 0.5rem; }
+.export-arts { display: grid; gap: 0.4rem; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); }
+.export-art { border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 8px; padding: 0.3rem 0.5rem; background: var(--card); cursor: pointer; }
+.export-art.on { background: var(--bg); color: var(--heading); font-weight: 600; }
+.export-art .small { font-weight: 400; opacity: 0.85; }
+.export-dates { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 0.3rem 0; }
+.export-includes { display: grid; gap: 0.3rem; }
+.export-go { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 0.6rem; }
+.export-go button:disabled { opacity: 0.5; cursor: not-allowed; }
+.export-progress { display: flex; gap: 0.5rem; align-items: center; margin-top: 0.5rem; }
+.export-progress progress { width: 12rem; }
+.error-text { color: var(--fire); }
+.export-result-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+.export-preview { max-height: 70vh; overflow: auto; border: 1px solid var(--border); border-radius: 8px; margin-top: 0.5rem; }
+.export-block { margin: 0; padding: 0.5rem 0.8rem; white-space: pre-wrap; word-break: break-word; font-size: 0.8rem; line-height: 1.45; }
+.export-block.art-theme { border-left: 5px solid var(--accent); }

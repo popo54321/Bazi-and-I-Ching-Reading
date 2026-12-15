@@ -179,7 +179,7 @@ function ThaiDayDetail({ d, mePlanet }: { d: ThaiDay; mePlanet?: DayPlanet }) {
       <ul className="small">
         {nak.map((n, i) => (
           <li key={i}>
-            from {thaiTime(n.from)}: {S.NAKSHATRA_TH[n.nakshatra]}, {S.REUK_TH[n.reuk]}, {REUK_TEXT[n.reuk]}
+            from {thaiTime(n.from)}: {S.NAKSHATRA_TH[n.nakshatra - 1]}, {S.REUK_TH[n.reuk]}, {REUK_TEXT[n.reuk]}
           </li>
         ))}
       </ul>

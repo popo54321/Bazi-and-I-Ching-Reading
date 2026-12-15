@@ -4,6 +4,7 @@ import ReadPage from './systems/ReadPage'
 import CalendarPage from './calendar/CalendarPage'
 import GoodDaysView from './calendar/GoodDaysView'
 import PlumPage from './iching/PlumPage'
+import ExportPage from './export/calendar/ExportPage'
 import { useSyncMe } from './people/useSyncMe'
 
 const TABS = [
@@ -12,6 +13,7 @@ const TABS = [
   { id: 'calendar', label: 'Calendar 日历' },
   { id: 'gooddays', label: 'Good days 擇日' },
   { id: 'iching', label: 'I Ching 梅花' },
+  { id: 'export', label: 'Export 匯出' },
 ] as const
 type TabId = (typeof TABS)[number]['id']
 
@@ -62,6 +64,7 @@ export default function App() {
         {tab === 'calendar' && <CalendarPage />}
         {tab === 'gooddays' && <GoodDaysView />}
         {tab === 'iching' && <PlumPage />}
+        {tab === 'export' && <ExportPage />}
       </main>
       <footer className="app-footer">For reflection, not fate. Everything is calculated in your browser.</footer>
     </div>
