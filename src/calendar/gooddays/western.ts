@@ -7,6 +7,10 @@ import { fmtTime } from '../../systems/vedic/vedic'
 import { sunDay } from './sun'
 import { zoneOffsetMinutes } from '../../chart/engine/time'
 import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from './types'
+import { forPurpose, ruleId } from '../purposes'
+
+/** Purposes that involve cutting, which the old Full Moon rule keeps away from. */
+const SURGERY = new Set(['medical', 'surgery', 'dental', 'cosmetic'])
 
 const H = 3_600_000
 const DAY = 86_400_000
@@ -173,7 +177,8 @@ export function isRetrograde(body: Body, ms: number): boolean {
 }
 
 export function westernDay(ctx: DayCtx): ArtDay {
-  const rule = R[ctx.purpose.id] ?? R.any
+  const rule = forPurpose(R, ctx.purpose)
+  const pid = ruleId(ctx.purpose)
   const t = new Tally()
   const tz = ctx.place.timeZone
   const sun = sunDay(ctx.date, ctx.place)
@@ -189,7 +194,7 @@ export function westernDay(ctx: DayCtx): ArtDay {
   // The Moon's sign.
   if (rule.signs.includes(moonSign)) t.good(rule.signs[0] === moonSign ? 3 : 2, `The Moon is in ${moonSign} at midday, a sign that suits this purpose.`)
   else if (rule.mod && modality(ms) === rule.mod) t.good(1, `The Moon is in ${moonSign}, a ${rule.mod} sign (${rule.mod === 'fixed' ? 'for what should last' : rule.mod === 'cardinal' ? 'for a quick start' : 'for what may change'}).`)
-  if (ctx.purpose.id !== 'planting' && ctx.purpose.id !== 'funeral') {
+  if (pid !== 'planting' && pid !== 'funeral') {
     if (moonSign === 'Taurus') t.good(1, 'The Moon is exalted in Taurus: steady and fruitful.')
     if (moonSign === 'Cancer') t.good(0.5, 'The Moon is at home in Cancer.')
     if (moonSign === 'Scorpio') t.bad(1, 'The Moon is in its fall in Scorpio: feelings run deep and things can turn sour.')
@@ -199,14 +204,14 @@ export function westernDay(ctx: DayCtx): ArtDay {
   // Phase.
   const waxing = phase < 180
   if (phase < 6 || phase > 354) {
-    if (rule.waxing !== null && ctx.purpose.id !== 'funeral') t.bad(2, 'New Moon day (the dark Moon): wait until the crescent shows before starting.')
+    if (rule.waxing !== null && pid !== 'funeral') t.bad(2, 'New Moon day (the dark Moon): wait until the crescent shows before starting.')
   } else if (rule.waxing === true) {
     if (waxing) t.good(phase < 120 ? 2 : 1, `The Moon is waxing (${Math.round((phase / 180) * 100)}% of the way to full): good for things that should grow.`)
     else t.bad(1, 'The Moon is waning: better for finishing than for starting.')
   } else if (rule.waxing === false) {
     if (!waxing) t.good(1, 'The Moon is waning, the traditional time for treatment and removing things.')
   }
-  if (ctx.purpose.id === 'medical' && Math.abs(phase - 180) < 15) t.bad(3, 'Close to the Full Moon: traditional advice avoids surgery now (more swelling and bleeding).')
+  if (SURGERY.has(ctx.purpose.id) && Math.abs(phase - 180) < 15) t.bad(3, 'Close to the Full Moon: traditional advice avoids surgery now (more swelling and bleeding).')
 
   // Void of course.
   const vocs = vocPeriods(sun.midnight, sun.midnight + DAY)
@@ -236,7 +241,7 @@ export function westernDay(ctx: DayCtx): ArtDay {
   if (rule.mars && retro('Mars')) t.bad(rule.mars === 2 ? 3 : 1.5, 'Mars is retrograde: energy turns back on itself; avoid surgery, fights and heavy building starts.')
 
   // Eclipses: avoid new starts within three days.
-  if (ctx.purpose.id !== 'funeral' && ctx.purpose.id !== 'prayer') {
+  if (pid !== 'funeral' && pid !== 'prayer') {
     for (const e of eclipses(ctx.date.year)) {
       const dd = Math.abs(e.at - noon) / DAY
       if (dd <= 3.5) {

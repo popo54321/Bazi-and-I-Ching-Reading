@@ -3,6 +3,8 @@ import './calendar.css'
 import './gooddays/gooddays.css'
 import '../people/people.css'
 import { PURPOSES } from './goodDays'
+import { PurposeOptions } from './PurposeOptions'
+import { forPurpose, purposeById, type Purpose } from './purposes'
 import { enActivity } from './almanac'
 import { BANGKOK } from '../systems/vedic/panchang'
 import { findDays, rankDays, type DayResult } from './gooddays/finder'
@@ -195,7 +197,7 @@ export default function GoodDaysView() {
   const [daytime, setDaytime] = useState(true)
   const [showAll, setShowAll] = useState(false)
   const [placeChoice, setPlaceChoice] = useState<'bangkok' | 'birth'>('bangkok')
-  const purpose = PURPOSES.find((p) => p.id === purposeId)!
+  const purpose = purposeById(purposeId) ?? PURPOSES[0]
   const place = placeChoice === 'birth' && who?.birthPlace ? who.birthPlace : BANGKOK
   const arts = artsOf(art)
   const all = arts.length > 1
@@ -265,11 +267,7 @@ export default function GoodDaysView() {
         <label>
           What for
           <select value={purposeId} onChange={(e) => setPurposeId(e.target.value)}>
-            {PURPOSES.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.en} · {p.th}
-              </option>
-            ))}
+            <PurposeOptions />
           </select>
         </label>
         <label>
@@ -323,7 +321,8 @@ export default function GoodDaysView() {
       {who && useChart && !who.isMe && <p className="small muted">No one is marked as "me", so this reads for the person on the reading page.</p>}
       {!person && <p className="small muted">Without a chart, the personal rules (your clashes, your weekday, your numbers, your birth Moon) are left out.</p>}
       {noZiwei && arts.includes('ziwei') && <p className="small muted">Zi Wei needs a birth time, so it is left out for this person.</p>}
-      {art === 'ziwei' && <p className="small muted">For this purpose Zi Wei reads your {(PURPOSE_PALACE[purposeId] ?? PURPOSE_PALACE.any).map((n) => (n.endsWith('宮') ? n : `${n}宮`)).join(' and ')} palace.</p>}
+      <PurposeNote purpose={purpose} />
+      {art === 'ziwei' && <p className="small muted">For this purpose Zi Wei reads your {forPurpose(PURPOSE_PALACE, purpose).map((n) => (n.endsWith('宮') ? n : `${n}宮`)).join(' and ')} palace.</p>}
       <p>
         {ranked.length} good or fair days found in {results.length} searched.{' '}
         <button className="link-btn" onClick={() => setShowAll(!showAll)}>
@@ -341,5 +340,17 @@ export default function GoodDaysView() {
         practice. Choosing a day is a tradition to reflect on, not a promise of how things will go.
       </p>
     </div>
+  )
+}
+
+/** What the chosen purpose is judged by: the almanac's own words for it, and the broader purpose other arts fall back on. */
+function PurposeNote({ purpose }: { purpose: Purpose }) {
+  const base = purpose.base ? purposeById(purpose.base) : undefined
+  if (!purpose.terms.length && !base) return null
+  return (
+    <p className="small muted">
+      {purpose.terms.length > 0 && <>The Chinese almanac judges this by {purpose.terms.map((t) => `${t} ${enActivity(t).toLowerCase()}`).join(', ')}. </>}
+      {base && <>Arts with no rule of their own for it use their rules for {base.en.toLowerCase()}.</>}
+    </p>
   )
 }

@@ -7,6 +7,7 @@ import { flowDay, huaOf, mod, palaceOf, sanFang, type Hua, type PalaceName, type
 import { PALACE_TEXT } from '../../systems/ziwei/texts'
 import { doubleHours } from './chinese'
 import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from './types'
+import { forPurpose } from '../purposes'
 
 /** The natal palaces that govern each purpose, the main one first. */
 export const PURPOSE_PALACE: Record<string, PalaceName[]> = {
@@ -32,6 +33,27 @@ export const PURPOSE_PALACE: Record<string, PalaceName[]> = {
   pets: ['子女'],
   lawsuit: ['官祿', '交友'],
   funeral: ['父母', '福德'],
+  // Purposes with palaces of their own; the rest use their base purpose's palaces.
+  conceive: ['子女', '夫妻'],
+  naming: ['子女'],
+  solidfood: ['子女'],
+  babyhair: ['子女'],
+  adoption: ['子女', '田宅'],
+  comingofage: ['子女', '命宮'],
+  visitfamily: ['父母', '兄弟'],
+  separation: ['夫妻', '田宅'],
+  hiring: ['交友', '官祿'],
+  resign: ['官祿', '遷移'],
+  promotion: ['官祿', '命宮'],
+  collect: ['財帛', '交友'],
+  loan: ['財帛', '田宅'],
+  car: ['遷移', '財帛'],
+  emigrate: ['遷移', '田宅'],
+  cosmetic: ['命宮', '疾厄'],
+  diet: ['疾厄', '命宮'],
+  visitsick: ['疾厄', '交友'],
+  ancestors: ['福德', '父母'],
+  settle: ['交友', '官祿'],
 }
 const HUA_EN: Record<Hua, string> = { 祿: 'gain', 權: 'authority', 科: 'recognition', 忌: 'obstacle' }
 const DAYTIME: Branch[] = ['辰', '巳', '午', '未', '申', '酉', '戌']
@@ -45,7 +67,7 @@ export function ziweiDay(ctx: DayCtx): ArtDay | null {
   const c = ctx.person?.ziwei
   if (!c) return null
   const t = new Tally()
-  const names = PURPOSE_PALACE[ctx.purpose.id] ?? PURPOSE_PALACE.any
+  const names = forPurpose(PURPOSE_PALACE, ctx.purpose)
   const targets = names.map((n) => palaceOf(c, n).pos)
   const main = targets[0]
   const f = flowDay(c, ctx.date.year, ctx.date.month, ctx.date.day)

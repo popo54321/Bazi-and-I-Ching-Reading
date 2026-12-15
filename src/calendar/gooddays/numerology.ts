@@ -4,6 +4,7 @@ import { ageOn, cycleAt, cycleLabel, personalDay, personalMonth, personalYear, u
 import { dayFeel } from '../../systems/numerology/calendarDays'
 import { DAY_SUITS } from '../../systems/numerology/texts'
 import { Tally, type ArtDay, type DayCtx } from './types'
+import { forPurpose, ruleId } from '../purposes'
 
 /**
  * For each purpose: the best day numbers, other good ones, and numbers that work against it.
@@ -34,10 +35,21 @@ const FIT: Record<string, { best: number[]; good: number[]; poor: number[]; mast
   pets: { best: [6], good: [2], poor: [5] },
   lawsuit: { best: [8], good: [4, 9], poor: [2, 7] },
   funeral: { best: [9], good: [7], poor: [1, 3] },
+  // Purposes with a number of their own; the rest use their base purpose's numbers.
+  resign: { best: [9], good: [5, 1], poor: [6, 4] },
+  proposal: { best: [2, 6], good: [3], poor: [7, 9, 5] },
+  naming: { best: [1, 3], good: [6, 2], poor: [9] },
+  exam: { best: [7, 1], good: [4, 8], poor: [5, 9], master: [11] },
+  creative: { best: [3], good: [7, 1, 5], poor: [4], master: [11] },
+  emigrate: { best: [5], good: [1, 9], poor: [4, 6] },
+  diet: { best: [1, 4], good: [7, 9], poor: [3, 6] },
+  hiring: { best: [2, 8], good: [4, 6], poor: [5, 9] },
+  repay: { best: [9, 8], good: [4], poor: [1, 3] },
+  separation: { best: [9], good: [5, 7], poor: [2, 6] },
 }
 
 export function numerologyDay(ctx: DayCtx): ArtDay {
-  const fit = FIT[ctx.purpose.id] ?? FIT.any
+  const fit = forPurpose(FIT, ctx.purpose)
   const t = new Tally()
   const { year, month, day } = ctx.date
   const ud = universalDay(year, month, day)
@@ -59,7 +71,7 @@ export function numerologyDay(ctx: DayCtx): ArtDay {
     const feel = dayFeel(pd.value, p.numerology.lifePath.value, ch)
     if (feel === 'mine') t.good(1, `The Personal Day equals your Life Path ${p.numerology.lifePath.value}: a day that feels like your own.`)
     else if (feel === 'test') t.bad(1, `The Personal Day equals your current Challenge number ${ch}: that lesson tends to show up today.`)
-    const starts = !['funeral', 'prayer', 'medical'].includes(ctx.purpose.id)
+    const starts = !['funeral', 'prayer', 'medical'].includes(ruleId(ctx.purpose))
     if (starts && py.value === 9) t.bad(1, 'You are in a Personal Year 9, a year for finishing rather than founding; keep new ventures small until January.')
     if (starts && py.value === 1) t.good(1, 'You are in a Personal Year 1, the start of a new nine-year cycle: good for beginnings.')
     if (fit.best.includes(pm.value)) t.good(1, `Your Personal Month ${cycleLabel(pm)} also suits this.`)

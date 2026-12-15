@@ -5,6 +5,7 @@ import { DAY_PLANET_EN, DAY_PLANET_TH, S, type DayPlanet } from '../../systems/t
 import { dayPlanetOf, taksaFeel, yamAttakan, THAI_CLOCK_SHIFT } from '../../systems/thai/thaiDays'
 import { REUK_TEXT, TAKSA_TEXT } from '../../systems/thai/texts'
 import { Tally, hm, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from './types'
+import { forPurpose, ruleId } from '../purposes'
 
 type Place = S.TaksaPlace
 type Reuk = S.ReukGroup
@@ -35,22 +36,22 @@ const FIT: Record<string, { places: Place[]; reuk: Reuk[]; auspicious?: boolean 
   funeral: { places: ['มนตรี', 'อายุ'], reuk: ['samano'], auspicious: false },
 }
 const BAD_REUK: Reuk[] = ['thalittho', 'choro', 'phetchakhat']
-/** ดิถีอัคนิโรธ undertakings and the purposes they touch. */
+/** ดิถีอัคนิโรธ undertakings and the purposes they touch. Only the purposes named here are warned: the list is about particular undertakings, so a flight is not warned off by "travel by water". */
 const AKKHANIROTH: Record<string, { en: string; purposes: string[] }> = {
-  ซื้อสัตว์เลี้ยงใหญ่: { en: 'buying large animals', purposes: ['pets'] },
-  เข้าป่า: { en: 'going into the forest', purposes: ['travel'] },
-  เดินทางทางน้ำ: { en: 'travel by water', purposes: ['travel'] },
-  ขึ้นเขา: { en: 'climbing mountains', purposes: ['travel'] },
-  แบ่งเขตที่ดิน: { en: 'dividing land', purposes: ['property'] },
-  'ปลูกบ้าน ขึ้นบ้านใหม่': { en: 'building a house or moving into a new one', purposes: ['move', 'renovation', 'property'] },
-  พิธีใหญ่: { en: 'a big ceremony', purposes: ['wedding', 'business', 'launch'] },
-  'ออกรถ ซื้อพาหนะ': { en: 'buying a car or vehicle', purposes: ['property'] },
-  ขุดหลุมลงเสา: { en: 'digging holes and setting posts', purposes: ['renovation'] },
-  เรือ: { en: 'boats', purposes: ['travel'] },
+  ซื้อสัตว์เลี้ยงใหญ่: { en: 'buying large animals', purposes: ['pets', 'livestock'] },
+  เข้าป่า: { en: 'going into the forest', purposes: ['travel', 'hiking'] },
+  เดินทางทางน้ำ: { en: 'travel by water', purposes: ['travel', 'boat'] },
+  ขึ้นเขา: { en: 'climbing mountains', purposes: ['travel', 'hiking'] },
+  แบ่งเขตที่ดิน: { en: 'dividing land', purposes: ['property', 'sellproperty'] },
+  'ปลูกบ้าน ขึ้นบ้านใหม่': { en: 'building a house or moving into a new one', purposes: ['move', 'renovation', 'property', 'housewarming', 'moveoffice', 'groundbreaking', 'firstpillar', 'beam'] },
+  พิธีใหญ่: { en: 'a big ceremony', purposes: ['wedding', 'business', 'launch', 'banquet', 'ordination', 'comingofage'] },
+  'ออกรถ ซื้อพาหนะ': { en: 'buying a car or vehicle', purposes: ['car'] },
+  ขุดหลุมลงเสา: { en: 'digging holes and setting posts', purposes: ['renovation', 'groundbreaking', 'firstpillar', 'well', 'spirithouse'] },
+  เรือ: { en: 'boats', purposes: ['travel', 'boat'] },
   เพาะปลูก: { en: 'planting', purposes: ['planting'] },
-  เรื่องคู่ครอง: { en: 'matters of marriage', purposes: ['wedding', 'engagement'] },
-  บวช: { en: 'ordination', purposes: ['prayer'] },
-  บวงสรวง: { en: 'offerings to spirits', purposes: ['prayer'] },
+  เรื่องคู่ครอง: { en: 'matters of marriage', purposes: ['wedding', 'engagement', 'proposal', 'marriagereg', 'bridalbed', 'soninlaw'] },
+  บวช: { en: 'ordination', purposes: ['ordination'] },
+  บวงสรวง: { en: 'offerings to spirits', purposes: ['prayer', 'spirithouse', 'vowthanks', 'groundbreaking'] },
 }
 const DAY_NAME = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 
@@ -63,14 +64,14 @@ const toMin = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5))
 
 export function thaiDay(ctx: DayCtx): ArtDay {
   const d = ctx.date
-  const fit = FIT[ctx.purpose.id] ?? FIT.any
+  const fit = forPurpose(FIT, ctx.purpose)
   const auspicious = fit.auspicious !== false
   const t = new Tally()
   const rules = S.thaiDayRules(d)
   const lunar = S.toThaiLunar(d)
   const planet = dayPlanetOf(d)
   const wd = ctx.weekday
-  const pid = ctx.purpose.id
+  const pid = ruleId(ctx.purpose)
 
   // กาลโยค: the year's weekdays of victory, lordship, misfortune and ruin.
   for (const k of rules.kala) {
@@ -94,7 +95,7 @@ export function thaiDay(ctx: DayCtx): ArtDay {
   if (rules.bad.length) t.bad(Math.min(rules.bad.length, 2) * 0.5, `Unlucky lunar-day names: ${rules.bad.join(', ')}.`)
   // ดิถีอัคนิโรธ: one undertaking to avoid on each ค่ำ.
   const akk = AKKHANIROTH[rules.akkhaniroth]
-  if (akk && akk.purposes.includes(pid)) t.bad(2, `ดิถีอัคนิโรธ: today the textbook says avoid ${rules.akkhaniroth} (${akk.en}).`)
+  if (akk && akk.purposes.includes(ctx.purpose.id)) t.bad(2, `ดิถีอัคนิโรธ: today the textbook says avoid ${rules.akkhaniroth} (${akk.en}).`)
 
   // The person's ทักษา: the weekday's role for them.
   if (ctx.person?.thaiPlanet) {

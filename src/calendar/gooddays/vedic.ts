@@ -7,6 +7,7 @@ import { LUNAR_MONTHS, TARAS, panchangMonth, personalDay, type Limb, type Pancha
 import { NAKSHATRAS, YOGAS, fmtTime, karanaName, siderealLon, sunMoon, tithiName } from '../../systems/vedic/vedic'
 import { sunDay } from './sun'
 import { Tally, type ArtDay, type DayCtx, type Place, type SlotRating, type TimeSlot } from './types'
+import { forPurpose, ruleId } from '../purposes'
 
 const cache = new Map<string, PanchangDay[]>()
 export function panchangDay(d: { year: number; month: number; day: number }, place: Place): PanchangDay {
@@ -54,6 +55,11 @@ const NAK: Record<string, number[]> = {
   pets: [...SWIFT, ...SOFT, ...MOVABLE],
   lawsuit: [...FIXED, ...SWIFT],
   funeral: [],
+  // Samskaras and purchases with nakshatra lists of their own; the rest use their base purpose's list.
+  naming: [0, 3, 4, 6, 7, 11, 12, 13, 14, 16, 20, 21, 22, 23, 25, 26], // Namakarana
+  solidfood: [0, 3, 4, 6, 7, 11, 12, 13, 14, 16, 20, 21, 22, 23, 25, 26], // Annaprashana
+  car: [0, 3, 4, 6, 7, 11, 12, 13, 14, 16, 20, 21, 22, 23, 25, 26], // Vahana: fixed, swift, soft and movable
+  gold: [0, 3, 6, 7, 11, 12, 13, 14, 16, 20, 22, 25, 26], // Abhushana (jewellery)
 }
 const STARTS = new Set(['any', 'wedding', 'engagement', 'business', 'contract', 'money', 'move', 'property', 'renovation', 'travel', 'job', 'interview', 'launch', 'study', 'bed', 'planting', 'pets'])
 const SAMSKARA = new Set(['wedding', 'engagement', 'move']) // weddings and house-warming carry the season bars
@@ -68,7 +74,7 @@ function spans(limbs: Limb[], sunrise: number, nextSunrise: number) {
 const at = (s: ReturnType<typeof spans>, t: number) => (s.find((x) => t >= x.from && t < x.to) ?? s[s.length - 1]).index
 
 export function vedicDay(ctx: DayCtx): ArtDay {
-  const pid = ctx.purpose.id
+  const pid = ruleId(ctx.purpose)
   const t = new Tally()
   const d = panchangDay(ctx.date, ctx.place)
   const tz = ctx.place.timeZone
@@ -93,7 +99,7 @@ export function vedicDay(ctx: DayCtx): ArtDay {
   if (start && d.special.includes('Sankranti')) t.bad(2, 'Sankranti (the Sun changes sign today): avoided for muhurta.')
 
   // Nakshatra at sunrise.
-  const list = NAK[pid] ?? NAK.any
+  const list = forPurpose(NAK, ctx.purpose)
   const nn = `${NAKSHATRAS[nak]}, a ${CLASS(nak)} nakshatra`
   if (list.includes(nak)) t.good(3, `The Moon is in ${nn}, classically suited to this.`)
   else if (start && (FIERCE.includes(nak) || SHARP.includes(nak)) && pid !== 'lawsuit') t.bad(2, `The Moon is in ${nn}, avoided for gentle and auspicious work.`)
@@ -104,6 +110,8 @@ export function vedicDay(ctx: DayCtx): ArtDay {
   const wd = ctx.weekday
   if (start && [1, 3, 4, 5].includes(wd)) t.good(1, `${['', 'Monday (Moon)', '', 'Wednesday (Mercury)', 'Thursday (Jupiter)', 'Friday (Venus)'][wd]}: a benefic weekday.`)
   if (start && (wd === 2 || wd === 6)) t.bad(1, `${wd === 2 ? 'Tuesday (Mars)' : 'Saturday (Saturn)'}: a harsh weekday for auspicious starts.`)
+  if (ctx.purpose.id === 'loan' && wd === 2) t.bad(2, 'Tuesday (Mangalvar): custom holds that a loan taken on a Tuesday is hard to clear.')
+  if (ctx.purpose.id === 'repay' && wd === 2) t.good(2, 'Tuesday (Mangalvar): custom holds that a debt repaid on a Tuesday does not come back.')
   if (pid === 'haircut' && (wd === 2 || wd === 6)) t.block(`No haircut on a ${wd === 2 ? 'Tuesday' : 'Saturday'} by the Kshaura rules.`)
 
   // Yoga.
@@ -255,7 +263,7 @@ function eight(a: number, b: number, first: number, seq: number[], night: boolea
  * Gulika and Vishti karana override to poor; Abhijit muhurta (not on Wednesday) to good.
  */
 function muhurtaSlots(ctx: DayCtx, d: PanchangDay, prev: PanchangDay, mid: number, ks: ReturnType<typeof spans>): TimeSlot[] {
-  const pid = ctx.purpose.id
+  const pid = ruleId(ctx.purpose)
   const wd = ctx.weekday
   const pw = (wd + 6) % 7
   const chog: Span[] = [

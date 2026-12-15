@@ -11,6 +11,7 @@ import { A } from '../../astro/ephemeris'
 import { BRANCH_INFO, type Branch } from '../../shared/ganzhi'
 import { doubleHours } from './chinese'
 import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot, type YMD } from './types'
+import { ruleId } from '../purposes'
 
 const ACT: Record<string, Activity | undefined> = {
   move: 'move', property: 'move', bed: 'move',
@@ -22,7 +23,7 @@ const OFFICER_EN: Record<string, string> = { 建: 'Establish', 除: 'Remove', �
 const MANSION_EN: Record<string, string> = { shengQi: '生氣 Life energy', tianYi: '天醫 Heavenly doctor', yanNian: '延年 Longevity', fuWei: '伏位 Stability' }
 
 export function flyingStarsDay(ctx: DayCtx): ArtDay {
-  const pid = ctx.purpose.id
+  const pid = ruleId(ctx.purpose)
   const t = new Tally()
   const d = fsDay(ctx.date)
   const star = STARS[d.star]
@@ -161,7 +162,7 @@ function rateStar(star: Star, pid: string): { rating: SlotRating; why: string } 
 const DOWN: Record<SlotRating, SlotRating> = { good: 'fair', fair: 'poor', poor: 'poor' }
 
 function hourSlots(ctx: DayCtx, dayBranch: string): TimeSlot[] {
-  const pid = ctx.purpose.id
+  const pid = ruleId(ctx.purpose)
   const nd = new Date(Date.UTC(ctx.date.year, ctx.date.month - 1, ctx.date.day + 1))
   const next: YMD = { year: nd.getUTCFullYear(), month: nd.getUTCMonth() + 1, day: nd.getUTCDate() }
   const nextBranch = BRANCHES[(BRANCHES.indexOf(dayBranch) + 1) % 12]
