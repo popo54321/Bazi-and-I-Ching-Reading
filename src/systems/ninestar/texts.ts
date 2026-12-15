@@ -95,6 +95,11 @@ export const STAR_TEXT: Record<Star, StarText> = {
   },
 }
 
+/** Whether a year or month with your star in this palace is good, mixed or hard (a rule, the same in every language). */
+export const PALACE_TONE: Record<Palace, 'favourable' | 'mixed' | 'challenging'> = {
+  C: 'mixed', NW: 'favourable', W: 'favourable', NE: 'mixed', S: 'mixed', N: 'challenging', SW: 'mixed', E: 'favourable', SE: 'favourable',
+}
+
 /** What it means when your star sits in a palace for a year or month. */
 export const PALACE_THEME: Record<Palace, { name: string; tone: 'favourable' | 'mixed' | 'challenging'; text: string }> = {
   C: { name: 'Centre (八方塞がり)', tone: 'mixed', text: 'a turning point. You are hemmed in on every side, so big moves are risky, but it is a good time to look inward and finish what has been building. Keep steady and avoid starting large ventures' },

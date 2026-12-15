@@ -8,6 +8,7 @@ import { dayEn, essenceRuns, numerologyChart, numerologyReading, numerologyText 
 import { THAI_TABLE, pairKey, phoneCheck, plateCheck } from './thaiNumbers'
 import { THAI_PAIR, THAI_TOTAL, VERDICT_EN } from './thaiTexts'
 import { NUMBER, THEME } from './texts'
+import { tr } from '../../i18n/lang'
 import './numerology.css'
 
 const GRID = [
@@ -230,8 +231,8 @@ export default function NumerologyView({ chart: base, name, personId }: { chart:
 
       <ThaiCard c={c} />
 
-      <ReadingView reading={reading} title="Profile reading" />
-      <CopyText text={numerologyText(c, name)} label="Copy chart data" />
+      <ReadingView reading={reading} title={tr({ en: 'Profile reading', th: 'คำทำนายดวงกำเนิด' })} />
+      <CopyText text={numerologyText(c, name)} />
     </>
   )
 }

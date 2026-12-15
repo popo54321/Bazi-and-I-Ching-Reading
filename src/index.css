@@ -48,6 +48,9 @@ h2 { color: var(--heading, var(--accent)); font-size: 1.2rem; }
 .seal { display: inline-grid; place-items: center; width: 2.9rem; height: 2.9rem; background: var(--accent); color: #fbf3e4; font-family: var(--cjk); font-size: 1.35rem; font-weight: 700; letter-spacing: -0.05em; border-radius: 6px; box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.35), 0 1px 2px rgb(0 0 0 / 0.25); transform: rotate(-4deg); }
 .app-header h1 small { display: block; font-family: var(--sans); font-weight: 400; font-size: 0.8rem; color: var(--muted); }
 
+.lang-switch { display: flex; gap: 0.2rem; margin-left: auto; }
+.lang-switch button { padding: 0.2rem 0.6rem; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--muted); font: inherit; font-size: 0.8rem; }
+.lang-switch button.active { background: var(--accent); color: #fbf3e4; border-color: var(--accent); }
 .app-tabs { display: flex; gap: 0.3rem; flex-wrap: wrap; }
 .app-tabs button { padding: 0.4rem 0.9rem; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--text); font: inherit; }
 .app-tabs button:hover { border-color: var(--gold); }

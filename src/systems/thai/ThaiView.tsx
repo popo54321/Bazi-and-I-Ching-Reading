@@ -6,6 +6,7 @@ import { DAY_PLANET_TH, S, THAI_DIGIT, rasiSvg, thaiChart, SIGN_EN, lunarEn } fr
 import { thaiReading, thaiText } from './reading'
 import { DIGNITY_TEXT, TAKSA_TEXT, WEEKDAY_TEXT } from './texts'
 import '../western/western.css'
+import { tr } from '../../i18n/lang'
 import './thai.css'
 
 export default function ThaiView({ chart: base, name }: { chart: ChartResult; name?: string }) {
@@ -70,8 +71,8 @@ export default function ThaiView({ chart: base, name }: { chart: ChartResult; na
           })}
         </div>
       </section>
-      <ReadingView reading={reading} title="Profile reading" />
-      <CopyText text={thaiText(chart, name)} label="Copy chart data" />
+      <ReadingView reading={reading} title={tr({ en: 'Profile reading', th: 'คำทำนายดวงกำเนิด' })} />
+      <CopyText text={thaiText(chart, name)} />
     </>
   )
 }

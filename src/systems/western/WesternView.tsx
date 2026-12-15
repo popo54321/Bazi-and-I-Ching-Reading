@@ -7,6 +7,7 @@ import { westernChart } from './western'
 import { westernReading } from './reading'
 import Wheel from './Wheel'
 import CopyText from '../CopyText'
+import { tr } from '../../i18n/lang'
 import './western.css'
 
 export default function WesternView({ chart: base, name }: { chart: ChartResult; name?: string }) {
@@ -63,8 +64,8 @@ export default function WesternView({ chart: base, name }: { chart: ChartResult;
           </tbody>
         </table>
       </section>
-      <ReadingView reading={reading} title="Profile reading" />
-      <CopyText text={westernText(chart, name)} label="Copy chart data" />
+      <ReadingView reading={reading} title={tr({ en: 'Profile reading', th: 'คำทำนายดวงกำเนิด' })} />
+      <CopyText text={westernText(chart, name)} />
     </>
   )
 }

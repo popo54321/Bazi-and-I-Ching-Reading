@@ -7,6 +7,7 @@ import Board from './Board'
 import { SCHOOL_NOTE, palaceParagraph, ziweiReading, ziweiText } from './reading'
 import { AUX_TEXT, BRIGHT_TEXT, HUA_TEXT, MAIN_STAR_TEXT, MINOR_TEXT } from './texts'
 import { lunarOf, periodFor, ziweiChart, type MainStar } from './ziwei'
+import { tr } from '../../i18n/lang'
 import './ziwei.css'
 
 export default function ZiweiView({ chart: base, name }: { chart: ChartResult; name?: string }) {
@@ -77,8 +78,8 @@ export default function ZiweiView({ chart: base, name }: { chart: ChartResult; n
         )}
         <p className="small muted">{SCHOOL_NOTE}</p>
       </section>
-      <ReadingView reading={reading} title="Profile reading" />
-      <CopyText text={ziweiText(chart, name, today)} label="Copy chart data" />
+      <ReadingView reading={reading} title={tr({ en: 'Profile reading', th: 'คำทำนายดวงกำเนิด' })} />
+      <CopyText text={ziweiText(chart, name, today)} />
     </>
   )
 }

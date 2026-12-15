@@ -1,5 +1,6 @@
 import type { Reading, ReadingSection } from './types'
 import { useReadingMode } from './readingMode'
+import { tr } from '../i18n/lang'
 import './reading.css'
 
 function Detail({ s }: { s: ReadingSection }) {
@@ -22,18 +23,18 @@ function Detail({ s }: { s: ReadingSection }) {
 export function ModeSwitch() {
   const [mode, setMode] = useReadingMode()
   return (
-    <div className="mode-switch small" role="group" aria-label="How to show the reading">
+    <div className="mode-switch small" role="group" aria-label={tr({ en: 'How to show the reading', th: 'รูปแบบการแสดงคำทำนาย' })}>
       <button type="button" className={mode === 'plain' ? 'on' : ''} aria-pressed={mode === 'plain'} onClick={() => setMode('plain')}>
-        Plain English
+        {tr({ en: 'Plain English', th: 'ภาษาง่าย' })}
       </button>
       <button type="button" className={mode === 'detail' ? 'on' : ''} aria-pressed={mode === 'detail'} onClick={() => setMode('detail')}>
-        Full detail
+        {tr({ en: 'Full detail', th: 'ละเอียดเต็ม' })}
       </button>
     </div>
   )
 }
 
-export default function ReadingView({ reading, title = 'Your reading' }: { reading: Reading; title?: string }) {
+export default function ReadingView({ reading, title }: { reading: Reading; title?: string }) {
   const [mode] = useReadingMode()
   const plain = mode === 'plain'
   const titleOf = (s: ReadingSection) => (plain && s.plainTitle) || s.title
@@ -41,11 +42,15 @@ export default function ReadingView({ reading, title = 'Your reading' }: { readi
     <section className={`reading${plain ? ' plain' : ''}`}>
       <div className="card reading-head">
         <div className="reading-head-top">
-          <h2>{title}</h2>
+          <h2>{title ?? tr({ en: 'Your reading', th: 'คำทำนายของคุณ' })}</h2>
           <ModeSwitch />
         </div>
         <p className="reading-headline">{(plain && reading.plainHeadline) || reading.headline}</p>
-        {plain && <p className="small muted">Everyday words first. Tap “Show the detail” under any part for the full traditional reading.</p>}
+        {plain && (
+          <p className="small muted">
+            {tr({ en: 'Everyday words first. Tap “Show the detail” under any part for the full traditional reading.', th: 'ภาษาง่ายมาก่อน แตะ “ดูรายละเอียด” ใต้หัวข้อไหนก็ได้ เพื่ออ่านคำทำนายแบบดั้งเดิมฉบับเต็ม' })}
+          </p>
+        )}
         <nav className="reading-toc small">
           {reading.sections.map((s) => (
             <a key={s.id} href={`#r-${reading.system}-${s.id}`} onClick={(e) => {
@@ -71,7 +76,10 @@ export default function ReadingView({ reading, title = 'Your reading' }: { readi
                 ))}
               </div>
               <details className="plain-detail">
-                <summary>Show the detail{s.native ? ` · ${s.native}` : ''}</summary>
+                <summary>
+                  {tr({ en: 'Show the detail', th: 'ดูรายละเอียด' })}
+                  {s.native ? ` · ${s.native}` : ''}
+                </summary>
                 <Detail s={s} />
               </details>
             </>
@@ -80,7 +88,12 @@ export default function ReadingView({ reading, title = 'Your reading' }: { readi
           )}
         </article>
       ))}
-      <p className="muted small reading-note">This reading is generated in your browser from classical rules. It is for reflection, not a prediction of fate.</p>
+      <p className="muted small reading-note">
+        {tr({
+          en: 'This reading is generated in your browser from classical rules. It is for reflection, not a prediction of fate.',
+          th: 'คำทำนายนี้สร้างขึ้นในเบราว์เซอร์ของคุณจากหลักในตำราโบราณ ใช้เพื่อทบทวนตัวเอง ไม่ใช่การบอกชะตาที่ตายตัว',
+        })}
+      </p>
     </section>
   )
 }

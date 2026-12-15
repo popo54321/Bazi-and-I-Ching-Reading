@@ -7,6 +7,7 @@ import { BRANCH_KO, ELEMENT_HANJA, ELEMENT_KO, STAGE_KO, STEM_KO, TEN_GOD_KO, el
 import { sajuReading, sajuText, sajuYearOf } from './reading'
 import { PILLAR_KO, sajuChart, seun } from './saju'
 import { VERDICT_KO } from './texts'
+import { tr } from '../../i18n/lang'
 import './saju.css'
 
 const EL_CLASS: Record<Element, string> = { Wood: 'wood', Fire: 'fire', Earth: 'earth', Metal: 'metal', Water: 'water' }
@@ -162,8 +163,8 @@ export default function SajuView({ chart: base, name }: { chart: ChartResult; na
           <b>School choices:</b> this follows the mainstream Korean 자평 (子平) school: 양순음역 (yin stems run their life stages backwards), 월률분야 hidden stems, 용신 by 억부 unless the season is extreme, when 조후 from 궁통보감 leads, and 12신살 shown from both year and day branch.
         </p>
       </section>
-      <ReadingView reading={reading} title="Profile reading" />
-      <CopyText text={sajuText(c, name, now)} label="Copy chart data" />
+      <ReadingView reading={reading} title={tr({ en: 'Profile reading', th: 'คำทำนายดวงกำเนิด' })} />
+      <CopyText text={sajuText(c, name, now)} />
     </>
   )
 }
