@@ -7,6 +7,7 @@ import SajuCalendar from '../systems/saju/SajuCalendar'
 import NumerologyCalendar from '../systems/numerology/NumerologyCalendar'
 import FlyingStarsCalendar from '../systems/flyingstars/FlyingStarsCalendar'
 import ZiweiCalendar from '../systems/ziwei/ZiweiCalendar'
+import VedicCalendar from '../systems/vedic/VedicCalendar'
 import '../systems/thai/thai.css'
 import '../people/people.css'
 
@@ -19,6 +20,7 @@ const ARTS = [
   { id: 'numerology', name: 'Numerology', native: '1–9' },
   { id: 'flyingstars', name: 'Feng shui', native: '玄空飛星' },
   { id: 'ziwei', name: 'Zi Wei', native: '紫微' },
+  { id: 'vedic', name: 'Hindu', native: 'पञ्चाङ्ग' },
 ] as const
 type Art = (typeof ARTS)[number]['id']
 const KEY = 'bazi.calendarArt'
@@ -47,6 +49,7 @@ export default function CalendarPage() {
       {art === 'numerology' && <NumerologyCalendar />}
       {art === 'flyingstars' && <FlyingStarsCalendar />}
       {art === 'ziwei' && <ZiweiCalendar />}
+      {art === 'vedic' && <VedicCalendar />}
     </>
   )
 }

@@ -11,6 +11,7 @@ import SajuView from './saju/SajuView'
 import NumerologyView from './numerology/NumerologyView'
 import FlyingStarsView from './flyingstars/FlyingStarsView'
 import ZiweiView from './ziwei/ZiweiView'
+import VedicView from './vedic/VedicView'
 import { SYSTEMS, useSystem } from './systems'
 import '../chart/chart.css'
 import '../people/people.css'
@@ -59,6 +60,7 @@ export default function ReadPage({ onEdit }: { onEdit: () => void }) {
       {system === 'numerology' && result.chart && <NumerologyView chart={result.chart} name={name} personId={person.id} />}
       {system === 'flyingstars' && result.chart && <FlyingStarsView chart={result.chart} name={name} />}
       {system === 'ziwei' && result.chart && <ZiweiView chart={result.chart} name={name} />}
+      {system === 'vedic' && result.chart && <VedicView chart={result.chart} name={name} />}
     </div>
   )
 }

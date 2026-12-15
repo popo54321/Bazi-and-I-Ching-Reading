@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-export type SystemId = 'bazi' | 'thai' | 'western' | 'ninestar' | 'saju' | 'numerology' | 'flyingstars' | 'ziwei'
+export type SystemId = 'bazi' | 'thai' | 'western' | 'ninestar' | 'saju' | 'numerology' | 'flyingstars' | 'ziwei' | 'vedic'
 
 export interface SystemInfo {
   id: SystemId
@@ -175,6 +175,26 @@ export const SYSTEMS: SystemInfo[] = [
       'Schools differ on star brightness, the 庚 stem transformations and leap months',
     ],
     needs: 'Date and time of birth, birth place for the time zone, and gender for the ten-year periods.',
+  },
+  {
+    id: 'vedic',
+    name: 'Vedic astrology',
+    native: 'ज्योतिष · Jyotish',
+    ready: true,
+    origin: 'India. Rooted in the Vedanga Jyotisha (about 1000 BC) and shaped by Parashara’s Brihat Parashara Hora Shastra and Varahamihira’s Brihat Jataka (6th century AD). Still consulted across India and Nepal for marriages, naming, house moves and festivals.',
+    how: 'Planets are placed against the fixed stars (sidereal zodiac, Lahiri ayanamsa). The rising sign (lagna) sets twelve whole-sign houses, and the Moon’s nakshatra (one of 27 lunar mansions) starts the Vimshottari dasha, a 120-year cycle of planetary periods.',
+    goodAt: [
+      'Timing: life periods (dashas) with dates, down to sub-periods',
+      'The Moon and its nakshatra, the heart of Indian practice',
+      'Yogas (special combinations) and marriage checks such as Kuja dosha',
+      'The panchang: lunar days, Rahu Kalam and choosing good days',
+    ],
+    limits: [
+      'Needs an accurate birth time: the lagna moves a sign in about two hours',
+      'Schools differ on the ayanamsa; this app uses Lahiri, the Indian standard',
+      'Some popular ideas, such as Kaal Sarp, are modern and not in the classical texts',
+    ],
+    needs: 'Date, time and place of birth.',
   },
 ]
 
