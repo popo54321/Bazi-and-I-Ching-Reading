@@ -4,7 +4,7 @@ import { useMemo, useRef, useState } from 'react'
 import { activePerson, personLabel, usePeople, type Person } from '../../people/people'
 import { chartFor } from '../../people/personChart'
 import { useZiHourRule } from '../../shared/settings'
-import { PURPOSES } from '../../calendar/goodDays'
+import { PurposeOptions } from '../../calendar/PurposeOptions'
 import { GROUPS } from '../../systems/groups'
 import type { SystemId } from '../../systems/systems'
 import { groupThemeStyle, themeStyle } from '../../systems/themes'
@@ -335,11 +335,7 @@ export default function ExportPage() {
             <label>
               <input type="checkbox" checked={opts.include.goodDays !== null} onChange={(e) => setInclude({ goodDays: e.target.checked ? 'any' : null })} /> Good days verdicts for{' '}
               <select value={opts.include.goodDays ?? 'any'} disabled={opts.include.goodDays === null} onChange={(e) => setInclude({ goodDays: e.target.value })}>
-                {PURPOSES.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.en}
-                  </option>
-                ))}
+                <PurposeOptions thai={false} />
               </select>
             </label>
           </div>

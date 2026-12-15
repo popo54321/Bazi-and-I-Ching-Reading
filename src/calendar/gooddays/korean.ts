@@ -8,6 +8,7 @@ import { BRANCHES, STEMS, type Branch, type Stem } from '../../shared/ganzhi'
 import { zoneOffsetMinutes } from '../../chart/engine/time'
 import { doubleHours } from './chinese'
 import { Tally, type ArtDay, type DayCtx, type Place, type SlotRating, type TimeSlot, type YMD } from './types'
+import { ruleId } from '../purposes'
 
 const cache = new Map<string, KoreanDay[]>()
 export function koreanDayOf(y: number, m: number, d: number): KoreanDay {
@@ -20,10 +21,10 @@ export function koreanDayOf(y: number, m: number, d: number): KoreanDay {
   return days[d - 1]
 }
 
-/** 12직 by hanja: purposes each officer favours (+) and those it rules out (−), from the officer's good-for and avoid lists. */
+/** 12직 by hanja: purposes each officer favours (+) and those it rules out (−), from the officer's good-for and avoid lists. A narrower purpose is matched by its own id first, then by its base. */
 const OFFICER_FIT: Record<string, { good: string[]; avoid: string[] }> = {
   建: { good: ['travel', 'job', 'interview', 'any'], avoid: ['renovation', 'funeral'] },
-  除: { good: ['medical', 'prayer', 'haircut'], avoid: ['wedding', 'engagement', 'money'] },
+  除: { good: ['medical', 'prayer', 'haircut', 'cleaning', 'pests', 'cleansing', 'endmourning'], avoid: ['wedding', 'engagement', 'money'] },
   滿: { good: ['prayer', 'money'], avoid: ['job', 'lawsuit', 'funeral'] },
   平: { good: ['renovation'], avoid: ['planting', 'business', 'launch'] },
   定: { good: ['contract', 'engagement', 'wedding', 'pets', 'property'], avoid: ['lawsuit', 'travel'] },
@@ -31,7 +32,7 @@ const OFFICER_FIT: Record<string, { good: string[]; avoid: string[] }> = {
   破: { good: [], avoid: [] },
   危: { good: ['prayer'], avoid: ['travel', 'launch', 'business'] },
   成: { good: ['wedding', 'engagement', 'move', 'business', 'launch', 'study', 'contract', 'job', 'any', 'property', 'bed', 'pets'], avoid: ['lawsuit'] },
-  收: { good: ['money', 'property', 'contract'], avoid: ['funeral', 'medical'] },
+  收: { good: ['money', 'property', 'contract', 'collect', 'stock'], avoid: ['funeral', 'medical'] },
   開: { good: ['business', 'launch', 'wedding', 'study', 'job', 'move', 'renovation', 'travel', 'any'], avoid: ['funeral'] },
   閉: { good: ['funeral', 'money'], avoid: ['business', 'launch', 'travel', 'medical', 'move', 'wedding'] },
 }
@@ -42,7 +43,7 @@ const OFFICE_CLOSED = new Set(['contract', 'property', 'business', 'job', 'lawsu
 const clash = (a: Branch, b: Branch) => SIX_CLASH.has(pairKey(a, b))
 
 export function koreanDay(ctx: DayCtx): ArtDay {
-  const pid = ctx.purpose.id
+  const pid = ruleId(ctx.purpose)
   const t = new Tally()
   const d = koreanDayOf(ctx.date.year, ctx.date.month, ctx.date.day)
   const o = d.officer
@@ -61,10 +62,11 @@ export function koreanDay(ctx: DayCtx): ArtDay {
   // 12직.
   const fit = OFFICER_FIT[o.hanja]
   if (o.hanja === '破') {
-    if (pid === 'funeral') t.bad(1, `${label}: good only for demolition.`)
+    if (ctx.purpose.id === 'demolition') t.good(2, `${label}: the breaking day, avoided for almost everything but good for demolition.`)
+    else if (pid === 'funeral') t.bad(1, `${label}: good only for demolition.`)
     else t.block(`${label}: the month's breaking day, avoided for almost everything.`)
-  } else if (fit.avoid.includes(pid)) t.bad(3, `${label}: avoid ${o.avoid}.`)
-  else if (fit.good.includes(pid)) t.good(o.tone === 'good' ? 3 : 2, `${label}: good for ${o.goodFor}.`)
+  } else if (fit.avoid.includes(ctx.purpose.id) || fit.avoid.includes(pid)) t.bad(3, `${label}: avoid ${o.avoid}.`)
+  else if (fit.good.includes(ctx.purpose.id) || fit.good.includes(pid)) t.good(o.tone === 'good' ? 3 : 2, `${label}: good for ${o.goodFor}.`)
   else if (o.tone === 'good') t.good(1, `${label} is a good officer (good for ${o.goodFor}).`)
   else if (o.tone === 'bad') t.bad(1, `${label} is a closing officer (avoid ${o.avoid}).`)
 
@@ -143,7 +145,7 @@ export function lmtShift(d: YMD, place: Place): number {
 }
 
 function koreanSlots(ctx: DayCtx, stem: Stem, branch: Branch, shift: number): TimeSlot[] {
-  const pid = ctx.purpose.id
+  const pid = ruleId(ctx.purpose)
   const p = ctx.person
   const dayStem = STEMS.indexOf(stem)
   return doubleHours(shift).map((h): TimeSlot => {

@@ -5,6 +5,7 @@ import '../calendar/calendar.css'
 import '../calendar/gooddays/gooddays.css'
 import './today.css'
 import { PURPOSES } from '../calendar/goodDays'
+import { PurposeOptions } from '../calendar/PurposeOptions'
 import { combine, findDays } from '../calendar/gooddays/finder'
 import SlotTimeline from '../calendar/gooddays/SlotTimeline'
 import { ART_NAMES, ART_ORDER, hm, type ArtDay, type ArtId, type Place } from '../calendar/gooddays/types'
@@ -109,11 +110,7 @@ export default function TodayPage() {
         <label>
           What for
           <select value={purpose.id} onChange={(e) => set({ purpose: e.target.value })}>
-            {PURPOSES.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.en} · {p.th}
-              </option>
-            ))}
+            <PurposeOptions />
           </select>
         </label>
         <label>

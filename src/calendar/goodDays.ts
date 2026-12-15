@@ -6,41 +6,8 @@ import type { SimplePillar, StrengthResult } from '../shared/analysis'
 import { assessPillar, type Verdict } from '../shared/flow'
 import { SIX_CLASH, pairKey } from './interactions'
 import { almanacFor, enActivity, type Almanac, type AlmanacHour } from './almanac'
-
-export interface Purpose {
-  id: string
-  en: string
-  th: string
-  /** Almanac activities that mean "suitable" for this purpose; the first is the main one. */
-  terms: string[]
-  /** Bazi side: which Ten Gods roles help this purpose. */
-  helps?: ('Wealth' | 'Output' | 'Influence' | 'Resource' | 'Companion')[]
-}
-
-export const PURPOSES: Purpose[] = [
-  { id: 'any', en: 'Any important matter', th: 'เรื่องสำคัญทั่วไป', terms: [] },
-  { id: 'wedding', en: 'Wedding', th: 'แต่งงาน', terms: ['嫁娶'], helps: ['Wealth', 'Influence'] },
-  { id: 'engagement', en: 'Engagement or proposal', th: 'หมั้น / ขอแต่งงาน', terms: ['订盟', '纳采', '订婚'], helps: ['Wealth', 'Influence'] },
-  { id: 'business', en: 'Opening a business or shop', th: 'เปิดกิจการ / เปิดร้าน', terms: ['开市', '纳财', '挂匾'], helps: ['Wealth', 'Output'] },
-  { id: 'contract', en: 'Signing a contract or deal', th: 'เซ็นสัญญา / ตกลงธุรกิจ', terms: ['立券', '交易'], helps: ['Wealth', 'Influence'] },
-  { id: 'money', en: 'Receiving money, investing, asking for a raise', th: 'รับเงิน / ลงทุน / ขอขึ้นเงินเดือน', terms: ['纳财', '求财'], helps: ['Wealth'] },
-  { id: 'move', en: 'Moving house', th: 'ย้ายบ้าน', terms: ['入宅', '移徙'], helps: ['Resource'] },
-  { id: 'property', en: 'Buying property or a car', th: 'ซื้อบ้าน / ซื้อรถ', terms: ['置产', '交易', '立券'], helps: ['Wealth', 'Resource'] },
-  { id: 'renovation', en: 'Renovation or building work', th: 'ซ่อมแซม / ก่อสร้าง', terms: ['修造', '动土', '起基'], helps: ['Resource'] },
-  { id: 'travel', en: 'Travel or a business trip', th: 'เดินทาง', terms: ['出行'], helps: ['Output', 'Wealth'] },
-  { id: 'job', en: 'Starting a new job or post', th: 'เริ่มงานใหม่ / รับตำแหน่ง', terms: ['赴任', '上任'], helps: ['Influence', 'Resource'] },
-  { id: 'interview', en: 'Job interview or meeting important people', th: 'สัมภาษณ์งาน / พบผู้ใหญ่', terms: ['见贵', '会亲友'], helps: ['Influence', 'Resource'] },
-  { id: 'launch', en: 'Launching a product or campaign', th: 'เปิดตัวสินค้า / แคมเปญ', terms: ['开市', '交易'], helps: ['Output', 'Wealth'] },
-  { id: 'study', en: 'Starting a course or exam', th: 'เริ่มเรียน / สอบ', terms: ['入学', '习艺'], helps: ['Resource', 'Output'] },
-  { id: 'medical', en: 'Medical treatment or surgery', th: 'รักษาตัว / ผ่าตัด', terms: ['求医', '治病', '针灸'], helps: ['Resource'] },
-  { id: 'bed', en: 'Placing a new bed', th: 'ตั้งเตียงใหม่', terms: ['安床'] },
-  { id: 'haircut', en: 'Haircut', th: 'ตัดผม', terms: ['理发'] },
-  { id: 'prayer', en: 'Prayers, offerings, temple visit', th: 'ไหว้พระ / ทำบุญ', terms: ['祭祀', '祈福'], helps: ['Resource'] },
-  { id: 'planting', en: 'Planting or gardening', th: 'ปลูกต้นไม้', terms: ['栽种'] },
-  { id: 'pets', en: 'Bringing home a pet', th: 'รับสัตว์เลี้ยง', terms: ['纳畜'] },
-  { id: 'lawsuit', en: 'Legal matters', th: 'เรื่องกฎหมาย / คดีความ', terms: ['词讼'], helps: ['Influence'] },
-  { id: 'funeral', en: 'Funeral or burial', th: 'งานศพ / ฝังศพ', terms: ['安葬', '入殓'] },
-]
+import type { Purpose } from './purposes'
+export { PURPOSES, PURPOSE_GROUPS, ruleId, forPurpose, purposeById, type Purpose, type PurposeGroup } from './purposes'
 
 export interface HourPick {
   hour: AlmanacHour

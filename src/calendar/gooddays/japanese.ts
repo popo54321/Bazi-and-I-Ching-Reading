@@ -3,6 +3,7 @@
 // for the person: the day star against their main star, and lucky directions for travel and moving.
 import { PALACE_EN, STARS, dayDirections, dayInfo, monthPeriod, relation, solarYearMonth, yearPeriod, type Palace, type Rokuyo } from '../../systems/ninestar/ninestar'
 import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from './types'
+import { ruleId } from '../purposes'
 
 const STARTS = new Set(['any', 'wedding', 'engagement', 'business', 'contract', 'money', 'move', 'property', 'renovation', 'travel', 'job', 'launch', 'study', 'planting', 'pets'])
 const CELEBRATION = new Set(['wedding', 'engagement'])
@@ -89,7 +90,7 @@ export function rokuyoSlots(r: Rokuyo, pid: string): TimeSlot[] {
 }
 
 export function japaneseDay(ctx: DayCtx): ArtDay {
-  const pid = ctx.purpose.id
+  const pid = ruleId(ctx.purpose)
   const t = new Tally()
   const info = dayInfo(ctx.date)
   const r = info.rokuyo
@@ -114,7 +115,8 @@ export function japaneseDay(ctx: DayCtx): ArtDay {
   const m = info.marks
   if (m.includes('天赦日')) t.good(4, '天赦日 Heaven’s pardon day: the best day of the year, when heaven forgives everything; ideal for any start.')
   if (m.includes('一粒万倍日')) {
-    if (STARTS.has(pid)) t.good(MONEY.has(pid) ? 3 : 2, '一粒万倍日 One grain, ten-thousandfold: what starts today multiplies (also true of debts, so do not borrow).')
+    if (ctx.purpose.id === 'loan') t.bad(3, '一粒万倍日 One grain, ten-thousandfold: a debt taken on today multiplies too, so borrowing is avoided.')
+    else if (STARTS.has(pid)) t.good(MONEY.has(pid) ? 3 : 2, '一粒万倍日 One grain, ten-thousandfold: what starts today multiplies (also true of debts, so do not borrow).')
     else if (pid === 'funeral') t.bad(1, '一粒万倍日: grief may “multiply”; some avoid funerals today.')
   }
   if (m.includes('不成就日')) {
