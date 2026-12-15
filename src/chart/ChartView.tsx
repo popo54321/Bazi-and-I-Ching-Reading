@@ -42,7 +42,7 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
           {chart.input.time && ` ${pad(u.hour)}:${pad(u.minute)}`}
           {chart.solarCorrectionMinutes !== 0 && ` (${chart.solarCorrectionMinutes > 0 ? '+' : ''}${chart.solarCorrectionMinutes} min from clock)`}.
         </p>
-        <div className="pillars" style={{ gridTemplateColumns: `8rem repeat(${cols.length}, 1fr)` }}>
+        <div className="pillars" style={{ gridTemplateColumns: `8rem repeat(${cols.length}, minmax(0, 1fr))` }}>
           <div className="rowhead" />
           {cols.map((p) => (
             <div key={p.key} className="colhead">

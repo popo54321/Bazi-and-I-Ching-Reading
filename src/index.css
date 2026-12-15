@@ -58,7 +58,7 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .btn, .export button, .copy-for-claude button { padding: 0.5rem 1rem; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fbf3e4; font-weight: 600; }
 .btn.secondary, .export button + button { background: transparent; color: var(--accent); }
 .btn:disabled { opacity: 0.45; cursor: default; }
-input, select, textarea { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.4rem 0.55rem; }
+input, select, textarea { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.4rem 0.55rem; max-width: 100%; }
 input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
 label { display: block; }
 .muted { color: var(--muted); }
