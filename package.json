@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "calendar": "node scripts/calendar.ts"
   },
   "dependencies": {
     "lunar-typescript": "^1.8.8",
