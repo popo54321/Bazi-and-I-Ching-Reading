@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import ProfilePage from './people/ProfilePage'
 import ReadPage from './systems/ReadPage'
-import { CalendarView } from './calendar/CalendarView'
+import CalendarPage from './calendar/CalendarPage'
 import GoodDaysView from './calendar/GoodDaysView'
 import { useSyncMe } from './people/useSyncMe'
 
@@ -48,7 +48,7 @@ export default function App() {
       <main>
         {tab === 'people' && <ProfilePage onRead={() => choose('read')} />}
         {tab === 'read' && <ReadPage onEdit={() => choose('people')} />}
-        {tab === 'calendar' && <CalendarView />}
+        {tab === 'calendar' && <CalendarPage />}
         {tab === 'gooddays' && <GoodDaysView />}
       </main>
       <footer className="app-footer">For reflection, not fate. Everything is calculated in your browser.</footer>

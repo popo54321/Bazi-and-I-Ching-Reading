@@ -5,3 +5,15 @@
 .taksa-cell.bad { background: #f3e3dd; }
 .taksa-place { font-family: var(--serif); font-size: 1.05rem; }
 .swatch { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 50%; vertical-align: middle; border: 1px solid var(--border); }
+.lunar.thai { font-family: var(--sans); font-size: 0.72rem; }
+.thai-day.feel-good { border-left: 4px solid var(--wood); }
+.thai-day.feel-bad { border-left: 4px solid var(--fire); }
+.term.good { background: var(--wood); border-color: var(--wood); color: #fbf3e4; font-family: var(--sans); }
+.term.bad { background: #f3e3dd; border-color: var(--fire); color: var(--fire); font-family: var(--sans); }
+.good-text { color: var(--wood); }
+.bad-text { color: var(--fire); }
+.hours span.feel-good b { color: var(--wood); }
+.hours span.feel-bad b { color: var(--fire); }
+.personal.feel-good b { color: var(--wood); }
+.personal.feel-bad b { color: var(--fire); }
+.art-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 auto 0.8rem; max-width: 1000px; }

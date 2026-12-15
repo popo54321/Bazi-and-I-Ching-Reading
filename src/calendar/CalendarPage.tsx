@@ -1,0 +1,34 @@
+import { useState } from 'react'
+import { CalendarView } from './CalendarView'
+import ThaiCalendar from '../systems/thai/ThaiCalendar'
+import '../systems/thai/thai.css'
+import '../people/people.css'
+
+const ARTS = [
+  { id: 'bazi', name: 'Chinese', native: '萬年曆' },
+  { id: 'thai', name: 'Thai', native: 'ปฏิทินไทย' },
+] as const
+type Art = (typeof ARTS)[number]['id']
+const KEY = 'bazi.calendarArt'
+
+export default function CalendarPage() {
+  const [art, setArt] = useState<Art>(() => (localStorage.getItem(KEY) as Art) || 'bazi')
+  const pick = (a: Art) => {
+    setArt(a)
+    localStorage.setItem(KEY, a)
+  }
+  return (
+    <>
+      <div className="art-pills">
+        <span className="small muted">Calendar of:</span>
+        {ARTS.map((a) => (
+          <button key={a.id} className={`person-chip${art === a.id ? ' active' : ''}`} onClick={() => pick(a.id)}>
+            {a.name} <span className="small">{a.native}</span>
+          </button>
+        ))}
+      </div>
+      {art === 'bazi' && <CalendarView />}
+      {art === 'thai' && <ThaiCalendar />}
+    </>
+  )
+}
