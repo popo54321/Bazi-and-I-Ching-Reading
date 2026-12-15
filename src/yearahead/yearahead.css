@@ -10,7 +10,7 @@
 .ya-month.ya-mixed { border-left-color: var(--earth); }
 .ya-month h3 { margin: 0 0 0.5rem; }
 .ya-arts, .ya-events { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
-.ya-arts li { display: grid; grid-template-columns: 7.5rem 3.6rem minmax(0, 1fr); gap: 0.5rem; align-items: baseline; }
+.ya-arts li { display: grid; grid-template-columns: 7.5rem 4.8rem minmax(0, 1fr); gap: 0.5rem; align-items: baseline; }
 .ya-events li { display: grid; grid-template-columns: 6.5rem 6.5rem minmax(0, 1fr); gap: 0.5rem; align-items: baseline; }
 .ya-art-name { font-weight: 600; }
 .ya-date { font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -21,8 +21,11 @@
 .ya-cell.hard { background: var(--fire); color: #fff; }
 .ya-cell.mixed { background: var(--earth); color: #fff; opacity: 0.55; }
 .ya-how { margin-top: 1rem; }
+.ya-key p { margin: 0.2rem 0; }
+.ya-key ul { list-style: none; padding: 0; margin: 0.3rem 0; display: grid; gap: 0.25rem; }
+.ya-key .ya-tone { display: inline-block; min-width: 4.8rem; }
 @media (max-width: 560px) {
-  .ya-arts li { grid-template-columns: 6rem minmax(0, 1fr); }
+  .ya-arts li { grid-template-columns: 7rem minmax(0, 1fr); }
   .ya-arts li .small { grid-column: 1 / -1; }
   .ya-events li { grid-template-columns: 6.5rem minmax(0, 1fr); }
   .ya-events li .small { grid-column: 1 / -1; }

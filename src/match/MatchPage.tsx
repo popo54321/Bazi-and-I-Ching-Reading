@@ -192,7 +192,8 @@ export default function MatchPage() {
               <details className="small muted mt-how">
                 <summary>How the scores work</summary>
                 <ul>
-                  <li>Each art starts at 50 of 100. What helps the match adds points and what strains it takes them away. An art scoring 60 or more says good; 40 or less says hard.</li>
+                  <li>Each art starts at 50 of 100. What helps the match adds points and what strains it takes them away. An art scoring 60 or more says good, 40 or less says hard, and anything between is mixed.</li>
+                  <li>In each art’s list, + is something that helps the match, − is something that strains it, and · is background with no effect on the score.</li>
                   <li>The Hindu score is the Ashtakoota total out of 36, read on Drik Panchang’s scale: 21 or more is good, 17 to 20 middling. A Nadi dosha or a one-sided Mangal dosha holds a good result down to mixed.</li>
                   <li>Overall, the match is called good or hard when clearly more arts lean that way, by at least a third of them.</li>
                   <li>Zi Wei needs a birth time for at least one person. With no birth time, Western and Thai leave out the rising sign.</li>
