@@ -1,5 +1,5 @@
 // Rule-based Bazi reading built from a computed chart. No network, no AI.
-import type { ChartResult } from '../chart/engine/chart'
+import type { ChartResult, Gender } from '../chart/engine/chart'
 import { LIFE_STAGE_EN } from '../chart/engine/chart'
 import { BRANCH_INFO, CONTROLS, ELEMENT_CN, STEM_INFO, TEN_GOD_EN, type Element, type TenGod } from '../shared/ganzhi'
 import { STRUCTURE_OF, type PillarKey, type SimplePillar } from '../shared/analysis'
@@ -19,13 +19,11 @@ const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1
 
 const semi = (xs: string[]) => xs.join('; ')
 
-function forGender(text: string, gender: string): string {
-  if (gender === 'male') return text.replace(/ For women,[^.]*\./g, '')
-  if (gender === 'female') return text.replace(/ For men,[^.]*\./g, '')
-  return text
+function forGender(text: string, gender: Gender): string {
+  return gender === 'female' ? text.replace(/ For men,[^.]*\./g, '') : text.replace(/ For women,[^.]*\./g, '')
 }
 
-function flowLine(label: string, a: FlowAssessment, gender: string): string {
+function flowLine(label: string, a: FlowAssessment, gender: Gender): string {
   const themes = [...new Set([a.stemTenGod, a.branchTenGod])].map((g) => `${god(g)}: ${forGender(TEN_GOD_THEME[g].period, gender)}`)
   const rel = a.relations.length ? ` Interactions: ${semi(a.relations.map((r) => `${r.detail} (your ${r.with.join(' and ')} pillar)`))}.` : ''
   return `${label} ${a.stem}${a.branch} (${STEM_INFO[a.stem].element} over ${BRANCH_INFO[a.branch].element}) ${VERDICT_TEXT[a.verdict]}${rel} Themes: ${themes.join(' ')}`
@@ -110,9 +108,7 @@ export function baziReading(chart: ChartResult, today = new Date()): Reading {
     paragraphs: [
       ...careerLines,
       `Industries that carry your useful elements: ${workEls.map((e) => `${e}: ${ELEMENT_LIFE[e].work}`).join('. ')}.`,
-      gender === 'male' || gender === 'female'
-        ? `Money is ${dm.element} controlling ${CONTROLS[dm.element]}. ${s.favourable.includes(CONTROLS[dm.element]) ? 'Wealth is a useful element for you, so chasing money and responsibility tends to go well.' : 'Wealth is not your useful element, so build skills and support first and let money follow rather than over-reaching.'}`
-        : '',
+      `Money is ${dm.element} controlling ${CONTROLS[dm.element]}. ${s.favourable.includes(CONTROLS[dm.element]) ? 'Wealth is a useful element for you, so chasing money and responsibility tends to go well.' : 'Wealth is not your useful element, so build skills and support first and let money follow rather than over-reaching.'}`,
     ].filter(Boolean),
   })
 
@@ -126,9 +122,7 @@ export function baziReading(chart: ChartResult, today = new Date()): Reading {
     title: 'Love and relationships',
     native: '婚姻 · 感情',
     paragraphs: [
-      gender === 'unspecified'
-        ? 'Set your gender in the form for the spouse star reading.'
-        : `Your spouse star is ${list(spouseGods.map(god))}, which makes up ${Math.round(spousePct)}% of the chart. ${spousePct === 0 ? 'It is hidden from view, so relationships often come through timing: watch the years and luck pillars that bring it.' : spousePct >= 20 ? 'It is prominent, so partners play a big part in your life and you may meet several strong candidates.' : 'It is present in moderate amounts, which suits a steady partnership.'}`,
+      `Your spouse star is ${list(spouseGods.map(god))}, which makes up ${Math.round(spousePct)}% of the chart. ${spousePct === 0 ? 'It is hidden from view, so relationships often come through timing: watch the years and luck pillars that bring it.' : spousePct >= 20 ? 'It is prominent, so partners play a big part in your life and you may meet several strong candidates.' : 'It is present in moderate amounts, which suits a steady partnership.'}`,
       `Your spouse palace is ${dayP.branch} ${BRANCH_INFO[dayP.branch].animal}, ${BRANCH_INFO[dayP.branch].element}. ${s.favourable.includes(BRANCH_INFO[dayP.branch].element) ? 'Its element is useful to you, a sign of a supportive partner.' : s.unfavourable.includes(BRANCH_INFO[dayP.branch].element) ? 'Its element is not one of your useful elements, so give and take in the relationship matters.' : ''}`,
       dayRels.length ? `Your day branch is involved in: ${list(dayRels.map((r) => `${r.en} ${r.zh} (${r.detail})`))}. ${dayRels.some((r) => r.tone === 'tension') ? 'Tension on the spouse palace asks for patience and clear communication at home.' : 'Harmony on the spouse palace is a good sign for partnership.'}` : '',
     ].filter(Boolean),
@@ -190,25 +184,23 @@ export function baziReading(chart: ChartResult, today = new Date()): Reading {
     })
 
   // 11. Luck pillars
-  if (chart.luck) {
-    const cur = chart.luck.pillars.find((l) => year >= l.startYear && year <= l.endYear)
-    const next = cur ? chart.luck.pillars.find((l) => l.index === cur.index + 1) : chart.luck.pillars[0]
-    const lines: string[] = [
-      `Your luck pillars run ${chart.luck.forward ? 'forwards' : 'backwards'} in ten-year steps from ${chart.luck.startDate.year}.`,
-    ]
-    if (cur) lines.push(flowLine(`Now, ${cur.startYear} to ${cur.endYear}, the luck pillar`, assessPillar(cur.stem, cur.branch, simple, s), gender))
-    if (next) lines.push(flowLine(`Next, ${next.startYear} to ${next.endYear},`, assessPillar(next.stem, next.branch, simple, s), gender))
-    const all = chart.luck.pillars.map((l) => ({ l, f: assessPillar(l.stem, l.branch, simple, s) }))
-    const best = all.filter((x) => x.f.verdict === 'favourable').map((x) => `${x.l.startYear} to ${x.l.endYear} (${x.l.stem}${x.l.branch})`)
-    sections.push({
-      id: 'luck',
-      title: 'Ten-year luck',
-      native: '大運',
-      tone: cur ? assessPillar(cur.stem, cur.branch, simple, s).verdict : undefined,
-      paragraphs: lines,
-      bullets: best.length ? [`Your strongest decades: ${list(best)}.`] : undefined,
-    })
-  }
+  const cur = chart.luck.pillars.find((l) => year >= l.startYear && year <= l.endYear)
+  const next = cur ? chart.luck.pillars.find((l) => l.index === cur.index + 1) : chart.luck.pillars[0]
+  const lines: string[] = [
+    `Your luck pillars run ${chart.luck.forward ? 'forwards' : 'backwards'} in ten-year steps from ${chart.luck.startDate.year}.`,
+  ]
+  if (cur) lines.push(flowLine(`Now, ${cur.startYear} to ${cur.endYear}, the luck pillar`, assessPillar(cur.stem, cur.branch, simple, s), gender))
+  if (next) lines.push(flowLine(`Next, ${next.startYear} to ${next.endYear},`, assessPillar(next.stem, next.branch, simple, s), gender))
+  const all = chart.luck.pillars.map((l) => ({ l, f: assessPillar(l.stem, l.branch, simple, s) }))
+  const best = all.filter((x) => x.f.verdict === 'favourable').map((x) => `${x.l.startYear} to ${x.l.endYear} (${x.l.stem}${x.l.branch})`)
+  sections.push({
+    id: 'luck',
+    title: 'Ten-year luck',
+    native: '大運',
+    tone: cur ? assessPillar(cur.stem, cur.branch, simple, s).verdict : undefined,
+    paragraphs: lines,
+    bullets: best.length ? [`Your strongest decades: ${list(best)}.`] : undefined,
+  })
 
   // 12. Years ahead
   const yrs = [year, year + 1, year + 2].map((y) => ({ y, ...yearGanZhi(y) }))

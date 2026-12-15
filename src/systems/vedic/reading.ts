@@ -162,7 +162,7 @@ export function vedicExtras(c: VedicChart, today: Date = new Date()): VedicExtra
   }
 }
 
-export function vedicReading(c: VedicChart, opts: { gender?: 'male' | 'female' | 'unspecified'; today?: Date; extras?: VedicExtras } = {}): Reading {
+export function vedicReading(c: VedicChart, opts: { gender?: 'male' | 'female'; today?: Date; extras?: VedicExtras } = {}): Reading {
   const today = opts.today ?? new Date()
   const at = today.getTime()
   const tz = c.place?.timeZone ?? 'UTC'

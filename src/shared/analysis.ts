@@ -516,7 +516,7 @@ export interface ChartAnalysis {
   mingGua?: MingGua
 }
 
-export function analyseChart(pillars: SimplePillar[], opts: { gender?: 'male' | 'female' | 'unspecified'; birthYear?: number; lifeStage?: (s: Stem, b: Branch) => string } = {}): ChartAnalysis {
+export function analyseChart(pillars: SimplePillar[], opts: { gender?: 'male' | 'female'; birthYear?: number; lifeStage?: (s: Stem, b: Branch) => string } = {}): ChartAnalysis {
   const w = weightedPoints(pillars)
   const day = pillars.find((p) => p.key === 'day')!
   const year = pillars.find((p) => p.key === 'year')!
@@ -528,7 +528,7 @@ export function analyseChart(pillars: SimplePillar[], opts: { gender?: 'male' | 
     if (p.key !== 'year' && byYear.includes(p.branch)) hits.push({ pillar: p.key, branch: p.branch, by: 'year' })
   }
   let gua: MingGua | undefined
-  if (opts.birthYear && (opts.gender === 'male' || opts.gender === 'female')) gua = mingGua(yearOfPillar(year.stem, year.branch, opts.birthYear), opts.gender)
+  if (opts.birthYear) gua = mingGua(yearOfPillar(year.stem, year.branch, opts.birthYear), opts.gender === 'female' ? 'female' : 'male')
   return {
     scheme: 'Stems 10 points each; each branch 10 points shared by its hidden stems (6/3/1, 7/3 or 10); month branch doubled.',
     totalPoints: w.total,

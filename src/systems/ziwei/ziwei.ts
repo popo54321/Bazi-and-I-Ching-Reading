@@ -63,7 +63,7 @@ export interface ZiweiInput {
   isLeap: boolean
   lunarDay: number
   hourBranch: Branch
-  gender: 'male' | 'female' | 'unspecified'
+  gender: 'male' | 'female'
   lunarYear: number
 }
 
@@ -78,8 +78,8 @@ export interface ZiweiChart {
   tianfu: number
   /** Indexed by branch (0 = 子). */
   palaces: ZiweiPalace[]
-  /** Ten-year periods run clockwise (陽男陰女) or anticlockwise; null without gender. */
-  forward: boolean | null
+  /** Ten-year periods run clockwise (陽男陰女) or anticlockwise. */
+  forward: boolean
   mingZhu: string
   shenZhu: string
   /** The birth moment details shown in the centre box. */
@@ -295,28 +295,25 @@ export function buildZiwei(input: ZiweiInput): ZiweiChart {
 
   // direction: yang-year man or yin-year woman go clockwise
   const yangYear = Y % 2 === 0
-  const forward = input.gender === 'unspecified' ? null : (input.gender === 'male') === yangYear
-  if (forward === null) notes.push('Gender not given: the ten-year and one-year periods, 長生 and 博士 cycles need it, so they are left out.')
+  const forward = (input.gender === 'male') === yangYear
 
   const palaces: ZiweiPalace[] = BRANCHES.map((branch, pos) => {
     const order = mod(ming - pos)
     return { branch, pos, stem: palaceStem(input.yearStem, pos), name: PALACE_NAMES[order], order, isBody: pos === body, stars: stars[pos] }
   })
 
-  if (forward !== null) {
-    const csStart = B(CS_START[bureau.n])
-    for (let i = 0; i < 12; i++) {
-      palaces[mod(csStart + (forward ? i : -i))].changsheng = CHANGSHENG[i]
-      palaces[mod(lu + (forward ? i : -i))].boshi = BOSHI[i]
-      const p = palaces[mod(ming + (forward ? i : -i))]
-      p.decade = { start: bureau.n + 10 * i, end: bureau.n + 10 * i + 9, index: i }
-    }
-    // 小限: starts at 辰 (寅午戌), 戌 (申子辰), 未 (巳酉丑) or 丑 (亥卯未); men clockwise, women anticlockwise
-    const start = [10, 7, 4, 1][g]
-    for (let i = 0; i < 12; i++) {
-      const p = palaces[mod(start + (input.gender === 'male' ? i : -i))]
-      p.ages = Array.from({ length: 10 }, (_, j) => 12 * j + i + 1)
-    }
+  const csStart = B(CS_START[bureau.n])
+  for (let i = 0; i < 12; i++) {
+    palaces[mod(csStart + (forward ? i : -i))].changsheng = CHANGSHENG[i]
+    palaces[mod(lu + (forward ? i : -i))].boshi = BOSHI[i]
+    const p = palaces[mod(ming + (forward ? i : -i))]
+    p.decade = { start: bureau.n + 10 * i, end: bureau.n + 10 * i + 9, index: i }
+  }
+  // 小限: starts at 辰 (寅午戌), 戌 (申子辰), 未 (巳酉丑) or 丑 (亥卯未); men clockwise, women anticlockwise
+  const start = [10, 7, 4, 1][g]
+  for (let i = 0; i < 12; i++) {
+    const p = palaces[mod(start + (input.gender === 'male' ? i : -i))]
+    p.ages = Array.from({ length: 10 }, (_, j) => 12 * j + i + 1)
   }
 
   return {
@@ -435,12 +432,10 @@ export function periodFor(c: ZiweiChart, lunarYear: number): Period {
   const yearStem = gz[0] as Stem
   const yearBranch = gz[1] as Branch
   let decade: Period['decade']
-  if (c.forward !== null) {
-    const p = c.palaces.find((x) => x.decade && age >= x.decade.start && age <= x.decade.end)
-    if (p) decade = { pos: p.pos, childhood: false, start: p.decade!.start, end: p.decade!.end }
-    else if (age >= 1 && age <= 6) decade = { pos: palaceOf(c, CHILDHOOD[age - 1]).pos, childhood: true }
-  }
-  const minor = c.forward !== null ? c.palaces.find((x) => x.ages?.includes(age))?.pos : undefined
+  const p = c.palaces.find((x) => x.decade && age >= x.decade.start && age <= x.decade.end)
+  if (p) decade = { pos: p.pos, childhood: false, start: p.decade!.start, end: p.decade!.end }
+  else if (age >= 1 && age <= 6) decade = { pos: palaceOf(c, CHILDHOOD[age - 1]).pos, childhood: true }
+  const minor = c.palaces.find((x) => x.ages?.includes(age))?.pos
   return { age, lunarYear, yearStem, yearBranch, decade, minor, year: B(yearBranch), yearHua: huaOf(c, yearStem) }
 }
 

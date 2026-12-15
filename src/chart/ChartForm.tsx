@@ -54,10 +54,10 @@ export default function ChartForm({ value: f, onChange, timeNotes }: Props) {
         </label>
         <fieldset>
           <legend>Gender</legend>
-          {(['male', 'female', 'unspecified'] as Gender[]).map((g) => (
+          {(['male', 'female'] as Gender[]).map((g) => (
             <span key={g} className="check">
               <input type="radio" name="gender" checked={f.gender === g} onChange={() => set('gender', g)} />{' '}
-              {g === 'unspecified' ? 'Not given' : g[0].toUpperCase() + g.slice(1)}
+              {g === 'male' ? 'Male' : 'Female'}
             </span>
           ))}
         </fieldset>
