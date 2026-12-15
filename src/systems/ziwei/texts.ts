@@ -221,7 +221,7 @@ export const MAIN_STAR_TEXT: Record<MainStar, MainStarText> = {
     in: {
       命宮: 'You live by words and questions; you learn by testing and arguing things through.',
       兄弟: 'Disagreements with siblings or peers happen; talk them through calmly.',
-      夫妻: 'Talk is the key to love: misunderstandings come easily, so speak openly and listen.',
+      夫妻: 'Love depends on talk: misunderstandings come easily, so speak openly and listen.',
       子女: 'Children are clever and talkative; patience helps.',
       財帛: 'Money comes from talking, teaching, advising or skill; keep agreements in writing.',
       疾厄: 'Tradition links this star to the mouth, throat and digestion.',
@@ -313,7 +313,7 @@ export const MAIN_STAR_TEXT: Record<MainStar, MainStarText> = {
       子女: 'Children are spirited and may be independent early.',
       財帛: 'Money comes and goes in waves; you earn by bold action but need a reserve.',
       疾厄: 'Tradition links this star to the kidneys and to minor accidents; be careful with speed.',
-      遷移: 'You thrive on travel and change.',
+      遷移: 'Travel and change suit you.',
       交友: 'Friends change over time.',
       官祿: 'You suit pioneering, change work, start-ups, manufacturing or anything that rebuilds.',
       田宅: 'You may move or renovate often.',

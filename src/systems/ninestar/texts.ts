@@ -97,10 +97,10 @@ export const STAR_TEXT: Record<Star, StarText> = {
 
 /** What it means when your star sits in a palace for a year or month. */
 export const PALACE_THEME: Record<Palace, { name: string; tone: 'favourable' | 'mixed' | 'challenging'; text: string }> = {
-  C: { name: 'Centre (八方塞がり)', tone: 'mixed', text: 'a turning point. Everything is surrounded, so big moves are risky, but it is a powerful time to look inward and finish what has been building. Keep steady and avoid starting large ventures' },
+  C: { name: 'Centre (八方塞がり)', tone: 'mixed', text: 'a turning point. You are hemmed in on every side, so big moves are risky, but it is a good time to look inward and finish what has been building. Keep steady and avoid starting large ventures' },
   NW: { name: 'North-west (乾宮)', tone: 'favourable', text: 'a busy, productive time. Work grows, people above you notice, and effort pays. Watch out for overwork' },
   W: { name: 'West (兌宮)', tone: 'favourable', text: 'harvest and enjoyment. Money comes in, social life is lively and romance is likely. Keep spending and indulgence under control' },
-  NE: { name: 'North-east (艮宮)', tone: 'mixed', text: 'change. Jobs, homes and plans may shift, and old matters end so new ones can begin. Take it as a chance to reset, not to cling' },
+  NE: { name: 'North-east (艮宮)', tone: 'mixed', text: 'change. Jobs, homes and plans may shift, and old matters end so new ones can begin. Use it to reset rather than hold on' },
   S: { name: 'South (離宮)', tone: 'mixed', text: 'fame and exposure. You are seen, both good and bad, and secrets come out. Good for recognition, bad for disputes; stay honest' },
   N: { name: 'North (坎宮)', tone: 'challenging', text: 'rest and the lowest point of the cycle. Energy is low and progress is slow, so rest, study and plan. Good for quiet romance and inner work' },
   SW: { name: 'South-west (坤宮)', tone: 'mixed', text: 'groundwork. Results come slowly, so lay foundations, support others and work steadily. Good for health routines and family' },
