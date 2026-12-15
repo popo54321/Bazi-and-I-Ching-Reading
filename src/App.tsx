@@ -11,6 +11,7 @@ import TodayPage from './today/TodayPage'
 import YearAheadPage from './yearahead/YearAheadPage'
 import MatchPage from './match/MatchPage'
 import FortunePage from './fortune/FortunePage'
+import LearnPage from './learn/LearnPage'
 import { useSyncMe } from './people/useSyncMe'
 
 // Every tab of the app. A tab whose page is still being built has ready: false
@@ -25,6 +26,7 @@ const ALL_TABS = [
   { id: 'calendar', label: 'Calendar', icon: '📅', note: 'Each tradition’s almanac, day by day', ready: true },
   { id: 'gooddays', label: 'Good days', icon: '⭐', note: 'Find the best days and times for a plan', ready: true },
   { id: 'fortune', label: 'Fortune telling', icon: '☯️', note: 'Ask a question: Plum Blossom I Ching and more', ready: true },
+  { id: 'learn', label: 'About the arts', icon: '📚', note: 'Where each art comes from and how it works', ready: true },
   { id: 'export', label: 'Export', icon: '📤', note: 'One document of your charts for an AI chat', ready: true },
 ] as const
 type TabId = (typeof ALL_TABS)[number]['id']
@@ -96,6 +98,7 @@ export default function App() {
         {tab === 'year' && <YearAheadPage />}
         {tab === 'match' && <MatchPage />}
         {tab === 'fortune' && <FortunePage />}
+        {tab === 'learn' && <LearnPage />}
         {tab === 'export' && <ExportPage />}
       </main>
       <footer className="app-footer">For reflection, not fate. Everything is calculated in your browser.</footer>
