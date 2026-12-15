@@ -100,7 +100,7 @@ export function formatChartForClaude(chart: BaziChartInput, opts: ExportOptions 
     "## My Bazi chart",
     "",
     chart.subject.name ? `Name: ${chart.subject.name}` : null,
-    chart.subject.gender && chart.subject.gender !== "unspecified" ? `Gender: ${chart.subject.gender}` : null,
+    chart.subject.gender ? `Gender: ${chart.subject.gender}` : null,
     `Birth: ${birthLine}`,
     `Day Master: ${d.dayMaster.stem} ${d.dayMaster.pinyin} (${d.dayMaster.element})`,
     "",

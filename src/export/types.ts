@@ -23,7 +23,7 @@ export interface LuckPillarInput extends PillarInput {
 export interface BaziChartInput {
   subject: {
     name?: string;
-    gender?: "male" | "female" | "unspecified";
+    gender?: "male" | "female";
     birth: {
       /** Local civil time of birth, ISO 8601 without offset, e.g. "1990-05-17T14:30". */
       localDateTime: string;

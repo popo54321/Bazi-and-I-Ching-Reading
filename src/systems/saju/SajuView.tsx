@@ -119,28 +119,24 @@ export default function SajuView({ chart: base, name }: { chart: ChartResult; na
           {c.strength.deuksi !== null && <> · 득시 {c.strength.deuksi ? '○' : '×'}</>} · support {c.strength.supportPercent}% → <b>{c.strength.ko}</b>. 조후 (climate) stems: {y.johu.map((s) => `${STEM_KO[s]}${s}`).join(' ')}.
         </p>
 
-        {c.daeun && (
-          <>
-            <h3>대운 · Ten-year luck</h3>
-            <div className="saju-strip">
-              {c.daeun.pillars.map((p) => {
-                const cur = p.startYear <= yNow && yNow <= p.endYear
-                return (
-                  <div key={p.index} className={`saju-cell v-${p.verdict}${cur ? ' current' : ''}`}>
-                    <div className="small muted">만 {p.ageMan} · 세는 {p.ageKorean}</div>
-                    <div className="small">{TEN_GOD_KO[p.stemGod].ko}</div>
-                    <div className="gz"><span className={`el-${EL_CLASS[STEM_INFO[p.stem].element]}`}>{p.stem}</span><span className={`el-${EL_CLASS[BRANCH_INFO[p.branch].element]}`}>{p.branch}</span></div>
-                    <div className="small">{STEM_KO[p.stem]}{BRANCH_KO[p.branch]}</div>
-                    <div className="small">{TEN_GOD_KO[p.branchGod].ko}</div>
-                    <div className="small muted">{STAGE_KO[p.stage].ko}</div>
-                    <div className="small muted">{p.startYear}</div>
-                  </div>
-                )
-              })}
-            </div>
-            <p className="small muted">대운 {c.daeun.forward ? '순행 (forwards)' : '역행 (backwards)'}, 대운수 {c.daeun.daeunsu}. Green edges are helpful periods, red ones need care; the outlined one is now.</p>
-          </>
-        )}
+        <h3>대운 · Ten-year luck</h3>
+        <div className="saju-strip">
+          {c.daeun.pillars.map((p) => {
+            const cur = p.startYear <= yNow && yNow <= p.endYear
+            return (
+              <div key={p.index} className={`saju-cell v-${p.verdict}${cur ? ' current' : ''}`}>
+                <div className="small muted">만 {p.ageMan} · 세는 {p.ageKorean}</div>
+                <div className="small">{TEN_GOD_KO[p.stemGod].ko}</div>
+                <div className="gz"><span className={`el-${EL_CLASS[STEM_INFO[p.stem].element]}`}>{p.stem}</span><span className={`el-${EL_CLASS[BRANCH_INFO[p.branch].element]}`}>{p.branch}</span></div>
+                <div className="small">{STEM_KO[p.stem]}{BRANCH_KO[p.branch]}</div>
+                <div className="small">{TEN_GOD_KO[p.branchGod].ko}</div>
+                <div className="small muted">{STAGE_KO[p.stage].ko}</div>
+                <div className="small muted">{p.startYear}</div>
+              </div>
+            )
+          })}
+        </div>
+        <p className="small muted">대운 {c.daeun.forward ? '순행 (forwards)' : '역행 (backwards)'}, 대운수 {c.daeun.daeunsu}. Green edges are helpful periods, red ones need care; the outlined one is now.</p>
 
         <h3>세운 · The next five years</h3>
         <table className="saju-years">

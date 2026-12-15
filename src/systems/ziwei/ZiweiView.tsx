@@ -37,8 +37,8 @@ export default function ZiweiView({ chart: base, name }: { chart: ChartResult; n
       <div>{chart.birth?.solar} {chart.birth?.clock}</div>
       <div>Lunar {chart.birth?.lunarText}, {chart.input.hourBranch} hour</div>
       <div>
-        {chart.input.gender === 'male' ? 'Male' : chart.input.gender === 'female' ? 'Female' : 'Gender not given'}
-        {chart.forward !== null && ` · ${BRANCHES.indexOf(chart.input.yearBranch) % 2 === 0 ? 'yang' : 'yin'} year, periods run ${chart.forward ? 'clockwise' : 'anticlockwise'}`}
+        {chart.input.gender === 'male' ? 'Male' : 'Female'}
+        {` · ${BRANCHES.indexOf(chart.input.yearBranch) % 2 === 0 ? 'yang' : 'yin'} year, periods run ${chart.forward ? 'clockwise' : 'anticlockwise'}`}
       </div>
       <div>
         <b>{chart.bureau.name}</b> ({chart.bureau.en}) · 命宮 {ming.stem}

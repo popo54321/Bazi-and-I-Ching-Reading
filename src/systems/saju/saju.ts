@@ -191,7 +191,7 @@ export interface SajuChart {
   relations: SajuRelation[]
   shinsal: ShinsalHit[]
   gongmang: { byDay: [Branch, Branch]; byYear: [Branch, Branch]; hits: { pillar: PillarKey; branch: Branch; by: 'day' | 'year' }[] }
-  daeun: { forward: boolean; daeunsu: number; startDate: { year: number; month: number; day: number }; pillars: DaeunPillar[] } | null
+  daeun: { forward: boolean; daeunsu: number; startDate: { year: number; month: number; day: number }; pillars: DaeunPillar[] }
   samjaeBranches: [Branch, Branch, Branch]
 }
 
@@ -418,35 +418,32 @@ export function sajuChart(base: ChartResult): SajuChart {
 
   const kw = base.analysis.kongWang
   const yong = yongsinOf(simple, base)
-  let daeun: SajuChart['daeun'] = null
-  if (base.luck) {
-    const sa = base.luck.startAfter
-    const daeunsu = Math.max(1, Math.round(sa.years + sa.months / 12 + sa.days / 365))
-    const y = base.input.date.year
-    const pseudo = { ...st, favourable: [yong.yongsin, yong.huisin], unfavourable: [yong.gisin, yong.gusin] }
-    daeun = {
-      forward: base.luck.forward,
-      daeunsu,
-      startDate: base.luck.startDate,
-      pillars: base.luck.pillars.map((l, i) => {
-        const a = assessPillar(l.stem, l.branch, simple, pseudo)
-        return {
-          index: l.index,
-          stem: l.stem,
-          branch: l.branch,
-          stemGod: l.stemTenGod,
-          branchGod: tenGod(dm, mainQi(l.branch)),
-          stage: lifeStage(dm, l.branch),
-          byYear: shinsal12(year.branch, l.branch),
-          startYear: l.startYear,
-          endYear: l.endYear,
-          ageMan: daeunsu + 10 * i,
-          ageKorean: l.startYear - y + 1,
-          verdict: capVerdict(a.verdict, l.stem, l.branch, yong),
-          relations: flowRelations(l.branch, a.relations, simple),
-        }
-      }),
-    }
+  const sa = base.luck.startAfter
+  const daeunsu = Math.max(1, Math.round(sa.years + sa.months / 12 + sa.days / 365))
+  const y = base.input.date.year
+  const pseudo = { ...st, favourable: [yong.yongsin, yong.huisin], unfavourable: [yong.gisin, yong.gusin] }
+  const daeun: SajuChart['daeun'] = {
+    forward: base.luck.forward,
+    daeunsu,
+    startDate: base.luck.startDate,
+    pillars: base.luck.pillars.map((l, i) => {
+      const a = assessPillar(l.stem, l.branch, simple, pseudo)
+      return {
+        index: l.index,
+        stem: l.stem,
+        branch: l.branch,
+        stemGod: l.stemTenGod,
+        branchGod: tenGod(dm, mainQi(l.branch)),
+        stage: lifeStage(dm, l.branch),
+        byYear: shinsal12(year.branch, l.branch),
+        startYear: l.startYear,
+        endYear: l.endYear,
+        ageMan: daeunsu + 10 * i,
+        ageKorean: l.startYear - y + 1,
+        verdict: capVerdict(a.verdict, l.stem, l.branch, yong),
+        relations: flowRelations(l.branch, a.relations, simple),
+      }
+    }),
   }
 
   return {

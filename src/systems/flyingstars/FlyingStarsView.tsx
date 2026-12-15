@@ -28,33 +28,15 @@ import { chartSummary, flyingStarsReading, flyingStarsText } from './reading'
 import { FORMATION_TEXT, KUA_TEXT, MANSION_TEXT, PALACE_EN, PALACE_ZH, STAR_FS, TIMELINESS_TEXT } from './texts'
 import './flyingstars.css'
 
-const GENDER_KEY = 'bazi.flyingstars.gender.v1'
 const PERIODS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as Star[]
-
-function useGenderChoice(personId: string, fixed: 'male' | 'female' | null): ['male' | 'female' | null, (g: 'male' | 'female') => void] {
-  const [map, setMap] = useState<Record<string, 'male' | 'female'>>(() => {
-    try {
-      return JSON.parse(localStorage.getItem(GENDER_KEY) ?? '{}')
-    } catch {
-      return {}
-    }
-  })
-  const set = (g: 'male' | 'female') => {
-    const n = { ...map, [personId]: g }
-    setMap(n)
-    localStorage.setItem(GENDER_KEY, JSON.stringify(n))
-  }
-  return [fixed ?? map[personId] ?? null, set]
-}
 
 export default function FlyingStarsView({ chart: base, name }: { chart: ChartResult; name?: string }) {
   const people = usePeople()
   const personId = activePerson(people).id
   const [today] = useState(() => new Date())
   const solarYear = useMemo(() => solarYearMonth(base.utcMillis).year, [base])
-  const fixed = base.input.gender === 'male' || base.input.gender === 'female' ? base.input.gender : null
-  const [gender, setGender] = useGenderChoice(personId, fixed)
-  const kua = useMemo(() => (gender ? kuaProfile(solarYear, gender) : null), [solarYear, gender])
+  const gender = base.input.gender
+  const kua = useMemo(() => kuaProfile(solarYear, gender), [solarYear, gender])
 
   const [homesState, setHomesState] = useState<{ id: string; homes: Home[] }>(() => ({ id: personId, homes: loadHomes(personId) }))
   const homes = homesState.id === personId ? homesState.homes : loadHomes(personId)
@@ -77,7 +59,9 @@ export default function FlyingStarsView({ chart: base, name }: { chart: ChartRes
         <p className="small muted">
           Two classical schools work together here. Eight Mansions (八宅) gives your personal Gua number (命卦) and your good and bad directions from your birth year. Flying Stars (玄空飛星, Xuan Kong) reads your home from the way it faces and when it was built or moved into, and shows how each year and month changes it.
         </p>
-        <KuaCard kua={kua} fixed={!!fixed} onGender={setGender} solarYear={solarYear} />
+        <div className="fs-kua">
+          <KuaBody kua={kua} />
+        </div>
       </section>
 
       <section className="card fs-homes">
@@ -125,30 +109,6 @@ export default function FlyingStarsView({ chart: base, name }: { chart: ChartRes
       <ReadingView reading={reading} title="Profile reading" />
       <CopyText text={text} label="Copy chart data" />
     </>
-  )
-}
-
-function KuaCard({ kua, fixed, onGender, solarYear }: { kua: KuaProfile | null; fixed: boolean; onGender: (g: 'male' | 'female') => void; solarYear: number }) {
-  if (!kua || !fixed) {
-    return (
-      <div className="fs-kua">
-        <p>
-          The Gua number counts differently for men and women. Use the{' '}
-          <select value={kua?.gender ?? ''} onChange={(e) => onGender(e.target.value as 'male' | 'female')}>
-            <option value="" disabled>choose</option>
-            <option value="male">male</option>
-            <option value="female">female</option>
-          </select>{' '}
-          count (solar birth year {solarYear}).
-        </p>
-        {kua && <KuaBody kua={kua} />}
-      </div>
-    )
-  }
-  return (
-    <div className="fs-kua">
-      <KuaBody kua={kua} />
-    </div>
   )
 }
 
@@ -263,7 +223,7 @@ function HomeForm({ home, onSave, onCancel }: { home: Home; onSave: (h: Home) =>
   )
 }
 
-function HomeChart({ home, kua, today, onEdit, onDelete }: { home: Home; kua: KuaProfile | null; today: Date; onEdit: () => void; onDelete: () => void }) {
+function HomeChart({ home, kua, today, onEdit, onDelete }: { home: Home; kua: KuaProfile; today: Date; onEdit: () => void; onDelete: () => void }) {
   const c = useMemo(() => homeChart(home), [home])
   const sectors = useMemo(() => readSectors(c), [c])
   const now = solarYearMonth(today.getTime())
@@ -273,7 +233,7 @@ function HomeChart({ home, kua, today, onEdit, onDelete }: { home: Home; kua: Ku
   const [showMonth, setShowMonth] = useState(false)
   const [pick, setPick] = useState<Palace>(c.facing.palace)
   const s = sectors.find((x) => x.palace === pick)!
-  const mansion = kua ? (Object.entries(kua.dirs).find(([, v]) => v === pick)?.[0] as MansionStar | undefined) : undefined
+  const mansion = Object.entries(kua.dirs).find(([, v]) => v === pick)?.[0] as MansionStar | undefined
   return (
     <div className="fs-home">
       <p>

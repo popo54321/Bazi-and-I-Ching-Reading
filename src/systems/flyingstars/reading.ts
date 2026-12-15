@@ -89,7 +89,7 @@ export function chartSummary(c: NatalChart): string {
   return `${s.zh}山${f.zh}向 (sitting ${mountainLabel(s)} ${s.pinyin}, facing ${mountainLabel(f)} ${f.pinyin}), Period ${c.period}, ${c.method === 'replacement' ? '替卦 replacement chart' : '下卦 normal chart'}`
 }
 
-export function homeSections(h: Home, k: KuaProfile | null, today: Date): ReadingSection[] {
+export function homeSections(h: Home, k: KuaProfile, today: Date): ReadingSection[] {
   const c = homeChart(h)
   const sectors = readSectors(c)
   const id = `home-${h.id}`
@@ -126,15 +126,13 @@ export function homeSections(h: Home, k: KuaProfile | null, today: Date): Readin
     `Keep quiet: ${list(worst) || 'no sector'} ${worst.length > 1 ? 'hold' : 'holds'} the natal Five Yellow. Avoid noisy work there and keep it tidy and calm.`,
     `Overall the strongest sectors are ${list(best.slice(0, 3).map((s) => PALACE_EN[s.palace]))}; the weakest are ${list(best.slice(-2).map((s) => PALACE_EN[s.palace]))}.`,
   ]
-  if (k) {
-    const fit = houseFit(k, c)
-    layout.push(
-      `Eight Mansions check: the house sits in ${PALACE_EN[c.sitting.palace]}, so it is ${fit.houseGroup === 'East' ? 'an' : 'a'} ${fit.houseGroup} house (宅卦 ${fit.houseGua}). You are ${k.group} group, so it ${fit.fits ? 'suits you' : 'is not your group; it still works, but lean on your good directions inside it'}. Its back is your ${MANSION_TEXT[fit.sittingMansion].zh} ${MANSION_TEXT[fit.sittingMansion].en} side and its front your ${MANSION_TEXT[fit.facingMansion].zh} ${MANSION_TEXT[fit.facingMansion].en} side.`,
-    )
-    const bedOk = sectors.filter((s) => s.palace !== 'C' && (s.mountainState === 'prosperous' || s.mountainState === 'growing') && GOOD_MANSIONS.some((m) => k.dirs[m] === s.palace)).map((s) => PALACE_EN[s.palace])
-    const deskOk = sectors.filter((s) => s.palace !== 'C' && (s.facingState === 'prosperous' || s.facingState === 'growing') && GOOD_MANSIONS.some((m) => k.dirs[m] === s.palace)).map((s) => PALACE_EN[s.palace])
-    layout.push(`Rooms that suit both your Gua and the stars: for sleep, ${list(bedOk) || 'none fully, so pick the best mountain star and point the bed head to your 天醫'}; for work, ${list(deskOk) || 'none fully, so pick the best facing star and face your 生氣'}.`)
-  }
+  const fit = houseFit(k, c)
+  layout.push(
+    `Eight Mansions check: the house sits in ${PALACE_EN[c.sitting.palace]}, so it is ${fit.houseGroup === 'East' ? 'an' : 'a'} ${fit.houseGroup} house (宅卦 ${fit.houseGua}). You are ${k.group} group, so it ${fit.fits ? 'suits you' : 'is not your group; it still works, but lean on your good directions inside it'}. Its back is your ${MANSION_TEXT[fit.sittingMansion].zh} ${MANSION_TEXT[fit.sittingMansion].en} side and its front your ${MANSION_TEXT[fit.facingMansion].zh} ${MANSION_TEXT[fit.facingMansion].en} side.`,
+  )
+  const bedOk = sectors.filter((s) => s.palace !== 'C' && (s.mountainState === 'prosperous' || s.mountainState === 'growing') && GOOD_MANSIONS.some((m) => k.dirs[m] === s.palace)).map((s) => PALACE_EN[s.palace])
+  const deskOk = sectors.filter((s) => s.palace !== 'C' && (s.facingState === 'prosperous' || s.facingState === 'growing') && GOOD_MANSIONS.some((m) => k.dirs[m] === s.palace)).map((s) => PALACE_EN[s.palace])
+  layout.push(`Rooms that suit both your Gua and the stars: for sleep, ${list(bedOk) || 'none fully, so pick the best mountain star and point the bed head to your 天醫'}; for work, ${list(deskOk) || 'none fully, so pick the best facing star and face your 生氣'}.`)
   out.push({ id: `${id}-layout`, title: `${h.name}: how to use the rooms`, native: '佈局', paragraphs: layout })
 
   const now = solarYearMonth(today.getTime())
@@ -169,15 +167,14 @@ export function homeSections(h: Home, k: KuaProfile | null, today: Date): Readin
 }
 
 export interface FlyingStarsReadingInput {
-  kua: KuaProfile | null
+  kua: KuaProfile
   homes: Home[]
   today?: Date
 }
 
 export function flyingStarsReading({ kua, homes, today = new Date() }: FlyingStarsReadingInput): Reading {
   const sections: ReadingSection[] = []
-  if (kua) sections.push(...kuaSections(kua))
-  else sections.push({ id: 'kua', title: 'Your Gua number', native: '命卦', paragraphs: ['The Gua number needs to know whether to use the male or female count. Pick one above to see your directions.'] })
+  sections.push(...kuaSections(kua))
   if (!homes.length) {
     sections.push({ id: 'home-none', title: 'Your home', native: '玄空飛星', paragraphs: ['Add a home above (its facing direction and when it was built or moved into) to see its Flying Star chart, what each room suits, and this year\'s and month\'s changes.'] })
   }
@@ -195,7 +192,7 @@ export function flyingStarsReading({ kua, homes, today = new Date() }: FlyingSta
       'Cures here use the five elements with things most homes already have. Nothing needs to be bought: moving a bed, a desk or a noisy appliance usually does more than any object.',
     ],
   })
-  const head = [kua ? `Gua ${kua.kua} (${kua.group} group), best direction ${PALACE_EN[kua.dirs.shengQi]}` : 'Gua not set', ...homes.map((h) => {
+  const head = [`Gua ${kua.kua} (${kua.group} group), best direction ${PALACE_EN[kua.dirs.shengQi]}`, ...homes.map((h) => {
     const c = homeChart(h)
     return `${h.name}: ${c.sitting.zh}山${c.facing.zh}向, Period ${c.period}${c.formations.length ? `, ${c.formations.map((f) => FORMATION_TEXT[f].zh).join(' ')}` : ''}`
   })]
@@ -206,11 +203,9 @@ const grid = (b: Record<Palace, Star>) => ROWS.map((r) => r.map((p) => b[p]).joi
 
 export function flyingStarsText({ kua, homes, today = new Date() }: FlyingStarsReadingInput, name?: string): string {
   const lines = [`Feng shui Flying Stars (玄空飛星) and Eight Mansions (八宅)${name ? ` for ${name}` : ''}`]
-  if (kua) {
-    lines.push(`Ming Gua 命卦: ${kua.kua} ${KUA_TEXT[kua.kua].trigram}, ${kua.group} group (solar year ${kua.solarYear}, ${kua.gender})`)
-    lines.push(`Good: ${GOOD_MANSIONS.map((m) => `${MANSION_TEXT[m].zh} ${PALACE_EN[kua.dirs[m]]}`).join(', ')}`)
-    lines.push(`Bad: ${BAD_MANSIONS.map((m) => `${MANSION_TEXT[m].zh} ${PALACE_EN[kua.dirs[m]]}`).join(', ')}`)
-  }
+  lines.push(`Ming Gua 命卦: ${kua.kua} ${KUA_TEXT[kua.kua].trigram}, ${kua.group} group (solar year ${kua.solarYear}, ${kua.gender})`)
+  lines.push(`Good: ${GOOD_MANSIONS.map((m) => `${MANSION_TEXT[m].zh} ${PALACE_EN[kua.dirs[m]]}`).join(', ')}`)
+  lines.push(`Bad: ${BAD_MANSIONS.map((m) => `${MANSION_TEXT[m].zh} ${PALACE_EN[kua.dirs[m]]}`).join(', ')}`)
   const now = solarYearMonth(today.getTime())
   const yo = yearOverlay(now.year)
   const mo = monthOverlay(now.year, now.month)

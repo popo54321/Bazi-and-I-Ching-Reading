@@ -1,6 +1,7 @@
 // Saved people: birth details for one or more people, kept in this browser and
 // downloadable as a file. Every reading system works from the active person.
 import { useSyncExternalStore } from 'react'
+import { normaliseGender } from '../chart/engine/chart'
 import { DEFAULT_FORM, type FormState } from '../chart/formState'
 
 export interface Person {
@@ -22,6 +23,14 @@ const OLD_FORM_KEY = 'bazi.chartForm.v1'
 const listeners = new Set<() => void>()
 let cache: PeopleState | null = null
 
+/** Fills in fields added since the data was saved. Old 'unspecified' or missing gender becomes male. */
+export function normaliseForm(f: Partial<FormState> | null | undefined): FormState {
+  return { ...DEFAULT_FORM, ...f, gender: normaliseGender(f?.gender) }
+}
+
+/** Per-person gender choice the Flying Stars tab used to keep for people saved without a gender. No longer used. */
+const OLD_FS_GENDER_KEY = 'bazi.flyingstars.gender.v1'
+
 const newId = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4)
 const now = () => new Date().toISOString()
 
@@ -29,13 +38,18 @@ function load(): PeopleState {
   if (cache) return cache
   const ls = globalThis.localStorage
   try {
+    ls?.removeItem(OLD_FS_GENDER_KEY)
+  } catch {
+    /* ignore */
+  }
+  try {
     const raw = ls?.getItem(KEY)
     if (raw) {
       const s = JSON.parse(raw) as PeopleState
-      if (Array.isArray(s.people)) {
-        s.people = s.people.map((p) => ({ ...p, form: { ...DEFAULT_FORM, ...p.form } }))
-        cache = s
-        return s
+      const people = Array.isArray(s?.people) ? s.people.filter((p) => p && typeof p === 'object' && typeof p.id === 'string') : []
+      if (people.length) {
+        cache = { ...s, people: people.map((p) => ({ ...p, form: normaliseForm(p.form) })) }
+        return cache
       }
     }
   } catch {
@@ -45,7 +59,7 @@ function load(): PeopleState {
   let form = DEFAULT_FORM
   try {
     const old = ls?.getItem(OLD_FORM_KEY)
-    if (old) form = { ...DEFAULT_FORM, ...JSON.parse(old) }
+    if (old) form = normaliseForm(JSON.parse(old))
   } catch {
     /* ignore */
   }
@@ -132,7 +146,7 @@ export function importPeople(text: string, mode: 'merge' | 'replace' = 'merge'):
   if (!data || data.kind !== FILE_KIND || !Array.isArray(data.people)) throw new Error('This is not a people file from this app.')
   const incoming: Person[] = data.people
     .filter((p: Person) => p && p.form && typeof p.form.date === 'string')
-    .map((p: Person) => ({ id: typeof p.id === 'string' ? p.id : newId(), form: { ...DEFAULT_FORM, ...p.form }, updated: p.updated ?? now() }))
+    .map((p: Person) => ({ id: typeof p.id === 'string' ? p.id : newId(), form: normaliseForm(p.form), updated: p.updated ?? now() }))
   if (!incoming.length) throw new Error('The file has no people in it.')
   const s = load()
   if (mode === 'replace') {
