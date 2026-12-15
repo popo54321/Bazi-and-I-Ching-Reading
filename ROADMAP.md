@@ -32,7 +32,7 @@ Done in #35 (15 December 2026). It held:
 To do:
 - [x] Merge `main` into the branch, run `npm test`, `npm run lint` (0 warnings) and `npm run build`: 611 tests pass.
 - [x] Open a draft pull request (Before / After / How), wait for the "build" check, squash-merge: #35.
-- [ ] Check the map page and Good days at phone width on the live site (moved into step 9; this session's browser can't open the live site).
+- [x] Check the map page and Good days at phone width on the live site (done in step 9).
 
 ### 2. Today page: merged
 
@@ -91,7 +91,8 @@ Po's words: there are many ways to form the trigrams in Plum Blossom, even from 
 
 ### 9. Check everything at phone width on the live site
 
-- [ ] Every tab, every art, both on a narrow phone width and a tablet width.
+- [x] Every tab, every art, both on a narrow phone width and a tablet width.
+- Done on 15 December 2026 with a script that opened every tab, every art pill and every calendar art on the live site at 390 px and 820 px (and 320 px for small phones), looking for anything wider than the screen and for page errors. There were no page errors. Six things ran off the right edge on a phone: the Bazi four-pillars table, the Thai, Indian and Western month grids, a long select on Export, a select on the finger-reckoning page, and the two-column cards on Readings at 320 px. All are fixed: grid columns can now shrink below their content, long words hyphenate, and selects never grow wider than their box. Installing on a real phone still needs Po's own phone.
 
 ### 10. Thai translation (future plan, Po asked)
 
