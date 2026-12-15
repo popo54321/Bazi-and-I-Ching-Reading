@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-export type SystemId = 'bazi' | 'thai' | 'western' | 'ninestar' | 'saju'
+export type SystemId = 'bazi' | 'thai' | 'western' | 'ninestar' | 'saju' | 'numerology'
 
 export interface SystemInfo {
   id: SystemId
@@ -115,6 +115,26 @@ export const SYSTEMS: SystemInfo[] = [
       'Korean apps mix 만 나이 and 세는나이 when giving ages, which can confuse',
     ],
     needs: 'Date and time of birth, birth place (true solar time is the Korean practice), and gender for the 대운.',
+  },
+  {
+    id: 'numerology',
+    name: 'Numerology',
+    native: 'Pythagorean · Chaldean · เลขศาสตร์',
+    ready: true,
+    origin: 'Greece and Babylon. The idea that numbers carry meaning goes back to Pythagoras (6th century BC); the letter values used today were set out in the early 20th century by L. Dow Balliett and refined by Hans Decoz. The older Chaldean system was made famous by the palmist Cheiro in the 1920s. Thailand has its own popular number lore, เลขศาสตร์, used for names, phone numbers and car plates.',
+    how: 'Your birth date and the letters of your full birth name are turned into numbers and added until one digit is left (11, 22 and 33 are kept as master numbers). Each number from 1 to 9 has a character, and yearly, monthly and daily cycles show the timing.',
+    goodAt: [
+      'A clear, memorable picture of character and purpose',
+      'Yearly timing through the nine-year Personal Year cycle',
+      'Choosing or checking names, phone numbers and car plates (Thai เลขศาสตร์)',
+      'Works without a birth time',
+    ],
+    limits: [
+      'Depends on the exact spelling of the birth name, and Thai names have to be romanised',
+      'Schools differ on small rules, such as when Y is a vowel',
+      'Says little about the outer events of life compared with astrology',
+    ],
+    needs: 'Date of birth and the full name at birth. A Thai-script name is optional.',
   },
 ]
 
