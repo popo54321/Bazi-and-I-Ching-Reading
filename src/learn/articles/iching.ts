@@ -89,9 +89,9 @@ export const iching: Article = {
     {
       heading: 'In Destiny Atlas',
       paras: [
-        'The Fortune telling tab, reached from Oracle Isle on the map, holds Plum Blossom. You can cast by the time of your question, by two numbers (with the hour added for the moving line if you like), or by three numbers. The app shows its working step by step: the lunar date and hour, the sums and the remainders.',
+        'The Fortune telling tab, reached from Oracle Isle on the map, holds Plum Blossom. You can cast by the time of your question; by a sign you notice and the direction it was in (外應, with the 說卦傳 images and the Later Heaven compass); by a count of things or sounds plus the hour (物數占, 聲音占); by a word or name, counting letters where the classic counts strokes (字占); by two numbers with the hour added for the moving line; or by three numbers. The app shows its working step by step: the lunar date and hour, the sums and the remainders.',
         'It then gives the main, nuclear and changed hexagrams, which trigram is body and which is use, how their elements meet at each stage, the body’s strength in the season, an overall outlook, and the rough timing count. You can choose one of ten kinds of question, from career and money to lost things and the weather, and the reading is worded for it. Each hexagram comes with its classic judgement 卦辭 in Chinese and a plain-English summary and advice.',
-        'The app does not have yarrow or coin casting, the line statements 爻辭, or the signs from the moment that a Plum Blossom reader would add. Your last 20 casts are kept in your browser and nowhere else. It reproduces Shao Yong’s own plum-watching example: 澤火革, moving line 1, nuclear 天風姤, changed 澤山咸.',
+        'The app does not have yarrow or coin casting or the line statements 爻辭, and it cannot weigh the other signs of the moment that a Plum Blossom reader in the room would add to a reading. Your last 20 casts are kept in your browser and nowhere else. It reproduces Shao Yong’s own plum-watching example: 澤火革, moving line 1, nuclear 天風姤, changed 澤山咸.',
       ],
     },
   ],

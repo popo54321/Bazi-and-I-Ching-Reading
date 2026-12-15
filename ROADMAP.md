@@ -68,15 +68,20 @@ To do:
 
 ### 7. Android install button and a downloadable APK (Po asked)
 
-- [ ] Step 3's install button covers Android in Chrome.
-- [ ] For a real APK: wrap the web app as a Trusted Web Activity (for example with Bubblewrap), build it in GitHub Actions and attach the APK to a GitHub release, with a "Download for Android" link in the app. This needs a signing key kept as a GitHub secret, which only Po can add, so ask Po before this part. Installing needs "install unknown apps" allowed on the phone; say so next to the link.
+Po decided on 15 December 2026: the APK waits until after step 12, together with step 11. Do the APK bullet below and step 11 as the very last work.
+
+- [x] Step 3's install button covers Android in Chrome (Chrome's own install prompt), with written steps for other Android browsers; Samsung Internet's steps added 15 December 2026.
+- [ ] (After step 12.) For a real APK: wrap the web app as a Trusted Web Activity (for example with Bubblewrap), build it in GitHub Actions and attach the APK to a GitHub release, with a "Download for Android" link in the app. This needs a signing key kept as a GitHub secret, which only Po can add, so ask Po before this part. Installing needs "install unknown apps" allowed on the phone; say so next to the link.
 
 ### 8. Fortune telling tab: more Plum Blossom methods and other arts (Po asked)
 
 Po's words: there are many ways to form the trigrams in Plum Blossom, even from things around you, and wants "the deep root of this art"; also other fortune-telling arts in the same tab, now called Fortune telling.
 
-- [ ] More Plum Blossom casting methods, each with its source: from what you see or hear around you (外應: an object, colour, direction, animal or person mapped to a trigram by the 八卦類象 lists), by counting sounds, by the strokes or characters of a word or name, by a person's position or direction, by the time a question arrives (already built) and by numbers (already built).
-- [ ] Other arts in the same tab. Proposed first: 六爻 three-coin casting, 小六壬 finger reckoning, and temple fortune sticks (求籤 / เซียมซี). Check with Po which ones before building more than one.
+- [x] More Plum Blossom casting methods, each with its source (done: a sign you notice with its direction, a count of things or sounds, a word or name; see HANDOVER "Plum Blossom casting methods"): from what you see or hear around you (外應: an object, colour, direction, animal or person mapped to a trigram by the 八卦類象 lists), by counting sounds, by the strokes or characters of a word or name, by a person's position or direction, by the time a question arrives (already built) and by numbers (already built).
+- [ ] Other arts in the same tab. Po chose (15 December 2026): 六爻 three-coin casting with 納甲, 小六壬 finger reckoning, and 大六壬 (the big one, build it last). Po did not pick fortune sticks, Tarot or 測字.
+  - [ ] 六爻 three coins
+  - [ ] 小六壬 finger reckoning
+  - [ ] 大六壬
 
 ### 8b. Refine the wording of the whole app (Po asked, 15 December 2026)
 
@@ -87,13 +92,13 @@ Po's words: there are many ways to form the trigrams in Plum Blossom, even from 
 
 - [ ] Every tab, every art, both on a narrow phone width and a tablet width.
 
-### 10. Thai and Chinese translation (future plan, Po asked)
+### 10. Thai translation (future plan, Po asked)
 
 - [ ] Move every reading text into per-language text files, so rules and words are kept apart. This is the biggest job.
 - [ ] Thai ภาษาไทย for the whole app, plain-English mode included, with a language switch. Thai terms the Thai art already uses stay as they are.
-- [ ] Chinese 中文 beside it. Ask Po first: traditional or simplified characters (the app uses traditional for the Chinese arts today).
+- [x] ~~Chinese 中文 beside it.~~ Po scrapped the Chinese translation on 15 December 2026.
 
-### 11. Self-updating Android app (Po asked, 15 December 2026)
+### 11. Self-updating Android app (Po asked, 15 December 2026; after step 12, with step 7's APK)
 
 Po's words: it "just need to be able to auto update the way tally and money tracking is. But on install for the first time the button basically let you download the whole APK." Po also said it is not about getting around any Google check. Look at Po's Tally and money tracking apps for how they do it.
 
