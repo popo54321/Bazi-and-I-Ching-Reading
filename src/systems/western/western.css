@@ -4,3 +4,4 @@
 .western-side h2 { margin-top: 0; }
 .planet-table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.95rem; }
 .planet-table th, .planet-table td { text-align: left; padding: 0.25rem 0.4rem; border-bottom: 1px solid var(--border); }
+.now-hour { outline: 2px solid var(--accent); border-radius: 4px; }

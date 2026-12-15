@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { CalendarView } from './CalendarView'
 import ThaiCalendar from '../systems/thai/ThaiCalendar'
+import WesternCalendar from '../systems/western/WesternCalendar'
 import '../systems/thai/thai.css'
 import '../people/people.css'
 
 const ARTS = [
   { id: 'bazi', name: 'Chinese', native: '萬年曆' },
   { id: 'thai', name: 'Thai', native: 'ปฏิทินไทย' },
+  { id: 'western', name: 'Western', native: '☉ ☽' },
 ] as const
 type Art = (typeof ARTS)[number]['id']
 const KEY = 'bazi.calendarArt'
@@ -29,6 +31,7 @@ export default function CalendarPage() {
       </div>
       {art === 'bazi' && <CalendarView />}
       {art === 'thai' && <ThaiCalendar />}
+      {art === 'western' && <WesternCalendar />}
     </>
   )
 }
