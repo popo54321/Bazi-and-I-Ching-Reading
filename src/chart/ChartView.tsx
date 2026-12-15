@@ -23,7 +23,7 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
   const a = chart.analysis
   const simple = useMemo(() => chart.pillars.map((p) => ({ key: p.key, stem: p.stem, branch: p.branch })), [chart])
   const luckAssess = useMemo(
-    () => chart.luck?.pillars.map((l) => assessPillar(l.stem, l.branch, simple, a.strength)) ?? [],
+    () => chart.luck.pillars.map((l) => assessPillar(l.stem, l.branch, simple, a.strength)),
     [chart, simple, a.strength],
   )
   const [picked, setPicked] = useState<number | null>(null)
@@ -154,7 +154,7 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
         </p>
       </section>
 
-      {chart.luck && (
+      {(
         <section className="card">
           <h2>Luck pillars</h2>
           <p className="small muted">
@@ -165,7 +165,7 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
           <div className="luck">
             {chart.luck.pillars.map((l, i, all) => {
               // Exact changeover: each pillar starts on the same day of the year, ten years apart.
-              const md = `${pad(chart.luck!.startDate.month)}-${pad(chart.luck!.startDate.day)}`
+              const md = `${pad(chart.luck.startDate.month)}-${pad(chart.luck.startDate.day)}`
               const today = new Date().toISOString().slice(0, 10)
               const starts = (p: { startYear: number }) => `${p.startYear}-${md}`
               const next = all[i + 1]

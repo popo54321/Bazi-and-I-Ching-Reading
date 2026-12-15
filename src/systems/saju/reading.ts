@@ -45,7 +45,6 @@ export function sajuReading(c: SajuChart, today: Date = new Date()): Reading {
   const heavy = sorted.filter((g) => groups[g] >= 30)
   const absent = STRUCTURES.filter((g) => groups[g] === 0)
   const male = c.gender === 'male'
-  const female = c.gender === 'female'
 
   // 1. The eight characters
   sections.push({
@@ -176,7 +175,7 @@ export function sajuReading(c: SajuChart, today: Date = new Date()): Reading {
   })
 
   // 9. Love and marriage
-  const spouseStarGods: TenGod[] = male ? ['正财', '偏财'] : female ? ['正官', '七杀'] : []
+  const spouseStarGods: TenGod[] = male ? ['正财', '偏财'] : ['正官', '七杀']
   const spouseStarAt = c.pillars.filter((p) => (p.stemGod && spouseStarGods.includes(p.stemGod)) || p.hidden.some((h) => spouseStarGods.includes(h.god)))
   const dayRel = c.relations.filter((r) => r.pillars.includes('day'))
   sections.push({
@@ -185,9 +184,7 @@ export function sajuReading(c: SajuChart, today: Date = new Date()): Reading {
     native: '연애 · 결혼 · 배우자궁',
     paragraphs: [
       `The day branch ${charKo(day.branch)} is your 배우자궁 (配偶者宮, spouse palace). Its main stem is your ${godKo(day.branchGod)}, which suggests ${SPOUSE_PALACE[day.branchGod]}.`,
-      male || female
-        ? `Your spouse star (배우자성) as a ${male ? 'man is 재성, above all 정재 (正財)' : 'woman is 관성, above all 정관 (正官)'}. It appears in ${spouseStarAt.length ? list(spouseStarAt.map((p) => pk(p.key))) : 'no pillar, so partners come through luck pillars and years that bring it'}.${spouseStarAt.some((p) => p.key === 'day' || p.key === 'month') ? ' Close to the day pillar, so partnership is central to your life.' : ''}`
-        : 'Gender was not given, so the spouse star is not read.',
+      `Your spouse star (배우자성) as a ${male ? 'man is 재성, above all 정재 (正財)' : 'woman is 관성, above all 정관 (正官)'}. It appears in ${spouseStarAt.length ? list(spouseStarAt.map((p) => pk(p.key))) : 'no pillar, so partners come through luck pillars and years that bring it'}.${spouseStarAt.some((p) => p.key === 'day' || p.key === 'month') ? ' Close to the day pillar, so partnership is central to your life.' : ''}`,
       dayRel.length ? `Your spouse palace is touched by ${list(dayRel.map((r) => `${r.ko} (${r.detail})`))}. ${dayRel.some((r) => r.tone === 'tension') ? 'Expect some friction or change at home; space, patience and clear roles help the bond last.' : 'This supports harmony at home.'}` : 'Nothing clashes or combines with your spouse palace, so home life is fairly settled.',
       c.pillars.some((p) => p.byYear === '연살' || p.byDay === '연살') || c.shinsal.some((s) => s.ko === '홍염살')
         ? 'Peach blossom stars (도화, 홍염) in the chart add charm and attention from others.'
@@ -212,25 +209,23 @@ export function sajuReading(c: SajuChart, today: Date = new Date()): Reading {
 
   // 11. Daeun
   const yNow = sajuYearOf(today)
-  if (c.daeun) {
-    const d = c.daeun
-    const current = d.pillars.find((p) => p.startYear <= yNow && yNow <= p.endYear)
-    sections.push({
-      id: 'daeun',
-      title: 'Ten-year luck',
-      native: '대운 大運',
-      paragraphs: [
-        `대운 (大運, great luck) changes every ten years. Your 대운 run ${d.forward ? 'forwards (순행)' : 'backwards (역행)'}, because ${c.gender === 'male' ? 'a man' : 'a woman'} born in a ${STEM_INFO[year.stem].polarity.toLowerCase()} year (${charKo(year.stem)}) runs ${d.forward ? 'forwards' : 'backwards'}. Your 대운수 (大運數, start number) is ${d.daeunsu}: the first 대운 began on ${d.startDate.day} ${MONTH_NAMES[d.startDate.month - 1]} ${d.startDate.year}.`,
-        `Ages: Korea moved to 만 나이 (international age, counted from birth) for law and official use in June 2023. Older books and many 만세력 apps still label 대운 with 세는나이 (Korean age, one at birth and one more each new year), which is one or two years higher. Both are given below.`,
-        ...(current ? [`You are now in the ${gzKo(current.stem, current.branch)} 대운 (${current.startYear} to ${current.endYear}): ${VERDICT_KO[current.verdict]}.`] : []),
-      ],
-      bullets: d.pillars.map(
-        (p) =>
-          `${p.startYear} to ${p.endYear}, 만 ${p.ageMan} / 세는나이 ${p.ageKorean}: ${gzKo(p.stem, p.branch)}, ${godKo(p.stemGod)} over ${godKo(p.branchGod)}, ${stageKo(p.stage)}. ${cap(godText(p.stemGod, c.gender))}; ${godText(p.branchGod, c.gender)}. ${VERDICT_KO[p.verdict]}.${p.relations.length ? ` ${p.relations.join('; ')}.` : ''}`,
-      ),
-      tone: current?.verdict,
-    })
-  }
+  const d = c.daeun
+  const current = d.pillars.find((p) => p.startYear <= yNow && yNow <= p.endYear)
+  sections.push({
+    id: 'daeun',
+    title: 'Ten-year luck',
+    native: '대운 大運',
+    paragraphs: [
+      `대운 (大運, great luck) changes every ten years. Your 대운 run ${d.forward ? 'forwards (순행)' : 'backwards (역행)'}, because ${c.gender === 'male' ? 'a man' : 'a woman'} born in a ${STEM_INFO[year.stem].polarity.toLowerCase()} year (${charKo(year.stem)}) runs ${d.forward ? 'forwards' : 'backwards'}. Your 대운수 (大運數, start number) is ${d.daeunsu}: the first 대운 began on ${d.startDate.day} ${MONTH_NAMES[d.startDate.month - 1]} ${d.startDate.year}.`,
+      `Ages: Korea moved to 만 나이 (international age, counted from birth) for law and official use in June 2023. Older books and many 만세력 apps still label 대운 with 세는나이 (Korean age, one at birth and one more each new year), which is one or two years higher. Both are given below.`,
+      ...(current ? [`You are now in the ${gzKo(current.stem, current.branch)} 대운 (${current.startYear} to ${current.endYear}): ${VERDICT_KO[current.verdict]}.`] : []),
+    ],
+    bullets: d.pillars.map(
+      (p) =>
+        `${p.startYear} to ${p.endYear}, 만 ${p.ageMan} / 세는나이 ${p.ageKorean}: ${gzKo(p.stem, p.branch)}, ${godKo(p.stemGod)} over ${godKo(p.branchGod)}, ${stageKo(p.stage)}. ${cap(godText(p.stemGod, c.gender))}; ${godText(p.branchGod, c.gender)}. ${VERDICT_KO[p.verdict]}.${p.relations.length ? ` ${p.relations.join('; ')}.` : ''}`,
+    ),
+    tone: current?.verdict,
+  })
 
   // 12. This year and next
   const years = seun(c, yNow, 6)
@@ -281,7 +276,7 @@ export function sajuReading(c: SajuChart, today: Date = new Date()): Reading {
     ],
   })
 
-  const cur = c.daeun?.pillars.find((p) => p.startYear <= yNow && yNow <= p.endYear)
+  const cur = c.daeun.pillars.find((p) => p.startYear <= yNow && yNow <= p.endYear)
   const headline = `${gzKo(dm, day.branch)} 일주, ${c.strength.ko}; 용신 ${elKo(y.yongsin)}${cur ? `; now in ${gzKo(cur.stem, cur.branch)} 대운` : ''}; ${years[0].year} ${VERDICT_KO[years[0].verdict]}`
   return { system: 'saju', headline, sections }
 }
@@ -320,10 +315,8 @@ export function sajuText(c: SajuChart, name?: string, today: Date = new Date()):
   L.push(`합충형파해: ${c.relations.map((r) => `${r.ko} ${r.detail} (${r.pillars.map((k) => PILLAR_KO[k].ko).join('-')})`).join('; ') || 'none'}`)
   L.push(`신살: ${c.shinsal.map((s) => `${s.ko} (${s.pillars.map((k) => PILLAR_KO[k].ko).join(', ')})`).join('; ') || 'none'}`)
   L.push(`공망: 일주 ${c.gongmang.byDay.join('')}, 년주 ${c.gongmang.byYear.join('')}`)
-  if (c.daeun) {
-    L.push(`대운 ${c.daeun.forward ? '순행' : '역행'}, 대운수 ${c.daeun.daeunsu}:`)
-    for (const p of c.daeun.pillars) L.push(`  ${p.startYear}-${p.endYear} 만${p.ageMan}/세는${p.ageKorean} ${gzKo(p.stem, p.branch)} ${TEN_GOD_KO[p.stemGod].ko}/${TEN_GOD_KO[p.branchGod].ko} ${STAGE_KO[p.stage].ko} ${VERDICT_KO[p.verdict]}`)
-  }
+  L.push(`대운 ${c.daeun.forward ? '순행' : '역행'}, 대운수 ${c.daeun.daeunsu}:`)
+  for (const p of c.daeun.pillars) L.push(`  ${p.startYear}-${p.endYear} 만${p.ageMan}/세는${p.ageKorean} ${gzKo(p.stem, p.branch)} ${TEN_GOD_KO[p.stemGod].ko}/${TEN_GOD_KO[p.branchGod].ko} ${STAGE_KO[p.stage].ko} ${VERDICT_KO[p.verdict]}`)
   const yNow = sajuYearOf(today)
   L.push('세운:')
   for (const s of seun(c, yNow, 5)) L.push(`  ${s.year} ${gzKo(s.stem, s.branch)} ${TEN_GOD_KO[s.stemGod].ko}/${TEN_GOD_KO[s.branchGod].ko} ${STAGE_KO[s.stage].ko} ${s.byYear}${s.samjae ? ` ${s.samjae}` : ''} ${VERDICT_KO[s.verdict]}`)

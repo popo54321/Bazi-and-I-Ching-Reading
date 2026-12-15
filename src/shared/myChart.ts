@@ -6,7 +6,7 @@ import { analyseChart, type ChartAnalysis, type PillarKey, type SimplePillar } f
 
 export interface MyChart {
   name?: string
-  gender: 'male' | 'female' | 'unspecified'
+  gender: 'male' | 'female'
   birthYear: number
   /** "YYYY-MM-DD HH:MM" as entered, for display. */
   birth: string
@@ -20,7 +20,9 @@ let cache: MyChart | null | undefined
 function read(): MyChart | null {
   if (cache !== undefined) return cache
   try {
-    cache = JSON.parse(globalThis.localStorage?.getItem(KEY) ?? 'null')
+    const c = JSON.parse(globalThis.localStorage?.getItem(KEY) ?? 'null') as MyChart | null
+    // Charts saved before gender became male or female only: 'unspecified' or missing reads as male.
+    cache = c && typeof c === 'object' ? { ...c, gender: c.gender === 'female' ? 'female' : 'male' } : null
   } catch {
     cache = null
   }
@@ -71,4 +73,9 @@ export function myChartText(c: MyChart): string {
 export function analyseMyChart(c: MyChart): { pillars: SimplePillar[]; analysis: ChartAnalysis } {
   const pillars = myChartPillars(c)
   return { pillars, analysis: analyseChart(pillars, { gender: c.gender, birthYear: c.birthYear }) }
+}
+
+/** For tests. */
+export function _resetMyChartCache(): void {
+  cache = undefined
 }
