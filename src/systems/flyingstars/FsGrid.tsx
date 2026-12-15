@@ -1,0 +1,90 @@
+import { STARS, type Board, type Palace, type Star } from '../ninestar/ninestar'
+import { MOUNTAINS, ROWS, mountainLabel, norm, type NatalChart } from './flyingstars'
+import type { Sector } from './home'
+import { PALACE_EN } from './texts'
+
+
+const col = (s: Star) => ({ color: STARS[s].hex })
+
+/** A natal chart: mountain star top left, facing star top right, base star below; yearly and monthly stars in the corners. */
+export function NatalGrid({ chart, sectors, year, month, selected, onPick }: { chart: NatalChart; sectors?: Sector[]; year?: Board; month?: Board; selected?: Palace; onPick?: (p: Palace) => void }) {
+  return (
+    <div className="fs-grid" role="grid" aria-label="Flying star chart, south at the top">
+      {ROWS.flat().map((p) => {
+        const s = sectors?.find((x) => x.palace === p)
+        const side = p === chart.facing.palace ? 'facing' : p === chart.sitting.palace ? 'sitting' : ''
+        return (
+          <button key={p} type="button" className={`fs-cell ${s ? `v-${s.tone}` : ''} ${side} ${selected === p ? 'selected' : ''}`} onClick={() => onPick?.(p)} title={PALACE_EN[p]}>
+            <span className="fs-dir">{p === 'C' ? 'centre' : PALACE_EN[p]}{side === 'facing' ? ' · front' : side === 'sitting' ? ' · back' : ''}</span>
+            <span className="fs-top">
+              <b className="fs-m" style={col(chart.mountainStars[p])} title="mountain star 山星">{chart.mountainStars[p]}</b>
+              <b className="fs-f" style={col(chart.facingStars[p])} title="facing star 向星">{chart.facingStars[p]}</b>
+            </span>
+            <span className="fs-base" title="base star 運星">{chart.base[p]}</span>
+            {(year || month) && (
+              <span className="fs-visit">
+                {year && <span title="year star 年星">Y{year[p]}</span>}
+                {month && <span title="month star 月星">M{month[p]}</span>}
+              </span>
+            )}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+/** A plain nine-star board with 5 and 2 marked. */
+export function SimpleGrid({ board, title, marks }: { board: Board; title: string; marks?: Partial<Record<Palace, string[]>> }) {
+  return (
+    <figure className="fs-board">
+      <figcaption>{title}</figcaption>
+      <div className="fs-sgrid">
+        {ROWS.flat().map((p) => {
+          const s = board[p]
+          return (
+            <div key={p} className={`fs-scell${s === 5 ? ' five' : s === 2 ? ' two' : ''}`}>
+              <span className="fs-dir">{p === 'C' ? '' : PALACE_EN[p]}</span>
+              <b style={col(s)}>{s}</b>
+              {marks?.[p]?.map((m) => <span key={m} className="fs-tag">{m}</span>)}
+            </div>
+          )
+        })}
+      </div>
+    </figure>
+  )
+}
+
+/** The 24 mountains ring with the facing and sitting marked. South at the top, as on a luopan. */
+export function MountainRing({ facing, size = 230 }: { facing: number; size?: number }) {
+  const r = 100
+  const pt = (b: number, rad: number) => [-rad * Math.sin((b * Math.PI) / 180), rad * Math.cos((b * Math.PI) / 180)]
+  const f = norm(facing)
+  const [fx, fy] = pt(f, 92)
+  const [sx, sy] = pt(f + 180, 92)
+  return (
+    <svg className="fs-ring" viewBox="-115 -115 230 230" width={size} height={size} role="img" aria-label={`Compass of the 24 mountains, facing ${Math.round(f)} degrees`}>
+      <circle r={r} className="ring-out" />
+      <circle r={62} className="ring-in" />
+      {MOUNTAINS.map((m) => {
+        const [x1, y1] = pt(m.centre - 7.5, 62)
+        const [x2, y2] = pt(m.centre - 7.5, r)
+        const [tx, ty] = pt(m.centre, 81)
+        const [lx, ly] = pt(m.centre, 50)
+        const palaceEdge = m.index % 3 === 0
+        return (
+          <g key={m.zh}>
+            <line x1={x1} y1={y1} x2={x2} y2={y2} className={palaceEdge ? 'edge major' : 'edge'} />
+            <text x={tx} y={ty} className={`mt${m.yang ? ' yang' : ' yin'}`} textAnchor="middle" dominantBaseline="central">{m.zh}</text>
+            {m.index % 3 === 1 && (
+              <text x={lx} y={ly} className="pal" textAnchor="middle" dominantBaseline="central">{mountainLabel(m).slice(0, -1)}</text>
+            )}
+          </g>
+        )
+      })}
+      <line x1={sx} y1={sy} x2={fx} y2={fy} className="axis" />
+      <circle cx={fx} cy={fy} r={6} className="face-dot" />
+      <circle cx={sx} cy={sy} r={4} className="sit-dot" />
+    </svg>
+  )
+}
