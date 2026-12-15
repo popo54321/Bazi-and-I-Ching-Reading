@@ -1,6 +1,46 @@
-// The Fortune telling tab. For now it holds Plum Blossom I Ching.
+// The Fortune telling tab: one button per art, each with its own page.
+import { useState } from 'react'
 import PlumPage from '../iching/PlumPage'
+import LiuYaoPage from './liuyao/LiuYaoPage'
+import '../people/people.css'
+
+const ARTS = [
+  { id: 'plum', name: 'Plum Blossom 梅花易數', page: PlumPage },
+  { id: 'liuyao', name: 'Three coins 六爻', page: LiuYaoPage },
+] as const
+type ArtKey = (typeof ARTS)[number]['id']
+const KEY = 'bazi.fortune.art.v1'
+
+function saved(): ArtKey {
+  try {
+    const v = localStorage.getItem(KEY)
+    return ARTS.find((a) => a.id === v)?.id ?? 'plum'
+  } catch {
+    return 'plum'
+  }
+}
 
 export default function FortunePage() {
-  return <PlumPage />
+  const [art, setArt] = useState<ArtKey>(saved)
+  const choose = (a: ArtKey) => {
+    setArt(a)
+    try {
+      localStorage.setItem(KEY, a)
+    } catch {
+      // storage blocked: the choice holds for this visit
+    }
+  }
+  const Page = (ARTS.find((a) => a.id === art) ?? ARTS[0]).page
+  return (
+    <div className="fortune-page">
+      <div className="system-pills fortune-pills" role="tablist" aria-label="Fortune-telling arts">
+        {ARTS.map((a) => (
+          <button key={a.id} role="tab" aria-selected={a.id === art} className={`person-chip${a.id === art ? ' active' : ''}`} onClick={() => choose(a.id)}>
+            {a.name}
+          </button>
+        ))}
+      </div>
+      <Page />
+    </div>
+  )
 }

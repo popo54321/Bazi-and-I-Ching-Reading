@@ -1,0 +1,26 @@
+/* The 六爻 page. Colours come from the page theme variables. */
+.yao-chart { display: grid; gap: 4px; margin: 0.6rem 0; }
+.yao-row { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) 4.5rem 3.5rem minmax(0, 1fr); gap: 0.5rem; align-items: center; padding: 0.2rem 0.3rem; border-radius: 6px; }
+.yao-headrow { font-size: 0.75rem; color: var(--muted); }
+.yao-use { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.yao-line { display: flex; gap: 14%; height: 10px; }
+.yao-line i { flex: 1; background: var(--text); border-radius: 2px; }
+.yao-marks { display: flex; gap: 0.3rem; font-family: var(--cjk); }
+.yao-moving { color: var(--gold); }
+.yao-throws { display: grid; gap: 0.3rem; margin: 0.4rem 0; }
+.yao-throw { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+.yao-throw > span:first-child { min-width: 7rem; }
+.yao-throw .person-chip { min-width: 2.4rem; }
+.yao-tone.good { color: var(--wood); }
+.yao-tone.mixed { color: var(--earth); }
+.yao-tone.poor { color: var(--fire); }
+.yao-verdict.good { border-left: 4px solid var(--wood); }
+.yao-verdict.mixed { border-left: 4px solid var(--earth); }
+.yao-verdict.poor { border-left: 4px solid var(--fire); }
+.yao-verdict ul { padding-left: 1rem; }
+.yao-how ul { padding-left: 1.2rem; }
+@media (max-width: 560px) {
+  .yao-row { grid-template-columns: 2.6rem minmax(0, 1fr) 3.4rem 3rem; font-size: 0.9rem; }
+  .yao-row > span:last-child { grid-column: 2 / -1; }
+  .yao-row > span:last-child:empty { display: none; }
+}
