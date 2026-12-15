@@ -52,7 +52,7 @@ To do:
 
 ### 5. Compatibility: built
 
-- [x] Compare two saved people in each art (Bazi, Saju, Nine Star Ki, Zi Wei, Thai, Vedic matching, Western synastry, numerology), for a partner or a business match, with a plain-English summary. Done in the Compatibility pull request: all nine arts (feng shui's Gua match added), see HANDOVER "Compatibility 合婚".
+- [x] Compare two saved people in each art (Bazi, Saju, Nine Star Ki, Zi Wei, Thai, Vedic matching, Western synastry, numerology), for a partner or a business match, with a plain-English summary. Done in #43: all nine arts (feng shui's Gua match added), see HANDOVER "Compatibility 合婚".
 
 ### 6. Add good days to a phone calendar
 
