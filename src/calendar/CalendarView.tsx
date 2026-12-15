@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import NumberInput from '../shared/NumberInput';
 import './calendar.css';
 import {
   MAX_YEAR,
@@ -204,7 +205,7 @@ export function CalendarView() {
       <h2>Bazi calendar 萬年曆</h2>
       <div className="controls">
         <label>
-          Year <input type="number" value={s.year} min={MIN_YEAR} max={MAX_YEAR} onChange={(e) => update({ year: Number(e.target.value) })} />
+          Year <NumberInput value={s.year} min={MIN_YEAR} max={MAX_YEAR} size={6} onValue={(year) => update({ year })} />
         </label>
         <label>
           Month
@@ -215,7 +216,7 @@ export function CalendarView() {
           </select>
         </label>
         <label>
-          Time zone (UTC±hours) <input type="number" step="0.5" value={s.utcOffset} onChange={(e) => update({ utcOffset: Number(e.target.value) })} />
+          Time zone (UTC±hours) <NumberInput value={s.utcOffset} min={-12} max={14} step={0.5} size={5} onValue={(utcOffset) => update({ utcOffset })} />
         </label>
         <label>
           Hour 23:00–00:00 belongs to

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import NumberInput from '../../shared/NumberInput'
 import type { ChartResult } from '../../chart/engine/chart'
 import { activePerson, usePeople } from '../../people/people'
 import ReadingView from '../../reading/ReadingView'
@@ -167,7 +168,7 @@ function HomeForm({ home, onSave, onCancel }: { home: Home; onSave: (h: Home) =>
         </label>
         <label>
           Facing (compass degrees)
-          <input type="number" min={0} max={359.9} step={0.5} value={h.facing} onChange={(e) => setH({ ...h, facing: Number(e.target.value) })} />
+          <NumberInput min={0} max={359.9} step={0.5} size={6} value={h.facing} onValue={(facing) => setH({ ...h, facing })} />
         </label>
         <label className="wide">
           &nbsp;
@@ -176,12 +177,14 @@ function HomeForm({ home, onSave, onCancel }: { home: Home; onSave: (h: Home) =>
         <label>
           Year built or moved in
           <input
-            type="number"
+            type="text"
+            inputMode="numeric"
             placeholder="e.g. 2019"
             value={yearText}
             onChange={(e) => {
-              setYearText(e.target.value)
-              const y = Number(e.target.value)
+              const t = e.target.value.replace(/\D/g, '').slice(0, 4)
+              setYearText(t)
+              const y = Number(t)
               if (y > 1000 && y < 3000) setH({ ...h, year: y, period: periodOfYear(y) })
             }}
           />
