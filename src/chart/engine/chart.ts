@@ -1,4 +1,5 @@
-import { Solar } from 'lunar-typescript'
+import { LunarUtil, Solar } from 'lunar-typescript'
+import { analyseChart, palaces as palacesOf, type ChartAnalysis, type Palace } from '../../shared/analysis'
 import {
   BRANCH_INFO,
   ELEMENTS,
@@ -92,10 +93,15 @@ export interface ChartResult {
     startAfter: { years: number; months: number; days: number }
     pillars: LuckPillar[]
   } | null
+  /** Strength, favourable elements, pattern, stars, interactions, Ming Gua. */
+  analysis: ChartAnalysis
+  /** Conception, Breath, Life and Body palaces. */
+  palaces: Palace[]
   notes: string[]
 }
 
-const HIDDEN_WEIGHTS = [1, 0.5, 0.3] as const // guess: main, middle, residual qi
+export const naYinOf = (gz: string): string => (LunarUtil.NAYIN as Record<string, string>)[gz] ?? ''
+
 const ROLES = ['main', 'middle', 'residual'] as const
 
 function hiddenFor(branch: Branch, dm: Stem): HiddenStem[] {
@@ -166,7 +172,9 @@ export function computeChart(input: ChartInput): ChartResult {
     }
   })
 
-  const elements = scoreElements(pillars)
+  const simple = pillars.map((p) => ({ key: p.key, stem: p.stem, branch: p.branch }))
+  const analysis = analyseChart(simple, { gender: input.gender, birthYear: input.date.year, lifeStage })
+  const elements = scoreElements(pillars, analysis)
 
   let luck: ChartResult['luck'] = null
   if (input.gender === 'unspecified') {
@@ -208,28 +216,20 @@ export function computeChart(input: ChartInput): ChartResult {
     dayMaster: { stem: dm, element: STEM_INFO[dm].element, polarity: STEM_INFO[dm].polarity },
     elements,
     luck,
+    analysis,
+    palaces: palacesOf(simple, naYinOf),
     notes,
   }
 }
 
-function scoreElements(pillars: Pillar[]): ElementScore[] {
+function scoreElements(pillars: Pillar[], analysis: ChartAnalysis): ElementScore[] {
+  // Visible count: the stems and branches you can see. Weighted: the 10-point scheme in shared/analysis.
   const count = Object.fromEntries(ELEMENTS.map((e) => [e, 0])) as Record<Element, number>
-  const weighted = { ...count }
   for (const p of pillars) {
     count[p.stemElement] += 1
     count[p.branchElement] += 1
-    weighted[p.stemElement] += 1
-    p.hidden.forEach((h, i) => {
-      weighted[h.element] += HIDDEN_WEIGHTS[i]
-    })
   }
-  const total = ELEMENTS.reduce((s, e) => s + weighted[e], 0)
-  return ELEMENTS.map((e) => ({
-    element: e,
-    count: count[e],
-    weighted: Math.round(weighted[e] * 10) / 10,
-    percent: Math.round((weighted[e] / total) * 1000) / 10,
-  }))
+  return analysis.elements.map((e) => ({ element: e.key, count: count[e.key], weighted: e.points, percent: Math.round(e.percent * 10) / 10 }))
 }
 
 // Twelve life stages (长生十二宫) of the Day Master in a branch.

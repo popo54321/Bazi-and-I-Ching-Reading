@@ -1,5 +1,8 @@
+import { useMemo, useState } from 'react'
 import { BRANCH_INFO, ELEMENT_CN, STEM_INFO, TEN_GOD_EN, type TenGod } from '../shared/ganzhi'
-import { LIFE_STAGE_EN, type ChartResult, type Pillar } from './engine/chart'
+import { assessPillar, flowYears } from '../shared/flow'
+import { LIFE_STAGE_EN, lifeStage, type ChartResult, type Pillar } from './engine/chart'
+import ChartAnalysisView from './ChartAnalysisView'
 
 const PILLAR_LABEL: Record<Pillar['key'], string> = { hour: 'Hour', day: 'Day', month: 'Month', year: 'Year' }
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -17,6 +20,13 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
   const cols = [...chart.pillars].reverse()
   const dm = chart.dayMaster
   const u = chart.usedLocalTime
+  const a = chart.analysis
+  const simple = useMemo(() => chart.pillars.map((p) => ({ key: p.key, stem: p.stem, branch: p.branch })), [chart])
+  const luckAssess = useMemo(
+    () => chart.luck?.pillars.map((l) => assessPillar(l.stem, l.branch, simple, a.strength)) ?? [],
+    [chart, simple, a.strength],
+  )
+  const [picked, setPicked] = useState<number | null>(null)
 
   return (
     <>
@@ -83,17 +93,46 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
             </div>
           ))}
 
-          <div className="rowhead">Life stage</div>
+          <div className="rowhead">Day Master stage 星運</div>
           {cols.map((p) => (
             <div key={p.key} className="small">
               <span className="cn">{p.lifeStage}</span> {LIFE_STAGE_EN[p.lifeStage]}
             </div>
           ))}
+
+          <div className="rowhead">Self-sitting 自坐</div>
+          {cols.map((p) => {
+            const st = a.selfSitting.find((x) => x.pillar === p.key)?.stage ?? ''
+            return (
+              <div key={p.key} className="small">
+                <span className="cn">{st}</span> {LIFE_STAGE_EN[st]}
+              </div>
+            )
+          })}
+
+          <div className="rowhead">Stars 神煞</div>
+          {cols.map((p) => {
+            const here = a.stars.filter((s) => s.pillar === p.key)
+            const voids = a.kongWang.hits.filter((h) => h.pillar === p.key)
+            return (
+              <div key={p.key} className="small">
+                {here.map((s, i) => (
+                  <span key={i} title={`${s.en}: ${s.meaning}`} className="cn">
+                    {s.zh}{' '}
+                  </span>
+                ))}
+                {voids.length > 0 && <span className="cn void">空亡</span>}
+                {here.length === 0 && voids.length === 0 && <span className="muted">none</span>}
+              </div>
+            )
+          })}
         </div>
       </section>
 
+      <ChartAnalysisView chart={chart} />
+
       <section className="card">
-        <h2>Five-element balance</h2>
+        <h2>Five-element balance 五行</h2>
         <div className="elements">
           {chart.elements.map((e) => (
             <div key={e.element} className="el-row">
@@ -110,8 +149,8 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
           ))}
         </div>
         <p className="small muted">
-          Visible = stems and branches you can see. Percent also counts hidden stems, weighted 1 / 0.5 / 0.3 for main / middle /
-          residual qi. That weighting is a simple first guess, not a seasonal strength score.
+          Visible = stems and branches you can see. Percent uses the 10-point scheme: each stem 10 points, each branch 10 points
+          shared by its hidden stems (6/3/1, 7/3 or 10), and the month branch counted twice because it sets the season.
         </p>
       </section>
 
@@ -132,7 +171,12 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
               const next = all[i + 1]
               const now = currentYear > 0 && starts(l) <= today && (!next || today < starts(next))
               return (
-                <div key={l.index} className={`luck-col${now ? ' now' : ''}`}>
+                <div
+                  key={l.index}
+                  className={`luck-col v-${luckAssess[i]?.verdict}${now ? ' now' : ''}${picked === i ? ' selected' : ''}`}
+                  onClick={() => setPicked(picked === i ? null : i)}
+                  title="Show the ten years in this luck pillar"
+                >
                   <div className="small muted">
                     {l.startYear}–{l.endYear}
                   </div>
@@ -141,11 +185,60 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
                   <div className={`cn big el-${STEM_INFO[l.stem].element}`}>{l.stem}</div>
                   <div className={`cn big el-${BRANCH_INFO[l.branch].element}`}>{l.branch}</div>
                   <div className="small">{TEN_GOD_EN[l.branchTenGod]}</div>
+                  <div className={`verdict-tag ${luckAssess[i]?.verdict}`}>{luckAssess[i]?.verdict}</div>
+                  <div className="small muted cn">{lifeStage(chart.dayMaster.stem, l.branch)}</div>
                   {now && <div className="small now-tag">now</div>}
                 </div>
               )
             })}
           </div>
+          <p className="small muted">Tap a luck pillar to see its ten yearly pillars. Colours: green favourable, gold mixed, red challenging, judged against your useful elements and clashes with your chart.</p>
+          {(() => {
+            const idx = picked ?? chart.luck.pillars.findIndex((l) => l.startYear <= currentYear && currentYear <= l.endYear)
+            const l = chart.luck.pillars[idx]
+            if (!l) return null
+            const years = flowYears(l.startYear, l.endYear, chart.input.date.year, simple, a.strength)
+            return (
+              <>
+                <h3>
+                  Yearly pillars 流年 in <span className="cn">{l.stem + l.branch}</span> ({l.startYear}–{l.endYear})
+                </h3>
+                <table className="table small">
+                  <thead>
+                    <tr>
+                      <th>Year</th>
+                      <th>Pillar</th>
+                      <th>Ten Gods</th>
+                      <th>Outlook</th>
+                      <th>Why</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {years.map((y) => (
+                      <tr key={y.year} className={y.year === currentYear ? 'this-year' : ''}>
+                        <td>
+                          {y.year} <span className="muted">age {y.age}</span>
+                        </td>
+                        <td className="cn">
+                          <span className={`el-${y.stemElement}`}>{y.stem}</span>
+                          <span className={`el-${y.branchElement}`}>{y.branch}</span>
+                        </td>
+                        <td>
+                          {TEN_GOD_EN[y.stemTenGod]} / {TEN_GOD_EN[y.branchTenGod]}
+                        </td>
+                        <td>
+                          <span className={`verdict-tag ${y.verdict}`}>{y.verdict}</span>
+                        </td>
+                        <td>
+                          {[...y.notes, ...y.relations.filter((r) => r.type !== 'clash').map((r) => `${r.zh} ${r.detail}`)].join('; ')}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </>
+            )
+          })()}
         </section>
       )}
 

@@ -1,7 +1,9 @@
 // Standard Bazi lookup tables and derived facts.
 import type { Element, Stem, Branch, PillarInput, BaziChartInput, LuckPillarInput } from "./types";
 import { STEM_INFO, BRANCH_INFO, splitGanZhi } from "../shared/ganzhi";
-import { Solar } from "lunar-typescript";
+import { LunarUtil, Solar } from "lunar-typescript";
+import { analyseChart, palaces } from "../shared/analysis";
+import { assessPillar } from "../shared/flow";
 
 // Tables are shared with the chart generator so both use the same hidden stems.
 export const STEMS = STEM_INFO;
@@ -128,6 +130,20 @@ export function deriveChart(chart: BaziChartInput, asOf: Date) {
   );
   const thisYear = yearPillarFor(asOf);
   const luck = currentLuckPillar(chart.luckPillars, asOf);
+  const simple = (["year", "month", "day", "hour"] as const)
+    .filter((k) => chart.pillars[k])
+    .map((k) => ({ key: k, stem: chart.pillars[k]!.stem, branch: chart.pillars[k]!.branch }));
+  const birthYear = Number(chart.subject.birth.localDateTime.slice(0, 4)) || undefined;
+  const lifeStageOf = (stem: Stem, branch: Branch) => {
+    const order = BRANCH_ORDER;
+    const start: Record<Stem, Branch> = { 甲: "亥", 乙: "午", 丙: "寅", 丁: "酉", 戊: "寅", 己: "酉", 庚: "巳", 辛: "子", 壬: "申", 癸: "卯" };
+    const names = ["长生", "沐浴", "冠带", "临官", "帝旺", "衰", "病", "死", "墓", "绝", "胎", "养"];
+    const s0 = order.indexOf(start[stem]);
+    const at = order.indexOf(branch);
+    return names[STEMS[stem].polarity === "Yang" ? (at - s0 + 12) % 12 : (s0 - at + 12) % 12];
+  };
+  const analysis = analyseChart(simple, { gender: chart.subject.gender, birthYear, lifeStage: lifeStageOf });
+  const naYin = (gz: string) => (LunarUtil.NAYIN as Record<string, string>)[gz] ?? "";
   return {
     dayMaster: { stem: dm, pinyin: STEMS[dm].pinyin, element: `${STEMS[dm].polarity} ${STEMS[dm].element}` },
     pillars: {
@@ -144,5 +160,12 @@ export function deriveChart(chart: BaziChartInput, asOf: Date) {
     })),
     currentLuckPillar: luck ? { startAge: luck.startAge, startYear: luck.startYear, ...derivePillar(luck, dm) } : null,
     currentYear: { gregorianYear: baziYearFor(asOf), ...derivePillar(thisYear, dm) },
+    /** Added in v1 as an optional extra: strength, useful elements, pattern, stars, interactions. */
+    analysis,
+    palaces: palaces(simple, naYin),
+    outlook: {
+      currentLuck: luck ? assessPillar(luck.stem, luck.branch, simple, analysis.strength) : null,
+      currentYear: assessPillar(thisYear.stem, thisYear.branch, simple, analysis.strength),
+    },
   };
 }

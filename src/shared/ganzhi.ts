@@ -88,14 +88,14 @@ export const TEN_GOD_EN: Record<TenGod, string> = {
 }
 
 // Element cycles
-const GENERATES: Record<Element, Element> = {
+export const GENERATES: Record<Element, Element> = {
   Wood: 'Fire',
   Fire: 'Earth',
   Earth: 'Metal',
   Metal: 'Water',
   Water: 'Wood',
 }
-const CONTROLS: Record<Element, Element> = {
+export const CONTROLS: Record<Element, Element> = {
   Wood: 'Earth',
   Earth: 'Water',
   Water: 'Fire',
