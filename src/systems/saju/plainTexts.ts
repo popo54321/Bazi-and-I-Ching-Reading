@@ -5,9 +5,9 @@ import type { Element, Stem, TenGod } from '../../shared/ganzhi'
 
 /** The person's core image and a short trait, in everyday words. */
 export const STEM_PLAIN: Record<Stem, { image: string; trait: string; watch: string }> = {
-  甲: { image: 'a tall tree', trait: 'upright and growth-minded', watch: 'You can be stubborn, so stay open to advice and change.' },
-  乙: { image: 'climbing flowers and vines', trait: 'adaptable and quietly resilient', watch: "You may bend too far to keep the peace, so decide what you won't give up." },
-  丙: { image: 'the sun', trait: 'warm, open and generous', watch: 'You can overpromise or burn out, so pace yourself.' },
+  甲: { image: 'a tall tree', trait: 'upright and always reaching to grow', watch: 'You can be stubborn, so stay open to advice and change.' },
+  乙: { image: 'climbing flowers and vines', trait: 'adaptable and hardy', watch: "You may bend too far to keep the peace, so decide what you won't give up." },
+  丙: { image: 'the sun', trait: 'warm, open and generous', watch: 'You can promise too much or burn out, so pace yourself.' },
   丁: { image: 'a candle flame', trait: 'thoughtful and caring', watch: 'Your mood can flicker with your surroundings, so protect your energy and share your worries.' },
   戊: { image: 'a mountain', trait: 'solid and dependable', watch: "You can get set in your views, so don't let calm turn into standing still." },
   己: { image: 'rich garden soil', trait: 'nurturing and practical', watch: 'You can take on too much, so set limits before you wear yourself out.' },

@@ -55,7 +55,7 @@ export const TOPIC_OVERRIDE: Partial<Record<Topic, Partial<Record<Relation, stri
 /** How the other side treats you, now. */
 export const RELATION_NOW: Record<Relation, string> = {
   'other-generates-body': 'The situation is on your side. Help is likely to come from outside.',
-  same: 'You and the matter are on the same wavelength, so things move smoothly with help from people like you.',
+  same: 'You and the matter are alike, so things move smoothly with help from people like you.',
   'body-controls-other': 'You have the upper hand, but you will need effort and drive to get the result.',
   'body-generates-other': 'This takes more out of you than it gives back, in time, money or energy. Pace yourself.',
   'other-controls-body': 'The matter presses against you, with pressure or obstacles in the way. Go carefully.',

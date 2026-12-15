@@ -47,7 +47,7 @@ export const SYSTEMS: SystemInfo[] = [
       'Lucky colours, directions and name letters from your birth weekday',
       'Life periods (มหาทักษา) that show which planet rules each stage',
       'Choosing auspicious days and times (ฤกษ์, ยามอัฐกาล)',
-      'Fits Thai customs and temple calendar',
+      'Fits Thai customs and the temple calendar',
     ],
     limits: [
       'Traditional schools disagree on the exact star positions (สุริยยาตร against Lahiri)',
@@ -67,7 +67,7 @@ export const SYSTEMS: SystemInfo[] = [
       'Psychology, motivation and relationships',
       'Exact planet positions to the minute, including outer planets',
       'Timing through transits and the planets moving over your chart',
-      'Huge amount of modern writing in English',
+      'Far more modern writing in English than any other art here',
     ],
     limits: [
       'Tropical signs have drifted about 24° from the actual constellations',
@@ -84,7 +84,7 @@ export const SYSTEMS: SystemInfo[] = [
     origin: 'Japan, from Chinese roots. Based on the Lo Shu magic square and the nine stars of Chinese Flying Star feng shui; Sonoda Shinjirō shaped it into Kyūsei Kigaku in the 1920s. Widely used in Japan for moving house, travel directions and timing.',
     how: 'Your birth year and month each give one of nine stars, linked to the eight trigrams and the five elements. Every year, month and day the stars move round the nine squares, which shows lucky and unlucky directions and times.',
     goodAt: [
-      'Quick, clear character types from just your birth date',
+      'Quick, clear character types from your birth date alone',
       'Which directions to move or travel in this year and month',
       'Relationship compatibility between stars',
       'The Japanese calendar of lucky days (六曜, such as 大安)',

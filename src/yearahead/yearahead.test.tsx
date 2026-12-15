@@ -84,6 +84,6 @@ describe('Year ahead', () => {
     const html = renderToString(<YearAheadPage />)
     expect(html).toContain('Month by month')
     expect(html).toContain('Best months')
-    expect(html).toContain('Key dates')
+    expect(html).toContain('Dates to note')
   })
 })

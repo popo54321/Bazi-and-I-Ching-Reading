@@ -153,7 +153,7 @@ export function baziReading(chart: ChartResult, today = new Date()): Reading {
     paragraphs: [
       ...careerLines,
       `Industries that carry your useful elements: ${workEls.map((e) => `${e}: ${ELEMENT_LIFE[e].work}`).join('. ')}.`,
-      `Money is ${dm.element} controlling ${CONTROLS[dm.element]}. ${wealthUseful ? 'Wealth is a useful element for you, so chasing money and responsibility tends to go well.' : 'Wealth is not your useful element, so build skills and support first and let money follow rather than over-reaching.'}`,
+      `Money is ${dm.element} controlling ${CONTROLS[dm.element]}. ${wealthUseful ? 'Wealth is a useful element for you, so chasing money and responsibility tends to go well.' : 'Wealth is not your useful element, so build skills and support first and let money follow; do not over-reach.'}`,
     ].filter(Boolean),
     plainTitle: 'Work and money',
     plain: [
@@ -185,7 +185,7 @@ export function baziReading(chart: ChartResult, today = new Date()): Reading {
     plainTitle: 'Love and partners',
     plain: [
       spousePct === 0
-        ? 'Love often arrives through timing rather than everyday life, so stay open in the years that bring it.'
+        ? 'Love often comes with the right timing, so stay open in the years that bring it.'
         : spousePct >= 20
           ? 'Partners play a big part in your life, and you may meet several strong matches.'
           : 'Your chart suits a steady, settled partnership.',
@@ -303,7 +303,7 @@ export function baziReading(chart: ChartResult, today = new Date()): Reading {
           ? 'Lean on the easy parts when the rough ones flare up.'
           : tensionAreas.length
             ? 'Friction is not bad luck. It is where things move and grow.'
-            : 'Use that teamwork between parts of your life to your advantage.',
+            : 'Make the most of the parts of your life that work well together.',
       ],
     })
 
@@ -389,7 +389,7 @@ export function baziReading(chart: ChartResult, today = new Date()): Reading {
       id: 'palaces',
       title: 'Hidden palaces',
       native: '胎元 · 命宮',
-      paragraphs: ['These secondary pillars add depth to the main chart.'],
+      paragraphs: ['These secondary pillars add detail to the main chart.'],
       bullets: chart.palaces.map((p) => `${p.en} ${p.zh} ${p.pillar} (${p.naYin}): ${p.meaning}`),
       plainTitle: 'Deeper layers',
       plain: (() => {
@@ -397,7 +397,7 @@ export function baziReading(chart: ChartResult, today = new Date()): Reading {
         const good = chart.palaces.filter((p) => s.favourable.includes(elOf(p))).map((p) => PALACE_PLAIN[p.zh] ?? p.meaning.toLowerCase())
         const care = chart.palaces.filter((p) => s.unfavourable.includes(elOf(p))).map((p) => PALACE_PLAIN[p.zh] ?? p.meaning.toLowerCase())
         return [
-          `A few extra layers add depth to the main reading, such as ${plainList(chart.palaces.slice(0, 2).map((p) => PALACE_PLAIN[p.zh] ?? p.en.toLowerCase()))}.`,
+          `A few extra layers add detail to the main reading, such as ${plainList(chart.palaces.slice(0, 2).map((p) => PALACE_PLAIN[p.zh] ?? p.en.toLowerCase()))}.`,
           ...(good.length ? [`Sources of strength: ${plainList(good)}.`] : []),
           ...(care.length ? [`Treat gently: ${plainList(care)}.`] : []),
         ]

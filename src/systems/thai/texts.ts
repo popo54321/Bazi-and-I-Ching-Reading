@@ -57,7 +57,7 @@ export const PLANET_TEXT: Record<Body, { rules: string; gift: string; risk: stri
 
 export const SIGN_TEXT: { element: string; quality: string; lagna: string }[] = [
   { element: 'fire', quality: 'moving (จร)', lagna: 'Fast, brave and direct. You like to lead and to act first, and you lose patience with delay. Your life improves when you finish what you start.' },
-  { element: 'earth', quality: 'fixed (สถิร)', lagna: 'Steady, patient and fond of comfort and good things. You build slowly and keep what you build. Stubbornness is the price of your reliability.' },
+  { element: 'earth', quality: 'fixed (สถิร)', lagna: 'Steady, patient and fond of comfort and good things. You build slowly and keep what you build. You are reliable, and the cost is some stubbornness.' },
   { element: 'air', quality: 'two-sided (ทวิภาวะ)', lagna: 'Quick, curious and talkative, with many interests and many friends. You learn fast and adapt easily, but can scatter your energy.' },
   { element: 'water', quality: 'moving (จร)', lagna: 'Caring, sensitive and attached to home and family. You remember everything and protect your own. Moods can rise and fall like the tide.' },
   { element: 'fire', quality: 'fixed (สถิร)', lagna: 'Proud, warm and dignified, born to be seen. You are generous to those who respect you. Learn to take advice without feeling smaller.' },

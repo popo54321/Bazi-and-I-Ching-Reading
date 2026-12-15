@@ -156,7 +156,7 @@ function interplay(c: NumerologyChart): string[] {
     const times = (k: number) => (k === 2 ? 'twice' : `${k} times`)
     if (repeated.length)
       out.push(
-        `Repeated numbers are amplified. Among your Life Path, Expression, Soul Urge, Personality and Birthday, ${list(repeated.map((n) => `${n} appears ${times(counts.get(n)!)}`))}. ${repeated.length > 1 ? `These themes (${list(repeated.map((n) => THEME[n]))}) are` : `This theme (${THEME[repeated[0]]}) is`} loud in your life, and both the strengths and the shadows show strongly.`,
+        `Repeated numbers count for more. Among your Life Path, Expression, Soul Urge, Personality and Birthday, ${list(repeated.map((n) => `${n} appears ${times(counts.get(n)!)}`))}. ${repeated.length > 1 ? `These themes (${list(repeated.map((n) => THEME[n]))}) are` : `This theme (${THEME[repeated[0]]}) is`} loud in your life, and both the strengths and the shadows show strongly.`,
       )
     const families = new Set(core.map((n) => FAMILY[n].join('-')))
     if (families.size === 1) out.push(`All your core numbers sit in the ${[...families][0]} family: a very focused, single-minded chart.`)
@@ -171,7 +171,7 @@ function interplay(c: NumerologyChart): string[] {
     ['Personality', f?.personality],
     ['Birthday', c.date.birthday],
   ].filter(([, r]) => (r as Reduced | undefined)?.master) as [string, Reduced][]
-  if (masters.length) out.push(`Master number${masters.length > 1 ? 's' : ''} ${list(masters.map(([w, r]) => `${r.value} (${w})`))}: a higher octave with higher demands. Master numbers often feel like their base number (${list(masters.map(([, r]) => `${r.value} as ${single(r.value)}`))}) until you grow into them, usually in your thirties or later.`)
+  if (masters.length) out.push(`Master number${masters.length > 1 ? 's' : ''} ${list(masters.map(([w, r]) => `${r.value} (${w})`))}${masters.length > 1 ? ': each is' : ' is'} a higher octave of its base number and asks more of you. Master numbers often feel like their base number (${list(masters.map(([, r]) => `${r.value} as ${single(r.value)}`))}) until you grow into them, usually in your thirties or later.`)
   return out
 }
 
@@ -203,7 +203,7 @@ export function numerologyReading(c: NumerologyChart): Reading {
       `Numerology turns your birth date and the letters of your birth name into numbers from 1 to 9, plus the master numbers 11, 22 and 33, which are kept unreduced. Each number is a theme rather than a fixed fate. This chart uses the Pythagorean system (A=1 … I=9, J=1 … and so on), the method most numerologists use today, with the calculation rules taught by Hans Decoz.`,
       f
         ? `The name used is your full name at birth, ${f.parts.map((p) => cap(p.part.toLowerCase())).join(' ')}. Numerologists use the birth name because it is the "original blueprint"; a name you use now changes the surface, not the core.`
-        : `No full birth name is entered yet, so only the date-based numbers are shown. Add your full name at birth above to see your Expression, Soul Urge, Personality and much more.`,
+        : `No full birth name is entered yet, so only the date-based numbers are shown. Add your full name at birth above to see your Expression, Soul Urge, Personality and more.`,
     ],
     bullets: coreBullets,
     tone: 'favourable',

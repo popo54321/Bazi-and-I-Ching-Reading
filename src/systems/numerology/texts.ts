@@ -31,7 +31,7 @@ export const NUMBER: Record<number, NumberText> = {
     name: 'The Pioneer',
     keywords: 'independence, initiative, will, originality',
     core: 'One is the first step: the drive to stand alone, start things and make your own mark. It thinks for itself, dislikes being told what to do and is happiest when it is out in front.',
-    path: 'Your road is to become truly independent: to trust your own judgement, start what others only talk about and lead by example. Early life often pushes you to stand on your own feet, and the lesson is to do so without becoming hard or lonely.',
+    path: 'Your road is to become independent: to trust your own judgement, start what others only talk about and lead by example. Early life often pushes you to stand on your own feet, and the lesson is to do so without becoming hard or lonely.',
     talent: 'You are built to originate. You see the first move before others do, work best with authority over your own patch, and bring courage and decisiveness to any team.',
     heart: 'Deep down you want to be your own person, to be first and to be respected for what you achieve alone. Being controlled or overlooked frustrates you more than almost anything.',
     outer: 'People see you as confident, capable and direct, someone who knows what they want. You can seem more self-contained, or more forceful, than you feel.',
@@ -55,11 +55,11 @@ export const NUMBER: Record<number, NumberText> = {
     gift: 'A gift for tact and for sensing what people need before they say it.',
     strengths: ['diplomacy', 'patience', 'intuition about people', 'care with detail'],
     shadows: ['over-sensitivity', 'indecision', 'putting others first until you resent it', 'avoiding conflict that needs facing'],
-    work: 'Suits mediation, counselling, human resources, teaching, design, music, administration and any partnership role. You shine as the trusted second who makes the leader effective.',
+    work: 'Suits mediation, counselling, human resources, teaching, design, music, administration and any partnership role. You do well as the trusted second who makes the leader effective.',
     money: 'Steady rather than spectacular; you do well saving and sharing. Avoid lending or signing for others out of kindness when your instinct says no.',
     love: 'Love is central to your life. You are devoted and affectionate; the work is to say what you want rather than hoping it will be guessed.',
     wellbeing: 'You absorb other people’s moods, so stress can settle in the stomach and nerves. Quiet time, music and calm surroundings restore you.',
-    advice: 'Your gentleness is a strength, not a weakness. Speak up early, before small hurts pile up.',
+    advice: 'Your gentleness is a strength. Speak up early, before small hurts pile up.',
   },
   3: {
     name: 'The Communicator',
@@ -133,7 +133,7 @@ export const NUMBER: Record<number, NumberText> = {
     name: 'The Seeker',
     keywords: 'analysis, wisdom, solitude, faith',
     core: 'Seven is the number of the mind and the spirit. It questions, studies and looks beneath the surface, needs time alone, and trusts what it has tested for itself.',
-    path: 'Your road is to seek the truth: through study, reflection, research or spiritual practice. The lesson is to trust life and other people enough to open up, so that your wisdom is shared rather than hidden.',
+    path: 'Your road is to seek the truth: through study, reflection, research or spiritual practice. The lesson is to trust life and other people enough to open up, so that you share your wisdom instead of hiding it.',
     talent: 'You are an analyst and specialist with a deep, original mind. You see what others miss and do your best work given time, quiet and a subject worth mastering.',
     heart: 'Deep down you want understanding: time alone to think, and answers to the big questions. Shallow company and noise wear you out.',
     outer: 'People see you as reserved, intelligent and a little mysterious. You may seem aloof when you are simply thinking.',
@@ -194,7 +194,7 @@ export const NUMBER: Record<number, NumberText> = {
     work: 'Suits teaching, counselling, ministry, the arts, invention, design and any role that inspires others. Work with meaning matters more than position.',
     money: 'Practical matters may bore you; a steady partner or plain system keeps money in order.',
     love: 'Deeply romantic and intuitive, you need a calm, understanding partner who respects your sensitivity.',
-    wellbeing: 'Your nervous system is finely tuned. Regular sleep, meditation and calm surroundings are essential, not optional.',
+    wellbeing: 'Your nervous system is finely tuned. You need regular sleep, meditation and calm surroundings.',
     advice: 'Ground your visions in daily practice. Small steady steps let the inspiration land.',
   },
   22: {
@@ -314,7 +314,7 @@ export const PERSONAL_YEAR: Record<number, YearText> = {
 }
 
 export const MASTER_YEAR: Record<number, string> = {
-  11: 'Because the year adds up to 11 before reducing, it carries the master vibration 11/2: intuition is sharper, nerves are more sensitive and inspiration can strike. Spiritual growth, creative insight and meaningful meetings stand out. Keep calm routines to steady the energy.',
+  11: 'Because the year adds up to 11 before reducing, it carries the master vibration 11/2: intuition is sharper, nerves are more sensitive and inspiration can strike. Spiritual growth, creative ideas and important meetings stand out. Keep calm routines to steady yourself.',
   22: 'Because the year adds up to 22 before reducing, it carries the master vibration 22/4: a chance to build something bigger than usual and to lay foundations of real scale, with matching pressure. Plan carefully and think long term.',
   33: 'Because the year passes through 33, it carries the master vibration 33/6: service, healing and teaching are emphasised.',
 }
@@ -349,7 +349,7 @@ export const PINNACLE_TEXT: Record<number, string> = {
   2: 'a period of partnership and patience: progress comes through co-operation, relationships and attention to detail',
   3: 'a period of self-expression: creativity, social life and communication open doors, as long as you do not scatter yourself',
   4: 'a period of hard work and building: steady effort lays foundations in work, money and home',
-  5: 'a period of change and freedom: travel, new experiences and turning points; adaptability is the key',
+  5: 'a period of change and freedom: travel, new experiences and turning points; adaptability matters most',
   6: 'a period of home and responsibility: family, marriage, caring duties and community take centre stage',
   7: 'a period of study and inner growth: specialised learning, reflection and spiritual questions come first',
   8: 'a period of achievement and power: career, money and authority grow, with matching responsibility',

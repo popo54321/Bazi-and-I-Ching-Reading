@@ -336,7 +336,7 @@ export function sajuReading(c: SajuChart, today: Date = new Date()): Reading {
         `Your 일간 is at the ${stageKo(s.stage)} stage this year: ${STAGE_TEXT[s.stage]}. By 12신살 the year is your ${s.byYear} (${SHINSAL12_TEXT[s.byYear]}).`,
         s.relations.length ? `With your chart: ${s.relations.join('; ')}.` : 'It forms no strong combination or clash with your pillars.',
         `${STEM_INFO[s.stem].element === y.yongsin || BRANCH_INFO[s.branch].element === y.yongsin ? `It brings your 용신 ${elKo(y.yongsin)}, a real plus.` : STEM_INFO[s.stem].element === y.gisin || BRANCH_INFO[s.branch].element === y.gisin ? `It brings your 기신 ${elKo(y.gisin)}, so pace yourself.` : 'It is neither your 용신 nor your 기신.'} Overall: ${VERDICT_KO[s.verdict]}.`,
-        ...(s.samjae ? [`It is your ${s.samjae} (三災, the three-year misfortune cycle). Treat it as a reason to be careful with risk, contracts and travel, not as a reason to fear.`] : []),
+        ...(s.samjae ? [`It is your ${s.samjae} (三災, the three-year misfortune cycle). Be careful with risk, contracts and travel that year, but it is nothing to fear.`] : []),
       ],
       plainTitle: `${label} for you (${s.year})`,
       plain: [
@@ -390,7 +390,7 @@ export function sajuReading(c: SajuChart, today: Date = new Date()): Reading {
 
   const cur = c.daeun.pillars.find((p) => p.startYear <= yNow && yNow <= p.endYear)
   const headline = `${gzKo(dm, day.branch)} 일주, ${c.strength.ko}; 용신 ${elKo(y.yongsin)}${cur ? `; now in ${gzKo(cur.stem, cur.branch)} 대운` : ''}; ${years[0].year} ${VERDICT_KO[years[0].verdict]}`
-  const plainHeadline = `You're like ${sp.image}: ${sp.trait}, with ${strong ? 'a strong core' : weak ? 'a gentle core that thrives with support' : 'a well-balanced core'}, and you shine most with ${ELEMENT_PLAIN[y.yongsin].gist}.`
+  const plainHeadline = `You're like ${sp.image}: ${sp.trait}, with ${strong ? 'a strong core' : weak ? 'a gentle core that does best with support' : 'a well-balanced core'}, and you shine most with ${ELEMENT_PLAIN[y.yongsin].gist}.`
   return { system: 'saju', headline, plainHeadline, sections }
 }
 
@@ -411,7 +411,7 @@ function relationsPlain(rels: SajuChart['relations']): string[] {
         ? `Most of the friction in your life runs through ${AREA_PLAIN[hub]}. It rubs against ${list(others.map((k) => AREA_PLAIN[k]))}.`
         : `There is some friction between ${list([hub, ...others].map((k) => AREA_PLAIN[k]))}.`,
     )
-    if (effects.length) out.push(`In practice that can mean ${list(effects)}. Give these things time and space rather than forcing them.`)
+    if (effects.length) out.push(`In practice that can mean ${list(effects)}. Give these things time and space; forcing them rarely helps.`)
   }
   const warm = rels.filter((r) => r.tone !== 'tension')
   if (warm.length) {

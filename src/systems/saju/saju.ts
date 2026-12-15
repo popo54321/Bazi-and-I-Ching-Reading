@@ -352,7 +352,7 @@ function yongsinOf(pillars: SimplePillar[], base: ChartResult): Yongsin {
   const reasoning: string[] = []
   if (method === '조후') reasoning.push(`Born in ${season}, climate comes first: Korean practice puts 조후 (調候, balancing heat and cold) ahead of 억부 when the season is extreme. So the 용신 is ${johuEl}.`)
   else reasoning.push(`Born in ${season}, the climate is mild, so 억부 decides the 용신 (${eokbu}); 조후 is kept as a check.`)
-  if (eokbu === johuEl) reasoning.push(`Both methods point to ${eokbu}, which makes it a very reliable 용신.`)
+  if (eokbu === johuEl) reasoning.push(`Both methods point to ${eokbu}, so it is a safe choice of 용신.`)
   else if (johu.some((x) => STEM_INFO[x].element === eokbu)) reasoning.push(`The 조후 list also contains ${eokbu}, so the two methods agree in substance.`)
   else reasoning.push(`The two methods differ (억부 ${eokbu}, 조후 ${johuEl}); a reader weighs which need is more urgent. This app follows the rule above.`)
   reasoning.push(`From the 용신 follow the other four: 희신 (喜神, helper) is the element that feeds it, 기신 (忌神, the harmful one) is the element that attacks it, 구신 (仇神, enemy) feeds the 기신, and 한신 (閑神, idle) is what is left.`)

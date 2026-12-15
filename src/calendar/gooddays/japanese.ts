@@ -113,7 +113,7 @@ export function japaneseDay(ctx: DayCtx): ArtDay {
 
   // Special almanac days.
   const m = info.marks
-  if (m.includes('天赦日')) t.good(4, '天赦日 Heaven’s pardon day: the best day of the year, when heaven forgives everything; ideal for any start.')
+  if (m.includes('天赦日')) t.good(4, '天赦日 Heaven’s pardon day: the luckiest day in the Japanese calendar, when heaven forgives everything; good for any start.')
   if (m.includes('一粒万倍日')) {
     if (ctx.purpose.id === 'loan') t.bad(3, '一粒万倍日 One grain, ten-thousandfold: a debt taken on today multiplies too, so borrowing is avoided.')
     else if (STARTS.has(pid)) t.good(MONEY.has(pid) ? 3 : 2, '一粒万倍日 One grain, ten-thousandfold: what starts today multiplies (also true of debts, so do not borrow).')

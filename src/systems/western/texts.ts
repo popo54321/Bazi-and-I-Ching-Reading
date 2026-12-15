@@ -57,7 +57,7 @@ export const ASPECT_TEXT: Record<string, string> = {
 }
 
 export const ELEMENT_TEXT: Record<string, { high: string; low: string }> = {
-  Fire: { high: 'Lots of Fire: enthusiasm, courage and the urge to act and inspire.', low: 'Little Fire: build confidence and spontaneity on purpose; others may supply the spark.' },
+  Fire: { high: 'Lots of Fire: enthusiasm, courage and the urge to act and inspire.', low: 'Little Fire: you may need to build confidence and spontaneity on purpose, or let others supply the spark.' },
   Earth: { high: 'Lots of Earth: practical, grounded and focused on real results.', low: 'Little Earth: routines, budgets and the body need deliberate attention.' },
   Air: { high: 'Lots of Air: ideas, conversation and connecting people.', low: 'Little Air: step back to see the bigger picture and put feelings into words.' },
   Water: { high: 'Lots of Water: deep feeling, intuition and empathy.', low: 'Little Water: emotions may be hard to read; make time to feel rather than fix.' },
@@ -72,6 +72,6 @@ export const MODALITY_TEXT: Record<string, string> = {
 export const DIGNITY_TEXT: Record<string, string> = {
   domicile: 'at home in this sign, so it works strongly and naturally',
   exaltation: 'exalted here, at its most admired and effective',
-  detriment: 'in detriment here, so it works in an unusual way and must be handled consciously',
+  detriment: 'in detriment here, so it works in an unusual way and needs conscious handling',
   fall: 'in fall here, so its themes take extra effort and bring hard-won wisdom',
 }
