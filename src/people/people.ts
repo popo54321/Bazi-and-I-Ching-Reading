@@ -9,6 +9,8 @@ export interface Person {
   form: FormState
   /** When it was last changed, ISO time. */
   updated: string
+  /** Locked people cannot be edited or removed until unlocked. */
+  locked?: boolean
 }
 
 export interface PeopleState {
@@ -103,6 +105,7 @@ export function personLabel(p: Person, i?: number): string {
 
 export function updatePerson(id: string, form: FormState): void {
   const s = load()
+  if (s.people.find((p) => p.id === id)?.locked) return
   save({ ...s, people: s.people.map((p) => (p.id === id ? { ...p, form, updated: now() } : p)) })
 }
 
@@ -113,8 +116,14 @@ export function addPerson(form: FormState = { ...DEFAULT_FORM, name: '' }): stri
   return p.id
 }
 
+export function setLocked(id: string, locked: boolean): void {
+  const s = load()
+  save({ ...s, people: s.people.map((p) => (p.id === id ? { ...p, locked } : p)) })
+}
+
 export function removePerson(id: string): void {
   const s = load()
+  if (s.people.find((p) => p.id === id)?.locked) return
   const people = s.people.filter((p) => p.id !== id)
   if (!people.length) people.push({ id: newId(), form: DEFAULT_FORM, updated: now() })
   save({
@@ -146,7 +155,7 @@ export function importPeople(text: string, mode: 'merge' | 'replace' = 'merge'):
   if (!data || data.kind !== FILE_KIND || !Array.isArray(data.people)) throw new Error('This is not a people file from this app.')
   const incoming: Person[] = data.people
     .filter((p: Person) => p && p.form && typeof p.form.date === 'string')
-    .map((p: Person) => ({ id: typeof p.id === 'string' ? p.id : newId(), form: normaliseForm(p.form), updated: p.updated ?? now() }))
+    .map((p: Person) => ({ id: typeof p.id === 'string' ? p.id : newId(), form: normaliseForm(p.form), updated: p.updated ?? now(), ...(p.locked ? { locked: true } : {}) }))
   if (!incoming.length) throw new Error('The file has no people in it.')
   const s = load()
   if (mode === 'replace') {
@@ -154,7 +163,8 @@ export function importPeople(text: string, mode: 'merge' | 'replace' = 'merge'):
     return incoming.length
   }
   const byId = new Map(s.people.map((p) => [p.id, p]))
-  for (const p of incoming) byId.set(p.id, p)
+  // A locked person in this browser is never overwritten by a file.
+  for (const p of incoming) if (!byId.get(p.id)?.locked) byId.set(p.id, p)
   save({ ...s, people: [...byId.values()], meId: s.meId ?? (incoming.some((p) => p.id === data.meId) ? data.meId : null) })
   return incoming.length
 }

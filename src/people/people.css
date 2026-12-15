@@ -20,3 +20,10 @@
 .system-card ul { margin: 0; padding-left: 1.1rem; }
 .system-card p { margin: 0.35rem 0; }
 .system-card.soon { opacity: 0.75; }
+
+/* Locked people: read-only birth details. */
+.lock-tag { margin-left: 0.35rem; font-size: 0.8em; }
+.lock-btn.on { background: var(--accent); color: #fbf3e4; }
+.lock-note { margin: 0; border-left: 4px solid var(--accent); }
+.lock-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.chart-form.locked input, .chart-form.locked select { opacity: 0.85; cursor: not-allowed; }

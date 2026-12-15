@@ -89,6 +89,8 @@ td, th { padding: 0.25rem 0.7rem; border-bottom: 1px solid var(--border); text-a
 .group-page > *, .reading > *, .export-page > *, .profile-page > * { min-width: 0; }
 img, video, canvas { max-width: 100%; height: auto; }
 body { overflow-wrap: break-word; }
+/* A fieldset is as wide as its content by default, which pushed the birth form off phones. */
+fieldset { min-width: 0; }
 @media (max-width: 700px) {
   .card table, .art-section table, .reading table, .cal-theme table {
     display: block; max-width: 100%; overflow-x: auto;

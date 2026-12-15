@@ -3,7 +3,7 @@ import ChartForm from '../chart/ChartForm'
 import type { FormState } from '../chart/formState'
 import { useZiHourRule } from '../shared/settings'
 import { BRANCH_INFO, STEM_INFO } from '../shared/ganzhi'
-import { activePerson, addPerson, downloadPeople, importPeople, personLabel, removePerson, setActive, setMe, updatePerson, usePeople } from './people'
+import { activePerson, addPerson, downloadPeople, importPeople, personLabel, removePerson, setActive, setLocked, setMe, updatePerson, usePeople } from './people'
 import { chartFor, timeNotes } from './personChart'
 import '../chart/chart.css'
 import './people.css'
@@ -13,7 +13,9 @@ export default function ProfilePage({ onRead }: { onRead: () => void }) {
   const person = activePerson(s)
   const [zi, setZi] = useZiHourRule()
   const form = useMemo(() => ({ ...person.form, ziHourRule: zi }), [person.form, zi])
+  const locked = !!person.locked
   const onChange = (f: FormState) => {
+    if (locked) return
     if (f.ziHourRule !== zi) setZi(f.ziHourRule)
     updatePerson(person.id, f)
   }
@@ -41,6 +43,7 @@ export default function ProfilePage({ onRead }: { onRead: () => void }) {
             <button key={p.id} className={`person-chip${p.id === person.id ? ' active' : ''}`} onClick={() => setActive(p.id)}>
               {personLabel(p, i)}
               {p.id === s.meId && <span className="me-tag">me</span>}
+              {p.locked && <span className="lock-tag" title="Locked">🔒</span>}
             </button>
           ))}
           <button className="person-chip add" onClick={() => addPerson()}>
@@ -51,7 +54,10 @@ export default function ProfilePage({ onRead }: { onRead: () => void }) {
           <button className="btn secondary" onClick={downloadPeople}>Download all</button>
           <button className="btn secondary" onClick={() => fileRef.current?.click()}>Load from file</button>
           <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={(e) => { onFile(e.target.files?.[0], 'merge'); e.target.value = '' }} />
-          {s.people.length > 1 && (
+          <button className={`btn secondary lock-btn${locked ? ' on' : ''}`} aria-pressed={locked} onClick={() => setLocked(person.id, !locked)}>
+            {locked ? `🔓 Unlock ${personLabel(person)}` : `🔒 Lock ${personLabel(person)}`}
+          </button>
+          {s.people.length > 1 && !locked && (
             <button className="btn secondary" onClick={() => confirm(`Remove ${personLabel(person)} from this browser?`) && removePerson(person.id)}>
               Remove {personLabel(person)}
             </button>
@@ -63,7 +69,12 @@ export default function ProfilePage({ onRead }: { onRead: () => void }) {
         {msg && <p className="small time-note">{msg}</p>}
       </section>
 
-      <ChartForm value={form} onChange={onChange} timeNotes={notes} />
+      {locked && (
+        <p className="card small lock-note">
+          {personLabel(person)} is locked, so these birth details cannot be changed or removed by accident. Tap Unlock above to edit them.
+        </p>
+      )}
+      <ChartForm value={form} onChange={onChange} timeNotes={notes} locked={locked} />
 
       {result.error && <div className="card error">{result.error}</div>}
       {c && (
