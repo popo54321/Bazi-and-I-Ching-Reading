@@ -205,7 +205,10 @@ export default function GoodDaysView() {
   }
   const [purposeId, setPurposeId] = useState('contract')
   const [from, setFrom] = useState(today)
-  const [days, setDays] = useState(30)
+  // Kept as typed text, so the box can be emptied and retyped (a number state turned an empty box into 0).
+  const [daysText, setDaysText] = useState('30')
+  const days = Number(daysText) || 0
+  const [sortBy, setSortBy] = useState<'score' | 'date'>('score')
   const [useChart, setUseChart] = useState(true)
   const [when, setWhen] = useState<'all' | 'weekdays' | 'weekends'>('all')
   const [daytime, setDaytime] = useState(true)
@@ -235,7 +238,9 @@ export default function GoodDaysView() {
   }, [art, purpose, from, span, person, when, daytime, place])
 
   const ranked = rankDays(results)
-  const shown = showAll ? results : ranked.slice(0, 10)
+  const byDate = (list: DayResult[]) => [...list].sort((a, b) => a.iso.localeCompare(b.iso))
+  const everyDay = sortBy === 'score' ? [...results].sort((a, b) => b.score - a.score || a.iso.localeCompare(b.iso)) : results
+  const shown = showAll ? everyDay : sortBy === 'score' ? ranked.slice(0, 10) : byDate(ranked.slice(0, 10))
   const noZiwei = !!person && !person.ziwei
 
   return (
@@ -290,7 +295,15 @@ export default function GoodDaysView() {
           From <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
         </label>
         <label>
-          Days to search <input type="number" min={1} max={max} value={days} onChange={(e) => setDays(Number(e.target.value))} />
+          Days to search <input
+            type="text"
+            inputMode="numeric"
+            pattern="[0-9]*"
+            size={5}
+            value={daysText}
+            onChange={(e) => setDaysText(e.target.value.replace(/\D/g, '').slice(0, 4))}
+            onBlur={() => setDaysText(String(span))}
+          />
         </label>
         <label>
           Which days
@@ -298,6 +311,13 @@ export default function GoodDaysView() {
             <option value="all">Any day</option>
             <option value="weekdays">Weekdays only</option>
             <option value="weekends">Weekends only</option>
+          </select>
+        </label>
+        <label>
+          Sort by
+          <select value={sortBy} onChange={(e) => setSortBy(e.target.value as typeof sortBy)}>
+            <option value="score">Best score first, then date</option>
+            <option value="date">Date</option>
           </select>
         </label>
         <label>
@@ -326,7 +346,7 @@ export default function GoodDaysView() {
       <p>
         {ranked.length} good or fair days found in {results.length} searched.{' '}
         <button className="link-btn" onClick={() => setShowAll(!showAll)}>
-          {showAll ? 'Show the best 10' : 'Show every day in order'}
+          {showAll ? 'Show the best 10' : sortBy === 'score' ? 'Show every day, best first' : 'Show every day in date order'}
         </button>
       </p>
       <div className="good-list">

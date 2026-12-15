@@ -103,6 +103,15 @@ export function loadGroupChoice(store: Pick<Storage, 'getItem'> | undefined = gl
   return { group: null, focus: null }
 }
 
+/** Saves a group to open next time the Readings tab opens (used by the atlas map). */
+export function saveGroupChoice(group: GroupId | null, store: Pick<Storage, 'setItem'> | undefined = globalThis.localStorage): void {
+  try {
+    store?.setItem(KEY, group ?? 'all')
+  } catch {
+    /* storage blocked */
+  }
+}
+
 export function useGroupChoice(): [GroupChoice, (g: GroupId | null, focus?: SystemId | null) => void, () => void] {
   const [c, set] = useState<GroupChoice>(() => loadGroupChoice())
   useEffect(() => {
