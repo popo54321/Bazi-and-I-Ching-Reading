@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-export type SystemId = 'bazi' | 'thai' | 'western' | 'ninestar' | 'ziwei'
+export type SystemId = 'bazi' | 'thai' | 'western' | 'ninestar' | 'saju' | 'numerology' | 'flyingstars' | 'ziwei'
 
 export interface SystemInfo {
   id: SystemId
@@ -95,6 +95,66 @@ export const SYSTEMS: SystemInfo[] = [
       'The six-day 六曜 cycle is popular custom rather than deep theory',
     ],
     needs: 'Date of birth. Time and place are not needed.',
+  },
+  {
+    id: 'saju',
+    name: 'Korean Saju',
+    native: '사주팔자 · 四柱八字',
+    ready: true,
+    origin: 'Korea, from Chinese Ziping astrology. It was taught in the Joseon dynasty\'s 음양과 (yin-yang exam), whose 명과학 (fate science) section trained court fortune-tellers. Today it is the most consulted fortune system in Korea, from 철학관 (saju parlours) to phone apps, and is checked before weddings, house moves and the new year.',
+    how: 'The same four pillars as Bazi, read the Korean way: each character becomes one of the ten 십성 against your day stem, with hidden stems weighed by days (월률분야), twelve life stages, the twelve 신살 stars, and a 용신 (useful element) found by balancing strength (억부) and climate (조후).',
+    goodAt: [
+      'A detailed, practical reading of character, work, money and marriage (배우자궁)',
+      'Timing: ten-year 대운, each year\'s 세운 and the 삼재 years Koreans still watch',
+      'The Korean almanac: lunar dates, 손 없는 날 for moving house, and Korean holidays',
+      'Lucky elements, colours and directions from your 용신',
+    ],
+    limits: [
+      'Shares Bazi\'s dependence on an accurate birth time',
+      'Schools differ on some 신살 and on 용신 method; this follows the mainstream 자평 school',
+      'Korean apps mix 만 나이 and 세는나이 when giving ages, which can confuse',
+    ],
+    needs: 'Date and time of birth, birth place (true solar time is the Korean practice), and gender for the 대운.',
+  },
+  {
+    id: 'numerology',
+    name: 'Numerology',
+    native: 'Pythagorean · Chaldean · เลขศาสตร์',
+    ready: true,
+    origin: 'Greece and Babylon. The idea that numbers carry meaning goes back to Pythagoras (6th century BC); the letter values used today were set out in the early 20th century by L. Dow Balliett and refined by Hans Decoz. The older Chaldean system was made famous by the palmist Cheiro in the 1920s. Thailand has its own popular number lore, เลขศาสตร์, used for names, phone numbers and car plates.',
+    how: 'Your birth date and the letters of your full birth name are turned into numbers and added until one digit is left (11, 22 and 33 are kept as master numbers). Each number from 1 to 9 has a character, and yearly, monthly and daily cycles show the timing.',
+    goodAt: [
+      'A clear, memorable picture of character and purpose',
+      'Yearly timing through the nine-year Personal Year cycle',
+      'Choosing or checking names, phone numbers and car plates (Thai เลขศาสตร์)',
+      'Works without a birth time',
+    ],
+    limits: [
+      'Depends on the exact spelling of the birth name, and Thai names have to be romanised',
+      'Schools differ on small rules, such as when Y is a vowel',
+      'Says little about the outer events of life compared with astrology',
+    ],
+    needs: 'Date of birth and the full name at birth. A Thai-script name is optional.',
+  },
+  {
+    id: 'flyingstars',
+    name: 'Feng shui Flying Stars',
+    native: '玄空飛星 · Xuan Kong',
+    ready: true,
+    origin: 'China. Grew from the Lo Shu square and the Yellow River map; Jiang Dahong wrote down Xuan Kong in the 17th century, and Shen Zhurong\'s school (沈氏玄空, about 1900) gave the method most teachers use today. The Eight Mansions school (八宅) that gives your Gua number is older and simpler, and the two are often used together.',
+    how: 'Each twenty-year period has its own ruling star. The way a home faces and the period it was built or moved into fix three stars in each of nine sectors: one for the period, one for people and health, one for money. Each year and month new stars visit the sectors. Your birth year also gives a Gua number with four good and four bad directions.',
+    goodAt: [
+      'Which room suits sleep, work or the front door, and which to keep quiet',
+      'Seeing how each year and month changes a home, and where not to renovate',
+      'Simple personal directions for your desk and bed from your Gua number',
+      'Choosing days to move, renovate or start work with the Tong Shu almanac',
+    ],
+    limits: [
+      'Needs an accurate compass reading of the facing and the right period',
+      'Schools differ on replacement charts, the Gua 5 rule and how to judge flats',
+      'Says nothing about the land outside unless you look at it yourself',
+    ],
+    needs: 'Date of birth and sex for the Gua number; for a home, its facing in compass degrees and the year it was built or moved into.',
   },
   {
     id: 'ziwei',
