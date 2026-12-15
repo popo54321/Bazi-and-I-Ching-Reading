@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-export type SystemId = 'bazi' | 'thai' | 'western' | 'ninestar'
+export type SystemId = 'bazi' | 'thai' | 'western' | 'ninestar' | 'ziwei'
 
 export interface SystemInfo {
   id: SystemId
@@ -95,6 +95,26 @@ export const SYSTEMS: SystemInfo[] = [
       'The six-day 六曜 cycle is popular custom rather than deep theory',
     ],
     needs: 'Date of birth. Time and place are not needed.',
+  },
+  {
+    id: 'ziwei',
+    name: 'Zi Wei Dou Shu',
+    native: '紫微斗數 · Purple Star',
+    ready: true,
+    origin: 'China. Traditionally credited to the Taoist Chen Tuan (陳摶) in the 10th century and written down in the Ming dynasty book 紫微斗數全書. It spread through Taiwan and Hong Kong in the 20th century and is now, with Bazi, the most used Chinese birth chart.',
+    how: 'Your lunar birth date and two-hour period place over 100 stars, led by 紫微 (the Purple Star), in twelve palaces, each one an area of life such as career, wealth or marriage. Your birth year stem turns four stars into carriers of gain, power, fame and obstacle, and ten-year and yearly periods move round the palaces.',
+    goodAt: [
+      'A detailed picture of each area of life, palace by palace',
+      'Relationships, career and money, each read on its own',
+      'Timing through ten-year periods, years, months and days',
+      'Named star patterns (格局) that classical texts describe',
+    ],
+    limits: [
+      'Needs the birth time: the two-hour period changes the whole chart',
+      'Uses the lunar calendar, so the year starts at Chinese New Year, not 4 February',
+      'Schools differ on star brightness, the 庚 stem transformations and leap months',
+    ],
+    needs: 'Date and time of birth, birth place for the time zone, and gender for the ten-year periods.',
   },
 ]
 

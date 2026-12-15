@@ -1,0 +1,151 @@
+import { useMemo, useState } from 'react'
+import { usePeople } from '../../people/people'
+import { chartFor } from '../../people/personChart'
+import { useZiHourRule } from '../../shared/settings'
+import Board from './Board'
+import { HUA_TEXT, PALACE_TEXT } from './texts'
+import { flowMonth, periodFor, ziweiChart, type FlowDay, type ZiweiChart } from './ziwei'
+import '../../calendar/calendar.css'
+import './ziwei.css'
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+const KEY = 'bazi.ziweiCalendar'
+
+/** The person this calendar is for: the one marked as "me", or else the active person. */
+function usePerson() {
+  const s = usePeople()
+  const [zi] = useZiHourRule()
+  return useMemo(() => {
+    const p = s.people.find((x) => x.id === s.meId) ?? s.people.find((x) => x.id === s.activeId) ?? s.people[0]
+    if (!p) return null
+    const { chart } = chartFor(p.form, zi)
+    if (!chart) return null
+    const z = ziweiChart(chart)
+    return { name: p.form.name.trim() || 'this person', isMe: p.id === s.meId, chart: z }
+  }, [s, zi])
+}
+
+export default function ZiweiCalendar() {
+  const [ym, setYm] = useState<{ year: number; month: number }>(() => {
+    const now = new Date()
+    try {
+      return { year: now.getFullYear(), month: now.getMonth() + 1, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }
+    } catch {
+      return { year: now.getFullYear(), month: now.getMonth() + 1 }
+    }
+  })
+  const [selected, setSelected] = useState<number>()
+  const [todayKey] = useState(() => {
+    const t = new Date()
+    return `${t.getFullYear()}-${t.getMonth() + 1}-${t.getDate()}`
+  })
+  const who = usePerson()
+  const set = (p: Partial<typeof ym>) => {
+    const n = { ...ym, ...p }
+    setYm(n)
+    setSelected(undefined)
+    localStorage.setItem(KEY, JSON.stringify(n))
+  }
+  const ok = ym.year >= 1901 && ym.year <= 2099
+  const c = who?.chart ?? null
+  const days = useMemo(() => (ok && c ? flowMonth(c, ym.year, ym.month) : []), [ym, ok, c])
+  const first = new Date(Date.UTC(ym.year, ym.month - 1, 1)).getUTCDay()
+  const sel = selected ? days[selected - 1] : undefined
+
+  return (
+    <div className="calendar zw-cal">
+      <h2>Zi Wei calendar 紫微 · 流月 and 流日</h2>
+      <div className="controls">
+        <label>
+          Year <input type="number" value={ym.year} onChange={(e) => set({ year: Number(e.target.value) })} />
+        </label>
+        <label>
+          Month
+          <select value={ym.month} onChange={(e) => set({ month: Number(e.target.value) })}>
+            {MONTHS.map((m, k) => (
+              <option key={m} value={k + 1}>{m}</option>
+            ))}
+          </select>
+        </label>
+      </div>
+      {!ok && <p className="error">This calendar covers 1901 to 2099.</p>}
+      {!c && <p className="error">This calendar reads a personal Zi Wei chart, which needs a birth date and time. Add a birth time for the person on the first tab.</p>}
+      {c && who && (
+        <p className="small muted">
+          For {who.name}{who.isMe ? '' : ' (the person on the reading page; mark someone as "me" to fix the calendar to them)'}. Each day falls in one palace of the chart (流日), counted from the month's palace (流月). The day's heavenly stem turns four stars into 化祿 (gain), 化權 (authority), 化科 (recognition) and 化忌 (obstacle). A green edge marks a good day, where gain reaches the day's palace and no obstacle sits on it; a red edge marks a day to take care, mainly where the obstacle lands on the day's palace. This is a simple guide built on the classical method.
+        </p>
+      )}
+      <div className="grid">
+        {WEEK.map((w) => (
+          <div key={w} className="wd">{w}</div>
+        ))}
+        {Array.from({ length: first }, (_, k) => <div key={`x${k}`} />)}
+        {c &&
+          days.map((d) => {
+            const isToday = `${d.date.year}-${d.date.month}-${d.date.day}` === todayKey
+            const monthStart = d.lunar.day === 1
+            return (
+              <button key={d.date.day} className={`day feel-${d.feel === 'good' ? 'good' : d.feel === 'caution' ? 'bad' : 'neutral'}${isToday ? ' today' : ''}${selected === d.date.day ? ' selected' : ''}`} onClick={() => setSelected(d.date.day)}>
+                <span className="date">{d.date.day}</span>
+                <span className="zw-day-palace">{c.palaces[d.dayPos].name}</span>
+                <span className="zw-day-gz">
+                  {d.dayStem}
+                  {d.dayBranch}
+                  {monthStart && <span className="zw-newmonth"> 初一</span>}
+                </span>
+              </button>
+            )
+          })}
+      </div>
+      {c && (
+        <p className="small">
+          <span className="zw-key good">good day</span> <span className="zw-key bad">take care</span> · The palace name in each square is where the day falls in your chart. 初一 marks the first day of a lunar month, when the month palace moves on.
+        </p>
+      )}
+      {sel && c && <DayDetail d={sel} c={c} />}
+    </div>
+  )
+}
+
+function DayDetail({ d, c }: { d: FlowDay; c: ZiweiChart }) {
+  const per = periodFor(c, d.lunar.year)
+  const name = (pos: number) => `${c.palaces[pos].name} ${PALACE_TEXT[c.palaces[pos].name].en} palace (${c.palaces[pos].branch})`
+  return (
+    <section className="detail">
+      <h3>
+        {d.date.day} {MONTHS[d.date.month - 1]} {d.date.year} · {d.dayStem}
+        {d.dayBranch}日 · lunar {d.lunar.isLeap ? 'leap ' : ''}
+        {d.lunar.month}/{d.lunar.day}, {d.lunar.yearStem}
+        {d.lunar.yearBranch} year
+      </h3>
+      <p className={d.feel === 'good' ? 'good-text' : d.feel === 'caution' ? 'bad-text' : ''}>
+        <b>{d.feel === 'good' ? 'Good day.' : d.feel === 'caution' ? 'Take care today.' : 'An ordinary day.'}</b> {d.reasons.length ? `Because ${d.reasons.join('; ')}.` : 'Neither gain nor obstacle touches the day\'s palace.'}
+      </p>
+      <p>
+        Year (流年): {name(d.yearPos)}. Month (流月): {name(d.monthPos)}. Day (流日): {name(d.dayPos)}, which {PALACE_TEXT[c.palaces[d.dayPos].name].period}.
+      </p>
+      <p>
+        The day stem {d.dayStem} transforms:{' '}
+        {d.hua.map((h, i) => (
+          <span key={h.hua}>
+            {i > 0 && '; '}
+            {h.star} 化{h.hua} ({HUA_TEXT[h.hua].short}) in your {c.palaces[h.pos].name} palace
+          </span>
+        ))}
+        .
+      </p>
+      <Board
+        chart={c}
+        marks={{ decade: per.decade?.pos, year: d.yearPos, month: d.monthPos, day: d.dayPos }}
+        centre={
+          <>
+            <div className="zw-c-title">{d.date.day} {MONTHS[d.date.month - 1]}</div>
+            <div>流月 {c.palaces[d.monthPos].name}</div>
+            <div>流日 {c.palaces[d.dayPos].name}</div>
+          </>
+        }
+      />
+    </section>
+  )
+}

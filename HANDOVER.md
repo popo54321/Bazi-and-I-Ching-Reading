@@ -76,3 +76,12 @@ Workflow used so far: one branch per change (`claude/<name>`), a draft pull requ
 ## 7. Picking this up
 
 Paste or attach this file into a Claude chat or Claude Code session and say what you want to work on. For a reading rather than development, use any art's Copy chart data button and paste the result into the chat.
+
+## Zi Wei Dou Shu 紫微斗數
+
+- Code: `src/systems/ziwei/` (`ziwei.ts` maths, `patterns.ts` 格局, `texts.ts`, `reading.ts`, `Board.tsx` ring board, `ZiweiView.tsx`, `ZiweiCalendar.tsx`, `ziwei.test.ts`).
+- Chart: 三合 school as used by most modern software. 命宮 and 身宮, palace stems by 五虎遁, 五行局 from the 命宮 納音, 紫微 by the 起紫微訣, all 14 main stars, 左輔 右弼 文昌 文曲 天魁 天鉞, 擎羊 陀羅 火星 鈴星 地空 地劫, 祿存 天馬, birth-year 四化, brightness (廟旺得利平不陷), 長生 and 博士 cycles, 命主 and 身主, and about 35 minor stars (紅鸞 天喜 天刑 天姚 解神 天巫 天月 陰煞 三台 八座 恩光 天貴 台輔 封誥 天官 天福 天廚 天哭 天虛 龍池 鳳閣 孤辰 寡宿 華蓋 咸池 天才 天壽 破碎 蜚廉 天德 月德 天空 截路 空亡 旬空 天傷 天使).
+- Timing: 大限 from the bureau number, clockwise for yang-year men and yin-year women; 童限 before it; 小限 from 辰/戌/未/丑 by year branch, men clockwise and women anticlockwise; 流年 palace and 流年四化; 流月 by the 斗君 rule; 流日 from the month palace. Ages are nominal (虚歲) and years run from Chinese New Year.
+- School choices (stated in the app): the year starts at Chinese New Year (not 立春); days 1 to 15 of a leap month count as that month and days 16 on as the next; 庚 stem 四化 is 太陽 武曲 太陰 天同 (陽武陰同); 天魁天鉞 follow 甲戊庚牛羊; 火星鈴星 count forward by hour; brightness follows the table used by the open-source iztro library. The birth hour comes from `ChartResult.usedLocalTime`, so the sun-time and 23:00 settings apply as for Bazi (next-day rule moves a 23:00 birth to the next lunar day).
+- Verified: two worked examples by TokyoCat on vocus.cc (甲 year 5/10 酉 hour; 乙 year 5th month 寅 hour) match 命宮, 身宮, 五行局, 紫微 and all 14 main stars, plus the 乙 四化; the 起紫微訣 and 火鈴 examples from iztro's documentation. Po: 命宮 乙亥 (empty, borrows 廉貞 貪狼 from 巳), 身宮 酉 in the Spouse palace, 火六局, 紫微 in 丑, 府相朝垣; 大限 26 to 35 in 福德 (丑); 2026 丙午 year palace 疾厄 (午).
+- Limits: the calendar's good and caution marks are a simple guide built on the day stem's 四化 and the 流日 palace, not a full 擇日 method. Patterns cover about 30 well-known 格局; 破格 is noted in general terms rather than pattern by pattern. 流月 uses the 斗君 rule only (some schools start the month palace elsewhere). Brightness tables differ between books.
