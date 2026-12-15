@@ -1,0 +1,192 @@
+// The 小六壬 page: count the lunar month, day and hour round six places on the hand.
+import { useMemo, useState } from 'react'
+import CopyText from '../../systems/CopyText'
+import { castByTime, countPalaces, PALACES, XLR_TOPICS, type Moment, type XlrResult, type XlrTopic } from './xiaoliuren'
+import '../../iching/plum.css'
+import '../../people/people.css'
+import './xiaoliuren.css'
+
+const pad = (n: number) => String(n).padStart(2, '0')
+function nowMoment(): Moment {
+  const d = new Date()
+  return { year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), hour: d.getHours(), minute: d.getMinutes() }
+}
+const toLocal = (m: Moment) => `${m.year}-${pad(m.month)}-${pad(m.day)}T${pad(m.hour)}:${pad(m.minute)}`
+function fromLocal(s: string): Moment | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(s)
+  return m ? { year: +m[1], month: +m[2], day: +m[3], hour: +m[4], minute: +m[5] } : null
+}
+const TONE = { good: 'Good', mixed: 'Slow', poor: 'Poor' }
+
+/**
+ * The six places as they sit on the left hand: 大安 at the base of the index finger, 留連 its tip,
+ * 速喜 the tip of the middle finger, 赤口 the tip of the ring finger, 小吉 the base of the ring
+ * finger, 空亡 the base of the middle finger. Counting runs clockwise round them.
+ */
+const SPOTS: [number, number][] = [
+  [52, 150],
+  [52, 95],
+  [100, 45],
+  [148, 95],
+  [148, 150],
+  [100, 175],
+]
+
+function Hand({ r }: { r: XlrResult }) {
+  return (
+    <svg viewBox="0 0 200 210" className="xlr-hand" role="img" aria-label={`Counted to ${r.palace.name}`}>
+      {SPOTS.map(([x, y], i) => {
+        const p = PALACES[i]
+        const stop = r.steps.indexOf(p.name)
+        const last = p.name === r.palace.name
+        return (
+          <g key={p.name}>
+            <circle cx={x} cy={y} r={24} className={`xlr-spot ${p.tone}${last ? ' last' : ''}`} />
+            <text x={x} y={y + 5} textAnchor="middle" className="xlr-spot-name">
+              {p.name}
+            </text>
+            {stop >= 0 && (
+              <text x={x + 19} y={y - 17} textAnchor="middle" className="xlr-step">
+                {r.steps.map((s, k) => (s === p.name ? k + 1 : null)).filter(Boolean).join(',')}
+              </text>
+            )}
+          </g>
+        )
+      })}
+    </svg>
+  )
+}
+
+function resultText(r: XlrResult, topic: XlrTopic, question: string): string {
+  const p = r.palace
+  return [
+    `小六壬${question ? `: ${question}` : ''}`,
+    r.label ? `Time: ${r.label}` : `Numbers: ${r.month}, ${r.day}, ${r.hour}`,
+    `Counting: month ${r.month} → ${r.steps[0]}, day ${r.day} → ${r.steps[1]}, hour ${r.hour} → ${r.steps[2]}`,
+    `Answer: ${p.name} ${p.en} (${TONE[p.tone]}). ${p.plain}`,
+    `${XLR_TOPICS.find((t) => t.id === topic)?.en}: ${p.answers[topic]}`,
+    `Verse: ${p.verse}`,
+  ].join('\n')
+}
+
+export default function XiaoLiuRenPage() {
+  const [question, setQuestion] = useState('')
+  const [topic, setTopic] = useState<XlrTopic>('general')
+  const [method, setMethod] = useState<'time' | 'numbers'>('time')
+  const [when, setWhen] = useState(() => toLocal(nowMoment()))
+  const [nums, setNums] = useState({ a: '', b: '', c: '' })
+  const [shown, setShown] = useState<{ r: XlrResult; topic: XlrTopic; question: string } | null>(null)
+  const [error, setError] = useState('')
+
+  const cast = () => {
+    setError('')
+    if (method === 'time') {
+      const m = fromLocal(when)
+      if (!m) return setError('Pick a date and time.')
+      return setShown({ r: castByTime(m), topic, question: question.trim() })
+    }
+    const n = [nums.a, nums.b, nums.c].map((x) => Math.trunc(Number(x)))
+    if (!n.every((x) => x > 0)) return setError('Enter three whole numbers above 0.')
+    setShown({ r: countPalaces(n[0], n[1], n[2]), topic, question: question.trim() })
+  }
+  const r = shown?.r
+  const text = useMemo(() => (shown ? resultText(shown.r, shown.topic, shown.question) : ''), [shown])
+
+  return (
+    <div className="plum-page">
+      <section className="card">
+        <h2>小六壬 · Small Six Ren (finger reckoning)</h2>
+        <p>
+          A quick answer counted on the fingers, credited by tradition to Li Chunfeng 李淳風 of the Tang dynasty and also called 馬前課, “the reading before
+          the horse”, because it can be done in the saddle. Six places on the hand each give an answer; the lunar month, day and hour decide where the count
+          stops.
+        </p>
+        <div className="plum-form">
+          <label>
+            Your question (optional, not saved)
+            <input type="text" className="question" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Will the parcel arrive this week?" />
+          </label>
+          <div className="row">
+            <label>
+              Kind of question
+              <select value={topic} onChange={(e) => setTopic(e.target.value as XlrTopic)}>
+                {XLR_TOPICS.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.en}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <div className="methods">
+            <span className="small muted">Count by:</span>
+            <button className={`person-chip${method === 'time' ? ' active' : ''}`} onClick={() => setMethod('time')}>
+              the time you ask
+            </button>
+            <button className={`person-chip${method === 'numbers' ? ' active' : ''}`} onClick={() => setMethod('numbers')}>
+              three numbers
+            </button>
+          </div>
+          {method === 'time' ? (
+            <label>
+              Time you ask
+              <span>
+                <input type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} />{' '}
+                <button className="link" onClick={() => setWhen(toLocal(nowMoment()))}>
+                  now
+                </button>
+              </span>
+            </label>
+          ) : (
+            <div className="row">
+              {(['a', 'b', 'c'] as const).map((k, i) => (
+                <label key={k}>
+                  {['First', 'Second', 'Third'][i]} number
+                  <input type="text" inputMode="numeric" size={6} value={nums[k]} onChange={(e) => setNums({ ...nums, [k]: e.target.value.replace(/\D/g, '') })} />
+                </label>
+              ))}
+            </div>
+          )}
+          <p className="small muted">
+            {method === 'time'
+              ? 'The first lunar month starts at 大安. Count on to the month, then count the lunar day starting from that place, then the double hour (子 is 1, 丑 2 and so on).'
+              : 'Three numbers that come to mind stand in for the month, the day and the hour, and are counted the same way.'}
+          </p>
+          {error && <p className="error">{error}</p>}
+          <div>
+            <button className="btn" onClick={cast}>
+              Count
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {r && shown && (
+        <>
+          <section className={`card xlr-result ${r.palace.tone}`}>
+            <div className="xlr-top">
+              <Hand r={r} />
+              <div>
+                <h3>
+                  {r.palace.name} <span className="small muted">{r.palace.pinyin}, {r.palace.en}</span>{' '}
+                  <span className={`xlr-tone ${r.palace.tone}`}>{TONE[r.palace.tone]}</span>
+                </h3>
+                <p>{r.palace.plain}</p>
+                <p>
+                  <b>{XLR_TOPICS.find((t) => t.id === shown.topic)?.en}:</b> {r.palace.answers[shown.topic]}
+                </p>
+              </div>
+            </div>
+            <p className="small muted">
+              {r.label ? `${r.label}. ` : ''}Month {r.month} stops at {r.steps[0]}, day {r.day} at {r.steps[1]}, hour {r.hour} at {r.steps[2]}. The small
+              numbers on the hand mark each stop.
+            </p>
+            <p className="small xlr-verse">{r.palace.verse}</p>
+            <p className="small muted">The verse as commonly printed; the wording varies a little between books.</p>
+          </section>
+          <CopyText text={text} label="Copy the answer" />
+        </>
+      )}
+    </div>
+  )
+}

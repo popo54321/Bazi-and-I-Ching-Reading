@@ -2,11 +2,13 @@
 import { useState } from 'react'
 import PlumPage from '../iching/PlumPage'
 import LiuYaoPage from './liuyao/LiuYaoPage'
+import XiaoLiuRenPage from './xiaoliuren/XiaoLiuRenPage'
 import '../people/people.css'
 
 const ARTS = [
   { id: 'plum', name: 'Plum Blossom 梅花易數', page: PlumPage },
   { id: 'liuyao', name: 'Three coins 六爻', page: LiuYaoPage },
+  { id: 'xiaoliuren', name: 'Finger reckoning 小六壬', page: XiaoLiuRenPage },
 ] as const
 type ArtKey = (typeof ARTS)[number]['id']
 const KEY = 'bazi.fortune.art.v1'
