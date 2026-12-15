@@ -1,0 +1,7 @@
+.rasi { width: min(100%, 380px); }
+.rasi svg { width: 100%; height: auto; display: block; }
+.taksa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.5rem; }
+.taksa-cell { border: 1px solid var(--border); border-left-width: 5px; border-radius: 6px; padding: 0.4rem 0.5rem; background: var(--card); }
+.taksa-cell.bad { background: #f3e3dd; }
+.taksa-place { font-family: var(--serif); font-size: 1.05rem; }
+.swatch { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 50%; vertical-align: middle; border: 1px solid var(--border); }

@@ -5,6 +5,7 @@ import { useZiHourRule } from '../shared/settings'
 import SystemsPage from './SystemsPage'
 import BaziView from './bazi/BaziView'
 import WesternView from './western/WesternView'
+import ThaiView from './thai/ThaiView'
 import { SYSTEMS, useSystem } from './systems'
 import '../chart/chart.css'
 import '../people/people.css'
@@ -47,6 +48,7 @@ export default function ReadPage({ onEdit }: { onEdit: () => void }) {
       {system === null && <SystemsPage onPick={setSystem} />}
       {system === 'bazi' && result.chart && <BaziView chart={result.chart} name={name} />}
       {system === 'western' && result.chart && <WesternView chart={result.chart} name={name} />}
+      {system === 'thai' && result.chart && <ThaiView chart={result.chart} name={name} />}
     </div>
   )
 }
