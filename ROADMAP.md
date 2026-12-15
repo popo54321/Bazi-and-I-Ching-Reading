@@ -50,9 +50,9 @@ To do:
 
 - [x] A plain-English outlook for the next 12 months, month by month, combining Bazi luck and yearly pillars, the Vedic dasha periods and Western planet cycles (returns and big transits), and other arts where they give a year view.
 
-### 5. Compatibility
+### 5. Compatibility: built
 
-- [ ] Compare two saved people in each art (Bazi, Saju, Nine Star Ki, Zi Wei, Thai, Vedic matching, Western synastry, numerology), for a partner or a business match, with a plain-English summary.
+- [x] Compare two saved people in each art (Bazi, Saju, Nine Star Ki, Zi Wei, Thai, Vedic matching, Western synastry, numerology), for a partner or a business match, with a plain-English summary. Done in the Compatibility pull request: all nine arts (feng shui's Gua match added), see HANDOVER "Compatibility 合婚".
 
 ### 6. Add good days to a phone calendar
 
@@ -85,13 +85,24 @@ Po's words: there are many ways to form the trigrams in Plum Blossom, even from 
 - [ ] Thai ภาษาไทย for the whole app, plain-English mode included, with a language switch. Thai terms the Thai art already uses stay as they are.
 - [ ] Chinese 中文 beside it. Ask Po first: traditional or simplified characters (the app uses traditional for the Chinese arts today).
 
-### 11. Self-updating Android app (Po asked, 15 December 2026; do this last)
+### 11. Self-updating Android app (Po asked, 15 December 2026)
 
 Po's words: it "just need to be able to auto update the way tally and money tracking is. But on install for the first time the button basically let you download the whole APK." Po also said it is not about getting around any Google check. Look at Po's Tally and money tracking apps for how they do it.
 
 - [ ] A "Download for Android" button that gives the full APK on first install (builds on step 7's APK and GitHub release).
 - [ ] After that, the app updates itself with no reinstall: the APK is a thin shell that loads the web app, keeps a small core on board so it opens fast, and fetches new pages and each new version as needed and caches them.
 - [ ] Ask Po before the signing-key part, as in step 7.
+
+### 12. Rebuild the inside of the app to a clean structure (Po asked, 15 December 2026; the very last step)
+
+Po's words: the app should "look the same, work the same", but the inside should be neat, with no technical debt, so that any software engineer would call it a masterpiece of coding, design and structure. Nothing a user sees or saves may change.
+
+- [ ] Review first and write the findings into HANDOVER before moving code: how the folders are split, repeated code (each page has its own person picker, `safe` helper, date maths, Bangkok-time sums, tone words and `list` helper), the two `interactions` and `ganzhi` modules, mixed `.ts` import styles, files over about 500 lines, and the three ways arts are listed (`systems.ts`, `groups.ts`, `ART_NAMES`).
+- [ ] One registry per art: each art in one folder that exports its chart, reading, calendar, good-days scorer, year-ahead reader, compatibility reader and export, so adding an art means adding one folder.
+- [ ] Shared building blocks in one place: dates and time zones, the person hook (used by Good days, Today, Year ahead, Compatibility and Export), stores in `localStorage` (keys unchanged: they all start with `bazi.`), tones and grades, small text helpers.
+- [ ] Words apart from rules, so it lines up with the translation work in step 10.
+- [ ] Keep the behaviour fixed while moving code: before starting, save the output of every reading, calendar, Good days list, Year ahead, Compatibility and Export for Po and two other test people, and check after each move that nothing changed. Every existing test must still pass.
+- [ ] Do it in small pull requests, one area at a time, never one huge change.
 
 ## Working rules (from HANDOVER section 4)
 

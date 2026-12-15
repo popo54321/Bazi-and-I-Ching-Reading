@@ -21,7 +21,7 @@ const ALL_TABS = [
   { id: 'people', label: 'Birth details', icon: '✍️', note: 'Enter and save the people you read for', ready: true },
   { id: 'read', label: 'Readings', icon: '📜', note: 'Your chart in each tradition, in plain English', ready: true },
   { id: 'year', label: 'Year ahead', icon: '🗓️', note: 'The next twelve months, art by art', ready: true },
-  { id: 'match', label: 'Compatibility', icon: '🤝', note: 'Compare two saved people in each art', ready: false },
+  { id: 'match', label: 'Compatibility', icon: '🤝', note: 'Compare two saved people in each art', ready: true },
   { id: 'calendar', label: 'Calendar', icon: '📅', note: 'Each tradition’s almanac, day by day', ready: true },
   { id: 'gooddays', label: 'Good days', icon: '⭐', note: 'Find the best days and times for a plan', ready: true },
   { id: 'fortune', label: 'Fortune telling', icon: '☯️', note: 'Ask a question: Plum Blossom I Ching and more', ready: true },
