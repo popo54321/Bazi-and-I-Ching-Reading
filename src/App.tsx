@@ -19,7 +19,11 @@ export default function App() {
     <div className="app">
       <header className="app-header">
         <h1>
-          八字 <span>Bazi &amp; I Ching Reading</span>
+          <span className="seal" aria-hidden="true">八字</span>
+          <span>
+            Bazi &amp; I Ching Reading
+            <small>四柱八字 · 萬年曆 · 梅花易數</small>
+          </span>
         </h1>
         <nav className="app-tabs">
           {TABS.map((t) => (
@@ -30,6 +34,7 @@ export default function App() {
         </nav>
       </header>
       <main>{tab === 'chart' ? <ChartPage /> : <CalendarView />}</main>
+      <footer className="app-footer">For reflection, not fate. Calculations use the lunar-typescript library.</footer>
     </div>
   )
 }

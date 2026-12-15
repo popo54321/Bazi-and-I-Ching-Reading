@@ -167,8 +167,8 @@ export function CalendarView() {
   };
 
   return (
-    <main className="calendar">
-      <h1>Bazi calendar</h1>
+    <div className="calendar">
+      <h2>Bazi calendar 萬年曆</h2>
       <div className="controls">
         <label>
           Year <input type="number" value={s.year} min={MIN_YEAR} max={MAX_YEAR} onChange={(e) => update({ year: Number(e.target.value) })} />
@@ -231,6 +231,6 @@ export function CalendarView() {
           </tbody>
         </table>
       </section>
-    </main>
+    </div>
   );
 }

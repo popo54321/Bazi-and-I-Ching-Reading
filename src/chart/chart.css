@@ -9,14 +9,15 @@
 button.link { border: 0; background: none; padding: 0; color: var(--accent); text-decoration: underline; }
 .error { border-color: var(--fire); color: var(--fire); }
 
-.pillars { display: grid; gap: 0; border-top: 1px solid var(--border); }
+.pillars { display: grid; gap: 0; border-top: 2px solid var(--accent); border-bottom: 2px solid var(--accent); }
 .pillars > div { padding: 0.45rem 0.4rem; border-bottom: 1px solid var(--border); text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .pillars .rowhead { text-align: left; align-items: flex-start; color: var(--muted); font-size: 0.85rem; }
-.pillars .colhead { font-weight: 600; }
+.pillars .colhead { font-family: var(--serif); font-weight: 600; background: #efe0c0; color: var(--accent); }
+.pillars .char { background: linear-gradient(180deg, transparent, rgb(168 122 31 / 0.06)); }
 .big { font-size: 2.4rem; line-height: 1.1; }
 .char .small { opacity: 0.85; }
 .god .small { color: var(--muted); }
-.dm-tag { font-weight: 600; color: var(--accent); }
+.dm-tag { font-weight: 700; color: #fbf3e4; background: var(--accent); padding: 0.05rem 0.5rem; border-radius: 4px; font-size: 0.85rem; }
 .hidden-stems > div { font-size: 0.9rem; }
 .hidden-stems .middle, .hidden-stems .residual { opacity: 0.75; font-size: 0.8rem; }
 
@@ -26,8 +27,8 @@ button.link { border: 0; background: none; padding: 0; color: var(--accent); tex
 .fill { height: 100%; }
 
 .luck { display: flex; gap: 0.4rem; overflow-x: auto; flex-direction: row-reverse; justify-content: flex-end; }
-.luck-col { flex: 0 0 6.2rem; text-align: center; border: 1px solid var(--border); border-radius: 8px; padding: 0.4rem 0.2rem; }
-.luck-col.now { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.luck-col { flex: 0 0 6.2rem; text-align: center; border: 1px solid var(--border); border-radius: 8px; padding: 0.4rem 0.2rem; background: var(--bg); }
+.luck-col.now { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); background: var(--card); }
 .now-tag { color: var(--accent); font-weight: 600; }
 
 @media (max-width: 640px) {
