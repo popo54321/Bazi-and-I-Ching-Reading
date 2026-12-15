@@ -214,3 +214,20 @@ Destiny Atlas is a progressive web app: it can be added to a phone or computer h
 - `public/sw.js`: the service worker, registered in production only (`setUpInstall` in `src/install/install.ts`, called from `main.tsx`). On install it fetches the page, stores it and every same-origin file it links to, and drops built files the new page no longer uses. The page is network-first (updates arrive when online), built files and Google Fonts are cache-first. Change `CACHE` in `sw.js` only to throw the whole cache away.
 - `src/install/InstallButton.tsx` (on the atlas page): uses the browser's install prompt where there is one (Chrome, Edge, Samsung Internet), shows Safari's Share, then Add to Home Screen steps on iPhone and iPad, and general steps elsewhere. Hidden text says "Installed" when the app is already running from the home screen.
 - Saved people stay in the browser's storage for the site, which the installed app shares with the browser on Android and computers. On iPhone, the home-screen app has its own storage, so people saved in Safari need to be downloaded and loaded into the app once (Birth details, download and load).
+
+## Year ahead 流年 (added 15 December 2026)
+
+Twelve months for the person marked "me", read by every art that has a monthly cycle, plus the dates in the window when something bigger turns over. `src/yearahead/yearAhead.ts` does the sums; `YearAheadPage.tsx` is the page, `yearahead.css` the styling, tab `year` in `src/App.tsx`.
+
+- Each month, each art reads the 15th at noon Bangkok time and returns a tone (good, mixed, hard or neutral), a title and a plain line:
+  - **Bazi**: the Chinese month pillar (`getMonthInGanZhiExact`) through `assessPillar` against the person's chart; theme words from `ROLE_PLAIN`.
+  - **Hindu (Vedic)**: the current dasha and sub-period (`currentDasha`), toned by each lord's `strength`.
+  - **Western**: slow planets (Jupiter to Pluto) aspecting the Sun, Moon, inner planets and angles (`transits`); harmony counts good, tension hard, a conjunction good for Jupiter and hard for Saturn or Pluto.
+  - **Nine Star Ki**: where the main star sits on the month's board (`monthPeriod`), toned by `PALACE_THEME`, worded from `PERIOD_PLAIN`.
+  - **Zi Wei** (only when the birth time is known): the month palace and its good-versus-careful day count (`flowMonth`).
+  - **Numerology**: the Personal Month number (`personalMonth`), always neutral.
+  - **Thai**: moving-planet triggers on the birth chart (`upcomingTransits`), grouped by month, always neutral.
+- A month is marked good or hard only when the net (good minus hard) reaches a third of the arts with a view; otherwise mixed. Numerology and Thai give a theme and do not count towards the mark.
+- Key dates in the window, in order: the new Chinese year and luck-pillar changes (立春), dasha and sub-period starts, Saturn and Jupiter returns, the solar-return birthday, Mercury retrograde spells, the new Nine Star year, Lunar New Year's year palace, the Personal Year, and Korean 삼재 (three-disaster) years.
+- Feng shui Flying Stars is left out, because it reads a home rather than a person.
+- Every art read is wrapped so one art failing cannot blank the page. Tests: `yearahead/yearahead.test.tsx`.

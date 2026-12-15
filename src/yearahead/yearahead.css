@@ -1,0 +1,30 @@
+/* The Year ahead page. Colours come from the page theme variables. */
+.ya-tone { font-weight: 700; font-size: 0.85rem; }
+.ya-tone.good { color: var(--wood); }
+.ya-tone.mixed { color: var(--earth); }
+.ya-tone.hard { color: var(--fire); }
+.ya-tone.neutral { color: var(--muted); font-weight: 600; }
+.ya-month { border-left: 4px solid var(--border); }
+.ya-month.ya-good { border-left-color: var(--wood); }
+.ya-month.ya-hard { border-left-color: var(--fire); }
+.ya-month.ya-mixed { border-left-color: var(--earth); }
+.ya-month h3 { margin: 0 0 0.5rem; }
+.ya-arts, .ya-events { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+.ya-arts li { display: grid; grid-template-columns: 7.5rem 3.6rem minmax(0, 1fr); gap: 0.5rem; align-items: baseline; }
+.ya-events li { display: grid; grid-template-columns: 6.5rem 6.5rem minmax(0, 1fr); gap: 0.5rem; align-items: baseline; }
+.ya-art-name { font-weight: 600; }
+.ya-date { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ya-summary p { margin: 0.2rem 0; }
+.ya-strip { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; margin-top: 0.6rem; }
+.ya-cell { text-align: center; font-size: 0.75rem; padding: 0.3rem 0; border-radius: 4px; background: var(--border); color: var(--text, inherit); }
+.ya-cell.good { background: var(--wood); color: #fff; }
+.ya-cell.hard { background: var(--fire); color: #fff; }
+.ya-cell.mixed { background: var(--earth); color: #fff; opacity: 0.55; }
+.ya-how { margin-top: 1rem; }
+@media (max-width: 560px) {
+  .ya-arts li { grid-template-columns: 6rem minmax(0, 1fr); }
+  .ya-arts li .small { grid-column: 1 / -1; }
+  .ya-events li { grid-template-columns: 6.5rem minmax(0, 1fr); }
+  .ya-events li .small { grid-column: 1 / -1; }
+  .ya-cell { font-size: 0.6rem; }
+}

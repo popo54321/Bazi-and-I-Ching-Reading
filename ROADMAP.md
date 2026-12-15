@@ -46,9 +46,9 @@ To do:
 
 - [x] (#38) Add as many purposes as the arts' own day-choosing books cover, as detailed as possible (for example: proposal, wedding banquet, bridal bed, house-warming, ground-breaking, roof beam, opening a door or gate, kitchen and stove, signing a lease, buying a car, collecting debts, applying for a loan, hiring staff, resigning, surgery, dental work, starting medicine, cosmetic work, cutting a baby's hair, naming a baby, travel by air or sea, emigrating, exams, enrolment, ordination and merit-making, buying gold or jewellery, starting a diet or training, first day of a project, product launch online, posting a big announcement, court hearing, burial and cremation). Map each to the Chinese almanac terms (宜 and 忌), the Thai, Japanese, Korean, Hindu and Western rules and the Zi Wei palace, so every art judges it its own way. Group the list into sections in the menu.
 
-### 4. Year ahead
+### 4. Year ahead: merged (#40)
 
-- [ ] A plain-English outlook for the next 12 months, month by month, combining Bazi luck and yearly pillars, the Vedic dasha periods and Western planet cycles (returns and big transits), and other arts where they give a year view.
+- [x] A plain-English outlook for the next 12 months, month by month, combining Bazi luck and yearly pillars, the Vedic dasha periods and Western planet cycles (returns and big transits), and other arts where they give a year view.
 
 ### 5. Compatibility
 
