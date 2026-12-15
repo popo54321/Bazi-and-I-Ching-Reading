@@ -288,3 +288,23 @@ The Fortune telling tab now has a button per art (`src/fortune/FortunePage.tsx`,
 ## 大六壬 Great Six Ren (added 15 December 2026)
 
 `src/fortune/daliuren/daliuren.ts`. The monthly general (月將) comes from the last 中氣 (`GENERAL_BY_QI`, keyed by lunar-typescript's simplified term names) and is put over the hour branch to turn the heaven plate. Four lessons from the stem's lodging (`LODGE`, 寄宮) and the day branch; lesson 1's lower is the day stem's own element. `chooseTransmissions` runs the nine methods in order: 伏吟 (identity plate; start from any harm, else 干上 on yang days and 支上 on yin days, then 刑 with the usual fall-backs), 賊剋 → 比用 → 涉害 (short rule: 孟, then 仲, then 季; tie goes to the stem's lessons on yang days and the branch's on yin days), 返吟 with no harm (驛馬, 支上, 干上), 遙剋 (蒿矢 before 彈射), 八專 (stem lodges on the day branch), 別責 (fewer than four distinct lessons), 昂星. Twelve generals from the noble (貴人) by stem, day = 卯–申 hours, clockwise when the noble stands over 亥 to 辰. `leaning` is the app's own rough sum. Tests check the 甲子 伏吟 (寅巳申) and 返吟 (寅申寅) boards and that all 8,640 day–hour–general boards build, reaching all nine methods. Nothing is saved.
+
+## Languages: English and Thai (started 15 December 2026)
+
+The header has an English | ไทย switch. The choice is stored under `bazi.lang.v1` (`src/i18n/lang.ts`). Any part with no Thai yet shows English, so the switch is safe while the translation is under way (ROADMAP step 10). `<main>` is keyed by the language, so switching remounts the page and every component reads the new language.
+
+- **Interface text:** `tr({ en: '…', th: '…' })` for a label or a line of help. `useLang()` gives `[lang, setLang]` in a component; `getLang()` works outside React.
+- **Readings (one art at a time):** the rules stay in `reading.ts`, and every word moves into a word set. Nine Star Ki is the pattern:
+  - `words.ts` defines the `NineStarWords` interface, holds the English `EN`, and exports `NINESTAR_WORDS = { en, th }`;
+  - `words.th.ts` holds `TH` in the same shape;
+  - the old English tables (`texts.ts`, `plainTexts.ts`) stay where they are, and `EN` points at them, so the Year ahead and Export code that imports them keeps working;
+  - sentences are functions that take the facts (`main: (o) => …`). Anything that cut English apart, such as `.split('.')[0]` for a first sentence, becomes its own entry (`natureBrief`, `palaceBrief`), because Thai has no full stops;
+  - rules such as a palace's tone live outside the word set (`PALACE_TONE`).
+- **Proof that English did not change:** `src/reading/snapshot.test.ts` writes every reading, detailed and plain, for three people plus one Plum Blossom cast, to `src/reading/__snapshots__/readings.txt`. Moving words must leave this file unchanged. If a wording change is meant, run the test with `-u` and check the diff.
+- **Thai checks:** `plainProblems(reading, banned, 'th')` checks Thai plain mode: no Chinese, Japanese, Korean or Devanagari script, no percentages, no "undefined", and no run of more than 160 characters without a break. Each translated art has a `thai.test.ts` that reads many charts in Thai and fails on English words left behind.
+- **Thai style:**
+  - `thaiList` in `src/i18n/thai.ts` joins lists ("ก ข และค", with commas when the items have spaces);
+  - years stay in the Western count (2026), except in the Thai art, which already uses พ.ศ.;
+  - the arts' own terms stay in their script in the detailed reading (本命星, 五黄殺), as in English;
+  - all Thai goes through the write-like-a-human-thai skill.
+- **Export stays English.** The documents for Claude (`*Text` functions and `src/export/`) are read by an AI, not a person, and stay in English.

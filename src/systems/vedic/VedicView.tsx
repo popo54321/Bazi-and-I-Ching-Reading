@@ -21,6 +21,7 @@ import {
   ordinal,
   type VedicChart,
 } from './vedic'
+import { tr } from '../../i18n/lang'
 import './vedic.css'
 
 type Style = 'north' | 'south'
@@ -185,8 +186,8 @@ export default function VedicView({ chart: base, name }: { chart: ChartResult; n
           </li>
         </ul>
       </section>
-      <ReadingView reading={reading} title="Profile reading" />
-      <CopyText text={vedicText(chart, name, today, ex)} label="Copy chart data" />
+      <ReadingView reading={reading} title={tr({ en: 'Profile reading', th: 'คำทำนายดวงกำเนิด' })} />
+      <CopyText text={vedicText(chart, name, today, ex)} />
     </>
   )
 }

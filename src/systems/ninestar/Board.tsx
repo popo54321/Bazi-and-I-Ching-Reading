@@ -1,4 +1,6 @@
-import { PALACE_EN, STARS, type Board as B, type DirectionInfo, type Palace, type Star } from './ninestar'
+import { pick } from '../../i18n/lang'
+import { NINESTAR_WORDS } from './words'
+import { STARS, type Board as B, type DirectionInfo, type Palace, type Star } from './ninestar'
 
 /** Japanese layout: south at the top. */
 const ROWS: Palace[][] = [
@@ -17,7 +19,7 @@ export default function Board({ board, title, mine, dirs }: { board: B; title: s
           const d = dirs?.find((x) => x.palace === p)
           return (
             <div key={p} className={`ns-cell${s === mine ? ' mine' : ''}${d ? ` ${d.status}` : ''}`} title={d?.reasons.join('; ')}>
-              <span className="ns-dir">{p === 'C' ? '' : PALACE_EN[p]}</span>
+              <span className="ns-dir">{p === 'C' ? '' : pick(NINESTAR_WORDS).palace[p]}</span>
               <b style={{ color: STARS[s].hex }}>{STARS[s].ja.slice(0, 2)}</b>
               <span className="ns-num">{s}</span>
             </div>

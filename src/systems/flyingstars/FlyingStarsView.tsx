@@ -27,6 +27,7 @@ import { MountainRing, NatalGrid } from './FsGrid'
 import { homeChart, loadHomes, newHomeId, readSectors, saveHomes, visitNote, type Home } from './home'
 import { chartSummary, flyingStarsReading, flyingStarsText } from './reading'
 import { FORMATION_TEXT, KUA_TEXT, MANSION_TEXT, PALACE_EN, PALACE_ZH, STAR_FS, TIMELINESS_TEXT } from './texts'
+import { tr } from '../../i18n/lang'
 import './flyingstars.css'
 
 const PERIODS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as Star[]
@@ -107,8 +108,8 @@ export default function FlyingStarsView({ chart: base, name }: { chart: ChartRes
         )}
       </section>
 
-      <ReadingView reading={reading} title="Profile reading" />
-      <CopyText text={text} label="Copy chart data" />
+      <ReadingView reading={reading} title={tr({ en: 'Profile reading', th: 'คำทำนายดวงกำเนิด' })} />
+      <CopyText text={text} />
     </>
   )
 }
