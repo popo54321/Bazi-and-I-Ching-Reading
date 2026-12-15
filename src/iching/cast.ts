@@ -5,8 +5,9 @@
 import { Solar } from 'lunar-typescript'
 import { BRANCHES, BRANCH_INFO, ELEMENT_CN, type Branch, type Element } from '../shared/ganzhi'
 import { hexagramByLines, hexagramOf, trigramByLines, trigramByNum, type Hexagram, type Line, type Trigram } from './data'
+import { DIRECTIONS, SIGN_GROUPS, splitWords } from './signs'
 
-export type CastMethod = 'time' | 'numbers' | 'three-numbers'
+export type CastMethod = CastInput['method']
 
 export interface TimeCastInput {
   method: 'time'
@@ -35,7 +36,36 @@ export interface ThreeNumbersCastInput {
   c: number
 }
 
-export type CastInput = TimeCastInput | NumbersCastInput | ThreeNumbersCastInput
+export interface CountCastInput {
+  method: 'count'
+  /** How many things were seen, or sounds heard (物數占, 聲音占). */
+  n: number
+  /** The time it was noticed: its hour gives the lower trigram and joins the moving-line sum. */
+  addHour: Moment
+}
+
+export interface SignCastInput {
+  method: 'sign'
+  /** A sign from SIGN_GROUPS, as "group:index". */
+  sign: string
+  /** A direction id from DIRECTIONS: where the sign was, or where it came from. */
+  direction: string
+  addHour: Moment
+}
+
+export interface WordCastInput {
+  method: 'word'
+  /** A word, name or phrase (字占). */
+  text: string
+}
+
+export type CastInput = TimeCastInput | NumbersCastInput | ThreeNumbersCastInput | CountCastInput | SignCastInput | WordCastInput
+
+/** The sign a "group:index" key names. */
+export function signOf(key: string) {
+  const [g, i] = key.split(':')
+  return SIGN_GROUPS.find((x) => x.id === g)?.signs[Number(i)]
+}
 
 export const mod = (n: number, m: number): number => {
   const r = ((n % m) + m) % m
@@ -117,6 +147,58 @@ export function castNumbers(input: CastInput): CastSteps {
       working.push(`Moving line: ${a} + ${b} = ${movingSum}, remainder by 6 = ${mod(movingSum, 6)}`)
     }
     return { upperNum: mod(a, 8), lowerNum: mod(b, 8), movingNum: mod(movingSum, 6), working, lunar }
+  }
+  if (input.method === 'count') {
+    const n = Math.trunc(input.n)
+    const lunar = lunarTime(input.addHour)
+    const h = branchNumber(lunar.hourBranch)
+    return {
+      upperNum: mod(n, 8),
+      lowerNum: mod(n + h, 8),
+      movingNum: mod(n + h, 6),
+      lunar,
+      working: [
+        `Upper trigram: the count ${n}, remainder by 8 = ${mod(n, 8)}`,
+        `Lower trigram: ${n} + hour ${lunar.hourBranch} (${h}) = ${n + h}, remainder by 8 = ${mod(n + h, 8)}`,
+        `Moving line: ${n + h}, remainder by 6 = ${mod(n + h, 6)}`,
+      ],
+    }
+  }
+  if (input.method === 'sign') {
+    const sign = signOf(input.sign)
+    const dir = DIRECTIONS.find((d) => d.id === input.direction)
+    if (!sign || !dir) throw new Error('Unknown sign or direction')
+    const lunar = lunarTime(input.addHour)
+    const h = branchNumber(lunar.hourBranch)
+    const up = trigramByNum(sign.trigram)
+    const low = trigramByNum(dir.trigram)
+    const sum = sign.trigram + dir.trigram + h
+    return {
+      upperNum: sign.trigram,
+      lowerNum: dir.trigram,
+      movingNum: mod(sum, 6),
+      lunar,
+      working: [
+        `Upper trigram: the sign, ${sign.en.toLowerCase()} (${sign.zh}), belongs to ${up.zh} ${up.en} = ${sign.trigram}`,
+        `Lower trigram: the direction, ${dir.en.toLowerCase()}, belongs to ${low.zh} ${low.en} in the Later Heaven (後天) arrangement = ${dir.trigram}`,
+        `Moving line: ${sign.trigram} + ${dir.trigram} + hour ${lunar.hourBranch} (${h}) = ${sum}, remainder by 6 = ${mod(sum, 6)}`,
+      ],
+    }
+  }
+  if (input.method === 'word') {
+    const parts = splitWords(input.text)
+    if (!parts) throw new Error('Too few letters')
+    const { upper, lower, upperCount: u, lowerCount: l } = parts
+    return {
+      upperNum: mod(u, 8),
+      lowerNum: mod(l, 8),
+      movingNum: mod(u + l, 6),
+      working: [
+        `Upper part: “${upper}”, ${u} letters, remainder by 8 = ${mod(u, 8)}`,
+        `Lower part: “${lower}”, ${l} letters, remainder by 8 = ${mod(l, 8)}`,
+        `Moving line: ${u} + ${l} = ${u + l}, remainder by 6 = ${mod(u + l, 6)}`,
+      ],
+    }
   }
   const a = Math.trunc(input.a)
   const b = Math.trunc(input.b)
@@ -242,7 +324,7 @@ export function readPlumBlossom(input: CastInput, when?: Moment): PlumReading {
   const changedRelation = relationToBody(body.element, changedTrigram.element)
 
   let season: PlumReading['season']
-  const moment = when ?? (input.method === 'time' ? input : input.method === 'numbers' ? input.addHour : undefined)
+  const moment = when ?? (input.method === 'time' ? input : 'addHour' in input ? input.addHour : undefined)
   if (moment) {
     const mb = seasonBranch(moment)
     const el = BRANCH_INFO[mb].element

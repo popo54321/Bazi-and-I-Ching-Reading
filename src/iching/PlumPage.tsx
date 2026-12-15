@@ -2,13 +2,14 @@ import { useMemo, useState } from 'react'
 import ReadingView from '../reading/ReadingView'
 import CopyText from '../systems/CopyText'
 import HexagramFigure from './HexagramFigure'
-import { readPlumBlossom, type CastInput, type Moment } from './cast'
+import { readPlumBlossom, type CastInput, type CastMethod, type Moment } from './cast'
+import { DIRECTIONS, SIGN_GROUPS, splitWords } from './signs'
 import { plumReading, plumText } from './reading'
 import { TOPICS, TOPIC_EN, type Topic } from './texts'
 import './plum.css'
 import '../people/people.css'
 
-type Method = 'time' | 'numbers' | 'three-numbers'
+type Method = CastMethod
 interface Saved {
   at: string
   question: string
@@ -43,6 +44,10 @@ export default function PlumPage() {
   const [method, setMethod] = useState<Method>('time')
   const [when, setWhen] = useState(() => toLocal(nowMoment()))
   const [nums, setNums] = useState({ a: '', b: '', c: '' })
+  const [count, setCount] = useState('')
+  const [sign, setSign] = useState('person:0')
+  const [direction, setDirection] = useState('n')
+  const [word, setWord] = useState('')
   const [cast, setCast] = useState<Saved | null>(null)
   const [history, setHistory] = useState<Saved[]>(loadHistory)
   const [error, setError] = useState('')
@@ -60,9 +65,17 @@ export default function PlumPage() {
     else if (method === 'numbers') {
       if (!(n(nums.a) > 0 && n(nums.b) > 0)) return setError('Enter two whole numbers above 0.')
       input = { method: 'numbers', a: n(nums.a), b: n(nums.b), addHour: m }
-    } else {
+    } else if (method === 'three-numbers') {
       if (!(n(nums.a) > 0 && n(nums.b) > 0 && n(nums.c) > 0)) return setError('Enter three whole numbers above 0.')
       input = { method: 'three-numbers', a: n(nums.a), b: n(nums.b), c: n(nums.c) }
+    } else if (method === 'count') {
+      if (!(n(count) > 0)) return setError('Enter how many you counted, a whole number above 0.')
+      input = { method: 'count', n: n(count), addHour: m }
+    } else if (method === 'sign') {
+      input = { method: 'sign', sign, direction, addHour: m }
+    } else {
+      if (!splitWords(word)) return setError('Enter a word or name with at least two letters.')
+      input = { method: 'word', text: word.trim() }
     }
     const s: Saved = { at: new Date().toISOString(), question: question.trim(), topic, input, when: m }
     setCast(s)
@@ -108,6 +121,9 @@ export default function PlumPage() {
             {(
               [
                 ['time', 'the time you ask'],
+                ['sign', 'a sign you notice'],
+                ['count', 'a count of things or sounds'],
+                ['word', 'a word or name'],
                 ['numbers', 'two numbers'],
                 ['three-numbers', 'three numbers'],
               ] as [Method, string][]
@@ -117,7 +133,51 @@ export default function PlumPage() {
               </button>
             ))}
           </div>
-          {method !== 'time' && (
+          {method === 'count' && (
+            <div className="row">
+              <label>
+                How many
+                <input type="text" inputMode="numeric" size={6} value={count} onChange={(e) => setCount(e.target.value.replace(/\D/g, ''))} />
+              </label>
+            </div>
+          )}
+          {method === 'sign' && (
+            <div className="row">
+              <label>
+                What you noticed
+                <select value={sign} onChange={(e) => setSign(e.target.value)}>
+                  {SIGN_GROUPS.map((g) => (
+                    <optgroup key={g.id} label={g.name}>
+                      {g.signs.map((x, i) => (
+                        <option key={i} value={`${g.id}:${i}`}>
+                          {x.en} {x.zh}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Where it was, or where it came from
+                <select value={direction} onChange={(e) => setDirection(e.target.value)}>
+                  {DIRECTIONS.map((d) => (
+                    <option key={d.id} value={d.id}>
+                      {d.en}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          )}
+          {method === 'word' && (
+            <div className="row">
+              <label>
+                Word, name or phrase
+                <input type="text" className="question" value={word} onChange={(e) => setWord(e.target.value)} placeholder="The first words you hear or read" />
+              </label>
+            </div>
+          )}
+          {(method === 'numbers' || method === 'three-numbers') && (
             <div className="row">
               <label>
                 First number
@@ -139,6 +199,12 @@ export default function PlumPage() {
             {method === 'time' && 'The traditional way: the year animal, lunar month, lunar day and two-hour period of the moment you ask make the hexagram.'}
             {method === 'numbers' && 'Think of two numbers, or use ones you notice (a house number, a count of things you see). The first makes the upper trigram, the second the lower, and the hour is added for the moving line.'}
             {method === 'three-numbers' && 'Three numbers: upper trigram, lower trigram and moving line, with nothing added.'}
+            {method === 'count' &&
+              'The classic counting method (物數占, 聲音占): count something that catches your attention as you think of the question, such as birds on a wire, knocks at the door or a bell’s strokes. The count makes the upper trigram; the count plus the hour makes the lower trigram and the moving line.'}
+            {method === 'sign' &&
+              'Reading the signs around you (外應): Shao Yong cast from what happened in front of him, such as two sparrows fighting on a plum branch. Pick what caught your eye and where it was. The thing gives the upper trigram, by the images of the 說卦傳; the direction gives the lower trigram, by the Later Heaven (後天) compass; the hour joins the moving-line sum.'}
+            {method === 'word' &&
+              'The word method (字占): the classic splits a phrase in two, the smaller part on top, and counts the strokes of the Chinese characters. For other scripts this counts letters instead: the words are split in two (fewer words on top), or a single word down the middle. For Chinese, you can count the strokes yourself and use “two numbers”.'}
           </p>
           {error && <p className="error">{error}</p>}
           <div>

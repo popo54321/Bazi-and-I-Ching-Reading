@@ -77,7 +77,7 @@ Po decided on 15 December 2026: the APK waits until after step 12, together with
 
 Po's words: there are many ways to form the trigrams in Plum Blossom, even from things around you, and wants "the deep root of this art"; also other fortune-telling arts in the same tab, now called Fortune telling.
 
-- [ ] More Plum Blossom casting methods, each with its source: from what you see or hear around you (外應: an object, colour, direction, animal or person mapped to a trigram by the 八卦類象 lists), by counting sounds, by the strokes or characters of a word or name, by a person's position or direction, by the time a question arrives (already built) and by numbers (already built).
+- [x] More Plum Blossom casting methods, each with its source (done: a sign you notice with its direction, a count of things or sounds, a word or name; see HANDOVER "Plum Blossom casting methods"): from what you see or hear around you (外應: an object, colour, direction, animal or person mapped to a trigram by the 八卦類象 lists), by counting sounds, by the strokes or characters of a word or name, by a person's position or direction, by the time a question arrives (already built) and by numbers (already built).
 - [ ] Other arts in the same tab. Po chose (15 December 2026): 六爻 three-coin casting with 納甲, 小六壬 finger reckoning, and 大六壬 (the big one, build it last). Po did not pick fortune sticks, Tarot or 測字.
   - [ ] 六爻 three coins
   - [ ] 小六壬 finger reckoning
