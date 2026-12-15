@@ -119,6 +119,10 @@ export default function ChartForm({ value: f, onChange, timeNotes }: Props) {
                 Longitude <span className="muted small">(° east, negative for west)</span>
                 <input value={f.manualLongitude} onChange={(e) => set('manualLongitude', e.target.value)} placeholder="100.5" />
               </label>
+              <label>
+                Latitude <span className="muted small">(° north, negative for south)</span>
+                <input value={f.manualLatitude ?? ''} onChange={(e) => set('manualLatitude', e.target.value)} placeholder="13.75" />
+              </label>
             </div>
           )}
         </div>

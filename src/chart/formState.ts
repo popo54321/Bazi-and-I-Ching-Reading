@@ -9,6 +9,7 @@ export interface FormState {
   place: Place | null
   manualZone: string
   manualLongitude: string
+  manualLatitude: string
   gender: Gender
   useTrueSolarTime: boolean
   ziHourRule: ZiHourRule
@@ -22,6 +23,7 @@ export const DEFAULT_FORM: FormState = {
   place: BUILT_IN_PLACES[0],
   manualZone: '',
   manualLongitude: '',
+  manualLatitude: '',
   gender: 'male',
   useTrueSolarTime: false,
   ziHourRule: 'next-day',
@@ -38,9 +40,11 @@ export function formToInput(f: FormState): ChartInput {
   }
   let timeZone: string
   let longitude: number | undefined
+  let latitude: number | undefined
   if (f.place) {
     timeZone = f.place.timeZone
     longitude = f.place.longitude
+    latitude = f.place.latitude
   } else {
     timeZone = f.manualZone.trim()
     if (!timeZone) throw new Error('Enter a time zone, such as Asia/Bangkok.')
@@ -53,12 +57,17 @@ export function formToInput(f: FormState): ChartInput {
       longitude = Number(f.manualLongitude)
       if (Number.isNaN(longitude) || Math.abs(longitude) > 180) throw new Error('Longitude must be between -180 and 180.')
     }
+    if ((f.manualLatitude ?? '').trim()) {
+      latitude = Number(f.manualLatitude)
+      if (Number.isNaN(latitude) || Math.abs(latitude) > 90) throw new Error('Latitude must be between -90 and 90.')
+    }
   }
   return {
     date: { year, month, day },
     time,
     timeZone,
     longitude,
+    latitude,
     placeName: f.place?.name,
     gender: f.gender,
     useTrueSolarTime: f.useTrueSolarTime,

@@ -30,6 +30,7 @@ export interface ChartInput {
   time: { hour: number; minute: number } | null
   timeZone: string // IANA, e.g. 'Asia/Bangkok'
   longitude?: number // degrees east, needed for true solar time
+  latitude?: number // degrees north, needed for Western and Thai houses
   placeName?: string
   gender: Gender
   useTrueSolarTime: boolean

@@ -60,7 +60,7 @@ export const SYSTEMS: SystemInfo[] = [
     id: 'western',
     name: 'Western astrology',
     native: 'Tropical natal chart',
-    ready: false,
+    ready: true,
     origin: 'Babylon and Hellenistic Egypt. Babylonian sky omens were joined with Greek geometry in Alexandria around the 2nd century BC; Ptolemy wrote it down in the Tetrabiblos (2nd century AD). Passed through Persian and Arabic scholars to medieval Europe, and revived as psychological astrology in the 20th century.',
     how: 'The Sun, Moon and planets are placed in the twelve signs, measured from the spring equinox (tropical zodiac). The ascendant and houses show where each part of life plays out, and the angles between planets (aspects) show how they work together.',
     goodAt: [

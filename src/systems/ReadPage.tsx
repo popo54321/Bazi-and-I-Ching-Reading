@@ -4,6 +4,7 @@ import { chartFor } from '../people/personChart'
 import { useZiHourRule } from '../shared/settings'
 import SystemsPage from './SystemsPage'
 import BaziView from './bazi/BaziView'
+import WesternView from './western/WesternView'
 import { SYSTEMS, useSystem } from './systems'
 import '../chart/chart.css'
 import '../people/people.css'
@@ -45,6 +46,7 @@ export default function ReadPage({ onEdit }: { onEdit: () => void }) {
       {result.error && <div className="card error">{result.error} <button className="link" onClick={onEdit}>Fix the birth details</button></div>}
       {system === null && <SystemsPage onPick={setSystem} />}
       {system === 'bazi' && result.chart && <BaziView chart={result.chart} name={name} />}
+      {system === 'western' && result.chart && <WesternView chart={result.chart} name={name} />}
     </div>
   )
 }
