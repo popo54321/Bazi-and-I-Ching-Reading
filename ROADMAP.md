@@ -62,9 +62,9 @@ To do:
 
 - [x] A tab with one long article per art (the nine chart arts and the I Ching), switched with buttons: history, what people use it for, how it works, schools, limits, what the app does for it, words to know and further reading. Also in this round: the Year ahead "Theme" mark became "Not rated", with a key to all the marks (#44). See HANDOVER "About the arts".
 
-### 6. Add good days to a phone calendar
+### 6. Add good days to a phone calendar: built
 
-- [ ] From Good days and Today, download chosen days and times as an `.ics` file that a phone calendar can open.
+- [x] From Good days and Today, download chosen days and times as an `.ics` file that a phone calendar can open. Good days has a tick on each day, "Download ticked days" and "Download the best 10", each event covering the day's best time or the whole day; Today adds the good stretches still ahead. See HANDOVER "Calendar files".
 
 ### 7. Android install button and a downloadable APK (Po asked)
 

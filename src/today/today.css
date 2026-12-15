@@ -10,3 +10,4 @@
 .today-arts li { display: grid; grid-template-columns: 9.5rem 3rem minmax(0, 1fr); gap: 0.5rem; align-items: baseline; }
 .today-art-name { font-weight: 600; }
 @media (max-width: 520px) { .today-arts li { grid-template-columns: 7rem 2.8rem minmax(0, 1fr); } }
+.today-ics { margin: 0.4rem 0; }

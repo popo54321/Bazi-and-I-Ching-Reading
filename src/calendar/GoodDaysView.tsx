@@ -15,6 +15,8 @@ import { GROUPS, groupOfArt, type GroupId } from '../systems/groups'
 import { GROUP_THEME } from '../systems/themes'
 import SlotTimeline from './gooddays/SlotTimeline'
 import { useGdPerson } from './gooddays/useGdPerson'
+import { dayEvents, type EventShape } from './gooddays/calendarFile'
+import { downloadIcs, toIcs } from './ics'
 
 const ART_KEY = 'bazi.goodDaysArt'
 const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
@@ -117,12 +119,15 @@ function ArtBlock({ a, showName, waking }: { a: ArtDay; showName: boolean; wakin
 
 const MARK: Record<string, string> = { Excellent: '★', Good: '✓', Fair: '·', Avoid: '✗' }
 
-function DayCard({ d, all, waking }: { d: DayResult; all: boolean; waking: boolean }) {
+function DayCard({ d, all, waking, picked, onPick }: { d: DayResult; all: boolean; waking: boolean; picked: boolean; onPick: () => void }) {
   const byGroup = GD_GROUPS.map((g) => ({ g, arts: d.arts.filter((a) => groupOfArt(a.art) === g.id) })).filter((x) => x.arts.length)
   const [open, setOpen] = useState(false)
   return (
     <div className={`good-day grade-${d.grade.toLowerCase()}`}>
       <div className="gd-head" onClick={() => all && setOpen(!open)}>
+        <label className="gd-pick" title="Tick to add this day to the calendar file" onClick={(e) => e.stopPropagation()}>
+          <input type="checkbox" checked={picked} onChange={onPick} aria-label={`Add ${d.iso} to the calendar file`} />
+        </label>
         <span className="gd-date">
           {d.iso} <span className="muted">{WEEK[d.weekday]}</span>
         </span>
@@ -225,6 +230,21 @@ export default function GoodDaysView() {
   const everyDay = sortBy === 'score' ? [...results].sort((a, b) => b.score - a.score || a.iso.localeCompare(b.iso)) : results
   const shown = showAll ? everyDay : sortBy === 'score' ? ranked.slice(0, 10) : byDate(ranked.slice(0, 10))
   const noZiwei = !!person && !person.ziwei
+  const [picked, setPicked] = useState<Set<string>>(() => new Set())
+  const [shape, setShape] = useState<EventShape>('best')
+  const pick = (iso: string) =>
+    setPicked((old) => {
+      const next = new Set(old)
+      if (next.has(iso)) next.delete(iso)
+      else next.add(iso)
+      return next
+    })
+  const tickedDays = results.filter((d) => picked.has(d.iso))
+  const save = (list: DayResult[]) => {
+    if (!list.length) return
+    const events = dayEvents(byDate(list), { purpose, place, name: person ? who?.name : undefined, waking: daytime, shape, key: art.replace(':', '-') })
+    downloadIcs(`good-days-${purpose.id}-${list.length === 1 ? list[0].iso : `${byDate(list)[0].iso}-on`}.ics`, toIcs(events, `Good days: ${purpose.en}`))
+  }
 
   return (
     <div className="calendar good-days">
@@ -329,9 +349,33 @@ export default function GoodDaysView() {
           {showAll ? 'Show the best 10' : sortBy === 'score' ? 'Show every day, best first' : 'Show every day in date order'}
         </button>
       </p>
+      <div className="card gd-ics small">
+        <b>Add to your phone calendar.</b> Tick the days you want below, or take the best 10.
+        <div className="gd-ics-row">
+          <label>
+            Each event covers{' '}
+            <select value={shape} onChange={(e) => setShape(e.target.value as EventShape)}>
+              <option value="best">the day’s best time</option>
+              <option value="day">the whole day</option>
+            </select>
+          </label>
+          <button className="btn" disabled={!tickedDays.length} onClick={() => save(tickedDays)}>
+            Download {tickedDays.length || ''} ticked day{tickedDays.length === 1 ? '' : 's'}
+          </button>
+          <button className="btn secondary" disabled={!ranked.length} onClick={() => save(ranked.slice(0, 10))}>
+            Download the best {Math.min(10, ranked.length) || 10}
+          </button>
+        </div>
+        <p className="muted">
+          The file (.ics) opens in most calendar apps. On iPhone, tap the downloaded file and press Add All. On Android, Samsung Calendar and most
+          other calendar apps open it directly; Google Calendar takes it on its website, under Settings, Import and export. Each event notes what
+          every art said. The best time is the longest stretch {all ? 'the arts rate good together' : 'the art rates good'}; a day with none becomes an
+          all-day event.
+        </p>
+      </div>
       <div className="good-list">
         {shown.map((d) => (
-          <DayCard key={`${art}-${d.iso}`} d={d} all={all} waking={daytime} />
+          <DayCard key={`${art}-${d.iso}`} d={d} all={all} waking={daytime} picked={picked.has(d.iso)} onPick={() => pick(d.iso)} />
         ))}
       </div>
       <p className="small muted">
