@@ -3,16 +3,9 @@ import { activePerson, personLabel, setActive, usePeople } from '../people/peopl
 import { chartFor } from '../people/personChart'
 import { useZiHourRule } from '../shared/settings'
 import SystemsPage from './SystemsPage'
-import BaziView from './bazi/BaziView'
-import WesternView from './western/WesternView'
-import ThaiView from './thai/ThaiView'
-import NineStarView from './ninestar/NineStarView'
-import SajuView from './saju/SajuView'
-import NumerologyView from './numerology/NumerologyView'
-import FlyingStarsView from './flyingstars/FlyingStarsView'
-import ZiweiView from './ziwei/ZiweiView'
-import VedicView from './vedic/VedicView'
-import { SYSTEMS, useSystem } from './systems'
+import GroupPage from './GroupPage'
+import { GROUPS, groupInfo, groupOfArt, useGroupChoice } from './groups'
+import { groupThemeStyle } from './themes'
 import '../chart/chart.css'
 import '../people/people.css'
 
@@ -20,9 +13,10 @@ export default function ReadPage({ onEdit }: { onEdit: () => void }) {
   const s = usePeople()
   const person = activePerson(s)
   const [zi] = useZiHourRule()
-  const [system, setSystem] = useSystem()
+  const [choice, choose, clearFocus] = useGroupChoice()
   const result = useMemo(() => chartFor(person.form, zi), [person.form, zi])
   const name = person.form.name.trim() || undefined
+  const group = choice.group ? groupInfo(choice.group) : null
 
   return (
     <div className="read-page">
@@ -40,27 +34,22 @@ export default function ReadPage({ onEdit }: { onEdit: () => void }) {
           <button className="link" onClick={onEdit}>edit details</button>
         </label>
         <div className="system-pills">
-          {SYSTEMS.filter((x) => x.ready).map((x) => (
-            <button key={x.id} className={`person-chip${system === x.id ? ' active' : ''}`} onClick={() => setSystem(x.id)}>
-              {x.name} <span className="small">{x.native.split(' · ')[0]}</span>
+          {GROUPS.map((g) => (
+            <button key={g.id} className={`person-chip${choice.group === g.id ? ' active' : ''}`} style={groupThemeStyle(g.id)} onClick={() => choose(g.id)}>
+              {g.name}
+              {g.native !== g.name && <span className="small"> {g.native}</span>}
             </button>
           ))}
-          <button className={`person-chip${system === null ? ' active' : ''}`} onClick={() => setSystem(null)}>
+          <button className={`person-chip${choice.group === null ? ' active' : ''}`} onClick={() => choose(null)}>
             All systems
           </button>
         </div>
       </div>
       {result.error && <div className="card error">{result.error} <button className="link" onClick={onEdit}>Fix the birth details</button></div>}
-      {system === null && <SystemsPage onPick={setSystem} />}
-      {system === 'bazi' && result.chart && <BaziView chart={result.chart} name={name} />}
-      {system === 'western' && result.chart && <WesternView chart={result.chart} name={name} />}
-      {system === 'thai' && result.chart && <ThaiView chart={result.chart} name={name} />}
-      {system === 'ninestar' && result.chart && <NineStarView chart={result.chart} name={name} />}
-      {system === 'saju' && result.chart && <SajuView chart={result.chart} name={name} />}
-      {system === 'numerology' && result.chart && <NumerologyView chart={result.chart} name={name} personId={person.id} />}
-      {system === 'flyingstars' && result.chart && <FlyingStarsView chart={result.chart} name={name} />}
-      {system === 'ziwei' && result.chart && <ZiweiView chart={result.chart} name={name} />}
-      {system === 'vedic' && result.chart && <VedicView chart={result.chart} name={name} />}
+      {group === null && <SystemsPage onPick={(id) => choose(groupOfArt(id), id)} onPickGroup={(g) => choose(g)} />}
+      {group && result.chart && (
+        <GroupPage key={group.id} group={group} chart={result.chart} name={name} personId={person.id} focus={choice.focus} onFocused={clearFocus} />
+      )}
     </div>
   )
 }

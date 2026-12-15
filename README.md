@@ -1,6 +1,6 @@
 # Bazi & I Ching Reading
 
-Web app that reads a person through Bazi (Four Pillars), Western astrology, Thai astrology (โหราศาสตร์ไทย) and Japanese Nine Star Ki (九星気学), each with a calendar, plus Plum Blossom I Ching (梅花易數) casting. Everything runs in the browser.
+Web app that reads a person through nine traditional arts, grouped by where they came from so each tradition is read together on one page: Chinese (Bazi, Zi Wei Dou Shu, Feng shui Flying Stars), Japanese (Nine Star Ki), Korean (Saju), Thai, Indian (Vedic) and Western (astrology, numerology). Each art has its own calendar and its own light colour theme, plus Plum Blossom I Ching (梅花易數) casting. Everything runs in the browser.
 
 Live: https://popo54321.github.io/Bazi-and-I-Ching-Reading/ · Full project notes: [HANDOVER.md](HANDOVER.md)
 
@@ -20,7 +20,7 @@ npm run build    # production build
 - `src/calendar/` – Bazi calendar for any year
 - `src/export/` – Bazi chart text export
 - `src/people/` – saved people, download and load
-- `src/systems/` – the picking page and each art (`bazi`, `western`, `thai`, `ninestar`)
+- `src/systems/` – each art in its own folder, the groups by tradition (`groups.ts`), the group page with its "Read together" summary (`GroupPage.tsx`, `together.ts`) and the per-art themes (`themes.ts`)
 - `src/astro/` – Western planet positions and houses
 - `src/iching/` – Plum Blossom I Ching
 - `src/shared/settings.ts` – settings shared by every page (the 23:00 day rule)

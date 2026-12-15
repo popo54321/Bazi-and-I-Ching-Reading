@@ -8,11 +8,14 @@ import NumerologyCalendar from '../systems/numerology/NumerologyCalendar'
 import FlyingStarsCalendar from '../systems/flyingstars/FlyingStarsCalendar'
 import ZiweiCalendar from '../systems/ziwei/ZiweiCalendar'
 import VedicCalendar from '../systems/vedic/VedicCalendar'
+import { GROUPS, groupOfArt } from '../systems/groups'
+import { groupThemeStyle, themeStyle } from '../systems/themes'
 import '../systems/thai/thai.css'
+import '../systems/themes.css'
 import '../people/people.css'
 
 const ARTS = [
-  { id: 'bazi', name: 'Chinese', native: '萬年曆' },
+  { id: 'bazi', name: 'Chinese almanac', native: '萬年曆' },
   { id: 'thai', name: 'Thai', native: 'ปฏิทินไทย' },
   { id: 'western', name: 'Western', native: '☉ ☽' },
   { id: 'ninestar', name: 'Japanese', native: '九星 六曜' },
@@ -24,32 +27,51 @@ const ARTS = [
 ] as const
 type Art = (typeof ARTS)[number]['id']
 const KEY = 'bazi.calendarArt'
+const isArt = (v: string | null): v is Art => ARTS.some((a) => a.id === v)
 
 export default function CalendarPage() {
-  const [art, setArt] = useState<Art>(() => (localStorage.getItem(KEY) as Art) || 'bazi')
+  const [art, setArt] = useState<Art>(() => {
+    const v = globalThis.localStorage?.getItem(KEY) ?? null
+    return isArt(v) ? v : 'bazi'
+  })
   const pick = (a: Art) => {
     setArt(a)
     localStorage.setItem(KEY, a)
   }
+  const group = groupOfArt(art)
+  // Calendars of the chosen group, in the group's order.
+  const inGroup = GROUPS.find((g) => g.id === group)!.arts.map((id) => ARTS.find((a) => a.id === id)!)
   return (
     <>
-      <div className="art-pills">
+      <div className="cal-groups">
         <span className="small muted">Calendar of:</span>
-        {ARTS.map((a) => (
-          <button key={a.id} className={`person-chip${art === a.id ? ' active' : ''}`} onClick={() => pick(a.id)}>
-            {a.name} <span className="small">{a.native}</span>
+        {GROUPS.map((g) => (
+          <button key={g.id} className={`person-chip${group === g.id ? ' active' : ''}`} style={groupThemeStyle(g.id)} onClick={() => group !== g.id && pick(g.arts[0] as Art)}>
+            {g.name}
+            {g.native !== g.name && <span className="small"> {g.native}</span>}
           </button>
         ))}
       </div>
-      {art === 'bazi' && <CalendarView />}
-      {art === 'thai' && <ThaiCalendar />}
-      {art === 'western' && <WesternCalendar />}
-      {art === 'ninestar' && <NineStarCalendar />}
-      {art === 'saju' && <SajuCalendar />}
-      {art === 'numerology' && <NumerologyCalendar />}
-      {art === 'flyingstars' && <FlyingStarsCalendar />}
-      {art === 'ziwei' && <ZiweiCalendar />}
-      {art === 'vedic' && <VedicCalendar />}
+      {inGroup.length > 1 && (
+        <div className="cal-arts">
+          {inGroup.map((a) => (
+            <button key={a.id} className={`person-chip${art === a.id ? ' active' : ''}`} style={themeStyle(a.id)} onClick={() => pick(a.id)}>
+              {a.name} <span className="small">{a.native}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="art-theme cal-theme" style={themeStyle(art)}>
+        {art === 'bazi' && <CalendarView />}
+        {art === 'thai' && <ThaiCalendar />}
+        {art === 'western' && <WesternCalendar />}
+        {art === 'ninestar' && <NineStarCalendar />}
+        {art === 'saju' && <SajuCalendar />}
+        {art === 'numerology' && <NumerologyCalendar />}
+        {art === 'flyingstars' && <FlyingStarsCalendar />}
+        {art === 'ziwei' && <ZiweiCalendar />}
+        {art === 'vedic' && <VedicCalendar />}
+      </div>
     </>
   )
 }

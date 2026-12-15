@@ -30,7 +30,8 @@ Birth details are entered once on the first tab and shared by every art. Several
 Other parts:
 
 - `src/people/`: saved people, the "me" person used by calendars, download and load of the people file (`bazi-iching-people` format).
-- `src/systems/systems.ts` and `SystemsPage.tsx`: the picking page with each art's origin, how it works, strengths and limits.
+- `src/systems/systems.ts` and `SystemsPage.tsx`: the picking page with each art's origin, how it works, strengths and limits, laid out by group.
+- `src/systems/groups.ts`, `GroupPage.tsx`, `together.ts`, `TogetherCard.tsx`, `themes.ts`, `themes.css`: the Readings tab by tradition, the "Read together" summary and the per-art themes (see "Groups and themes" below).
 - `src/shared/settings.ts`: the one 23:00 day rule shared by chart and calendar.
 - `src/export/`: the Bazi `bazi-chart/v1` text export (see `docs/claude-export.md`).
 - `docs/decisions.md`: rules and defaults chosen for Bazi, and why.
@@ -46,6 +47,17 @@ Libraries: Vite 8, React 19, TypeScript, Vitest, oxlint, `lunar-typescript` (Chi
 - Po: 신미 일주, 신강 (득령 and 득지, not 득세), 용신 목 by 억부 (조후 壬甲 agrees), 희신 수, 기신 금; 대운 forward, 대운수 7, now 辛未 대운 (2021 to 2030, 복음 with the day pillar); 삼재 2028 to 2030; 신살 백호살 (月), 현침살, 귀문관살 and 원진살 (戌巳), yin-stem 양인; 공망 戌亥 hits the year branch.
 - School choices: mainstream 자평 school; 12신살 shown from both year and day branch; 양인 for yin stems shown with a caution; 괴강 = 경진 경술 임진 임술 무술 on the day pillar; 현침 counted when in the day pillar or twice; 천을귀인 from the day stem, with the year stem as a secondary base; 삼재 counted from 입춘.
 - Known limits: Korea used UTC+8:30 for its calendar in 1954 to 1961; the almanac uses UTC+9 throughout, so lunar dates in those years may differ by a day from KASI's. Substitute holidays (대체공휴일) and one-off holidays are not listed. The 대운 verdicts are a rule-of-thumb score, not a master's judgement of every combination.
+
+## Groups and themes (Readings and Calendar tabs)
+
+Po asked to read the arts of one tradition together, since many overlap, and for each reading to have its own look.
+
+- Groups are defined once in `src/systems/groups.ts`: Chinese 中國 (Bazi, Zi Wei Dou Shu, Flying Stars; the group page links to the I Ching tab), Japanese 日本 (Nine Star Ki), Korean 한국 (Saju), Thai ไทย (Thai astrology), Indian भारत (Vedic), Western (Western astrology, Numerology). A new art must be added to one group; `groups.test.ts` fails otherwise.
+- Readings tab: pick a group or "All systems". A group page (`GroupPage.tsx`) shows the group's origin, a "Read together" card, a sticky jump bar (groups of two or more) and each art's full existing view as a section that can be hidden. Hidden sections are remembered in `bazi.groupOpen.v1`; the chosen group in `bazi.group.v1` (`all` for the picking page). An old saved art (`bazi.system.v1`) still opens: it maps to its group and scrolls to that art once.
+- "Read together" (`together.ts`) only calls the arts' own calculation and reading modules. It shows each art's headline and key facts, then notes where they agree or differ. Chinese: Bazi useful elements turned into directions (Wood east and south-east, Fire south, Earth south-west and north-east, Metal west and north-west, Water north) against the Gua good and bad directions; the Gua trigram's element against the useful elements; the elements of the Zi Wei 命宮 main stars (or the borrowed ones) against the useful elements; the Bazi luck pillar beside the Zi Wei 大限 palace and this year's 化忌. Japanese: main star element against the Bazi Day Master, and this year's Nine Star Ki directions against the Gua directions. Korean: 용신 against Bazi useful elements, 대운 verdict against the Bazi luck pillar verdict. Thai and Indian: rising and Moon signs compared between the two sidereal charts. Western: Cheiro's planet for the Life Path (and the birth number when different) placed in the Western chart, and whether it rules the Sun sign, is the chart ruler or is dignified.
+- Calendar tab: group pills, then the group's calendars (each calendar component unchanged), shown in that art's theme. The saved calendar stays in `bazi.calendarArt`.
+- Themes (`themes.ts`, applied as CSS custom properties; `themes.css`): each art sets `--accent`, `--gold` (second accent), `--accent3`, `--bg` (paper), `--card`, `--border`, `--heading` and `--heading-font` (system fonts only, nothing downloaded). Existing per-art CSS already reads these, so it follows the theme. Light papers only. `groups.test.ts` checks WCAG AA: heading, accent, body and muted text at 4.5:1 on paper and card, light text on the accent at 4.5:1, second and third accents at 3:1 (decorative). Palettes: Bazi cinnabar and gold on rice paper; Zi Wei imperial purple and gold; Flying Stars jade and bronze; Nine Star Ki indigo and vermilion on washi; Saju 오방색 blue, red and yellow on hanji white; Thai deep green and temple gold; Vedic maroon and saffron; Western navy and celestial blue on parchment; Numerology Aegean blue and terracotta. The group page header and pills take the colours of the group's first art.
+- `render.test.tsx` renders every group page, the All systems page and every calendar with react-dom/server (in-memory localStorage) to catch errors.
 
 ## 3. How each calculation was checked
 
@@ -69,7 +81,7 @@ Libraries: Vite 8, React 19, TypeScript, Vitest, oxlint, `lunar-typescript` (Chi
 ```bash
 npm install
 npm run dev        # local dev server
-npm test           # Vitest, all tests (294 at the last count)
+npm test           # Vitest, all tests (450 at the last count)
 npm run lint       # oxlint, must show 0 warnings
 npm run build      # type check and production build
 ```

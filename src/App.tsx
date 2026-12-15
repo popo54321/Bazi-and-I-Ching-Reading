@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import ProfilePage from './people/ProfilePage'
 import ReadPage from './systems/ReadPage'
 import CalendarPage from './calendar/CalendarPage'
@@ -24,6 +24,15 @@ function fromHash(): TabId {
 export default function App() {
   const [tab, setTab] = useState<TabId>(fromHash)
   useSyncMe()
+  // Links such as <a href="#iching"> switch tabs too.
+  useEffect(() => {
+    const onHash = () => {
+      setTab(fromHash())
+      window.scrollTo({ top: 0 })
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
   const choose = (id: TabId) => {
     setTab(id)
     history.replaceState(null, '', `#${id}`)
