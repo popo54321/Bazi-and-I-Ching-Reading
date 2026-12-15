@@ -1,0 +1,226 @@
+import { useMemo, useState } from 'react';
+import './calendar.css';
+import {
+  MAX_YEAR,
+  MIN_YEAR,
+  type CalendarDay,
+  type NatalChart,
+  TEN_GOD_EN,
+  getCalendar,
+  getSolarTerms,
+  hourPillars,
+  interact,
+  parseChart,
+  pillarText,
+  stemElement,
+  type Stem,
+  toCsv,
+  toMarkdown,
+} from './index.ts';
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const STORAGE_KEY = 'bazi-calendar-settings';
+
+interface Settings {
+  year: number;
+  month: number;
+  utcOffset: number;
+  chart: string;
+}
+
+function loadSettings(): Settings {
+  const now = new Date();
+  const fallback = { year: now.getFullYear(), month: now.getMonth() + 1, utcOffset: 7, chart: '' };
+  try {
+    return { ...fallback, ...JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') };
+  } catch {
+    return fallback;
+  }
+}
+
+function parseChartText(text: string): { chart?: NatalChart; error?: string } {
+  const parts = text.trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return {};
+  if (parts.length < 3) return { error: 'Enter at least year, month and day pillars, e.g. 庚午 戊寅 甲子 丙寅' };
+  try {
+    const [year, month, day, hour] = parts;
+    return { chart: parseChart({ year, month, day, hour }) };
+  } catch (e) {
+    return { error: (e as Error).message };
+  }
+}
+
+function download(name: string, text: string, type: string) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: name });
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+const el = (s: Stem) => `el-${stemElement(s).toLowerCase()}`;
+
+function DayCell({ d, chart, selected, onSelect }: { d: CalendarDay; chart?: NatalChart; selected: boolean; onSelect: () => void }) {
+  const i = chart ? interact(d.day, chart) : undefined;
+  const tension = i?.relations.some((r) => r.tone === 'tension');
+  const harmony = i?.relations.some((r) => r.tone === 'harmony');
+  return (
+    <button className={`day ${selected ? 'selected' : ''}`} onClick={onSelect}>
+      <span className="date">{Number(d.date.slice(8))}</span>
+      <span className="lunar">{d.lunar.day === '初一' ? `${d.lunar.leap ? '闰' : ''}${d.lunar.month}月` : d.lunar.day}</span>
+      <span className={`pillar ${el(d.day.stem)}`}>{pillarText(d.day)}</span>
+      {d.terms.map((t) => (
+        <span key={t.zh} className={`term ${t.kind}`}>{t.zh}</span>
+      ))}
+      {i && (
+        <span className="marks">
+          {i.stemTenGod}
+          {harmony && <span className="dot harmony" title="harmony" />}
+          {tension && <span className="dot tension" title="tension" />}
+        </span>
+      )}
+    </button>
+  );
+}
+
+function DayDetail({ d, chart }: { d: CalendarDay; chart?: NatalChart }) {
+  const i = chart ? interact(d.day, chart) : undefined;
+  return (
+    <section className="detail">
+      <h3>
+        {d.date} ({d.weekday}) — day {pillarText(d.day)}
+      </h3>
+      <p>
+        Year {pillarText(d.year)} · Month {pillarText(d.month)}
+        {d.monthChange && (
+          <> → {pillarText(d.monthChange.month)} from {d.monthChange.at}{pillarText(d.monthChange.year) !== pillarText(d.year) && <> (year → {pillarText(d.monthChange.year)})</>}</>
+        )}
+      </p>
+      <p>
+        Lunar {d.lunar.leap ? '闰' : ''}{d.lunar.month}月{d.lunar.day} · Officer {d.officer} · Clashes {d.clash} · Na Yin {d.naYin}
+      </p>
+      {d.terms.map((t) => (
+        <p key={t.zh}>
+          Solar term: {t.zh} {t.en} at {t.time} ({t.kind === 'jie' ? 'starts a new Bazi month' : 'mid-month'})
+        </p>
+      ))}
+      {i && (
+        <>
+          <h4>Against your chart (Day Master {i.dayMaster})</h4>
+          <p>
+            Day stem: {i.stemTenGod} {TEN_GOD_EN[i.stemTenGod]}. Day branch hidden stems:{' '}
+            {i.branchTenGods.map((b) => `${b.stem} ${b.tenGod} ${TEN_GOD_EN[b.tenGod]}`).join(', ')}.
+          </p>
+          {i.relations.length ? (
+            <ul>
+              {i.relations.map((r, k) => (
+                <li key={k} className={r.tone}>
+                  {r.zh} with your {r.with.join(' + ')} pillar: {r.detail}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>No direct combinations or clashes with your pillars.</p>
+          )}
+        </>
+      )}
+      <h4>Hour pillars (local clock)</h4>
+      <div className="hours">
+        {hourPillars(d.day.stem).map((h) => (
+          <span key={h.range}>
+            {h.range} <b className={el(h.pillar.stem)}>{pillarText(h.pillar)}</b>
+          </span>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function CalendarView() {
+  const [s, setS] = useState<Settings>(loadSettings);
+  const [selected, setSelected] = useState<string>();
+  const [note, setNote] = useState('');
+  const update = (patch: Partial<Settings>) => {
+    const next = { ...s, ...patch };
+    setS(next);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  };
+
+  const { chart, error: chartError } = parseChartText(s.chart);
+  const yearOk = Number.isInteger(s.year) && s.year >= MIN_YEAR && s.year <= MAX_YEAR;
+  const days = useMemo(() => (yearOk ? getCalendar(s.year, { utcOffset: s.utcOffset, month: s.month }) : []), [s.year, s.month, s.utcOffset, yearOk]);
+  const terms = useMemo(() => (yearOk ? getSolarTerms(s.year, s.utcOffset) : []), [s.year, s.utcOffset, yearOk]);
+  const lead = days.length ? WEEK.indexOf(days[0].weekday) : 0;
+  const sel = days.find((d) => d.date === selected);
+
+  const exportInput = (whole: boolean) => {
+    const ds = whole ? getCalendar(s.year, { utcOffset: s.utcOffset }) : days;
+    const ts = whole ? terms : terms.filter((t) => t.at.month === s.month);
+    return { year: s.year, utcOffset: s.utcOffset, days: ds, terms: ts, chart };
+  };
+  const copy = async (whole: boolean) => {
+    await navigator.clipboard.writeText(toMarkdown(exportInput(whole)));
+    setNote(`Copied ${whole ? 'the whole year' : MONTHS[s.month - 1]} as Markdown. Paste it into Claude.`);
+  };
+
+  return (
+    <main className="calendar">
+      <h1>Bazi calendar</h1>
+      <div className="controls">
+        <label>
+          Year <input type="number" value={s.year} min={MIN_YEAR} max={MAX_YEAR} onChange={(e) => update({ year: Number(e.target.value) })} />
+        </label>
+        <label>
+          Month
+          <select value={s.month} onChange={(e) => update({ month: Number(e.target.value) })}>
+            {MONTHS.map((m, k) => (
+              <option key={m} value={k + 1}>{m}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Time zone (UTC±hours) <input type="number" step="0.5" value={s.utcOffset} onChange={(e) => update({ utcOffset: Number(e.target.value) })} />
+        </label>
+        <label className="wide">
+          Your chart (year month day hour) <input placeholder="庚午 戊寅 甲子 丙寅" value={s.chart} onChange={(e) => update({ chart: e.target.value })} />
+        </label>
+      </div>
+      {!yearOk && <p className="error">Year must be from {MIN_YEAR} to {MAX_YEAR}.</p>}
+      {chartError && <p className="error">{chartError}</p>}
+
+      <div className="grid">
+        {WEEK.map((w) => (
+          <div key={w} className="wd">{w}</div>
+        ))}
+        {Array.from({ length: lead }, (_, k) => <div key={`x${k}`} />)}
+        {days.map((d) => (
+          <DayCell key={d.date} d={d} chart={chart} selected={d.date === selected} onSelect={() => setSelected(d.date)} />
+        ))}
+      </div>
+      {sel && <DayDetail d={sel} chart={chart} />}
+
+      <div className="export">
+        <button onClick={() => copy(false)}>Copy month for Claude</button>
+        <button onClick={() => copy(true)}>Copy year for Claude</button>
+        <button onClick={() => download(`bazi-calendar-${s.year}.csv`, toCsv(exportInput(true)), 'text/csv')}>Download year as CSV</button>
+        {note && <span className="note">{note}</span>}
+      </div>
+
+      <section>
+        <h2>Solar terms {s.year}</h2>
+        <table>
+          <tbody>
+            {terms.map((t) => (
+              <tr key={t.zh} className={t.kind}>
+                <td>{t.zh}</td>
+                <td>{t.en}</td>
+                <td>{t.kind === 'jie' ? `starts ${t.monthBranch} month` : ''}</td>
+                <td>{`${String(t.at.day).padStart(2, '0')} ${MONTHS[t.at.month - 1].slice(0, 3)} ${String(t.at.hour).padStart(2, '0')}:${String(t.at.minute).padStart(2, '0')}`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    </main>
+  );
+}

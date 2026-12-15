@@ -55,3 +55,7 @@ label { display: block; }
 .bg-Earth { background: var(--earth); }
 .bg-Metal { background: var(--metal); }
 .bg-Water { background: var(--water); }
+
+.app-tabs { display: flex; gap: 6px; margin-top: 8px; }
+.app-tabs button { padding: 6px 12px; border: 1px solid #ccc; border-radius: 6px; background: #fff; cursor: pointer; font: inherit; }
+.app-tabs button.active { background: #333; color: #fff; border-color: #333; }
