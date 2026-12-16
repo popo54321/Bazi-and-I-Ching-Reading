@@ -13,7 +13,7 @@ import { getCalendar, getSolarTerms, parseChart, toCsv, toMarkdown } from '../ca
 import CalendarPage from '../calendar/CalendarPage'
 import { fsMonth } from '../systems/flyingstars/calendarDays'
 import { nineStarMonth } from '../systems/ninestar/ninestar'
-import { numerologyMonth } from '../systems/numerology/calendarDays'
+import { numerologyMonth } from '../arts/numerology/calendarDays'
 import { koreanMonth } from '../systems/saju/almanac'
 import { thaiMonth, yamAttakan } from '../systems/thai/thaiDays'
 import { BANGKOK, panchangMonth, type Place } from '../systems/vedic/panchang'

@@ -11,7 +11,7 @@ import type { MansionStar, Palace, Star } from './flyingstars/flyingstars'
 import { KUA_TEXT, MANSION_TEXT, PALACE_EN } from './flyingstars/texts'
 import { PALACE_JA } from './ninestar/ninestar'
 import { starName } from './ninestar/reading'
-import { CHEIRO_SINGLE } from './numerology/texts'
+import { NUMEROLOGY_TOGETHER_EN, type NumerologyTogetherWords } from '../arts/numerology/togetherWords'
 import { elKo } from './saju/korean'
 import { VERDICT_KO } from './saju/texts'
 import type { DayPlanet, YMD } from './thai/thai'
@@ -125,14 +125,7 @@ export interface TogetherWords {
     point: (p: Point) => string
     element: (e: ElementW) => string
   }
-  numerology: {
-    lifePath: string
-    expression: string
-    birthday: string
-    year: (y: number) => string
-    cheiro: string
-    cheiroValue: (n: number) => string
-  }
+  numerology: NumerologyTogetherWords
   notes: {
     dirAgreeTitle: string
     dirAgree: (o: { fav: Element[]; meet: DirEl[]; kua: Star }) => string
@@ -259,14 +252,7 @@ export const EN: TogetherWords = {
     point: (p) => p,
     element: (e) => e,
   },
-  numerology: {
-    lifePath: 'Life Path',
-    expression: 'Expression',
-    birthday: 'Birthday number',
-    year: (y) => `Personal Year ${y}`,
-    cheiro: 'Cheiro birth number',
-    cheiroValue: (n) => `${n}, ${CHEIRO_SINGLE[n].split(':')[0]}`,
-  },
+  numerology: NUMEROLOGY_TOGETHER_EN,
   notes: {
     dirAgreeTitle: 'Directions: Bazi and Feng shui agree',
     dirAgree: (o) =>

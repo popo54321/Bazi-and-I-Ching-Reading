@@ -3,6 +3,7 @@
 // types, the themes, the groups) can read it without pulling in the arts.
 // registry.ts adds each art's code and re-exports everything here.
 import type { ArtBase, ArtId } from './types'
+import { numerologyBase } from './numerology/base'
 
 /**
  * Each page's order of the arts, copied from the code as it was so nothing moves.
@@ -220,28 +221,5 @@ export const ART_BASE: Record<ArtId, ArtBase> = {
       look: 'Navy and celestial blue on parchment.',
     },
   },
-  numerology: {
-    id: 'numerology',
-    culture: 'western',
-    names: {
-      short: { en: 'Numerology', th: 'เลขศาสตร์' },
-      native: '1–9',
-      method: 'Personal and Universal Day numbers',
-      seal: 'Nº',
-      calendar: { name: { en: 'Numerology', th: 'เลขศาสตร์' }, native: '1–9' },
-      exportLabel: ['Numerology', '1–9'],
-      exportTh: 'เลขศาสตร์',
-    },
-    theme: {
-      accent: '#1b5d87',
-      accent2: '#b0502c',
-      accent3: '#b0502c',
-      paper: '#f6f2ea',
-      card: '#fffcf6',
-      border: '#dad0bf',
-      heading: '#164c70',
-      font: "Optima, Candara, 'Gill Sans', 'Gill Sans MT', 'Segoe UI', sans-serif",
-      look: 'Aegean blue and terracotta, after Greek pottery.',
-    },
-  },
+  numerology: numerologyBase,
 }

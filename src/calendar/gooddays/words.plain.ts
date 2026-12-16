@@ -9,7 +9,7 @@ import type { Role } from '../purposes'
 import { DAY_PLANET_EN, DAY_PLANET_TH, S } from '../../systems/thai/thai'
 import { REUK_TEXT, TAKSA_TEXT } from '../../systems/thai/texts'
 import { PALACE_EN, STARS, type Rokuyo, type Star } from '../../systems/ninestar/ninestar'
-import { DAY_SUITS } from '../../systems/numerology/texts'
+import { NUMEROLOGY_GD_PLAIN_EN } from '../../arts/numerology/goodDaysWords'
 import type { Hua, PalaceName } from '../../systems/ziwei/ziwei'
 import { LUNAR_MONTHS, TARAS } from '../../systems/vedic/panchang'
 import { NAKSHATRAS, YOGAS, karanaName, tithiName } from '../../systems/vedic/vedic'
@@ -279,20 +279,7 @@ export const PLAIN_EN: GoodDaysWords = {
       withTerm(`${ANIMAL[i]} hour${branch === '子' ? (part === 1 ? ', late part' : ', early part') : ''}`, `${branch === '子' ? (part === 1 ? '야자시 夜子時 ' : '조자시 朝子時 ') : ''}${SI_KO[i]}시 ${gz}時`),
   },
 
-  numerology: {
-    ...EN.numerology,
-    name: (who, label) => withTerm(who === 'Personal' ? `Your number for the day, ${label}` : `Everyone's number for the day, ${label}`, `${who} Day`),
-    master: (name, master) => addTerm(pt`${name}: a rare double number that suits this${master === 11 ? ' (inspiration and insight)' : ' (building something that lasts)'}.`, 'master number'),
-    mine: (lp) => withTerm(`Your number for the day matches your life number, ${lp}: a day that feels like your own.`, 'Personal Day = Life Path'),
-    test: (ch) => withTerm(`Your number for the day matches the lesson you are working on now, ${ch}: that lesson tends to show up today.`, 'Challenge number'),
-    year9: withTerm('You are in the last year of a nine-year cycle, a year for finishing rather than founding: keep new ventures small until January.', 'Personal Year 9'),
-    year1: withTerm('You are in the first year of a new nine-year cycle: good for beginnings.', 'Personal Year 1'),
-    month: (label) => withTerm(`Your number for this month, ${label}, also suits this.`, 'Personal Month'),
-    slotsNote: withTerm("Numerology rates whole days, not hours: the day's numbers hold from midnight to midnight.", 'Personal and Universal Day'),
-    best: (name, n) => pt`${name}: ${DAY_SUITS[n].suits}. The best number for this.`,
-    good: (name, n) => pt`${name}: ${DAY_SUITS[n].suits}.`,
-    poor: (name, n) => pt`${name}: a poor fit; this number is better for ${DAY_SUITS[n].suits}, and warns against ${DAY_SUITS[n].avoid}.`,
-  },
+  numerology: NUMEROLOGY_GD_PLAIN_EN,
 
   flyingstars: {
     ...EN.flyingstars,

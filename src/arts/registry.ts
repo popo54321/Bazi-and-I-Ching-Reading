@@ -11,7 +11,6 @@ import { chineseDay } from '../calendar/gooddays/chinese'
 import { flyingStarsDay } from '../calendar/gooddays/flyingstars'
 import { japaneseDay } from '../calendar/gooddays/japanese'
 import { koreanDay } from '../calendar/gooddays/korean'
-import { numerologyDay } from '../calendar/gooddays/numerology'
 import { thaiDay } from '../calendar/gooddays/thai'
 import { vedicDay } from '../calendar/gooddays/vedic'
 import { westernDay } from '../calendar/gooddays/western'
@@ -19,15 +18,13 @@ import { ziweiDay } from '../calendar/gooddays/ziwei'
 import { baziExport, flyingStarsExport, ziweiExport } from '../export/calendar/arts/chinese'
 import { nineStarExport, sajuExport } from '../export/calendar/arts/eastAsia'
 import { thaiExport, vedicExport } from '../export/calendar/arts/south'
-import { numerologyExport, westernExport } from '../export/calendar/arts/west'
+import { westernExport } from '../export/calendar/arts/west'
 import { bazi as baziArticle } from '../learn/articles/bazi'
 import { bazi as baziArticleTh } from '../learn/articles/bazi.th'
 import { flyingstars as flyingstarsArticle } from '../learn/articles/flyingstars'
 import { flyingstars as flyingstarsArticleTh } from '../learn/articles/flyingstars.th'
 import { ninestar as ninestarArticle } from '../learn/articles/ninestar'
 import { ninestar as ninestarArticleTh } from '../learn/articles/ninestar.th'
-import { numerology as numerologyArticle } from '../learn/articles/numerology'
-import { numerology as numerologyArticleTh } from '../learn/articles/numerology.th'
 import { saju as sajuArticle } from '../learn/articles/saju'
 import { saju as sajuArticleTh } from '../learn/articles/saju.th'
 import { thai as thaiArticle } from '../learn/articles/thai'
@@ -41,10 +38,11 @@ import { ziwei as ziweiArticleTh } from '../learn/articles/ziwei.th'
 import * as luck from '../lucky/byArt'
 import { baziMatch, fengShuiMatch, nineStarMatch, sajuMatch, ziweiMatch } from '../match/east'
 import { thaiMatch, vedicMatch } from '../match/south'
-import { numerologyMatch, westernMatch } from '../match/west'
+import { westernMatch } from '../match/west'
 import { systemInfo } from '../systems/systems'
 import { SYSTEMS_TH } from '../systems/systems.th'
 import { ART_BASE } from './base'
+import { numerology } from './numerology'
 import type { ArtBase, ArtId, ArtModule } from './types'
 
 export { ART_BASE, ART_IDS, ORDER } from './base'
@@ -117,12 +115,5 @@ export const ARTS: Record<ArtId, ArtModule> = {
     lucky: { person: luck.westernPerson },
     article: { en: westernArticle, th: westernArticleTh },
   }),
-  numerology: entry('numerology', {
-    goodDays: numerologyDay,
-    match: { read: (a, b, purpose, { today, lang }) => numerologyMatch(a, b, purpose, today, lang), skip: 'unread' },
-    export: numerologyExport,
-    exportSize: { perDay: 170, profile: 1500 },
-    lucky: { person: luck.numerologyPerson, day: luck.numerologyDay },
-    article: { en: numerologyArticle, th: numerologyArticleTh },
-  }),
+  numerology,
 }

@@ -20,7 +20,7 @@ import { WESTERN_WORDS } from '../systems/western/words'
 import { PALACE_EN } from '../systems/ninestar/ninestar'
 import { PERIOD_PLAIN } from '../systems/ninestar/plainTexts'
 import { PALACE_TEXT } from '../systems/ziwei/texts'
-import { PERSONAL_MONTH, PERSONAL_YEAR } from '../systems/numerology/texts'
+import { NUMEROLOGY_YA_EN, type NumerologyYaWords } from '../arts/numerology/yearAheadWords'
 import { BODY_EN, SIGN_EN } from '../systems/thai/thai'
 import { HOUSE_TEXT as THAI_HOUSE } from '../systems/thai/texts'
 import { TH } from './words.th'
@@ -111,13 +111,7 @@ export interface YaWords {
     yearText: (name: PalaceName) => string
     yearTerm: (name: PalaceName) => string
   }
-  numerology: {
-    monthTitle: (n: number) => string
-    monthTerm: (shown: number) => string
-    yearTitle: (n: number) => string
-    yearText: (n: number) => string
-    yearTerm: (shown: number) => string
-  }
+  numerology: NumerologyYaWords
   saju: {
     title: (kind: Samjae) => string
     text: string
@@ -248,13 +242,7 @@ export const EN: YaWords = {
     yearText: (name) => `This part of your life covers ${PALACE_TEXT[name].theme}.`,
     yearTerm: (name) => `Year palace (流年) ${name}, ${PALACE_TEXT[name].en}`,
   },
-  numerology: {
-    monthTitle: (n) => `A month to ${PERSONAL_MONTH[n]}`,
-    monthTerm: (shown) => `Personal Month ${shown}`,
-    yearTitle: (n) => `From today: ${PERSONAL_YEAR[n].theme.toLowerCase()}`,
-    yearText: (n) => PERSONAL_YEAR[n].text,
-    yearTerm: (shown) => `Personal Year ${shown}`,
-  },
+  numerology: NUMEROLOGY_YA_EN,
   saju: {
     title: (kind) => SAMJAE_TITLE[kind],
     text: 'Korean folk belief gives everyone three careful years in every twelve. Keep big starts modest and well prepared, and take extra care with risky deals, contracts and travel.',

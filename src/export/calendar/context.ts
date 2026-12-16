@@ -2,7 +2,7 @@
 import type { ChartResult } from '../../chart/engine/chart'
 import type { Reading } from '../../reading/types'
 import type { Home } from '../../systems/flyingstars/home'
-import type { NameEntry } from '../../systems/numerology/names'
+import type { NameEntry } from '../../arts/numerology/names'
 import { BANGKOK, type Place, type YMD } from '../../core/time'
 import type { DayRef } from './range'
 import { monthsOf } from './range'

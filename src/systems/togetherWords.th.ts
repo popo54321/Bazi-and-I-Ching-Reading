@@ -21,6 +21,7 @@ import { MAIN_STAR_TH, PALACE_TH } from './ziwei/texts.th'
 import { TH as ZW } from './ziwei/words.th'
 import type { MainStar, PalaceName } from './ziwei/ziwei'
 import type { DirEl, TogetherWords, ZwMains } from './togetherWords'
+import { NUMEROLOGY_TOGETHER_TH } from '../arts/numerology/togetherWords.th'
 
 const list = thaiList
 const E: Record<Element, string> = { Wood: 'ไม้', Fire: 'ไฟ', Earth: 'ดิน', Metal: 'ทอง', Water: 'น้ำ' }
@@ -47,10 +48,6 @@ const tam = (p: PalaceName) => ZW.palaceLabel(p)
 const thSign = (s: number) => `ราศี${SIGN_TH[s]}`
 const wSign = (s: Sign) => WT.sign[s]
 const wPoint = (p: Point) => WT.point[p]
-/** Cheiro's planets for the single numbers, with the Indian shadow planets he paired with 4 and 7. */
-const CHEIRO_PLANET: Record<number, string> = {
-  1: 'ดาวอาทิตย์', 2: 'ดาวจันทร์', 3: 'ดาวพฤหัสบดี', 4: 'ดาวยูเรนัส (ราหู)', 5: 'ดาวพุธ', 6: 'ดาวศุกร์', 7: 'ดาวเนปจูน (เกตุ)', 8: 'ดาวเสาร์', 9: 'ดาวอังคาร',
-}
 
 export const TH: TogetherWords = {
   list,
@@ -140,14 +137,7 @@ export const TH: TogetherWords = {
     point: wPoint,
     element: (e) => WT.element[e],
   },
-  numerology: {
-    lifePath: 'เลขเส้นทางชีวิต',
-    expression: 'เลขแสดงออก',
-    birthday: 'เลขวันเกิด',
-    year: (y) => `เลขปีส่วนตัว ${y}`,
-    cheiro: 'เลขวันเกิดแบบไคโร',
-    cheiroValue: (n) => `${n} ${CHEIRO_PLANET[n]}`,
-  },
+  numerology: NUMEROLOGY_TOGETHER_TH,
   notes: {
     dirAgreeTitle: 'ทิศ: ดวงจีนกับฮวงจุ้ยตรงกัน',
     dirAgree: (o) =>

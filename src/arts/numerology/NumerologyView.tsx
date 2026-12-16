@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import type { ChartResult } from '../../chart/engine/chart'
 import ReadingView from '../../reading/ReadingView'
-import CopyText from '../CopyText'
+import CopyText from '../../systems/CopyText'
 import { setNameEntry, useNameEntry } from './names'
 import { cycleLabel, isVowelAt, label, nameParts, personalYear, pythValue, type Reduced, type YRule } from './numerology'
 import { essenceRuns, numerologyChart, numerologyReading, numerologyText } from './reading'

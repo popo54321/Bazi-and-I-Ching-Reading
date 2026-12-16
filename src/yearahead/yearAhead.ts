@@ -15,7 +15,6 @@ import { retroPeriods } from '../systems/western/westernDays'
 import { monthPeriod, solarYearMonth, yearPeriod, type Palace } from '../systems/ninestar/ninestar'
 import { PALACE_THEME } from '../systems/ninestar/texts'
 import { flowMonth, periodFor, type ZiweiChart } from '../systems/ziwei/ziwei'
-import { personalMonth, personalYear } from '../systems/numerology/numerology'
 import { sajuChart, seun } from '../systems/saju/saju'
 import { thaiChart, upcomingTransits, type Body } from '../systems/thai/thai'
 import { pick, type Lang } from '../i18n/lang'
@@ -24,7 +23,7 @@ import { PLAIN_LUCK, plainFacts } from '../chart/plainLuck'
 import { safeOr } from '../core/text'
 import { dateAtOffset } from '../core/time'
 import { monthNetTone, type Tone } from '../core/tone'
-import { ORDER } from '../arts/registry'
+import { ARTS, ORDER } from '../arts/registry'
 import type { ArtId } from '../arts/types'
 
 export type { Tone } from '../core/tone'
@@ -257,25 +256,6 @@ function ziweiEvents(c: ZiweiChart, from: number, to: number, w: YaWords): YaEve
   return out
 }
 
-// ---------- Numerology ----------
-
-function numerologyMonth(p: GdPerson, y: number, m: number, w: YaWords): ArtMonth {
-  const n = personalMonth(p.birth, y, m)
-  return { art: 'numerology', tone: 'neutral', title: w.numerology.monthTitle(n.value), text: '', term: w.numerology.monthTerm(n.master ?? n.value) }
-}
-
-function numerologyEvents(p: GdPerson, from: number, to: number, w: YaWords): YaEvent[] {
-  const out: YaEvent[] = []
-  for (let y = ymdOf(from).year; y <= ymdOf(to).year; y++) {
-    const d: YMD = { year: y, month: 1, day: 1 }
-    const t = msOf(d, 0)
-    if (t < from || t >= to) continue
-    const n = personalYear(p.birth, y)
-    out.push({ art: 'numerology', date: d, tone: 'neutral', title: w.numerology.yearTitle(n.value), text: w.numerology.yearText(n.value), term: w.numerology.yearTerm(n.master ?? n.value) })
-  }
-  return out
-}
-
 // ---------- Saju and Thai: dated events only ----------
 
 function sajuEvents(p: GdPerson, from: number, to: number, w: YaWords): YaEvent[] {
@@ -353,7 +333,6 @@ const MONTH: Partial<Record<ArtId, (c: YaCtx, year: number, month: number, mid: 
   western: ({ p, w }, _y, _m, mid) => safeOr(() => westernMonth(p, mid, w), null),
   ninestar: ({ p, w }, _y, _m, mid) => safeOr(() => nineStarMonth(p, mid, w), null),
   ziwei: ({ zw, w }, year, month) => (zw ? safeOr(() => ziweiMonth(zw, year, month, w), null) : null),
-  numerology: ({ p, w }, year, month) => safeOr(() => numerologyMonth(p, year, month, w), null),
   thai: ({ thai, w }, year, month) => thaiMonth(thai, year, month, w),
 }
 
@@ -364,8 +343,17 @@ const EVENTS: Partial<Record<ArtId, (c: YaCtx) => YaEvent[]>> = {
   western: ({ p, from, to, w }) => safeOr(() => westernEvents(p, from, to, w), []),
   ninestar: ({ p, from, to, w }) => safeOr(() => nineStarEvents(p, from, to, w), []),
   ziwei: ({ zw, from, to, w }) => (zw ? safeOr(() => ziweiEvents(zw, from, to, w), []) : []),
-  numerology: ({ p, from, to, w }) => safeOr(() => numerologyEvents(p, from, to, w), []),
   saju: ({ p, from, to, w }) => safeOr(() => sajuEvents(p, from, to, w), []),
+}
+
+/** An art that keeps its Year ahead readers in its own folder (the registry's yearAhead). */
+const artMonth = (id: ArtId) => {
+  const read = ARTS[id].yearAhead?.month
+  return read && ((c: YaCtx, year: number, month: number) => safeOr(() => read(c.p, { year, month }, c.w), null))
+}
+const artEvents = (id: ArtId) => {
+  const read = ARTS[id].yearAhead?.keyDates
+  return read && ((c: YaCtx) => safeOr(() => read(c.p, c.from, c.to, c.w), []))
 }
 
 export function yearAhead(p: GdPerson, start: { year: number; month: number }, count = 12, lang: Lang = 'en'): YearAhead {
@@ -381,10 +369,10 @@ export function yearAhead(p: GdPerson, start: { year: number; month: number }, c
   for (let k = 0; k < count; k++) {
     const { year, month } = addMonths(start.year, start.month, k)
     const mid = msOf({ year, month, day: 15 })
-    const arts = ORDER.yearAhead.map((id) => MONTH[id]?.(c, year, month, mid) ?? null).filter((x): x is ArtMonth => !!x)
+    const arts = ORDER.yearAhead.map((id) => (MONTH[id] ?? artMonth(id))?.(c, year, month, mid) ?? null).filter((x): x is ArtMonth => !!x)
     months.push({ year, month, label: w.monthLabel(year, month), arts, ...monthTone(arts) })
   }
-  const events = ORDER.yearAhead.flatMap((id) => EVENTS[id]?.(c) ?? []).sort((a, b) => msOf(a.date) - msOf(b.date))
+  const events = ORDER.yearAhead.flatMap((id) => (EVENTS[id] ?? artEvents(id))?.(c) ?? []).sort((a, b) => msOf(a.date) - msOf(b.date))
   return withRanks(months, events)
 }
 

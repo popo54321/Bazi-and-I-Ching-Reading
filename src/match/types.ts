@@ -1,6 +1,6 @@
 // Shared types and helpers for the Compatibility page: two people compared in each art.
 import type { GdPerson } from '../calendar/gooddays/person'
-import type { NameEntry } from '../systems/numerology/names'
+import type { NameEntry } from '../arts/numerology/names'
 import { EN, type MatchWords } from './words'
 import type { MatchTone } from '../core/tone'
 import type { ArtId } from '../arts/types'

@@ -12,7 +12,7 @@ import { PLAIN_LUCK, type PlainFacts } from '../chart/plainLuck'
 import { TH as VEDIC_TH } from '../systems/vedic/words.th'
 import { TH as NINESTAR_TH } from '../systems/ninestar/words.th'
 import { PALACE_TH } from '../systems/ziwei/texts.th'
-import { PERSONAL_MONTH_TH, PERSONAL_YEAR_TH } from '../systems/numerology/texts.th'
+import { NUMEROLOGY_YA_TH } from '../arts/numerology/yearAheadWords.th'
 import { TH as THAI_TH } from '../systems/thai/words.th'
 import { TH as WESTERN_TH } from '../systems/western/words.th'
 import type { Samjae, Strength, ThaiPoint, YaWords } from './words'
@@ -142,13 +142,7 @@ export const TH: YaWords = {
     yearText: (name) => `ด้านนี้ของชีวิตคือ${PALACE_TH[name].theme}`,
     yearTerm: (name) => `ตำหนักประจำปี (流年) ${name} ตำหนัก${PALACE_TH[name].en}`,
   },
-  numerology: {
-    monthTitle: (n) => `เดือนนี้เหมาะจะ${PERSONAL_MONTH_TH[n]}`,
-    monthTerm: (shown) => `เลขเดือนส่วนตัว ${shown}`,
-    yearTitle: (n) => `ตั้งแต่วันนี้: ${PERSONAL_YEAR_TH[n].theme}`,
-    yearText: (n) => PERSONAL_YEAR_TH[n].text,
-    yearTerm: (shown) => `เลขปีส่วนตัว ${shown}`,
-  },
+  numerology: NUMEROLOGY_YA_TH,
   saju: {
     title: (kind) => SAMJAE_TITLE[kind],
     text: 'ความเชื่อพื้นบ้านเกาหลีถือว่าทุกสิบสองปี ทุกคนมีสามปีที่ต้องระวัง ปีแบบนี้ให้เริ่มเรื่องใหญ่แต่พอดีและเตรียมตัวให้พร้อม ระวังดีลเสี่ยง สัญญา และการเดินทางเป็นพิเศษ',

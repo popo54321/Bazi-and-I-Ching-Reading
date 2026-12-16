@@ -12,7 +12,8 @@ import type { Graha } from '../systems/vedic/vedic'
 import type { Aspect } from '../systems/western/western'
 import type { MatchPlainWords } from './plainView'
 import type { BranchKind, SignKind } from './words'
-import { GANA, KOOTA, NADI, TARA, THEME, VARNA, VASHYA, YONI } from './words.th'
+import { GANA, KOOTA, NADI, TARA, VARNA, VASHYA, YONI } from './words.th'
+import { NUMEROLOGY_MATCH_PLAIN_TH } from '../arts/numerology/matchWords.th'
 
 const dayTh = (p: S.DayPlanet) => (p === 8 ? 'วันพุธกลางคืน' : `วัน${DAY_PLANET_TH[p]}`)
 const GRAHA: Record<string, string> = { Sun: 'ดาวอาทิตย์', Moon: 'ดาวจันทร์', Mars: 'ดาวอังคาร', Mercury: 'ดาวพุธ', Jupiter: 'ดาวพฤหัสบดี', Venus: 'ดาวศุกร์', Saturn: 'ดาวเสาร์' }
@@ -231,12 +232,5 @@ export const TH: MatchPlainWords = {
   complement: { Sun: 'แรงขับของทั้งคู่หนุนกัน', Moon: 'ความต้องการทางใจของทั้งคู่หนุนกัน' },
   elementTerm: (body, x, y) => `${body === 'Sun' ? 'ดาวอาทิตย์' : 'ดาวจันทร์'}อยู่ราศีธาตุ${W_ELEMENT[x] ?? x}${y ? `กับธาตุ${W_ELEMENT[y] ?? y}` : 'ทั้งคู่'}`,
 
-  numberLabel: { lifePath: 'เส้นทางชีวิต', birthday: 'วันเกิด', expression: 'ชื่อ', soul: 'สิ่งที่ใจต้องการ' },
-  sameNumber: (l) => `${l} เลขเดียวกัน มองโลกคล้ายกันและมีจุดอ่อนเหมือนกัน`,
-  sameFamily: (l) => `${l} เข้ากันได้เอง`,
-  diffFamily: (l, a, x, b, y) => `${l} ต่างกัน ของ ${a} เป็นเรื่อง${THEME[x]} ของ ${b} เป็นเรื่อง${THEME[y]} ได้เรียนรู้จากความต่าง แต่ต้องรู้จักให้และรับ`,
-  numberTerm: (what, na, nb, fam) => `${what} ${na} กับ ${nb}${fam ? ` ตระกูลเลข ${fam}` : ''}`,
-  sameYear: (n) => `ปีนี้ทั้งคู่อยู่ในช่วงเดียวกัน ช่วงแห่ง${THEME[n]} จังหวะชีวิตจึงไปทางเดียวกัน`,
-  yearNote: (a, pa, b, pb) => `ปีนี้ ${a} อยู่ในช่วงแห่ง${THEME[pa]} ส่วน ${b} อยู่ในช่วงแห่ง${THEME[pb]}`,
-  phaseTerm: (y, pa, pb) => `เลขปีส่วนตัว ${pa}${pb === undefined ? '' : ` กับ ${pb}`} ปี ${y}`,
+  ...NUMEROLOGY_MATCH_PLAIN_TH,
 }
