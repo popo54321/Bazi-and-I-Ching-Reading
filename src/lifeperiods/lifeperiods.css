@@ -1,0 +1,27 @@
+.life-periods h2 { margin-bottom: 0.3rem; }
+.lp-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; background: var(--card); margin: 0.6rem 0 0.3rem; -webkit-overflow-scrolling: touch; }
+.lp-track { position: relative; padding: 0 0 0.4rem; }
+.lp-axis { position: relative; height: 2.1rem; border-bottom: 1px solid var(--border); }
+.lp-axis span { position: absolute; top: 0.2rem; transform: translateX(-50%); font-size: 0.68rem; line-height: 1.1; text-align: center; white-space: nowrap; }
+.lp-axis small { display: block; color: var(--muted); font-size: 0.6rem; }
+.lp-lane { padding-top: 0.3rem; }
+.lp-name { position: sticky; left: 0; display: inline-block; max-width: 85vw; padding: 0 0.4rem; font-size: 0.72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: var(--card); }
+.lp-bars { position: relative; height: 1.5rem; }
+.lp-span { position: absolute; top: 0; bottom: 0; border: 1px solid var(--border); border-radius: 3px; overflow: hidden; font-size: 0.66rem; line-height: 1.4rem; padding: 0 0.25rem; white-space: nowrap; text-overflow: ellipsis; background: #efe8db; box-sizing: border-box; }
+.lp-span span { overflow: hidden; text-overflow: ellipsis; display: block; }
+.lp-span.good { background: #e3f1df; }
+.lp-span.mixed { background: #f6ecd6; }
+.lp-span.hard { background: #f8e1dd; }
+.lp-span.rest { background: #e4e8ef; }
+.lp-ninestar .lp-span { border-radius: 0; padding: 0; }
+.lp-span.now { border: 2px solid var(--ink); font-weight: 700; z-index: 1; }
+.lp-missing { position: absolute; left: 0.4rem; top: 0.2rem; }
+.lp-now { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid #b8860b; z-index: 2; pointer-events: none; }
+.lp-now span { position: absolute; bottom: 0; left: 2px; white-space: nowrap; font-size: 0.6rem; background: #b8860b; color: #fff; padding: 0 0.2rem; border-radius: 2px; }
+.lp-list { list-style: none; padding: 0; margin: 0.8rem 0 0; }
+.lp-item { padding: 0.45rem 0; border-top: 1px solid var(--border); overflow-wrap: break-word; }
+.lp-tone { display: inline-block; margin-left: 0.4rem; font-size: 0.68rem; padding: 0 0.3rem; border-radius: 3px; }
+.lp-tone.good { background: #e3f1df; }
+.lp-tone.mixed { background: #f6ecd6; }
+.lp-tone.hard { background: #f8e1dd; }
+.lp-tone.rest { background: #e4e8ef; }

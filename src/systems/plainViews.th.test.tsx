@@ -35,7 +35,12 @@ const po = computeChart({ gender: 'male', useTrueSolarTime: false, ziHourRule: '
 /** Every string in a word set, functions called with sample values. */
 function strings(x: unknown): string[] {
   if (typeof x === 'string') return [x]
-  if (typeof x === 'function') return strings((x as (...a: unknown[]) => unknown)(3, 'ดาวเสาร์'))
+  if (typeof x === 'function') {
+    const f = x as (...a: unknown[]) => unknown
+    const r = f(3, 'ดาวเสาร์')
+    // A function that takes one object of facts gets 3 for every fact.
+    return strings(typeof r === 'string' && r.includes('undefined') ? f(new Proxy({}, { get: () => 3 })) : r)
+  }
   if (Array.isArray(x)) return x.flatMap(strings)
   if (x && typeof x === 'object') return Object.values(x).flatMap(strings)
   return []

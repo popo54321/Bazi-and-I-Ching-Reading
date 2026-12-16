@@ -225,6 +225,16 @@ export function thaiChart(base: ChartResult, today: Date = new Date()): ThaiChar
   }
 }
 
+/**
+ * The ดาวเสวยอายุ chapter in force today, the one after it (none after the last of the 108
+ * years) and each chapter's age at its end, from the round in `mahaRound`.
+ */
+export function mahaNowNext(c: ThaiChart) {
+  const ends = c.mahaRound.map((_, i) => c.mahaRound[i + 1]?.startAge ?? 108)
+  const index = c.mahaRound.findIndex((r) => r.lord === c.maha.lord.planet)
+  return { index, now: c.mahaRound[index], next: index >= 0 ? c.mahaRound[index + 1] : undefined, ends }
+}
+
 export function upcomingTransits(c: ThaiChart, months = 6): S.TransitHighlight[] {
   if (!c.natal) return []
   return S.transitHighlights(c.natal, c.today, addDays(c.today, Math.round(months * 30.4)))

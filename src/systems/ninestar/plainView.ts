@@ -2,7 +2,7 @@
 // number stands for, what the squares mean and why a direction is bad, so the
 // card makes sense without knowing the art. The Japanese terms stay as small notes.
 import type { Lang } from '../../i18n/lang'
-import type { DirectionInfo } from './ninestar'
+import type { CycleKind, DirectionInfo } from './ninestar'
 
 export interface PlainNineStarView {
   intro: string
@@ -23,6 +23,17 @@ export interface PlainNineStarView {
   noGood: string
   /** Why a direction is bad, keyed by the term at the start of the reason. */
   why: Record<string, string>
+  /** The 9-year strip. */
+  cycle: {
+    title: [string, string]
+    intro: string
+    kind: Record<CycleKind, string>
+    legend: Record<CycleKind, string>
+    now: (year: number, short: string) => string
+    next: (kind: CycleKind, year: number) => string
+    step: (n: number) => string
+    yearStart: string
+  }
 }
 
 const EN: PlainNineStarView = {
@@ -51,6 +62,16 @@ const EN: PlainNineStarView = {
     歳破: 'clashes with the year',
     月破: 'clashes with the month',
   },
+  cycle: {
+    title: ['Your nine-year round', '九星 nine-year cycle, 運気'],
+    intro: 'Your star moves to a new square every year and is back where it started after nine years. The round opens with a resting year. Each year here starts around 4 February.',
+    kind: { good: 'Good', rest: 'Rest', care: 'Care' },
+    legend: { good: 'good years, for pushing ahead', rest: 'resting years, for slowing down and planning', care: 'years of change, to take carefully' },
+    now: (y, short) => `This year (${y}) is ${short}.`,
+    next: (k, y) => (k === 'good' ? `Your next good year after this one is ${y}.` : `Your next resting year is ${y}.`),
+    step: (n) => `year ${n} of 9`,
+    yearStart: 'year from 立春',
+  },
 }
 
 const TH: PlainNineStarView = {
@@ -78,6 +99,16 @@ const TH: PlainNineStarView = {
     本命的殺: 'แผนพลาดเป้า',
     歳破: 'ชงกับปี',
     月破: 'ชงกับเดือน',
+  },
+  cycle: {
+    title: ['รอบเก้าปีของคุณ', '九星 รอบเก้าปี 運気'],
+    intro: 'ดาวของคุณย้ายไปช่องใหม่ทุกปี และกลับมาที่เดิมเมื่อครบเก้าปี รอบเริ่มจากปีพัก ปีในแถบนี้เริ่มราววันที่ 4 กุมภาพันธ์',
+    kind: { good: 'ดี', rest: 'พัก', care: 'ระวัง' },
+    legend: { good: 'ปีดี เดินหน้าได้', rest: 'ปีพัก ผ่อนลงและวางแผน', care: 'ปีเปลี่ยน ค่อยๆ ไปอย่างระวัง' },
+    now: (y, short) => `ปีนี้ (${y}) เป็น${short}`,
+    next: (k, y) => (k === 'good' ? `ปีดีถัดไปคือปี ${y}` : `ปีพักถัดไปคือปี ${y}`),
+    step: (n) => `ปีที่ ${n} จาก 9`,
+    yearStart: 'ปีนับจาก 立春',
   },
 }
 

@@ -3,7 +3,7 @@ import type { ChartResult } from '../../chart/engine/chart'
 import ReadingView from '../../reading/ReadingView'
 import CopyText from '../CopyText'
 import Board from './Board'
-import { PALACE_JA, STARS, type DirectionInfo, monthPeriod, nineStarChart, solarYearMonth, yearPeriod } from './ninestar'
+import { CYCLE_JA, PALACE_JA, STARS, type DirectionInfo, type NineStarChart, monthPeriod, nextCycleYear, nineStarChart, nineYearCycle, solarYearMonth, yearPeriod } from './ninestar'
 import { nineStarReading, nineStarText } from './reading'
 import { pick, tr, useLang } from '../../i18n/lang'
 import { NINESTAR_WORDS } from './words'
@@ -64,6 +64,7 @@ export default function NineStarView({ chart: base, name }: { chart: ChartResult
             <Dirs dirs={mp.dirs} />
           </div>
         </div>
+        <NineYearStrip chart={chart} solarYear={yp.solarYear} />
       </section>
       <ReadingView reading={reading} title={tr({ en: 'Profile reading', th: 'คำทำนายดวงกำเนิด' })} />
       <CopyText text={nineStarText(chart, name)} />
@@ -101,5 +102,48 @@ function Dirs({ dirs }: { dirs: DirectionInfo[] }) {
         {pv.avoid}: {w.list(bad)}
       </span>
     </p>
+  )
+}
+
+/** The nine-year round as a strip: which square your star sits in each year, good years and resting years marked. */
+export function NineYearStrip({ chart, solarYear }: { chart: NineStarChart; solarYear: number }) {
+  const [lang] = useLang()
+  const w = pick(NINESTAR_WORDS, lang)
+  const v = PLAIN_NS_VIEW[lang].cycle
+  const years = nineYearCycle(chart, solarYear)
+  const at = years.findIndex((y) => y.now)
+  const here = years[at]
+  return (
+    <div className="ns-cycle">
+      <h3>
+        {v.title[0]} <Term>{v.title[1]}</Term>
+      </h3>
+      <p className="small">{v.intro}</p>
+      <ol className="ns-strip">
+        {years.map((y, i) => (
+          <li key={y.solarYear} className={`ns-year ${y.kind}${y.now ? ' now' : ''}`} title={`${w.periodPlain[y.palace].short} · ${PALACE_JA[y.palace]} ${CYCLE_JA[y.palace]}`}>
+            <span className="ns-year-n">{y.solarYear}</span>
+            <b>{v.kind[y.kind]}</b>
+            <span className="ns-sr">{v.step(i + 1)}</span>
+          </li>
+        ))}
+      </ol>
+      <p>
+        <b>{v.now(here.solarYear, w.periodPlain[here.palace].short)}</b> {w.periodPlain[here.palace].text}
+        <Term>
+          {v.step(at + 1)} · {PALACE_JA[here.palace]} {CYCLE_JA[here.palace]} · {v.yearStart}
+        </Term>
+      </p>
+      <p className="small">
+        {v.next('good', nextCycleYear(chart, solarYear, 'good'))} {v.next('rest', nextCycleYear(chart, solarYear, 'rest'))}
+      </p>
+      <p className="small ns-legend">
+        {(['good', 'rest', 'care'] as const).map((k) => (
+          <span key={k} className={`ns-key ${k}`}>
+            <b>{v.kind[k]}</b>: {v.legend[k]}
+          </span>
+        ))}
+      </p>
+    </div>
   )
 }
