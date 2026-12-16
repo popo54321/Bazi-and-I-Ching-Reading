@@ -195,6 +195,8 @@ export function thaiReading(c: ThaiChart, lang: Lang = 'en'): Reading {
   const m = c.maha
   const yearLord = (c.taksaYear.landed === 9 ? 8 : c.taksaYear.landed) as DayPlanet
   const P = w.periods
+  const nowAt = c.mahaRound.findIndex((r) => r.lord === m.lord.planet)
+  const next = nowAt >= 0 ? c.mahaRound[nowAt + 1] : undefined
   sections.push({
     id: 'periods',
     title: P.title,
@@ -202,10 +204,11 @@ export function thaiReading(c: ThaiChart, lang: Lang = 'en'): Reading {
     paragraphs: [
       P.p1({ planet: m.lord.planet, start: m.lord.start, end: m.lord.end }),
       P.p2({ planet: m.sub.planet, start: m.sub.start, end: m.sub.end }),
+      ...(next ? [P.next(next)] : []),
       P.p3(c.age, yearLord),
     ],
     plainTitle: P.plainTitle,
-    plain: [P.plain1(m.lord.planet, m.lord.end), P.plain2(m.sub.planet, m.sub.end), P.plain3(yearLord)],
+    plain: [P.plain1(m.lord.planet, m.lord.end), P.plain2(m.sub.planet, m.sub.end), ...(next ? [P.plainNext(next)] : []), P.plain3(yearLord)],
     bullets: c.mahaRound.map((r) => P.bullet(r)),
   })
 

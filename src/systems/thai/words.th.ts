@@ -459,6 +459,8 @@ export const TH: ThaiWords = {
     plain2: (p, end) => `ในช่วงนี้มีช่วงสั้นกว่าซ้อนอยู่จนถึง ${date(end)} เพิ่มเรื่อง${PLAIN_MAHA[p].theme}`,
     plain3: (p) => `ปีนี้เอนไปทางเรื่อง${PLAIN_MAHA[p].theme} ${PLAIN_MAHA[p].tip}`,
     bullet: (r) => `${dayPlanetName(r.lord)} อายุ ${r.startAge} ปี (${date(r.start)} ถึง ${date(r.end)}) ${MAHA[r.lord]}`,
+    next: (r) => `ช่วงถัดไปเป็นของ${dayPlanetName(r.lord)} ตั้งแต่ ${date(r.start)} (อายุ ${r.startAge} ปี) ถึง ${date(r.end)} เด่นเรื่อง${MAHA[r.lord]}`,
+    plainNext: (r) => `ช่วงต่อไปเริ่ม ${date(r.start)} ตอนคุณอายุ ${r.startAge} ปี เป็นช่วงที่เด่นเรื่อง${PLAIN_MAHA[r.lord].theme}`,
   },
   transits: {
     title: 'ดาวจรหกเดือนข้างหน้า',

@@ -204,6 +204,8 @@ export interface ThaiWords {
     plain2: (planet: DayPlanet, end: YMD) => string
     plain3: (planet: DayPlanet) => string
     bullet: (r: { lord: DayPlanet; start: YMD; end: YMD; startAge: number }) => string
+    next: (r: { lord: DayPlanet; start: YMD; end: YMD; startAge: number }) => string
+    plainNext: (r: { lord: DayPlanet; start: YMD; startAge: number }) => string
   }
   transits: {
     title: string
@@ -425,6 +427,8 @@ export const EN: ThaiWords = {
     plain2: (p, end) => `Inside it, a shorter stretch until ${fmtDate(end)} adds ${PLAIN_MAHA[p].theme}.`,
     plain3: (p) => `This year leans towards ${PLAIN_MAHA[p].theme}. ${PLAIN_MAHA[p].tip}`,
     bullet: (r) => `${dayPlanetName(r.lord)}: age ${r.startAge} (${fmtDate(r.start)} to ${fmtDate(r.end)}), ${MAHA_TEXT[r.lord]}.`,
+    next: (r) => `Next comes the period of ${dayPlanetName(r.lord)}, from ${fmtDate(r.start)} (age ${r.startAge}) to ${fmtDate(r.end)}: ${MAHA_TEXT[r.lord]}.`,
+    plainNext: (r) => `The next chapter starts on ${fmtDate(r.start)}, when you are ${r.startAge}, and is about ${PLAIN_MAHA[r.lord].theme}.`,
   },
   transits: {
     title: 'The coming six months',
