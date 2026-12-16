@@ -35,3 +35,7 @@
 /* Art filter */
 .ya-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; margin: 0 0 0.8rem; }
 .ya-filter .person-chip:not(.active) { opacity: 0.55; }
+
+/* Plain words first: the art's own term sits under them in small grey type. */
+.year-ahead .plain-term { display: block; font-size: 0.8rem; font-weight: 400; }
+.ya-term { display: block; font-size: 0.75rem; margin-top: 0.1rem; overflow-wrap: anywhere; }

@@ -11,8 +11,9 @@
         "month": 1,
         "year": 2027
       },
+      "term": "Personal Year 6",
       "text": "Family, home and relationships take centre stage. Commitments deepen, which can mean marriage, a new home, children or caring duties. Others will lean on you. It is a warm, settling year if you accept responsibility without martyrdom.",
-      "title": "Personal Year 6: a year of home, love and responsibility",
+      "title": "From today: a year of home, love and responsibility",
       "tone": "neutral"
     },
     {
@@ -22,8 +23,9 @@
         "month": 2,
         "year": 2027
       },
-      "text": "Friends, partners and some healthy competition, and underneath it creativity, enjoyment and better health. For you, the stem Fire is unfavourable and the branch Earth is favourable. The year counts as mixed for you.",
-      "title": "The 丁未 year begins (立春)",
+      "term": "丁未 year (流年), counted from 立春, the start of spring in the Chinese solar calendar",
+      "text": "First half: friends, partners and some healthy competition, and it takes extra effort. Second half: creativity, enjoyment and better health, and it goes your way. Help comes through home life and future plans.",
+      "title": "The Chinese year turns: on balance a mixed year for you",
       "tone": "mixed"
     },
     {
@@ -33,8 +35,9 @@
         "month": 2,
         "year": 2027
       },
-      "text": "For the year, a turning point. Big new ventures are risky now, so finish what you have started and look inward.",
-      "title": "New Nine Star year: your star moves to the centre",
+      "term": "New Nine Star year from 立春: your star moves to the centre square",
+      "text": "Big new ventures are risky now, so finish what you have started and look inward.",
+      "title": "For the year: a turning point",
       "tone": "mixed"
     },
     {
@@ -44,8 +47,9 @@
         "month": 2,
         "year": 2027
       },
-      "text": "Until 3 Mar 2027. Double-check contracts, travel plans and messages; good for reviewing and finishing.",
-      "title": "Mercury retrograde",
+      "term": "Mercury retrograde: Mercury seems to move backwards",
+      "text": "Until 3 Mar 2027. Mix-ups and delays happen more easily. A good time to review and finish things.",
+      "title": "Check messages, travel plans and contracts twice",
       "tone": "mixed"
     },
     {
@@ -55,8 +59,9 @@
         "month": 2,
         "year": 2027
       },
-      "text": "Mercury colours the next 10 months; it is middling in your chart.",
-      "title": "Sun–Mercury sub-period begins",
+      "term": "Sun–Mercury antardasha",
+      "text": "For about 10 months, the focus is learning, writing, trade and networking.",
+      "title": "A new stretch inside your chapter: learning and connecting",
       "tone": "mixed"
     },
     {
@@ -66,8 +71,9 @@
         "month": 2,
         "year": 2027
       },
-      "text": "The Sun returns to its birth place and your astrological year starts again.",
-      "title": "Your birthday (solar return)",
+      "term": "Solar return: the Sun is back where it was when you were born",
+      "text": "A new year of your life starts. A good day to set your aims for the months ahead.",
+      "title": "Your birthday",
       "tone": "neutral"
     },
     {
@@ -77,8 +83,9 @@
         "month": 6,
         "year": 2027
       },
-      "text": "Until 5 Jul 2027. Double-check contracts, travel plans and messages; good for reviewing and finishing.",
-      "title": "Mercury retrograde",
+      "term": "Mercury retrograde: Mercury seems to move backwards",
+      "text": "Until 5 Jul 2027. Mix-ups and delays happen more easily. A good time to review and finish things.",
+      "title": "Check messages, travel plans and contracts twice",
       "tone": "mixed"
     },
     {
@@ -88,8 +95,9 @@
         "month": 10,
         "year": 2027
       },
-      "text": "Until 28 Oct 2027. Double-check contracts, travel plans and messages; good for reviewing and finishing.",
-      "title": "Mercury retrograde",
+      "term": "Mercury retrograde: Mercury seems to move backwards",
+      "text": "Until 28 Oct 2027. Mix-ups and delays happen more easily. A good time to review and finish things.",
+      "title": "Check messages, travel plans and contracts twice",
       "tone": "mixed"
     }
   ],
@@ -98,32 +106,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "Recognition, promotion and commitments, and underneath it help from mentors, learning and rest. For you, the stem Water is favourable and the branch Wood is unfavourable.",
-          "title": "壬寅 month, from about the 6th",
+          "term": "Month pillar 壬寅 (月柱). The Chinese month starts about the 6th.",
+          "text": "Early in the month: recognition, promotion and commitments, and it goes your way. Later: help from mentors, learning and rest, and it takes extra effort. Take care with home life and future plans. Help comes through home life and future plans.",
+          "title": "Position first, then support",
           "tone": "hard"
         },
         {
           "art": "vedic",
-          "text": "The Saturn sub-period of your Sun major period, until 26 Feb 2027. Saturn is weak in your chart and Sun is middling.",
-          "title": "Sun–Saturn period",
+          "term": "Sun mahadasha, Saturn antardasha (Vimshottari)",
+          "text": "Until 26 Feb 2027, watch for delays, heavy loads or tiredness. Choose long projects and keep showing up.",
+          "title": "Stepping up and being seen, with a turn of hard work that lasts",
           "tone": "hard"
         },
         {
           "art": "western",
-          "text": "Saturn conjunction your Mars and Neptune square your Moon.",
-          "title": "Saturn conjunction your Mars",
+          "term": "Saturn conjunction your Mars and Neptune square your Moon (transits)",
+          "text": "A season of hard work and responsibility is landing right on your drive, and it is building. A dreamy, uncertain spell is putting pressure on your feelings, though it is fading.",
+          "title": "Focus on your drive and feelings",
           "tone": "hard"
         },
         {
           "art": "ninestar",
+          "term": "Your star sits in the south square of the month’s board",
           "text": "You are more visible, for good and bad, and hidden things come out. Stay honest and steer clear of quarrels.",
-          "title": "Your star in the south: a time in the spotlight",
+          "title": "A time in the spotlight",
           "tone": "mixed"
         },
         {
           "art": "numerology",
-          "text": "A month to push for results in work and money.",
-          "title": "Personal Month 8",
+          "term": "Personal Month 8",
+          "text": "",
+          "title": "A month to push for results in work and money",
           "tone": "neutral"
         }
       ],
@@ -138,32 +151,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "Big tests and chances to take charge, and underneath it study, research and quiet time alone. For you, the stem Water is favourable and the branch Wood is unfavourable.",
-          "title": "癸卯 month, from about the 6th",
+          "term": "Month pillar 癸卯 (月柱). The Chinese month starts about the 6th.",
+          "text": "Early in the month: big tests and chances to take charge, and it goes your way. Later: study, research and quiet time alone, and it takes extra effort. Take care with home life, family and future plans. Help comes through work and family.",
+          "title": "Pressure first, then special skills",
           "tone": "hard"
         },
         {
           "art": "vedic",
-          "text": "The Mercury sub-period of your Sun major period, until 3 Jan 2028. Mercury is middling in your chart and Sun is middling.",
-          "title": "Sun–Mercury period",
+          "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
+          "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
+          "title": "Stepping up and being seen, with a turn of learning and connecting",
           "tone": "mixed"
         },
         {
           "art": "western",
-          "text": "Saturn sextile your Venus and Saturn conjunction your Mars.",
-          "title": "Saturn sextile your Venus",
+          "term": "Saturn sextile your Venus and Saturn conjunction your Mars (transits)",
+          "text": "A season of hard work and responsibility is opening chances for your love life, though it is fading. A season of hard work and responsibility is landing right on your drive, though it is fading.",
+          "title": "Focus on your love life and drive",
           "tone": "mixed"
         },
         {
           "art": "ninestar",
+          "term": "Your star sits in the north square of the month’s board",
           "text": "Progress is slow, so rest, study and plan. It is good for quiet romance and inner work.",
-          "title": "Your star in the north: a quiet, low-energy time",
+          "title": "A quiet, low-energy time",
           "tone": "hard"
         },
         {
           "art": "numerology",
-          "text": "A month to finish things and clear the decks.",
-          "title": "Personal Month 9",
+          "term": "Personal Month 9",
+          "text": "",
+          "title": "A month to finish things and clear the decks",
           "tone": "neutral"
         }
       ],
@@ -178,32 +196,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "Recognition, promotion and commitments, and underneath it big tests and chances to take charge. For you, the stem Water is favourable and the branch Water is favourable.",
-          "title": "壬子 month, from about the 6th",
+          "term": "Month pillar 壬子 (月柱). The Chinese month starts about the 6th.",
+          "text": "Early in the month: recognition, promotion and commitments. Later: big tests and chances to take charge. Both go your way. Take care with future plans. Help comes through home life and family.",
+          "title": "Position first, then pressure",
           "tone": "mixed"
         },
         {
           "art": "vedic",
-          "text": "The Mercury sub-period of your Sun major period, until 3 Jan 2028. Mercury is middling in your chart and Sun is middling.",
-          "title": "Sun–Mercury period",
+          "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
+          "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
+          "title": "Stepping up and being seen, with a turn of learning and connecting",
           "tone": "mixed"
         },
         {
           "art": "western",
-          "text": "The slow planets make no close contact with your personal planets this month, so it runs on your own steam.",
-          "title": "No major slow transits",
+          "term": "No close slow transits to your personal planets",
+          "text": "Nothing big pushes on you from outside, so the month runs on your own steam.",
+          "title": "A quiet month",
           "tone": "neutral"
         },
         {
           "art": "ninestar",
+          "term": "Your star sits in the north square of the month’s board",
           "text": "Progress is slow, so rest, study and plan. It is good for quiet romance and inner work.",
-          "title": "Your star in the north: a quiet, low-energy time",
+          "title": "A quiet, low-energy time",
           "tone": "hard"
         },
         {
           "art": "numerology",
-          "text": "A month to finish things and clear the decks.",
-          "title": "Personal Month 9",
+          "term": "Personal Month 9",
+          "text": "",
+          "title": "A month to finish things and clear the decks",
           "tone": "neutral"
         }
       ],
@@ -220,32 +243,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "Opportunities, side income and a busy social life, and underneath it creativity, enjoyment and better health. For you, the stem Metal is favourable and the branch Earth is favourable.",
-          "title": "辛丑 month, from about the 6th",
+          "term": "Month pillar 辛丑 (月柱). The Chinese month starts about the 6th.",
+          "text": "Early in the month: opportunities, side income and a busy social life. Later: creativity, enjoyment and better health. Both go your way. Take care with family and future plans. Help comes through future plans.",
+          "title": "Opportunity first, then talent",
           "tone": "good"
         },
         {
           "art": "vedic",
-          "text": "The Saturn sub-period of your Sun major period, until 26 Feb 2027. Saturn is weak in your chart and Sun is middling.",
-          "title": "Sun–Saturn period",
+          "term": "Sun mahadasha, Saturn antardasha (Vimshottari)",
+          "text": "Until 26 Feb 2027, watch for delays, heavy loads or tiredness. Choose long projects and keep showing up.",
+          "title": "Stepping up and being seen, with a turn of hard work that lasts",
           "tone": "hard"
         },
         {
           "art": "western",
-          "text": "Neptune square your Moon.",
-          "title": "Neptune square your Moon",
+          "term": "Neptune square your Moon (transits)",
+          "text": "A dreamy, uncertain spell is putting pressure on your feelings, though it is fading.",
+          "title": "Focus on your feelings",
           "tone": "hard"
         },
         {
           "art": "ninestar",
+          "term": "Your star sits in the north-east square of the month’s board",
           "text": "Jobs, homes or plans may shift as old things end. Treat it as a reset rather than holding on.",
-          "title": "Your star in the north-east: a time of change",
+          "title": "A time of change",
           "tone": "mixed"
         },
         {
           "art": "numerology",
-          "text": "A month to reflect, study and rest.",
-          "title": "Personal Month 7",
+          "term": "Personal Month 7",
+          "text": "",
+          "title": "A month to reflect, study and rest",
           "tone": "neutral"
         }
       ],
@@ -260,32 +288,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "Recognition, promotion and commitments, and underneath it help from mentors, learning and rest. For you, the stem Water is favourable and the branch Wood is unfavourable.",
-          "title": "壬寅 month, from about the 6th",
+          "term": "Month pillar 壬寅 (月柱). The Chinese month starts about the 6th.",
+          "text": "Early in the month: recognition, promotion and commitments, and it goes your way. Later: help from mentors, learning and rest, and it takes extra effort. Take care with home life and future plans. Help comes through home life and future plans.",
+          "title": "Position first, then support",
           "tone": "hard"
         },
         {
           "art": "vedic",
-          "text": "The Saturn sub-period of your Sun major period, until 26 Feb 2027. Saturn is weak in your chart and Sun is middling.",
-          "title": "Sun–Saturn period",
+          "term": "Sun mahadasha, Saturn antardasha (Vimshottari)",
+          "text": "Until 26 Feb 2027, watch for delays, heavy loads or tiredness. Choose long projects and keep showing up.",
+          "title": "Stepping up and being seen, with a turn of hard work that lasts",
           "tone": "hard"
         },
         {
           "art": "western",
-          "text": "Saturn conjunction your Mars and Neptune square your Moon.",
-          "title": "Saturn conjunction your Mars",
+          "term": "Saturn conjunction your Mars and Neptune square your Moon (transits)",
+          "text": "A season of hard work and responsibility is landing right on your drive, and it is building. A dreamy, uncertain spell is putting pressure on your feelings, though it is fading.",
+          "title": "Focus on your drive and feelings",
           "tone": "hard"
         },
         {
           "art": "ninestar",
+          "term": "Your star sits in the south square of the month’s board",
           "text": "You are more visible, for good and bad, and hidden things come out. Stay honest and steer clear of quarrels.",
-          "title": "Your star in the south: a time in the spotlight",
+          "title": "A time in the spotlight",
           "tone": "mixed"
         },
         {
           "art": "numerology",
-          "text": "A month to push for results in work and money.",
-          "title": "Personal Month 8",
+          "term": "Personal Month 8",
+          "text": "",
+          "title": "A month to push for results in work and money",
           "tone": "neutral"
         }
       ],
@@ -300,32 +333,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "Big tests and chances to take charge, and underneath it study, research and quiet time alone. For you, the stem Water is favourable and the branch Wood is unfavourable.",
-          "title": "癸卯 month, from about the 6th",
+          "term": "Month pillar 癸卯 (月柱). The Chinese month starts about the 6th.",
+          "text": "Early in the month: big tests and chances to take charge, and it goes your way. Later: study, research and quiet time alone, and it takes extra effort. Take care with home life, family and future plans. Help comes through work and family.",
+          "title": "Pressure first, then special skills",
           "tone": "hard"
         },
         {
           "art": "vedic",
-          "text": "The Mercury sub-period of your Sun major period, until 3 Jan 2028. Mercury is middling in your chart and Sun is middling.",
-          "title": "Sun–Mercury period",
+          "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
+          "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
+          "title": "Stepping up and being seen, with a turn of learning and connecting",
           "tone": "mixed"
         },
         {
           "art": "western",
-          "text": "Saturn sextile your Venus and Saturn conjunction your Mars.",
-          "title": "Saturn sextile your Venus",
+          "term": "Saturn sextile your Venus and Saturn conjunction your Mars (transits)",
+          "text": "A season of hard work and responsibility is opening chances for your love life, though it is fading. A season of hard work and responsibility is landing right on your drive, though it is fading.",
+          "title": "Focus on your love life and drive",
           "tone": "mixed"
         },
         {
           "art": "ninestar",
+          "term": "Your star sits in the north square of the month’s board",
           "text": "Progress is slow, so rest, study and plan. It is good for quiet romance and inner work.",
-          "title": "Your star in the north: a quiet, low-energy time",
+          "title": "A quiet, low-energy time",
           "tone": "hard"
         },
         {
           "art": "numerology",
-          "text": "A month to finish things and clear the decks.",
-          "title": "Personal Month 9",
+          "term": "Personal Month 9",
+          "text": "",
+          "title": "A month to finish things and clear the decks",
           "tone": "neutral"
         }
       ],
@@ -340,32 +378,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "Help from mentors, learning and rest, and underneath it fresh ideas and breaking out of old routines. For you, the stem Wood is unfavourable and the branch Earth is favourable.",
-          "title": "甲辰 month, from about the 6th",
+          "term": "Month pillar 甲辰 (月柱). The Chinese month starts about the 6th.",
+          "text": "Early in the month: help from mentors, learning and rest, and it takes extra effort. Later: fresh ideas and breaking out of old routines, and it goes your way. Take care with family.",
+          "title": "Support first, then new ideas",
           "tone": "mixed"
         },
         {
           "art": "vedic",
-          "text": "The Mercury sub-period of your Sun major period, until 3 Jan 2028. Mercury is middling in your chart and Sun is middling.",
-          "title": "Sun–Mercury period",
+          "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
+          "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
+          "title": "Stepping up and being seen, with a turn of learning and connecting",
           "tone": "mixed"
         },
         {
           "art": "western",
-          "text": "The slow planets make no close contact with your personal planets this month, so it runs on your own steam.",
-          "title": "No major slow transits",
+          "term": "No close slow transits to your personal planets",
+          "text": "Nothing big pushes on you from outside, so the month runs on your own steam.",
+          "title": "A quiet month",
           "tone": "neutral"
         },
         {
           "art": "ninestar",
+          "term": "Your star sits in the south-west square of the month’s board",
           "text": "Results come slowly, so lay foundations and work steadily. It is good for health routines and family.",
-          "title": "Your star in the south-west: a time for groundwork",
+          "title": "A time for groundwork",
           "tone": "mixed"
         },
         {
           "art": "numerology",
-          "text": "A month to start something; act on your own initiative.",
-          "title": "Personal Month 1",
+          "term": "Personal Month 1",
+          "text": "",
+          "title": "A month to start something; act on your own initiative",
           "tone": "neutral"
         }
       ],
@@ -380,32 +423,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "Study, research and quiet time alone, and underneath it bold moves and rivalry. For you, the stem Wood is unfavourable and the branch Fire is unfavourable.",
-          "title": "乙巳 month, from about the 6th",
+          "term": "Month pillar 乙巳 (月柱). The Chinese month starts about the 6th.",
+          "text": "Early in the month: study, research and quiet time alone. Later: bold moves and rivalry. Both take extra effort. Take care with work. Help comes through family.",
+          "title": "Special skills first, then rivals",
           "tone": "hard"
         },
         {
           "art": "vedic",
-          "text": "The Mercury sub-period of your Sun major period, until 3 Jan 2028. Mercury is middling in your chart and Sun is middling.",
-          "title": "Sun–Mercury period",
+          "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
+          "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
+          "title": "Stepping up and being seen, with a turn of learning and connecting",
           "tone": "mixed"
         },
         {
           "art": "western",
-          "text": "The slow planets make no close contact with your personal planets this month, so it runs on your own steam.",
-          "title": "No major slow transits",
+          "term": "No close slow transits to your personal planets",
+          "text": "Nothing big pushes on you from outside, so the month runs on your own steam.",
+          "title": "A quiet month",
           "tone": "neutral"
         },
         {
           "art": "ninestar",
+          "term": "Your star sits in the east square of the month’s board",
           "text": "Energy rises and your voice is heard. Act on your ideas, but think before you speak.",
-          "title": "Your star in the east: a time of new starts",
+          "title": "A time of new starts",
           "tone": "good"
         },
         {
           "art": "numerology",
-          "text": "A month to slow down, co-operate and attend to details.",
-          "title": "Personal Month 11",
+          "term": "Personal Month 11",
+          "text": "",
+          "title": "A month to slow down, co-operate and attend to details",
           "tone": "neutral"
         }
       ],
@@ -420,32 +468,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "Bold moves and rivalry, and underneath it friends, partners and some healthy competition. For you, the stem Fire is unfavourable and the branch Fire is unfavourable.",
-          "title": "丙午 month, from about the 6th",
+          "term": "Month pillar 丙午 (月柱). The Chinese month starts about the 6th.",
+          "text": "Early in the month: bold moves and rivalry. Later: friends, partners and some healthy competition. Both take extra effort. Take care with future plans. Help comes through work.",
+          "title": "Rivals first, then friends",
           "tone": "hard"
         },
         {
           "art": "vedic",
-          "text": "The Mercury sub-period of your Sun major period, until 3 Jan 2028. Mercury is middling in your chart and Sun is middling.",
-          "title": "Sun–Mercury period",
+          "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
+          "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
+          "title": "Stepping up and being seen, with a turn of learning and connecting",
           "tone": "mixed"
         },
         {
           "art": "western",
-          "text": "The slow planets make no close contact with your personal planets this month, so it runs on your own steam.",
-          "title": "No major slow transits",
+          "term": "No close slow transits to your personal planets",
+          "text": "Nothing big pushes on you from outside, so the month runs on your own steam.",
+          "title": "A quiet month",
           "tone": "neutral"
         },
         {
           "art": "ninestar",
+          "term": "Your star sits in the south-east square of the month’s board",
           "text": "Deals, travel and partnerships are favoured, and your good name spreads. Say yes to the right invitations.",
-          "title": "Your star in the south-east: a time of growth and connection",
+          "title": "A time of growth and connection",
           "tone": "good"
         },
         {
           "art": "numerology",
-          "text": "A month to communicate, create and enjoy company.",
-          "title": "Personal Month 3",
+          "term": "Personal Month 3",
+          "text": "",
+          "title": "A month to communicate, create and enjoy company",
           "tone": "neutral"
         }
       ],
@@ -460,32 +513,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "Friends, partners and some healthy competition, and underneath it creativity, enjoyment and better health. For you, the stem Fire is unfavourable and the branch Earth is favourable.",
-          "title": "丁未 month, from about the 6th",
+          "term": "Month pillar 丁未 (月柱). The Chinese month starts about the 6th.",
+          "text": "Early in the month: friends, partners and some healthy competition, and it takes extra effort. Later: creativity, enjoyment and better health, and it goes your way. Help comes through home life and future plans.",
+          "title": "Friends first, then talent",
           "tone": "mixed"
         },
         {
           "art": "vedic",
-          "text": "The Mercury sub-period of your Sun major period, until 3 Jan 2028. Mercury is middling in your chart and Sun is middling.",
-          "title": "Sun–Mercury period",
+          "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
+          "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
+          "title": "Stepping up and being seen, with a turn of learning and connecting",
           "tone": "mixed"
         },
         {
           "art": "western",
-          "text": "Uranus square your Sun.",
-          "title": "Uranus square your Sun",
+          "term": "Uranus square your Sun (transits)",
+          "text": "A wave of sudden change is putting pressure on your core self, and it is building.",
+          "title": "Focus on your core self",
           "tone": "hard"
         },
         {
           "art": "ninestar",
+          "term": "Your star sits in the centre square of the month’s board",
           "text": "Big new ventures are risky now, so finish what you have started and look inward.",
-          "title": "Your star in the centre: a turning point",
+          "title": "A turning point",
           "tone": "mixed"
         },
         {
           "art": "numerology",
-          "text": "A month to work steadily and get organised.",
-          "title": "Personal Month 4",
+          "term": "Personal Month 4",
+          "text": "",
+          "title": "A month to work steadily and get organised",
           "tone": "neutral"
         }
       ],
@@ -500,32 +558,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "Fresh ideas and breaking out of old routines, and underneath it steady earnings and responsibility. For you, the stem Earth is favourable and the branch Metal is favourable.",
-          "title": "戊申 month, from about the 6th",
+          "term": "Month pillar 戊申 (月柱). The Chinese month starts about the 6th.",
+          "text": "Early in the month: fresh ideas and breaking out of old routines. Later: steady earnings and responsibility. Both go your way. Take care with home life and work. Help comes through home life.",
+          "title": "New ideas first, then steady money",
           "tone": "mixed"
         },
         {
           "art": "vedic",
-          "text": "The Mercury sub-period of your Sun major period, until 3 Jan 2028. Mercury is middling in your chart and Sun is middling.",
-          "title": "Sun–Mercury period",
+          "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
+          "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
+          "title": "Stepping up and being seen, with a turn of learning and connecting",
           "tone": "mixed"
         },
         {
           "art": "western",
-          "text": "Uranus square your Sun.",
-          "title": "Uranus square your Sun",
+          "term": "Uranus square your Sun (transits)",
+          "text": "A wave of sudden change is putting pressure on your core self, and it is building.",
+          "title": "Focus on your core self",
           "tone": "hard"
         },
         {
           "art": "ninestar",
+          "term": "Your star sits in the north-west square of the month’s board",
           "text": "Work grows and people above you notice your effort. Push ahead, but watch for overwork.",
-          "title": "Your star in the north-west: a busy, productive time",
+          "title": "A busy, productive time",
           "tone": "good"
         },
         {
           "art": "numerology",
-          "text": "A month to expect change, movement and new contacts.",
-          "title": "Personal Month 5",
+          "term": "Personal Month 5",
+          "text": "",
+          "title": "A month to expect change, movement and new contacts",
           "tone": "neutral"
         }
       ],
@@ -540,32 +603,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "Creativity, enjoyment and better health, and underneath it opportunities, side income and a busy social life. For you, the stem Earth is favourable and the branch Metal is favourable.",
-          "title": "己酉 month, from about the 6th",
+          "term": "Month pillar 己酉 (月柱). The Chinese month starts about the 6th.",
+          "text": "Early in the month: creativity, enjoyment and better health. Later: opportunities, side income and a busy social life. Both go your way. Help comes through home life and family.",
+          "title": "Talent first, then opportunity",
           "tone": "good"
         },
         {
           "art": "vedic",
-          "text": "The Mercury sub-period of your Sun major period, until 3 Jan 2028. Mercury is middling in your chart and Sun is middling.",
-          "title": "Sun–Mercury period",
+          "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
+          "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
+          "title": "Stepping up and being seen, with a turn of learning and connecting",
           "tone": "mixed"
         },
         {
           "art": "western",
-          "text": "Uranus square your Sun, Jupiter opposition your Sun and Jupiter opposition your Mercury.",
-          "title": "Uranus square your Sun",
+          "term": "Uranus square your Sun, Jupiter opposition your Sun and Jupiter opposition your Mercury (transits)",
+          "text": "A wave of sudden change is putting pressure on your core self, though it is fading. A season of growth and luck is testing, often through other people, your core self, though it is fading. A season of growth and luck is testing, often through other people, your thinking, and it is building.",
+          "title": "Focus on your core self and thinking",
           "tone": "hard"
         },
         {
           "art": "ninestar",
+          "term": "Your star sits in the west square of the month’s board",
           "text": "Money and fun flow more easily and romance is likely. Enjoy it, but keep spending in check.",
-          "title": "Your star in the west: a time of harvest and enjoyment",
+          "title": "A time of harvest and enjoyment",
           "tone": "good"
         },
         {
           "art": "numerology",
-          "text": "A month to focus on home, family and responsibilities.",
-          "title": "Personal Month 6",
+          "term": "Personal Month 6",
+          "text": "",
+          "title": "A month to focus on home, family and responsibilities",
           "tone": "neutral"
         }
       ],
@@ -580,32 +648,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "Steady earnings and responsibility, and underneath it fresh ideas and breaking out of old routines. For you, the stem Metal is favourable and the branch Earth is favourable.",
-          "title": "庚戌 month, from about the 6th",
+          "term": "Month pillar 庚戌 (月柱). The Chinese month starts about the 6th.",
+          "text": "Early in the month: steady earnings and responsibility. Later: fresh ideas and breaking out of old routines. Both go your way. Take care with family. Help comes through work and future plans.",
+          "title": "Steady money first, then new ideas",
           "tone": "good"
         },
         {
           "art": "vedic",
-          "text": "The Mercury sub-period of your Sun major period, until 3 Jan 2028. Mercury is middling in your chart and Sun is middling.",
-          "title": "Sun–Mercury period",
+          "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
+          "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
+          "title": "Stepping up and being seen, with a turn of learning and connecting",
           "tone": "mixed"
         },
         {
           "art": "western",
-          "text": "Uranus square your Sun.",
-          "title": "Uranus square your Sun",
+          "term": "Uranus square your Sun (transits)",
+          "text": "A wave of sudden change is putting pressure on your core self, though it is fading.",
+          "title": "Focus on your core self",
           "tone": "hard"
         },
         {
           "art": "ninestar",
+          "term": "Your star sits in the north-east square of the month’s board",
           "text": "Jobs, homes or plans may shift as old things end. Treat it as a reset rather than holding on.",
-          "title": "Your star in the north-east: a time of change",
+          "title": "A time of change",
           "tone": "mixed"
         },
         {
           "art": "numerology",
-          "text": "A month to reflect, study and rest.",
-          "title": "Personal Month 7",
+          "term": "Personal Month 7",
+          "text": "",
+          "title": "A month to reflect, study and rest",
           "tone": "neutral"
         }
       ],
@@ -620,32 +693,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "Opportunities, side income and a busy social life, and underneath it recognition, promotion and commitments. For you, the stem Metal is favourable and the branch Water is favourable.",
-          "title": "辛亥 month, from about the 6th",
+          "term": "Month pillar 辛亥 (月柱). The Chinese month starts about the 6th.",
+          "text": "Early in the month: opportunities, side income and a busy social life. Later: recognition, promotion and commitments. Both go your way. Take care with home life and work. Help comes through work and future plans.",
+          "title": "Opportunity first, then position",
           "tone": "mixed"
         },
         {
           "art": "vedic",
-          "text": "The Mercury sub-period of your Sun major period, until 3 Jan 2028. Mercury is middling in your chart and Sun is middling.",
-          "title": "Sun–Mercury period",
+          "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
+          "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
+          "title": "Stepping up and being seen, with a turn of learning and connecting",
           "tone": "mixed"
         },
         {
           "art": "western",
-          "text": "Uranus square your Sun.",
-          "title": "Uranus square your Sun",
+          "term": "Uranus square your Sun (transits)",
+          "text": "A wave of sudden change is putting pressure on your core self, though it is fading.",
+          "title": "Focus on your core self",
           "tone": "hard"
         },
         {
           "art": "ninestar",
+          "term": "Your star sits in the south square of the month’s board",
           "text": "You are more visible, for good and bad, and hidden things come out. Stay honest and steer clear of quarrels.",
-          "title": "Your star in the south: a time in the spotlight",
+          "title": "A time in the spotlight",
           "tone": "mixed"
         },
         {
           "art": "numerology",
-          "text": "A month to push for results in work and money.",
-          "title": "Personal Month 8",
+          "term": "Personal Month 8",
+          "text": "",
+          "title": "A month to push for results in work and money",
           "tone": "neutral"
         }
       ],
@@ -660,32 +738,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "Recognition, promotion and commitments, and underneath it big tests and chances to take charge. For you, the stem Water is favourable and the branch Water is favourable.",
-          "title": "壬子 month, from about the 6th",
+          "term": "Month pillar 壬子 (月柱). The Chinese month starts about the 6th.",
+          "text": "Early in the month: recognition, promotion and commitments. Later: big tests and chances to take charge. Both go your way. Take care with future plans. Help comes through home life and family.",
+          "title": "Position first, then pressure",
           "tone": "mixed"
         },
         {
           "art": "vedic",
-          "text": "The Mercury sub-period of your Sun major period, until 3 Jan 2028. Mercury is middling in your chart and Sun is middling.",
-          "title": "Sun–Mercury period",
+          "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
+          "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
+          "title": "Stepping up and being seen, with a turn of learning and connecting",
           "tone": "mixed"
         },
         {
           "art": "western",
-          "text": "The slow planets make no close contact with your personal planets this month, so it runs on your own steam.",
-          "title": "No major slow transits",
+          "term": "No close slow transits to your personal planets",
+          "text": "Nothing big pushes on you from outside, so the month runs on your own steam.",
+          "title": "A quiet month",
           "tone": "neutral"
         },
         {
           "art": "ninestar",
+          "term": "Your star sits in the north square of the month’s board",
           "text": "Progress is slow, so rest, study and plan. It is good for quiet romance and inner work.",
-          "title": "Your star in the north: a quiet, low-energy time",
+          "title": "A quiet, low-energy time",
           "tone": "hard"
         },
         {
           "art": "numerology",
-          "text": "A month to finish things and clear the decks.",
-          "title": "Personal Month 9",
+          "term": "Personal Month 9",
+          "text": "",
+          "title": "A month to finish things and clear the decks",
           "tone": "neutral"
         }
       ],
@@ -711,8 +794,9 @@
         "month": 1,
         "year": 2027
       },
+      "term": "เลขปีส่วนตัว 6",
       "text": "ครอบครัว บ้าน และความสัมพันธ์ขึ้นมาอยู่กลางเวที ความผูกพันลึกขึ้น อาจเป็นการแต่งงาน บ้านใหม่ ลูก หรือหน้าที่ดูแลใครสักคน คนอื่นจะพึ่งคุณ เป็นปีที่อบอุ่นและลงหลักปักฐานได้ ถ้ารับผิดชอบโดยไม่เสียสละจนเป็นทุกข์",
-      "title": "เลขปีส่วนตัว 6: ปีแห่งบ้าน ความรัก และความรับผิดชอบ",
+      "title": "ตั้งแต่วันนี้: ปีแห่งบ้าน ความรัก และความรับผิดชอบ",
       "tone": "neutral"
     },
     {
@@ -722,8 +806,9 @@
         "month": 2,
         "year": 2027
       },
-      "text": "เรื่องเด่นคือเพื่อน หุ้นส่วน และการแข่งขันพอดีๆ ส่วนเรื่องรองลงมาคือความคิดสร้างสรรค์ ความสุขใจ และสุขภาพที่ดีขึ้น ในดวงคุณ ธาตุไฟของก้านฟ้าไม่เป็นคุณ และธาตุดินของกิ่งดินเป็นคุณ ปีนี้นับเป็นปีกลาง ๆ มีทั้งดีและไม่ดีสำหรับคุณ",
-      "title": "เข้าปี 丁未 (立春)",
+      "term": "ปี 丁未 (流年) นับจาก 立春 วันเริ่มฤดูใบไม้ผลิตามปฏิทินสุริยคติจีน",
+      "text": "ครึ่งปีแรกเด่นเรื่องเพื่อน หุ้นส่วน และการแข่งขันพอดีๆ ช่วงนี้ต้องออกแรงมากกว่าปกติ ครึ่งปีหลังเด่นเรื่องความคิดสร้างสรรค์ ความสุขใจ และสุขภาพที่ดีขึ้น ช่วงนี้ไปได้ดี มีคนช่วยในเรื่องบ้านและคู่ครอง และลูกและแผนข้างหน้า",
+      "title": "เปลี่ยนปีจีน: โดยรวมเป็นปีกลาง ๆ มีทั้งดีและไม่ดีสำหรับคุณ",
       "tone": "mixed"
     },
     {
@@ -733,8 +818,9 @@
         "month": 2,
         "year": 2027
       },
-      "text": "ทั้งปีเป็นช่วงจุดเปลี่ยน เรื่องใหญ่ที่เริ่มใหม่ตอนนี้มีความเสี่ยง ควรทำเรื่องที่เริ่มไว้ให้เสร็จและมองเข้าข้างใน",
-      "title": "เข้าปีใหม่ของเก้าดาว: ดาวของคุณย้ายไปตำแหน่งตรงกลาง",
+      "term": "ปีใหม่ของเก้าดาวเริ่มที่ 立春 ดาวของคุณย้ายไปช่องตรงกลาง",
+      "text": "เรื่องใหญ่ที่เริ่มใหม่ตอนนี้มีความเสี่ยง ควรทำเรื่องที่เริ่มไว้ให้เสร็จและมองเข้าข้างใน",
+      "title": "ทั้งปีเป็นช่วงจุดเปลี่ยน",
       "tone": "mixed"
     },
     {
@@ -744,8 +830,9 @@
         "month": 2,
         "year": 2027
       },
-      "text": "ไปจนถึง 3 มี.ค. 2027 ตรวจสัญญา แผนเดินทาง และข้อความให้ดีอีกรอบ เป็นช่วงที่เหมาะกับการทบทวนและเก็บงานให้จบ",
-      "title": "ดาวพุธถอยหลัง",
+      "term": "ดาวพุธพักร์ (ดูเหมือนเดินถอยหลัง)",
+      "text": "ไปจนถึง 3 มี.ค. 2027 เรื่องคลาดเคลื่อนและล่าช้าเกิดง่ายกว่าปกติ เหมาะกับการทบทวนและเก็บงานให้จบ",
+      "title": "ตรวจข้อความ แผนเดินทาง และสัญญาให้ดีอีกรอบ",
       "tone": "mixed"
     },
     {
@@ -755,8 +842,9 @@
         "month": 2,
         "year": 2027
       },
-      "text": "ดาวพุธคุมบรรยากาศไปอีก 10 เดือน และในดวงคุณดาวนี้กำลังปานกลาง",
-      "title": "เข้าอันตรทศาดาวอาทิตย์–ดาวพุธ",
+      "term": "อันตรทศาดาวอาทิตย์–ดาวพุธ",
+      "text": "ราว 10 เดือนข้างหน้า เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย",
+      "title": "ช่วงย่อยใหม่: การเรียนรู้และการติดต่อผู้คน",
       "tone": "mixed"
     },
     {
@@ -766,8 +854,9 @@
         "month": 2,
         "year": 2027
       },
-      "text": "ดาวอาทิตย์กลับมาตรงที่เคยอยู่ตอนคุณเกิด ปีทางโหราศาสตร์ของคุณเริ่มรอบใหม่",
-      "title": "วันเกิดของคุณ (ดาวอาทิตย์กลับที่เดิม)",
+      "term": "ดาวอาทิตย์กลับมาอยู่ตรงที่เคยอยู่ตอนคุณเกิด",
+      "text": "ปีใหม่ของชีวิตคุณเริ่มขึ้น เป็นวันที่ดีสำหรับตั้งเป้าของปีข้างหน้า",
+      "title": "วันเกิดของคุณ",
       "tone": "neutral"
     },
     {
@@ -777,8 +866,9 @@
         "month": 6,
         "year": 2027
       },
-      "text": "ไปจนถึง 5 ก.ค. 2027 ตรวจสัญญา แผนเดินทาง และข้อความให้ดีอีกรอบ เป็นช่วงที่เหมาะกับการทบทวนและเก็บงานให้จบ",
-      "title": "ดาวพุธถอยหลัง",
+      "term": "ดาวพุธพักร์ (ดูเหมือนเดินถอยหลัง)",
+      "text": "ไปจนถึง 5 ก.ค. 2027 เรื่องคลาดเคลื่อนและล่าช้าเกิดง่ายกว่าปกติ เหมาะกับการทบทวนและเก็บงานให้จบ",
+      "title": "ตรวจข้อความ แผนเดินทาง และสัญญาให้ดีอีกรอบ",
       "tone": "mixed"
     },
     {
@@ -788,8 +878,9 @@
         "month": 10,
         "year": 2027
       },
-      "text": "ไปจนถึง 28 ต.ค. 2027 ตรวจสัญญา แผนเดินทาง และข้อความให้ดีอีกรอบ เป็นช่วงที่เหมาะกับการทบทวนและเก็บงานให้จบ",
-      "title": "ดาวพุธถอยหลัง",
+      "term": "ดาวพุธพักร์ (ดูเหมือนเดินถอยหลัง)",
+      "text": "ไปจนถึง 28 ต.ค. 2027 เรื่องคลาดเคลื่อนและล่าช้าเกิดง่ายกว่าปกติ เหมาะกับการทบทวนและเก็บงานให้จบ",
+      "title": "ตรวจข้อความ แผนเดินทาง และสัญญาให้ดีอีกรอบ",
       "tone": "mixed"
     }
   ],
@@ -798,32 +889,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "เรื่องเด่นคือการได้รับการยอมรับ การเลื่อนตำแหน่ง และพันธะต่างๆ ส่วนเรื่องรองลงมาคือความช่วยเหลือจากผู้ใหญ่ การเรียนรู้ และการพักผ่อน ในดวงคุณ ธาตุน้ำของก้านฟ้าเป็นคุณ และธาตุไม้ของกิ่งดินไม่เป็นคุณ",
-          "title": "เดือน 壬寅 เริ่มราววันที่ 6",
+          "term": "เสาเดือน 壬寅 (月柱) เดือนจีนเริ่มราววันที่ 6",
+          "text": "ต้นเดือนเด่นเรื่องการได้รับการยอมรับ การเลื่อนตำแหน่ง และพันธะต่างๆ ช่วงนี้ไปได้ดี ปลายเดือนเด่นเรื่องความช่วยเหลือจากผู้ใหญ่ การเรียนรู้ และการพักผ่อน ช่วงนี้ต้องออกแรงมากกว่าปกติ ระวังเรื่องบ้านและคู่ครอง และเรื่องลูกและแผนข้างหน้า มีคนช่วยในเรื่องบ้านและคู่ครอง และเรื่องลูกและแผนข้างหน้า",
+          "title": "เรื่องตำแหน่งมาก่อน แล้วตามด้วยเรื่องคนช่วย",
           "tone": "hard"
         },
         {
           "art": "vedic",
-          "text": "อันตรทศาดาวเสาร์ในมหาทศาดาวอาทิตย์ของคุณ ไปจนถึง 26 ก.พ. 2027 ดาวเสาร์ในดวงคุณอ่อนกำลัง ส่วนดาวอาทิตย์กำลังปานกลาง",
-          "title": "ช่วงดาวอาทิตย์–ดาวเสาร์",
+          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวเสาร์ (วิมโศตรี)",
+          "text": "ไปจนถึง 26 ก.พ. 2027 ระวังความล่าช้า ภาระหนัก หรือความเหนื่อยล้า เลือกงานระยะยาว แล้วทำต่อเนื่องไปเรื่อยๆ",
+          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องงานหนักที่อยู่ได้นานแทรกเข้ามา",
           "tone": "hard"
         },
         {
           "art": "western",
-          "text": "ดาวเสาร์จรกุมดาวอังคารของคุณ และดาวเนปจูนจรทำมุมจตุโกณกับดาวจันทร์ของคุณ",
-          "title": "ดาวเสาร์จรกุมดาวอังคารของคุณ",
+          "term": "ดาวเสาร์จรกุมดาวอังคารของคุณ และดาวเนปจูนจรทำมุมจตุโกณกับดาวจันทร์ของคุณ (ดาวจร)",
+          "text": "ช่วงงานหนักและความรับผิดชอบ มาตกตรงที่แรงผลักดันของคุณ และกำลังแรงขึ้น ช่วงเพ้อฝันและไม่แน่นอน กดดันความรู้สึกของคุณ แต่เริ่มจางลงแล้ว",
+          "title": "เรื่องที่เด่น: แรงผลักดัน และความรู้สึก",
           "tone": "hard"
         },
         {
           "art": "ninestar",
+          "term": "ดาวของคุณอยู่ช่องใต้ในผังของเดือน",
           "text": "คนเห็นคุณมากขึ้นทั้งด้านดีและไม่ดี และเรื่องที่ซ่อนไว้จะถูกเปิดเผย ซื่อตรงไว้และเลี่ยงการทะเลาะ",
-          "title": "ดาวของคุณอยู่ตำแหน่งใต้: ช่วงอยู่ในสายตาคน",
+          "title": "ช่วงอยู่ในสายตาคน",
           "tone": "mixed"
         },
         {
           "art": "numerology",
-          "text": "เดือนนี้เหมาะจะเร่งให้ได้ผลเรื่องงานและเงิน",
-          "title": "เลขเดือนส่วนตัว 8",
+          "term": "เลขเดือนส่วนตัว 8",
+          "text": "",
+          "title": "เดือนนี้เหมาะจะเร่งให้ได้ผลเรื่องงานและเงิน",
           "tone": "neutral"
         }
       ],
@@ -838,32 +934,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "เรื่องเด่นคือบททดสอบใหญ่และโอกาสได้เป็นผู้นำ ส่วนเรื่องรองลงมาคือการเรียน การค้นคว้า และเวลาอยู่กับตัวเอง ในดวงคุณ ธาตุน้ำของก้านฟ้าเป็นคุณ และธาตุไม้ของกิ่งดินไม่เป็นคุณ",
-          "title": "เดือน 癸卯 เริ่มราววันที่ 6",
+          "term": "เสาเดือน 癸卯 (月柱) เดือนจีนเริ่มราววันที่ 6",
+          "text": "ต้นเดือนเด่นเรื่องบททดสอบใหญ่และโอกาสได้เป็นผู้นำ ช่วงนี้ไปได้ดี ปลายเดือนเด่นเรื่องการเรียน การค้นคว้า และเวลาอยู่กับตัวเอง ช่วงนี้ต้องออกแรงมากกว่าปกติ ระวังเรื่องบ้านและคู่ครอง เรื่องครอบครัวและผู้ใหญ่ และเรื่องลูกและแผนข้างหน้า มีคนช่วยในเรื่องงาน และเรื่องครอบครัวและผู้ใหญ่",
+          "title": "เรื่องแรงกดดันมาก่อน แล้วตามด้วยเรื่องความรู้เฉพาะ",
           "tone": "hard"
         },
         {
           "art": "vedic",
-          "text": "อันตรทศาดาวพุธในมหาทศาดาวอาทิตย์ของคุณ ไปจนถึง 3 ม.ค. 2028 ดาวพุธในดวงคุณกำลังปานกลาง ส่วนดาวอาทิตย์กำลังปานกลาง",
-          "title": "ช่วงดาวอาทิตย์–ดาวพุธ",
+          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
+          "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
+          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
           "tone": "mixed"
         },
         {
           "art": "western",
-          "text": "ดาวเสาร์จรทำมุมโยคกับดาวศุกร์ของคุณ และดาวเสาร์จรกุมดาวอังคารของคุณ",
-          "title": "ดาวเสาร์จรทำมุมโยคกับดาวศุกร์ของคุณ",
+          "term": "ดาวเสาร์จรทำมุมโยคกับดาวศุกร์ของคุณ และดาวเสาร์จรกุมดาวอังคารของคุณ (ดาวจร)",
+          "text": "ช่วงงานหนักและความรับผิดชอบ เปิดโอกาสให้ชีวิตรักของคุณ แต่เริ่มจางลงแล้ว ช่วงงานหนักและความรับผิดชอบ มาตกตรงที่แรงผลักดันของคุณ แต่เริ่มจางลงแล้ว",
+          "title": "เรื่องที่เด่น: ชีวิตรัก และแรงผลักดัน",
           "tone": "mixed"
         },
         {
           "art": "ninestar",
+          "term": "ดาวของคุณอยู่ช่องเหนือในผังของเดือน",
           "text": "งานคืบช้า ควรพัก เรียน และวางแผน เหมาะกับความรักแบบเงียบ ๆ และการทำงานกับใจตัวเอง",
-          "title": "ดาวของคุณอยู่ตำแหน่งเหนือ: ช่วงเงียบและแรงน้อย",
+          "title": "ช่วงเงียบและแรงน้อย",
           "tone": "hard"
         },
         {
           "art": "numerology",
-          "text": "เดือนนี้เหมาะจะปิดงานที่ค้างและเก็บกวาดให้โล่ง",
-          "title": "เลขเดือนส่วนตัว 9",
+          "term": "เลขเดือนส่วนตัว 9",
+          "text": "",
+          "title": "เดือนนี้เหมาะจะปิดงานที่ค้างและเก็บกวาดให้โล่ง",
           "tone": "neutral"
         }
       ],
@@ -878,32 +979,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "เรื่องเด่นคือการได้รับการยอมรับ การเลื่อนตำแหน่ง และพันธะต่างๆ ส่วนเรื่องรองลงมาคือบททดสอบใหญ่และโอกาสได้เป็นผู้นำ ในดวงคุณ ธาตุน้ำของก้านฟ้าเป็นคุณ และธาตุน้ำของกิ่งดินเป็นคุณ",
-          "title": "เดือน 壬子 เริ่มราววันที่ 6",
+          "term": "เสาเดือน 壬子 (月柱) เดือนจีนเริ่มราววันที่ 6",
+          "text": "ต้นเดือนเด่นเรื่องการได้รับการยอมรับ การเลื่อนตำแหน่ง และพันธะต่างๆ ปลายเดือนเด่นเรื่องบททดสอบใหญ่และโอกาสได้เป็นผู้นำ ทั้งสองช่วงไปได้ดี ระวังเรื่องลูกและแผนข้างหน้า มีคนช่วยในเรื่องบ้านและคู่ครอง และเรื่องครอบครัวและผู้ใหญ่",
+          "title": "เรื่องตำแหน่งมาก่อน แล้วตามด้วยเรื่องแรงกดดัน",
           "tone": "mixed"
         },
         {
           "art": "vedic",
-          "text": "อันตรทศาดาวพุธในมหาทศาดาวอาทิตย์ของคุณ ไปจนถึง 3 ม.ค. 2028 ดาวพุธในดวงคุณกำลังปานกลาง ส่วนดาวอาทิตย์กำลังปานกลาง",
-          "title": "ช่วงดาวอาทิตย์–ดาวพุธ",
+          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
+          "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
+          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
           "tone": "mixed"
         },
         {
           "art": "western",
-          "text": "เดือนนี้ดาวเดินช้าไม่ได้ทำมุมใกล้กับดาวส่วนตัวของคุณ เดือนนี้จึงไปตามแรงของคุณเอง",
-          "title": "ไม่มีดาวเดินช้าทำมุมสำคัญ",
+          "term": "ไม่มีดาวเดินช้าทำมุมใกล้กับดาวส่วนตัวของคุณ",
+          "text": "ไม่มีแรงใหญ่จากข้างนอกมากระทบ เดือนนี้จึงไปตามแรงของคุณเอง",
+          "title": "เดือนที่นิ่ง",
           "tone": "neutral"
         },
         {
           "art": "ninestar",
+          "term": "ดาวของคุณอยู่ช่องเหนือในผังของเดือน",
           "text": "งานคืบช้า ควรพัก เรียน และวางแผน เหมาะกับความรักแบบเงียบ ๆ และการทำงานกับใจตัวเอง",
-          "title": "ดาวของคุณอยู่ตำแหน่งเหนือ: ช่วงเงียบและแรงน้อย",
+          "title": "ช่วงเงียบและแรงน้อย",
           "tone": "hard"
         },
         {
           "art": "numerology",
-          "text": "เดือนนี้เหมาะจะปิดงานที่ค้างและเก็บกวาดให้โล่ง",
-          "title": "เลขเดือนส่วนตัว 9",
+          "term": "เลขเดือนส่วนตัว 9",
+          "text": "",
+          "title": "เดือนนี้เหมาะจะปิดงานที่ค้างและเก็บกวาดให้โล่ง",
           "tone": "neutral"
         }
       ],
@@ -920,32 +1026,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "เรื่องเด่นคือโอกาส รายได้เสริม และชีวิตสังคมที่คึกคัก ส่วนเรื่องรองลงมาคือความคิดสร้างสรรค์ ความสุขใจ และสุขภาพที่ดีขึ้น ในดวงคุณ ธาตุทองของก้านฟ้าเป็นคุณ และธาตุดินของกิ่งดินเป็นคุณ",
-          "title": "เดือน 辛丑 เริ่มราววันที่ 6",
+          "term": "เสาเดือน 辛丑 (月柱) เดือนจีนเริ่มราววันที่ 6",
+          "text": "ต้นเดือนเด่นเรื่องโอกาส รายได้เสริม และชีวิตสังคมที่คึกคัก ปลายเดือนเด่นเรื่องความคิดสร้างสรรค์ ความสุขใจ และสุขภาพที่ดีขึ้น ทั้งสองช่วงไปได้ดี ระวังเรื่องครอบครัวและผู้ใหญ่ และเรื่องลูกและแผนข้างหน้า มีคนช่วยในเรื่องลูกและแผนข้างหน้า",
+          "title": "เรื่องโอกาสมาก่อน แล้วตามด้วยเรื่องฝีมือ",
           "tone": "good"
         },
         {
           "art": "vedic",
-          "text": "อันตรทศาดาวเสาร์ในมหาทศาดาวอาทิตย์ของคุณ ไปจนถึง 26 ก.พ. 2027 ดาวเสาร์ในดวงคุณอ่อนกำลัง ส่วนดาวอาทิตย์กำลังปานกลาง",
-          "title": "ช่วงดาวอาทิตย์–ดาวเสาร์",
+          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวเสาร์ (วิมโศตรี)",
+          "text": "ไปจนถึง 26 ก.พ. 2027 ระวังความล่าช้า ภาระหนัก หรือความเหนื่อยล้า เลือกงานระยะยาว แล้วทำต่อเนื่องไปเรื่อยๆ",
+          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องงานหนักที่อยู่ได้นานแทรกเข้ามา",
           "tone": "hard"
         },
         {
           "art": "western",
-          "text": "ดาวเนปจูนจรทำมุมจตุโกณกับดาวจันทร์ของคุณ",
-          "title": "ดาวเนปจูนจรทำมุมจตุโกณกับดาวจันทร์ของคุณ",
+          "term": "ดาวเนปจูนจรทำมุมจตุโกณกับดาวจันทร์ของคุณ (ดาวจร)",
+          "text": "ช่วงเพ้อฝันและไม่แน่นอน กดดันความรู้สึกของคุณ แต่เริ่มจางลงแล้ว",
+          "title": "เรื่องที่เด่น: ความรู้สึก",
           "tone": "hard"
         },
         {
           "art": "ninestar",
+          "term": "ดาวของคุณอยู่ช่องตะวันออกเฉียงเหนือในผังของเดือน",
           "text": "งาน บ้าน หรือแผนอาจขยับเมื่อเรื่องเก่าจบลง มองว่าเป็นการเริ่มใหม่ดีกว่ายึดของเดิมไว้",
-          "title": "ดาวของคุณอยู่ตำแหน่งตะวันออกเฉียงเหนือ: ช่วงเปลี่ยนแปลง",
+          "title": "ช่วงเปลี่ยนแปลง",
           "tone": "mixed"
         },
         {
           "art": "numerology",
-          "text": "เดือนนี้เหมาะจะใคร่ครวญ เรียนรู้ และพักผ่อน",
-          "title": "เลขเดือนส่วนตัว 7",
+          "term": "เลขเดือนส่วนตัว 7",
+          "text": "",
+          "title": "เดือนนี้เหมาะจะใคร่ครวญ เรียนรู้ และพักผ่อน",
           "tone": "neutral"
         }
       ],
@@ -960,32 +1071,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "เรื่องเด่นคือการได้รับการยอมรับ การเลื่อนตำแหน่ง และพันธะต่างๆ ส่วนเรื่องรองลงมาคือความช่วยเหลือจากผู้ใหญ่ การเรียนรู้ และการพักผ่อน ในดวงคุณ ธาตุน้ำของก้านฟ้าเป็นคุณ และธาตุไม้ของกิ่งดินไม่เป็นคุณ",
-          "title": "เดือน 壬寅 เริ่มราววันที่ 6",
+          "term": "เสาเดือน 壬寅 (月柱) เดือนจีนเริ่มราววันที่ 6",
+          "text": "ต้นเดือนเด่นเรื่องการได้รับการยอมรับ การเลื่อนตำแหน่ง และพันธะต่างๆ ช่วงนี้ไปได้ดี ปลายเดือนเด่นเรื่องความช่วยเหลือจากผู้ใหญ่ การเรียนรู้ และการพักผ่อน ช่วงนี้ต้องออกแรงมากกว่าปกติ ระวังเรื่องบ้านและคู่ครอง และเรื่องลูกและแผนข้างหน้า มีคนช่วยในเรื่องบ้านและคู่ครอง และเรื่องลูกและแผนข้างหน้า",
+          "title": "เรื่องตำแหน่งมาก่อน แล้วตามด้วยเรื่องคนช่วย",
           "tone": "hard"
         },
         {
           "art": "vedic",
-          "text": "อันตรทศาดาวเสาร์ในมหาทศาดาวอาทิตย์ของคุณ ไปจนถึง 26 ก.พ. 2027 ดาวเสาร์ในดวงคุณอ่อนกำลัง ส่วนดาวอาทิตย์กำลังปานกลาง",
-          "title": "ช่วงดาวอาทิตย์–ดาวเสาร์",
+          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวเสาร์ (วิมโศตรี)",
+          "text": "ไปจนถึง 26 ก.พ. 2027 ระวังความล่าช้า ภาระหนัก หรือความเหนื่อยล้า เลือกงานระยะยาว แล้วทำต่อเนื่องไปเรื่อยๆ",
+          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องงานหนักที่อยู่ได้นานแทรกเข้ามา",
           "tone": "hard"
         },
         {
           "art": "western",
-          "text": "ดาวเสาร์จรกุมดาวอังคารของคุณ และดาวเนปจูนจรทำมุมจตุโกณกับดาวจันทร์ของคุณ",
-          "title": "ดาวเสาร์จรกุมดาวอังคารของคุณ",
+          "term": "ดาวเสาร์จรกุมดาวอังคารของคุณ และดาวเนปจูนจรทำมุมจตุโกณกับดาวจันทร์ของคุณ (ดาวจร)",
+          "text": "ช่วงงานหนักและความรับผิดชอบ มาตกตรงที่แรงผลักดันของคุณ และกำลังแรงขึ้น ช่วงเพ้อฝันและไม่แน่นอน กดดันความรู้สึกของคุณ แต่เริ่มจางลงแล้ว",
+          "title": "เรื่องที่เด่น: แรงผลักดัน และความรู้สึก",
           "tone": "hard"
         },
         {
           "art": "ninestar",
+          "term": "ดาวของคุณอยู่ช่องใต้ในผังของเดือน",
           "text": "คนเห็นคุณมากขึ้นทั้งด้านดีและไม่ดี และเรื่องที่ซ่อนไว้จะถูกเปิดเผย ซื่อตรงไว้และเลี่ยงการทะเลาะ",
-          "title": "ดาวของคุณอยู่ตำแหน่งใต้: ช่วงอยู่ในสายตาคน",
+          "title": "ช่วงอยู่ในสายตาคน",
           "tone": "mixed"
         },
         {
           "art": "numerology",
-          "text": "เดือนนี้เหมาะจะเร่งให้ได้ผลเรื่องงานและเงิน",
-          "title": "เลขเดือนส่วนตัว 8",
+          "term": "เลขเดือนส่วนตัว 8",
+          "text": "",
+          "title": "เดือนนี้เหมาะจะเร่งให้ได้ผลเรื่องงานและเงิน",
           "tone": "neutral"
         }
       ],
@@ -1000,32 +1116,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "เรื่องเด่นคือบททดสอบใหญ่และโอกาสได้เป็นผู้นำ ส่วนเรื่องรองลงมาคือการเรียน การค้นคว้า และเวลาอยู่กับตัวเอง ในดวงคุณ ธาตุน้ำของก้านฟ้าเป็นคุณ และธาตุไม้ของกิ่งดินไม่เป็นคุณ",
-          "title": "เดือน 癸卯 เริ่มราววันที่ 6",
+          "term": "เสาเดือน 癸卯 (月柱) เดือนจีนเริ่มราววันที่ 6",
+          "text": "ต้นเดือนเด่นเรื่องบททดสอบใหญ่และโอกาสได้เป็นผู้นำ ช่วงนี้ไปได้ดี ปลายเดือนเด่นเรื่องการเรียน การค้นคว้า และเวลาอยู่กับตัวเอง ช่วงนี้ต้องออกแรงมากกว่าปกติ ระวังเรื่องบ้านและคู่ครอง เรื่องครอบครัวและผู้ใหญ่ และเรื่องลูกและแผนข้างหน้า มีคนช่วยในเรื่องงาน และเรื่องครอบครัวและผู้ใหญ่",
+          "title": "เรื่องแรงกดดันมาก่อน แล้วตามด้วยเรื่องความรู้เฉพาะ",
           "tone": "hard"
         },
         {
           "art": "vedic",
-          "text": "อันตรทศาดาวพุธในมหาทศาดาวอาทิตย์ของคุณ ไปจนถึง 3 ม.ค. 2028 ดาวพุธในดวงคุณกำลังปานกลาง ส่วนดาวอาทิตย์กำลังปานกลาง",
-          "title": "ช่วงดาวอาทิตย์–ดาวพุธ",
+          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
+          "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
+          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
           "tone": "mixed"
         },
         {
           "art": "western",
-          "text": "ดาวเสาร์จรทำมุมโยคกับดาวศุกร์ของคุณ และดาวเสาร์จรกุมดาวอังคารของคุณ",
-          "title": "ดาวเสาร์จรทำมุมโยคกับดาวศุกร์ของคุณ",
+          "term": "ดาวเสาร์จรทำมุมโยคกับดาวศุกร์ของคุณ และดาวเสาร์จรกุมดาวอังคารของคุณ (ดาวจร)",
+          "text": "ช่วงงานหนักและความรับผิดชอบ เปิดโอกาสให้ชีวิตรักของคุณ แต่เริ่มจางลงแล้ว ช่วงงานหนักและความรับผิดชอบ มาตกตรงที่แรงผลักดันของคุณ แต่เริ่มจางลงแล้ว",
+          "title": "เรื่องที่เด่น: ชีวิตรัก และแรงผลักดัน",
           "tone": "mixed"
         },
         {
           "art": "ninestar",
+          "term": "ดาวของคุณอยู่ช่องเหนือในผังของเดือน",
           "text": "งานคืบช้า ควรพัก เรียน และวางแผน เหมาะกับความรักแบบเงียบ ๆ และการทำงานกับใจตัวเอง",
-          "title": "ดาวของคุณอยู่ตำแหน่งเหนือ: ช่วงเงียบและแรงน้อย",
+          "title": "ช่วงเงียบและแรงน้อย",
           "tone": "hard"
         },
         {
           "art": "numerology",
-          "text": "เดือนนี้เหมาะจะปิดงานที่ค้างและเก็บกวาดให้โล่ง",
-          "title": "เลขเดือนส่วนตัว 9",
+          "term": "เลขเดือนส่วนตัว 9",
+          "text": "",
+          "title": "เดือนนี้เหมาะจะปิดงานที่ค้างและเก็บกวาดให้โล่ง",
           "tone": "neutral"
         }
       ],
@@ -1040,32 +1161,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "เรื่องเด่นคือความช่วยเหลือจากผู้ใหญ่ การเรียนรู้ และการพักผ่อน ส่วนเรื่องรองลงมาคือไอเดียใหม่และการหลุดจากกิจวัตรเดิม ในดวงคุณ ธาตุไม้ของก้านฟ้าไม่เป็นคุณ และธาตุดินของกิ่งดินเป็นคุณ",
-          "title": "เดือน 甲辰 เริ่มราววันที่ 6",
+          "term": "เสาเดือน 甲辰 (月柱) เดือนจีนเริ่มราววันที่ 6",
+          "text": "ต้นเดือนเด่นเรื่องความช่วยเหลือจากผู้ใหญ่ การเรียนรู้ และการพักผ่อน ช่วงนี้ต้องออกแรงมากกว่าปกติ ปลายเดือนเด่นเรื่องไอเดียใหม่และการหลุดจากกิจวัตรเดิม ช่วงนี้ไปได้ดี ระวังเรื่องครอบครัวและผู้ใหญ่",
+          "title": "เรื่องคนช่วยมาก่อน แล้วตามด้วยเรื่องไอเดียใหม่",
           "tone": "mixed"
         },
         {
           "art": "vedic",
-          "text": "อันตรทศาดาวพุธในมหาทศาดาวอาทิตย์ของคุณ ไปจนถึง 3 ม.ค. 2028 ดาวพุธในดวงคุณกำลังปานกลาง ส่วนดาวอาทิตย์กำลังปานกลาง",
-          "title": "ช่วงดาวอาทิตย์–ดาวพุธ",
+          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
+          "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
+          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
           "tone": "mixed"
         },
         {
           "art": "western",
-          "text": "เดือนนี้ดาวเดินช้าไม่ได้ทำมุมใกล้กับดาวส่วนตัวของคุณ เดือนนี้จึงไปตามแรงของคุณเอง",
-          "title": "ไม่มีดาวเดินช้าทำมุมสำคัญ",
+          "term": "ไม่มีดาวเดินช้าทำมุมใกล้กับดาวส่วนตัวของคุณ",
+          "text": "ไม่มีแรงใหญ่จากข้างนอกมากระทบ เดือนนี้จึงไปตามแรงของคุณเอง",
+          "title": "เดือนที่นิ่ง",
           "tone": "neutral"
         },
         {
           "art": "ninestar",
+          "term": "ดาวของคุณอยู่ช่องตะวันตกเฉียงใต้ในผังของเดือน",
           "text": "ผลมาช้า ควรวางรากฐานและทำงานอย่างสม่ำเสมอ เหมาะกับการดูแลสุขภาพและครอบครัว",
-          "title": "ดาวของคุณอยู่ตำแหน่งตะวันตกเฉียงใต้: ช่วงวางรากฐาน",
+          "title": "ช่วงวางรากฐาน",
           "tone": "mixed"
         },
         {
           "art": "numerology",
-          "text": "เดือนนี้เหมาะจะเริ่มอะไรใหม่ และลงมือตามความคิดของตัวเอง",
-          "title": "เลขเดือนส่วนตัว 1",
+          "term": "เลขเดือนส่วนตัว 1",
+          "text": "",
+          "title": "เดือนนี้เหมาะจะเริ่มอะไรใหม่ และลงมือตามความคิดของตัวเอง",
           "tone": "neutral"
         }
       ],
@@ -1080,32 +1206,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "เรื่องเด่นคือการเรียน การค้นคว้า และเวลาอยู่กับตัวเอง ส่วนเรื่องรองลงมาคือการตัดสินใจกล้าๆ และคู่แข่ง ในดวงคุณ ธาตุไม้ของก้านฟ้าไม่เป็นคุณ และธาตุไฟของกิ่งดินไม่เป็นคุณ",
-          "title": "เดือน 乙巳 เริ่มราววันที่ 6",
+          "term": "เสาเดือน 乙巳 (月柱) เดือนจีนเริ่มราววันที่ 6",
+          "text": "ต้นเดือนเด่นเรื่องการเรียน การค้นคว้า และเวลาอยู่กับตัวเอง ปลายเดือนเด่นเรื่องการตัดสินใจกล้าๆ และคู่แข่ง ทั้งสองช่วงต้องออกแรงมากกว่าปกติ ระวังเรื่องงาน มีคนช่วยในเรื่องครอบครัวและผู้ใหญ่",
+          "title": "เรื่องความรู้เฉพาะมาก่อน แล้วตามด้วยเรื่องคู่แข่ง",
           "tone": "hard"
         },
         {
           "art": "vedic",
-          "text": "อันตรทศาดาวพุธในมหาทศาดาวอาทิตย์ของคุณ ไปจนถึง 3 ม.ค. 2028 ดาวพุธในดวงคุณกำลังปานกลาง ส่วนดาวอาทิตย์กำลังปานกลาง",
-          "title": "ช่วงดาวอาทิตย์–ดาวพุธ",
+          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
+          "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
+          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
           "tone": "mixed"
         },
         {
           "art": "western",
-          "text": "เดือนนี้ดาวเดินช้าไม่ได้ทำมุมใกล้กับดาวส่วนตัวของคุณ เดือนนี้จึงไปตามแรงของคุณเอง",
-          "title": "ไม่มีดาวเดินช้าทำมุมสำคัญ",
+          "term": "ไม่มีดาวเดินช้าทำมุมใกล้กับดาวส่วนตัวของคุณ",
+          "text": "ไม่มีแรงใหญ่จากข้างนอกมากระทบ เดือนนี้จึงไปตามแรงของคุณเอง",
+          "title": "เดือนที่นิ่ง",
           "tone": "neutral"
         },
         {
           "art": "ninestar",
+          "term": "ดาวของคุณอยู่ช่องตะวันออกในผังของเดือน",
           "text": "พลังเพิ่มขึ้นและคนฟังเสียงคุณ ลงมือทำตามความคิดได้ แต่คิดก่อนพูด",
-          "title": "ดาวของคุณอยู่ตำแหน่งตะวันออก: ช่วงเริ่มต้นใหม่",
+          "title": "ช่วงเริ่มต้นใหม่",
           "tone": "good"
         },
         {
           "art": "numerology",
-          "text": "เดือนนี้เหมาะจะช้าลง ร่วมมือกับคนอื่น และดูแลรายละเอียด",
-          "title": "เลขเดือนส่วนตัว 11",
+          "term": "เลขเดือนส่วนตัว 11",
+          "text": "",
+          "title": "เดือนนี้เหมาะจะช้าลง ร่วมมือกับคนอื่น และดูแลรายละเอียด",
           "tone": "neutral"
         }
       ],
@@ -1120,32 +1251,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "เรื่องเด่นคือการตัดสินใจกล้าๆ และคู่แข่ง ส่วนเรื่องรองลงมาคือเพื่อน หุ้นส่วน และการแข่งขันพอดีๆ ในดวงคุณ ธาตุไฟของก้านฟ้าไม่เป็นคุณ และธาตุไฟของกิ่งดินไม่เป็นคุณ",
-          "title": "เดือน 丙午 เริ่มราววันที่ 6",
+          "term": "เสาเดือน 丙午 (月柱) เดือนจีนเริ่มราววันที่ 6",
+          "text": "ต้นเดือนเด่นเรื่องการตัดสินใจกล้าๆ และคู่แข่ง ปลายเดือนเด่นเรื่องเพื่อน หุ้นส่วน และการแข่งขันพอดีๆ ทั้งสองช่วงต้องออกแรงมากกว่าปกติ ระวังเรื่องลูกและแผนข้างหน้า มีคนช่วยในเรื่องงาน",
+          "title": "เรื่องคู่แข่งมาก่อน แล้วตามด้วยเรื่องเพื่อน",
           "tone": "hard"
         },
         {
           "art": "vedic",
-          "text": "อันตรทศาดาวพุธในมหาทศาดาวอาทิตย์ของคุณ ไปจนถึง 3 ม.ค. 2028 ดาวพุธในดวงคุณกำลังปานกลาง ส่วนดาวอาทิตย์กำลังปานกลาง",
-          "title": "ช่วงดาวอาทิตย์–ดาวพุธ",
+          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
+          "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
+          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
           "tone": "mixed"
         },
         {
           "art": "western",
-          "text": "เดือนนี้ดาวเดินช้าไม่ได้ทำมุมใกล้กับดาวส่วนตัวของคุณ เดือนนี้จึงไปตามแรงของคุณเอง",
-          "title": "ไม่มีดาวเดินช้าทำมุมสำคัญ",
+          "term": "ไม่มีดาวเดินช้าทำมุมใกล้กับดาวส่วนตัวของคุณ",
+          "text": "ไม่มีแรงใหญ่จากข้างนอกมากระทบ เดือนนี้จึงไปตามแรงของคุณเอง",
+          "title": "เดือนที่นิ่ง",
           "tone": "neutral"
         },
         {
           "art": "ninestar",
+          "term": "ดาวของคุณอยู่ช่องตะวันออกเฉียงใต้ในผังของเดือน",
           "text": "การเจรจา การเดินทาง และหุ้นส่วนเป็นไปด้วยดี และชื่อเสียงของคุณกระจายออกไป ตอบรับคำชวนที่ใช่",
-          "title": "ดาวของคุณอยู่ตำแหน่งตะวันออกเฉียงใต้: ช่วงเติบโตและได้เครือข่าย",
+          "title": "ช่วงเติบโตและได้เครือข่าย",
           "tone": "good"
         },
         {
           "art": "numerology",
-          "text": "เดือนนี้เหมาะจะสื่อสาร สร้างสรรค์ และสนุกกับเพื่อนฝูง",
-          "title": "เลขเดือนส่วนตัว 3",
+          "term": "เลขเดือนส่วนตัว 3",
+          "text": "",
+          "title": "เดือนนี้เหมาะจะสื่อสาร สร้างสรรค์ และสนุกกับเพื่อนฝูง",
           "tone": "neutral"
         }
       ],
@@ -1160,32 +1296,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "เรื่องเด่นคือเพื่อน หุ้นส่วน และการแข่งขันพอดีๆ ส่วนเรื่องรองลงมาคือความคิดสร้างสรรค์ ความสุขใจ และสุขภาพที่ดีขึ้น ในดวงคุณ ธาตุไฟของก้านฟ้าไม่เป็นคุณ และธาตุดินของกิ่งดินเป็นคุณ",
-          "title": "เดือน 丁未 เริ่มราววันที่ 6",
+          "term": "เสาเดือน 丁未 (月柱) เดือนจีนเริ่มราววันที่ 6",
+          "text": "ต้นเดือนเด่นเรื่องเพื่อน หุ้นส่วน และการแข่งขันพอดีๆ ช่วงนี้ต้องออกแรงมากกว่าปกติ ปลายเดือนเด่นเรื่องความคิดสร้างสรรค์ ความสุขใจ และสุขภาพที่ดีขึ้น ช่วงนี้ไปได้ดี มีคนช่วยในเรื่องบ้านและคู่ครอง และเรื่องลูกและแผนข้างหน้า",
+          "title": "เรื่องเพื่อนมาก่อน แล้วตามด้วยเรื่องฝีมือ",
           "tone": "mixed"
         },
         {
           "art": "vedic",
-          "text": "อันตรทศาดาวพุธในมหาทศาดาวอาทิตย์ของคุณ ไปจนถึง 3 ม.ค. 2028 ดาวพุธในดวงคุณกำลังปานกลาง ส่วนดาวอาทิตย์กำลังปานกลาง",
-          "title": "ช่วงดาวอาทิตย์–ดาวพุธ",
+          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
+          "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
+          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
           "tone": "mixed"
         },
         {
           "art": "western",
-          "text": "ดาวยูเรนัสจรทำมุมจตุโกณกับดาวอาทิตย์ของคุณ",
-          "title": "ดาวยูเรนัสจรทำมุมจตุโกณกับดาวอาทิตย์ของคุณ",
+          "term": "ดาวยูเรนัสจรทำมุมจตุโกณกับดาวอาทิตย์ของคุณ (ดาวจร)",
+          "text": "คลื่นความเปลี่ยนแปลงกะทันหัน กดดันตัวตนข้างในของคุณ และกำลังแรงขึ้น",
+          "title": "เรื่องที่เด่น: ตัวตนข้างใน",
           "tone": "hard"
         },
         {
           "art": "ninestar",
+          "term": "ดาวของคุณอยู่ช่องตรงกลางในผังของเดือน",
           "text": "เรื่องใหญ่ที่เริ่มใหม่ตอนนี้มีความเสี่ยง ควรทำเรื่องที่เริ่มไว้ให้เสร็จและมองเข้าข้างใน",
-          "title": "ดาวของคุณอยู่ตำแหน่งตรงกลาง: ช่วงจุดเปลี่ยน",
+          "title": "ช่วงจุดเปลี่ยน",
           "tone": "mixed"
         },
         {
           "art": "numerology",
-          "text": "เดือนนี้เหมาะจะทำงานสม่ำเสมอและจัดระเบียบ",
-          "title": "เลขเดือนส่วนตัว 4",
+          "term": "เลขเดือนส่วนตัว 4",
+          "text": "",
+          "title": "เดือนนี้เหมาะจะทำงานสม่ำเสมอและจัดระเบียบ",
           "tone": "neutral"
         }
       ],
@@ -1200,32 +1341,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "เรื่องเด่นคือไอเดียใหม่และการหลุดจากกิจวัตรเดิม ส่วนเรื่องรองลงมาคือรายได้ที่มั่นคงและความรับผิดชอบ ในดวงคุณ ธาตุดินของก้านฟ้าเป็นคุณ และธาตุทองของกิ่งดินเป็นคุณ",
-          "title": "เดือน 戊申 เริ่มราววันที่ 6",
+          "term": "เสาเดือน 戊申 (月柱) เดือนจีนเริ่มราววันที่ 6",
+          "text": "ต้นเดือนเด่นเรื่องไอเดียใหม่และการหลุดจากกิจวัตรเดิม ปลายเดือนเด่นเรื่องรายได้ที่มั่นคงและความรับผิดชอบ ทั้งสองช่วงไปได้ดี ระวังเรื่องบ้านและคู่ครอง และเรื่องงาน มีคนช่วยในเรื่องบ้านและคู่ครอง",
+          "title": "เรื่องไอเดียใหม่มาก่อน แล้วตามด้วยเรื่องเงินประจำ",
           "tone": "mixed"
         },
         {
           "art": "vedic",
-          "text": "อันตรทศาดาวพุธในมหาทศาดาวอาทิตย์ของคุณ ไปจนถึง 3 ม.ค. 2028 ดาวพุธในดวงคุณกำลังปานกลาง ส่วนดาวอาทิตย์กำลังปานกลาง",
-          "title": "ช่วงดาวอาทิตย์–ดาวพุธ",
+          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
+          "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
+          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
           "tone": "mixed"
         },
         {
           "art": "western",
-          "text": "ดาวยูเรนัสจรทำมุมจตุโกณกับดาวอาทิตย์ของคุณ",
-          "title": "ดาวยูเรนัสจรทำมุมจตุโกณกับดาวอาทิตย์ของคุณ",
+          "term": "ดาวยูเรนัสจรทำมุมจตุโกณกับดาวอาทิตย์ของคุณ (ดาวจร)",
+          "text": "คลื่นความเปลี่ยนแปลงกะทันหัน กดดันตัวตนข้างในของคุณ และกำลังแรงขึ้น",
+          "title": "เรื่องที่เด่น: ตัวตนข้างใน",
           "tone": "hard"
         },
         {
           "art": "ninestar",
+          "term": "ดาวของคุณอยู่ช่องตะวันตกเฉียงเหนือในผังของเดือน",
           "text": "งานเพิ่มขึ้นและผู้ใหญ่เห็นความพยายามของคุณ เดินหน้าได้ แต่ระวังทำงานหนักเกินไป",
-          "title": "ดาวของคุณอยู่ตำแหน่งตะวันตกเฉียงเหนือ: ช่วงงานยุ่งและได้ผล",
+          "title": "ช่วงงานยุ่งและได้ผล",
           "tone": "good"
         },
         {
           "art": "numerology",
-          "text": "เดือนนี้เหมาะจะเตรียมรับความเปลี่ยนแปลง การเคลื่อนไหว และคนรู้จักใหม่",
-          "title": "เลขเดือนส่วนตัว 5",
+          "term": "เลขเดือนส่วนตัว 5",
+          "text": "",
+          "title": "เดือนนี้เหมาะจะเตรียมรับความเปลี่ยนแปลง การเคลื่อนไหว และคนรู้จักใหม่",
           "tone": "neutral"
         }
       ],
@@ -1240,32 +1386,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "เรื่องเด่นคือความคิดสร้างสรรค์ ความสุขใจ และสุขภาพที่ดีขึ้น ส่วนเรื่องรองลงมาคือโอกาส รายได้เสริม และชีวิตสังคมที่คึกคัก ในดวงคุณ ธาตุดินของก้านฟ้าเป็นคุณ และธาตุทองของกิ่งดินเป็นคุณ",
-          "title": "เดือน 己酉 เริ่มราววันที่ 6",
+          "term": "เสาเดือน 己酉 (月柱) เดือนจีนเริ่มราววันที่ 6",
+          "text": "ต้นเดือนเด่นเรื่องความคิดสร้างสรรค์ ความสุขใจ และสุขภาพที่ดีขึ้น ปลายเดือนเด่นเรื่องโอกาส รายได้เสริม และชีวิตสังคมที่คึกคัก ทั้งสองช่วงไปได้ดี มีคนช่วยในเรื่องบ้านและคู่ครอง และเรื่องครอบครัวและผู้ใหญ่",
+          "title": "เรื่องฝีมือมาก่อน แล้วตามด้วยเรื่องโอกาส",
           "tone": "good"
         },
         {
           "art": "vedic",
-          "text": "อันตรทศาดาวพุธในมหาทศาดาวอาทิตย์ของคุณ ไปจนถึง 3 ม.ค. 2028 ดาวพุธในดวงคุณกำลังปานกลาง ส่วนดาวอาทิตย์กำลังปานกลาง",
-          "title": "ช่วงดาวอาทิตย์–ดาวพุธ",
+          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
+          "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
+          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
           "tone": "mixed"
         },
         {
           "art": "western",
-          "text": "ดาวยูเรนัสจรทำมุมจตุโกณกับดาวอาทิตย์ของคุณ ดาวพฤหัสบดีจรเล็งดาวอาทิตย์ของคุณ และดาวพฤหัสบดีจรเล็งดาวพุธของคุณ",
-          "title": "ดาวยูเรนัสจรทำมุมจตุโกณกับดาวอาทิตย์ของคุณ",
+          "term": "ดาวยูเรนัสจรทำมุมจตุโกณกับดาวอาทิตย์ของคุณ ดาวพฤหัสบดีจรเล็งดาวอาทิตย์ของคุณ และดาวพฤหัสบดีจรเล็งดาวพุธของคุณ (ดาวจร)",
+          "text": "คลื่นความเปลี่ยนแปลงกะทันหัน กดดันตัวตนข้างในของคุณ แต่เริ่มจางลงแล้ว ช่วงเติบโตและมีโชค มาทดสอบตัวตนข้างในของคุณ มักผ่านคนรอบตัว แต่เริ่มจางลงแล้ว ช่วงเติบโตและมีโชค มาทดสอบความคิดของคุณ มักผ่านคนรอบตัว และกำลังแรงขึ้น",
+          "title": "เรื่องที่เด่น: ตัวตนข้างใน และความคิด",
           "tone": "hard"
         },
         {
           "art": "ninestar",
+          "term": "ดาวของคุณอยู่ช่องตะวันตกในผังของเดือน",
           "text": "เงินและความสนุกมาง่ายขึ้น และมีโอกาสเรื่องความรัก สนุกได้ แต่คุมการใช้เงินไว้",
-          "title": "ดาวของคุณอยู่ตำแหน่งตะวันตก: ช่วงเก็บเกี่ยวและความสนุก",
+          "title": "ช่วงเก็บเกี่ยวและความสนุก",
           "tone": "good"
         },
         {
           "art": "numerology",
-          "text": "เดือนนี้เหมาะจะใส่ใจบ้าน ครอบครัว และหน้าที่",
-          "title": "เลขเดือนส่วนตัว 6",
+          "term": "เลขเดือนส่วนตัว 6",
+          "text": "",
+          "title": "เดือนนี้เหมาะจะใส่ใจบ้าน ครอบครัว และหน้าที่",
           "tone": "neutral"
         }
       ],
@@ -1280,32 +1431,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "เรื่องเด่นคือรายได้ที่มั่นคงและความรับผิดชอบ ส่วนเรื่องรองลงมาคือไอเดียใหม่และการหลุดจากกิจวัตรเดิม ในดวงคุณ ธาตุทองของก้านฟ้าเป็นคุณ และธาตุดินของกิ่งดินเป็นคุณ",
-          "title": "เดือน 庚戌 เริ่มราววันที่ 6",
+          "term": "เสาเดือน 庚戌 (月柱) เดือนจีนเริ่มราววันที่ 6",
+          "text": "ต้นเดือนเด่นเรื่องรายได้ที่มั่นคงและความรับผิดชอบ ปลายเดือนเด่นเรื่องไอเดียใหม่และการหลุดจากกิจวัตรเดิม ทั้งสองช่วงไปได้ดี ระวังเรื่องครอบครัวและผู้ใหญ่ มีคนช่วยในเรื่องงาน และเรื่องลูกและแผนข้างหน้า",
+          "title": "เรื่องเงินประจำมาก่อน แล้วตามด้วยเรื่องไอเดียใหม่",
           "tone": "good"
         },
         {
           "art": "vedic",
-          "text": "อันตรทศาดาวพุธในมหาทศาดาวอาทิตย์ของคุณ ไปจนถึง 3 ม.ค. 2028 ดาวพุธในดวงคุณกำลังปานกลาง ส่วนดาวอาทิตย์กำลังปานกลาง",
-          "title": "ช่วงดาวอาทิตย์–ดาวพุธ",
+          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
+          "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
+          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
           "tone": "mixed"
         },
         {
           "art": "western",
-          "text": "ดาวยูเรนัสจรทำมุมจตุโกณกับดาวอาทิตย์ของคุณ",
-          "title": "ดาวยูเรนัสจรทำมุมจตุโกณกับดาวอาทิตย์ของคุณ",
+          "term": "ดาวยูเรนัสจรทำมุมจตุโกณกับดาวอาทิตย์ของคุณ (ดาวจร)",
+          "text": "คลื่นความเปลี่ยนแปลงกะทันหัน กดดันตัวตนข้างในของคุณ แต่เริ่มจางลงแล้ว",
+          "title": "เรื่องที่เด่น: ตัวตนข้างใน",
           "tone": "hard"
         },
         {
           "art": "ninestar",
+          "term": "ดาวของคุณอยู่ช่องตะวันออกเฉียงเหนือในผังของเดือน",
           "text": "งาน บ้าน หรือแผนอาจขยับเมื่อเรื่องเก่าจบลง มองว่าเป็นการเริ่มใหม่ดีกว่ายึดของเดิมไว้",
-          "title": "ดาวของคุณอยู่ตำแหน่งตะวันออกเฉียงเหนือ: ช่วงเปลี่ยนแปลง",
+          "title": "ช่วงเปลี่ยนแปลง",
           "tone": "mixed"
         },
         {
           "art": "numerology",
-          "text": "เดือนนี้เหมาะจะใคร่ครวญ เรียนรู้ และพักผ่อน",
-          "title": "เลขเดือนส่วนตัว 7",
+          "term": "เลขเดือนส่วนตัว 7",
+          "text": "",
+          "title": "เดือนนี้เหมาะจะใคร่ครวญ เรียนรู้ และพักผ่อน",
           "tone": "neutral"
         }
       ],
@@ -1320,32 +1476,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "เรื่องเด่นคือโอกาส รายได้เสริม และชีวิตสังคมที่คึกคัก ส่วนเรื่องรองลงมาคือการได้รับการยอมรับ การเลื่อนตำแหน่ง และพันธะต่างๆ ในดวงคุณ ธาตุทองของก้านฟ้าเป็นคุณ และธาตุน้ำของกิ่งดินเป็นคุณ",
-          "title": "เดือน 辛亥 เริ่มราววันที่ 6",
+          "term": "เสาเดือน 辛亥 (月柱) เดือนจีนเริ่มราววันที่ 6",
+          "text": "ต้นเดือนเด่นเรื่องโอกาส รายได้เสริม และชีวิตสังคมที่คึกคัก ปลายเดือนเด่นเรื่องการได้รับการยอมรับ การเลื่อนตำแหน่ง และพันธะต่างๆ ทั้งสองช่วงไปได้ดี ระวังเรื่องบ้านและคู่ครอง และเรื่องงาน มีคนช่วยในเรื่องงาน และเรื่องลูกและแผนข้างหน้า",
+          "title": "เรื่องโอกาสมาก่อน แล้วตามด้วยเรื่องตำแหน่ง",
           "tone": "mixed"
         },
         {
           "art": "vedic",
-          "text": "อันตรทศาดาวพุธในมหาทศาดาวอาทิตย์ของคุณ ไปจนถึง 3 ม.ค. 2028 ดาวพุธในดวงคุณกำลังปานกลาง ส่วนดาวอาทิตย์กำลังปานกลาง",
-          "title": "ช่วงดาวอาทิตย์–ดาวพุธ",
+          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
+          "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
+          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
           "tone": "mixed"
         },
         {
           "art": "western",
-          "text": "ดาวยูเรนัสจรทำมุมจตุโกณกับดาวอาทิตย์ของคุณ",
-          "title": "ดาวยูเรนัสจรทำมุมจตุโกณกับดาวอาทิตย์ของคุณ",
+          "term": "ดาวยูเรนัสจรทำมุมจตุโกณกับดาวอาทิตย์ของคุณ (ดาวจร)",
+          "text": "คลื่นความเปลี่ยนแปลงกะทันหัน กดดันตัวตนข้างในของคุณ แต่เริ่มจางลงแล้ว",
+          "title": "เรื่องที่เด่น: ตัวตนข้างใน",
           "tone": "hard"
         },
         {
           "art": "ninestar",
+          "term": "ดาวของคุณอยู่ช่องใต้ในผังของเดือน",
           "text": "คนเห็นคุณมากขึ้นทั้งด้านดีและไม่ดี และเรื่องที่ซ่อนไว้จะถูกเปิดเผย ซื่อตรงไว้และเลี่ยงการทะเลาะ",
-          "title": "ดาวของคุณอยู่ตำแหน่งใต้: ช่วงอยู่ในสายตาคน",
+          "title": "ช่วงอยู่ในสายตาคน",
           "tone": "mixed"
         },
         {
           "art": "numerology",
-          "text": "เดือนนี้เหมาะจะเร่งให้ได้ผลเรื่องงานและเงิน",
-          "title": "เลขเดือนส่วนตัว 8",
+          "term": "เลขเดือนส่วนตัว 8",
+          "text": "",
+          "title": "เดือนนี้เหมาะจะเร่งให้ได้ผลเรื่องงานและเงิน",
           "tone": "neutral"
         }
       ],
@@ -1360,32 +1521,37 @@
       "arts": [
         {
           "art": "bazi",
-          "text": "เรื่องเด่นคือการได้รับการยอมรับ การเลื่อนตำแหน่ง และพันธะต่างๆ ส่วนเรื่องรองลงมาคือบททดสอบใหญ่และโอกาสได้เป็นผู้นำ ในดวงคุณ ธาตุน้ำของก้านฟ้าเป็นคุณ และธาตุน้ำของกิ่งดินเป็นคุณ",
-          "title": "เดือน 壬子 เริ่มราววันที่ 6",
+          "term": "เสาเดือน 壬子 (月柱) เดือนจีนเริ่มราววันที่ 6",
+          "text": "ต้นเดือนเด่นเรื่องการได้รับการยอมรับ การเลื่อนตำแหน่ง และพันธะต่างๆ ปลายเดือนเด่นเรื่องบททดสอบใหญ่และโอกาสได้เป็นผู้นำ ทั้งสองช่วงไปได้ดี ระวังเรื่องลูกและแผนข้างหน้า มีคนช่วยในเรื่องบ้านและคู่ครอง และเรื่องครอบครัวและผู้ใหญ่",
+          "title": "เรื่องตำแหน่งมาก่อน แล้วตามด้วยเรื่องแรงกดดัน",
           "tone": "mixed"
         },
         {
           "art": "vedic",
-          "text": "อันตรทศาดาวพุธในมหาทศาดาวอาทิตย์ของคุณ ไปจนถึง 3 ม.ค. 2028 ดาวพุธในดวงคุณกำลังปานกลาง ส่วนดาวอาทิตย์กำลังปานกลาง",
-          "title": "ช่วงดาวอาทิตย์–ดาวพุธ",
+          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
+          "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
+          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
           "tone": "mixed"
         },
         {
           "art": "western",
-          "text": "เดือนนี้ดาวเดินช้าไม่ได้ทำมุมใกล้กับดาวส่วนตัวของคุณ เดือนนี้จึงไปตามแรงของคุณเอง",
-          "title": "ไม่มีดาวเดินช้าทำมุมสำคัญ",
+          "term": "ไม่มีดาวเดินช้าทำมุมใกล้กับดาวส่วนตัวของคุณ",
+          "text": "ไม่มีแรงใหญ่จากข้างนอกมากระทบ เดือนนี้จึงไปตามแรงของคุณเอง",
+          "title": "เดือนที่นิ่ง",
           "tone": "neutral"
         },
         {
           "art": "ninestar",
+          "term": "ดาวของคุณอยู่ช่องเหนือในผังของเดือน",
           "text": "งานคืบช้า ควรพัก เรียน และวางแผน เหมาะกับความรักแบบเงียบ ๆ และการทำงานกับใจตัวเอง",
-          "title": "ดาวของคุณอยู่ตำแหน่งเหนือ: ช่วงเงียบและแรงน้อย",
+          "title": "ช่วงเงียบและแรงน้อย",
           "tone": "hard"
         },
         {
           "art": "numerology",
-          "text": "เดือนนี้เหมาะจะปิดงานที่ค้างและเก็บกวาดให้โล่ง",
-          "title": "เลขเดือนส่วนตัว 9",
+          "term": "เลขเดือนส่วนตัว 9",
+          "text": "",
+          "title": "เดือนนี้เหมาะจะปิดงานที่ค้างและเก็บกวาดให้โล่ง",
           "tone": "neutral"
         }
       ],

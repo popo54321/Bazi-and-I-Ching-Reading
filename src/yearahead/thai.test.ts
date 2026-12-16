@@ -30,7 +30,8 @@ describe('Year ahead in Thai', () => {
       const p = gdPerson(computeChart({ ...base, ...input }), 'x')
       for (const start of [{ year: 2026, month: 1 + i }, { year: 2028, month: 12 - i }]) {
         const ya = yearAhead(p, start, 12, 'th')
-        const lines = [...ya.months.flatMap((m) => [m.label, ...m.arts.flatMap((a) => [a.title, a.text])]), ...ya.events.flatMap((e) => [e.title, e.text])]
+        // A numerology month says it all in its title, so it has no text.
+        const lines = [...ya.months.flatMap((m) => [m.label, ...m.arts.flatMap((a) => [a.title, a.term, ...(a.art === 'numerology' ? [] : [a.text])])]), ...ya.events.flatMap((e) => [e.title, e.text, e.term])]
         expect(lines.length).toBeGreaterThan(30)
         for (const t of lines) {
           expect(t, t).toBeTruthy()
@@ -40,10 +41,10 @@ describe('Year ahead in Thai', () => {
     }
   })
 
-  it('keeps the English as it was', () => {
+  it('keeps the English for English', () => {
     const p = gdPerson(computeChart({ ...base, ...people[0] }), 'Po')
     const en = yearAhead(p, { year: 2027, month: 1 })
     expect(en.months[0].label).toBe('January 2027')
-    expect(en.months[0].arts.find((a) => a.art === 'numerology')!.title).toBe('Personal Month 4')
+    expect(en.months[0].arts.find((a) => a.art === 'numerology')!.term).toBe('Personal Month 4')
   })
 })

@@ -34,9 +34,10 @@ describe('Year ahead', () => {
   it('reads each month in Bazi, Hindu, Western, Nine Star Ki, Zi Wei and numerology', () => {
     for (const art of ['bazi', 'vedic', 'western', 'ninestar', 'ziwei', 'numerology']) expect(at(art).every(Boolean)).toBe(true)
     // The Chinese month from about 6 March 2027 is 癸卯.
-    expect(at('bazi')[2]!.title).toContain('癸卯')
+    expect(at('bazi')[2]!.term).toContain('癸卯')
     // Personal Month: 1994-04-15 gives Personal Year 3 in 2027 (4+1+5+2+0+2+7 = 21 → 3), so January is 4.
-    expect(at('numerology')[0]!.title).toBe('Personal Month 4')
+    expect(at('numerology')[0]!.term).toBe('Personal Month 4')
+    expect(at('numerology')[0]!.title).toBe('A month to work steadily and get organised')
   })
 
   it('leaves Zi Wei out when the birth time is not known', () => {
@@ -46,21 +47,22 @@ describe('Year ahead', () => {
   })
 
   it('lists the key dates in order, inside the window', () => {
-    const titles = ya.events.map((e) => e.title)
-    expect(titles.some((t) => t.startsWith('The 丁未 year begins'))).toBe(true)
-    expect(titles).toContain('Your birthday (solar return)')
-    expect(titles.some((t) => t.startsWith('Personal Year 3'))).toBe(true)
-    expect(titles.some((t) => t.startsWith('Lunar New Year'))).toBe(true)
-    expect(titles.filter((t) => t === 'Mercury retrograde').length).toBe(3)
+    const terms = ya.events.map((e) => e.term)
+    expect(terms.some((t) => t.startsWith('丁未 year (流年)'))).toBe(true)
+    expect(ya.events.map((e) => e.title)).toContain('Your birthday')
+    expect(terms.some((t) => t.startsWith('Solar return'))).toBe(true)
+    expect(terms).toContain('Personal Year 3')
+    expect(ya.events.some((e) => e.title.startsWith('Lunar New Year'))).toBe(true)
+    expect(terms.filter((t) => t.startsWith('Mercury retrograde')).length).toBe(3)
     const days = ya.events.map((e) => Date.UTC(e.date.year, e.date.month - 1, e.date.day))
     expect([...days].sort((a, b) => a - b)).toEqual(days)
     expect(ya.events.every((e) => e.date.year === 2027)).toBe(true)
     // The 立春 of 2027 falls on 4 February.
-    expect(ya.events.find((e) => e.title.startsWith('The 丁未'))!.date).toEqual({ year: 2027, month: 2, day: 4 })
+    expect(ya.events.find((e) => e.term.startsWith('丁未'))!.date).toEqual({ year: 2027, month: 2, day: 4 })
   })
 
   it('marks a month good or hard only when clearly more arts lean that way', () => {
-    const a = (tone: ArtMonth['tone']): ArtMonth => ({ art: 'bazi', tone, title: '', text: '' })
+    const a = (tone: ArtMonth['tone']): ArtMonth => ({ art: 'bazi', tone, title: '', text: '', term: '' })
     expect(monthTone([a('good'), a('good'), a('hard'), a('mixed'), a('neutral')]).tone).toBe('mixed')
     expect(monthTone([a('good'), a('good'), a('mixed'), a('neutral')]).tone).toBe('good')
     expect(monthTone([a('hard'), a('hard'), a('good'), a('hard'), a('mixed'), a('mixed')]).tone).toBe('hard')
