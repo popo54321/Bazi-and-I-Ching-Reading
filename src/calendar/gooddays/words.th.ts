@@ -11,9 +11,9 @@ import { ANIMAL, hourName } from './hours.th'
 import type { Element, PillarName } from '../../core/ganzhi'
 import type { Role } from '../purposes'
 import { THAI_GD_TH } from '../../arts/thai/goodDaysWords.th'
-import { TH as FS } from '../../systems/flyingstars/words.th'
-import { PALACE_TH as DIR_TH, STARS, type Palace, type Star } from '../../core/luoshu'
+import { PALACE_TH as DIR_TH, type Palace } from '../../core/luoshu'
 import { NINESTAR_GD_TH } from '../../arts/ninestar/goodDaysWords.th'
+import { FLYINGSTARS_GD_TH } from '../../arts/flyingstars/goodDaysWords.th'
 import { HOLIDAY_TH, OFFICER_TH } from '../../systems/saju/almanac.th'
 import { NUMEROLOGY_GD_TH } from '../../arts/numerology/goodDaysWords.th'
 import type { GoodDaysWords } from './words'
@@ -54,20 +54,6 @@ export const SON_DIR: Record<string, string> = { east: 'ตะวันออก
 export const SI_KO = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해']
 export const ko = (o: { ko: string; hanja: string }) => `12직 ${o.ko} ${o.hanja} (${OFFICER_TH[o.ko]?.name ?? o.hanja})`
 export const holiday = (h: { ko: string }) => (HOLIDAY_TH[h.ko] ? `${h.ko} ${HOLIDAY_TH[h.ko]}` : h.ko)
-
-export const FS_NAME: Record<Star, string> = { 1: 'หนึ่งขาว', 2: 'สองดำ', 3: 'สามเขียวหยก', 4: 'สี่เขียว', 5: 'ห้าเหลือง', 6: 'หกขาว', 7: 'เจ็ดแดง', 8: 'แปดขาว', 9: 'เก้าม่วง' }
-export const ja2 = (s: Star) => STARS[s].ja.slice(0, 2)
-const FS_WHY = {
-  ruling: 'ดาวครองยุค 9',
-  white: 'ดาวขาว',
-  scholarGood: 'ดาวบัณฑิตและความรัก ดีสำหรับเรื่องนี้',
-  scholar: 'ดาวบัณฑิตที่อ่อนโยน',
-  quarrel: 'ดาววิวาท',
-  robbery: 'ดาวโจร',
-  sickness: 'ดาวโรค',
-  five: 'ห้าเหลือง',
-}
-
 
 export const TH: GoodDaysWords = {
   comma: list,
@@ -159,39 +145,7 @@ export const TH: GoodDaysWords = {
 
   numerology: NUMEROLOGY_GD_TH,
 
-  flyingstars: {
-    star: (s) => `${ja2(s)} (${FS_NAME[s]})`,
-    s9: (name) => `ดาวประจำวัน ${name}: ดาวครองยุค 9 (2024–2043) สว่างและเหมาะกับงานฉลอง`,
-    white: (name) => `ดาวประจำวัน ${name}: หนึ่งในสามดาวขาว ดีกับเรื่องส่วนใหญ่`,
-    s4Good: (name) => `ดาวประจำวัน ${name}: ดาวบัณฑิตและความรัก ดีสำหรับเรื่องนี้`,
-    s4: (name) => `ดาวประจำวัน ${name}: ดาวอ่อนโยน หนุนการเรียนและความรัก`,
-    s3: (name) => `ดาวประจำวัน ${name}: ดาววิวาท ทะเลาะและนินทากันง่าย`,
-    s7: (name) => `ดาวประจำวัน ${name}: ดาวโจร ระวังเงินและข้อตกลง`,
-    s2: (name) => `ดาวประจำวัน ${name}: ดาวโรค`,
-    s5Block: (name) => `ดาวประจำวัน ${name}: ห้าเหลืองเข้ากลางผัง ห้ามขึ้นบ้านใหม่หรือเปิดหน้าดินวันนี้`,
-    s5: (name) => `ดาวประจำวัน ${name}: ห้าเหลือง ดาวเคราะห์ที่หนักที่สุด`,
-    officer: (zh) => `วัน${officer(zh)}`,
-    breaker: (off) => `${off} (月破 วันแตกของเดือน): เลี่ยงการเริ่มเรื่องสำคัญ`,
-    verdict: (off, reasons) => `${off}: ${semi(reasons)}`,
-    goodOfficer: (off) => `${off}: เทพประจำวันฝ่ายดี`,
-    closeOfficer: (off) => `${off}: ไม่ดีสำหรับเริ่มเรื่องใหม่`,
-    nothing: 'ปฏิทินบอกว่าวันนี้ไม่เหมาะกับอะไรเลย',
-    yearBreaker: (b, yb) => `歲破日 วันแตกของปี: กิ่งของวัน ${b} ชงกับ ${yb} ของปี เป็นวันร้ายที่สุดในรอบปี`,
-    clashBirth: (b) => `วันนี้ชงกับกิ่งปีเกิดของคุณ ${b}`,
-    affliction: { y5: 'ปี 五黃', y2: 'ปี 二黑', ySanSha: 'ปี 三煞', yBreak: '歲破', m5: 'เดือน 五黃', m2: 'เดือน 二黑', mBreak: '月破' },
-    afflicted: (p, what) => `${dir(p)} (${list(what)})`,
-    travelAvoid: (xs) => `ทิศที่มีดาวร้าย อย่ามุ่งหน้าไป: ${semi(xs)}`,
-    houseAvoid: (xs) => `อย่าเปิดหน้าดิน ซ่อมแซม หรือย้ายไปทาง: ${semi(xs)}`,
-    kuaClear: (kua, ds) => `ทิศดีตามเลขกัว ${kua} ของคุณที่ไม่มีดาวร้ายในเดือนนี้: ${list(ds.map((d) => `${dir(d.p)} (${FS.mansion[d.m].zh} ${FS.mansion[d.m].en})`))}`,
-    kuaNone: (kua) => `ทิศดีทุกทิศตามเลขกัว ${kua} ของคุณมีดาวร้ายทับในเดือนนี้`,
-    slotsNote:
-      'ยามคู่ทั้งสิบสองของวันตามเวลานาฬิกา กับดาวเหินประจำยาม (時家紫白 เดินขึ้นหลังเหมายันและเดินลงหลังครีษมายัน) ให้คะแนนจากดาวนั้นเทียบกับเรื่องที่ทำ จากยามแตก (ยามที่ชงกิ่งของวัน) และจากการชงกับปีเกิดของคุณ ไม่มีเทพประจำยามที่เชื่อถือได้ จึงไม่ได้ใช้',
-    hourWhy: FS_WHY,
-    hourStar: (s, why) => `${ja2(s)} ${FS_WHY[why]}`,
-    hourBreaker: (b) => `ยามแตก ชงกับวัน ${b}`,
-    hourClashBirth: (b) => `ชงกับปีเกิดของคุณ ${b}`,
-    hourLabel: (o) => `ยาม ${o.branch} (${ANIMAL[o.branch]}) ดาว ${o.star} ${ja2(o.star)}${o.late ? ' ยาม 子 ช่วงดึก นับเป็นของวันถัดไป' : o.branch === '子' ? ' ยาม 子 ช่วงต้น' : ''}`,
-  },
+  flyingstars: FLYINGSTARS_GD_TH,
 
   ziwei: ZIWEI_GD_TH,
 

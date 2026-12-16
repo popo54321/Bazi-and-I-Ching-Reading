@@ -1,7 +1,7 @@
 // Shared pieces of the calendar export: the person, the place, the range and small text helpers.
 import type { ChartResult } from '../../chart/engine/chart'
 import type { Reading } from '../../reading/types'
-import type { Home } from '../../systems/flyingstars/home'
+import type { Home } from '../../arts/flyingstars/home'
 import type { NameEntry } from '../../arts/numerology/names'
 import { BANGKOK, type Place, type YMD } from '../../core/time'
 import type { DayRef } from './range'

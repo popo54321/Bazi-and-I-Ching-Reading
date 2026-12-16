@@ -7,9 +7,6 @@ import { thaiList } from '../i18n/thai'
 import { ELEMENT_CN, type Branch, type Element } from '../core/ganzhi'
 import { ELEMENT as E, TEN_GOD } from '../reading/baziWords.th'
 import { elKo } from '../systems/saju/korean'
-import { PALACE_TH as DIR_TH } from '../core/luoshu'
-import { TH as FS } from '../systems/flyingstars/words.th'
-import type { MansionStar } from '../systems/flyingstars/flyingstars'
 import type { Aspect } from '../arts/western/western'
 import type { MatchWords } from './words'
 import { NUMEROLOGY_MATCH_TH } from '../arts/numerology/matchWords.th'
@@ -17,25 +14,13 @@ import { THAI_MATCH_TH } from '../arts/thai/matchWords.th'
 import { VEDIC_MATCH_TH } from '../arts/vedic/matchWords.th'
 import { ZIWEI_MATCH_TH } from '../arts/ziwei/matchWords.th'
 import { NINESTAR_MATCH_TH } from '../arts/ninestar/matchWords.th'
+import { FLYINGSTARS_MATCH_TH } from '../arts/flyingstars/matchWords.th'
 
 const list = thaiList
 
 export const ANIMAL: Record<Branch, string> = {
   子: 'ชวด', 丑: 'ฉลู', 寅: 'ขาล', 卯: 'เถาะ', 辰: 'มะโรง', 巳: 'มะเส็ง', 午: 'มะเมีย', 未: 'มะแม', 申: 'วอก', 酉: 'ระกา', 戌: 'จอ', 亥: 'กุน',
 }
-
-/** What each Eight Mansions star is about, written to follow "ดาวแห่ง". */
-const MANSION_ABOUT: Record<MansionStar, string> = {
-  shengQi: 'ความสำเร็จ ความมั่งคั่ง และแรงผลักดัน',
-  tianYi: 'สุขภาพ การฟื้นตัว และความช่วยเหลือจากคนใจดี',
-  yanNian: 'ความสัมพันธ์ ความกลมเกลียวในบ้าน และอายุยืน',
-  fuWei: 'ความสงบ ความคิดแจ่มใส และการเติบโตของตัวเอง',
-  huoHai: 'เรื่องติดขัดเล็กน้อย การทะเลาะเรื่องจุกจิก และการเจ็บป่วยเล็กน้อย',
-  liuSha: 'ข่าวฉาว แรงที่เสียเปล่า และปัญหาความสัมพันธ์',
-  wuGui: 'ไฟ ขโมย และคนรอบตัวหักหลัง',
-  jueMing: 'ความสูญเสีย ความเจ็บป่วย และแผนพัง',
-}
-
 
 const POINT: Record<Aspect['a'], string> = {
   Sun: 'ดาวอาทิตย์', Moon: 'ดาวจันทร์', Mercury: 'ดาวพุธ', Venus: 'ดาวศุกร์', Mars: 'ดาวอังคาร', Jupiter: 'ดาวพฤหัสบดี', Saturn: 'ดาวเสาร์',
@@ -145,11 +130,7 @@ export const TH: MatchWords = {
 
   ...ZIWEI_MATCH_TH,
 
-  mansionMeet: (a, ka, b, kb, m) => `${a} เป็นกัว ${ka} และ ${b} เป็นกัว ${kb} เจอกันเป็น ${FS.mansion[m].zh} (${FS.mansion[m].en}) ดาวแห่ง${MANSION_ABOUT[m]}`,
-  sameGroup: (g) => `ทั้งคู่อยู่กลุ่ม${FS.group[g]} ทิศที่เหมาะจึงเป็นชุดเดียวกัน`,
-  diffGroup: (a, ga, b, gb) => `${a} อยู่กลุ่ม${FS.group[ga]} ส่วน ${b} อยู่กลุ่ม${FS.group[gb]} ทิศที่ดีกับคนหนึ่งจึงไม่ค่อยดีกับอีกคน`,
-  sharedDirs: (bond, dirs) => `ทิศที่ดีกับทั้งคู่ (สำหรับ${{ love: 'หัวเตียงหรือโซฟาที่ใช้ร่วมกัน', work: 'โต๊ะทำงานหรือที่นั่งประชุมร่วมกัน', kin: 'โต๊ะกินข้าวหรือโซฟาที่ใช้ร่วมกัน' }[bond]}) ${list(dirs.map((d) => `ทิศ${DIR_TH[d]}`))}`,
-  noShared: 'ไม่มีทิศไหนดีกับทั้งคู่ ให้แต่ละคนหันไปทางทิศที่ดีที่สุดของตัวเอง',
+  ...FLYINGSTARS_MATCH_TH,
 
   ...THAI_MATCH_TH,
 

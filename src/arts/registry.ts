@@ -10,21 +10,19 @@
 // themselves import, such as the Good days types and the themes, can read it
 // without importing every art.
 import { chineseDay } from '../calendar/gooddays/chinese'
-import { flyingStarsDay } from '../calendar/gooddays/flyingstars'
 import { koreanDay } from '../calendar/gooddays/korean'
-import { baziExport, flyingStarsExport } from '../export/calendar/arts/chinese'
+import { baziExport } from '../export/calendar/arts/chinese'
 import { sajuExport } from '../export/calendar/arts/eastAsia'
 import { bazi as baziArticle } from '../learn/articles/bazi'
 import { bazi as baziArticleTh } from '../learn/articles/bazi.th'
-import { flyingstars as flyingstarsArticle } from '../learn/articles/flyingstars'
-import { flyingstars as flyingstarsArticleTh } from '../learn/articles/flyingstars.th'
 import { saju as sajuArticle } from '../learn/articles/saju'
 import { saju as sajuArticleTh } from '../learn/articles/saju.th'
 import * as luck from '../lucky/byArt'
-import { baziMatch, fengShuiMatch, sajuMatch } from '../match/east'
+import { baziMatch, sajuMatch } from '../match/east'
 import { systemInfo } from '../systems/systems'
 import { SYSTEMS_TH } from '../systems/systems.th'
 import { ART_BASE } from './base'
+import { flyingstars } from './flyingstars'
 import { ninestar } from './ninestar'
 import { numerology } from './numerology'
 import { thai } from './thai'
@@ -51,13 +49,7 @@ export const ARTS: Record<ArtId, ArtModule> = {
     article: { en: baziArticle, th: baziArticleTh },
   }),
   ziwei,
-  flyingstars: entry('flyingstars', {
-    goodDays: flyingStarsDay,
-    match: { read: (a, b, purpose, { lang }) => fengShuiMatch(a, b, purpose, lang), skip: 'unread' },
-    export: flyingStarsExport,
-    exportSize: { perDay: 150, profile: 500 },
-    article: { en: flyingstarsArticle, th: flyingstarsArticleTh },
-  }),
+  flyingstars,
   ninestar,
   saju: entry('saju', {
     goodDays: koreanDay,

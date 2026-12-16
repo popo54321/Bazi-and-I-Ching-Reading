@@ -3,7 +3,7 @@ import NumberInput from '../../shared/NumberInput'
 import type { ChartResult } from '../../chart/engine/chart'
 import { activePerson, usePeople } from '../../people/people'
 import ReadingView from '../../reading/ReadingView'
-import CopyText from '../CopyText'
+import CopyText from '../../systems/CopyText'
 import { solarYearMonth } from '../../core/luoshu'
 import {
   BAD_MANSIONS,

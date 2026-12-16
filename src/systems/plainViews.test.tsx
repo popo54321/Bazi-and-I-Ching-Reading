@@ -5,9 +5,9 @@ import { renderToString } from 'react-dom/server'
 import { computeChart } from '../chart/engine/chart'
 import type { Lang } from '../i18n/lang'
 import NineStarView from '../arts/ninestar/NineStarView'
-import FlyingStarsView from './flyingstars/FlyingStarsView'
+import FlyingStarsView from '../arts/flyingstars/FlyingStarsView'
 import NumerologyView from '../arts/numerology/NumerologyView'
-import { saveHomes } from './flyingstars/home'
+import { saveHomes } from '../arts/flyingstars/home'
 import { activePerson, getPeople } from '../people/people'
 
 // Server rendering always reads English, so the language is set here per test.

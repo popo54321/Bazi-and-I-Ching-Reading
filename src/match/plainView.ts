@@ -6,13 +6,12 @@
 // The Thai is in plainView.th.ts.
 import type { Element, TenGod } from '../core/ganzhi'
 import { TEN_GOD_EN } from '../core/ganzhi'
-import type { MansionStar } from '../systems/flyingstars/flyingstars'
-import { MANSION_TEXT } from '../systems/flyingstars/texts'
 import { NUMEROLOGY_MATCH_PLAIN_EN, type NumerologyMatchPlainWords } from '../arts/numerology/matchWords'
 import { THAI_MATCH_PLAIN_EN, type ThaiMatchPlainWords } from '../arts/thai/matchWords'
 import { VEDIC_MATCH_PLAIN_EN, type VedicMatchPlainWords } from '../arts/vedic/matchWords'
 import { ZIWEI_MATCH_PLAIN_EN, type ZiweiMatchPlainWords } from '../arts/ziwei/matchWords'
 import { NINESTAR_MATCH_PLAIN_EN, type NineStarMatchPlainWords } from '../arts/ninestar/matchWords'
+import { FLYINGSTARS_MATCH_PLAIN_EN, type FlyingStarsMatchPlainWords } from '../arts/flyingstars/matchWords'
 import { elKo } from '../systems/saju/korean'
 import type { Aspect } from '../arts/western/western'
 import type { Lang } from '../i18n/lang'
@@ -22,7 +21,7 @@ import type { ArtId } from '../arts/types'
 
 export type SajuNeed = '용신' | '희신' | '기신' | '구신'
 
-export interface MatchPlainWords extends NumerologyMatchPlainWords, ThaiMatchPlainWords, VedicMatchPlainWords, NineStarMatchPlainWords, ZiweiMatchPlainWords {
+export interface MatchPlainWords extends NumerologyMatchPlainWords, ThaiMatchPlainWords, VedicMatchPlainWords, NineStarMatchPlainWords, ZiweiMatchPlainWords, FlyingStarsMatchPlainWords {
   // The page
   looksAt: (method: string) => string
   details: (art: string) => string
@@ -54,13 +53,6 @@ export interface MatchPlainWords extends NumerologyMatchPlainWords, ThaiMatchPla
   innerStem: string
   innerStemTerm: (x: string, y: string) => string
   innerBranchTerm: (x: string, y: string, love: boolean, group: string) => string
-
-  // Feng shui
-  mansion: (m: MansionStar, good: boolean) => string
-  mansionTerm: (ka: number, kb: number, m: MansionStar) => string
-  sameGroup: string
-  diffGroup: string
-  groupTerm: (a: string, ga: 'East' | 'West', b: string, gb: 'East' | 'West') => string
 
   // Hindu and Western
   noTimes: string
@@ -142,12 +134,7 @@ const EN: MatchPlainWords = {
 
   ...ZIWEI_MATCH_PLAIN_EN,
 
-  mansion: (m, good) =>
-    good ? `Your personal feng shui numbers make a good pair for ${MANSION_PLAIN[m]}.` : `Your personal feng shui numbers make a poor pair: they can stir up ${MANSION_PLAIN[m]}.`,
-  mansionTerm: (ka, kb, m) => `Gua ${ka} + ${kb}: ${MANSION_TEXT[m].zh} ${MANSION_TEXT[m].en}, 八宅`,
-  sameGroup: 'The same directions suit you both, so a shared home or desk is easy to set up.',
-  diffGroup: 'A direction that suits one of you rarely suits the other, so give each person their own spot.',
-  groupTerm: (a, ga, b, gb) => (ga === gb ? `both ${ga} group, ${ga === 'East' ? '東四命' : '西四命'}` : `${a} ${ga} group, ${b} ${gb} group (東四命, 西四命)`),
+  ...FLYINGSTARS_MATCH_PLAIN_EN,
 
   ...THAI_MATCH_PLAIN_EN,
 
@@ -182,18 +169,6 @@ const EN: MatchPlainWords = {
   elementTerm: (body, x, y) => `${body} signs: ${y ? `${ELEMENT_SIGN[x] ?? x} and ${ELEMENT_SIGN[y] ?? y}` : `both ${ELEMENT_SIGN[x] ?? x}`}`,
 
   ...NUMEROLOGY_MATCH_PLAIN_EN,
-}
-
-/** What each Eight Mansions star brings to a pair, to follow "a good pair for" or "stir up". */
-const MANSION_PLAIN: Record<MansionStar, string> = {
-  shengQi: 'success, money and drive',
-  tianYi: 'health and help from kind people',
-  yanNian: 'love, harmony at home and a long life together',
-  fuWei: 'calm and steady growth',
-  huoHai: 'small setbacks and petty quarrels',
-  liuSha: 'gossip, wasted effort and trouble between you',
-  wuGui: 'betrayal and accidents',
-  jueMing: 'loss, illness and broken plans',
 }
 
 export const MATCH_PLAIN: Record<Lang, MatchPlainWords> = { en: EN, th: TH }

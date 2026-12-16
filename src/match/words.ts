@@ -2,19 +2,17 @@
 // EN is the English; words.th.ts holds the Thai in the same shape. Weights and tones stay in
 // east.ts and each art's match.ts: only the text lives here.
 import type { Aspect } from '../arts/western/western'
-import type { MansionStar } from '../systems/flyingstars/flyingstars'
-import { MANSION_TEXT } from '../systems/flyingstars/texts'
-import { PALACE_EN, type Palace } from '../core/luoshu'
 import { NUMEROLOGY_MATCH_EN, type NumerologyMatchWords } from '../arts/numerology/matchWords'
 import { THAI_MATCH_EN, type ThaiMatchWords } from '../arts/thai/matchWords'
 import { VEDIC_MATCH_EN, type VedicMatchWords } from '../arts/vedic/matchWords'
 import { ZIWEI_MATCH_EN, type ZiweiMatchWords } from '../arts/ziwei/matchWords'
 import { NINESTAR_MATCH_EN, type NineStarMatchWords } from '../arts/ninestar/matchWords'
+import { FLYINGSTARS_MATCH_EN, type FlyingStarsMatchWords } from '../arts/flyingstars/matchWords'
 import { BRANCH_INFO, ELEMENT_CN, TEN_GOD_EN, type Branch, type Element, type TenGod } from '../core/ganzhi'
 import type { Lang } from '../i18n/lang'
 import { elKo } from '../systems/saju/korean'
 import { TH } from './words.th'
-import type { Bond, MatchTone, Purpose } from './types'
+import type { MatchTone, Purpose } from './types'
 import { andList as list } from '../core/text'
 import type { ArtId } from '../arts/types'
 
@@ -23,7 +21,7 @@ export type BranchKind = 'same' | 'combine' | 'trine' | 'clash' | 'harm' | 'puni
 type GodLines = Record<TenGod, (me: string, other: string) => string>
 
 
-export interface MatchWords extends NumerologyMatchWords, ThaiMatchWords, VedicMatchWords, NineStarMatchWords, ZiweiMatchWords {
+export interface MatchWords extends NumerologyMatchWords, ThaiMatchWords, VedicMatchWords, NineStarMatchWords, ZiweiMatchWords, FlyingStarsMatchWords {
   list: (xs: string[]) => string
   /** The art's name on the page and in "left out". */
   artName: Record<ArtId, string>
@@ -61,13 +59,6 @@ export interface MatchWords extends NumerologyMatchWords, ThaiMatchWords, VedicM
   outer: (x: string, y: string, group: string | null) => string
   innerStem: (x: string, y: string) => string
   innerBranch: (love: boolean, x: string, y: string, group: string) => string
-
-  // Feng shui
-  mansionMeet: (a: string, ka: number, b: string, kb: number, m: MansionStar) => string
-  sameGroup: (group: 'East' | 'West') => string
-  diffGroup: (a: string, ga: 'East' | 'West', b: string, gb: 'East' | 'West') => string
-  sharedDirs: (bond: Bond, dirs: Palace[]) => string
-  noShared: string
 
   // Western
   point: (k: Aspect['a']) => string
@@ -179,11 +170,7 @@ export const EN: MatchWords = {
 
   ...ZIWEI_MATCH_EN,
 
-  mansionMeet: (a, ka, b, kb, m) => `${a} is Gua ${ka} and ${b} is Gua ${kb}: they meet as ${MANSION_TEXT[m].zh} (${MANSION_TEXT[m].en}), the star of ${MANSION_TEXT[m].text}.`,
-  sameGroup: (g) => `Both are in the ${g} group, so the same directions suit you both.`,
-  diffGroup: (a, ga, b, gb) => `${a} is in the ${ga} group and ${b} in the ${gb}: what suits one direction-wise rarely suits the other.`,
-  sharedDirs: (bond, dirs) => `Directions good for both of you (for a shared ${{ love: 'bed head or sofa', work: 'desk or meeting seat', kin: 'dining table or sofa' }[bond]}): ${list(dirs.map((d) => PALACE_EN[d]))}.`,
-  noShared: 'No direction is good for both of you, so give each person their own best direction to face.',
+  ...FLYINGSTARS_MATCH_EN,
 
   ...THAI_MATCH_EN,
 

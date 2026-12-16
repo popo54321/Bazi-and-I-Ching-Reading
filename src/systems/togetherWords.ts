@@ -7,8 +7,9 @@ import type { Lang } from '../i18n/lang'
 import type { StrengthLabel } from '../shared/analysis'
 import type { Verdict } from '../shared/flow'
 import type { Element, Stem } from '../core/ganzhi'
-import type { MansionStar, Palace, Star } from './flyingstars/flyingstars'
-import { KUA_TEXT, MANSION_TEXT, PALACE_EN } from './flyingstars/texts'
+import type { Palace, Star } from '../arts/flyingstars/flyingstars'
+import { KUA_TEXT, PALACE_EN } from '../arts/flyingstars/texts'
+import { FLYINGSTARS_TOGETHER_EN, type FlyingStarsTogetherWords } from '../arts/flyingstars/togetherWords'
 import { NINESTAR_TOGETHER_EN, type NineStarTogetherWords } from '../arts/ninestar/togetherWords'
 import { NUMEROLOGY_TOGETHER_EN, type NumerologyTogetherWords } from '../arts/numerology/togetherWords'
 import { elKo } from './saju/korean'
@@ -47,15 +48,7 @@ export interface TogetherWords {
     luckValue: (o: { gz: string; start: number; end: number; verdict: Verdict }) => string
   }
   ziwei: ZiweiTogetherWords
-  flyingstars: {
-    gua: string
-    guaValue: (kua: Star, group: 'East' | 'West') => string
-    good: string
-    avoid: string
-    mansions: (xs: { dir: Palace; m: MansionStar }[]) => string
-    home: string
-    noHome: string
-  }
+  flyingstars: FlyingStarsTogetherWords
   ninestar: NineStarTogetherWords
   saju: {
     day: string
@@ -130,15 +123,7 @@ export const EN: TogetherWords = {
     luckValue: (o) => `${o.gz}, ${o.start} to ${o.end}: ${o.verdict}`,
   },
   ziwei: ZIWEI_TOGETHER_EN,
-  flyingstars: {
-    gua: '命卦 Gua number',
-    guaValue: (kua, group) => `${kua}, ${KUA_TEXT[kua].trigram}, ${group} group`,
-    good: 'Good directions',
-    avoid: 'Directions to avoid',
-    mansions: (xs) => xs.map(({ dir, m }) => `${PALACE_EN[dir]} (${MANSION_TEXT[m].zh} ${MANSION_TEXT[m].en})`).join(', '),
-    home: 'Home',
-    noHome: 'No home added yet. Add one in the Feng shui section for its Flying Star chart.',
-  },
+  flyingstars: FLYINGSTARS_TOGETHER_EN,
   ninestar: NINESTAR_TOGETHER_EN,
   saju: {
     day: '일주 Day pillar',

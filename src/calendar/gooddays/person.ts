@@ -8,7 +8,7 @@ import { nineStarChart, solarYearMonth, type NineStarChart } from '../../arts/ni
 import { dateNumbers, type DateNumbers } from '../../arts/numerology/numerology'
 import { vedicFromChart } from '../../arts/vedic/reading'
 import { ziweiChart, type ZiweiChart } from '../../arts/ziwei/chart'
-import { kuaProfile, yearBranchOf, type KuaProfile } from '../../systems/flyingstars/flyingstars'
+import { kuaProfile, yearBranchOf, type KuaProfile } from '../../arts/flyingstars/flyingstars'
 import { chartForArt } from '../../chart/engine/artTime'
 import type { YMD } from './types'
 import { safe } from '../../core/text'
