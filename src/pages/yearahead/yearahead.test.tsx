@@ -61,12 +61,15 @@ describe('Year ahead', () => {
     expect(ya.events.find((e) => e.term.startsWith('丁未'))!.date).toEqual({ year: 2027, month: 2, day: 4 })
   })
 
-  it('marks a month good or hard only when clearly more arts lean that way', () => {
-    const a = (tone: ArtMonth['tone']): ArtMonth => ({ art: 'bazi', tone, title: '', text: '', term: '' })
-    expect(monthTone([a('good'), a('good'), a('hard'), a('mixed'), a('neutral')]).tone).toBe('mixed')
-    expect(monthTone([a('good'), a('good'), a('mixed'), a('neutral')]).tone).toBe('good')
-    expect(monthTone([a('hard'), a('hard'), a('good'), a('hard'), a('mixed'), a('mixed')]).tone).toBe('hard')
-    expect(monthTone([a('neutral')]).tone).toBe('neutral')
+  it('marks a month from its topics, combined by tradition', () => {
+    const a = (art: ArtMonth['art'], v: number, tone: ArtMonth['tone'] = 'mixed'): ArtMonth => ({ art, tone, title: '', text: '', term: '', topics: { work: v, money: v } })
+    expect(monthTone([a('bazi', 2, 'good'), a('vedic', 1, 'good'), a('western', 1, 'good')]).tone).toBe('good')
+    expect(monthTone([a('bazi', -2, 'hard'), a('vedic', -1, 'hard')])).toMatchObject({ tone: 'hard', hard: 2 })
+    // Chinese say yes, Western say no: split on every topic, so the month is marked mixed and the topics say why.
+    const split = monthTone([a('bazi', 2), a('western', -2)])
+    expect(split.tone).toBe('mixed')
+    expect(split.together.topics.work?.verdict).toBe('split')
+    expect(monthTone([{ art: 'bazi', tone: 'neutral', title: '', text: '', term: '' }]).tone).toBe('neutral')
   })
 
   it('names best and hardest months only from months marked that way', () => {

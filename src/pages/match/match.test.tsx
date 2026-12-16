@@ -151,11 +151,17 @@ describe('Compatibility', () => {
     expect(none.skipped.map((s) => s.name)).toEqual(['Zi Wei'])
   })
 
-  it('marks the whole match good or hard only when a third of the arts lean that way', () => {
-    const mk = (tones: ArtMatch['tone'][]) => tones.map((tone) => ({ tone }) as ArtMatch)
-    expect(overallTone(mk(['good', 'good', 'good', 'mixed', 'hard', 'mixed', 'mixed', 'mixed', 'mixed'])).tone).toBe('mixed')
-    expect(overallTone(mk(['good', 'good', 'good', 'good', 'hard', 'mixed', 'mixed', 'mixed', 'mixed'])).tone).toBe('good')
-    expect(overallTone(mk(['hard', 'hard', 'hard', 'mixed', 'mixed', 'mixed', 'mixed', 'mixed', 'mixed'])).tone).toBe('hard')
+  it('marks the whole match by tradition, and shows a split without settling it', () => {
+    const ids = ['bazi', 'saju', 'ziwei', 'thai', 'vedic', 'western', 'flyingstars', 'ninestar', 'numerology'] as const
+    const mk = (score: Partial<Record<(typeof ids)[number], number>>, rest = 50) => ids.map((art) => ({ art, score: score[art] ?? rest, tone: 'mixed', headline: '' }) as unknown as ArtMatch)
+    expect(overallTone(mk({}, 75)).tone).toBe('good')
+    expect(overallTone(mk({}, 25)).tone).toBe('hard')
+    expect(overallTone(mk({})).tone).toBe('mixed')
+    // Chinese strongly for, Western strongly against, the others in between: split, shown as mixed.
+    const split = overallTone(mk({ bazi: 80, ziwei: 80, flyingstars: 80, ninestar: 80, western: 20, numerology: 20 }), true, 'chinese')
+    expect(split.together.overall.verdict).toBe('split')
+    expect(split.together.overall.settledBy).toBeUndefined()
+    expect(split.tone).toBe('mixed')
   })
 
   it('writes the comparison as text', () => {

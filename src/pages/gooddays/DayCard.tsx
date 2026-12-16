@@ -1,5 +1,11 @@
 import { useState } from 'react'
 import type { DayResult } from '../../calendar/gooddays/finder.ts'
+import { splitTopics, withTopics } from '../../calendar/gooddays/agree.ts'
+import type { DayCtx } from '../../calendar/gooddays/types.ts'
+import { AGREE_WORDS, type TraditionId } from '../../core/agree/index.ts'
+import { AgreeHeadline, AgreeRows, VerdictBadge } from '../../shared/agree/AgreeBlock.tsx'
+import { dayRows, daySentence } from '../../shared/agree/rows.ts'
+import { memoBy } from '../../shared/agree/memo.ts'
 import { familyOf, groupOfArt } from '../../systems/groups.ts'
 import { tr, type Lang } from '../../i18n/lang.ts'
 import { WEEKDAY_TH } from '../../calendar/words.th.ts'
@@ -11,9 +17,13 @@ import { pick as pickWords } from '../../i18n/lang.ts'
 const MARK: Record<string, string> = { Excellent: '★', Good: '✓', Fair: '·', Avoid: '✗' }
 
 /** One day in the list: its grade, each art's mark and, opened, each art's reasons and hours. */
-export default function DayCard({ d, all, waking, picked, onPick, lang }: { d: DayResult; all: boolean; waking: boolean; picked: boolean; onPick: () => void; lang: Lang }) {
+export default function DayCard({ d, all, waking, picked, onPick, lang, ctx, own }: { d: DayResult; all: boolean; waking: boolean; picked: boolean; onPick: () => void; lang: Lang; ctx: DayCtx; own: TraditionId | null }) {
   const byGroup = GD_GROUPS.map((g) => ({ g, arts: d.arts.filter((a) => familyOf(groupOfArt(a.art)).id === g.id) })).filter((x) => x.arts.length)
   const [open, setOpen] = useState(false)
+  // The topics the purpose does not cover, for the "split on love" line: read once per shown day.
+  const ag = d.together ? memoBy(d.together, `topics|${own}`, () => withTopics(d.together!, ctx, d.arts, { own })) : null
+  const splitOn = ag && ag.purpose ? splitTopics(ag) : []
+  const aw = AGREE_WORDS[lang === 'th' ? 'th' : 'en']
   return (
     <div className={`good-day grade-${d.grade.toLowerCase()}`}>
       <div className="gd-head" onClick={() => all && setOpen(!open)}>
@@ -23,8 +33,13 @@ export default function DayCard({ d, all, waking, picked, onPick, lang }: { d: D
         <span className="gd-date">
           {d.iso} <span className="muted">{lang === 'th' ? WEEKDAY_TH[WEEK[d.weekday]] : WEEK[d.weekday]}</span>
         </span>
-        <span className={`grade ${d.grade.toLowerCase()}`}>{gradeWord(d.grade, lang)}</span>
-        {all ? (
+        {ag ? <VerdictBadge v={ag.head.verdict} lang={lang} /> : <span className={`grade ${d.grade.toLowerCase()}`}>{gradeWord(d.grade, lang)}</span>}
+        {ag ? (
+          <span className="small muted">
+            {ag.head.total > 0 && ag.head.verdict !== 'split' ? aw.agreeCount(ag.head.agree, ag.head.total) : ''}
+            {splitOn.length > 0 && <span className="gd-split-on"> · {aw.splitOn(splitOn.map((t) => aw.topicIn[t]))}</span>}
+          </span>
+        ) : all ? (
           <span className="small muted">
             {tr(
               {
@@ -42,6 +57,7 @@ export default function DayCard({ d, all, waking, picked, onPick, lang }: { d: D
       </div>
       {all ? (
         <>
+          {ag && <AgreeHeadline r={ag.head} sentence={daySentence(ag, lang)} lang={lang} />}
           <div className="gd-chips">
             {byGroup.map(({ g, arts }) => (
               <span key={g.id} className="gd-chip-group">
@@ -59,6 +75,7 @@ export default function DayCard({ d, all, waking, picked, onPick, lang }: { d: D
               ? pickWords(W, lang).hideEachArtS
               : pickWords(W, lang).showEachArtS}
           </button>
+          {open && ag && <AgreeRows rows={dayRows(ag, lang)} lang={lang} />}
           {open &&
             byGroup.map(({ g, arts }) => (
               <div key={g.id} className="gd-culture">

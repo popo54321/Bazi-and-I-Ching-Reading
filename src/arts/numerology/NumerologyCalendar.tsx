@@ -101,7 +101,7 @@ export default function NumerologyCalendar({ day: hook }: { day?: CalendarDayHoo
           <div key={`x${k}`} />
         ))}
         {days.map((d) => (
-          <button key={d.date.day} className={`day nu-day feel-${d.feel}${selected === d.date.day ? ' selected' : ''}${isToday(d.date) ? ' today' : ''}`} onClick={() => { setSelected(d.date.day); hook?.onPick(isoOf(d.date)) }}>
+          <button key={d.date.day} className={`day nu-day feel-${d.feel}${selected === d.date.day ? ' selected' : ''}${isToday(d.date) ? ' today' : ''}${hook?.mark?.(isoOf(d.date)) ? ` ${hook.mark(isoOf(d.date))}` : ''}`} onClick={() => { setSelected(d.date.day); hook?.onPick(isoOf(d.date)) }}>
             <span className="date">{d.date.day}</span>
             {d.pd && <span className="nu-pd" title={pc.personal}>{d.pd.value}</span>}
             <span className="plain-word">{pc.short[(d.pd ?? d.ud).value]}</span>

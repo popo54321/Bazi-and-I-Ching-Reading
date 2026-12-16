@@ -11,6 +11,10 @@ import { PURPOSES, purposeById } from '../../calendar/purposes.ts'
 import { BANGKOK } from '../../core/time/index.ts'
 import type { Place } from '../../chart/engine/places.ts'
 import { findDays, rankDays, type DayResult } from '../../calendar/gooddays/finder.ts'
+import type { DayCtx } from '../../calendar/gooddays/types.ts'
+import { useTradition } from '../../shared/tradition.ts'
+import { TraditionPicker } from '../../shared/agree/AgreeBlock.tsx'
+import { AGREE_WORDS } from '../../core/agree/index.ts'
 import { usePageArt } from '../../systems/pageTheme.ts'
 import { familyInfo, type FamilyId } from '../../systems/groups.ts'
 import { useLang } from '../../i18n/lang.ts'
@@ -63,6 +67,8 @@ export default function GoodDaysView() {
   const max = all ? MAX_ALL : MAX_ONE
   const span = Math.min(Math.max(days || 1, 1), max)
   const person = useChart && who ? who.views : null
+  const [own] = useTradition()
+  const [hideSplit, setHideSplit] = useState(false)
 
   const results = useMemo(() => {
     const [y, m, d] = from.split('-').map(Number)
@@ -78,12 +84,18 @@ export default function GoodDaysView() {
       daytimeOnly: daytime,
       lang,
       plain: true,
+      own,
     })
-  }, [art, purpose, from, span, person, when, daytime, place, lang])
+  }, [art, purpose, from, span, person, when, daytime, place, lang, own])
 
-  const ranked = rankDays(results)
+  /** A split day: the headline result is Split (the traditions disagree, and the user's tradition has not settled it). */
+  const isSplit = (d: DayResult) => d.together?.head.verdict === 'split'
+  const kept = hideSplit ? results.filter((d) => !isSplit(d)) : results
+  const ranked = rankDays(kept)
+  /** The day as the arts read it, for working out the other topics on a card. */
+  const ctxOf = (d: DayResult): DayCtx => ({ date: d.date, iso: d.iso, weekday: d.weekday, purpose, person, place, daytimeOnly: daytime, lang, plain: true })
   const byDate = (list: DayResult[]) => [...list].sort((a, b) => a.iso.localeCompare(b.iso))
-  const everyDay = sortBy === 'score' ? [...results].sort((a, b) => b.score - a.score || a.iso.localeCompare(b.iso)) : results
+  const everyDay = sortBy === 'score' ? [...kept].sort((a, b) => b.score - a.score || a.iso.localeCompare(b.iso)) : kept
   const shown = showAll ? everyDay : sortBy === 'score' ? ranked.slice(0, 10) : byDate(ranked.slice(0, 10))
   const noZiwei = !!person && !person.ziwei
   const [picked, setPicked] = useState<Set<string>>(() => new Set())
@@ -152,13 +164,17 @@ export default function GoodDaysView() {
       </p>
       <CalendarFileCard shape={shape} setShape={setShape} tickedDays={tickedDays} ranked={ranked} save={save} all={all} lang={lang} />
       {all && (
-        <p className="small muted gd-legend">
-          {w.marksKey}
-        </p>
+        <>
+          <p className="small muted gd-legend">{w.marksKey}</p>
+          <label className="small gd-hide-split">
+            <input type="checkbox" checked={hideSplit} onChange={(e) => setHideSplit(e.target.checked)} /> {pickWords(AGREE_WORDS, lang).hideSplit}
+          </label>
+          <TraditionPicker lang={lang} compact />
+        </>
       )}
       <div className="good-list">
         {shown.map((d) => (
-          <DayCard key={`${art}-${d.iso}`} d={d} all={all} waking={daytime} picked={picked.has(d.iso)} onPick={() => pick(d.iso)} lang={lang} />
+          <DayCard key={`${art}-${d.iso}`} d={d} all={all} waking={daytime} picked={picked.has(d.iso)} onPick={() => pick(d.iso)} lang={lang} ctx={ctxOf(d)} own={own} />
         ))}
       </div>
       <SchoolsNote lang={lang} />
