@@ -11,7 +11,7 @@ import { vedicFromChart, strength as grahaStrength } from '../systems/vedic/read
 import { VEDIC_WORDS } from '../systems/vedic/words'
 import { dateNumbers, single } from '../arts/numerology/numerology'
 import { NUMEROLOGY_WORDS } from '../arts/numerology/words'
-import { progressed, westernChart } from '../systems/western/western'
+import { progressed, westernChart } from '../arts/western/western'
 import { thaiChart } from '../systems/thai/thai'
 import { CYCLE_JA, CYCLE_KIND, PALACE_JA, board, nineStarChart, palaceOf, yearStar } from '../systems/ninestar/ninestar'
 import { NINESTAR_WORDS } from '../systems/ninestar/words'

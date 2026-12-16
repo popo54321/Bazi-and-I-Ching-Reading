@@ -6,7 +6,7 @@ import { renderToString } from 'react-dom/server'
 import { computeChart, type ChartInput } from '../chart/engine/chart'
 import ThaiView from './thai/ThaiView'
 import VedicView from './vedic/VedicView'
-import WesternView from './western/WesternView'
+import WesternView from '../arts/western/WesternView'
 import { TERMS_EN, jargonCells } from './plainViews.check'
 
 const mem = new Map<string, string>()

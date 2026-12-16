@@ -7,7 +7,7 @@ import { artDay, combine, findDays, rankDays } from './finder'
 import { BANGKOK } from '../../systems/vedic/panchang'
 import { pad2 } from '../../core/time'
 import { ART_ORDER, type ArtDay, type Place } from './types'
-import { isRetrograde, vocPeriods } from './western'
+import { isRetrograde, vocPeriods } from '../../arts/western/goodDays'
 import type { ArtId } from '../../arts/types'
 
 const birth = (year: number, month: number, day: number, hour: number, minute: number, gender: 'male' | 'female') =>

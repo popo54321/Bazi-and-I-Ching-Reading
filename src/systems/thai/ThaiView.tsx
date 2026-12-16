@@ -9,7 +9,7 @@ import { Head, Note } from '../PlainTerm'
 import { thaiReading, thaiText } from './reading'
 import { WEEKDAY_TEXT } from './texts'
 import { THAI_WORDS } from './words'
-import '../western/western.css'
+import '../../arts/western/western.css'
 import { pick, tr, useLang } from '../../i18n/lang'
 import './thai.css'
 

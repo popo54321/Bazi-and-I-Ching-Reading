@@ -5,10 +5,10 @@ import { renderToString } from 'react-dom/server'
 import { computeChart } from '../chart/engine/chart'
 import ThaiView from './thai/ThaiView'
 import VedicView from './vedic/VedicView'
-import WesternView from './western/WesternView'
+import WesternView from '../arts/western/WesternView'
 import { THAI_VIEW } from './thai/plainView'
 import { VEDIC_VIEW } from './vedic/plainView'
-import { WESTERN_VIEW } from './western/plainView'
+import { WESTERN_VIEW } from '../arts/western/plainView'
 import { TERMS_TH, jargonCells } from './plainViews.check'
 
 vi.mock('../i18n/lang', async (orig) => {

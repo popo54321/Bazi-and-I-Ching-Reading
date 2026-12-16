@@ -70,10 +70,10 @@ export interface ArtModule extends ArtBase {
   /**
    * Year ahead: the art's word on one month and its turning dates between two times, for
    * arts whose readers live in their own folder (the others are still in yearAhead.ts).
-   * The page reads them in ORDER.yearAhead.
+   * The page reads them in ORDER.yearAhead. `mid` is noon on the month's 15th, Bangkok time.
    */
   yearAhead?: {
-    month?: (p: GdPerson, ym: { year: number; month: number }, w: YaWords) => ArtMonth | null
+    month?: (p: GdPerson, ym: { year: number; month: number; mid: number }, w: YaWords) => ArtMonth | null
     keyDates?: (p: GdPerson, from: number, to: number, w: YaWords) => YaEvent[]
   }
   /** About the arts: the article in English and Thai. */

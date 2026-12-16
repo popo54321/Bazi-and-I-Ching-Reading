@@ -28,7 +28,7 @@ import { pick, tr, useLang, type Lang } from '../../i18n/lang'
 import { VEDIC_VIEW, type Labelled } from './plainView'
 import { plainLed } from '../plainLed'
 import { Head, Note } from '../PlainTerm'
-import '../western/western.css'
+import '../../arts/western/western.css'
 import './vedic.css'
 
 type Style = 'north' | 'south'

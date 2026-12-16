@@ -4,6 +4,8 @@
 // own names for the arts (names), so nothing a user sees changes.
 //
 // No React here: the views are in views.ts and the calendars in calendars.ts.
+// An art that has moved into its own folder (src/arts/<id>/) exports its whole entry from
+// its index.ts, which is used here as it is.
 // The light part (ids, orders, names, looks) is in base.ts, so files the arts
 // themselves import, such as the Good days types and the themes, can read it
 // without importing every art.
@@ -13,12 +15,10 @@ import { japaneseDay } from '../calendar/gooddays/japanese'
 import { koreanDay } from '../calendar/gooddays/korean'
 import { thaiDay } from '../calendar/gooddays/thai'
 import { vedicDay } from '../calendar/gooddays/vedic'
-import { westernDay } from '../calendar/gooddays/western'
 import { ziweiDay } from '../calendar/gooddays/ziwei'
 import { baziExport, flyingStarsExport, ziweiExport } from '../export/calendar/arts/chinese'
 import { nineStarExport, sajuExport } from '../export/calendar/arts/eastAsia'
 import { thaiExport, vedicExport } from '../export/calendar/arts/south'
-import { westernExport } from '../export/calendar/arts/west'
 import { bazi as baziArticle } from '../learn/articles/bazi'
 import { bazi as baziArticleTh } from '../learn/articles/bazi.th'
 import { flyingstars as flyingstarsArticle } from '../learn/articles/flyingstars'
@@ -31,19 +31,17 @@ import { thai as thaiArticle } from '../learn/articles/thai'
 import { thai as thaiArticleTh } from '../learn/articles/thai.th'
 import { vedic as vedicArticle } from '../learn/articles/vedic'
 import { vedic as vedicArticleTh } from '../learn/articles/vedic.th'
-import { western as westernArticle } from '../learn/articles/western'
-import { western as westernArticleTh } from '../learn/articles/western.th'
 import { ziwei as ziweiArticle } from '../learn/articles/ziwei'
 import { ziwei as ziweiArticleTh } from '../learn/articles/ziwei.th'
 import * as luck from '../lucky/byArt'
 import { baziMatch, fengShuiMatch, nineStarMatch, sajuMatch, ziweiMatch } from '../match/east'
 import { thaiMatch, vedicMatch } from '../match/south'
-import { westernMatch } from '../match/west'
 import { systemInfo } from '../systems/systems'
 import { SYSTEMS_TH } from '../systems/systems.th'
 import { ART_BASE } from './base'
 import { numerology } from './numerology'
 import type { ArtBase, ArtId, ArtModule } from './types'
+import { western } from './western'
 
 export { ART_BASE, ART_IDS, ORDER } from './base'
 
@@ -107,13 +105,6 @@ export const ARTS: Record<ArtId, ArtModule> = {
     lucky: { person: luck.vedicPerson, day: luck.vedicDay },
     article: { en: vedicArticle, th: vedicArticleTh },
   }),
-  western: entry('western', {
-    goodDays: westernDay,
-    match: { read: (a, b, purpose, { lang }) => westernMatch(a, b, purpose, lang), skip: 'unread' },
-    export: westernExport,
-    exportSize: { perDay: 230, profile: 1700 },
-    lucky: { person: luck.westernPerson },
-    article: { en: westernArticle, th: westernArticleTh },
-  }),
+  western,
   numerology,
 }

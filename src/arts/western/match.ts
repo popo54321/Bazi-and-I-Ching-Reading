@@ -1,12 +1,9 @@
-// Compatibility in Western astrology: synastry (planets of one chart against the other).
-// Numerology's reader is in arts/numerology/match.ts.
-import { findAspects, SIGN_ELEMENT, type Aspect, type WesternChart } from '../systems/western/western'
-import { pick, type Lang } from '../i18n/lang'
-import { MATCH_WORDS } from './words'
-import { MATCH_PLAIN } from './plainView'
-import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, type Purpose, type Topic, bondOf } from './types'
-
-// ---------- Western synastry ----------
+// Compatibility in Western astrology: synastry, the planets of one chart against the other.
+import { findAspects, SIGN_ELEMENT, type Aspect, type WesternChart } from './western'
+import { pick, type Lang } from '../../i18n/lang'
+import { MATCH_WORDS } from '../../match/words'
+import { MATCH_PLAIN } from '../../match/plainView'
+import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, type Purpose, type Topic, bondOf } from '../../match/types'
 
 type Key = Aspect['a']
 const PERSONAL = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto']

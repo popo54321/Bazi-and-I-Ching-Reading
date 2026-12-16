@@ -18,7 +18,7 @@ import { NAKSHATRA_TH } from 'suriyayatra'
 import { DAY_PLANET_TH, S } from '../systems/thai/thai'
 import { GANA_TH, TARA_TH } from '../systems/vedic/texts.th'
 import type { Graha } from '../systems/vedic/vedic'
-import type { Aspect } from '../systems/western/western'
+import type { Aspect } from '../arts/western/western'
 import type { MatchWords } from './words'
 import { NUMEROLOGY_MATCH_TH } from '../arts/numerology/matchWords.th'
 

@@ -1,7 +1,7 @@
 // The words of the Compatibility page, kept apart from the matching rules (ROADMAP step 10).
 // EN is the English; words.th.ts holds the Thai in the same shape. Weights and tones stay in
 // east.ts, south.ts and west.ts: only the text lives here.
-import type { Aspect } from '../systems/western/western'
+import type { Aspect } from '../arts/western/western'
 import type { MansionStar } from '../systems/flyingstars/flyingstars'
 import { MANSION_TEXT } from '../systems/flyingstars/texts'
 import { PALACE_EN, STARS, type Palace, type Relation, type Star } from '../systems/ninestar/ninestar'

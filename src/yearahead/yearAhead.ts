@@ -10,8 +10,6 @@ import { assessPillar } from '../shared/flow'
 import type { Stem, Branch } from '../core/ganzhi'
 import { currentDasha, type VedicChart } from '../systems/vedic/vedic'
 import { strength as grahaStrength, vedicFromChart } from '../systems/vedic/reading'
-import { returns, transits, type Aspect } from '../systems/western/western'
-import { retroPeriods } from '../systems/western/westernDays'
 import { monthPeriod, solarYearMonth, yearPeriod, type Palace } from '../systems/ninestar/ninestar'
 import { PALACE_THEME } from '../systems/ninestar/texts'
 import { flowMonth, periodFor, type ZiweiChart } from '../systems/ziwei/ziwei'
@@ -21,7 +19,7 @@ import { pick, type Lang } from '../i18n/lang'
 import { EN, YA_WORDS, type ThaiPoint, type ThaiTrigger, type YaWords } from './words'
 import { PLAIN_LUCK, plainFacts } from '../chart/plainLuck'
 import { safeOr } from '../core/text'
-import { dateAtOffset } from '../core/time'
+import { msOf, ymdOf } from './dates'
 import { monthNetTone, type Tone } from '../core/tone'
 import { ARTS, ORDER } from '../arts/registry'
 import type { ArtId } from '../arts/types'
@@ -67,12 +65,6 @@ export interface YearAhead {
 export const YA_ART: Partial<Record<ArtId, { name: string; how: string }>> = EN.art
 /** A date as the page writes it: "15 Mar 2026", or "15 มี.ค. 2026" in Thai. */
 export const fmtYmd = (d: YMD, lang: Lang = 'en') => pick(YA_WORDS, lang).date(d)
-const ymdOf = (ms: number): YMD => {
-  // Dates are given on Bangkok's calendar (UTC+7), where the app's places and the user live.
-  const d = dateAtOffset(ms, 7)
-  return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() }
-}
-const msOf = (d: YMD, hour = 12) => Date.UTC(d.year, d.month - 1, d.day, hour - 7)
 const addMonths = (y: number, m: number, k: number) => ({ year: y + Math.floor((m - 1 + k) / 12), month: ((m - 1 + k) % 12) + 1 })
 
 const VERDICT_TONE = { favourable: 'good', mixed: 'mixed', challenging: 'hard' } as const
@@ -139,68 +131,6 @@ function vedicEvents(c: VedicChart, from: number, to: number, w: YaWords): YaEve
       if (a.start >= from && a.start < to && a.start !== maha.start)
         out.push({ art: 'vedic', date: ymdOf(a.start), tone: STRENGTH_TONE[grahaStrength(c, a.lord)], title: w.vedic.antarTitle(a.lord), text: w.vedic.antarText(a.lord, Math.max(1, Math.round((a.end - a.start) / 2_629_746_000)), grahaStrength(c, a.lord)), term: w.vedic.antarTerm(maha.lord, a.lord) })
   }
-  return out
-}
-
-// ---------- Western ----------
-
-const PERSONAL = new Set(['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Ascendant', 'Midheaven'])
-const SLOW = new Set(['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'])
-function aspectTone(a: Aspect): 'good' | 'hard' | 'mixed' {
-  if (a.nature === 'harmony') return 'good'
-  if (a.nature === 'tension') return a.a === 'Jupiter' ? 'mixed' : 'hard'
-  if (a.nature === 'blend') return a.a === 'Jupiter' ? 'good' : a.a === 'Saturn' || a.a === 'Pluto' ? 'hard' : 'mixed'
-  return 'mixed'
-}
-
-function westernMonth(p: GdPerson, t: number, w: YaWords): ArtMonth | null {
-  if (!p.western) return null
-  const hits = transits(p.western, new Date(t))
-    .filter((a) => SLOW.has(a.a) && PERSONAL.has(a.b))
-    .sort((x, y) => x.orb - y.orb)
-  const good = hits.filter((a) => aspectTone(a) === 'good').length
-  const hard = hits.filter((a) => aspectTone(a) === 'hard').length
-  const tone: Tone = !hits.length ? 'neutral' : good > hard ? 'good' : hard > good ? 'hard' : 'mixed'
-  const top = hits.slice(0, 3)
-  const more = hits.length - top.length
-  return {
-    art: 'western',
-    tone,
-    title: hits.length ? w.western.title(top) : w.western.noneTitle,
-    text: hits.length ? w.western.text(top, more) : w.western.noneText,
-    term: hits.length ? w.western.term(top, more) : w.western.noneTerm,
-  }
-}
-
-function westernEvents(p: GdPerson, from: number, to: number, w: YaWords): YaEvent[] {
-  const out: YaEvent[] = []
-  const wc = p.western
-  if (!wc) return out
-  const y0 = ymdOf(from).year
-  const y1 = ymdOf(to).year
-  for (const body of ['Saturn', 'Jupiter'] as const)
-    for (const d of returns(wc, body, y0, y1)) {
-      const t = d.getTime()
-      if (t >= from && t < to)
-        out.push({
-          art: 'western',
-          date: ymdOf(t),
-          tone: body === 'Jupiter' ? 'good' : 'mixed',
-          title: w.western.returnTitle(body),
-          text: w.western.returnText(body),
-          term: w.western.returnTerm(body),
-        })
-    }
-  const bd = p.birth
-  for (let y = y0; y <= y1; y++) {
-    const t = msOf({ year: y, month: bd.month, day: bd.day })
-    if (t >= from && t < to) out.push({ art: 'western', date: { year: y, month: bd.month, day: bd.day }, tone: 'neutral', title: w.western.birthdayTitle, text: w.western.birthdayText, term: w.western.birthdayTerm })
-  }
-  for (let y = y0; y <= y1; y++)
-    for (const r of retroPeriods(y).filter((x) => x.body === 'Mercury')) {
-      const t = r.from.getTime()
-      if (t >= from && t < to) out.push({ art: 'western', date: ymdOf(t), tone: 'mixed', title: w.western.retroTitle, text: w.western.retroText(ymdOf(r.to.getTime())), term: w.western.retroTerm })
-    }
   return out
 }
 
@@ -326,34 +256,34 @@ interface YaCtx {
   zw: ZiweiChart | null | undefined
 }
 
-/** Each art's word on a month, read in the registry's Year ahead order (ORDER.yearAhead). */
+/** Each art's word on a month, read in the registry's Year ahead order (ORDER.yearAhead). Arts that have moved to src/arts/ give theirs in the registry (yearAhead.month). */
 const MONTH: Partial<Record<ArtId, (c: YaCtx, year: number, month: number, mid: number) => ArtMonth | null>> = {
   bazi: ({ p, w }, year, month) => safeOr(() => baziMonth(p, year, month, w), null),
   vedic: ({ vedic, w }, _y, _m, mid) => (vedic ? safeOr(() => vedicMonth(vedic, mid, w), null) : null),
-  western: ({ p, w }, _y, _m, mid) => safeOr(() => westernMonth(p, mid, w), null),
   ninestar: ({ p, w }, _y, _m, mid) => safeOr(() => nineStarMonth(p, mid, w), null),
   ziwei: ({ zw, w }, year, month) => (zw ? safeOr(() => ziweiMonth(zw, year, month, w), null) : null),
   thai: ({ thai, w }, year, month) => thaiMonth(thai, year, month, w),
 }
 
-/** Each art's turning dates in the window, in the same order before they are sorted by date. */
+/** Each art's turning dates in the window, in the same order before they are sorted by date. Moved arts give theirs in the registry (yearAhead.keyDates). */
 const EVENTS: Partial<Record<ArtId, (c: YaCtx) => YaEvent[]>> = {
   bazi: ({ p, from, to, w, lang }) => safeOr(() => baziEvents(p, from, to, w, lang), []),
   vedic: ({ vedic, from, to, w }) => (vedic ? safeOr(() => vedicEvents(vedic, from, to, w), []) : []),
-  western: ({ p, from, to, w }) => safeOr(() => westernEvents(p, from, to, w), []),
   ninestar: ({ p, from, to, w }) => safeOr(() => nineStarEvents(p, from, to, w), []),
   ziwei: ({ zw, from, to, w }) => (zw ? safeOr(() => ziweiEvents(zw, from, to, w), []) : []),
   saju: ({ p, from, to, w }) => safeOr(() => sajuEvents(p, from, to, w), []),
 }
 
-/** An art that keeps its Year ahead readers in its own folder (the registry's yearAhead). */
-const artMonth = (id: ArtId) => {
+/** One art's word on a month: from the registry for an art that has moved, else from MONTH. */
+function monthOf(id: ArtId, c: YaCtx, year: number, month: number, mid: number): ArtMonth | null {
   const read = ARTS[id].yearAhead?.month
-  return read && ((c: YaCtx, year: number, month: number) => safeOr(() => read(c.p, { year, month }, c.w), null))
+  return read ? safeOr(() => read(c.p, { year, month, mid }, c.w), null) : (MONTH[id]?.(c, year, month, mid) ?? null)
 }
-const artEvents = (id: ArtId) => {
+
+/** One art's turning dates: from the registry for an art that has moved, else from EVENTS. */
+function eventsOf(id: ArtId, c: YaCtx): YaEvent[] {
   const read = ARTS[id].yearAhead?.keyDates
-  return read && ((c: YaCtx) => safeOr(() => read(c.p, c.from, c.to, c.w), []))
+  return read ? safeOr(() => read(c.p, c.from, c.to, c.w), []) : (EVENTS[id]?.(c) ?? [])
 }
 
 export function yearAhead(p: GdPerson, start: { year: number; month: number }, count = 12, lang: Lang = 'en'): YearAhead {
@@ -369,10 +299,10 @@ export function yearAhead(p: GdPerson, start: { year: number; month: number }, c
   for (let k = 0; k < count; k++) {
     const { year, month } = addMonths(start.year, start.month, k)
     const mid = msOf({ year, month, day: 15 })
-    const arts = ORDER.yearAhead.map((id) => (MONTH[id] ?? artMonth(id))?.(c, year, month, mid) ?? null).filter((x): x is ArtMonth => !!x)
+    const arts = ORDER.yearAhead.map((id) => monthOf(id, c, year, month, mid)).filter((x): x is ArtMonth => !!x)
     months.push({ year, month, label: w.monthLabel(year, month), arts, ...monthTone(arts) })
   }
-  const events = ORDER.yearAhead.flatMap((id) => (EVENTS[id] ?? artEvents(id))?.(c) ?? []).sort((a, b) => msOf(a.date) - msOf(b.date))
+  const events = ORDER.yearAhead.flatMap((id) => eventsOf(id, c)).sort((a, b) => msOf(a.date) - msOf(b.date))
   return withRanks(months, events)
 }
 
