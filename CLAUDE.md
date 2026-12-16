@@ -5,3 +5,5 @@ Before any work, read `ROADMAP.md` (what to do next, in order) and `HANDOVER.md`
 ## Writing (Po's rule, 15 December 2026)
 
 Every piece of text a person reads (readings, notes, labels, help, README, pull request descriptions) goes through the matching skill before it is merged: **write-like-a-human-english** for English text and **write-like-a-human-thai** for Thai text. Keep technical terms, the arts' own words (八字, ทักษา, नक्षत्र and the like) and quoted classical text as they are.
+
+**No jargon on its own.** Po's rule (16 Dec 2026): "Nothing will just be jargon, everything need to be able to understand for everyone who use it." Every label, table cell and reading must make sense to someone who knows nothing about the art. Say it in everyday words first (what it means for the person and what to do). Technical terms may follow, as a small note, a tooltip or under a "Details" toggle, never as the only text.

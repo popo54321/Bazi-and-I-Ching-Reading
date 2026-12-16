@@ -74,3 +74,9 @@ tr.this-year { background: color-mix(in srgb, var(--accent) 7%, transparent); }
 .art-time-row label { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
 .art-time select { max-width: 100%; }
 .art-time-now { margin: 0.4rem 0 0.2rem; }
+.plain-period { margin: 0.3rem 0 0.6rem; }
+.luck-years td { vertical-align: top; }
+details.tech { margin-top: 0.25rem; color: var(--muted); }
+details.tech summary { cursor: pointer; color: var(--accent); font-size: 0.85em; }
+.pillars .term { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 400; font-family: inherit; }
+.pillars .god b, .pillars .dm-tag b { font-weight: 600; }
