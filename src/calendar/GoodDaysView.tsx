@@ -8,6 +8,7 @@ import { PurposeOptions } from './PurposeOptions'
 import { forPurpose, purposeById, type Purpose } from './purposes'
 import { activityWord, directionWord, OFFICER_TH } from './almanac'
 import { BANGKOK } from '../core/time'
+import type { Place } from '../chart/engine/places'
 import { findDays, rankDays, type DayResult } from './gooddays/finder'
 import { ART_NAMES, ART_ORDER, artNameIn, type ArtDay, type ArtId } from './gooddays/types'
 import { PURPOSE_PALACE } from './gooddays/ziwei'
@@ -23,6 +24,9 @@ import { GRADE_TH, WEEKDAY_TH } from './words.th'
 import { GROUP_THEME } from '../systems/themes'
 import SlotTimeline from './gooddays/SlotTimeline'
 import { useGdPerson } from './gooddays/useGdPerson'
+import { timesPlace, type TimesChoice } from './gooddays/timesPlace'
+import PlaceSearch from '../chart/PlaceSearch'
+import { Note } from '../systems/PlainTerm'
 import { dayEvents, type EventShape } from './gooddays/calendarFile'
 import { downloadIcs, toIcs } from './ics'
 import { KEYS, read, write } from '../core/store'
@@ -331,9 +335,11 @@ export default function GoodDaysView() {
   const [when, setWhen] = useState<'all' | 'weekdays' | 'weekends'>('all')
   const [daytime, setDaytime] = useState(true)
   const [showAll, setShowAll] = useState(false)
-  const [placeChoice, setPlaceChoice] = useState<'bangkok' | 'birth'>('bangkok')
+  const [placeChoice, setPlaceChoice] = useState<TimesChoice>('bangkok')
+  const [town, setTown] = useState<Place | null>(null)
   const purpose = purposeById(purposeId) ?? PURPOSES[0]
-  const place = placeChoice === 'birth' && who?.birthPlace ? who.birthPlace : BANGKOK
+  const place = timesPlace(placeChoice, town, who?.birthPlace ?? null)
+  const placeName = place === BANGKOK ? T('Bangkok', 'กรุงเทพฯ') : place.name
   const arts = artsOf(art)
   const all = arts.length > 1
   const max = all ? MAX_ALL : MAX_ONE
@@ -475,8 +481,31 @@ export default function GoodDaysView() {
               {T('Birth place', 'ที่เกิด')}
               {who?.birthPlace ? ` (${who.birthPlace.name})` : ''}
             </option>
+            {town && <option value="town">{town.country ? `${town.name}, ${town.country}` : town.name}</option>}
+            <option value="other">{T('Another town…', 'เมืองอื่น…')}</option>
           </select>
+          {place !== BANGKOK && placeChoice !== 'other' && (
+            <span className="small muted">
+              {T(`Hours are local time in ${placeName}.`, `เวลาทั้งหมดเป็นเวลาท้องถิ่นที่ ${placeName}`)}
+              <Note>{place.timeZone}</Note>
+            </span>
+          )}
         </label>
+        {placeChoice === 'other' && (
+          <div className="gd-town">
+            <PlaceSearch
+              label={T('Find a town', 'ค้นหาเมือง')}
+              placeholder={T('Type a town name', 'พิมพ์ชื่อเมือง')}
+              onPick={(p) => {
+                setTown(p)
+                setPlaceChoice('town')
+              }}
+            />
+            <span className="small muted">
+              {T(`Pick a town from the list. Until then, times are for ${placeName}.`, `เลือกเมืองจากรายการ ระหว่างนี้ใช้เวลาของ ${placeName} ไปก่อน`)}
+            </span>
+          </div>
+        )}
         <label className="check">
           <input type="checkbox" checked={daytime} onChange={(e) => setDaytime(e.target.checked)} /> {T('Waking hours only (07:00–21:00): hide night-time slots', 'เฉพาะช่วงตื่น (07:00–21:00) ซ่อนช่วงกลางคืน')}
         </label>

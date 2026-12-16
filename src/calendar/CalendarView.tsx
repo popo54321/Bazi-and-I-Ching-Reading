@@ -18,7 +18,8 @@ import {
   toCsv,
   toMarkdown,
 } from './index.ts';
-import { browserUtcOffset, useZiHourRule, type ZiHourRule } from '../shared/settings';
+import { useZiHourRule, type ZiHourRule } from '../shared/settings';
+import { atDefaults, defaultSettings, resetCalendar, resetLoses, type ResetUndo, type Settings } from './calendarSettings';
 import { analyseMyChart, myChartText, useMyChart } from '../shared/myChart';
 import { assessPillar, type Verdict } from '../shared/flow';
 import type { PillarKey, SimplePillar, StrengthResult } from '../shared/analysis';
@@ -42,17 +43,8 @@ import { OFFICER_TH as OFFICER_TH_KO } from '../systems/saju/almanac.th';
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-interface Settings {
-  year: number;
-  month: number;
-  utcOffset: number;
-  chart: string;
-}
-
 function loadSettings(): Settings {
-  const now = new Date();
-  const fallback = { year: now.getFullYear(), month: now.getMonth() + 1, utcOffset: browserUtcOffset(), chart: '' };
-  return { ...fallback, ...readJson<Partial<Settings> | null>(KEYS.calendarSettings, {}) };
+  return { ...defaultSettings(), ...readJson<Partial<Settings> | null>(KEYS.calendarSettings, {}) };
 }
 
 function parseChartText(text: string, lang: Lang): { chart?: NatalChart; error?: string } {
@@ -240,6 +232,8 @@ export function CalendarView() {
   const [ziHourRule, setZiHourRule] = useZiHourRule();
   const [selected, setSelected] = useState<string>();
   const [note, setNote] = useState('');
+  const [undo, setUndo] = useState<ResetUndo | null>(null);
+  const [resetNote, setResetNote] = useState('');
   const [lang] = useLang();
   const th = lang === 'th';
   const monthName = (k: number) => (th ? MONTHS_TH[k] : MONTHS[k]);
@@ -247,6 +241,26 @@ export function CalendarView() {
     const next = { ...s, ...patch };
     setS(next);
     writeJson(KEYS.calendarSettings, next);
+    setUndo(null);
+    setResetNote('');
+  };
+  const reset = () => {
+    const before = { settings: s, rule: ziHourRule };
+    setS(resetCalendar(setZiHourRule));
+    setUndo(resetLoses(s, ziHourRule) ? before : null);
+    setResetNote(
+      s.chart.trim()
+        ? tr({ en: `Back to the defaults. The chart you typed, ${s.chart.trim()}, is cleared.`, th: `กลับเป็นค่าเริ่มต้นแล้ว ลบดวงที่พิมพ์ไว้ (${s.chart.trim()}) แล้ว` }, lang)
+        : tr({ en: 'Back to the defaults.', th: 'กลับเป็นค่าเริ่มต้นแล้ว' }, lang),
+    );
+  };
+  const undoReset = () => {
+    if (!undo) return;
+    setS(undo.settings);
+    writeJson(KEYS.calendarSettings, undo.settings);
+    setZiHourRule(undo.rule);
+    setUndo(null);
+    setResetNote('');
   };
 
   const my = useMyChart();
@@ -303,7 +317,36 @@ export function CalendarView() {
           {tr({ en: 'Chart to compare (year month day hour)', th: 'ดวงที่ใช้เทียบ (ปี เดือน วัน ยาม)' }, lang)} <input placeholder={my ? myChartText(my) : '庚午 戊寅 甲子 丙寅'} value={s.chart} onChange={(e) => update({ chart: e.target.value })} />
         </label>
         {my && !usingMine && <button className="btn" onClick={() => update({ chart: '' })}>{tr({ en: 'Use my chart', th: 'ใช้ดวงของฉัน' }, lang)}</button>}
+        <button
+          type="button"
+          className="btn secondary cal-reset"
+          onClick={reset}
+          disabled={atDefaults(s, ziHourRule)}
+          aria-describedby="cal-reset-help"
+        >
+          {tr({ en: 'Reset to defaults', th: 'กลับไปค่าเริ่มต้น' }, lang)}
+        </button>
       </div>
+      <p id="cal-reset-help" className="small muted cal-reset-help">
+        {tr(
+          {
+            en: "Reset goes back to this month, your device's time zone, 23:00 as the next day, and your own chart.",
+            th: 'ปุ่มนี้พากลับไปเดือนนี้ ใช้เขตเวลาของเครื่อง นับ 23:00 เป็นวันถัดไป และใช้ดวงของคุณเอง',
+          },
+          lang,
+        )}
+      </p>
+      <p className="small cal-reset-note" role="status" aria-live="polite">
+        {resetNote}
+        {undo && (
+          <>
+            {' '}
+            <button type="button" className="link-btn" onClick={undoReset}>
+              {tr({ en: 'Undo', th: 'ย้อนกลับ' }, lang)}
+            </button>
+          </>
+        )}
+      </p>
       {!yearOk && <p className="error">{tr({ en: `Year must be from ${MIN_YEAR} to ${MAX_YEAR}.`, th: `ปีต้องอยู่ระหว่าง ${MIN_YEAR} ถึง ${MAX_YEAR}` }, lang)}</p>}
       {chartError && <p className="error">{chartError}</p>}
       {usingMine && (

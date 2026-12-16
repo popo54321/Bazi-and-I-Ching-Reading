@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import type { Gender, ZiHourRule } from './engine/chart'
-import { BUILT_IN_PLACES, searchPlaces, type Place } from './engine/places'
+import { BUILT_IN_PLACES } from './engine/places'
+import PlaceSearch from './PlaceSearch'
 import type { FormState } from './formState'
 import { artTimeOf, type ArtTime } from './engine/artTime'
 import { useT } from '../core/text'
@@ -46,25 +47,6 @@ function NoteLine({ note }: { note?: TimeNote }) {
 export default function ChartForm({ value: f, onChange, timeNotes, locked = false }: Props) {
   const t = useT()
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => onChange({ ...f, [k]: v })
-  const [query, setQuery] = useState('')
-  const [results, setResults] = useState<Place[]>([])
-  const [searching, setSearching] = useState(false)
-  const abort = useRef<AbortController | null>(null)
-
-  useEffect(() => {
-    if (query.trim().length < 2) return
-    const timer = setTimeout(() => {
-      abort.current?.abort()
-      const ac = new AbortController()
-      abort.current = ac
-      setSearching(true)
-      searchPlaces(query, ac.signal)
-        .then(setResults)
-        .catch(() => {})
-        .finally(() => setSearching(false))
-    }, 300)
-    return () => clearTimeout(timer)
-  }, [query])
 
   const manual = f.place === null
   const lon = f.place?.longitude ?? 0
@@ -112,42 +94,17 @@ export default function ChartForm({ value: f, onChange, timeNotes, locked = fals
 
       <div className="row">
         <div className="place">
-          <label>
-            {t('Birth place', 'สถานที่เกิด')}
-            <input
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value)
-                if (e.target.value.trim().length < 2) setResults([])
-              }}
-              placeholder={f.place ? `${f.place.name}, ${f.place.country}` : t('Type a town or city', 'พิมพ์ชื่อเมือง')}
-            />
-          </label>
+          <PlaceSearch
+            label={t('Birth place', 'สถานที่เกิด')}
+            placeholder={f.place ? `${f.place.name}, ${f.place.country}` : t('Type a town or city', 'พิมพ์ชื่อเมือง')}
+            onPick={(p) => onChange({ ...f, place: p })}
+          />
           <div className="small muted">
             {t(
               'Type two or more letters, then pick from the list. The place sets the time zone and how far east or west you were born, which counting by the sun needs. With no internet, only a short list of cities built into the app comes up.',
               'พิมพ์ชื่อเมืองอย่างน้อยสองตัวอักษร แล้วเลือกจากรายการ สถานที่เกิดบอกเขตเวลา และบอกว่าเกิดไปทางตะวันออกหรือตะวันตกแค่ไหน ซึ่งต้องใช้ตอนนับเวลาตามดวงอาทิตย์ ถ้าไม่มีอินเทอร์เน็ต จะค้นเจอแค่เมืองในรายการสั้นๆ ที่มีในแอป',
             )}
           </div>
-          {searching && <div className="muted small">{t('Searching…', 'กำลังค้นหา…')}</div>}
-          {results.length > 0 && (
-            <ul className="place-results">
-              {results.map((p, i) => (
-                <li key={i}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onChange({ ...f, place: p })
-                      setQuery('')
-                      setResults([])
-                    }}
-                  >
-                    {p.name}, {p.country} <span className="muted small">{p.timeZone}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
           <div className="small muted">
             {f.place ? (
               <>

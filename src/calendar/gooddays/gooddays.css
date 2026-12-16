@@ -63,3 +63,6 @@
 .gd-legend { margin: 0.3rem 0; }
 .good-days details.tech { margin: 0.25rem 0; color: var(--muted); }
 .good-days details.tech summary { cursor: pointer; color: var(--accent); font-size: 0.85em; }
+
+/* "Times for": the town search under the place list (ROADMAP 8e). */
+.controls .gd-town { display: flex; flex-direction: column; gap: 0.25rem; flex: 1; min-width: min(240px, 100%); }
