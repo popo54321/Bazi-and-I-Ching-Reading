@@ -10,6 +10,7 @@ import { zoneOffsetMinutes } from '../../chart/engine/time'
 import { doubleHours } from './chinese'
 import { Tally, type ArtDay, type DayCtx, type Place, type SlotRating, type TimeSlot, type YMD } from './types'
 import { ruleId } from '../purposes'
+import { gdWords, type GoodDaysWords } from './words'
 
 const cache = new Map<string, KoreanDay[]>()
 export function koreanDayOf(y: number, m: number, d: number): KoreanDay {
@@ -45,69 +46,66 @@ const clash = (a: Branch, b: Branch) => SIX_CLASH.has(pairKey(a, b))
 
 export function koreanDay(ctx: DayCtx): ArtDay {
   const pid = ruleId(ctx.purpose)
+  const words = gdWords(ctx.lang)
+  const w = words.korean
   const t = new Tally()
   const d = koreanDayOf(ctx.date.year, ctx.date.month, ctx.date.day)
   const o = d.officer
-  const label = `12직 ${o.ko} ${o.hanja} (${o.en})`
 
   // 손 없는 날: the main rule for moving and repairs.
   const son = SON_DIR[d.lunar.day % 10]
   if (d.sonEomneun) {
-    if (pid === 'move') t.good(4, `손 없는 날 (lunar day ${d.lunar.day}): the wandering spirit 손 is away, the day Koreans choose for moving (expect moving firms to be busy and dearer).`)
-    else if (pid === 'renovation' || pid === 'bed' || pid === 'property') t.good(2, `손 없는 날 (lunar day ${d.lunar.day}): no 손 about, good for work on the house.`)
-    else if (pid === 'business' || pid === 'wedding') t.good(1, `손 없는 날 (lunar day ${d.lunar.day}).`)
+    if (pid === 'move') t.good(4, w.sonMove(d.lunar.day))
+    else if (pid === 'renovation' || pid === 'bed' || pid === 'property') t.good(2, w.sonHouse(d.lunar.day))
+    else if (pid === 'business' || pid === 'wedding') t.good(1, w.sonPlain(d.lunar.day))
   } else if (pid === 'move' || pid === 'renovation') {
-    t.bad(1, `Not a 손 없는 날: on lunar day ${d.lunar.day} the spirit 손 is in the ${son}, so do not move or work towards the ${son}.`)
+    t.bad(1, w.notSon(d.lunar.day, son))
   }
 
   // 12직.
   const fit = OFFICER_FIT[o.hanja]
   if (o.hanja === '破') {
-    if (ctx.purpose.id === 'demolition') t.good(2, `${label}: the breaking day, avoided for almost everything but good for demolition.`)
-    else if (pid === 'funeral') t.bad(1, `${label}: good only for demolition.`)
-    else t.block(`${label}: the month's breaking day, avoided for almost everything.`)
-  } else if (fit.avoid.includes(ctx.purpose.id) || fit.avoid.includes(pid)) t.bad(3, `${label}: avoid ${o.avoid}.`)
-  else if (fit.good.includes(ctx.purpose.id) || fit.good.includes(pid)) t.good(o.tone === 'good' ? 3 : 2, `${label}: good for ${o.goodFor}.`)
-  else if (o.tone === 'good') t.good(1, `${label} is a good officer (good for ${o.goodFor}).`)
-  else if (o.tone === 'bad') t.bad(1, `${label} is a closing officer (avoid ${o.avoid}).`)
+    if (ctx.purpose.id === 'demolition') t.good(2, w.breakDemolition(o))
+    else if (pid === 'funeral') t.bad(1, w.breakFuneral(o))
+    else t.block(w.breakBlock(o))
+  } else if (fit.avoid.includes(ctx.purpose.id) || fit.avoid.includes(pid)) t.bad(3, w.officerAvoid(o))
+  else if (fit.good.includes(ctx.purpose.id) || fit.good.includes(pid)) t.good(o.tone === 'good' ? 3 : 2, w.officerGood(o))
+  else if (o.tone === 'good') t.good(1, w.goodOfficer(o))
+  else if (o.tone === 'bad') t.bad(1, w.closingOfficer(o))
 
   // 충 with the person.
   const p = ctx.person
   if (p) {
     if (clash(d.ilJin.branch, p.sajuDayBranch)) {
-      if (pid === 'funeral' || pid === 'prayer') t.bad(1, `The day ${d.ilJin.stem}${d.ilJin.branch} clashes (충) with your day branch ${p.sajuDayBranch}.`)
-      else t.block(`The day ${d.ilJin.stem}${d.ilJin.branch} clashes (충) with your day branch ${p.sajuDayBranch}: avoid big personal decisions, signing or moving.`)
+      if (pid === 'funeral' || pid === 'prayer') t.bad(1, w.clashDayRite(`${d.ilJin.stem}${d.ilJin.branch}`, p.sajuDayBranch))
+      else t.block(w.clashDayBlock(`${d.ilJin.stem}${d.ilJin.branch}`, p.sajuDayBranch))
     }
-    if (clash(d.ilJin.branch, p.yearBranch)) t.bad(2, `The day branch ${d.ilJin.branch} clashes (충) with your year branch ${p.yearBranch} (your animal).`)
+    if (clash(d.ilJin.branch, p.yearBranch)) t.bad(2, w.clashYear(d.ilJin.branch, p.yearBranch))
     const sy = solarYearMonth(Date.UTC(ctx.date.year, ctx.date.month - 1, ctx.date.day, 3))
     const sam = samjaeOf(p.yearBranch, sy.yearBranch as Branch)
-    if (sam && pid !== 'prayer' && pid !== 'funeral') t.bad(0.5, `${sam}: you are in your 삼재 (three hard years); keep big starts modest and well prepared.`)
+    if (sam && pid !== 'prayer' && pid !== 'funeral') t.bad(0.5, w.samjae(sam))
   }
 
   // 윤달: the "spare" month when spirits do not watch.
   if (d.lunar.leap) {
-    if (pid === 'move' || pid === 'renovation' || pid === 'funeral') t.good(2, '윤달 (leap month): custom holds it free of spirits’ watch, good for moving, repairs, graves and preparing burial clothes.')
-    if (pid === 'wedding' || pid === 'engagement') t.bad(2, '윤달 (leap month): custom avoids weddings in a leap month.')
+    if (pid === 'move' || pid === 'renovation' || pid === 'funeral') t.good(2, w.leapGood)
+    if (pid === 'wedding' || pid === 'engagement') t.bad(2, w.leapWedding)
   }
 
   // Holidays.
   for (const h of d.holidays) {
-    if (h.publicHoliday && OFFICE_CLOSED.has(pid)) t.bad(1, `${h.ko} ${h.en}: a public holiday in Korea, offices are closed.`)
-    else if (h.traditional && (pid === 'wedding' || pid === 'move') && (h.ko === '설날' || h.ko === '추석')) t.bad(1, `${h.ko} ${h.en}: a family holiday, not used for weddings or moves.`)
-    else if (h.traditional && pid === 'prayer') t.good(1, `${h.ko} ${h.en}: a traditional day for rites.`)
+    if (h.publicHoliday && OFFICE_CLOSED.has(pid)) t.bad(1, w.holidayClosed(h))
+    else if (h.traditional && (pid === 'wedding' || pid === 'move') && (h.ko === '설날' || h.ko === '추석')) t.bad(1, w.holidayFamily(h))
+    else if (h.traditional && pid === 'prayer') t.good(1, w.holidayRite(h))
   }
   const shift = lmtShift(ctx.date, ctx.place)
   return t.done('saju', [5, 3, -1.5], {
-    slots: koreanSlots(ctx, d.ilJin.stem, d.ilJin.branch, shift),
-    slotsNote: `The day's twelve 시 (double hours) by local solar time, so each starts ${Math.abs(shift)} minutes ${shift >= 0 ? 'after' : 'before'} the odd clock hour here (Korean almanacs shift them 30 minutes for Seoul), rated by 황도시 and 흑도시, the 귀인시 of the day stem and clashes${p ? ' with the day and your chart' : ' with the day'}.`,
+    slots: koreanSlots(ctx, d.ilJin.stem, d.ilJin.branch, shift, words),
+    slotsNote: w.slotsNote(shift, !!p),
   })
 }
 
 // ---------- The twelve 시 ----------
-
-/** 시 names: 자시 子時 … 해시 亥時. */
-const SI_KO = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해']
-const ANIMAL = ['Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig']
 
 /** The twelve hour gods (十二神) from 청룡, the 황도 six marked. 청룡 sits at 申 on 子午 days and moves two branches per day branch. */
 const HOUR_GODS: { ko: string; hanja: string; en: string; yellow: boolean }[] = [
@@ -145,7 +143,8 @@ export function lmtShift(d: YMD, place: Place): number {
   return Math.round((zone - place.longitude * 4) / 5) * 5
 }
 
-function koreanSlots(ctx: DayCtx, stem: Stem, branch: Branch, shift: number): TimeSlot[] {
+function koreanSlots(ctx: DayCtx, stem: Stem, branch: Branch, shift: number, words: GoodDaysWords): TimeSlot[] {
+  const w = words.korean
   const pid = ruleId(ctx.purpose)
   const p = ctx.person
   const dayStem = STEMS.indexOf(stem)
@@ -154,31 +153,30 @@ function koreanSlots(ctx: DayCtx, stem: Stem, branch: Branch, shift: number): Ti
     // 시 stems by 시두법 (甲己 days begin 甲子): a piece past midnight is the next day's 자시.
     const hs = STEMS[((dayStem % 5) * 2 + i + (h.part === 1 ? 2 : 0)) % 10]
     const god = hourGod(branch, h.branch)
-    const notes = [`${god.yellow ? '황도시' : '흑도시'} ${god.ko} ${god.hanja} (${god.en})`]
+    const notes = [w.god(god)]
     let score = god.yellow ? 2 : -1
     let poor = false
     if (GWIIN[stem].includes(h.branch)) {
       score += 1
-      notes.push('귀인시 (nobleman hour of the day stem)')
+      notes.push(w.gwiin)
     }
     if (clash(h.branch, branch)) {
       score -= 2
-      notes.push(`clashes the day ${branch} (일파)`)
+      notes.push(w.clashDay(branch))
     }
     if (p) {
       if (clash(h.branch, p.sajuDayBranch)) {
-        notes.push(`clashes (충) your day branch ${p.sajuDayBranch}`)
+        notes.push(w.clashMyDay(p.sajuDayBranch))
         if (pid === 'funeral' || pid === 'prayer') score -= 1
         else poor = true
       }
       if (clash(h.branch, p.yearBranch)) {
         score -= 1
-        notes.push(`clashes (충) your year branch ${p.yearBranch}`)
+        notes.push(w.clashMyYear(p.yearBranch))
       }
     }
     const rating: SlotRating = poor || score < 0 ? 'poor' : score >= 2 ? 'good' : 'fair'
-    const name = `${SI_KO[i]}시 ${hs}${h.branch}時 (${ANIMAL[i]} hour)`
-    const label = h.branch === '子' ? (h.part === 1 ? `야자시 夜子時, late ${name}` : `조자시 朝子時, early ${name}`) : name
-    return { from: h.from, to: h.to, rating, label, note: notes.join('; '), use: clash(h.branch, branch) ? CLASH_USE : godUse(god.hanja) }
+    const label = w.hourLabel(i, `${hs}${h.branch}`, h.branch, h.part)
+    return { from: h.from, to: h.to, rating, label, note: words.semi(notes), use: clash(h.branch, branch) ? CLASH_USE : godUse(god.hanja) }
   })
 }

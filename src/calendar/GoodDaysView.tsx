@@ -276,8 +276,9 @@ export default function GoodDaysView() {
       weekdaysOnly: when === 'weekdays',
       weekendsOnly: when === 'weekends',
       daytimeOnly: daytime,
+      lang,
     })
-  }, [art, purpose, from, span, person, when, daytime, place])
+  }, [art, purpose, from, span, person, when, daytime, place, lang])
 
   const ranked = rankDays(results)
   const byDate = (list: DayResult[]) => [...list].sort((a, b) => a.iso.localeCompare(b.iso))
@@ -296,7 +297,15 @@ export default function GoodDaysView() {
   const tickedDays = results.filter((d) => picked.has(d.iso))
   const save = (list: DayResult[]) => {
     if (!list.length) return
-    const events = dayEvents(byDate(list), { purpose, place, name: person ? who?.name : undefined, waking: daytime, shape, key: art.replace(':', '-') })
+    // The calendar file stays in English, like Export, so Thai results are worked out again in English.
+    const inEnglish =
+      lang === 'en'
+        ? list
+        : list.map((r) => {
+            const [y, m, d] = r.iso.split('-').map(Number)
+            return findDays(artsOf(art), { purpose, from: { year: y, month: m, day: d }, days: 1, person, place, daytimeOnly: daytime })[0] ?? r
+          })
+    const events = dayEvents(byDate(inEnglish), { purpose, place, name: person ? who?.name : undefined, waking: daytime, shape, key: art.replace(':', '-') })
     downloadIcs(`good-days-${purpose.id}-${list.length === 1 ? list[0].iso : `${byDate(list)[0].iso}-on`}.ics`, toIcs(events, `Good days: ${purpose.en}`))
   }
 

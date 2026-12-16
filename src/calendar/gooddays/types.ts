@@ -62,6 +62,8 @@ export interface DayCtx {
   place: Place
   /** Pick the best time between 07:00 and 21:00 (slots still cover the whole day). */
   daytimeOnly: boolean
+  /** The language the reasons, notes and labels are written in (default English). */
+  lang?: Lang
 }
 
 export const ART_NAMES: Record<ArtId, { name: string; native: string; method: string }> = {

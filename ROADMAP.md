@@ -124,6 +124,16 @@ Po's words: the app should "look the same, work the same", but the inside should
 - [ ] Words apart from rules, so it lines up with the translation work in step 10.
 - [ ] Keep the behaviour fixed while moving code: before starting, save the output of every reading, calendar, Good days list, Year ahead, Compatibility and Export for Po and two other test people, and check after each move that nothing changed. Every existing test must still pass.
 - [ ] Do it in small pull requests, one area at a time, never one huge change.
+- [ ] Leave room for step 13 (Po asked, 16 December 2026). Arts sit under a top level of sections, so a new section such as spellcraft can be added later as one more folder plus one registry entry, with nothing else rewritten. The home page, the header tabs, the language words and the looks read their lists from that registry. Build only the structure here, not the new sections.
+
+### 13. Magic is Real: a wider app (Po asked, 16 December 2026; later, after every step above)
+
+Po wants the app to grow past birth charts and day charts into practice and belief. Finish the steps above first: this is not the priority.
+
+- [ ] Rename the app to "Magic is Real" or a similar name Po picks. The storage keys keep their `bazi.` start.
+- [ ] The first page splits into sections by type: spellcraft, herbs and plants, witchcraft, pagan traditions, local beliefs about magic, fortune telling, and the day charts and readings that exist now. Each section then breaks down into its arts, the way the chart arts do now.
+- [ ] The new sections cover rituals and how to practise and perform them, with each tradition's own sources, in the same plain words as the rest of the app.
+- [ ] Ask Po which sections and traditions come first before writing any of them.
 
 ## Working rules (from HANDOVER section 4)
 
