@@ -24,14 +24,19 @@ export const VERDICT_RANK: Record<Verdict, number> = { veryGood: 4, good: 3, spl
 
 /**
  * The thresholds, on the scale every art reports in: −2 strongly bad, −1 bad, 0 neither,
- * +1 good, +2 strongly good. `score` is the weighted average of the traditions.
- * - Very good: score ≥ 1.25. Good: score ≥ 0.5. Avoid: score ≤ −0.5. Mixed: in between.
+ * +1 good, +2 strongly good. `score` is the weighted average of the traditions that have a view
+ * (a tradition whose arts all say "neither" is left out, so it does not drag the score to 0).
+ * Calibrated on 2027 for two test people (HANDOVER "How the arts are combined"):
+ * - Very good: score ≥ 0.5. Good: score ≥ 0.1. Avoid: score ≤ −0.35. Mixed: in between.
  * - Split (checked first): at least one tradition at +1 or more and one at −1 or less, while the
- *   score stays between −0.5 and +0.5 (both ends left out). Strong views on both sides that cancel out.
- * - A tradition "agrees" with a Good result at +0.5 or more, with Avoid at −0.5 or less, and with
+ *   score stays between −0.35 and +0.1 (both ends left out). Strong views on both sides that cancel out.
+ * - A tradition "agrees" with a Good result at +0.1 or more, with Avoid at −0.35 or less, and with
  *   Mixed in between.
  */
-export const CUT = { veryGood: 1.25, good: 0.5, avoid: -0.5, strong: 1 } as const
+export const CUT = { veryGood: 0.5, good: 0.1, avoid: -0.35, strong: 1 } as const
+
+/** How many traditions must give a firm don't before it caps the result (the user's own tradition caps alone). */
+export const FIRM_TRADITIONS = 2
 
 /** Weights. Arts that give one mood for the whole day, or that need an unknown birth hour, count half. */
 export const WEIGHT = { half: 0.5, purpose: 2, own: 2 } as const
@@ -55,6 +60,8 @@ export interface ArtScore {
 export interface TraditionView {
   tradition: TraditionId
   score: number
+  /** Every art with a view says "neither" (0): shown, but left out of the combined score. */
+  neutral?: boolean
   /** The tradition's weight in the topic: 1, ×2 for the purpose, ×2 for the user's own. */
   weight: number
   arts: ArtScore[]
@@ -72,8 +79,14 @@ export interface RowResult {
   /** Traditions on the result's side ("N of M traditions agree"). */
   agree: number
   total: number
-  /** Every firm don't, by art. A firm don't keeps the result at Mixed or below and always shows. */
-  firm: { art: string; text: string }[]
+  /** Every firm don't, by art. Each always shows. */
+  firm: { art: string; text: string; tradition?: TraditionId }[]
+  /**
+   * The firm don'ts keep the result at Mixed or below: they come from two or more traditions, or
+   * from the user's own. One art's ban alone is common (Thai bans about half of all days), so on
+   * its own it counts as a strong no in its tradition and shows, without the cap.
+   */
+  capped?: boolean
   /** For a split: the traditions for (+0.5 or more) and against (−0.5 or less), strongest first. */
   sides?: { yes: TraditionView[]; no: TraditionView[] }
   /** The user's own tradition settled the split. */

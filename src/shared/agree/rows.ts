@@ -8,7 +8,8 @@ import type { AgreeRow } from './AgreeBlock.tsx'
 /** The no-purpose sentence: "Good for work and money; unclear for travel; not a day for love." */
 export function overallSentence(o: Overall<DayTopic>, lang: Lang): string {
   const w = pick(AGREE_WORDS, lang)
-  if (o.result.raw === 'split' && !o.result.settledBy) return w.mostlySplit
+  const seen = o.good.length + o.split.length + o.mixed.length + o.avoid.length
+  if (o.split.length * 2 > seen && !o.result.settledBy) return w.mostlySplit
   const name = (ts: DayTopic[]) => ts.map((t) => w.topicIn[t])
   return w.fromTopics({ good: name(o.good), split: name(o.split), avoid: name(o.avoid), mixed: name(o.mixed) })
 }

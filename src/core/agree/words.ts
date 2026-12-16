@@ -1,4 +1,5 @@
 // The English words of how the arts are combined. The Thai is in words.th.ts.
+import { CUT } from './types.ts'
 import type { AgreeWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
@@ -38,18 +39,19 @@ const EN: AgreeWords = {
   saysNo: (t, why) => `${t} says no${why ? `: ${why}` : '.'}`,
   settled: (own, others) => `Your tradition, ${own}, settles it.${others.length ? ` ${list(others)} ${others.length > 1 ? 'see' : 'sees'} it the other way.` : ''}`,
   follow: (t) => `Follow ${t}`,
-  nearestDay: (d) => `The nearest day all traditions agree on: ${d}.`,
-  noNearestDay: (n) => `No day in the next ${n} has every tradition agreeing.`,
-  noNearestMonth: 'No later month in this view has every tradition agreeing.',
-  nearestMonth: (m) => `The nearest month all traditions agree on: ${m}.`,
+  nearestDay: (d) => `The nearest good day that no tradition is against: ${d}.`,
+  noNearestDay: (n) => `No good day in the next ${n} days that every tradition accepts.`,
+  noNearestMonth: 'No later month in this view is good with every tradition accepting it.',
+  nearestMonth: (m) => `The nearest good month that no tradition is against: ${m}.`,
   firmHead: 'A rule says no',
-  firmNote: 'One art treats this as a firm rule, so the result stays at Mixed or below, whatever the others say.',
+  firmNote: 'Two traditions (or the one you follow) have a firm rule against this, so the result stays at Mixed or below, whatever the others say.',
+  firmSoft: 'Only one tradition has this rule. It counts as a strong no from that tradition, but does not hold the result down on its own.',
   firmBy: (art) => `${art} has a rule against it.`,
   whereHead: 'Where they agree, where they differ',
   whereHelp: '👍 says yes, 👎 says no, — neither. Tap a row to see each tradition and each art.',
   tapHint: 'Tap for details',
   rowFor: (p) => p,
-  tradSays: (s) => (s >= 1.25 ? 'strongly yes' : s >= 0.5 ? 'yes' : s <= -1.25 ? 'strongly no' : s <= -0.5 ? 'no' : 'neither yes nor no'),
+  tradSays: (s) => (s >= CUT.strong ? 'strongly yes' : s >= CUT.good ? 'yes' : s <= -CUT.strong ? 'strongly no' : s <= CUT.avoid ? 'no' : 'neither yes nor no'),
   artSays: (s) => (s == null ? 'no view' : s >= 1.5 ? 'strongly yes' : s >= 0.5 ? 'yes' : s <= -1.5 ? 'strongly no' : s <= -0.5 ? 'no' : 'neither'),
   halfMood: 'counts half: one mood for the whole day',
   halfHour: 'counts half: your birth hour is not known',
@@ -58,7 +60,7 @@ const EN: AgreeWords = {
   ownWhy: 'your tradition',
   pickerLabel: 'Which tradition do you follow most?',
   pickerNone: 'None: weigh them all the same',
-  pickerHelp: 'Your tradition counts double. When the traditions split, it settles the question. A rule that says no always shows, whichever you pick.',
+  pickerHelp: 'Your tradition counts double. When the traditions split, it settles the question. Its firm rules hold the result at Mixed or below. A rule that says no always shows, whichever you pick.',
   pickerNote: (t) => `You follow ${t}: it counts double and settles a split.`,
   hideSplit: 'Hide split days',
   splitOn: (ts) => `Split on ${list(ts)}`,

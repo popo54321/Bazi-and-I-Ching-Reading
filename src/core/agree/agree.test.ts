@@ -27,12 +27,12 @@ const TH = AGREE_WORDS.th
 describe('scores and thresholds', () => {
   it('reads a score as a result', () => {
     expect(verdictOf(2)).toBe('veryGood')
-    expect(verdictOf(1.25)).toBe('veryGood')
-    expect(verdictOf(1.24)).toBe('good')
-    expect(verdictOf(0.5)).toBe('good')
-    expect(verdictOf(0.49)).toBe('mixed')
-    expect(verdictOf(-0.49)).toBe('mixed')
-    expect(verdictOf(-0.5)).toBe('avoid')
+    expect(verdictOf(0.5)).toBe('veryGood')
+    expect(verdictOf(0.49)).toBe('good')
+    expect(verdictOf(0.1)).toBe('good')
+    expect(verdictOf(0.09)).toBe('mixed')
+    expect(verdictOf(-0.34)).toBe('mixed')
+    expect(verdictOf(-0.35)).toBe('avoid')
     expect(verdictOf(-2)).toBe('avoid')
   })
 
@@ -81,11 +81,20 @@ describe('averaging inside a tradition', () => {
 })
 
 describe('combining traditions', () => {
-  it('averages the traditions and counts those that agree', () => {
+  it('averages the traditions with a view, and counts those that agree', () => {
+    // Western says "neither" (0): shown, but left out of the average: (2 + 1 + 1) / 3 = 1.33.
     const r = combineRow([art('bazi', 'chinese', 2), art('saju', 'korean', 1), art('thai', 'thaiIndian', 1), art('western', 'western', 0)])
-    expect(r.score).toBe(1)
-    expect(r.verdict).toBe('good')
+    expect(r.score).toBe(1.33)
+    expect(r.verdict).toBe('veryGood')
+    expect(r.traditions.find((t) => t.tradition === 'western')!.neutral).toBe(true)
     expect([r.agree, r.total]).toEqual([3, 4])
+  })
+
+  it('leaves a tradition out of the average only when every art in it says neither', () => {
+    // Chinese: bazi +1, ziwei 0 → 0.5 (the 0 still counts inside the tradition); Western 0 left out.
+    const r = combineRow([art('bazi', 'chinese', 1), art('ziwei', 'chinese', 0), art('western', 'western', 0), art('saju', 'korean', -0.5)])
+    expect(r.score).toBe(0)
+    expect(r.verdict).toBe('mixed')
   })
 
   it('gives no view when no art has one', () => {
@@ -98,10 +107,10 @@ describe('combining traditions', () => {
     const arts = [art('bazi', 'chinese', 2), art('western', 'western', -1), art('saju', 'korean', -1)]
     // plain: (2 − 1 − 1) / 3 = 0 → split? Chinese +2 and others −1, score 0: split.
     expect(combineRow(arts).verdict).toBe('split')
-    // Chinese ×2: (4 − 1 − 1) / 4 = 0.5 → good
+    // Chinese ×2: (4 − 1 − 1) / 4 = 0.5 → very good
     const r = combineRow(arts, { boost: ['chinese'] })
     expect(r.score).toBe(0.5)
-    expect(r.verdict).toBe('good')
+    expect(r.verdict).toBe('veryGood')
     expect(r.traditions[0].weight).toBe(2)
   })
 
@@ -109,7 +118,7 @@ describe('combining traditions', () => {
     const r = combineRow([art('thai', 'thaiIndian', 1), art('western', 'western', -1)], { boost: ['thaiIndian'], own: 'thaiIndian' })
     expect(r.traditions.find((t) => t.tradition === 'thaiIndian')!.weight).toBe(4)
     expect(r.score).toBe(0.6) // (4 − 1) / 5
-    expect(r.verdict).toBe('good')
+    expect(r.verdict).toBe('veryGood')
   })
 })
 
@@ -132,20 +141,22 @@ describe('split against mixed', () => {
   })
 
   it('is not split when one side wins clearly', () => {
-    // three strongly for, one strongly against: (2 + 2 + 2 − 2) / 4 = 1 → good, 3 of 4 agree
+    // three strongly for, one strongly against: (2 + 2 + 2 − 2) / 4 = 1 → very good, 3 of 4 agree
     const r = combineRow([art('bazi', 'chinese', 2), art('saju', 'korean', 2), art('thai', 'thaiIndian', 2), art('western', 'western', -2)])
-    expect(r.verdict).toBe('good')
+    expect(r.verdict).toBe('veryGood')
     expect([r.agree, r.total]).toEqual([3, 4])
     expect(isSplit(r.traditions, r.score)).toBe(false)
   })
 
-  it('needs the score strictly between −0.5 and +0.5', () => {
-    // +2, −1, 0 → 1/3 = 0.33 → split
-    expect(combineRow([art('a', 'chinese', 2), art('b', 'western', -1), art('c', 'korean', 0)]).verdict).toBe('split')
-    // +2, +1, −1 → 0.67 → good
-    expect(combineRow([art('a', 'chinese', 2), art('b', 'korean', 1), art('c', 'western', -1)]).verdict).toBe('good')
-    // −2, −1, +1 → −0.67 → avoid
-    expect(combineRow([art('a', 'chinese', -2), art('b', 'korean', -1), art('c', 'western', 1)]).verdict).toBe('avoid')
+  it('needs the score strictly between −0.35 and +0.1', () => {
+    // +2, −1, −1, −1 → −0.25 → split
+    expect(combineRow([art('a', 'chinese', 2), art('b', 'western', -1), art('c', 'korean', -1), art('d', 'thaiIndian', -1)]).verdict).toBe('split')
+    // +1, −1, −1, −1 → −0.5 → avoid
+    expect(combineRow([art('a', 'chinese', 1), art('b', 'western', -1), art('c', 'korean', -1), art('d', 'thaiIndian', -1)]).verdict).toBe('avoid')
+    // +2, +1, −1 → 0.67 → very good
+    expect(combineRow([art('a', 'chinese', 2), art('b', 'korean', 1), art('c', 'western', -1)]).verdict).toBe('veryGood')
+    // +1, +1, −1 → 0.33 → good
+    expect(combineRow([art('a', 'chinese', 1), art('b', 'korean', 1), art('c', 'western', -1)]).verdict).toBe('good')
   })
 })
 
@@ -172,18 +183,32 @@ describe('the user’s own tradition settles a split', () => {
 })
 
 describe('firm don’ts', () => {
-  it('keep the result at Mixed and always show', () => {
+  it('from one tradition alone always show, but do not cap the result', () => {
     const r = combineRow([art('bazi', 'chinese', 2), art('saju', 'korean', 2), art('thai', 'thaiIndian', -2, 1, ['วันอุบาทว์']), art('western', 'western', 2)])
-    expect(r.raw).toBe('good')
+    expect(r.verdict).toBe('veryGood')
+    expect(r.capped).toBeUndefined()
+    expect(r.firm).toEqual([{ art: 'thai', text: 'วันอุบาทว์', tradition: 'thaiIndian' }])
+  })
+
+  it('from two traditions keep the result at Mixed', () => {
+    // Western: western +2, numerology −2 at half weight → 0.67; (2 + 2 − 2 + 0.67) / 4 = 0.67
+    const r = combineRow([art('bazi', 'chinese', 2), art('saju', 'korean', 2), art('thai', 'thaiIndian', -2, 1, ['วันอุบาทว์']), art('western', 'western', 2), art('numerology', 'western', -2, 0.5, ['7'])])
+    expect(r.raw).toBe('veryGood')
     expect(r.verdict).toBe('mixed')
-    expect(r.firm).toEqual([{ art: 'thai', text: 'วันอุบาทว์' }])
+    expect(r.capped).toBe(true)
+  })
+
+  it('from the user’s own tradition keep the result at Mixed alone', () => {
+    const r = combineRow([art('bazi', 'chinese', 2), art('saju', 'korean', 2), art('thai', 'thaiIndian', -2, 1, ['วันอุบาทว์']), art('western', 'western', 2)], { own: 'thaiIndian' })
+    expect(r.raw).toBe('good') // (2 + 2 − 4 + 2) / 5 = 0.4
+    expect(r.verdict).toBe('mixed')
   })
 
   it('still apply after the user’s tradition settles a split its way', () => {
-    const r = combineRow([art('thai', 'thaiIndian', 2), art('bazi', 'chinese', -2), art('western', 'western', -2, 1, ['Moon void of course'])], { own: 'thaiIndian' })
+    const r = combineRow([art('thai', 'thaiIndian', 2), art('bazi', 'chinese', -2, 1, ['破日']), art('western', 'western', -2, 1, ['Moon void of course'])], { own: 'thaiIndian' })
     expect(r.settledBy).toBe('thaiIndian')
     expect(r.verdict).toBe('mixed')
-    expect(r.firm).toHaveLength(1)
+    expect(r.firm).toHaveLength(2)
   })
 
   it('leave Avoid as it is', () => {
@@ -193,11 +218,13 @@ describe('firm don’ts', () => {
 
 describe('agreement and the nearest agreed day', () => {
   const yes = combineRow([art('a', 'chinese', 2), art('b', 'western', 1)])
-  const partly = combineRow([art('a', 'chinese', 2), art('b', 'western', 0), art('c', 'korean', 1)])
+  const partly = combineRow([art('a', 'chinese', 2), art('b', 'western', -0.5), art('c', 'korean', 1)])
   const split = combineRow([art('a', 'chinese', 2), art('b', 'western', -2)])
-  const firm = combineRow([art('a', 'chinese', 2, 1, ['x']), art('b', 'western', 2)])
-  it('needs every tradition to say yes, and no firm don’t', () => {
+  const firm = combineRow([art('a', 'chinese', 2, 1, ['x']), art('b', 'western', 2, 1, ['y'])])
+  it('needs a Good result, no tradition below 0, and no firm don’t that caps it', () => {
     expect(allAgree(yes)).toBe(true)
+    expect(allAgree(combineRow([art('a', 'chinese', 2), art('b', 'western', 0)]))).toBe(true)
+    expect(allAgree(combineRow([art('a', 'chinese', 2, 1, ['x']), art('b', 'western', 2)]))).toBe(true)
     expect(allAgree(partly)).toBe(false)
     expect(allAgree(split)).toBe(false)
     expect(allAgree(firm)).toBe(false)
@@ -224,8 +251,8 @@ describe('the overall result with no purpose', () => {
     expect(o.split).toEqual(['travel'])
     expect(o.mixed).toEqual(['health'])
     expect(o.none).toEqual(['study', 'home'])
-    // Chinese (2 + 2 − 2 + 2 + 0) / 5 = 0.8, Western (1 + 1 − 1 − 2 + 0) / 5 = −0.2 → 0.3, mixed
-    expect(o.result.verdict).toBe('mixed')
+    // Chinese (2 + 2 − 2 + 2 + 0) / 5 = 0.8, Western (1 + 1 − 1 − 2 + 0) / 5 = −0.2 → 0.3, good
+    expect(o.result.verdict).toBe('good')
   })
 
   it('is split only when most topics are split', () => {
@@ -240,8 +267,8 @@ describe('the overall result with no purpose', () => {
     expect(o.result.settledBy).toBe('western')
   })
 
-  it('counts a firm don’t only when every topic has one', () => {
-    const firm = combineRow([art('a', 'chinese', 2, 1, ['破日']), art('b', 'western', 2)])
+  it('counts a firm don’t only when it caps every topic', () => {
+    const firm = combineRow([art('a', 'chinese', 2, 1, ['破日']), art('b', 'western', 2, 1, ['void'])])
     expect(overall(rows({ work: firm, money: good }), DAY_TOPICS).result.verdict).toBe('veryGood')
     expect(overall(rows({ work: firm, money: firm }), DAY_TOPICS).result.verdict).toBe('mixed')
   })

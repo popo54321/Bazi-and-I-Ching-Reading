@@ -50,7 +50,7 @@ function FirmWarnings({ r, lang }: { r: RowResult; lang: Lang }) {
           </li>
         ))}
       </ul>
-      <span className="agree-term">{w.firmNote}</span>
+      <span className="agree-term">{r.capped ? w.firmNote : w.firmSoft}</span>
     </div>
   )
 }
@@ -99,7 +99,7 @@ export function SplitNote({ r, lang, nearest, rowKey, follow = true }: { r: RowR
 /** The nearest agreed day, worked out only when a split is shown. */
 function Nearest({ find, rowKey, lang }: { find: FindNearest; rowKey: string; lang: Lang }) {
   const found = find(rowKey)
-  return <p className="agree-nearest">{found ?? words(lang).noNearestDay(30)}</p>
+  return <p className="agree-nearest">{found ?? words(lang).noNearestDay(60)}</p>
 }
 
 /** The headline: the result, one sentence and how many traditions agree; the split note and firm don'ts under it. */

@@ -157,8 +157,9 @@ describe('Compatibility', () => {
     expect(overallTone(mk({}, 75)).tone).toBe('good')
     expect(overallTone(mk({}, 25)).tone).toBe('hard')
     expect(overallTone(mk({})).tone).toBe('mixed')
-    // Chinese strongly for, Western strongly against, the others in between: split, shown as mixed.
-    const split = overallTone(mk({ bazi: 80, ziwei: 80, flyingstars: 80, ninestar: 80, western: 20, numerology: 20 }), true, 'chinese')
+    // Chinese strongly for (and counted double as the user's own), Western and Korean strongly against:
+    // (4 − 2 − 2) / 4 = 0, split, shown as mixed and not settled by the user's tradition.
+    const split = overallTone(mk({ bazi: 80, ziwei: 80, flyingstars: 80, ninestar: 80, western: 20, numerology: 20, saju: 20 }), true, 'chinese')
     expect(split.together.overall.verdict).toBe('split')
     expect(split.together.overall.settledBy).toBeUndefined()
     expect(split.tone).toBe('mixed')

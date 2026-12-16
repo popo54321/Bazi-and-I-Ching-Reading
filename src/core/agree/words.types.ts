@@ -35,6 +35,8 @@ export interface AgreeWords {
   nearestMonth: (month: string) => string
   firmHead: string
   firmNote: string
+  /** A firm don't from one tradition only: shown, but it does not cap the result. */
+  firmSoft: string
   /** One art's firm rule, in plain words; the rule's own wording follows in a small grey note. */
   firmBy: (art: string) => string
   /** The page block. */

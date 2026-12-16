@@ -112,7 +112,12 @@ export function dayAgree(ctx: DayCtx, arts: readonly ArtDay[], opts: AgreeOption
     const topics: Partial<Record<DayTopic, RowResult>> = {}
     for (const t of DAY_TOPICS) topics[t] = topicRow(t, ctx, ids, arts, opts)
     const o = overall(topics, DAY_TOPICS, { own: opts.own })
-    return { purpose: null, purposeRow: null, purposeTopics: [], topics, overall: o, head: o.result }
+    // The headline result is every art's general reading of the day ("Any important matter"); the
+    // sentence comes from the topics. Averaging seven topics squeezes every day towards the middle,
+    // so the topics alone would almost never give Good. A mostly split day stays Split.
+    const general = combineRow(arts.map((a) => scoreOf(a, ctx.person)), { own: opts.own })
+    const head = o.result.raw === 'split' ? o.result : general
+    return { purpose: null, purposeRow: null, purposeTopics: [], topics, overall: { ...o, result: head }, head }
   }
   const row = purposeRow(arts, ctx.purpose, ctx.person, opts)
   const ag: DayAgree = { purpose: ctx.purpose, purposeRow: row, purposeTopics: purposeTopics(ctx.purpose), topics: {}, overall: null, head: row }
@@ -145,11 +150,14 @@ export function rowOn(key: RowKey, ctx: DayCtx, arts: readonly ArtId[], opts: Ag
   return topicRow(key, ctx, arts, base, opts)
 }
 
+/** How far ahead the nearest agreed day is looked for. */
+export const NEAREST_DAYS = 60
+
 /**
  * The nearest day after `ctx`'s day, within `days`, on which every tradition says yes for a row
  * (core/agree allAgree): the ISO date, or null.
  */
-export function nearestAgreedDay(key: RowKey, ctx: DayCtx, arts: readonly ArtId[], opts: AgreeOptions = {}, days = 30): string | null {
+export function nearestAgreedDay(key: RowKey, ctx: DayCtx, arts: readonly ArtId[], opts: AgreeOptions = {}, days = NEAREST_DAYS): string | null {
   const t0 = Date.UTC(ctx.date.year, ctx.date.month - 1, ctx.date.day)
   for (let i = 1; i <= days; i++) {
     const t = new Date(t0 + i * 86_400_000)
