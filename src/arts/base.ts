@@ -3,6 +3,7 @@
 // types, the themes, the groups) can read it without pulling in the arts.
 // registry.ts adds each art's code and re-exports everything here.
 import type { ArtBase, ArtId } from './types'
+import { baziBase } from './bazi/base'
 import { flyingstarsBase } from './flyingstars/base'
 import { ninestarBase } from './ninestar/base'
 import { numerologyBase } from './numerology/base'
@@ -32,34 +33,9 @@ export const ORDER = {
 /** Every art, in the All systems order. */
 export const ART_IDS: readonly ArtId[] = ORDER.info
 
-const CHINESE_SERIF = "'Noto Serif SC', 'Noto Serif TC', 'Songti SC', 'SimSun', serif"
-
 /** Each art's light part, culture by culture. Contrast is checked in themes.test.ts. */
 export const ART_BASE: Record<ArtId, ArtBase> = {
-  bazi: {
-    id: 'bazi',
-    culture: 'chinese',
-    names: {
-      short: { en: 'Chinese', th: 'จีน' },
-      native: '擇日',
-      method: 'Chinese almanac and your Bazi chart',
-      seal: '八字',
-      calendar: { name: { en: 'Chinese almanac', th: 'ปฏิทินจีน' }, native: '萬年曆' },
-      exportLabel: ['Bazi', '八字'],
-      exportTh: 'ดวงจีน',
-    },
-    theme: {
-      accent: '#a8281e',
-      accent2: '#a87a1f',
-      accent3: '#a87a1f',
-      paper: '#f4ecdc',
-      card: '#fbf6ec',
-      border: '#d9c9a8',
-      heading: '#a8281e',
-      font: `'Noto Serif', Georgia, ${CHINESE_SERIF}`,
-      look: 'Cinnabar seal red and gold leaf on rice paper (the app’s own look).',
-    },
-  },
+  bazi: baziBase,
   ziwei: ziweiBase,
   flyingstars: flyingstarsBase,
   ninestar: ninestarBase,

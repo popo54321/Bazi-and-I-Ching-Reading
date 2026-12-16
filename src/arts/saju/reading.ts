@@ -2,7 +2,8 @@
 // every word comes from the word set in words.ts (English) or words.th.ts (Thai).
 import { pick, type Lang } from '../../i18n/lang'
 import type { Reading, ReadingSection } from '../../reading/types'
-import { STRUCTURE_OF, type PillarKey, type Structure } from '../../shared/analysis'
+import { STRUCTURE_OF, type Structure } from '../bazi/strength'
+import type { PillarKey } from '../bazi/pillars'
 import { BRANCH_INFO, STEM_INFO, tenGod, type Branch, type Element, type Stem, type TenGod } from '../../core/ganzhi'
 import { dayNumber, termsAround } from './almanac'
 import { BRANCH_TTI, JIJANGGAN, TEN_GOD_KO, STAGE_KO, charKo, elKo, godKo, gzKo } from './korean'

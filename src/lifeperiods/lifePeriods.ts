@@ -2,9 +2,9 @@
 // Each art's own code works the stretches out; this file only puts them on a common footing
 // (decimal years), finds the one in force today and words each in plain words with its term.
 import type { ChartResult } from '../chart/engine/chart'
-import { assessPillar } from '../shared/flow'
-import type { SimplePillar } from '../shared/analysis'
-import { PLAIN_LUCK } from '../chart/plainLuck'
+import { assessPillar } from '../arts/bazi/flow'
+import type { SimplePillar } from '../arts/bazi/pillars'
+import { PLAIN_LUCK } from '../arts/bazi/plainLuck'
 import { sajuChart } from '../arts/saju/chart'
 import { ziweiChart } from '../arts/ziwei/chart'
 import { vedicFromChart, strength as grahaStrength } from '../arts/vedic/reading'

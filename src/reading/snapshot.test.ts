@@ -23,7 +23,7 @@ import { westernReading } from '../arts/western/reading'
 import { westernChart } from '../arts/western/western'
 import { ziweiReading } from '../arts/ziwei/reading'
 import { ziweiChart } from '../arts/ziwei/chart'
-import { baziReading } from './baziReading'
+import { baziReading } from '../arts/bazi/reading'
 import type { Reading } from './types'
 
 const today = new Date('2026-12-15T05:00:00Z')

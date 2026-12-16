@@ -4,8 +4,7 @@
 // Thai is TH in togetherWords.th.ts, and TOGETHER_WORDS holds both.
 import type { Point, Sign } from '../astro/ephemeris'
 import type { Lang } from '../i18n/lang'
-import type { StrengthLabel } from '../shared/analysis'
-import type { Verdict } from '../shared/flow'
+import type { Verdict } from '../arts/bazi/flow'
 import type { Element, Stem } from '../core/ganzhi'
 import type { Palace, Star } from '../arts/flyingstars/flyingstars'
 import { KUA_TEXT, PALACE_EN } from '../arts/flyingstars/texts'
@@ -20,6 +19,7 @@ import { THAI_TOGETHER_EN, type ThaiTogetherWords } from '../arts/thai/togetherW
 import { SIGN_EN as VEDIC_SIGN_EN } from '../arts/vedic/vedic'
 import { VEDIC_TOGETHER_EN, type VedicTogetherWords } from '../arts/vedic/togetherWords'
 import type { Dignity, ElementW } from '../arts/western/western'
+import { BAZI_TOGETHER_EN, type BaziTogetherWords } from '../arts/bazi/togetherWords'
 import { ZIWEI_TOGETHER_EN, zwPalace, zwStars, type ZiweiTogetherWords, type ZwMains } from '../arts/ziwei/togetherWords'
 import { MAIN_STAR_TEXT, PALACE_TEXT } from '../arts/ziwei/texts'
 import type { PalaceName } from '../arts/ziwei/chart'
@@ -37,17 +37,7 @@ export type WesternLink = { kind: 'sun'; sign: Sign } | { kind: 'ruler' } | { ki
 export interface TogetherWords {
   list: (xs: string[]) => string
   couldNot: (msg: string) => string
-  bazi: {
-    dm: string
-    dmValue: (stem: Stem, polarity: 'Yang' | 'Yin', el: Element) => string
-    strength: string
-    strengthValue: (label: StrengthLabel, percent: number) => string
-    useful: string
-    unhelpful: string
-    elements: (els: Element[]) => string
-    luck: string
-    luckValue: (o: { gz: string; start: number; end: number; verdict: Verdict }) => string
-  }
+  bazi: BaziTogetherWords
   ziwei: ZiweiTogetherWords
   flyingstars: FlyingStarsTogetherWords
   ninestar: NineStarTogetherWords
@@ -103,17 +93,7 @@ const CHEIRO_PLANET: Record<number, string> = { 1: 'Sun', 2: 'Moon', 3: 'Jupiter
 export const EN: TogetherWords = {
   list,
   couldNot: (msg) => `Could not summarise: ${msg}`,
-  bazi: {
-    dm: 'Day Master 日主',
-    dmValue: (stem, polarity, el) => `${stem}, ${polarity.toLowerCase()} ${el}`,
-    strength: 'Strength 旺衰',
-    strengthValue: (label, percent) => `${label} (${Math.round(percent)}% support)`,
-    useful: 'Useful elements 喜用',
-    unhelpful: 'Unhelpful elements 忌',
-    elements: list,
-    luck: 'Luck pillar now 大運',
-    luckValue: (o) => `${o.gz}, ${o.start} to ${o.end}: ${o.verdict}`,
-  },
+  bazi: BAZI_TOGETHER_EN,
   ziwei: ZIWEI_TOGETHER_EN,
   flyingstars: FLYINGSTARS_TOGETHER_EN,
   ninestar: NINESTAR_TOGETHER_EN,

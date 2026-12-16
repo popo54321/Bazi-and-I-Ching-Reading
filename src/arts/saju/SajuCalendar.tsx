@@ -13,7 +13,7 @@ import { SAJU_WORDS } from './words'
 import { EXTRA_HOLIDAY_TH, SAJU_CAL } from './plainCalendar'
 import { CN_DAY, officerWord } from '../../calendar/plainDay'
 import Tech from '../../calendar/Tech'
-import { BAZI_WORDS } from '../../reading/baziWords'
+import { BAZI_WORDS } from '../bazi/words'
 import '../../calendar/calendar.css'
 import './saju.css'
 

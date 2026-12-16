@@ -6,7 +6,7 @@ import { PURPOSES, PURPOSE_GROUPS } from './purposes'
 import { SOLAR_TERMS } from './solarTerms'
 import { interact, parseChart, BRANCHES, STEMS } from '../core/ganzhi'
 import { MONTHS_SHORT_TH, MONTHS_TH, SOLAR_TERM_TH, WEEKDAY_TH } from './words.th'
-import { TH as BAZI_TH } from '../reading/baziWords.th'
+import { TH as BAZI_TH } from '../arts/bazi/words.th'
 import { GRADE_WORD } from '../core/tone'
 
 const LATIN = /[A-Za-z]/

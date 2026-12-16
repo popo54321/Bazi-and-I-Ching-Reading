@@ -1,5 +1,5 @@
 // Interpretation texts for the Korean Saju reading. Traditional meanings, plain English.
-import type { Structure } from '../../shared/analysis'
+import type { Structure } from '../bazi/strength'
 import type { Element, Stem, TenGod } from '../../core/ganzhi'
 import type { Shinsal12 } from './sinsal'
 

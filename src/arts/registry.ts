@@ -4,47 +4,27 @@
 // own names for the arts (names), so nothing a user sees changes.
 //
 // No React here: the views are in views.ts and the calendars in calendars.ts.
-// An art that has moved into its own folder (src/arts/<id>/) exports its whole entry from
-// its index.ts, which is used here as it is.
+// Each art exports its whole entry from its own folder's index.ts (src/arts/<id>/), which is
+// used here as it is.
 // The light part (ids, orders, names, looks) is in base.ts, so files the arts
 // themselves import, such as the Good days types and the themes, can read it
 // without importing every art.
-import { chineseDay } from '../calendar/gooddays/chinese'
-import { baziExport } from '../export/calendar/arts/chinese'
-import { bazi as baziArticle } from '../learn/articles/bazi'
-import { bazi as baziArticleTh } from '../learn/articles/bazi.th'
-import * as luck from '../lucky/byArt'
-import { baziMatch } from '../match/east'
-import { systemInfo } from '../systems/systems'
-import { SYSTEMS_TH } from '../systems/systems.th'
-import { ART_BASE } from './base'
+import { bazi } from './bazi'
 import { flyingstars } from './flyingstars'
 import { ninestar } from './ninestar'
 import { numerology } from './numerology'
 import { saju } from './saju'
 import { thai } from './thai'
-import type { ArtBase, ArtId, ArtModule } from './types'
+import type { ArtId, ArtModule } from './types'
 import { vedic } from './vedic'
 import { western } from './western'
 import { ziwei } from './ziwei'
 
 export { ART_BASE, ART_IDS, ORDER } from './base'
 
-type Parts = Omit<ArtModule, keyof ArtBase | 'info'>
-
-/** One art's entry: its light part, its All systems text and its code for each page. */
-const entry = (id: ArtId, parts: Parts): ArtModule => ({ ...ART_BASE[id], info: { en: systemInfo(id), th: SYSTEMS_TH[id] }, ...parts })
-
 /** Every chart art, culture by culture. Read a page's order from ORDER, not from this object. */
 export const ARTS: Record<ArtId, ArtModule> = {
-  bazi: entry('bazi', {
-    goodDays: chineseDay,
-    match: { read: (a, b, purpose, { lang }) => baziMatch(a, b, purpose, lang), skip: 'unread' },
-    export: baziExport,
-    exportSize: { perDay: 330, profile: 2400 },
-    lucky: { person: luck.baziPerson, day: luck.baziDay },
-    article: { en: baziArticle, th: baziArticleTh },
-  }),
+  bazi,
   ziwei,
   flyingstars,
   ninestar,

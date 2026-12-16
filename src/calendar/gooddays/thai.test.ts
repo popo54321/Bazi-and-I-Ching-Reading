@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { computeChart } from '../../chart/engine/chart'
-import { PURPOSES } from '../goodDays'
+import { PURPOSES } from '../purposes'
 import { ROKUYO } from '../../arts/ninestar/ninestar'
 import { BANGKOK } from '../../arts/vedic/panchang'
 import { gdPerson } from './person'

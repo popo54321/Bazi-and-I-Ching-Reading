@@ -11,8 +11,8 @@ import { pick, tr, useLang, type Lang } from '../../i18n/lang'
 import { tFor } from '../../core/text'
 import { SAJU_WORDS } from './words'
 import { SAJU_VIEW } from './plainView'
-import { PLAIN_LUCK } from '../../chart/plainLuck'
-import { PLAIN_CHART } from '../../chart/plainChart'
+import { PLAIN_LUCK } from '../bazi/plainLuck'
+import { PLAIN_CHART } from '../bazi/plainChart'
 import './saju.css'
 
 const EL_CLASS: Record<Element, string> = { Wood: 'wood', Fire: 'fire', Earth: 'earth', Metal: 'metal', Water: 'water' }

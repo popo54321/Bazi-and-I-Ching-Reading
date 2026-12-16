@@ -5,9 +5,6 @@
 import { SIGN_TH } from 'suriyayatra'
 import type { Point, Sign } from '../astro/ephemeris'
 import { thaiList } from '../i18n/thai'
-import type { StrengthLabel } from '../shared/analysis'
-import type { Verdict } from '../shared/flow'
-import type { Element } from '../core/ganzhi'
 import type { Palace } from '../arts/flyingstars/flyingstars'
 import { TH as FS } from '../arts/flyingstars/words.th'
 import { PALACE_TH as DIR_TH } from '../core/luoshu'
@@ -19,6 +16,7 @@ import { SAJU_TOGETHER_TH } from '../arts/saju/togetherWords.th'
 import { THAI_TOGETHER_TH } from '../arts/thai/togetherWords.th'
 import { VEDIC_TOGETHER_TH } from '../arts/vedic/togetherWords.th'
 import { TH as WT } from '../arts/western/words.th'
+import { BAZI_TOGETHER_TH, E, VERDICT, els } from '../arts/bazi/togetherWords.th'
 import { ZIWEI_TOGETHER_TH, tam, zwStars } from '../arts/ziwei/togetherWords.th'
 import { MAIN_STAR_TH, PALACE_TH } from '../arts/ziwei/texts.th'
 import type { MainStar } from '../arts/ziwei/stars'
@@ -26,10 +24,6 @@ import type { DirEl, TogetherWords } from './togetherWords'
 import { NUMEROLOGY_TOGETHER_TH } from '../arts/numerology/togetherWords.th'
 
 const list = thaiList
-const E: Record<Element, string> = { Wood: 'ไม้', Fire: 'ไฟ', Earth: 'ดิน', Metal: 'ทอง', Water: 'น้ำ' }
-const els = (xs: Element[]) => list(xs.map((e) => E[e]))
-const STRENGTH: Record<StrengthLabel, string> = { 'Very strong': 'แข็งมาก', Strong: 'แข็ง', Balanced: 'สมดุล', Weak: 'อ่อน', 'Very weak': 'อ่อนมาก' }
-const VERDICT: Record<Verdict, string> = { favourable: 'เป็นคุณ', mixed: 'กลางๆ', challenging: 'ท้าทาย' }
 /** "ทิศเหนือ", or the middle. */
 const dir = (p: Palace) => (p === 'C' ? 'ตรงกลาง' : `ทิศ${DIR_TH[p]}`)
 const dirs = (ps: Palace[]) => list(ps.map(dir))
@@ -41,17 +35,7 @@ const wPoint = (p: Point) => WT.point[p]
 export const TH: TogetherWords = {
   list,
   couldNot: (msg) => `สรุปไม่ได้: ${msg}`,
-  bazi: {
-    dm: 'ธาตุประจำตัว 日主',
-    dmValue: (stem, polarity, el) => `${stem} ${E[el]}${polarity === 'Yang' ? 'หยาง' : 'หยิน'}`,
-    strength: 'กำลังของดวง 旺衰',
-    strengthValue: (label, percent) => `${STRENGTH[label]} (แรงหนุน ${Math.round(percent)}%)`,
-    useful: 'ธาตุที่เป็นคุณ 喜用',
-    unhelpful: 'ธาตุที่ควรเลี่ยง 忌',
-    elements: els,
-    luck: 'วัยจรตอนนี้ 大運',
-    luckValue: (o) => `${o.gz} ปี ${o.start} ถึง ${o.end}: ${VERDICT[o.verdict]}`,
-  },
+  bazi: BAZI_TOGETHER_TH,
   ziwei: ZIWEI_TOGETHER_TH,
   flyingstars: FLYINGSTARS_TOGETHER_TH,
   ninestar: NINESTAR_TOGETHER_TH,

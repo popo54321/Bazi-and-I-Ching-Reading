@@ -3,11 +3,8 @@
 // art's own Thai word set, so the page reads the same as the art's reading.
 // Each row leads with everyday Thai; the art's terms go in the small grey note.
 import type { YMD } from '../calendar/gooddays/types'
-import type { Verdict } from '../shared/flow'
 import type { Aspect } from '../arts/western/western'
 import { thaiList } from '../i18n/thai'
-import { TH as BAZI_TH } from '../reading/baziWords.th'
-import { PLAIN_LUCK, type PlainFacts } from '../chart/plainLuck'
 import { NINESTAR_YA_TH } from '../arts/ninestar/yearAheadWords.th'
 import { NUMEROLOGY_YA_TH } from '../arts/numerology/yearAheadWords.th'
 import { THAI_YA_TH } from '../arts/thai/yearAheadWords.th'
@@ -16,39 +13,18 @@ import { ZIWEI_YA_TH } from '../arts/ziwei/yearAheadWords.th'
 import { SAJU_YA_TH } from '../arts/saju/yearAheadWords.th'
 import { TH as WESTERN_TH } from '../arts/western/words.th'
 import type { YaWords } from './words'
-import { areasOf } from './areas'
+import { BAZI_YA_TH } from '../arts/bazi/yearAheadWords.th'
 
 const MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม']
 const SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']
 const date = (d: YMD) => `${d.day} ${SHORT[d.month - 1]} ${d.year}`
 const list = thaiList
 
-const VERDICT: Record<Verdict, string> = { favourable: 'ปีที่ดี', mixed: 'ปีกลาง ๆ มีทั้งดีและไม่ดี', challenging: 'ปีที่ต้องระวัง' }
-
-
 /** A planet or point in the Western chart, with the career point spelt out. */
 const westernPoint = (b: string) => (b === 'Midheaven' ? 'จุดกลางฟ้า (จุดการงาน)' : WESTERN_TH.point[b as keyof typeof WESTERN_TH.point])
 const westernHit = (a: Aspect) => {
   const verb = a.name === 'Conjunction' || a.name === 'Opposition' ? WESTERN_TH.aspectName[a.name] : `ทำมุม${WESTERN_TH.aspectName[a.name]}กับ`
   return `${westernPoint(a.a)}จร${verb}${westernPoint(a.b)}ของคุณ`
-}
-
-/** A Bazi month in plain words: what each half brings, whether it helps, and where to take care. */
-function baziMonth(f: PlainFacts): string {
-  const theme = BAZI_TH.rolePlain
-  const tone = (t: PlainFacts['stemTone']) => (t === 'good' ? ' ช่วงนี้ไปได้ดี' : t === 'bad' ? ' ช่วงนี้ต้องออกแรงมากกว่าปกติ' : '')
-  const a = theme[f.stemGod].theme
-  const b = theme[f.branchGod].theme
-  const both = f.stemTone && f.stemTone === f.branchTone
-  const head =
-    a === b
-      ? `ทั้งเดือนเด่นเรื่อง${a}${tone(f.stemTone ?? f.branchTone)}`
-      : both
-        ? `ต้นเดือนเด่นเรื่อง${a} ปลายเดือนเด่นเรื่อง${b} ${f.stemTone === 'good' ? 'ทั้งสองช่วงไปได้ดี' : 'ทั้งสองช่วงต้องออกแรงมากกว่าปกติ'}`
-        : `ต้นเดือนเด่นเรื่อง${a}${tone(f.stemTone)} ปลายเดือนเด่นเรื่อง${b}${tone(f.branchTone)}`
-  const { care, help } = areasOf(f)
-  const area = PLAIN_LUCK.th.area
-  return [head, care.length ? `ระวัง${list(care.map((k) => `เรื่อง${area[k]}`))}` : '', help.length ? `มีคนช่วยใน${list(help.map((k) => `เรื่อง${area[k]}`))}` : ''].filter(Boolean).join(' ')
 }
 
 export const TH: YaWords = {
@@ -66,18 +42,7 @@ export const TH: YaWords = {
     saju: { name: 'เกาหลี', how: 'ดูสามปีที่ต้องระวัง ซึ่งวนมาทุกสิบสองปี (삼재)' },
   },
 
-  bazi: {
-    monthTitle: (f) => {
-      const s = PLAIN_LUCK.th.godShort
-      return f.stemGod === f.branchGod || s[f.stemGod] === s[f.branchGod] ? `เด่นเรื่อง${s[f.stemGod]}ทั้งเดือน` : `เรื่อง${s[f.stemGod]}มาก่อน แล้วตามด้วยเรื่อง${s[f.branchGod]}`
-    },
-    monthText: baziMonth,
-    monthTerm: (gz) => `เสาเดือน ${gz} (月柱) เดือนจีนเริ่มราววันที่ 6`,
-    yearTitle: (v) => `เปลี่ยนปีจีน: โดยรวมเป็น${VERDICT[v]}สำหรับคุณ`,
-    yearTerm: (gz) => `ปี ${gz} (流年) นับจาก 立春 วันเริ่มฤดูใบไม้ผลิตามปฏิทินสุริยคติจีน`,
-    luckTitle: 'ช่วงสิบปีใหม่ของชีวิตเริ่มขึ้น',
-    luckTerm: (stem, branch) => `วัยจรสิบปี ${stem}${branch} (大運)`,
-  },
+  bazi: BAZI_YA_TH,
   vedic: VEDIC_YA_TH,
   western: {
     title: (hits) => `เรื่องที่เด่น: ${list([...new Set(hits.map((a) => WESTERN_TH.plainPoint[a.b]))])}`,

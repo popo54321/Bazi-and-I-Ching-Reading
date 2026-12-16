@@ -1,6 +1,6 @@
 // Korean Saju's words on the Read together card (systems/togetherWords.ts puts them under `saju`).
 // The notes there that compare Saju with Bazi stay in the shared file, because they use both arts.
-import type { Verdict } from '../../shared/flow'
+import type { Verdict } from '../bazi/flow'
 import type { Element } from '../../core/ganzhi'
 import { elKo } from './korean'
 import { VERDICT_KO } from './texts'

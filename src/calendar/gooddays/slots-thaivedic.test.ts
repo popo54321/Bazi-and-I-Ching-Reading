@@ -2,7 +2,7 @@
 // a good slot, and the classical timings checked against published tables.
 import { describe, expect, it } from 'vitest'
 import { computeChart } from '../../chart/engine/chart'
-import { PURPOSES } from '../goodDays'
+import { PURPOSES } from '../purposes'
 import { BANGKOK } from '../../arts/vedic/panchang'
 import { gdPerson, type GdPerson } from './person'
 import { artDay, findDays } from './finder'

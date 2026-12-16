@@ -1,15 +1,15 @@
 import { useMemo, useState } from 'react'
 import { BRANCH_INFO, ELEMENT_CN, STEM_INFO, type TenGod } from '../core/ganzhi'
-import { assessPillar, flowYears } from '../shared/flow'
+import { assessPillar, flowYears } from '../arts/bazi/flow'
 import { lifeStage, type ChartResult } from './engine/chart'
 import ChartAnalysisView from './ChartAnalysisView'
 import { pick, useLang } from '../i18n/lang'
 import { tFor } from '../core/text'
-import { BAZI_WORDS, type BaziWords } from '../reading/baziWords'
-import { flowNoteFacts, relFacts } from '../reading/baziReading'
+import { BAZI_WORDS, type BaziWords } from '../arts/bazi/words'
+import { flowNoteFacts, relFacts } from '../arts/bazi/reading'
 import { pad2 } from '../core/time'
-import { PLAIN_LUCK, plainFacts } from './plainLuck'
-import { PLAIN_CHART } from './plainChart'
+import { PLAIN_LUCK, plainFacts } from '../arts/bazi/plainLuck'
+import { PLAIN_CHART } from '../arts/bazi/plainChart'
 
 
 function God({ g, w, plain }: { g: TenGod; w: BaziWords; plain: string }) {

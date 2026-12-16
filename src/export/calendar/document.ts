@@ -1,7 +1,7 @@
 // The calendar export: one Markdown document for Claude to read, with a person's birth
 // details, each chosen art's profile, the periods and a day-by-day calendar over a range.
 // Every number comes from the arts' own calculation and text functions.
-import { PURPOSES } from '../../calendar/goodDays'
+import { PURPOSES } from '../../calendar/purposes'
 import { findDays, rankDays } from '../../calendar/gooddays/finder'
 import { gdPerson } from '../../calendar/gooddays/person'
 import { ART_NAMES } from '../../calendar/gooddays/types'

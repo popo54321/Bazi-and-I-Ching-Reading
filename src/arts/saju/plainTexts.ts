@@ -1,6 +1,7 @@
 // Everyday-English texts for the Saju reading's plain mode: no Korean terms, no jargon.
-import type { PillarKey, Structure } from '../../shared/analysis'
-import type { Verdict } from '../../shared/flow'
+import type { PillarKey } from '../bazi/pillars'
+import type { Structure } from '../bazi/strength'
+import type { Verdict } from '../bazi/flow'
 import type { Element, Stem, TenGod } from '../../core/ganzhi'
 
 /** The person's core image and a short trait, in everyday words. */

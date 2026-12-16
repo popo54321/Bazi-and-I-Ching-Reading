@@ -2,9 +2,8 @@
 // Everyday Thai first; the terms in the small grey notes follow the Thai word
 // sets of each art (words.th.ts here, and the Vedic set for ฤกษ์, ตารา, คณะ,
 // นาฑี and กุชโทษ), so a term has the same name on the Readings page.
-import type { Element } from '../core/ganzhi'
-import { ELEMENT as E, TEN_GOD } from '../reading/baziWords.th'
 import { SAJU_MATCH_PLAIN_TH } from '../arts/saju/matchWords.th'
+import { BAZI_MATCH_PLAIN_TH } from '../arts/bazi/matchWords.th'
 import type { Aspect } from '../arts/western/western'
 import type { MatchPlainWords } from './plainView'
 import type { BranchKind } from './words'
@@ -57,18 +56,7 @@ export const TH: MatchPlainWords = {
   dayTerm: (x, y, love, k) => `กิ่งวัน ${x} กับ ${y} ${BRANCH_TERM[k]}${love ? ' (ตำหนักคู่ครอง 夫妻宮)' : ''}`,
   yearAnimals: (x, y, k) => `ปีเกิดของทั้งคู่ (ปี${x}กับปี${y}) ${BRANCH_FRAG[k]}`,
   yearTerm: (x, y, k) => `กิ่งปี ${x} กับ ${y} ${BRANCH_TERM[k]}`,
-  stemCombine: 'ดึงดูดกันเองโดยธรรมชาติ ธาตุหลักของทั้งคู่เข้ากันพอดี',
-  stemCombineTerm: (x, y, made) => `ธาตุประจำตัว ${x} กับ ${y} เป็น 天干五合 (รวมเป็นธาตุ${E[made as Element] ?? made})`,
-  stemClash: 'สัญชาตญาณเรื่องจะลงมือเมื่อไรและอย่างไรต่างกัน',
-  stemClashTerm: (x, y) => `ธาตุประจำตัว ${x} กับ ${y} เป็น 天干相沖`,
-  godTail: (t) => t,
-  godTerm: (me, o, g) => `สิบเทพ: ${o} เป็น${TEN_GOD[g]} (${g}) ของ ${me}`,
-  wifeMain: (me, o) => `ตามตำรา ${o} คือคู่แบบที่ดวงของ ${me} มองหา ดูแลกันสม่ำเสมอและสร้างบ้านด้วยกัน`,
-  wife: (me, o) => `ดวงของ ${me} ถูกดึงดูดเข้าหา ${o} อบอุ่นและใจกว้าง แต่รักอิสระ`,
-  husbandMain: (me, o) => `ตามตำรา ${o} คือคู่แบบที่ดวงของ ${me} มองหา ให้เกียรติกัน มีระเบียบ และจริงจังกับความสัมพันธ์`,
-  husband: (me, o) => `${me} รู้สึกถูกดึงดูดเข้าหา ${o} แรง แต่มีแรงกดดันอยู่บ้าง`,
-  supply: (good, o, me) => (good ? `${o} มีสิ่งที่ ${me} ขาด อยู่ด้วยกันแล้ว ${me} ได้แรงเติม` : `${o} มีสิ่งที่ ${me} มีเกินอยู่แล้ว ${me} จึงอาจรู้สึกอึดอัดหรือหมดแรง`),
-  supplyTerm: (good, o, me, el) => `ธาตุเด่นของ ${o} คือ${el} ${good ? `ธาตุที่ดวงของ ${me} ต้องการ (喜用神)` : `ธาตุที่ดวงของ ${me} มีเกิน (忌神)`}`,
+  ...BAZI_MATCH_PLAIN_TH,
   ...SAJU_MATCH_PLAIN_TH,
 
   ...ZIWEI_MATCH_PLAIN_TH,

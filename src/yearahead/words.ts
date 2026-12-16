@@ -6,11 +6,7 @@
 // words.th.ts with the same shape. The rules pick one set with pick(YA_WORDS, lang).
 import type { Lang } from '../i18n/lang'
 import type { YMD } from '../calendar/gooddays/types'
-import type { Verdict } from '../shared/flow'
-import type { Branch, Stem } from '../core/ganzhi'
 import type { Aspect } from '../arts/western/western'
-import { BAZI_WORDS } from '../reading/baziWords'
-import { PLAIN_LUCK, type PlainFacts } from '../chart/plainLuck'
 import { WESTERN_WORDS } from '../arts/western/words'
 import { NINESTAR_YA_EN, type NineStarYaWords } from '../arts/ninestar/yearAheadWords'
 import { NUMEROLOGY_YA_EN, type NumerologyYaWords } from '../arts/numerology/yearAheadWords'
@@ -20,8 +16,8 @@ import { ZIWEI_YA_EN, type ZiweiYaWords } from '../arts/ziwei/yearAheadWords'
 import { SAJU_YA_EN, type SajuYaWords } from '../arts/saju/yearAheadWords'
 import { TH } from './words.th'
 import { andList as list } from '../core/text'
-import { areasOf } from './areas'
 import type { ArtId } from '../arts/types'
+import { BAZI_YA_EN, type BaziYaWords } from '../arts/bazi/yearAheadWords'
 
 
 /**
@@ -38,15 +34,7 @@ export interface YaWords {
   /** Each art's name and what it reads, for this page. */
   art: Partial<Record<ArtId, { name: string; how: string }>>
 
-  bazi: {
-    monthTitle: (f: PlainFacts) => string
-    monthText: (f: PlainFacts) => string
-    monthTerm: (gz: string) => string
-    yearTitle: (verdict: Verdict) => string
-    yearTerm: (gz: string) => string
-    luckTitle: string
-    luckTerm: (stem: Stem, branch: Branch) => string
-  }
+  bazi: BaziYaWords
   vedic: VedicYaWords
   western: {
     title: (hits: Aspect[]) => string
@@ -78,26 +66,7 @@ const date = (d: YMD) => `${d.day} ${SHORT[d.month - 1]} ${d.year}`
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 const pointName = (b: string) => (b === 'Ascendant' ? 'rising sign' : b === 'Midheaven' ? 'Midheaven (career point)' : b)
-const VERDICT_WORD: Record<Verdict, string> = { favourable: 'a good year', mixed: 'a mixed year', challenging: 'a demanding year' }
 const hit = (a: Aspect) => `${a.a} ${a.name.toLowerCase()} your ${pointName(a.b)}`
-
-/** A Bazi month in plain words: what each half brings, whether it helps, and where to take care. */
-function baziMonth(f: PlainFacts): string {
-  const theme = BAZI_WORDS.en.rolePlain
-  const tone = (t: PlainFacts['stemTone']) => (t === 'good' ? ', and it goes your way' : t === 'bad' ? ', and it takes extra effort' : '')
-  const a = theme[f.stemGod].theme
-  const b = theme[f.branchGod].theme
-  const both = f.stemTone && f.stemTone === f.branchTone
-  const head =
-    a === b
-      ? `${cap(a)}${tone(f.stemTone ?? f.branchTone)}.`
-      : both
-        ? `Early in the month: ${a}. Later: ${b}. ${f.stemTone === 'good' ? 'Both go your way.' : 'Both take extra effort.'}`
-        : `Early in the month: ${a}${tone(f.stemTone)}. Later: ${b}${tone(f.branchTone)}.`
-  const { care, help } = areasOf(f)
-  const area = PLAIN_LUCK.en.area
-  return [head, care.length ? `Take care with ${list(care.map((k) => area[k]))}.` : '', help.length ? `Help comes through ${list(help.map((k) => area[k]))}.` : ''].filter(Boolean).join(' ')
-}
 
 export const EN: YaWords = {
   months: MONTHS,
@@ -114,18 +83,7 @@ export const EN: YaWords = {
     saju: { name: 'Korean', how: 'marks the three careful years that come round every twelve years (삼재)' },
   },
 
-  bazi: {
-    monthTitle: (f) => {
-      const s = PLAIN_LUCK.en.godShort
-      return f.stemGod === f.branchGod || s[f.stemGod] === s[f.branchGod] ? `${cap(s[f.stemGod])} all month` : `${cap(s[f.stemGod])} first, then ${s[f.branchGod]}`
-    },
-    monthText: baziMonth,
-    monthTerm: (gz) => `Month pillar ${gz} (月柱). The Chinese month starts about the 6th.`,
-    yearTitle: (v) => `The Chinese year turns: on balance ${VERDICT_WORD[v]} for you`,
-    yearTerm: (gz) => `${gz} year (流年), counted from 立春, the start of spring in the Chinese solar calendar`,
-    luckTitle: 'A new ten-year stretch of your life begins',
-    luckTerm: (stem, branch) => `Ten-year luck pillar ${stem}${branch} (大運)`,
-  },
+  bazi: BAZI_YA_EN,
   vedic: VEDIC_YA_EN,
   western: {
     title: (hits) => `Focus on your ${list([...new Set(hits.map((a) => WESTERN_WORDS.en.plainPoint[a.b]))])}`,

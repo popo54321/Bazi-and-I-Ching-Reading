@@ -5,7 +5,7 @@ import { CHANGSHENG, type PalaceName } from './chart'
 import type { Brightness, Hua, MainStar } from './stars'
 import type { ZiweiWords } from './words'
 import type { Lang } from '../../i18n/lang'
-import { PLAIN_LUCK } from '../../chart/plainLuck'
+import { PLAIN_LUCK } from '../bazi/plainLuck'
 
 export interface ZiweiViewWords {
   /** A short everyday name for each palace, for the board. */

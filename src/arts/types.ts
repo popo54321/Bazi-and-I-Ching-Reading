@@ -68,8 +68,8 @@ export interface ArtModule extends ArtBase {
     day?: (date: YMD, weekday: number, p: GdPerson | null) => ArtLuck | null
   }
   /**
-   * Year ahead: the art's word on one month and its turning dates between two times, for
-   * arts whose readers live in their own folder (the others are still in yearAhead.ts).
+   * Year ahead: the art's word on one month and its turning dates between two times (Thai's
+   * months are still read in yearAhead.ts, which works out its triggers once per window).
    * The page reads them in ORDER.yearAhead. `mid` is noon on the month's 15th, Bangkok time.
    */
   yearAhead?: {

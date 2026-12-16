@@ -3,17 +3,13 @@
 // month boards, Zi Wei flowing months, numerology Personal Months), plus the dates in the window
 // when something bigger turns over (a new Chinese year or luck pillar, a dasha change, a planet's
 // return, a Korean 삼재 year, a Thai slow-planet trigger, a new Personal Year).
-import { Lunar, Solar } from 'lunar-typescript'
 import type { GdPerson } from '../calendar/gooddays/person'
 import type { YMD } from '../calendar/gooddays/types'
-import { assessPillar } from '../shared/flow'
-import type { Stem, Branch } from '../core/ganzhi'
 import { thaiHighlights, thaiYaMonth, type Highlight } from '../arts/thai/yearAhead'
 import { pick, type Lang } from '../i18n/lang'
 import { EN, YA_WORDS, type YaWords } from './words'
-import { PLAIN_LUCK, plainFacts } from '../chart/plainLuck'
 import { safeOr } from '../core/text'
-import { msOf, ymdOf } from './dates'
+import { msOf } from './dates'
 import { monthNetTone, type Tone } from '../core/tone'
 import { ARTS, ORDER } from '../arts/registry'
 import type { ArtId } from '../arts/types'
@@ -61,42 +57,6 @@ export const YA_ART: Partial<Record<ArtId, { name: string; how: string }>> = EN.
 export const fmtYmd = (d: YMD, lang: Lang = 'en') => pick(YA_WORDS, lang).date(d)
 const addMonths = (y: number, m: number, k: number) => ({ year: y + Math.floor((m - 1 + k) / 12), month: ((m - 1 + k) % 12) + 1 })
 
-const VERDICT_TONE = { favourable: 'good', mixed: 'mixed', challenging: 'hard' } as const
-
-// ---------- Bazi ----------
-
-function baziMonth(p: GdPerson, y: number, m: number, w: YaWords): ArtMonth {
-  // The Chinese month changes at a solar term between the 4th and 8th, so the 15th sits in the month that starts this calendar month.
-  const gz = Solar.fromYmd(y, m, 15).getLunar().getMonthInGanZhiExact()
-  const a = assessPillar(gz[0] as Stem, gz[1] as Branch, p.pillars, p.strength)
-  const f = plainFacts(a, p.strength)
-  return { art: 'bazi', tone: VERDICT_TONE[a.verdict], title: w.bazi.monthTitle(f), text: w.bazi.monthText(f), term: w.bazi.monthTerm(gz) }
-}
-
-function baziEvents(p: GdPerson, from: number, to: number, w: YaWords, lang: Lang): YaEvent[] {
-  const plain = PLAIN_LUCK[lang]
-  const out: YaEvent[] = []
-  for (let y = ymdOf(from).year; y <= ymdOf(to).year + 1; y++) {
-    const lichun = Lunar.fromYmd(y, 1, 1).getJieQiTable()['立春']
-    const d: YMD = { year: lichun.getYear(), month: lichun.getMonth(), day: lichun.getDay() }
-    const t = msOf(d)
-    if (t < from || t >= to) continue
-    const gz = Lunar.fromYmd(y, 1, 1).getYearInGanZhiExact()
-    const a = assessPillar(gz[0] as Stem, gz[1] as Branch, p.pillars, p.strength)
-    out.push({ art: 'bazi', date: d, tone: VERDICT_TONE[a.verdict], title: w.bazi.yearTitle(a.verdict), text: plain.year(plainFacts(a, p.strength)), term: w.bazi.yearTerm(gz) })
-  }
-  const luck = p.chart.luck
-  for (const lp of luck.pillars) {
-    const d: YMD = { year: luck.startDate.year + 10 * (lp.index - 1), month: luck.startDate.month, day: luck.startDate.day }
-    const t = msOf(d)
-    if (t < from || t >= to) continue
-    const a = assessPillar(lp.stem, lp.branch, p.pillars, p.strength)
-    const text = plain.period(plainFacts(a, p.strength), { from: d.year, to: d.year + 9, mid: d.year + 5 })
-    out.push({ art: 'bazi', date: d, tone: VERDICT_TONE[a.verdict], title: w.bazi.luckTitle, text, term: w.bazi.luckTerm(lp.stem, lp.branch) })
-  }
-  return out
-}
-
 // ---------- Together ----------
 
 /** The month's overall tone: arts that call it good, less those that call it hard, against a third of those with a view. */
@@ -111,33 +71,30 @@ export function monthTone(arts: ArtMonth[]): Pick<YaMonth, 'tone' | 'good' | 'ha
 interface YaCtx {
   p: GdPerson
   w: YaWords
-  lang: Lang
   from: number
   to: number
   thai: Highlight[]
 }
 
-/** Each art's word on a month, read in the registry's Year ahead order (ORDER.yearAhead). Arts that have moved to src/arts/ give theirs in the registry (yearAhead.month). */
+/**
+ * Thai astrology's word on a month, which yearAhead.ts still reads itself: it works out the
+ * triggers for the whole window once (thaiHighlights), and the registry's yearAhead slot is
+ * given one month at a time. Every other art gives its month in the registry (yearAhead.month).
+ */
 const MONTH: Partial<Record<ArtId, (c: YaCtx, year: number, month: number, mid: number) => ArtMonth | null>> = {
-  bazi: ({ p, w }, year, month) => safeOr(() => baziMonth(p, year, month, w), null),
   thai: ({ thai, w }, year, month) => thaiYaMonth(thai, year, month, w),
 }
 
-/** Each art's turning dates in the window, in the same order before they are sorted by date. Moved arts give theirs in the registry (yearAhead.keyDates). */
-const EVENTS: Partial<Record<ArtId, (c: YaCtx) => YaEvent[]>> = {
-  bazi: ({ p, from, to, w, lang }) => safeOr(() => baziEvents(p, from, to, w, lang), []),
-}
-
-/** One art's word on a month: from the registry for an art that has moved, else from MONTH. */
+/** One art's word on a month: from the registry, or from MONTH for Thai. */
 function monthOf(id: ArtId, c: YaCtx, year: number, month: number, mid: number): ArtMonth | null {
   const read = ARTS[id].yearAhead?.month
   return read ? safeOr(() => read(c.p, { year, month, mid }, c.w), null) : (MONTH[id]?.(c, year, month, mid) ?? null)
 }
 
-/** One art's turning dates: from the registry for an art that has moved, else from EVENTS. */
+/** One art's turning dates, from the registry (yearAhead.keyDates). */
 function eventsOf(id: ArtId, c: YaCtx): YaEvent[] {
   const read = ARTS[id].yearAhead?.keyDates
-  return read ? safeOr(() => read(c.p, c.from, c.to, c.w), []) : (EVENTS[id]?.(c) ?? [])
+  return read ? safeOr(() => read(c.p, c.from, c.to, c.w), []) : []
 }
 
 export function yearAhead(p: GdPerson, start: { year: number; month: number }, count = 12, lang: Lang = 'en'): YearAhead {
@@ -146,7 +103,7 @@ export function yearAhead(p: GdPerson, start: { year: number; month: number }, c
   const endYm = addMonths(start.year, start.month, count)
   const to = msOf({ ...endYm, day: 1 }, 0)
   const thai = safeOr(() => thaiHighlights(p, from, to), [])
-  const c: YaCtx = { p, w, lang, from, to, thai }
+  const c: YaCtx = { p, w, from, to, thai }
   const months: YaMonth[] = []
   for (let k = 0; k < count; k++) {
     const { year, month } = addMonths(start.year, start.month, k)

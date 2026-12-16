@@ -1,6 +1,6 @@
 // Shared types for the Good days finder across every art.
 import { getLang, type Lang, type Tr } from '../../i18n/lang'
-import type { Purpose } from '../goodDays'
+import type { Purpose } from '../purposes'
 import type { Almanac } from '../almanac'
 import type { GdPerson } from './person'
 import { WAKING, pad2, type Place, type YMD } from '../../core/time'
