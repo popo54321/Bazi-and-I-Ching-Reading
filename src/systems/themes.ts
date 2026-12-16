@@ -131,6 +131,23 @@ export const THEMES: Record<SystemId, ArtTheme> = {
   },
 }
 
+/**
+ * The app's own look, for every shared page (Atlas, Today, Birth details, Good
+ * days and the rest): ink blue and brass on map paper, like an old atlas. The
+ * arts' own sections keep their themes and styles (artStyles.css).
+ */
+export const ATLAS: ArtTheme = {
+  accent: '#2a4365',
+  accent2: '#9a6f24',
+  accent3: '#9a6f24',
+  paper: '#f3efe6',
+  card: '#fffdf8',
+  border: '#dcd2bf',
+  heading: '#22375a',
+  font: "'Noto Serif', 'Noto Serif Thai', Georgia, serif",
+  look: 'Ink blue and brass on map paper, like an old atlas.',
+}
+
 /** A group page header takes the colours of its first art. */
 export const GROUP_THEME: Record<GroupId, SystemId> = {
   chinese: 'bazi',

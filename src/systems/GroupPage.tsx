@@ -9,7 +9,7 @@ import NumerologyView from './numerology/NumerologyView'
 import SajuView from './saju/SajuView'
 import { systemInfo, type SystemId } from './systems'
 import ThaiView from './thai/ThaiView'
-import { groupThemeStyle, themeStyle } from './themes'
+import { GROUP_THEME, groupThemeStyle, themeStyle } from './themes'
 import TogetherCard from './TogetherCard'
 import { readTogether } from './together'
 import VedicView from './vedic/VedicView'
@@ -91,7 +91,7 @@ export default function GroupPage({
 
   return (
     <div className="group-page">
-      <header className="card group-head art-theme" style={groupThemeStyle(group.id)}>
+      <header className="card group-head art-theme" style={groupThemeStyle(group.id)} data-art={GROUP_THEME[group.id]}>
         <h2>
           {group.name} tradition {group.native !== group.name && <span className="native">{group.native}</span>}
         </h2>

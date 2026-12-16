@@ -1,15 +1,17 @@
-/* Bazi theme: rice paper and ink, a cinnabar seal red, gold leaf, and the
-   five elements in their traditional colours (青 Wood, 赤 Fire, 黄 Earth,
+/* The atlas look, for every shared page: ink blue and brass on map paper. The
+   arts' own sections bring their own themes (themes.ts, artStyles.css). The
+   five elements keep their traditional colours (青 Wood, 赤 Fire, 黄 Earth,
    白 Metal, 黑 Water, softened so text stays readable). */
 :root {
   --text: #231d18;
   --muted: #74685a;
-  --bg: #f4ecdc;
-  --card: #fbf6ec;
-  --border: #d9c9a8;
+  --bg: #f3efe6;
+  --card: #fffdf8;
+  --border: #dcd2bf;
   --ink: #1b1612;
-  --accent: #a8281e; /* cinnabar seal */
-  --gold: #a87a1f;
+  --accent: #2a4365; /* atlas ink blue */
+  --gold: #9a6f24; /* brass */
+  --heading: #22375a;
   --wood: #2f7a4f;
   --fire: #c0352b;
   --earth: #a06a1c;
@@ -29,8 +31,10 @@
 body {
   margin: 0;
   min-height: 100vh;
-  /* paper in the theme's colour, washed with its two accents */
+  /* map paper: a faint grid of latitude and longitude lines, washed with the two accents */
   background:
+    repeating-linear-gradient(0deg, transparent 0 79px, color-mix(in srgb, var(--accent) 5%, transparent) 79px 80px),
+    repeating-linear-gradient(90deg, transparent 0 79px, color-mix(in srgb, var(--accent) 5%, transparent) 79px 80px),
     radial-gradient(circle at 20% 10%, rgb(255 255 255 / 0.4), transparent 40%),
     radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 45%),
     radial-gradient(circle at 85% 85%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 50%),

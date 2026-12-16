@@ -1,8 +1,8 @@
-// The whole page takes the theme of the art being looked at: background,
-// header, tabs, buttons and fonts, not only the art's own cards. Pages say
-// which art they show with usePageArt; App applies its colours to the root.
+// The page frame (background, header, tabs, buttons) always wears the app's
+// own atlas look. Each art's own sections carry that art's theme and style on
+// their wrappers (themeStyle and data-art), so only they change.
 import { createContext, useContext, useEffect } from 'react'
-import { THEMES } from './themes'
+import { ATLAS, THEMES } from './themes'
 import type { SystemId } from './systems'
 
 /** The seal in the header, per art (the Bazi seal is the app's own). */
@@ -18,9 +18,9 @@ export const SEALS: Record<SystemId, string> = {
   numerology: 'Nº',
 }
 
-/** Root CSS variables for a theme, or the Bazi look when none is chosen. */
+/** Root CSS variables for a theme, or the atlas look when none is chosen. */
 export function rootVars(id: SystemId | null): Record<string, string> {
-  const t = THEMES[id ?? 'bazi']
+  const t = id ? THEMES[id] : ATLAS
   return {
     '--accent': t.accent,
     '--gold': t.accent2,
@@ -38,9 +38,9 @@ export function rootVars(id: SystemId | null): Record<string, string> {
 export function applyPageTheme(id: SystemId | null, doc: Document = document): void {
   const root = doc.documentElement
   for (const [k, v] of Object.entries(rootVars(id))) root.style.setProperty(k, v)
-  root.dataset.art = id ?? 'bazi'
+  root.dataset.look = id ?? 'atlas'
   const meta = doc.querySelector('meta[name="theme-color"]')
-  if (meta) meta.setAttribute('content', THEMES[id ?? 'bazi'].accent)
+  if (meta) meta.setAttribute('content', (id ? THEMES[id] : ATLAS).accent)
 }
 
 export const PageArtContext = createContext<(id: SystemId | null) => void>(() => {})

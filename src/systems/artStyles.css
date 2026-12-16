@@ -1,0 +1,193 @@
+/* Each art's own style, not only its colours. It applies to the art's
+   section on the Readings page and to its calendar (wrappers with
+   data-art), and the headings and cards inside them. Shared pages keep the
+   atlas look from index.css. Colours still come from themes.ts. */
+
+/* ---------- Bazi 八字: ink, rice paper and a cinnabar seal ---------- */
+.art-theme:is(.art-section, .cal-theme)[data-art='bazi'] {
+  border-radius: 2px;
+  border: 1px solid var(--border);
+  border-left: 7px solid var(--accent);
+  background:
+    radial-gradient(circle at 12% 18%, rgb(120 90 40 / 0.05) 0 1px, transparent 2px) 0 0 / 23px 19px,
+    radial-gradient(circle at 70% 60%, rgb(120 90 40 / 0.04) 0 1px, transparent 2px) 0 0 / 31px 27px,
+    var(--bg);
+  box-shadow: none;
+}
+.art-theme:is(.art-section, .cal-theme)[data-art='bazi']::before { display: none; }
+.art-theme[data-art='bazi'] .art-head h2::before {
+  content: '八字';
+  display: inline-grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  margin-right: 0.55rem;
+  vertical-align: -0.35rem;
+  background: var(--accent);
+  color: #fbf3e4;
+  font: 700 0.8rem/1 var(--cjk);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.4);
+  transform: rotate(-3deg);
+}
+.art-theme[data-art='bazi'] h3 { padding-left: 0.9rem; position: relative; }
+.art-theme[data-art='bazi'] h3::before { content: ''; position: absolute; left: 0; top: 0.35em; width: 0.45rem; height: 0.45rem; background: var(--accent); }
+.art-theme[data-art='bazi'] .card { border-radius: 2px; box-shadow: none; border-color: var(--border); }
+.art-theme[data-art='bazi'] :is(.btn, .person-chip) { border-radius: 3px; }
+
+/* ---------- Zi Wei 紫微斗數: the Pole Star's palace, a field of stars ---------- */
+.art-theme:is(.art-section, .cal-theme)[data-art='ziwei'] {
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--gold) 55%, transparent) 0 1px, transparent 1.5px) 0 0 / 37px 41px,
+    radial-gradient(circle, color-mix(in srgb, var(--accent) 30%, transparent) 0 1px, transparent 1.5px) 17px 23px / 53px 47px,
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 8%, var(--bg)), var(--bg) 14rem);
+}
+.art-theme:is(.art-section, .cal-theme)[data-art='ziwei']::before { height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.art-theme[data-art='ziwei'] .art-head h2::before { content: '✦ '; color: var(--gold); }
+.art-theme[data-art='ziwei'] h3::before { content: '✧ '; color: var(--gold); }
+.art-theme[data-art='ziwei'] .card { border-radius: 14px; border-top: 2px solid var(--gold); }
+
+/* ---------- Feng shui 玄空飛星: the rings of a luopan compass ---------- */
+.art-theme:is(.art-section, .cal-theme)[data-art='flyingstars'] {
+  border-radius: 22px;
+  border: 2px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+  background:
+    repeating-radial-gradient(circle at 100% 0, transparent 0 22px, color-mix(in srgb, var(--gold) 16%, transparent) 22px 23px) top right / 15rem 15rem no-repeat,
+    var(--bg);
+}
+.art-theme:is(.art-section, .cal-theme)[data-art='flyingstars']::before { display: none; }
+.art-theme[data-art='flyingstars'] .art-head h2::before { content: '☰ '; color: var(--gold); font-weight: 400; }
+.art-theme[data-art='flyingstars'] h3 { border-bottom: 1px dashed color-mix(in srgb, var(--gold) 60%, transparent); padding-bottom: 0.2rem; }
+.art-theme[data-art='flyingstars'] .card { border-radius: 18px; border-style: dashed; border-color: color-mix(in srgb, var(--gold) 50%, var(--border)); }
+.art-theme[data-art='flyingstars'] :is(.btn, .person-chip) { border-radius: 999px; }
+
+/* ---------- Nine Star Ki 九星気学: washi paper, hairlines and a red sun ---------- */
+.art-theme:is(.art-section, .cal-theme)[data-art='ninestar'] {
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid var(--heading);
+  border-bottom: 1px solid var(--heading);
+  box-shadow: none;
+  padding-left: 1.4rem;
+  padding-right: 1.4rem;
+  background: var(--card);
+}
+.art-theme:is(.art-section, .cal-theme)[data-art='ninestar']::before {
+  inset: 0.9rem auto auto 0.35rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.art-theme[data-art='ninestar'] :is(h2, h3, h4) { font-weight: 400; letter-spacing: 0.06em; }
+.art-theme[data-art='ninestar'] .art-head { border-bottom-style: dotted; }
+.art-theme[data-art='ninestar'] .card { border: 0; border-bottom: 1px solid var(--border); border-radius: 0; box-shadow: none; background: transparent; padding-left: 0; padding-right: 0; }
+.art-theme[data-art='ninestar'] :is(.btn, .person-chip) { border-radius: 0; }
+
+/* ---------- Saju 사주: 단청, the five colours painted on palace eaves ---------- */
+.art-theme:is(.art-section, .cal-theme)[data-art='saju'] {
+  border-radius: 6px;
+  padding-top: 0.5rem;
+  padding-bottom: 0.7rem;
+}
+.art-theme:is(.art-section, .cal-theme)[data-art='saju']::before,
+.art-theme:is(.art-section, .cal-theme)[data-art='saju']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7px;
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg, #1f4e8c 0 18px, #b3261e 18px 36px, #b08300 36px 54px, #f4f1e6 54px 60px, #2a2a2a 60px 66px);
+}
+.art-theme:is(.art-section, .cal-theme)[data-art='saju']::before { top: 0; border-radius: 5px 5px 0 0; }
+.art-theme:is(.art-section, .cal-theme)[data-art='saju']::after { bottom: 0; height: 4px; border-radius: 0 0 5px 5px; }
+.art-theme[data-art='saju'] h3 { display: inline-block; border-bottom: 3px solid var(--accent3); padding-bottom: 0.1rem; }
+.art-theme[data-art='saju'] .card { border-radius: 6px; border-top: 3px solid var(--gold); }
+
+/* ---------- Thai โหราศาสตร์ไทย: a gold frame with ลายกนก flame corners ---------- */
+.art-theme:is(.art-section, .cal-theme)[data-art='thai'] {
+  --kranok: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M2 38 C2 18 10 6 30 2 C20 8 16 14 16 22 C20 16 26 14 34 14 C24 18 20 24 20 34 Z' fill='%23a07a17'/%3E%3Ccircle cx='9' cy='31' r='2.2' fill='%23a07a17'/%3E%3C/svg%3E");
+  border-radius: 4px;
+  border: 2px solid var(--gold);
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
+  margin-left: 4px;
+  margin-right: 4px;
+  background:
+    var(--kranok) top 4px left 4px / 30px 30px no-repeat,
+    var(--kranok) top 4px right 4px / 30px 30px no-repeat,
+    linear-gradient(180deg, color-mix(in srgb, var(--gold) 9%, var(--bg)), var(--bg) 10rem);
+}
+.art-theme:is(.art-section, .cal-theme)[data-art='thai']::before { display: none; }
+.art-theme[data-art='thai'] .art-head { padding-left: 2.2rem; padding-right: 2.2rem; justify-content: center; position: relative; text-align: center; }
+.art-theme[data-art='thai'] .art-head .art-toggle { position: absolute; right: 2.2rem; }
+@media (max-width: 640px) {
+  .art-theme[data-art='thai'] .art-head { justify-content: space-between; text-align: left; }
+  .art-theme[data-art='thai'] .art-head .art-toggle { position: static; }
+}
+.art-theme[data-art='thai'] h3 { padding-bottom: 0.25rem; background: linear-gradient(90deg, var(--gold), transparent 70%) bottom left / 100% 2px no-repeat; }
+.art-theme[data-art='thai'] .card { border: 1px solid var(--gold); border-radius: 3px; }
+
+/* ---------- Hindu ज्योतिष: a temple arch, saffron and lotus ---------- */
+.art-theme:is(.art-section, .cal-theme)[data-art='vedic'] {
+  border-radius: 48px 48px 8px 8px;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--gold);
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--gold) 22%, transparent) 0 1.5px, transparent 2px) 0 0 / 22px 22px,
+    var(--bg);
+}
+.art-theme:is(.art-section, .cal-theme)[data-art='vedic']::before { display: none; }
+.art-theme[data-art='vedic'] .art-head { padding-left: 1rem; }
+.art-theme[data-art='vedic'] .art-head h2::before { content: '✿ '; color: var(--gold); }
+.art-theme[data-art='vedic'] h3::before { content: '❀ '; color: var(--gold); font-size: 0.85em; }
+.art-theme[data-art='vedic'] .card { border-radius: 18px 18px 6px 6px; border-left: 4px solid var(--gold); }
+
+/* ---------- Western: an engraved almanac page, rules and small capitals ---------- */
+.art-theme:is(.art-section, .cal-theme)[data-art='western'] {
+  border-radius: 0;
+  border: 1px solid var(--heading);
+  outline: 1px solid var(--heading);
+  outline-offset: -6px;
+  padding-left: 1.3rem;
+  padding-right: 1.3rem;
+  box-shadow: none;
+}
+.art-theme:is(.art-section, .cal-theme)[data-art='western']::before { display: none; }
+.art-theme[data-art='western'] :is(h2, h3) { font-variant: small-caps; letter-spacing: 0.05em; }
+.art-theme[data-art='western'] .art-head { border-bottom: 3px double var(--heading); }
+.art-theme[data-art='western'] h3::after { content: ' ❦'; color: var(--gold); font-variant: normal; }
+.art-theme[data-art='western'] .card { border-radius: 0; border-color: var(--heading); box-shadow: none; }
+.art-theme[data-art='western'] :is(.btn, .person-chip) { border-radius: 0; }
+
+/* ---------- Numerology: graph paper and numbered steps ---------- */
+.art-theme:is(.art-section, .cal-theme)[data-art='numerology'] {
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  counter-reset: num-step;
+  background:
+    linear-gradient(color-mix(in srgb, var(--accent) 7%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 7%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
+    var(--bg);
+}
+.art-theme:is(.art-section, .cal-theme)[data-art='numerology']::before { display: none; }
+.art-theme[data-art='numerology'] :is(h2, h3, h4) { font-family: var(--heading-font); font-weight: 600; }
+.art-theme[data-art='numerology'] h3 { counter-increment: num-step; }
+.art-theme[data-art='numerology'] h3::before {
+  content: counter(num-step);
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.8rem;
+  vertical-align: 0.1rem;
+}
+.art-theme[data-art='numerology'] .card { border-radius: 14px; box-shadow: 0 4px 14px -10px rgb(20 50 80 / 0.5); }
+.art-theme[data-art='numerology'] :is(.btn, .person-chip) { border-radius: 10px; }

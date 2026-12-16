@@ -1,5 +1,5 @@
 import type { GroupInfo } from './groups'
-import { groupThemeStyle, themeStyle } from './themes'
+import { GROUP_THEME, groupThemeStyle, themeStyle } from './themes'
 import type { NoteKind, Together } from './together'
 
 const TAG: Record<NoteKind, string> = { agree: 'Agree', differ: 'Differ', note: 'Note' }
@@ -7,7 +7,7 @@ const TAG: Record<NoteKind, string> = { agree: 'Agree', differ: 'Differ', note: 
 export default function TogetherCard({ group, together, onJump }: { group: GroupInfo; together: Together; onJump: (id: string) => void }) {
   const single = together.arts.length === 1
   return (
-    <section className="card together art-theme" id={`together-${group.id}`} style={groupThemeStyle(group.id)}>
+    <section className="card together art-theme" id={`together-${group.id}`} style={groupThemeStyle(group.id)} data-art={GROUP_THEME[group.id]}>
       <h2>{single ? 'At a glance' : 'Read together'}</h2>
       <p className="muted small">
         {single

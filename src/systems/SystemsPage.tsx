@@ -1,7 +1,7 @@
 import { FAMILIES, groupInfo, type GroupId } from './groups'
 import { tr } from '../i18n/lang'
 import { SYSTEMS, type SystemId } from './systems'
-import { groupThemeStyle, themeStyle } from './themes'
+import { GROUP_THEME, groupThemeStyle, themeStyle } from './themes'
 import '../people/people.css'
 import './themes.css'
 
@@ -22,7 +22,7 @@ export default function SystemsPage({ onPick, onPickGroup }: { onPick: (id: Syst
           </h2>
       {f.groups.map(groupInfo).map((g) => (
         <div key={g.id} className="systems-group">
-          <header className="card group-head art-theme" style={groupThemeStyle(g.id)}>
+          <header className="card group-head art-theme" style={groupThemeStyle(g.id)} data-art={GROUP_THEME[g.id]}>
             <h2>
               {g.name} {g.native !== g.name && <span className="native">{g.native}</span>}
             </h2>
@@ -33,7 +33,7 @@ export default function SystemsPage({ onPick, onPickGroup }: { onPick: (id: Syst
           </header>
           <div className="systems-grid">
             {g.arts.map((id) => SYSTEMS.find((s) => s.id === id)!).map((s) => (
-              <article key={s.id} className={`card system-card art-theme${s.ready ? '' : ' soon'}`} style={themeStyle(s.id)}>
+              <article key={s.id} className={`card system-card art-theme${s.ready ? '' : ' soon'}`} style={themeStyle(s.id)} data-art={s.id}>
                 <h3>{s.name}</h3>
                 <div className="native">{s.native}</div>
                 <h4>Origin</h4>
