@@ -9,8 +9,7 @@ import type { Verdict } from '../shared/flow'
 import type { Element, Stem } from '../core/ganzhi'
 import type { MansionStar, Palace, Star } from './flyingstars/flyingstars'
 import { KUA_TEXT, MANSION_TEXT, PALACE_EN } from './flyingstars/texts'
-import { PALACE_JA } from './ninestar/ninestar'
-import { starName } from './ninestar/reading'
+import { NINESTAR_TOGETHER_EN, type NineStarTogetherWords } from '../arts/ninestar/togetherWords'
 import { NUMEROLOGY_TOGETHER_EN, type NumerologyTogetherWords } from '../arts/numerology/togetherWords'
 import { elKo } from './saju/korean'
 import { VERDICT_KO } from './saju/texts'
@@ -73,15 +72,7 @@ export interface TogetherWords {
     home: string
     noHome: string
   }
-  ninestar: {
-    main: string
-    month: string
-    star: (s: Star) => string
-    tilt: string
-    tiltValue: (p: Palace | null) => string
-    dirs: (year: number) => string
-    dirsValue: (ps: Palace[]) => string
-  }
+  ninestar: NineStarTogetherWords
   saju: {
     day: string
     strength: string
@@ -179,15 +170,7 @@ export const EN: TogetherWords = {
     home: 'Home',
     noHome: 'No home added yet. Add one in the Feng shui section for its Flying Star chart.',
   },
-  ninestar: {
-    main: '本命星 Main star',
-    month: '月命星 Month star',
-    star: (s) => starName(s),
-    tilt: '傾斜 Tilt palace',
-    tiltValue: (p) => (p ? `${PALACE_JA[p]} (${PALACE_EN[p]})` : 'none (both stars are 五黄)'),
-    dirs: (y) => `Good directions for moves and travel in ${y}`,
-    dirsValue: (ps) => (ps.length ? list(ps.map((p) => PALACE_EN[p])) : 'none this year; stay close to home for big moves'),
-  },
+  ninestar: NINESTAR_TOGETHER_EN,
   saju: {
     day: '일주 Day pillar',
     strength: '신강/신약 Strength',

@@ -1,7 +1,7 @@
 // Lucky colours and numbers, art by art. Only arts with their own tradition
 // of lucky colours or numbers appear: Thai (ทักษา), Chinese (the five
 // elements), Hindu (the planets, now in src/arts/vedic/lucky.ts), Western (the ruling planet, now in src/arts/western/lucky.ts), Japanese
-// (Nine Star Ki) and numerology. Each art gives colours and numbers for the
+// (Nine Star Ki, now in src/arts/ninestar/lucky.ts) and numerology. Each art gives colours and numbers for the
 // occasions its own tradition knows; nothing is invented to fill a gap.
 import type { Tr } from '../i18n/lang'
 import type { Element } from '../core/ganzhi'
@@ -55,7 +55,7 @@ export const ELEMENT_NUMBERS: Record<Element, number[]> = { Water: [1, 6], Fire:
 const ELEMENT_NAME: Record<Element, Tr> = {
   Wood: { en: 'Wood', th: 'ไม้' }, Fire: { en: 'Fire', th: 'ไฟ' }, Earth: { en: 'Earth', th: 'ดิน' }, Metal: { en: 'Metal', th: 'ทอง' }, Water: { en: 'Water', th: 'น้ำ' },
 }
-const generatedBy = (e: Element) => (Object.keys(GENERATES) as Element[]).find((k) => GENERATES[k] === e)!
+export const generatedBy = (e: Element) => (Object.keys(GENERATES) as Element[]).find((k) => GENERATES[k] === e)!
 const controlledBy = (e: Element) => (Object.keys(CONTROLS) as Element[]).find((k) => CONTROLS[k] === e)!
 
 const elRow = (occasion: Tr, el: Element, why: Tr, avoid = false): LuckRow => ({ occasion, colours: ELEMENT_COLOURS[el], numbers: ELEMENT_NUMBERS[el], why, avoid })
@@ -137,35 +137,6 @@ export function chineseDayLuck(dayStemElement: Element, dayGanZhi: string, stren
     rows: [
       elRow({ en: 'Wear today', th: 'ควรใส่วันนี้' }, good ? dayStemElement : best, good ? { en: 'goes with the day and with you', th: 'เข้ากับวันและเข้ากับคุณ' } : { en: 'your most helpful element', th: 'ธาตุที่เป็นคุณที่สุดของคุณ' }),
       ...(bad ? [elRow({ en: 'Go easy on today', th: 'วันนี้ไม่ควรใช้มาก' }, dayStemElement, { en: 'the day’s element, already strong today', th: 'ธาตุของวัน ซึ่งแรงอยู่แล้ววันนี้' }, true)] : []),
-    ],
-  }
-}
-
-// ---------- Japanese: Nine Star Ki ----------
-
-const NS_COLOUR: Record<number, Swatch> = {
-  1: sw('#f4f1ea', 'white', 'ขาว'), 2: sw('#1d1d22', 'black', 'ดำ'), 3: sw('#2c7a7b', 'jade blue', 'ฟ้าอมเขียว'), 4: sw('#2f8a4f', 'green', 'เขียว'),
-  5: sw('#d9b13b', 'yellow', 'เหลือง'), 6: sw('#f4f1ea', 'white', 'ขาว'), 7: sw('#c8312b', 'red', 'แดง'), 8: sw('#f4f1ea', 'white', 'ขาว'), 9: sw('#6b3fa0', 'purple', 'ม่วง'),
-}
-const NS_ELEMENT: Record<number, Element> = { 1: 'Water', 2: 'Earth', 3: 'Wood', 4: 'Wood', 5: 'Earth', 6: 'Metal', 7: 'Metal', 8: 'Earth', 9: 'Fire' }
-
-/** The main star’s own colour and number, and the colours of the stars that feed it. */
-export function nineStarLuck(honmei: number, starName: string | Tr): ArtLuck {
-  const name: Tr = typeof starName === 'string' ? { en: starName, th: starName } : starName
-  const feeder = generatedBy(NS_ELEMENT[honmei])
-  const feeders = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((s) => NS_ELEMENT[s] === feeder)
-  return {
-    art: 'ninestar',
-    title: { en: 'Nine Star Ki 九星', th: 'เก้าดาว 九星' },
-    basis: { en: `Your main star is ${name.en}. Its name carries its colour and its number.`, th: `ดาวประจำปีเกิดของคุณคือ ${name.th ?? name.en} ชื่อดาวบอกทั้งสีและเลขของดาว` },
-    rows: [
-      { occasion: { en: 'Every day, your own star', th: 'ทุกวัน ดาวของคุณเอง' }, colours: [NS_COLOUR[honmei]], numbers: [honmei], why: { en: 'the colour in your star’s name', th: 'สีในชื่อดาวของคุณ' } },
-      {
-        occasion: { en: 'Support and recovery', th: 'มีคนหนุน ฟื้นตัว' },
-        colours: [...new Map(feeders.map((s) => [NS_COLOUR[s].hex, NS_COLOUR[s]])).values()],
-        numbers: feeders,
-        why: { en: 'stars whose element feeds yours (相生)', th: 'ดาวที่ธาตุหนุนธาตุของคุณ (相生)' },
-      },
     ],
   }
 }

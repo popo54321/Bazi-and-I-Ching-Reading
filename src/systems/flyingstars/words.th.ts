@@ -1,15 +1,14 @@
 // Thai words for the Flying Stars reading. Same shape as EN in words.ts.
 // Chinese terms stay in Chinese in the detailed reading; plain mode has none.
-// Directions come from the Nine Star Ki word set, so both arts name them alike.
+// Directions come from core/luoshu, as in Nine Star Ki, so both arts name them alike.
 import { thaiList } from '../../i18n/thai'
-import type { Element } from '../ninestar/ninestar'
-import { TH as NS } from '../ninestar/words.th'
+import { PALACE_TH, type Element } from '../../core/luoshu'
 import type { FormationId, MansionStar, Mountain, Palace, Star, Timeliness } from './flyingstars'
 import { PALACE_ZH, type FlyingStarText } from './texts'
 import type { FlyingStarsWords, GoodFor, Group } from './words'
 
 const list = thaiList
-const P = NS.palace
+const P = PALACE_TH
 const uniq = <T,>(xs: T[]) => [...new Set(xs)]
 /** A bearing to one decimal place, "182.5°". */
 const deg = (n: number) => `${Math.round(n * 10) / 10}°`

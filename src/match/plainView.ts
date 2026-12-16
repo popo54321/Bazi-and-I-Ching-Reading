@@ -8,10 +8,10 @@ import type { Element, TenGod } from '../core/ganzhi'
 import { TEN_GOD_EN } from '../core/ganzhi'
 import type { MansionStar } from '../systems/flyingstars/flyingstars'
 import { MANSION_TEXT } from '../systems/flyingstars/texts'
-import type { Relation } from '../systems/ninestar/ninestar'
 import { NUMEROLOGY_MATCH_PLAIN_EN, type NumerologyMatchPlainWords } from '../arts/numerology/matchWords'
 import { THAI_MATCH_PLAIN_EN, type ThaiMatchPlainWords } from '../arts/thai/matchWords'
 import { VEDIC_MATCH_PLAIN_EN, type VedicMatchPlainWords } from '../arts/vedic/matchWords'
+import { NINESTAR_MATCH_PLAIN_EN, type NineStarMatchPlainWords } from '../arts/ninestar/matchWords'
 import { elKo } from '../systems/saju/korean'
 import type { Aspect } from '../arts/western/western'
 import type { PalaceName } from '../systems/ziwei/ziwei'
@@ -23,7 +23,7 @@ import type { ArtId } from '../arts/types'
 type Hua = '祿' | '權' | '科' | '忌'
 export type SajuNeed = '용신' | '희신' | '기신' | '구신'
 
-export interface MatchPlainWords extends NumerologyMatchPlainWords, ThaiMatchPlainWords, VedicMatchPlainWords {
+export interface MatchPlainWords extends NumerologyMatchPlainWords, ThaiMatchPlainWords, VedicMatchPlainWords, NineStarMatchPlainWords {
   // The page
   looksAt: (method: string) => string
   details: (art: string) => string
@@ -55,12 +55,6 @@ export interface MatchPlainWords extends NumerologyMatchPlainWords, ThaiMatchPla
   innerStem: string
   innerStemTerm: (x: string, y: string) => string
   innerBranchTerm: (x: string, y: string, love: boolean, group: string) => string
-
-  // Nine Star Ki
-  starWhere: { main: string; month: string }
-  rel: Record<Relation, (a: string, b: string) => string>
-  starLine: (where: string, rel: string) => string
-  starTerm: (main: boolean, x: string, y: string, r: Relation) => string
 
   // Zi Wei
   area: Record<PalaceName, string>
@@ -156,17 +150,6 @@ const EN: MatchPlainWords = {
   innerStemTerm: (x, y) => `속궁합 (inner match): day stems ${x} + ${y}, 천간합 (天干合)`,
   innerBranchTerm: (x, y, love, g) => `속궁합 (inner match): day branches ${x} + ${y}, ${g}${love ? ', 배우자궁' : ''}`,
 
-  starWhere: { main: 'In how you meet the world', month: 'In your inner natures' },
-  rel: {
-    same: () => 'you are alike: easy and familiar, with the same blind spots',
-    'supports-you': (a, b) => `${b} feeds and supports ${a}`,
-    'you-support': (a, b) => `${a} feeds and supports ${b}`,
-    'you-control': (a, b) => `${a} can dominate ${b} without meaning to`,
-    'controls-you': (a, b) => `${b} can dominate ${a}, so ${a} may feel pressed`,
-  },
-  starLine: (where, rel) => `${where}, ${rel}.`,
-  starTerm: (main, x, y, r) => `${main ? '本命星 main stars' : '月命星 month stars'}: ${x} + ${y}, ${r === 'same' ? '比和' : r === 'supports-you' || r === 'you-support' ? '相生' : '相剋'}`,
-
   area: {
     命宮: 'life as a whole',
     兄弟: 'siblings and peers',
@@ -203,6 +186,8 @@ const EN: MatchPlainWords = {
   ...THAI_MATCH_PLAIN_EN,
 
   ...VEDIC_MATCH_PLAIN_EN,
+
+  ...NINESTAR_MATCH_PLAIN_EN,
   noTimes: 'Without both birth times the Moon can be a few degrees out, and how you come across (the rising sign) is left out.',
 
   point: {

@@ -1,4 +1,4 @@
-import { STARS, type Board, type Palace, type Star } from '../ninestar/ninestar'
+import { STARS, type Board, type Palace, type Star } from '../../core/luoshu'
 import { MOUNTAINS, ROWS, mountainLabel, norm, type NatalChart } from './flyingstars'
 import type { Sector } from './home'
 import { pick, tr, useLang } from '../../i18n/lang'

@@ -1,4 +1,4 @@
-import type { Element, Palace, Star } from '../ninestar/ninestar'
+import type { Element, Palace, Star } from '../../core/luoshu'
 import type { FormationId, MansionStar, Timeliness } from './flyingstars'
 
 export const PALACE_EN: Record<Palace, string> = { C: 'centre', NW: 'north-west', W: 'west', NE: 'north-east', S: 'south', N: 'north', SW: 'south-west', E: 'east', SE: 'south-east' }

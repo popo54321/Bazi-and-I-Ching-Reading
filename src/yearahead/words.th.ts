@@ -8,7 +8,7 @@ import type { Aspect } from '../arts/western/western'
 import { thaiList } from '../i18n/thai'
 import { TH as BAZI_TH } from '../reading/baziWords.th'
 import { PLAIN_LUCK, type PlainFacts } from '../chart/plainLuck'
-import { TH as NINESTAR_TH } from '../systems/ninestar/words.th'
+import { NINESTAR_YA_TH } from '../arts/ninestar/yearAheadWords.th'
 import { PALACE_TH } from '../systems/ziwei/texts.th'
 import { NUMEROLOGY_YA_TH } from '../arts/numerology/yearAheadWords.th'
 import { THAI_YA_TH } from '../arts/thai/yearAheadWords.th'
@@ -104,14 +104,7 @@ export const TH: YaWords = {
     retroText: (until) => `ไปจนถึง ${date(until)} เรื่องคลาดเคลื่อนและล่าช้าเกิดง่ายกว่าปกติ เหมาะกับการทบทวนและเก็บงานให้จบ`,
     retroTerm: 'ดาวพุธพักร์ (ดูเหมือนเดินถอยหลัง)',
   },
-  ninestar: {
-    monthTitle: (p) => NINESTAR_TH.periodPlain[p].short,
-    monthText: (p) => NINESTAR_TH.periodPlain[p].text,
-    monthTerm: (p) => `ดาวของคุณอยู่ช่อง${NINESTAR_TH.palace[p]}ในผังของเดือน`,
-    yearTitle: (p) => `ทั้งปีเป็น${NINESTAR_TH.periodPlain[p].short}`,
-    yearText: (p) => NINESTAR_TH.periodPlain[p].text,
-    yearTerm: (p) => `ปีใหม่ของเก้าดาวเริ่มที่ 立春 ดาวของคุณย้ายไปช่อง${NINESTAR_TH.palace[p]}`,
-  },
+  ninestar: NINESTAR_YA_TH,
   ziwei: {
     monthTitle: (name) => `เดือนนี้${PALACE_TH[name].period}`,
     monthText: (good, caution) => `${good ? `มีวันดี ${good} วัน` : 'ไม่มีวันดี'} ${caution ? `และมีวันที่ต้องระวัง ${caution} วัน` : 'และไม่มีวันที่ต้องระวัง'}`,

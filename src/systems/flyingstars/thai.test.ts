@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { plainProblems } from '../../reading/plainCheck'
-import type { Star } from '../ninestar/ninestar'
+import type { Star } from '../../core/luoshu'
 import { fsMonth } from './calendarDays'
 import { kuaProfile } from './flyingstars'
 import type { Home } from './home'

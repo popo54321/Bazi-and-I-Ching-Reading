@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import type { ChartResult } from '../../chart/engine/chart'
 import ReadingView from '../../reading/ReadingView'
-import CopyText from '../CopyText'
+import CopyText from '../../systems/CopyText'
 import Board from './Board'
 import { CYCLE_JA, PALACE_JA, STARS, type DirectionInfo, type NineStarChart, monthPeriod, nextCycleYear, nineStarChart, nineYearCycle, solarYearMonth, yearPeriod } from './ninestar'
 import { nineStarReading, nineStarText } from './reading'

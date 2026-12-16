@@ -4,6 +4,7 @@ import type { Palace, Relation, Star } from './ninestar'
 import type { StarText } from './texts'
 import type { NineStarWords } from './words'
 import { thaiList } from '../../i18n/thai'
+import { PALACE_TH } from '../../core/luoshu'
 
 const list = thaiList
 
@@ -16,9 +17,8 @@ const MONTH_TH_SHORT: Record<string, string> = {
   Jul: 'ก.ค.', Aug: 'ส.ค.', Sep: 'ก.ย.', Oct: 'ต.ค.', Nov: 'พ.ย.', Dec: 'ธ.ค.',
 }
 
-const PALACE: Record<Palace, string> = {
-  C: 'ตรงกลาง', NW: 'ตะวันตกเฉียงเหนือ', W: 'ตะวันตก', NE: 'ตะวันออกเฉียงเหนือ', S: 'ใต้', N: 'เหนือ', SW: 'ตะวันตกเฉียงใต้', E: 'ตะวันออก', SE: 'ตะวันออกเฉียงใต้',
-}
+/** The squares' Thai names, shared with Flying Stars (core/luoshu). */
+const PALACE: Record<Palace, string> = PALACE_TH
 
 const STAR_TEXT: Record<Star, StarText> = {
   1: {

@@ -12,7 +12,7 @@ import { BAD_MANSIONS, BRANCH_ANIMAL, BRANCHES, GOOD_MANSIONS, kuaProfile, month
 import { homeChart } from '../../../systems/flyingstars/home'
 import { flyingStarsReading, flyingStarsText } from '../../../systems/flyingstars/reading'
 import { MANSION_TEXT, OFFICER_TEXT, PALACE_EN, STAR_FS } from '../../../systems/flyingstars/texts'
-import { solarYearMonth } from '../../../systems/ninestar/ninestar'
+import { solarYearMonth } from '../../../core/luoshu'
 import { SCHOOL_NOTE, ziweiReading, ziweiText } from '../../../systems/ziwei/reading'
 import { HUA_TEXT, PALACE_TEXT } from '../../../systems/ziwei/texts'
 import { flowMonth, lunarOf, periodFor, ziweiChart, type FlowDay, type ZiweiChart } from '../../../systems/ziwei/ziwei'
