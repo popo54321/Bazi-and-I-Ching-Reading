@@ -3,6 +3,7 @@
 import type { ArtDay, TimeSlot, YMD } from './gooddays/types'
 import { combinedSlots } from '../today/today'
 import { download } from '../core/text'
+import { WAKING, addDays, pad2 } from '../core/time'
 
 export interface IcsEvent {
   /** Stable id, so opening the same file twice updates the event instead of adding a copy. */
@@ -16,14 +17,7 @@ export interface IcsEvent {
   description?: string
 }
 
-const pad = (n: number, w = 2) => String(n).padStart(w, '0')
-const ymd = (d: YMD) => `${d.year}${pad(d.month)}${pad(d.day)}`
-
-/** The day after a date. */
-function nextDay(d: YMD): YMD {
-  const t = new Date(Date.UTC(d.year, d.month - 1, d.day + 1))
-  return { year: t.getUTCFullYear(), month: t.getUTCMonth() + 1, day: t.getUTCDate() }
-}
+const ymd = (d: YMD) => `${d.year}${pad2(d.month)}${pad2(d.day)}`
 
 /** The zone's offset from UTC in minutes at a moment. */
 function offsetAt(timeZone: string, t: number): number {
@@ -42,7 +36,7 @@ export function zonedTime(d: YMD, minute: number, timeZone: string): number {
 
 const utcStamp = (t: number) => {
   const d = new Date(t)
-  return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`
+  return `${d.getUTCFullYear()}${pad2(d.getUTCMonth() + 1)}${pad2(d.getUTCDate())}T${pad2(d.getUTCHours())}${pad2(d.getUTCMinutes())}00Z`
 }
 
 /** Text escaped for an iCalendar value. */
@@ -74,7 +68,7 @@ export function toIcs(events: IcsEvent[], name: string, now: Date = new Date()):
   for (const e of events) {
     lines.push('BEGIN:VEVENT', `UID:${e.uid}`, `DTSTAMP:${utcStamp(now.getTime())}`)
     if (e.from === undefined || e.to === undefined) {
-      lines.push(`DTSTART;VALUE=DATE:${ymd(e.date)}`, `DTEND;VALUE=DATE:${ymd(nextDay(e.date))}`, 'TRANSP:TRANSPARENT')
+      lines.push(`DTSTART;VALUE=DATE:${ymd(e.date)}`, `DTEND;VALUE=DATE:${ymd(addDays(e.date, 1))}`, 'TRANSP:TRANSPARENT')
     } else {
       lines.push(`DTSTART:${utcStamp(zonedTime(e.date, e.from, e.timeZone))}`, `DTEND:${utcStamp(zonedTime(e.date, e.to, e.timeZone))}`)
     }
@@ -91,14 +85,11 @@ export function downloadIcs(fileName: string, text: string): void {
   download(fileName, text, 'text/calendar;charset=utf-8')
 }
 
-const WAKE_FROM = 7 * 60
-const WAKE_TO = 21 * 60
-
 /** Good stretches cut to waking hours when asked, dropping any left shorter than 15 minutes. */
 export function goodStretches(slots: TimeSlot[], waking: boolean): TimeSlot[] {
   return slots
     .filter((s) => s.rating === 'good')
-    .map((s) => (waking ? { ...s, from: Math.max(s.from, WAKE_FROM), to: Math.min(s.to, WAKE_TO) } : s))
+    .map((s) => (waking ? { ...s, from: Math.max(s.from, WAKING.from), to: Math.min(s.to, WAKING.to) } : s))
     .filter((s) => s.to - s.from >= 15)
 }
 
@@ -108,4 +99,5 @@ export function bestStretch(arts: ArtDay[], waking: boolean): TimeSlot | undefin
   return goodStretches(slots, waking).sort((a, b) => b.to - b.from - (a.to - a.from) || a.from - b.from)[0]
 }
 
-export const hhmm = (m: number) => `${pad(Math.floor(m / 60) % 24)}:${pad(m % 60)}`
+/** "HH:MM" from minutes after midnight, with the hour wrapped at 24. */
+export const hhmmWrap = (m: number) => `${pad2(Math.floor(m / 60) % 24)}:${pad2(m % 60)}`

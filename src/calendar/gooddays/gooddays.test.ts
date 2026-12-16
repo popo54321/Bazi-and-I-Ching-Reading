@@ -5,7 +5,8 @@ import { PURPOSES } from '../goodDays'
 import { gdPerson, type GdPerson } from './person'
 import { artDay, combine, findDays, rankDays } from './finder'
 import { BANGKOK } from '../../systems/vedic/panchang'
-import { ART_ORDER, pad2, type ArtDay, type ArtId, type Place } from './types'
+import { pad2 } from '../../core/time'
+import { ART_ORDER, type ArtDay, type ArtId, type Place } from './types'
 import { isRetrograde, vocPeriods } from './western'
 
 const birth = (year: number, month: number, day: number, hour: number, minute: number, gender: 'male' | 'female') =>

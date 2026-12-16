@@ -7,6 +7,7 @@ import { dayPlanetOf, taksaFeel, yamAttakan, THAI_CLOCK_SHIFT } from '../../syst
 import { Tally, hm, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from './types'
 import { forPurpose, ruleId } from '../purposes'
 import { gdWords, type GoodDaysWords } from './words'
+import { WAKING } from '../../core/time'
 
 type Place = S.TaksaPlace
 type Reuk = S.ReukGroup
@@ -139,7 +140,7 @@ export function thaiDay(ctx: DayCtx): ArtDay {
     const from = toMin(y.from)
     const to = from + 90
     if (y.night && from < 18 * 60) continue // night watches 5–8 fall after midnight, on the next civil day
-    if (ctx.daytimeOnly && (from < 7 * 60 || to > 21 * 60)) continue
+    if (ctx.daytimeOnly && (from < WAKING.from || to > WAKING.to)) continue
     const ws = watchScore(ctx, fit, y.planet as DayPlanet, reukAt(spans, from + 45), w)
     if (ws.kalakini) continue
     if (ws.s > bestScore) {

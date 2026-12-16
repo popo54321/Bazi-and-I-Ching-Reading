@@ -7,12 +7,12 @@ import { thaiList } from '../../i18n/thai'
 import type { Body, DayPlanet, YMD } from './thai'
 import { DAY_PLANET_BODY, DAY_PLANET_TH, S, THAI_DIGIT } from './thai'
 import type { ThaiWords, WeekdayWords } from './words'
+import { hhmm } from '../../core/time'
 
 const list = thaiList
 const MONTH_SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']
 /** A date in the Thai way, with the year in พ.ศ.: "15 เม.ย. 2537". */
 const date = (d: YMD) => `${d.day} ${MONTH_SHORT[d.month - 1]} ${d.year + 543}`
-const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`
 
 const body = (b: Body) => `ดาว${S.BODY_TH[b]}`
 const bodyName = (b: Body) => `ดาว${S.BODY_TH[b]} (${THAI_DIGIT[S.BODY_NUMBER[b]]})`

@@ -10,6 +10,7 @@ import { sunDay } from './sun'
 import { Tally, type ArtDay, type DayCtx, type Place, type SlotRating, type TimeSlot } from './types'
 import { forPurpose, ruleId } from '../purposes'
 import { gdWords, type ChogNote, type GoodDaysWords, type NakClass, type VedicBar } from './words'
+import { WAKING, addDays } from '../../core/time'
 
 const cache = new Map<string, PanchangDay[]>()
 export function panchangDay(d: { year: number; month: number; day: number }, place: Place): PanchangDay {
@@ -126,8 +127,8 @@ export function vedicDay(ctx: DayCtx): ArtDay {
   // Karana: Vishti (Bhadra).
   const ks = spans(d.karanas, d.sunrise, d.nextSunrise)
   const localMid = sunDay(ctx.date, ctx.place).midnight
-  const from = ctx.daytimeOnly ? Math.max(d.sunrise, localMid + 7 * H) : d.sunrise
-  const to = ctx.daytimeOnly ? localMid + 21 * H : d.sunset
+  const from = ctx.daytimeOnly ? Math.max(d.sunrise, localMid + WAKING.from * 60_000) : d.sunrise
+  const to = ctx.daytimeOnly ? localMid + WAKING.to * 60_000 : d.sunset
   const vishti = ks.filter((k) => isVishti(k.index) && k.to > from && k.from < to)
   for (const v of vishti) {
     const a = Math.max(v.from, from)
@@ -213,11 +214,6 @@ export function vedicDay(ctx: DayCtx): ArtDay {
   }
   t.reasons.unshift(w.panchang({ sunrise: fmtTime(d.sunrise, tz), tithi: tn, nak, yoga, karana: d.karanas[0].index }))
   return t.done('vedic', [6, 3, -1.5], { best, slots, slotsNote: w.slotsNote })
-}
-
-const addDays = (d: { year: number; month: number; day: number }, n: number) => {
-  const t = new Date(Date.UTC(d.year, d.month - 1, d.day + n))
-  return { year: t.getUTCFullYear(), month: t.getUTCMonth() + 1, day: t.getUTCDate() }
 }
 
 /** The seven choghadiya in their running order, each with its planet and plain meaning. */

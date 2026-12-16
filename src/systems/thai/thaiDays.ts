@@ -1,4 +1,5 @@
 import { S, type DayPlanet, type YMD } from './thai'
+import { daysInMonth } from '../../core/time'
 
 /** Minutes between the Thai astrological clock (UTC+06:42) and Thai time (UTC+07:00). */
 export const THAI_CLOCK_SHIFT = 18
@@ -22,7 +23,7 @@ export interface ThaiDay {
 
 export function thaiMonth(year: number, month: number): ThaiDay[] {
   const out: ThaiDay[] = []
-  const n = new Date(Date.UTC(year, month, 0)).getUTCDate()
+  const n = daysInMonth(year, month)
   for (let day = 1; day <= n; day++) {
     const date = { year, month, day }
     out.push({

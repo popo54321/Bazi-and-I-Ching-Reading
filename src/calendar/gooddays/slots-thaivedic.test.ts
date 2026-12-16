@@ -6,7 +6,8 @@ import { PURPOSES } from '../goodDays'
 import { BANGKOK } from '../../systems/vedic/panchang'
 import { gdPerson, type GdPerson } from './person'
 import { artDay, findDays } from './finder'
-import { pad2, type ArtDay, type ArtId, type Place, type TimeSlot } from './types'
+import { pad2 } from '../../core/time'
+import { type ArtDay, type ArtId, type Place, type TimeSlot } from './types'
 
 const birth = (year: number, month: number, day: number, hour: number, minute: number, gender: 'male' | 'female') =>
   computeChart({ date: { year, month, day }, time: { hour, minute }, timeZone: 'Asia/Bangkok', longitude: 100.5, latitude: 13.75, gender, useTrueSolarTime: false, ziHourRule: 'next-day' })

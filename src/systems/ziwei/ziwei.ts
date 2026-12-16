@@ -5,6 +5,7 @@ import type { ChartResult } from '../../chart/engine/chart'
 import { naYinOf } from '../../chart/engine/chart'
 import { chartForArt } from '../../chart/engine/artTime'
 import { BRANCHES, STEMS, type Branch, type Stem } from '../../shared/ganzhi'
+import { daysInMonth, pad2 } from '../../core/time'
 
 export type MainStar = '紫微' | '天機' | '太陽' | '武曲' | '天同' | '廉貞' | '天府' | '太陰' | '貪狼' | '巨門' | '天相' | '天梁' | '七殺' | '破軍'
 export const MAIN_STARS: MainStar[] = ['紫微', '天機', '太陽', '武曲', '天同', '廉貞', '天府', '太陰', '貪狼', '巨門', '天相', '天梁', '七殺', '破軍']
@@ -351,7 +352,6 @@ export function buildZiwei(input: ZiweiInput): ZiweiChart {
 // ---------------------------------------------------------------- from the app's chart
 
 const HOUR_BRANCH = (hour: number): Branch => BRANCHES[Math.floor((hour + 1) / 2) % 12]
-const pad = (n: number) => String(n).padStart(2, '0')
 
 export interface LunarDate {
   year: number
@@ -401,11 +401,11 @@ export function ziweiChart(bazi: ChartResult): ZiweiChart | null {
   })
   const t = bazi.input.time
   c.birth = {
-    solar: `${chart.input.date.year}-${pad(chart.input.date.month)}-${pad(chart.input.date.day)}`,
-    clock: `${pad(t.hour)}:${pad(t.minute)}${chart.solarCorrectionMinutes ? ` (sun time ${pad(u.hour)}:${pad(u.minute)})` : ''}`,
+    solar: `${chart.input.date.year}-${pad2(chart.input.date.month)}-${pad2(chart.input.date.day)}`,
+    clock: `${pad2(t.hour)}:${pad2(t.minute)}${chart.solarCorrectionMinutes ? ` (sun time ${pad2(u.hour)}:${pad2(u.minute)})` : ''}`,
     lunarText: lunarText(l),
-    time: `${pad(t.hour)}:${pad(t.minute)}`,
-    sunTime: chart.solarCorrectionMinutes ? `${pad(u.hour)}:${pad(u.minute)}` : undefined,
+    time: `${pad2(t.hour)}:${pad2(t.minute)}`,
+    sunTime: chart.solarCorrectionMinutes ? `${pad2(u.hour)}:${pad2(u.minute)}` : undefined,
   }
   if (u.hour === 23) {
     const n: ZiweiNote = { kind: 'zi', nextDay: chart.input.ziHourRule === 'next-day' }
@@ -585,7 +585,7 @@ export function flowDay(c: ZiweiChart, y: number, m: number, d: number): FlowDay
 }
 
 export function flowMonth(c: ZiweiChart, year: number, month: number): FlowDay[] {
-  const n = new Date(Date.UTC(year, month, 0)).getUTCDate()
+  const n = daysInMonth(year, month)
   return Array.from({ length: n }, (_, i) => flowDay(c, year, month, i + 1))
 }
 

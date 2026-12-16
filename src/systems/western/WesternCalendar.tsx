@@ -12,7 +12,8 @@ import '../../calendar/calendar.css'
 import './western.css'
 
 const KEY = 'bazi.westernCalendar'
-const BANGKOK = { latitude: 13.7563, longitude: 100.5018 }
+/** Bangkok as this calendar has always placed it, a little finer than core's BANGKOK, so its planetary hours stay where they were. */
+const WESTERN_BANGKOK = { latitude: 13.7563, longitude: 100.5018 }
 const hm = (d: Date) => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
 const dm = (d: Date, w: WesternWords) => `${d.getDate()} ${w === WESTERN_WORDS.en ? w.months[d.getMonth()].slice(0, 3) : w.months[d.getMonth()]}`
 
@@ -139,7 +140,7 @@ export default function WesternCalendar() {
 
 function WesternDayDetail({ d, me, w }: { d: WDay; me: ReturnType<typeof useMe>; w: WesternWords }) {
   const noon = new Date(d.date.getFullYear(), d.date.getMonth(), d.date.getDate(), 12)
-  const place = me?.place ?? BANGKOK
+  const place = me?.place ?? WESTERN_BANGKOK
   const hours = planetaryHours(d.date, place.latitude, place.longitude)
   const trs = me ? transits(me.natal, noon) : []
   const en = w === WESTERN_WORDS.en

@@ -10,7 +10,8 @@ import { artDay, findDays } from './finder'
 import { gdPerson, type GdPerson } from './person'
 import { hourGod, lmtShift } from './korean'
 import { hourStar } from './flyingstars'
-import { pad2, type ArtDay, type ArtId, type Place } from './types'
+import { pad2 } from '../../core/time'
+import { type ArtDay, type ArtId, type Place } from './types'
 
 const chart = (time: { hour: number; minute: number } | null) =>
   computeChart({ date: { year: 1994, month: 4, day: 15 }, time, timeZone: 'Asia/Bangkok', longitude: 100.5, latitude: 13.75, gender: 'male', useTrueSolarTime: false, ziHourRule: 'next-day' })

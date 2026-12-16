@@ -6,6 +6,7 @@ import type { Lang } from '../../i18n/lang'
 import { BODY_EN, DAY_PLANET_BODY, DAY_PLANET_EN, DAY_PLANET_TH, S, SIGN_EN, THAI_DIGIT, lunarEn, type Body, type DayPlanet, type ThaiChart, type ThaiPlanet, type YMD } from './thai'
 import { PLAIN_AREA, PLAIN_BODY, PLAIN_DAY, PLAIN_HOUSE, PLAIN_MAHA, PLAIN_REUK, fromSemi } from './plainTexts'
 import { andList } from '../../core/text'
+import { hhmm } from '../../core/time'
 import { ASPECT_TEXT, DIGNITY_TEXT, DIRECTION_EN, HOUSE_TEXT, KALA_TEXT, LETTERS, MAHA_TEXT, PAIR_TEXT, PLANET_TEXT, REUK_TEXT, SIGN_TEXT, TAKSA_TEXT, WEEKDAY_TEXT } from './texts'
 import { TH } from './words.th'
 
@@ -235,7 +236,6 @@ const ordinal = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 
 const list = andList
 const semi = (xs: string[]) => xs.join('; ')
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
-const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`
 const bodyName = (b: Body) => `${BODY_EN[b]} (${THAI_DIGIT[S.BODY_NUMBER[b]]} ${S.BODY_TH[b]})`
 const dayPlanetName = (p: DayPlanet) => `${DAY_PLANET_EN[p]} (${THAI_DIGIT[p]} ${DAY_PLANET_TH[p]})`
 const houseName = (h: number) => `${ordinal(h)} house, ${HOUSE_TEXT[h - 1].en} (${S.HOUSE_TH[h - 1]})`

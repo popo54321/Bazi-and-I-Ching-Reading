@@ -3,6 +3,7 @@
 // so the two can land in either order.
 import type { Branch, Stem } from '../../shared/ganzhi'
 import type { ChartResult } from './chart'
+import { pad2 } from '../../core/time'
 
 export interface ExportPillar {
   stem: Stem
@@ -26,7 +27,6 @@ export interface ExportChart {
   notes?: string[]
 }
 
-const pad = (n: number) => String(n).padStart(2, '0')
 
 export function toExportChart(r: ChartResult, extra: { name?: string; latitude?: number } = {}): ExportChart {
   const { input } = r
@@ -46,7 +46,7 @@ export function toExportChart(r: ChartResult, extra: { name?: string; latitude?:
       name: extra.name,
       gender: input.gender,
       birth: {
-        localDateTime: `${input.date.year}-${pad(input.date.month)}-${pad(input.date.day)}T${pad(t.hour)}:${pad(t.minute)}`,
+        localDateTime: `${input.date.year}-${pad2(input.date.month)}-${pad2(input.date.day)}T${pad2(t.hour)}:${pad2(t.minute)}`,
         timezone: input.timeZone,
         location:
           input.placeName || input.longitude !== undefined
@@ -61,7 +61,7 @@ export function toExportChart(r: ChartResult, extra: { name?: string; latitude?:
       startAge: p.startAge,
       startYear: p.startYear,
       // Each luck pillar starts on the same day of the year, ten years apart.
-      startDate: `${p.startYear}-${pad(r.luck.startDate.month)}-${pad(r.luck.startDate.day)}`,
+      startDate: `${p.startYear}-${pad2(r.luck.startDate.month)}-${pad2(r.luck.startDate.day)}`,
       stem: p.stem,
       branch: p.branch,
     })),

@@ -1,9 +1,8 @@
-export interface Place {
-  name: string
+import type { Place as CorePlace } from '../../core/time'
+
+/** A place in the birth-place list: core's Place with its country. */
+export interface Place extends CorePlace {
   country: string
-  latitude: number
-  longitude: number
-  timeZone: string
 }
 
 /** Small built-in list so the page works offline and without a lookup. */

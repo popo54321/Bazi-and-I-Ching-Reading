@@ -8,6 +8,7 @@ import { usePageArt } from '../systems/pageTheme'
 import { fmtYmd, yearAhead, type Tone, type YaMonth } from './yearAhead'
 import { YA_WORDS } from './words'
 import { pick, tr, useLang, type Lang, type Tr } from '../i18n/lang'
+import { dateAtOffset } from '../core/time'
 
 const TONE: Record<Tone, Tr> = {
   good: { en: 'Good', th: 'ดี' },
@@ -25,7 +26,7 @@ const STRIP: Record<Lang, string[]> = {
 /** This month in Bangkok, and the twelve after it, as start choices. */
 function startChoices(lang: Lang, now = new Date()) {
   const w = pick(YA_WORDS, lang)
-  const d = new Date(now.getTime() + 7 * 3_600_000)
+  const d = dateAtOffset(now.getTime(), 7)
   const y = d.getUTCFullYear()
   const m = d.getUTCMonth() + 1
   return Array.from({ length: 13 }, (_, k) => {

@@ -1,17 +1,9 @@
 // The maths behind the Today page: what day and minute it is at a place, and
 // how every art's rated time slots add up across the day.
-import type { ArtDay, SlotRating, TimeSlot, YMD } from '../calendar/gooddays/types'
+import type { ArtDay, SlotRating, TimeSlot } from '../calendar/gooddays/types'
 import { tr, type Lang } from '../i18n/lang'
 
-/** The calendar date, weekday and minute of the day at a time zone, for a moment in time. */
-export function nowIn(timeZone: string, at: Date = new Date()): { date: YMD; iso: string; weekday: number; minute: number } {
-  const parts = new Intl.DateTimeFormat('en-GB', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(at)
-  const get = (t: string) => Number(parts.find((p) => p.type === t)?.value)
-  const date = { year: get('year'), month: get('month'), day: get('day') }
-  const iso = `${date.year}-${String(date.month).padStart(2, '0')}-${String(date.day).padStart(2, '0')}`
-  const weekday = new Date(Date.UTC(date.year, date.month - 1, date.day)).getUTCDay()
-  return { date, iso, weekday, minute: get('hour') * 60 + get('minute') }
-}
+export { nowIn } from '../core/time'
 
 /** The slot a minute of the day falls in. */
 export const slotAt = (slots: TimeSlot[] | undefined, minute: number): TimeSlot | undefined => slots?.find((s) => minute >= s.from && minute < s.to)

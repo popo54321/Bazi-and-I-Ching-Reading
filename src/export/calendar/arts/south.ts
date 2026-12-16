@@ -8,7 +8,8 @@ import { vedicExtras, vedicFromChart, vedicReading, vedicText } from '../../../s
 import { NAKSHATRAS, RASHI, SIGN_EN, VARA, YOGAS, karanaName, subPeriods, tithiName, type VedicChart } from '../../../systems/vedic/vedic'
 import { byMonths, cached, dateTimeIn, isoIn, offsetLabel, timeOn, type ExportCtx, type ExportPerson } from '../context'
 import { dashList as list } from '../../../core/text'
-import { WEEKDAY, isoOf, type DayRef } from '../range'
+import { WEEKDAY, type DayRef } from '../range'
+import { isoOf } from '../../../core/time'
 import type { ArtExport } from './types'
 
 const wd = (d: DayRef) => `${d.iso} ${WEEKDAY[d.weekday]}`
