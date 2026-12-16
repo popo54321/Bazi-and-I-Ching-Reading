@@ -1,0 +1,592 @@
+
+==================== Po (en) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "Day Master 日主",
+          "value": "辛, yin Metal"
+        },
+        {
+          "label": "Strength 旺衰",
+          "value": "Strong (57% support)"
+        },
+        {
+          "label": "Useful elements 喜用",
+          "value": "Wood and Water"
+        },
+        {
+          "label": "Unhelpful elements 忌",
+          "value": "Earth, Metal and Fire"
+        },
+        {
+          "label": "Luck pillar now 大運",
+          "value": "辛未, 2021 to 2030: challenging"
+        }
+      ],
+      "headline": "辛 Metal Day Master, strong, Direct Resource pattern. Useful elements: Wood and Water.",
+      "id": "bazi",
+      "name": "Bazi",
+      "native": "八字"
+    },
+    {
+      "facts": [
+        {
+          "label": "命宮 Life palace",
+          "value": "乙亥: 廉貞 貪狼 (borrowed from the opposite palace)"
+        },
+        {
+          "label": "身宮 Body palace",
+          "value": "夫妻 Spouse"
+        },
+        {
+          "label": "五行局 Bureau",
+          "value": "火六局 (Fire 6)"
+        },
+        {
+          "label": "大限 Decade now",
+          "value": "福德 Wellbeing palace, ages 26 to 35: 紫微 破軍"
+        },
+        {
+          "label": "流年 This year",
+          "value": "丙午 year in the 疾厄 Health palace"
+        }
+      ],
+      "headline": "亥 Life palace (empty, borrowing 廉貞 貪狼), 火六局, Body palace in 夫妻",
+      "id": "ziwei",
+      "name": "Zi Wei Dou Shu",
+      "native": "紫微斗數"
+    },
+    {
+      "facts": [
+        {
+          "label": "命卦 Gua number",
+          "value": "6, 乾 Qian, Heaven, West group"
+        },
+        {
+          "label": "Good directions",
+          "value": "west (生氣 Life Breath), north-east (天醫 Heavenly Doctor), south-west (延年 Long Life), north-west (伏位 Stability)"
+        },
+        {
+          "label": "Directions to avoid",
+          "value": "south-east (禍害 Mishaps), north (六煞 Six Killings), east (五鬼 Five Ghosts), south (絕命 Total Loss)"
+        },
+        {
+          "label": "Home",
+          "value": "No home added yet. Add one in the Feng shui section for its Flying Star chart."
+        }
+      ],
+      "headline": "Gua 6 (West group), best direction west",
+      "id": "flyingstars",
+      "name": "Feng shui Flying Stars",
+      "native": "玄空飛星"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "differ",
+      "text": "Your Bazi useful elements (Wood and Water) belong to the east (Wood), south-east (Wood) and north (Water), but these are weak directions for Gua 6, whose good directions are west, north-east, south-west and north-west. Many teachers settle this by using the Gua directions for where you face and sleep, and bringing in the useful elements through colour, materials, work and surroundings instead.",
+      "title": "Directions: Bazi and Feng shui differ"
+    },
+    {
+      "kind": "differ",
+      "text": "Gua 6 is the 乾 Qian trigram, of Metal. In Bazi Metal is an element you already have too much of, so lean on the other good directions more than your own trigram's.",
+      "title": "Your trigram and your useful elements"
+    },
+    {
+      "kind": "note",
+      "text": "Your Zi Wei Life palace borrows 廉貞 (Fire) and 貪狼 (Wood and Water). 貪狼 (Wood and Water) carries a Bazi useful element, so this side of your nature works for you. 廉貞 (Fire) carries an element Bazi says you have enough of, so that side needs a lighter touch.",
+      "title": "Life palace stars and Bazi elements"
+    },
+    {
+      "kind": "note",
+      "text": "Bazi: the 辛未 luck pillar (2021 to 2030) reads as challenging for you. Zi Wei: your decade runs through the 福德 Wellbeing palace (inner life, happiness, tastes and peace of mind), with 紫微 破軍. This year's 化忌 (the year's trouble spot) falls in your 遷移 Travel palace. Bazi says how favourable the stage is; Zi Wei says which part of life it centres on.",
+      "title": "This stage of life, two ways"
+    }
+  ]
+}
+
+==================== Po (th) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "ธาตุประจำตัว 日主",
+          "value": "辛 ทองหยิน"
+        },
+        {
+          "label": "กำลังของดวง 旺衰",
+          "value": "แข็ง (แรงหนุน 57%)"
+        },
+        {
+          "label": "ธาตุที่เป็นคุณ 喜用",
+          "value": "ไม้ และน้ำ"
+        },
+        {
+          "label": "ธาตุที่ควรเลี่ยง 忌",
+          "value": "ดิน ทอง และไฟ"
+        },
+        {
+          "label": "วัยจรตอนนี้ 大運",
+          "value": "辛未 ปี 2021 ถึง 2030: ท้าทาย"
+        }
+      ],
+      "headline": "ธาตุประจำตัว 辛 ธาตุทอง (แข็ง) ผังดวงอุปถัมภ์ตรง ธาตุที่เป็นคุณ: ไม้ และน้ำ",
+      "id": "bazi",
+      "name": "ดวงจีน",
+      "native": "八字"
+    },
+    {
+      "facts": [
+        {
+          "label": "命宮 ตำหนักชีวิต",
+          "value": "乙亥: 廉貞 貪狼 (ยืมจากตำหนักตรงข้าม)"
+        },
+        {
+          "label": "身宮 ตำหนักกาย",
+          "value": "夫妻 ตำหนักคู่ครอง"
+        },
+        {
+          "label": "五行局 ธาตุประจำดวง",
+          "value": "火六局 (ธาตุไฟ 6)"
+        },
+        {
+          "label": "大限 รอบสิบปีตอนนี้",
+          "value": "福德 ตำหนักความสุข อายุ 26 ถึง 35: 紫微 破軍"
+        },
+        {
+          "label": "流年 ปีนี้",
+          "value": "ปี 丙午 อยู่ที่疾厄 ตำหนักสุขภาพ"
+        }
+      ],
+      "headline": "ตำหนักชีวิตที่ 亥 (ว่าง ยืม 廉貞 貪狼) · 火六局 · ตำหนักกายอยู่ที่ 夫妻",
+      "id": "ziwei",
+      "name": "จื่อเวยโต้วซู่",
+      "native": "紫微斗數"
+    },
+    {
+      "facts": [
+        {
+          "label": "命卦 เลขกั้ว",
+          "value": "6 ลักษณ์ 乾 ฟ้า กลุ่มตะวันตก"
+        },
+        {
+          "label": "ทิศดี",
+          "value": "ทิศตะวันตก (生氣 ชีวิตรุ่งเรือง), ทิศตะวันออกเฉียงเหนือ (天醫 หมอสวรรค์), ทิศตะวันตกเฉียงใต้ (延年 อายุยืน) และทิศตะวันตกเฉียงเหนือ (伏位 มั่นคง)"
+        },
+        {
+          "label": "ทิศที่ควรเลี่ยง",
+          "value": "ทิศตะวันออกเฉียงใต้ (禍害 เคราะห์ภัย), ทิศเหนือ (六煞 หกสังหาร), ทิศตะวันออก (五鬼 ห้าผี) และทิศใต้ (絕命 สิ้นชีพ)"
+        },
+        {
+          "label": "บ้าน",
+          "value": "ยังไม่ได้เพิ่มบ้าน เพิ่มได้ในส่วนฮวงจุ้ยเพื่อดูผังดาวเหินของบ้าน"
+        }
+      ],
+      "headline": "เลขกัว 6 กลุ่มตะวันตก ทิศดีที่สุดคือทิศตะวันตก",
+      "id": "flyingstars",
+      "name": "ฮวงจุ้ยดาวเหิน",
+      "native": "玄空飛星"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "differ",
+      "text": "ธาตุที่เป็นคุณในดวงจีนของคุณ (ไม้ และน้ำ) อยู่ที่ทิศตะวันออก (ธาตุไม้), ทิศตะวันออกเฉียงใต้ (ธาตุไม้) และทิศเหนือ (ธาตุน้ำ) แต่ทิศเหล่านี้เป็นทิศอ่อนของกั้ว 6 ซึ่งมีทิศดีคือทิศตะวันตก ทิศตะวันออกเฉียงเหนือ ทิศตะวันตกเฉียงใต้ และทิศตะวันตกเฉียงเหนือ ครูหลายคนแก้เรื่องนี้โดยใช้ทิศของกั้วกับทางที่หันหน้าและที่นอน ส่วนธาตุที่เป็นคุณให้เติมผ่านสี วัสดุ งาน และสิ่งรอบตัวแทน",
+      "title": "ทิศ: ดวงจีนกับฮวงจุ้ยต่างกัน"
+    },
+    {
+      "kind": "differ",
+      "text": "กั้ว 6 คือลักษณ์ 乾 ฟ้า เป็นธาตุทอง ในดวงจีน ธาตุทองเป็นธาตุที่คุณมีมากเกินอยู่แล้ว ให้พึ่งทิศดีทิศอื่นมากกว่าทิศของลักษณ์ตัวเอง",
+      "title": "ลักษณ์ของคุณกับธาตุที่เป็นคุณ"
+    },
+    {
+      "kind": "note",
+      "text": "ตำหนักชีวิตในจื่อเวยของคุณยืมดาว 廉貞 (ไฟ) และ 貪狼 (ไม้และน้ำ) 貪狼 (ไม้และน้ำ) มีธาตุที่เป็นคุณในดวงจีน ด้านนี้ของนิสัยจึงหนุนคุณ 廉貞 (ไฟ) มีธาตุที่ดวงจีนบอกว่าคุณมีพอแล้ว ด้านนี้จึงควรใช้แต่พอดี",
+      "title": "ดาวในตำหนักชีวิตกับธาตุในดวงจีน"
+    },
+    {
+      "kind": "note",
+      "text": "ดวงจีน: วัยจร 辛未 (ปี 2021 ถึง 2030) ท้าทายสำหรับคุณ จื่อเวย: รอบสิบปีนี้อยู่ที่福德 ตำหนักความสุข (โลกภายใน ความสุข รสนิยม และความสงบในใจ) มี紫微 破軍 ส่วน 化忌 ของปีนี้ (จุดที่มีเรื่องให้ระวัง) ตกที่遷移 ตำหนักเดินทาง ดวงจีนบอกว่าช่วงนี้ดีแค่ไหน ส่วนจื่อเวยบอกว่าช่วงนี้วนอยู่กับเรื่องไหนของชีวิต",
+      "title": "ช่วงชีวิตนี้ มองได้สองแบบ"
+    }
+  ]
+}
+
+==================== London 1987 (en) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "Day Master 日主",
+          "value": "丙, yang Fire"
+        },
+        {
+          "label": "Strength 旺衰",
+          "value": "Weak (42% support)"
+        },
+        {
+          "label": "Useful elements 喜用",
+          "value": "Wood and Fire"
+        },
+        {
+          "label": "Unhelpful elements 忌",
+          "value": "Earth, Metal and Water"
+        },
+        {
+          "label": "Luck pillar now 大運",
+          "value": "甲寅, 2019 to 2028: favourable"
+        }
+      ],
+      "headline": "丙 Fire Day Master, weak, Eating God pattern. Useful elements: Wood and Fire.",
+      "id": "bazi",
+      "name": "Bazi",
+      "native": "八字"
+    },
+    {
+      "facts": [
+        {
+          "label": "命宮 Life palace",
+          "value": "辛亥: 天同"
+        },
+        {
+          "label": "身宮 Body palace",
+          "value": "夫妻 Spouse"
+        },
+        {
+          "label": "五行局 Bureau",
+          "value": "金四局 (Metal 4)"
+        },
+        {
+          "label": "大限 Decade now",
+          "value": "田宅 Property palace, ages 34 to 43: 貪狼"
+        },
+        {
+          "label": "流年 This year",
+          "value": "丙午 year in the 疾厄 Health palace"
+        }
+      ],
+      "headline": "亥 Life palace with 天同, 金四局, Body palace in 夫妻",
+      "id": "ziwei",
+      "name": "Zi Wei Dou Shu",
+      "native": "紫微斗數"
+    },
+    {
+      "facts": [
+        {
+          "label": "命卦 Gua number",
+          "value": "2, 坤 Kun, Earth, West group"
+        },
+        {
+          "label": "Good directions",
+          "value": "north-east (生氣 Life Breath), west (天醫 Heavenly Doctor), north-west (延年 Long Life), south-west (伏位 Stability)"
+        },
+        {
+          "label": "Directions to avoid",
+          "value": "east (禍害 Mishaps), south (六煞 Six Killings), south-east (五鬼 Five Ghosts), north (絕命 Total Loss)"
+        },
+        {
+          "label": "Home",
+          "value": "No home added yet. Add one in the Feng shui section for its Flying Star chart."
+        }
+      ],
+      "headline": "Gua 2 (West group), best direction north-east",
+      "id": "flyingstars",
+      "name": "Feng shui Flying Stars",
+      "native": "玄空飛星"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "differ",
+      "text": "Your Bazi useful elements (Wood and Fire) belong to the east (Wood), south-east (Wood) and south (Fire), but these are weak directions for Gua 2, whose good directions are north-east, west, north-west and south-west. Many teachers settle this by using the Gua directions for where you face and sleep, and bringing in the useful elements through colour, materials, work and surroundings instead.",
+      "title": "Directions: Bazi and Feng shui differ"
+    },
+    {
+      "kind": "differ",
+      "text": "Gua 2 is the 坤 Kun trigram, of Earth. In Bazi Earth is an element you already have too much of, so lean on the other good directions more than your own trigram's.",
+      "title": "Your trigram and your useful elements"
+    },
+    {
+      "kind": "differ",
+      "text": "Your Zi Wei Life palace holds 天同 (Water). 天同 (Water) carries an element Bazi says you have enough of, so that side needs a lighter touch.",
+      "title": "Life palace stars and Bazi elements"
+    },
+    {
+      "kind": "note",
+      "text": "Bazi: the 甲寅 luck pillar (2019 to 2028) reads as favourable for you. Zi Wei: your decade runs through the 田宅 Property palace (home, family property and your living space), with 貪狼. This year's 化忌 (the year's trouble spot) falls in your 子女 Children palace. Bazi says how favourable the stage is; Zi Wei says which part of life it centres on.",
+      "title": "This stage of life, two ways"
+    }
+  ]
+}
+
+==================== London 1987 (th) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "ธาตุประจำตัว 日主",
+          "value": "丙 ไฟหยาง"
+        },
+        {
+          "label": "กำลังของดวง 旺衰",
+          "value": "อ่อน (แรงหนุน 42%)"
+        },
+        {
+          "label": "ธาตุที่เป็นคุณ 喜用",
+          "value": "ไม้ และไฟ"
+        },
+        {
+          "label": "ธาตุที่ควรเลี่ยง 忌",
+          "value": "ดิน ทอง และน้ำ"
+        },
+        {
+          "label": "วัยจรตอนนี้ 大運",
+          "value": "甲寅 ปี 2019 ถึง 2028: เป็นคุณ"
+        }
+      ],
+      "headline": "ธาตุประจำตัว 丙 ธาตุไฟ (อ่อน) ผังดวงเทพอาหาร ธาตุที่เป็นคุณ: ไม้ และไฟ",
+      "id": "bazi",
+      "name": "ดวงจีน",
+      "native": "八字"
+    },
+    {
+      "facts": [
+        {
+          "label": "命宮 ตำหนักชีวิต",
+          "value": "辛亥: 天同"
+        },
+        {
+          "label": "身宮 ตำหนักกาย",
+          "value": "夫妻 ตำหนักคู่ครอง"
+        },
+        {
+          "label": "五行局 ธาตุประจำดวง",
+          "value": "金四局 (ธาตุทอง 4)"
+        },
+        {
+          "label": "大限 รอบสิบปีตอนนี้",
+          "value": "田宅 ตำหนักบ้านที่ดิน อายุ 34 ถึง 43: 貪狼"
+        },
+        {
+          "label": "流年 ปีนี้",
+          "value": "ปี 丙午 อยู่ที่疾厄 ตำหนักสุขภาพ"
+        }
+      ],
+      "headline": "ตำหนักชีวิตที่ 亥 มี 天同 · 金四局 · ตำหนักกายอยู่ที่ 夫妻",
+      "id": "ziwei",
+      "name": "จื่อเวยโต้วซู่",
+      "native": "紫微斗數"
+    },
+    {
+      "facts": [
+        {
+          "label": "命卦 เลขกั้ว",
+          "value": "2 ลักษณ์ 坤 ดิน กลุ่มตะวันตก"
+        },
+        {
+          "label": "ทิศดี",
+          "value": "ทิศตะวันออกเฉียงเหนือ (生氣 ชีวิตรุ่งเรือง), ทิศตะวันตก (天醫 หมอสวรรค์), ทิศตะวันตกเฉียงเหนือ (延年 อายุยืน) และทิศตะวันตกเฉียงใต้ (伏位 มั่นคง)"
+        },
+        {
+          "label": "ทิศที่ควรเลี่ยง",
+          "value": "ทิศตะวันออก (禍害 เคราะห์ภัย), ทิศใต้ (六煞 หกสังหาร), ทิศตะวันออกเฉียงใต้ (五鬼 ห้าผี) และทิศเหนือ (絕命 สิ้นชีพ)"
+        },
+        {
+          "label": "บ้าน",
+          "value": "ยังไม่ได้เพิ่มบ้าน เพิ่มได้ในส่วนฮวงจุ้ยเพื่อดูผังดาวเหินของบ้าน"
+        }
+      ],
+      "headline": "เลขกัว 2 กลุ่มตะวันตก ทิศดีที่สุดคือทิศตะวันออกเฉียงเหนือ",
+      "id": "flyingstars",
+      "name": "ฮวงจุ้ยดาวเหิน",
+      "native": "玄空飛星"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "differ",
+      "text": "ธาตุที่เป็นคุณในดวงจีนของคุณ (ไม้ และไฟ) อยู่ที่ทิศตะวันออก (ธาตุไม้), ทิศตะวันออกเฉียงใต้ (ธาตุไม้) และทิศใต้ (ธาตุไฟ) แต่ทิศเหล่านี้เป็นทิศอ่อนของกั้ว 2 ซึ่งมีทิศดีคือทิศตะวันออกเฉียงเหนือ ทิศตะวันตก ทิศตะวันตกเฉียงเหนือ และทิศตะวันตกเฉียงใต้ ครูหลายคนแก้เรื่องนี้โดยใช้ทิศของกั้วกับทางที่หันหน้าและที่นอน ส่วนธาตุที่เป็นคุณให้เติมผ่านสี วัสดุ งาน และสิ่งรอบตัวแทน",
+      "title": "ทิศ: ดวงจีนกับฮวงจุ้ยต่างกัน"
+    },
+    {
+      "kind": "differ",
+      "text": "กั้ว 2 คือลักษณ์ 坤 ดิน เป็นธาตุดิน ในดวงจีน ธาตุดินเป็นธาตุที่คุณมีมากเกินอยู่แล้ว ให้พึ่งทิศดีทิศอื่นมากกว่าทิศของลักษณ์ตัวเอง",
+      "title": "ลักษณ์ของคุณกับธาตุที่เป็นคุณ"
+    },
+    {
+      "kind": "differ",
+      "text": "ตำหนักชีวิตในจื่อเวยของคุณมีดาว 天同 (น้ำ) 天同 (น้ำ) มีธาตุที่ดวงจีนบอกว่าคุณมีพอแล้ว ด้านนี้จึงควรใช้แต่พอดี",
+      "title": "ดาวในตำหนักชีวิตกับธาตุในดวงจีน"
+    },
+    {
+      "kind": "note",
+      "text": "ดวงจีน: วัยจร 甲寅 (ปี 2019 ถึง 2028) เป็นคุณสำหรับคุณ จื่อเวย: รอบสิบปีนี้อยู่ที่田宅 ตำหนักบ้านที่ดิน (บ้าน ทรัพย์สินของครอบครัว และที่อยู่อาศัย) มี貪狼 ส่วน 化忌 ของปีนี้ (จุดที่มีเรื่องให้ระวัง) ตกที่子女 ตำหนักบุตร ดวงจีนบอกว่าช่วงนี้ดีแค่ไหน ส่วนจื่อเวยบอกว่าช่วงนี้วนอยู่กับเรื่องไหนของชีวิต",
+      "title": "ช่วงชีวิตนี้ มองได้สองแบบ"
+    }
+  ]
+}
+
+==================== Tokyo 2000, no time (en) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "Day Master 日主",
+          "value": "丁, yin Fire"
+        },
+        {
+          "label": "Strength 旺衰",
+          "value": "Strong (60% support)"
+        },
+        {
+          "label": "Useful elements 喜用",
+          "value": "Water, Earth and Metal"
+        },
+        {
+          "label": "Unhelpful elements 忌",
+          "value": "Fire and Wood"
+        },
+        {
+          "label": "Luck pillar now 大運",
+          "value": "辛巳, 2021 to 2030: mixed"
+        }
+      ],
+      "headline": "丁 Fire Day Master, strong, Hurting Officer pattern. Useful elements: Water, Earth and Metal.",
+      "id": "bazi",
+      "name": "Bazi",
+      "native": "八字"
+    },
+    {
+      "facts": [],
+      "headline": "Zi Wei Dou Shu needs the birth time.",
+      "id": "ziwei",
+      "name": "Zi Wei Dou Shu",
+      "native": "紫微斗數"
+    },
+    {
+      "facts": [
+        {
+          "label": "命卦 Gua number",
+          "value": "9, 離 Li, Fire, East group"
+        },
+        {
+          "label": "Good directions",
+          "value": "east (生氣 Life Breath), south-east (天醫 Heavenly Doctor), north (延年 Long Life), south (伏位 Stability)"
+        },
+        {
+          "label": "Directions to avoid",
+          "value": "north-east (禍害 Mishaps), south-west (六煞 Six Killings), west (五鬼 Five Ghosts), north-west (絕命 Total Loss)"
+        },
+        {
+          "label": "Home",
+          "value": "No home added yet. Add one in the Feng shui section for its Flying Star chart."
+        }
+      ],
+      "headline": "Gua 9 (East group), best direction east",
+      "id": "flyingstars",
+      "name": "Feng shui Flying Stars",
+      "native": "玄空飛星"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "note",
+      "text": "Bazi and Feng shui agree on the north (Water). They part on the south-west (Earth), north-east (Earth), west (Metal) and north-west (Metal): your useful element lives there, but it is a weak direction for Gua 9. Use the shared direction first.",
+      "title": "Directions: partly the same"
+    },
+    {
+      "kind": "differ",
+      "text": "Gua 9 is the 離 Li trigram, of Fire. In Bazi Fire is an element you already have too much of, so lean on the other good directions more than your own trigram's.",
+      "title": "Your trigram and your useful elements"
+    }
+  ]
+}
+
+==================== Tokyo 2000, no time (th) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "ธาตุประจำตัว 日主",
+          "value": "丁 ไฟหยิน"
+        },
+        {
+          "label": "กำลังของดวง 旺衰",
+          "value": "แข็ง (แรงหนุน 60%)"
+        },
+        {
+          "label": "ธาตุที่เป็นคุณ 喜用",
+          "value": "น้ำ ดิน และทอง"
+        },
+        {
+          "label": "ธาตุที่ควรเลี่ยง 忌",
+          "value": "ไฟ และไม้"
+        },
+        {
+          "label": "วัยจรตอนนี้ 大運",
+          "value": "辛巳 ปี 2021 ถึง 2030: กลางๆ"
+        }
+      ],
+      "headline": "ธาตุประจำตัว 丁 ธาตุไฟ (แข็ง) ผังดวงทำลายอำนาจ ธาตุที่เป็นคุณ: น้ำ ดิน และทอง",
+      "id": "bazi",
+      "name": "ดวงจีน",
+      "native": "八字"
+    },
+    {
+      "facts": [],
+      "headline": "จื่อเวยโต้วซู่ต้องใช้เวลาเกิด",
+      "id": "ziwei",
+      "name": "จื่อเวยโต้วซู่",
+      "native": "紫微斗數"
+    },
+    {
+      "facts": [
+        {
+          "label": "命卦 เลขกั้ว",
+          "value": "9 ลักษณ์ 離 ไฟ กลุ่มตะวันออก"
+        },
+        {
+          "label": "ทิศดี",
+          "value": "ทิศตะวันออก (生氣 ชีวิตรุ่งเรือง), ทิศตะวันออกเฉียงใต้ (天醫 หมอสวรรค์), ทิศเหนือ (延年 อายุยืน) และทิศใต้ (伏位 มั่นคง)"
+        },
+        {
+          "label": "ทิศที่ควรเลี่ยง",
+          "value": "ทิศตะวันออกเฉียงเหนือ (禍害 เคราะห์ภัย), ทิศตะวันตกเฉียงใต้ (六煞 หกสังหาร), ทิศตะวันตก (五鬼 ห้าผี) และทิศตะวันตกเฉียงเหนือ (絕命 สิ้นชีพ)"
+        },
+        {
+          "label": "บ้าน",
+          "value": "ยังไม่ได้เพิ่มบ้าน เพิ่มได้ในส่วนฮวงจุ้ยเพื่อดูผังดาวเหินของบ้าน"
+        }
+      ],
+      "headline": "เลขกัว 9 กลุ่มตะวันออก ทิศดีที่สุดคือทิศตะวันออก",
+      "id": "flyingstars",
+      "name": "ฮวงจุ้ยดาวเหิน",
+      "native": "玄空飛星"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "note",
+      "text": "ดวงจีนกับฮวงจุ้ยเห็นตรงกันที่ทิศเหนือ (ธาตุน้ำ) แต่แยกทางกันที่ทิศตะวันตกเฉียงใต้ (ธาตุดิน), ทิศตะวันออกเฉียงเหนือ (ธาตุดิน), ทิศตะวันตก (ธาตุทอง) และทิศตะวันตกเฉียงเหนือ (ธาตุทอง) ธาตุที่เป็นคุณของคุณอยู่ทางนั้นก็จริง แต่เป็นทิศอ่อนของกั้ว 9 ใช้ทิศที่ตรงกันก่อน",
+      "title": "ทิศ: ตรงกันบางส่วน"
+    },
+    {
+      "kind": "differ",
+      "text": "กั้ว 9 คือลักษณ์ 離 ไฟ เป็นธาตุไฟ ในดวงจีน ธาตุไฟเป็นธาตุที่คุณมีมากเกินอยู่แล้ว ให้พึ่งทิศดีทิศอื่นมากกว่าทิศของลักษณ์ตัวเอง",
+      "title": "ลักษณ์ของคุณกับธาตุที่เป็นคุณ"
+    }
+  ]
+}

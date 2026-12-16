@@ -1,0 +1,3627 @@
+
+==================== Thai: thaiMonth ====================
+
+[
+  {
+    "date": {
+      "day": 1,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-01",
+    "lunar": {
+      "cs": 1388,
+      "day": 7,
+      "holyDay": false,
+      "label": "แรม 7 ค่ำ เดือน 12",
+      "month": 12,
+      "monthDays": 30,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 3,
+    "rules": {
+      "akkhaniroth": "พิธีใหญ่",
+      "bad": [
+        "ยมขันธ์",
+        "กาลสูร",
+        "พิฆาต"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 2
+  },
+  {
+    "date": {
+      "day": 2,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-02",
+    "lunar": {
+      "cs": 1388,
+      "day": 8,
+      "holyDay": true,
+      "label": "แรม 8 ค่ำ เดือน 12",
+      "month": 12,
+      "monthDays": 30,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 4,
+    "rules": {
+      "akkhaniroth": "ออกรถ ซื้อพาหนะ",
+      "bad": [
+        "ทินศูร",
+        "กาลทิน",
+        "กาลกรรณี"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": true
+    },
+    "weekday": 3
+  },
+  {
+    "date": {
+      "day": 3,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-03",
+    "lunar": {
+      "cs": 1388,
+      "day": 9,
+      "holyDay": false,
+      "label": "แรม 9 ค่ำ เดือน 12",
+      "month": 12,
+      "monthDays": 30,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 5,
+    "rules": {
+      "akkhaniroth": "ขุดหลุมลงเสา",
+      "bad": [],
+      "bans": [
+        {
+          "key": "trathuek",
+          "th": "วันทรธึก"
+        }
+      ],
+      "cs": 1388,
+      "good": [
+        "sitthi"
+      ],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 4
+  },
+  {
+    "date": {
+      "day": 4,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-04",
+    "lunar": {
+      "cs": 1388,
+      "day": 10,
+      "holyDay": false,
+      "label": "แรม 10 ค่ำ เดือน 12",
+      "month": 12,
+      "monthDays": 30,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 6,
+    "rules": {
+      "akkhaniroth": "เรือ",
+      "bad": [],
+      "bans": [
+        {
+          "key": "mahasun",
+          "th": "ดิถีมหาสูญ"
+        }
+      ],
+      "cs": 1388,
+      "good": [
+        "mahasitthi"
+      ],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": true,
+      "riangmon": true
+    },
+    "weekday": 5
+  },
+  {
+    "date": {
+      "day": 5,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-05",
+    "lunar": {
+      "cs": 1388,
+      "day": 11,
+      "holyDay": false,
+      "label": "แรม 11 ค่ำ เดือน 12",
+      "month": 12,
+      "monthDays": 30,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 7,
+    "rules": {
+      "akkhaniroth": "เพาะปลูก",
+      "bad": [
+        "บอด"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [
+        "chai"
+      ],
+      "kala": [
+        "athibodi"
+      ],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 6
+  },
+  {
+    "date": {
+      "day": 6,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-06",
+    "lunar": {
+      "cs": 1388,
+      "day": 12,
+      "holyDay": false,
+      "label": "แรม 12 ค่ำ เดือน 12",
+      "month": 12,
+      "monthDays": 30,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 1,
+    "rules": {
+      "akkhaniroth": "เรื่องคู่ครอง",
+      "bad": [
+        "ยมขันธ์",
+        "ทัคธทิน",
+        "ทินศูร",
+        "กาลทัณฑ์",
+        "พิฆาต",
+        "กระทิงวัน"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [
+        "ubat"
+      ],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 0
+  },
+  {
+    "date": {
+      "day": 7,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-07",
+    "lunar": {
+      "cs": 1388,
+      "day": 13,
+      "holyDay": false,
+      "label": "แรม 13 ค่ำ เดือน 12",
+      "month": 12,
+      "monthDays": 30,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 2,
+    "rules": {
+      "akkhaniroth": "เรื่องคู่ครอง",
+      "bad": [],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [
+        "thongchai",
+        "lokawinat"
+      ],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 1
+  },
+  {
+    "date": {
+      "day": 8,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-08",
+    "lunar": {
+      "cs": 1388,
+      "day": 14,
+      "holyDay": false,
+      "label": "แรม 14 ค่ำ เดือน 12",
+      "month": 12,
+      "monthDays": 30,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 3,
+    "rules": {
+      "akkhaniroth": "บวช",
+      "bad": [],
+      "bans": [],
+      "cs": 1388,
+      "good": [
+        "sitthi"
+      ],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": true
+    },
+    "weekday": 2
+  },
+  {
+    "date": {
+      "day": 9,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-09",
+    "lunar": {
+      "cs": 1388,
+      "day": 15,
+      "holyDay": true,
+      "label": "แรม 15 ค่ำ เดือน 12",
+      "month": 12,
+      "monthDays": 30,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 4,
+    "rules": {
+      "akkhaniroth": "บวงสรวง",
+      "bad": [],
+      "bans": [
+        {
+          "key": "dab",
+          "th": "วันดับ"
+        }
+      ],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 3
+  },
+  {
+    "date": {
+      "day": 10,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-10",
+    "lunar": {
+      "cs": 1388,
+      "day": 1,
+      "holyDay": false,
+      "label": "ขึ้น 1 ค่ำ เดือนอ้าย",
+      "month": 1,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 5,
+    "rules": {
+      "akkhaniroth": "ซื้อสัตว์เลี้ยงใหญ่",
+      "bad": [
+        "ทินกาล",
+        "บอด",
+        "ทินสูรย์",
+        "กาลกรรณี",
+        "กระทิงวัน"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 4
+  },
+  {
+    "date": {
+      "day": 11,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-11",
+    "lunar": {
+      "cs": 1388,
+      "day": 2,
+      "holyDay": false,
+      "label": "ขึ้น 2 ค่ำ เดือนอ้าย",
+      "month": 1,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 6,
+    "rules": {
+      "akkhaniroth": "เข้าป่า",
+      "bad": [
+        "กาลกรรณี"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": true,
+      "riangmon": false
+    },
+    "weekday": 5
+  },
+  {
+    "date": {
+      "day": 12,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-12",
+    "lunar": {
+      "cs": 1388,
+      "day": 3,
+      "holyDay": false,
+      "label": "ขึ้น 3 ค่ำ เดือนอ้าย",
+      "month": 1,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 7,
+    "rules": {
+      "akkhaniroth": "เดินทางทางน้ำ",
+      "bad": [],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [
+        "athibodi"
+      ],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 6
+  },
+  {
+    "date": {
+      "day": 13,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-13",
+    "lunar": {
+      "cs": 1388,
+      "day": 4,
+      "holyDay": false,
+      "label": "ขึ้น 4 ค่ำ เดือนอ้าย",
+      "month": 1,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 1,
+    "rules": {
+      "akkhaniroth": "ขึ้นเขา",
+      "bad": [
+        "ทรธึก",
+        "อัคนิโรธ",
+        "กาลโชค",
+        "กาลสูร",
+        "โลกาวินาศ",
+        "วินาศ"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [
+        "ubat"
+      ],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 0
+  },
+  {
+    "date": {
+      "day": 14,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-14",
+    "lunar": {
+      "cs": 1388,
+      "day": 5,
+      "holyDay": false,
+      "label": "ขึ้น 5 ค่ำ เดือนอ้าย",
+      "month": 1,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 2,
+    "rules": {
+      "akkhaniroth": "แบ่งเขตที่ดิน",
+      "bad": [
+        "วินาศ"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [
+        "sitthi"
+      ],
+      "kala": [
+        "thongchai",
+        "lokawinat"
+      ],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 1
+  },
+  {
+    "date": {
+      "day": 15,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-15",
+    "lunar": {
+      "cs": 1388,
+      "day": 6,
+      "holyDay": false,
+      "label": "ขึ้น 6 ค่ำ เดือนอ้าย",
+      "month": 1,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 3,
+    "rules": {
+      "akkhaniroth": "ปลูกบ้าน ขึ้นบ้านใหม่",
+      "bad": [
+        "วินาศ"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 2
+  },
+  {
+    "date": {
+      "day": 16,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-16",
+    "lunar": {
+      "cs": 1388,
+      "day": 7,
+      "holyDay": false,
+      "label": "ขึ้น 7 ค่ำ เดือนอ้าย",
+      "month": 1,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 4,
+    "rules": {
+      "akkhaniroth": "พิธีใหญ่",
+      "bad": [
+        "ทัคธทิน",
+        "พิลา",
+        "บอด"
+      ],
+      "bans": [
+        {
+          "key": "sun",
+          "th": "วันศูนย์"
+        }
+      ],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": true
+    },
+    "weekday": 3
+  },
+  {
+    "date": {
+      "day": 17,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-17",
+    "lunar": {
+      "cs": 1388,
+      "day": 8,
+      "holyDay": true,
+      "label": "ขึ้น 8 ค่ำ เดือนอ้าย",
+      "month": 1,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 5,
+    "rules": {
+      "akkhaniroth": "ออกรถ ซื้อพาหนะ",
+      "bad": [
+        "ทรธึก",
+        "ทัคธทิน",
+        "กาลโชค",
+        "กาลสูร",
+        "กาลทัณฑ์",
+        "โลกาวินาศ",
+        "วินาศ",
+        "มฤตยู"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 4
+  },
+  {
+    "date": {
+      "day": 18,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-18",
+    "lunar": {
+      "cs": 1388,
+      "day": 9,
+      "holyDay": false,
+      "label": "ขึ้น 9 ค่ำ เดือนอ้าย",
+      "month": 1,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 6,
+    "rules": {
+      "akkhaniroth": "ขุดหลุมลงเสา",
+      "bad": [
+        "อัคนิโรธ",
+        "กาลโชค",
+        "โลกาวินาศ",
+        "พิลา",
+        "ทินสูรย์",
+        "อายกรรมพลาย (ปฐม)"
+      ],
+      "bans": [
+        {
+          "key": "trathuek",
+          "th": "วันทรธึก"
+        }
+      ],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 5
+  },
+  {
+    "date": {
+      "day": 19,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-19",
+    "lunar": {
+      "cs": 1388,
+      "day": 10,
+      "holyDay": false,
+      "label": "ขึ้น 10 ค่ำ เดือนอ้าย",
+      "month": 1,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 7,
+    "rules": {
+      "akkhaniroth": "เรือ",
+      "bad": [
+        "กาลโชค",
+        "กาลกรรณี",
+        "อายกรรมพลาย (ทุติยะ)"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [
+        "athibodi"
+      ],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": true
+    },
+    "weekday": 6
+  },
+  {
+    "date": {
+      "day": 20,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-20",
+    "lunar": {
+      "cs": 1388,
+      "day": 11,
+      "holyDay": false,
+      "label": "ขึ้น 11 ค่ำ เดือนอ้าย",
+      "month": 1,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 1,
+    "rules": {
+      "akkhaniroth": "เพาะปลูก",
+      "bad": [],
+      "bans": [
+        {
+          "key": "ayakam",
+          "th": "อายกรรมพลาย (ตติยะ)"
+        }
+      ],
+      "cs": 1388,
+      "good": [
+        "sitthi"
+      ],
+      "kala": [
+        "ubat"
+      ],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 0
+  },
+  {
+    "date": {
+      "day": 21,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-21",
+    "lunar": {
+      "cs": 1388,
+      "day": 12,
+      "holyDay": false,
+      "label": "ขึ้น 12 ค่ำ เดือนอ้าย",
+      "month": 1,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 2,
+    "rules": {
+      "akkhaniroth": "เรื่องคู่ครอง",
+      "bad": [],
+      "bans": [],
+      "cs": 1388,
+      "good": [
+        "mahasitthi"
+      ],
+      "kala": [
+        "thongchai",
+        "lokawinat"
+      ],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 1
+  },
+  {
+    "date": {
+      "day": 22,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-22",
+    "lunar": {
+      "cs": 1388,
+      "day": 13,
+      "holyDay": false,
+      "label": "ขึ้น 13 ค่ำ เดือนอ้าย",
+      "month": 1,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 3,
+    "rules": {
+      "akkhaniroth": "เรื่องคู่ครอง",
+      "bad": [],
+      "bans": [],
+      "cs": 1388,
+      "good": [
+        "mahasitthi"
+      ],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": true
+    },
+    "weekday": 2
+  },
+  {
+    "date": {
+      "day": 23,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-23",
+    "lunar": {
+      "cs": 1388,
+      "day": 14,
+      "holyDay": false,
+      "label": "ขึ้น 14 ค่ำ เดือนอ้าย",
+      "month": 1,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 4,
+    "rules": {
+      "akkhaniroth": "บวช",
+      "bad": [],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 3
+  },
+  {
+    "date": {
+      "day": 24,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-24",
+    "lunar": {
+      "cs": 1388,
+      "day": 15,
+      "holyDay": true,
+      "label": "ขึ้น 15 ค่ำ เดือนอ้าย",
+      "month": 1,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 5,
+    "rules": {
+      "akkhaniroth": "บวงสรวง",
+      "bad": [],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 4
+  },
+  {
+    "date": {
+      "day": 25,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-25",
+    "lunar": {
+      "cs": 1388,
+      "day": 1,
+      "holyDay": false,
+      "label": "แรม 1 ค่ำ เดือนอ้าย",
+      "month": 1,
+      "monthDays": 29,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 6,
+    "rules": {
+      "akkhaniroth": "ซื้อสัตว์เลี้ยงใหญ่",
+      "bad": [
+        "กระทิงวัน"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [
+        "amrit",
+        "chai",
+        "racha"
+      ],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 5
+  },
+  {
+    "date": {
+      "day": 26,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-26",
+    "lunar": {
+      "cs": 1388,
+      "day": 2,
+      "holyDay": false,
+      "label": "แรม 2 ค่ำ เดือนอ้าย",
+      "month": 1,
+      "monthDays": 29,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 7,
+    "rules": {
+      "akkhaniroth": "เข้าป่า",
+      "bad": [],
+      "bans": [
+        {
+          "key": "mahasun",
+          "th": "ดิถีมหาสูญ"
+        }
+      ],
+      "cs": 1388,
+      "good": [],
+      "kala": [
+        "athibodi"
+      ],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": true,
+      "riangmon": false
+    },
+    "weekday": 6
+  },
+  {
+    "date": {
+      "day": 27,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-27",
+    "lunar": {
+      "cs": 1388,
+      "day": 3,
+      "holyDay": false,
+      "label": "แรม 3 ค่ำ เดือนอ้าย",
+      "month": 1,
+      "monthDays": 29,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 1,
+    "rules": {
+      "akkhaniroth": "เดินทางทางน้ำ",
+      "bad": [],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [
+        "ubat"
+      ],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 0
+  },
+  {
+    "date": {
+      "day": 28,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-28",
+    "lunar": {
+      "cs": 1388,
+      "day": 4,
+      "holyDay": false,
+      "label": "แรม 4 ค่ำ เดือนอ้าย",
+      "month": 1,
+      "monthDays": 29,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 2,
+    "rules": {
+      "akkhaniroth": "ขึ้นเขา",
+      "bad": [
+        "ทักทิน"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [
+        "thongchai",
+        "lokawinat"
+      ],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": true
+    },
+    "weekday": 1
+  },
+  {
+    "date": {
+      "day": 29,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-29",
+    "lunar": {
+      "cs": 1388,
+      "day": 5,
+      "holyDay": false,
+      "label": "แรม 5 ค่ำ เดือนอ้าย",
+      "month": 1,
+      "monthDays": 29,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 3,
+    "rules": {
+      "akkhaniroth": "แบ่งเขตที่ดิน",
+      "bad": [
+        "ทักทิน"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 2
+  },
+  {
+    "date": {
+      "day": 30,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-30",
+    "lunar": {
+      "cs": 1388,
+      "day": 6,
+      "holyDay": false,
+      "label": "แรม 6 ค่ำ เดือนอ้าย",
+      "month": 1,
+      "monthDays": 29,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 4,
+    "rules": {
+      "akkhaniroth": "ปลูกบ้าน ขึ้นบ้านใหม่",
+      "bad": [
+        "วินาศ"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [
+        "racha"
+      ],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 3
+  },
+  {
+    "date": {
+      "day": 31,
+      "month": 12,
+      "year": 2026
+    },
+    "iso": "2026-12-31",
+    "lunar": {
+      "cs": 1388,
+      "day": 7,
+      "holyDay": false,
+      "label": "แรม 7 ค่ำ เดือนอ้าย",
+      "month": 1,
+      "monthDays": 29,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 5,
+    "rules": {
+      "akkhaniroth": "พิธีใหญ่",
+      "bad": [],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 4
+  }
+]
+
+==================== Thai: ยามอัฐกาล on the 1st and 15th ====================
+
+[
+  [
+    {
+      "from": "06:00",
+      "index": 1,
+      "night": false,
+      "planet": 3,
+      "to": "07:30"
+    },
+    {
+      "from": "07:30",
+      "index": 2,
+      "night": false,
+      "planet": 1,
+      "to": "09:00"
+    },
+    {
+      "from": "09:00",
+      "index": 3,
+      "night": false,
+      "planet": 6,
+      "to": "10:30"
+    },
+    {
+      "from": "10:30",
+      "index": 4,
+      "night": false,
+      "planet": 4,
+      "to": "12:00"
+    },
+    {
+      "from": "12:00",
+      "index": 5,
+      "night": false,
+      "planet": 2,
+      "to": "13:30"
+    },
+    {
+      "from": "13:30",
+      "index": 6,
+      "night": false,
+      "planet": 7,
+      "to": "15:00"
+    },
+    {
+      "from": "15:00",
+      "index": 7,
+      "night": false,
+      "planet": 5,
+      "to": "16:30"
+    },
+    {
+      "from": "16:30",
+      "index": 8,
+      "night": false,
+      "planet": 3,
+      "to": "18:00"
+    },
+    {
+      "from": "18:00",
+      "index": 1,
+      "night": true,
+      "planet": 3,
+      "to": "19:30"
+    },
+    {
+      "from": "19:30",
+      "index": 2,
+      "night": true,
+      "planet": 7,
+      "to": "21:00"
+    },
+    {
+      "from": "21:00",
+      "index": 3,
+      "night": true,
+      "planet": 4,
+      "to": "22:30"
+    },
+    {
+      "from": "22:30",
+      "index": 4,
+      "night": true,
+      "planet": 1,
+      "to": "00:00"
+    },
+    {
+      "from": "00:00",
+      "index": 5,
+      "night": true,
+      "planet": 5,
+      "to": "01:30"
+    },
+    {
+      "from": "01:30",
+      "index": 6,
+      "night": true,
+      "planet": 2,
+      "to": "03:00"
+    },
+    {
+      "from": "03:00",
+      "index": 7,
+      "night": true,
+      "planet": 6,
+      "to": "04:30"
+    },
+    {
+      "from": "04:30",
+      "index": 8,
+      "night": true,
+      "planet": 3,
+      "to": "06:00"
+    }
+  ],
+  [
+    {
+      "from": "06:00",
+      "index": 1,
+      "night": false,
+      "planet": 3,
+      "to": "07:30"
+    },
+    {
+      "from": "07:30",
+      "index": 2,
+      "night": false,
+      "planet": 1,
+      "to": "09:00"
+    },
+    {
+      "from": "09:00",
+      "index": 3,
+      "night": false,
+      "planet": 6,
+      "to": "10:30"
+    },
+    {
+      "from": "10:30",
+      "index": 4,
+      "night": false,
+      "planet": 4,
+      "to": "12:00"
+    },
+    {
+      "from": "12:00",
+      "index": 5,
+      "night": false,
+      "planet": 2,
+      "to": "13:30"
+    },
+    {
+      "from": "13:30",
+      "index": 6,
+      "night": false,
+      "planet": 7,
+      "to": "15:00"
+    },
+    {
+      "from": "15:00",
+      "index": 7,
+      "night": false,
+      "planet": 5,
+      "to": "16:30"
+    },
+    {
+      "from": "16:30",
+      "index": 8,
+      "night": false,
+      "planet": 3,
+      "to": "18:00"
+    },
+    {
+      "from": "18:00",
+      "index": 1,
+      "night": true,
+      "planet": 3,
+      "to": "19:30"
+    },
+    {
+      "from": "19:30",
+      "index": 2,
+      "night": true,
+      "planet": 7,
+      "to": "21:00"
+    },
+    {
+      "from": "21:00",
+      "index": 3,
+      "night": true,
+      "planet": 4,
+      "to": "22:30"
+    },
+    {
+      "from": "22:30",
+      "index": 4,
+      "night": true,
+      "planet": 1,
+      "to": "00:00"
+    },
+    {
+      "from": "00:00",
+      "index": 5,
+      "night": true,
+      "planet": 5,
+      "to": "01:30"
+    },
+    {
+      "from": "01:30",
+      "index": 6,
+      "night": true,
+      "planet": 2,
+      "to": "03:00"
+    },
+    {
+      "from": "03:00",
+      "index": 7,
+      "night": true,
+      "planet": 6,
+      "to": "04:30"
+    },
+    {
+      "from": "04:30",
+      "index": 8,
+      "night": true,
+      "planet": 3,
+      "to": "06:00"
+    }
+  ]
+]
+
+==================== Western: westernMonth ====================
+
+[
+  {
+    "date": "2026-12-01T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2026-12-01T06:09:14.538Z",
+        "kind": "phase",
+        "quarter": 3
+      }
+    ],
+    "iso": "2026-12-01",
+    "moonSign": "Virgo",
+    "phase": 273.03495
+  },
+  {
+    "date": "2026-12-02T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2026-12-02T20:04:41.250Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Libra"
+      }
+    ],
+    "iso": "2026-12-02",
+    "moonSign": "Virgo",
+    "phase": 285.291568
+  },
+  {
+    "date": "2026-12-03T00:00:00.000Z",
+    "events": [],
+    "iso": "2026-12-03",
+    "moonSign": "Libra",
+    "phase": 297.256464
+  },
+  {
+    "date": "2026-12-04T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2026-12-04T08:15:00.000Z",
+        "body": "Venus",
+        "kind": "ingress",
+        "to": "Scorpio"
+      }
+    ],
+    "iso": "2026-12-04",
+    "moonSign": "Libra",
+    "phase": 308.976221
+  },
+  {
+    "date": "2026-12-05T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2026-12-05T04:35:37.500Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Scorpio"
+      }
+    ],
+    "iso": "2026-12-05",
+    "moonSign": "Scorpio",
+    "phase": 320.492215
+  },
+  {
+    "date": "2026-12-06T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2026-12-06T08:33:59.062Z",
+        "body": "Mercury",
+        "kind": "ingress",
+        "to": "Sagittarius"
+      }
+    ],
+    "iso": "2026-12-06",
+    "moonSign": "Scorpio",
+    "phase": 331.837404
+  },
+  {
+    "date": "2026-12-07T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2026-12-07T15:06:33.750Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Sagittarius"
+      }
+    ],
+    "iso": "2026-12-07",
+    "moonSign": "Scorpio",
+    "phase": 343.036283
+  },
+  {
+    "date": "2026-12-08T00:00:00.000Z",
+    "events": [],
+    "iso": "2026-12-08",
+    "moonSign": "Sagittarius",
+    "phase": 354.107449
+  },
+  {
+    "date": "2026-12-09T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2026-12-09T00:52:31.284Z",
+        "kind": "phase",
+        "quarter": 0
+      }
+    ],
+    "iso": "2026-12-09",
+    "moonSign": "Sagittarius",
+    "phase": 5.06772
+  },
+  {
+    "date": "2026-12-10T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2026-12-10T03:09:22.500Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Capricorn"
+      },
+      {
+        "at": "2026-12-10T23:24:08.437Z",
+        "body": "Saturn",
+        "direct": true,
+        "kind": "station"
+      }
+    ],
+    "iso": "2026-12-10",
+    "moonSign": "Capricorn",
+    "phase": 15.936618
+  },
+  {
+    "date": "2026-12-11T00:00:00.000Z",
+    "events": [],
+    "iso": "2026-12-11",
+    "moonSign": "Capricorn",
+    "phase": 26.740412
+  },
+  {
+    "date": "2026-12-12T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2026-12-12T16:05:37.500Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Aquarius"
+      },
+      {
+        "at": "2026-12-12T22:13:49.687Z",
+        "body": "Neptune",
+        "direct": true,
+        "kind": "station"
+      }
+    ],
+    "iso": "2026-12-12",
+    "moonSign": "Capricorn",
+    "phase": 37.515347
+  },
+  {
+    "date": "2026-12-13T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2026-12-13T00:59:03.750Z",
+        "body": "Jupiter",
+        "direct": false,
+        "kind": "station"
+      }
+    ],
+    "iso": "2026-12-13",
+    "moonSign": "Aquarius",
+    "phase": 48.309822
+  },
+  {
+    "date": "2026-12-14T00:00:00.000Z",
+    "events": [],
+    "iso": "2026-12-14",
+    "moonSign": "Aquarius",
+    "phase": 59.18516
+  },
+  {
+    "date": "2026-12-15T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2026-12-15T04:35:37.500Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Pisces"
+      }
+    ],
+    "iso": "2026-12-15",
+    "moonSign": "Pisces",
+    "phase": 70.214581
+  },
+  {
+    "date": "2026-12-16T00:00:00.000Z",
+    "events": [],
+    "iso": "2026-12-16",
+    "moonSign": "Pisces",
+    "phase": 81.480136
+  },
+  {
+    "date": "2026-12-17T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2026-12-17T05:43:14.883Z",
+        "kind": "phase",
+        "quarter": 1
+      },
+      {
+        "at": "2026-12-17T14:34:41.250Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Aries"
+      }
+    ],
+    "iso": "2026-12-17",
+    "moonSign": "Pisces",
+    "phase": 93.067405
+  },
+  {
+    "date": "2026-12-18T00:00:00.000Z",
+    "events": [],
+    "iso": "2026-12-18",
+    "moonSign": "Aries",
+    "phase": 105.057514
+  },
+  {
+    "date": "2026-12-19T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2026-12-19T20:30:00.000Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Taurus"
+      }
+    ],
+    "iso": "2026-12-19",
+    "moonSign": "Aries",
+    "phase": 117.515797
+  },
+  {
+    "date": "2026-12-20T00:00:00.000Z",
+    "events": [],
+    "iso": "2026-12-20",
+    "moonSign": "Taurus",
+    "phase": 130.477098
+  },
+  {
+    "date": "2026-12-21T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2026-12-21T20:50:51.562Z",
+        "body": "Sun",
+        "kind": "ingress",
+        "to": "Capricorn"
+      },
+      {
+        "at": "2026-12-21T22:27:11.250Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Gemini"
+      }
+    ],
+    "iso": "2026-12-21",
+    "moonSign": "Taurus",
+    "phase": 143.92998
+  },
+  {
+    "date": "2026-12-22T00:00:00.000Z",
+    "events": [],
+    "iso": "2026-12-22",
+    "moonSign": "Gemini",
+    "phase": 157.805198
+  },
+  {
+    "date": "2026-12-23T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2026-12-23T21:59:03.750Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Cancer"
+      }
+    ],
+    "iso": "2026-12-23",
+    "moonSign": "Gemini",
+    "phase": 171.97527
+  },
+  {
+    "date": "2026-12-24T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2026-12-24T01:28:45.040Z",
+        "kind": "phase",
+        "quarter": 2
+      }
+    ],
+    "iso": "2026-12-24",
+    "moonSign": "Cancer",
+    "phase": 186.269385
+  },
+  {
+    "date": "2026-12-25T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2026-12-25T18:23:12.187Z",
+        "body": "Mercury",
+        "kind": "ingress",
+        "to": "Capricorn"
+      },
+      {
+        "at": "2026-12-25T21:12:11.250Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Leo"
+      }
+    ],
+    "iso": "2026-12-25",
+    "moonSign": "Cancer",
+    "phase": 200.501494
+  },
+  {
+    "date": "2026-12-26T00:00:00.000Z",
+    "events": [],
+    "iso": "2026-12-26",
+    "moonSign": "Leo",
+    "phase": 214.502765
+  },
+  {
+    "date": "2026-12-27T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2026-12-27T22:13:07.500Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Virgo"
+      }
+    ],
+    "iso": "2026-12-27",
+    "moonSign": "Leo",
+    "phase": 228.1473
+  },
+  {
+    "date": "2026-12-28T00:00:00.000Z",
+    "events": [],
+    "iso": "2026-12-28",
+    "moonSign": "Virgo",
+    "phase": 241.363733
+  },
+  {
+    "date": "2026-12-29T00:00:00.000Z",
+    "events": [],
+    "iso": "2026-12-29",
+    "moonSign": "Virgo",
+    "phase": 254.132452
+  },
+  {
+    "date": "2026-12-30T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2026-12-30T02:27:11.250Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Libra"
+      },
+      {
+        "at": "2026-12-30T19:00:07.341Z",
+        "kind": "phase",
+        "quarter": 3
+      }
+    ],
+    "iso": "2026-12-30",
+    "moonSign": "Libra",
+    "phase": 266.473765
+  },
+  {
+    "date": "2026-12-31T00:00:00.000Z",
+    "events": [],
+    "iso": "2026-12-31",
+    "moonSign": "Libra",
+    "phase": 278.433518
+  }
+]
+
+==================== Western: retrograde periods of the year ====================
+
+[
+  {
+    "body": "Mercury",
+    "from": "2026-02-26T06:47:48.750Z",
+    "to": "2026-03-20T19:37:01.875Z"
+  },
+  {
+    "body": "Mercury",
+    "from": "2026-06-29T17:37:30.000Z",
+    "to": "2026-07-23T22:55:18.750Z"
+  },
+  {
+    "body": "Venus",
+    "from": "2026-10-03T07:09:36.562Z",
+    "to": "2026-11-14T00:21:47.812Z"
+  },
+  {
+    "body": "Mercury",
+    "from": "2026-10-24T07:11:43.125Z",
+    "to": "2026-11-13T15:55:32.812Z"
+  }
+]
+
+==================== Western: planetary hours on the 15th, Bangkok ====================
+
+[
+  {
+    "from": "2026-12-15T23:33:47.615Z",
+    "index": 1,
+    "night": false,
+    "ruler": "Mars",
+    "to": "2026-12-16T00:30:24.257Z"
+  },
+  {
+    "from": "2026-12-16T00:30:24.257Z",
+    "index": 2,
+    "night": false,
+    "ruler": "Sun",
+    "to": "2026-12-16T01:27:00.899Z"
+  },
+  {
+    "from": "2026-12-16T01:27:00.899Z",
+    "index": 3,
+    "night": false,
+    "ruler": "Venus",
+    "to": "2026-12-16T02:23:37.541Z"
+  },
+  {
+    "from": "2026-12-16T02:23:37.541Z",
+    "index": 4,
+    "night": false,
+    "ruler": "Mercury",
+    "to": "2026-12-16T03:20:14.183Z"
+  },
+  {
+    "from": "2026-12-16T03:20:14.183Z",
+    "index": 5,
+    "night": false,
+    "ruler": "Moon",
+    "to": "2026-12-16T04:16:50.825Z"
+  },
+  {
+    "from": "2026-12-16T04:16:50.825Z",
+    "index": 6,
+    "night": false,
+    "ruler": "Saturn",
+    "to": "2026-12-16T05:13:27.467Z"
+  },
+  {
+    "from": "2026-12-16T05:13:27.467Z",
+    "index": 7,
+    "night": false,
+    "ruler": "Jupiter",
+    "to": "2026-12-16T06:10:04.109Z"
+  },
+  {
+    "from": "2026-12-16T06:10:04.109Z",
+    "index": 8,
+    "night": false,
+    "ruler": "Mars",
+    "to": "2026-12-16T07:06:40.751Z"
+  },
+  {
+    "from": "2026-12-16T07:06:40.751Z",
+    "index": 9,
+    "night": false,
+    "ruler": "Sun",
+    "to": "2026-12-16T08:03:17.393Z"
+  },
+  {
+    "from": "2026-12-16T08:03:17.393Z",
+    "index": 10,
+    "night": false,
+    "ruler": "Venus",
+    "to": "2026-12-16T08:59:54.035Z"
+  },
+  {
+    "from": "2026-12-16T08:59:54.035Z",
+    "index": 11,
+    "night": false,
+    "ruler": "Mercury",
+    "to": "2026-12-16T09:56:30.677Z"
+  },
+  {
+    "from": "2026-12-16T09:56:30.677Z",
+    "index": 12,
+    "night": false,
+    "ruler": "Moon",
+    "to": "2026-12-16T10:53:07.320Z"
+  },
+  {
+    "from": "2026-12-16T10:53:07.320Z",
+    "index": 1,
+    "night": true,
+    "ruler": "Saturn",
+    "to": "2026-12-16T11:56:33.347Z"
+  },
+  {
+    "from": "2026-12-16T11:56:33.347Z",
+    "index": 2,
+    "night": true,
+    "ruler": "Jupiter",
+    "to": "2026-12-16T12:59:59.374Z"
+  },
+  {
+    "from": "2026-12-16T12:59:59.374Z",
+    "index": 3,
+    "night": true,
+    "ruler": "Mars",
+    "to": "2026-12-16T14:03:25.402Z"
+  },
+  {
+    "from": "2026-12-16T14:03:25.402Z",
+    "index": 4,
+    "night": true,
+    "ruler": "Sun",
+    "to": "2026-12-16T15:06:51.429Z"
+  },
+  {
+    "from": "2026-12-16T15:06:51.429Z",
+    "index": 5,
+    "night": true,
+    "ruler": "Venus",
+    "to": "2026-12-16T16:10:17.456Z"
+  },
+  {
+    "from": "2026-12-16T16:10:17.456Z",
+    "index": 6,
+    "night": true,
+    "ruler": "Mercury",
+    "to": "2026-12-16T17:13:43.484Z"
+  },
+  {
+    "from": "2026-12-16T17:13:43.484Z",
+    "index": 7,
+    "night": true,
+    "ruler": "Moon",
+    "to": "2026-12-16T18:17:09.511Z"
+  },
+  {
+    "from": "2026-12-16T18:17:09.511Z",
+    "index": 8,
+    "night": true,
+    "ruler": "Saturn",
+    "to": "2026-12-16T19:20:35.538Z"
+  },
+  {
+    "from": "2026-12-16T19:20:35.538Z",
+    "index": 9,
+    "night": true,
+    "ruler": "Jupiter",
+    "to": "2026-12-16T20:24:01.566Z"
+  },
+  {
+    "from": "2026-12-16T20:24:01.566Z",
+    "index": 10,
+    "night": true,
+    "ruler": "Mars",
+    "to": "2026-12-16T21:27:27.593Z"
+  },
+  {
+    "from": "2026-12-16T21:27:27.593Z",
+    "index": 11,
+    "night": true,
+    "ruler": "Sun",
+    "to": "2026-12-16T22:30:53.620Z"
+  },
+  {
+    "from": "2026-12-16T22:30:53.620Z",
+    "index": 12,
+    "night": true,
+    "ruler": "Venus",
+    "to": "2026-12-16T23:34:19.648Z"
+  }
+]
+
+==================== Japanese: nineStarMonth ====================
+
+[
+  {
+    "date": {
+      "day": 1,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "己酉",
+    "lunar": {
+      "day": 23,
+      "month": 10
+    },
+    "marks": [
+      "一粒万倍日"
+    ],
+    "monthBranch": "亥",
+    "rokuyo": "友引",
+    "star": 6
+  },
+  {
+    "date": {
+      "day": 2,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "庚戌",
+    "lunar": {
+      "day": 24,
+      "month": 10
+    },
+    "marks": [
+      "一粒万倍日"
+    ],
+    "monthBranch": "亥",
+    "rokuyo": "先負",
+    "star": 5
+  },
+  {
+    "date": {
+      "day": 3,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "辛亥",
+    "lunar": {
+      "day": 25,
+      "month": 10
+    },
+    "marks": [
+      "三隣亡"
+    ],
+    "monthBranch": "亥",
+    "rokuyo": "仏滅",
+    "star": 4
+  },
+  {
+    "date": {
+      "day": 4,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "壬子",
+    "lunar": {
+      "day": 26,
+      "month": 10
+    },
+    "marks": [],
+    "monthBranch": "亥",
+    "rokuyo": "大安",
+    "star": 3
+  },
+  {
+    "date": {
+      "day": 5,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "癸丑",
+    "lunar": {
+      "day": 27,
+      "month": 10
+    },
+    "marks": [],
+    "monthBranch": "亥",
+    "rokuyo": "赤口",
+    "star": 2
+  },
+  {
+    "date": {
+      "day": 6,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "甲寅",
+    "lunar": {
+      "day": 28,
+      "month": 10
+    },
+    "marks": [
+      "寅の日",
+      "不成就日"
+    ],
+    "monthBranch": "亥",
+    "rokuyo": "先勝",
+    "star": 1
+  },
+  {
+    "date": {
+      "day": 7,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "乙卯",
+    "lunar": {
+      "day": 29,
+      "month": 10
+    },
+    "marks": [],
+    "monthBranch": "子",
+    "rokuyo": "友引",
+    "star": 9
+  },
+  {
+    "date": {
+      "day": 8,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "丙辰",
+    "lunar": {
+      "day": 30,
+      "month": 10
+    },
+    "marks": [],
+    "monthBranch": "子",
+    "rokuyo": "先負",
+    "star": 8
+  },
+  {
+    "date": {
+      "day": 9,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "丁巳",
+    "lunar": {
+      "day": 1,
+      "month": 11
+    },
+    "marks": [
+      "巳の日"
+    ],
+    "monthBranch": "子",
+    "rokuyo": "大安",
+    "star": 7
+  },
+  {
+    "date": {
+      "day": 10,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "戊午",
+    "lunar": {
+      "day": 2,
+      "month": 11
+    },
+    "marks": [],
+    "monthBranch": "子",
+    "rokuyo": "赤口",
+    "star": 6
+  },
+  {
+    "date": {
+      "day": 11,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "己未",
+    "lunar": {
+      "day": 3,
+      "month": 11
+    },
+    "marks": [],
+    "monthBranch": "子",
+    "rokuyo": "先勝",
+    "star": 5
+  },
+  {
+    "date": {
+      "day": 12,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "庚申",
+    "lunar": {
+      "day": 4,
+      "month": 11
+    },
+    "marks": [],
+    "monthBranch": "子",
+    "rokuyo": "友引",
+    "star": 4
+  },
+  {
+    "date": {
+      "day": 13,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "辛酉",
+    "lunar": {
+      "day": 5,
+      "month": 11
+    },
+    "marks": [
+      "不成就日"
+    ],
+    "monthBranch": "子",
+    "rokuyo": "先負",
+    "star": 3
+  },
+  {
+    "date": {
+      "day": 14,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "壬戌",
+    "lunar": {
+      "day": 6,
+      "month": 11
+    },
+    "marks": [],
+    "monthBranch": "子",
+    "rokuyo": "仏滅",
+    "star": 2
+  },
+  {
+    "date": {
+      "day": 15,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "癸亥",
+    "lunar": {
+      "day": 7,
+      "month": 11
+    },
+    "marks": [
+      "一粒万倍日"
+    ],
+    "monthBranch": "子",
+    "rokuyo": "大安",
+    "star": 1
+  },
+  {
+    "date": {
+      "day": 16,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "甲子",
+    "lunar": {
+      "day": 8,
+      "month": 11
+    },
+    "marks": [
+      "天赦日",
+      "一粒万倍日"
+    ],
+    "monthBranch": "子",
+    "rokuyo": "赤口",
+    "star": 1
+  },
+  {
+    "date": {
+      "day": 17,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "乙丑",
+    "lunar": {
+      "day": 9,
+      "month": 11
+    },
+    "marks": [],
+    "monthBranch": "子",
+    "rokuyo": "先勝",
+    "star": 2
+  },
+  {
+    "date": {
+      "day": 18,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "丙寅",
+    "lunar": {
+      "day": 10,
+      "month": 11
+    },
+    "marks": [
+      "寅の日",
+      "三隣亡"
+    ],
+    "monthBranch": "子",
+    "rokuyo": "友引",
+    "star": 3
+  },
+  {
+    "date": {
+      "day": 19,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "丁卯",
+    "lunar": {
+      "day": 11,
+      "month": 11
+    },
+    "marks": [],
+    "monthBranch": "子",
+    "rokuyo": "先負",
+    "star": 4
+  },
+  {
+    "date": {
+      "day": 20,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "戊辰",
+    "lunar": {
+      "day": 12,
+      "month": 11
+    },
+    "marks": [],
+    "monthBranch": "子",
+    "rokuyo": "仏滅",
+    "star": 5
+  },
+  {
+    "date": {
+      "day": 21,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "己巳",
+    "lunar": {
+      "day": 13,
+      "month": 11
+    },
+    "marks": [
+      "己巳の日",
+      "不成就日"
+    ],
+    "monthBranch": "子",
+    "rokuyo": "大安",
+    "star": 6
+  },
+  {
+    "date": {
+      "day": 22,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "庚午",
+    "lunar": {
+      "day": 14,
+      "month": 11
+    },
+    "marks": [],
+    "monthBranch": "子",
+    "rokuyo": "赤口",
+    "star": 7
+  },
+  {
+    "date": {
+      "day": 23,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "辛未",
+    "lunar": {
+      "day": 15,
+      "month": 11
+    },
+    "marks": [],
+    "monthBranch": "子",
+    "rokuyo": "先勝",
+    "star": 8
+  },
+  {
+    "date": {
+      "day": 24,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "壬申",
+    "lunar": {
+      "day": 16,
+      "month": 11
+    },
+    "marks": [],
+    "monthBranch": "子",
+    "rokuyo": "友引",
+    "star": 9
+  },
+  {
+    "date": {
+      "day": 25,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "癸酉",
+    "lunar": {
+      "day": 17,
+      "month": 11
+    },
+    "marks": [],
+    "monthBranch": "子",
+    "rokuyo": "先負",
+    "star": 1
+  },
+  {
+    "date": {
+      "day": 26,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "甲戌",
+    "lunar": {
+      "day": 18,
+      "month": 11
+    },
+    "marks": [],
+    "monthBranch": "子",
+    "rokuyo": "仏滅",
+    "star": 2
+  },
+  {
+    "date": {
+      "day": 27,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "乙亥",
+    "lunar": {
+      "day": 19,
+      "month": 11
+    },
+    "marks": [
+      "一粒万倍日"
+    ],
+    "monthBranch": "子",
+    "rokuyo": "大安",
+    "star": 3
+  },
+  {
+    "date": {
+      "day": 28,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "丙子",
+    "lunar": {
+      "day": 20,
+      "month": 11
+    },
+    "marks": [
+      "一粒万倍日"
+    ],
+    "monthBranch": "子",
+    "rokuyo": "赤口",
+    "star": 4
+  },
+  {
+    "date": {
+      "day": 29,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "丁丑",
+    "lunar": {
+      "day": 21,
+      "month": 11
+    },
+    "marks": [
+      "不成就日"
+    ],
+    "monthBranch": "子",
+    "rokuyo": "先勝",
+    "star": 5
+  },
+  {
+    "date": {
+      "day": 30,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "戊寅",
+    "lunar": {
+      "day": 22,
+      "month": 11
+    },
+    "marks": [
+      "寅の日",
+      "三隣亡"
+    ],
+    "monthBranch": "子",
+    "rokuyo": "友引",
+    "star": 6
+  },
+  {
+    "date": {
+      "day": 31,
+      "month": 12,
+      "year": 2026
+    },
+    "ganzhi": "己卯",
+    "lunar": {
+      "day": 23,
+      "month": 11
+    },
+    "marks": [],
+    "monthBranch": "子",
+    "rokuyo": "先負",
+    "star": 7
+  }
+]
+
+==================== Korean: koreanMonth ====================
+
+[
+  {
+    "date": {
+      "day": 1,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "酉",
+      "stem": "己"
+    },
+    "lunar": {
+      "big": true,
+      "day": 23,
+      "leap": false,
+      "month": 10,
+      "year": 2026
+    },
+    "monthBranch": "亥",
+    "officer": {
+      "avoid": "burials",
+      "en": "Open",
+      "goodFor": "openings, weddings, starting school or work, moving in, building",
+      "hanja": "開",
+      "ko": "개",
+      "tone": "good"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 2
+  },
+  {
+    "date": {
+      "day": 2,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "戌",
+      "stem": "庚"
+    },
+    "lunar": {
+      "big": true,
+      "day": 24,
+      "leap": false,
+      "month": 10,
+      "year": 2026
+    },
+    "monthBranch": "亥",
+    "officer": {
+      "avoid": "openings, travel and starting treatment",
+      "en": "Close",
+      "goodFor": "burials, saving, building walls and dykes, closing things off",
+      "hanja": "閉",
+      "ko": "폐",
+      "tone": "bad"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 3
+  },
+  {
+    "date": {
+      "day": 3,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "亥",
+      "stem": "辛"
+    },
+    "lunar": {
+      "big": true,
+      "day": 25,
+      "leap": false,
+      "month": 10,
+      "year": 2026
+    },
+    "monthBranch": "亥",
+    "officer": {
+      "avoid": "digging, breaking ground and boat trips",
+      "en": "Establish",
+      "goodFor": "starting things, applying, meeting superiors, setting out on a trip",
+      "hanja": "建",
+      "ko": "건",
+      "tone": "plain"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 4
+  },
+  {
+    "date": {
+      "day": 4,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "子",
+      "stem": "壬"
+    },
+    "lunar": {
+      "big": true,
+      "day": 26,
+      "leap": false,
+      "month": 10,
+      "year": 2026
+    },
+    "monthBranch": "亥",
+    "officer": {
+      "avoid": "weddings and lending money",
+      "en": "Remove",
+      "goodFor": "cleaning out, clearing debts and clutter, medical treatment, ancestral rites",
+      "hanja": "除",
+      "ko": "제",
+      "tone": "good"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 5
+  },
+  {
+    "date": {
+      "day": 5,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "丑",
+      "stem": "癸"
+    },
+    "lunar": {
+      "big": true,
+      "day": 27,
+      "leap": false,
+      "month": 10,
+      "year": 2026
+    },
+    "monthBranch": "亥",
+    "officer": {
+      "avoid": "taking up a new post, lawsuits and burials",
+      "en": "Full",
+      "goodFor": "prayer, offerings, stocking up and storing",
+      "hanja": "滿",
+      "ko": "만",
+      "tone": "plain"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 6
+  },
+  {
+    "date": {
+      "day": 6,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "寅",
+      "stem": "甲"
+    },
+    "lunar": {
+      "big": true,
+      "day": 28,
+      "leap": false,
+      "month": 10,
+      "year": 2026
+    },
+    "monthBranch": "亥",
+    "officer": {
+      "avoid": "planting and big openings",
+      "en": "Level",
+      "goodFor": "repairs, painting, levelling ground and road work",
+      "hanja": "平",
+      "ko": "평",
+      "tone": "plain"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 0
+  },
+  {
+    "date": {
+      "day": 7,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "卯",
+      "stem": "乙"
+    },
+    "lunar": {
+      "big": true,
+      "day": 29,
+      "leap": false,
+      "month": 10,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "planting and big openings",
+      "en": "Level",
+      "goodFor": "repairs, painting, levelling ground and road work",
+      "hanja": "平",
+      "ko": "평",
+      "tone": "plain"
+    },
+    "sonEomneun": true,
+    "terms": [
+      {
+        "day": 20794,
+        "en": "Major Snow",
+        "hanja": "大雪",
+        "jie": true,
+        "ko": "대설",
+        "monthBranch": "子",
+        "time": "11:53",
+        "utcMs": 1796611967191
+      }
+    ],
+    "weekday": 1
+  },
+  {
+    "date": {
+      "day": 8,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "辰",
+      "stem": "丙"
+    },
+    "lunar": {
+      "big": true,
+      "day": 30,
+      "leap": false,
+      "month": 10,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "lawsuits and long journeys",
+      "en": "Settle",
+      "goodFor": "contracts, engagements and weddings, hiring, buying animals",
+      "hanja": "定",
+      "ko": "정",
+      "tone": "good"
+    },
+    "sonEomneun": true,
+    "terms": [],
+    "weekday": 2
+  },
+  {
+    "date": {
+      "day": 9,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "巳",
+      "stem": "丁"
+    },
+    "lunar": {
+      "big": true,
+      "day": 1,
+      "leap": false,
+      "month": 11,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "moving house, opening a shop and taking money out",
+      "en": "Hold",
+      "goodFor": "building work, planting, catching pests, firming up plans",
+      "hanja": "執",
+      "ko": "집",
+      "tone": "good"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 3
+  },
+  {
+    "date": {
+      "day": 10,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "午",
+      "stem": "戊"
+    },
+    "lunar": {
+      "big": true,
+      "day": 2,
+      "leap": false,
+      "month": 11,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "almost everything: weddings, moves, contracts and openings",
+      "en": "Break",
+      "goodFor": "demolition and breaking up old things only",
+      "hanja": "破",
+      "ko": "파",
+      "tone": "bad"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 4
+  },
+  {
+    "date": {
+      "day": 11,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "未",
+      "stem": "己"
+    },
+    "lunar": {
+      "big": true,
+      "day": 3,
+      "leap": false,
+      "month": 11,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "climbing, boats and risky ventures",
+      "en": "Danger",
+      "goodFor": "rites and prayer, quiet careful work",
+      "hanja": "危",
+      "ko": "위",
+      "tone": "good"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 5
+  },
+  {
+    "date": {
+      "day": 12,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "申",
+      "stem": "庚"
+    },
+    "lunar": {
+      "big": true,
+      "day": 4,
+      "leap": false,
+      "month": 11,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "lawsuits",
+      "en": "Achieve",
+      "goodFor": "almost everything: weddings, moving, opening a business, starting school",
+      "hanja": "成",
+      "ko": "성",
+      "tone": "good"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 6
+  },
+  {
+    "date": {
+      "day": 13,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "酉",
+      "stem": "辛"
+    },
+    "lunar": {
+      "big": true,
+      "day": 5,
+      "leap": false,
+      "month": 11,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "funerals and starting medical treatment",
+      "en": "Receive",
+      "goodFor": "harvest, collecting money owed, storing, buying",
+      "hanja": "收",
+      "ko": "수",
+      "tone": "plain"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 0
+  },
+  {
+    "date": {
+      "day": 14,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "戌",
+      "stem": "壬"
+    },
+    "lunar": {
+      "big": true,
+      "day": 6,
+      "leap": false,
+      "month": 11,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "burials",
+      "en": "Open",
+      "goodFor": "openings, weddings, starting school or work, moving in, building",
+      "hanja": "開",
+      "ko": "개",
+      "tone": "good"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 1
+  },
+  {
+    "date": {
+      "day": 15,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "亥",
+      "stem": "癸"
+    },
+    "lunar": {
+      "big": true,
+      "day": 7,
+      "leap": false,
+      "month": 11,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "openings, travel and starting treatment",
+      "en": "Close",
+      "goodFor": "burials, saving, building walls and dykes, closing things off",
+      "hanja": "閉",
+      "ko": "폐",
+      "tone": "bad"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 2
+  },
+  {
+    "date": {
+      "day": 16,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "子",
+      "stem": "甲"
+    },
+    "lunar": {
+      "big": true,
+      "day": 8,
+      "leap": false,
+      "month": 11,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "digging, breaking ground and boat trips",
+      "en": "Establish",
+      "goodFor": "starting things, applying, meeting superiors, setting out on a trip",
+      "hanja": "建",
+      "ko": "건",
+      "tone": "plain"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 3
+  },
+  {
+    "date": {
+      "day": 17,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "丑",
+      "stem": "乙"
+    },
+    "lunar": {
+      "big": true,
+      "day": 9,
+      "leap": false,
+      "month": 11,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "weddings and lending money",
+      "en": "Remove",
+      "goodFor": "cleaning out, clearing debts and clutter, medical treatment, ancestral rites",
+      "hanja": "除",
+      "ko": "제",
+      "tone": "good"
+    },
+    "sonEomneun": true,
+    "terms": [],
+    "weekday": 4
+  },
+  {
+    "date": {
+      "day": 18,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "寅",
+      "stem": "丙"
+    },
+    "lunar": {
+      "big": true,
+      "day": 10,
+      "leap": false,
+      "month": 11,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "taking up a new post, lawsuits and burials",
+      "en": "Full",
+      "goodFor": "prayer, offerings, stocking up and storing",
+      "hanja": "滿",
+      "ko": "만",
+      "tone": "plain"
+    },
+    "sonEomneun": true,
+    "terms": [],
+    "weekday": 5
+  },
+  {
+    "date": {
+      "day": 19,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "卯",
+      "stem": "丁"
+    },
+    "lunar": {
+      "big": true,
+      "day": 11,
+      "leap": false,
+      "month": 11,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "planting and big openings",
+      "en": "Level",
+      "goodFor": "repairs, painting, levelling ground and road work",
+      "hanja": "平",
+      "ko": "평",
+      "tone": "plain"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 6
+  },
+  {
+    "date": {
+      "day": 20,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "辰",
+      "stem": "戊"
+    },
+    "lunar": {
+      "big": true,
+      "day": 12,
+      "leap": false,
+      "month": 11,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "lawsuits and long journeys",
+      "en": "Settle",
+      "goodFor": "contracts, engagements and weddings, hiring, buying animals",
+      "hanja": "定",
+      "ko": "정",
+      "tone": "good"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 0
+  },
+  {
+    "date": {
+      "day": 21,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "巳",
+      "stem": "己"
+    },
+    "lunar": {
+      "big": true,
+      "day": 13,
+      "leap": false,
+      "month": 11,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "moving house, opening a shop and taking money out",
+      "en": "Hold",
+      "goodFor": "building work, planting, catching pests, firming up plans",
+      "hanja": "執",
+      "ko": "집",
+      "tone": "good"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 1
+  },
+  {
+    "date": {
+      "day": 22,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [
+      {
+        "en": "Winter solstice (red bean porridge day)",
+        "hanja": "冬至",
+        "ko": "동지",
+        "publicHoliday": false,
+        "traditional": true
+      }
+    ],
+    "ilJin": {
+      "branch": "午",
+      "stem": "庚"
+    },
+    "lunar": {
+      "big": true,
+      "day": 14,
+      "leap": false,
+      "month": 11,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "almost everything: weddings, moves, contracts and openings",
+      "en": "Break",
+      "goodFor": "demolition and breaking up old things only",
+      "hanja": "破",
+      "ko": "파",
+      "tone": "bad"
+    },
+    "sonEomneun": false,
+    "terms": [
+      {
+        "day": 20809,
+        "en": "Winter Solstice",
+        "hanja": "冬至",
+        "jie": false,
+        "ko": "동지",
+        "time": "05:50",
+        "utcMs": 1797886222187
+      }
+    ],
+    "weekday": 2
+  },
+  {
+    "date": {
+      "day": 23,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "未",
+      "stem": "辛"
+    },
+    "lunar": {
+      "big": true,
+      "day": 15,
+      "leap": false,
+      "month": 11,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "climbing, boats and risky ventures",
+      "en": "Danger",
+      "goodFor": "rites and prayer, quiet careful work",
+      "hanja": "危",
+      "ko": "위",
+      "tone": "good"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 3
+  },
+  {
+    "date": {
+      "day": 24,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "申",
+      "stem": "壬"
+    },
+    "lunar": {
+      "big": true,
+      "day": 16,
+      "leap": false,
+      "month": 11,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "lawsuits",
+      "en": "Achieve",
+      "goodFor": "almost everything: weddings, moving, opening a business, starting school",
+      "hanja": "成",
+      "ko": "성",
+      "tone": "good"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 4
+  },
+  {
+    "date": {
+      "day": 25,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [
+      {
+        "en": "Christmas Day",
+        "ko": "성탄절",
+        "publicHoliday": true,
+        "traditional": false
+      }
+    ],
+    "ilJin": {
+      "branch": "酉",
+      "stem": "癸"
+    },
+    "lunar": {
+      "big": true,
+      "day": 17,
+      "leap": false,
+      "month": 11,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "funerals and starting medical treatment",
+      "en": "Receive",
+      "goodFor": "harvest, collecting money owed, storing, buying",
+      "hanja": "收",
+      "ko": "수",
+      "tone": "plain"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 5
+  },
+  {
+    "date": {
+      "day": 26,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "戌",
+      "stem": "甲"
+    },
+    "lunar": {
+      "big": true,
+      "day": 18,
+      "leap": false,
+      "month": 11,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "burials",
+      "en": "Open",
+      "goodFor": "openings, weddings, starting school or work, moving in, building",
+      "hanja": "開",
+      "ko": "개",
+      "tone": "good"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 6
+  },
+  {
+    "date": {
+      "day": 27,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "亥",
+      "stem": "乙"
+    },
+    "lunar": {
+      "big": true,
+      "day": 19,
+      "leap": false,
+      "month": 11,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "openings, travel and starting treatment",
+      "en": "Close",
+      "goodFor": "burials, saving, building walls and dykes, closing things off",
+      "hanja": "閉",
+      "ko": "폐",
+      "tone": "bad"
+    },
+    "sonEomneun": true,
+    "terms": [],
+    "weekday": 0
+  },
+  {
+    "date": {
+      "day": 28,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "子",
+      "stem": "丙"
+    },
+    "lunar": {
+      "big": true,
+      "day": 20,
+      "leap": false,
+      "month": 11,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "digging, breaking ground and boat trips",
+      "en": "Establish",
+      "goodFor": "starting things, applying, meeting superiors, setting out on a trip",
+      "hanja": "建",
+      "ko": "건",
+      "tone": "plain"
+    },
+    "sonEomneun": true,
+    "terms": [],
+    "weekday": 1
+  },
+  {
+    "date": {
+      "day": 29,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "丑",
+      "stem": "丁"
+    },
+    "lunar": {
+      "big": true,
+      "day": 21,
+      "leap": false,
+      "month": 11,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "weddings and lending money",
+      "en": "Remove",
+      "goodFor": "cleaning out, clearing debts and clutter, medical treatment, ancestral rites",
+      "hanja": "除",
+      "ko": "제",
+      "tone": "good"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 2
+  },
+  {
+    "date": {
+      "day": 30,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "寅",
+      "stem": "戊"
+    },
+    "lunar": {
+      "big": true,
+      "day": 22,
+      "leap": false,
+      "month": 11,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "taking up a new post, lawsuits and burials",
+      "en": "Full",
+      "goodFor": "prayer, offerings, stocking up and storing",
+      "hanja": "滿",
+      "ko": "만",
+      "tone": "plain"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 3
+  },
+  {
+    "date": {
+      "day": 31,
+      "month": 12,
+      "year": 2026
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "卯",
+      "stem": "己"
+    },
+    "lunar": {
+      "big": true,
+      "day": 23,
+      "leap": false,
+      "month": 11,
+      "year": 2026
+    },
+    "monthBranch": "子",
+    "officer": {
+      "avoid": "planting and big openings",
+      "en": "Level",
+      "goodFor": "repairs, painting, levelling ground and road work",
+      "hanja": "平",
+      "ko": "평",
+      "tone": "plain"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 4
+  }
+]

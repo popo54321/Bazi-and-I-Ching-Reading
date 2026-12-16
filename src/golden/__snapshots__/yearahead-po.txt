@@ -1,0 +1,1758 @@
+
+==================== en ====================
+
+{
+  "best": [
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "Creativity, enjoyment and better health, and underneath it opportunities, side income and a busy social life. For you, the stem Water is favourable and the branch Wood is favourable.",
+          "title": "癸卯 month, from about the 6th",
+          "tone": "good"
+        },
+        {
+          "art": "vedic",
+          "text": "The opening sub-period of your Jupiter major period, until 19 Apr 2027. Jupiter is weak in your chart.",
+          "title": "Jupiter period",
+          "tone": "hard"
+        },
+        {
+          "art": "western",
+          "text": "Jupiter sextile your rising sign.",
+          "title": "Jupiter sextile your rising sign",
+          "tone": "good"
+        },
+        {
+          "art": "ninestar",
+          "text": "Money and fun flow more easily and romance is likely. Enjoy it, but keep spending in check.",
+          "title": "Your star in the west: a time of harvest and enjoyment",
+          "tone": "good"
+        },
+        {
+          "art": "ziwei",
+          "text": "The lunar month puts you yourself at the centre: a time of personal direction and new starts. 8 good days and 0 days to take care.",
+          "title": "Month palace: 命宮 (Life)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "A month to focus on home, family and responsibilities.",
+          "title": "Personal Month 6",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "Saturn in Pisces joins your Mars and Mercury (11 to 19 Mar 2027), touching partner, loss, wealth and children.",
+          "title": "1 trigger from the moving planets (ดาวจร)",
+          "tone": "neutral"
+        }
+      ],
+      "good": 4,
+      "hard": 1,
+      "label": "March 2027",
+      "month": 3,
+      "tone": "good",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "Fresh ideas and breaking out of old routines, and underneath it creativity, enjoyment and better health. For you, the stem Water is favourable and the branch Water is favourable.",
+          "title": "壬子 month, from about the 6th",
+          "tone": "good"
+        },
+        {
+          "art": "vedic",
+          "text": "The Saturn sub-period of your Jupiter major period, until 30 Oct 2029. Saturn is strong in your chart and Jupiter is weak.",
+          "title": "Jupiter–Saturn period",
+          "tone": "mixed"
+        },
+        {
+          "art": "western",
+          "text": "Uranus conjunction your Moon.",
+          "title": "Uranus conjunction your Moon",
+          "tone": "mixed"
+        },
+        {
+          "art": "ninestar",
+          "text": "Money and fun flow more easily and romance is likely. Enjoy it, but keep spending in check.",
+          "title": "Your star in the west: a time of harvest and enjoyment",
+          "tone": "good"
+        },
+        {
+          "art": "ziwei",
+          "text": "The lunar month brings children, students, creativity and pleasure to the fore. 4 good days and 0 days to take care.",
+          "title": "Month palace: 子女 (Children)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "A month to focus on home, family and responsibilities.",
+          "title": "Personal Month 6",
+          "tone": "neutral"
+        }
+      ],
+      "good": 3,
+      "hard": 0,
+      "label": "December 2027",
+      "month": 12,
+      "tone": "good",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "Fresh ideas and breaking out of old routines, and underneath it steady earnings and responsibility. For you, the stem Water is favourable and the branch Wood is favourable.",
+          "title": "壬寅 month, from about the 6th",
+          "tone": "good"
+        },
+        {
+          "art": "vedic",
+          "text": "The opening sub-period of your Jupiter major period, until 19 Apr 2027. Jupiter is weak in your chart.",
+          "title": "Jupiter period",
+          "tone": "hard"
+        },
+        {
+          "art": "western",
+          "text": "The slow planets make no close contact with your personal planets this month, so it runs on your own steam.",
+          "title": "No major slow transits",
+          "tone": "neutral"
+        },
+        {
+          "art": "ninestar",
+          "text": "Work grows and people above you notice your effort. Push ahead, but watch for overwork.",
+          "title": "Your star in the north-west: a busy, productive time",
+          "tone": "good"
+        },
+        {
+          "art": "ziwei",
+          "text": "The lunar month brings siblings, partners and cash flow to the fore. 2 good days and 1 day to take care.",
+          "title": "Month palace: 兄弟 (Siblings)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "A month to expect change, movement and new contacts.",
+          "title": "Personal Month 5",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "Ketu in Leo faces your Saturn (9 to 17 Feb 2027), touching fortune and work. Mars in Leo faces your Saturn (9 to 17 Feb 2027), touching fortune and work.",
+          "title": "2 triggers from the moving planets (ดาวจร)",
+          "tone": "neutral"
+        }
+      ],
+      "good": 3,
+      "hard": 1,
+      "label": "February 2027",
+      "month": 2,
+      "tone": "good",
+      "year": 2027
+    }
+  ],
+  "events": [
+    {
+      "art": "numerology",
+      "date": {
+        "day": 1,
+        "month": 1,
+        "year": 2027
+      },
+      "text": "Life opens up. This is a social, creative, expressive year: good for writing, speaking, socialising, travel for pleasure and anything that shows your talents. The trap is scattering yourself; keep an eye on money and commitments.",
+      "title": "Personal Year 3: a year of expression and enjoyment",
+      "tone": "neutral"
+    },
+    {
+      "art": "bazi",
+      "date": {
+        "day": 4,
+        "month": 2,
+        "year": 2027
+      },
+      "text": "Big tests and chances to take charge, and underneath it study, research and quiet time alone. For you, the stem Fire is unfavourable and the branch Earth is unfavourable. The year counts as challenging for you.",
+      "title": "The 丁未 year begins (立春)",
+      "tone": "hard"
+    },
+    {
+      "art": "ninestar",
+      "date": {
+        "day": 4,
+        "month": 2,
+        "year": 2027
+      },
+      "text": "For the year, a time for groundwork. Results come slowly, so lay foundations and work steadily. It is good for health routines and family.",
+      "title": "New Nine Star year: your star moves to the south-west",
+      "tone": "mixed"
+    },
+    {
+      "art": "ziwei",
+      "date": {
+        "day": 6,
+        "month": 2,
+        "year": 2027
+      },
+      "text": "The year brings money and earning to the fore.",
+      "title": "Lunar New Year: the year falls in your 財帛 (Wealth) palace",
+      "tone": "neutral"
+    },
+    {
+      "art": "western",
+      "date": {
+        "day": 10,
+        "month": 2,
+        "year": 2027
+      },
+      "text": "Until 3 Mar 2027. Double-check contracts, travel plans and messages; good for reviewing and finishing.",
+      "title": "Mercury retrograde",
+      "tone": "mixed"
+    },
+    {
+      "art": "western",
+      "date": {
+        "day": 15,
+        "month": 4,
+        "year": 2027
+      },
+      "text": "The Sun returns to its birth place and your astrological year starts again.",
+      "title": "Your birthday (solar return)",
+      "tone": "neutral"
+    },
+    {
+      "art": "vedic",
+      "date": {
+        "day": 19,
+        "month": 4,
+        "year": 2027
+      },
+      "text": "Saturn colours the next 30 months; it is strong in your chart.",
+      "title": "Jupiter–Saturn sub-period begins",
+      "tone": "good"
+    },
+    {
+      "art": "western",
+      "date": {
+        "day": 11,
+        "month": 6,
+        "year": 2027
+      },
+      "text": "Until 5 Jul 2027. Double-check contracts, travel plans and messages; good for reviewing and finishing.",
+      "title": "Mercury retrograde",
+      "tone": "mixed"
+    },
+    {
+      "art": "western",
+      "date": {
+        "day": 7,
+        "month": 10,
+        "year": 2027
+      },
+      "text": "Until 28 Oct 2027. Double-check contracts, travel plans and messages; good for reviewing and finishing.",
+      "title": "Mercury retrograde",
+      "tone": "mixed"
+    }
+  ],
+  "hardest": [],
+  "months": [
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "Friends, partners and some healthy competition, and underneath it study, research and quiet time alone. For you, the stem Metal is unfavourable and the branch Earth is unfavourable.",
+          "title": "辛丑 month, from about the 6th",
+          "tone": "hard"
+        },
+        {
+          "art": "vedic",
+          "text": "The opening sub-period of your Jupiter major period, until 19 Apr 2027. Jupiter is weak in your chart.",
+          "title": "Jupiter period",
+          "tone": "hard"
+        },
+        {
+          "art": "western",
+          "text": "Saturn sextile your Moon, Saturn conjunction your Mercury and Jupiter trine your Sun. Also 1 lighter contact.",
+          "title": "Saturn sextile your Moon",
+          "tone": "good"
+        },
+        {
+          "art": "ninestar",
+          "text": "Big new ventures are risky now, so finish what you have started and look inward.",
+          "title": "Your star in the centre: a turning point",
+          "tone": "mixed"
+        },
+        {
+          "art": "ziwei",
+          "text": "The lunar month brings children, students, creativity and pleasure to the fore. 10 good days and 2 days to take care.",
+          "title": "Month palace: 子女 (Children)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "A month to work steadily and get organised.",
+          "title": "Personal Month 4",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "Saturn in Pisces joins your Mars and Mercury (11 to 19 Jan 2027), touching partner, loss, wealth and children. Ketu in Virgo faces your Mars and Mercury (11 to 19 Jan 2027), touching partner, loss, wealth and children.",
+          "title": "2 triggers from the moving planets (ดาวจร)",
+          "tone": "neutral"
+        }
+      ],
+      "good": 2,
+      "hard": 2,
+      "label": "January 2027",
+      "month": 1,
+      "tone": "mixed",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "Fresh ideas and breaking out of old routines, and underneath it steady earnings and responsibility. For you, the stem Water is favourable and the branch Wood is favourable.",
+          "title": "壬寅 month, from about the 6th",
+          "tone": "good"
+        },
+        {
+          "art": "vedic",
+          "text": "The opening sub-period of your Jupiter major period, until 19 Apr 2027. Jupiter is weak in your chart.",
+          "title": "Jupiter period",
+          "tone": "hard"
+        },
+        {
+          "art": "western",
+          "text": "The slow planets make no close contact with your personal planets this month, so it runs on your own steam.",
+          "title": "No major slow transits",
+          "tone": "neutral"
+        },
+        {
+          "art": "ninestar",
+          "text": "Work grows and people above you notice your effort. Push ahead, but watch for overwork.",
+          "title": "Your star in the north-west: a busy, productive time",
+          "tone": "good"
+        },
+        {
+          "art": "ziwei",
+          "text": "The lunar month brings siblings, partners and cash flow to the fore. 2 good days and 1 day to take care.",
+          "title": "Month palace: 兄弟 (Siblings)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "A month to expect change, movement and new contacts.",
+          "title": "Personal Month 5",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "Ketu in Leo faces your Saturn (9 to 17 Feb 2027), touching fortune and work. Mars in Leo faces your Saturn (9 to 17 Feb 2027), touching fortune and work.",
+          "title": "2 triggers from the moving planets (ดาวจร)",
+          "tone": "neutral"
+        }
+      ],
+      "good": 3,
+      "hard": 1,
+      "label": "February 2027",
+      "month": 2,
+      "tone": "good",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "Creativity, enjoyment and better health, and underneath it opportunities, side income and a busy social life. For you, the stem Water is favourable and the branch Wood is favourable.",
+          "title": "癸卯 month, from about the 6th",
+          "tone": "good"
+        },
+        {
+          "art": "vedic",
+          "text": "The opening sub-period of your Jupiter major period, until 19 Apr 2027. Jupiter is weak in your chart.",
+          "title": "Jupiter period",
+          "tone": "hard"
+        },
+        {
+          "art": "western",
+          "text": "Jupiter sextile your rising sign.",
+          "title": "Jupiter sextile your rising sign",
+          "tone": "good"
+        },
+        {
+          "art": "ninestar",
+          "text": "Money and fun flow more easily and romance is likely. Enjoy it, but keep spending in check.",
+          "title": "Your star in the west: a time of harvest and enjoyment",
+          "tone": "good"
+        },
+        {
+          "art": "ziwei",
+          "text": "The lunar month puts you yourself at the centre: a time of personal direction and new starts. 8 good days and 0 days to take care.",
+          "title": "Month palace: 命宮 (Life)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "A month to focus on home, family and responsibilities.",
+          "title": "Personal Month 6",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "Saturn in Pisces joins your Mars and Mercury (11 to 19 Mar 2027), touching partner, loss, wealth and children.",
+          "title": "1 trigger from the moving planets (ดาวจร)",
+          "tone": "neutral"
+        }
+      ],
+      "good": 4,
+      "hard": 1,
+      "label": "March 2027",
+      "month": 3,
+      "tone": "good",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "Steady earnings and responsibility, and underneath it help from mentors, learning and rest. For you, the stem Wood is favourable and the branch Earth is unfavourable.",
+          "title": "甲辰 month, from about the 6th",
+          "tone": "hard"
+        },
+        {
+          "art": "vedic",
+          "text": "The opening sub-period of your Jupiter major period, until 19 Apr 2027. Jupiter is weak in your chart.",
+          "title": "Jupiter period",
+          "tone": "hard"
+        },
+        {
+          "art": "western",
+          "text": "Saturn sextile your rising sign, Jupiter square your Venus and Jupiter sextile your rising sign. Also 1 lighter contact.",
+          "title": "Saturn sextile your rising sign",
+          "tone": "good"
+        },
+        {
+          "art": "ninestar",
+          "text": "Jobs, homes or plans may shift as old things end. Treat it as a reset rather than holding on.",
+          "title": "Your star in the north-east: a time of change",
+          "tone": "mixed"
+        },
+        {
+          "art": "ziwei",
+          "text": "The lunar month brings parents, seniors, bosses and paperwork to the fore. 3 good days and 1 day to take care.",
+          "title": "Month palace: 父母 (Parents)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "A month to reflect, study and rest.",
+          "title": "Personal Month 7",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "Mars in Leo faces your Saturn (22 to 30 Apr 2027), touching fortune and work.",
+          "title": "1 trigger from the moving planets (ดาวจร)",
+          "tone": "neutral"
+        }
+      ],
+      "good": 2,
+      "hard": 2,
+      "label": "April 2027",
+      "month": 4,
+      "tone": "mixed",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "Opportunities, side income and a busy social life, and underneath it recognition, promotion and commitments. For you, the stem Wood is favourable and the branch Fire is unfavourable.",
+          "title": "乙巳 month, from about the 6th",
+          "tone": "hard"
+        },
+        {
+          "art": "vedic",
+          "text": "The Saturn sub-period of your Jupiter major period, until 30 Oct 2029. Saturn is strong in your chart and Jupiter is weak.",
+          "title": "Jupiter–Saturn period",
+          "tone": "mixed"
+        },
+        {
+          "art": "western",
+          "text": "Jupiter sextile your rising sign and Pluto trine your Moon.",
+          "title": "Jupiter sextile your rising sign",
+          "tone": "good"
+        },
+        {
+          "art": "ninestar",
+          "text": "You are more visible, for good and bad, and hidden things come out. Stay honest and steer clear of quarrels.",
+          "title": "Your star in the south: a time in the spotlight",
+          "tone": "mixed"
+        },
+        {
+          "art": "ziwei",
+          "text": "The lunar month brings inner life, peace of mind and personal interests to the fore. 7 good days and 2 days to take care.",
+          "title": "Month palace: 福德 (Wellbeing)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "A month to push for results in work and money.",
+          "title": "Personal Month 8",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "Saturn in Pisces joins your Mars and Mercury (11 to 19 May 2027), touching partner, loss, wealth and children.",
+          "title": "1 trigger from the moving planets (ดาวจร)",
+          "tone": "neutral"
+        }
+      ],
+      "good": 2,
+      "hard": 1,
+      "label": "May 2027",
+      "month": 5,
+      "tone": "mixed",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "Recognition, promotion and commitments, and underneath it big tests and chances to take charge. For you, the stem Fire is unfavourable and the branch Fire is unfavourable.",
+          "title": "丙午 month, from about the 6th",
+          "tone": "mixed"
+        },
+        {
+          "art": "vedic",
+          "text": "The Saturn sub-period of your Jupiter major period, until 30 Oct 2029. Saturn is strong in your chart and Jupiter is weak.",
+          "title": "Jupiter–Saturn period",
+          "tone": "mixed"
+        },
+        {
+          "art": "western",
+          "text": "Saturn conjunction your Sun and Uranus conjunction your Moon.",
+          "title": "Saturn conjunction your Sun",
+          "tone": "hard"
+        },
+        {
+          "art": "ninestar",
+          "text": "Progress is slow, so rest, study and plan. It is good for quiet romance and inner work.",
+          "title": "Your star in the north: a quiet, low-energy time",
+          "tone": "hard"
+        },
+        {
+          "art": "ziwei",
+          "text": "The lunar month brings home, family and property to the fore. 5 good days and 0 days to take care.",
+          "title": "Month palace: 田宅 (Property)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "A month to finish things and clear the decks.",
+          "title": "Personal Month 9",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "Mars in Leo faces your Saturn (11 to 19 Jun 2027), touching fortune and work. Jupiter in Leo faces your Saturn (19 to 27 Jun 2027), touching fortune and work.",
+          "title": "2 triggers from the moving planets (ดาวจร)",
+          "tone": "neutral"
+        }
+      ],
+      "good": 1,
+      "hard": 2,
+      "label": "June 2027",
+      "month": 6,
+      "tone": "mixed",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "Big tests and chances to take charge, and underneath it study, research and quiet time alone. For you, the stem Fire is unfavourable and the branch Earth is unfavourable.",
+          "title": "丁未 month, from about the 6th",
+          "tone": "hard"
+        },
+        {
+          "art": "vedic",
+          "text": "The Saturn sub-period of your Jupiter major period, until 30 Oct 2029. Saturn is strong in your chart and Jupiter is weak.",
+          "title": "Jupiter–Saturn period",
+          "tone": "mixed"
+        },
+        {
+          "art": "western",
+          "text": "Uranus conjunction your Moon, Uranus sextile your Mercury and Uranus square your Midheaven (career point). Also 1 lighter contact.",
+          "title": "Uranus conjunction your Moon",
+          "tone": "hard"
+        },
+        {
+          "art": "ninestar",
+          "text": "Results come slowly, so lay foundations and work steadily. It is good for health routines and family.",
+          "title": "Your star in the south-west: a time for groundwork",
+          "tone": "mixed"
+        },
+        {
+          "art": "ziwei",
+          "text": "The lunar month brings career and achievement to the fore. 7 good days and 1 day to take care.",
+          "title": "Month palace: 官祿 (Career)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "A month to start something; act on your own initiative.",
+          "title": "Personal Month 1",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "Saturn in Pisces joins your Mars and Mercury (13 to 21 Jul 2027), touching partner, loss, wealth and children. Mars in Virgo faces your Mars and Mercury (13 to 21 Jul 2027), touching partner, loss, wealth and children. Ketu in Taurus joins your rising sign and Moon and faces your Rahu (20 to 28 Jul 2027), touching self, siblings and work.",
+          "title": "3 triggers from the moving planets (ดาวจร)",
+          "tone": "neutral"
+        }
+      ],
+      "good": 1,
+      "hard": 2,
+      "label": "July 2027",
+      "month": 7,
+      "tone": "mixed",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "Help from mentors, learning and rest, and underneath it bold moves and rivalry. For you, the stem Earth is unfavourable and the branch Metal is unfavourable.",
+          "title": "戊申 month, from about the 6th",
+          "tone": "hard"
+        },
+        {
+          "art": "vedic",
+          "text": "The Saturn sub-period of your Jupiter major period, until 30 Oct 2029. Saturn is strong in your chart and Jupiter is weak.",
+          "title": "Jupiter–Saturn period",
+          "tone": "mixed"
+        },
+        {
+          "art": "western",
+          "text": "Uranus square your Midheaven (career point), Uranus sextile your Mercury and Uranus conjunction your Moon.",
+          "title": "Uranus square your Midheaven (career point)",
+          "tone": "mixed"
+        },
+        {
+          "art": "ninestar",
+          "text": "Energy rises and your voice is heard. Act on your ideas, but think before you speak.",
+          "title": "Your star in the east: a time of new starts",
+          "tone": "good"
+        },
+        {
+          "art": "ziwei",
+          "text": "The lunar month brings friends, teams and networks to the fore. 9 good days and 1 day to take care.",
+          "title": "Month palace: 交友 (Friends)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "A month to slow down, co-operate and attend to details.",
+          "title": "Personal Month 11",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "Jupiter in Leo faces your Saturn (14 to 22 Aug 2027), touching fortune and work. Mars in Libra joins your Jupiter and faces your Sun and Venus (18 to 26 Aug 2027), touching home, crisis, gains, self and enemies.",
+          "title": "2 triggers from the moving planets (ดาวจร)",
+          "tone": "neutral"
+        }
+      ],
+      "good": 2,
+      "hard": 1,
+      "label": "August 2027",
+      "month": 8,
+      "tone": "mixed",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "Study, research and quiet time alone, and underneath it friends, partners and some healthy competition. For you, the stem Earth is unfavourable and the branch Metal is unfavourable.",
+          "title": "己酉 month, from about the 6th",
+          "tone": "hard"
+        },
+        {
+          "art": "vedic",
+          "text": "The Saturn sub-period of your Jupiter major period, until 30 Oct 2029. Saturn is strong in your chart and Jupiter is weak.",
+          "title": "Jupiter–Saturn period",
+          "tone": "mixed"
+        },
+        {
+          "art": "western",
+          "text": "Uranus square your Midheaven (career point), Uranus sextile your Mercury and Uranus conjunction your Moon. Also 3 lighter contacts.",
+          "title": "Uranus square your Midheaven (career point)",
+          "tone": "hard"
+        },
+        {
+          "art": "ninestar",
+          "text": "Deals, travel and partnerships are favoured, and your good name spreads. Say yes to the right invitations.",
+          "title": "Your star in the south-east: a time of growth and connection",
+          "tone": "good"
+        },
+        {
+          "art": "ziwei",
+          "text": "The lunar month brings travel, moves and outside chances to the fore. 4 good days and 0 days to take care.",
+          "title": "Month palace: 遷移 (Travel)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "A month to communicate, create and enjoy company.",
+          "title": "Personal Month 3",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "Saturn in Pisces joins your Mars and Mercury (14 to 22 Sep 2027), touching partner, loss, wealth and children. Ketu in Taurus joins your rising sign and Moon and faces your Rahu (14 to 22 Sep 2027), touching self, siblings and work.",
+          "title": "2 triggers from the moving planets (ดาวจร)",
+          "tone": "neutral"
+        }
+      ],
+      "good": 2,
+      "hard": 2,
+      "label": "September 2027",
+      "month": 9,
+      "tone": "mixed",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "Bold moves and rivalry, and underneath it help from mentors, learning and rest. For you, the stem Metal is unfavourable and the branch Earth is unfavourable.",
+          "title": "庚戌 month, from about the 6th",
+          "tone": "hard"
+        },
+        {
+          "art": "vedic",
+          "text": "The Saturn sub-period of your Jupiter major period, until 30 Oct 2029. Saturn is strong in your chart and Jupiter is weak.",
+          "title": "Jupiter–Saturn period",
+          "tone": "mixed"
+        },
+        {
+          "art": "western",
+          "text": "Uranus square your Midheaven (career point), Uranus sextile your Mercury and Saturn conjunction your Sun. Also 3 lighter contacts.",
+          "title": "Uranus square your Midheaven (career point)",
+          "tone": "mixed"
+        },
+        {
+          "art": "ninestar",
+          "text": "Big new ventures are risky now, so finish what you have started and look inward.",
+          "title": "Your star in the centre: a turning point",
+          "tone": "mixed"
+        },
+        {
+          "art": "ziwei",
+          "text": "The lunar month puts body and energy in focus: a time to look after yourself. 5 good days and 1 day to take care.",
+          "title": "Month palace: 疾厄 (Health)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "A month to work steadily and get organised.",
+          "title": "Personal Month 4",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "Mars in Scorpio joins your Rahu and faces your rising sign and Moon (2 to 10 Oct 2027), touching self, siblings and work. Jupiter in Leo faces your Saturn (14 to 22 Oct 2027), touching fortune and work. Ketu in Aries joins your Sun and Venus and faces your Jupiter (14 to 22 Oct 2027), touching home, crisis, gains, self and enemies.",
+          "title": "3 triggers from the moving planets (ดาวจร)",
+          "tone": "neutral"
+        }
+      ],
+      "good": 1,
+      "hard": 1,
+      "label": "October 2027",
+      "month": 10,
+      "tone": "mixed",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "Friends, partners and some healthy competition, and underneath it fresh ideas and breaking out of old routines. For you, the stem Metal is unfavourable and the branch Water is favourable.",
+          "title": "辛亥 month, from about the 6th",
+          "tone": "mixed"
+        },
+        {
+          "art": "vedic",
+          "text": "The Saturn sub-period of your Jupiter major period, until 30 Oct 2029. Saturn is strong in your chart and Jupiter is weak.",
+          "title": "Jupiter–Saturn period",
+          "tone": "mixed"
+        },
+        {
+          "art": "western",
+          "text": "Uranus conjunction your Moon, Uranus sextile your Mercury and Uranus square your Midheaven (career point).",
+          "title": "Uranus conjunction your Moon",
+          "tone": "mixed"
+        },
+        {
+          "art": "ninestar",
+          "text": "Work grows and people above you notice your effort. Push ahead, but watch for overwork.",
+          "title": "Your star in the north-west: a busy, productive time",
+          "tone": "good"
+        },
+        {
+          "art": "ziwei",
+          "text": "The lunar month brings money and earning to the fore. 3 good days and 2 days to take care.",
+          "title": "Month palace: 財帛 (Wealth)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "A month to expect change, movement and new contacts.",
+          "title": "Personal Month 5",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "Jupiter in Virgo faces your Mars and Mercury (13 to 21 Nov 2027), touching partner, loss, wealth and children. Saturn in Pisces joins your Mars and Mercury (13 to 21 Nov 2027), touching partner, loss, wealth and children. Ketu in Pisces joins your Mars and Mercury (13 to 21 Nov 2027), touching partner, loss, wealth and children.",
+          "title": "3 triggers from the moving planets (ดาวจร)",
+          "tone": "neutral"
+        }
+      ],
+      "good": 2,
+      "hard": 0,
+      "label": "November 2027",
+      "month": 11,
+      "tone": "good",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "Fresh ideas and breaking out of old routines, and underneath it creativity, enjoyment and better health. For you, the stem Water is favourable and the branch Water is favourable.",
+          "title": "壬子 month, from about the 6th",
+          "tone": "good"
+        },
+        {
+          "art": "vedic",
+          "text": "The Saturn sub-period of your Jupiter major period, until 30 Oct 2029. Saturn is strong in your chart and Jupiter is weak.",
+          "title": "Jupiter–Saturn period",
+          "tone": "mixed"
+        },
+        {
+          "art": "western",
+          "text": "Uranus conjunction your Moon.",
+          "title": "Uranus conjunction your Moon",
+          "tone": "mixed"
+        },
+        {
+          "art": "ninestar",
+          "text": "Money and fun flow more easily and romance is likely. Enjoy it, but keep spending in check.",
+          "title": "Your star in the west: a time of harvest and enjoyment",
+          "tone": "good"
+        },
+        {
+          "art": "ziwei",
+          "text": "The lunar month brings children, students, creativity and pleasure to the fore. 4 good days and 0 days to take care.",
+          "title": "Month palace: 子女 (Children)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "A month to focus on home, family and responsibilities.",
+          "title": "Personal Month 6",
+          "tone": "neutral"
+        }
+      ],
+      "good": 3,
+      "hard": 0,
+      "label": "December 2027",
+      "month": 12,
+      "tone": "good",
+      "year": 2027
+    }
+  ]
+}
+
+==================== th ====================
+
+{
+  "best": [
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "เรื่องเด่นคือความคิดสร้างสรรค์ ความสุขใจ และสุขภาพที่ดีขึ้น ส่วนเรื่องรองลงมาคือโอกาส รายได้เสริม และชีวิตสังคมที่คึกคัก ในดวงคุณ ธาตุน้ำของก้านฟ้าเป็นคุณ และธาตุไม้ของกิ่งดินเป็นคุณ",
+          "title": "เดือน 癸卯 เริ่มราววันที่ 6",
+          "tone": "good"
+        },
+        {
+          "art": "vedic",
+          "text": "อันตรทศาแรกในมหาทศาดาวพฤหัสบดีของคุณ ไปจนถึง 19 เม.ย. 2027 ดาวพฤหัสบดีในดวงคุณอ่อนกำลัง",
+          "title": "ช่วงดาวพฤหัสบดี",
+          "tone": "hard"
+        },
+        {
+          "art": "western",
+          "text": "ดาวพฤหัสบดีจรทำมุมโยคกับลัคนาของคุณ",
+          "title": "ดาวพฤหัสบดีจรทำมุมโยคกับลัคนาของคุณ",
+          "tone": "good"
+        },
+        {
+          "art": "ninestar",
+          "text": "เงินและความสนุกมาง่ายขึ้น และมีโอกาสเรื่องความรัก สนุกได้ แต่คุมการใช้เงินไว้",
+          "title": "ดาวของคุณอยู่ตำแหน่งตะวันตก: ช่วงเก็บเกี่ยวและความสนุก",
+          "tone": "good"
+        },
+        {
+          "art": "ziwei",
+          "text": "เดือนจันทรคตินี้ ตัวคุณเองคือศูนย์กลาง เป็นช่วงตั้งทิศทางของตัวเองและเริ่มต้นใหม่ มีวันดี 8 วัน และวันที่ต้องระวัง 0 วัน",
+          "title": "ตำหนักประจำเดือน: 命宮 (ตำหนักชีวิต)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "เดือนนี้เหมาะจะใส่ใจบ้าน ครอบครัว และหน้าที่",
+          "title": "เลขเดือนส่วนตัว 6",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "ดาวเสาร์ในราศีมีน กุมดาวอังคาร และดาวพุธของคุณ (11 ถึง 19 มี.ค. 2027) กระทบเรื่องคู่ครอง ความสูญเสีย การเงิน และบุตร",
+          "title": "ดาวจรกระทบดวง 1 ครั้ง",
+          "tone": "neutral"
+        }
+      ],
+      "good": 4,
+      "hard": 1,
+      "label": "มีนาคม 2027",
+      "month": 3,
+      "tone": "good",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "เรื่องเด่นคือไอเดียใหม่และการหลุดจากกิจวัตรเดิม ส่วนเรื่องรองลงมาคือความคิดสร้างสรรค์ ความสุขใจ และสุขภาพที่ดีขึ้น ในดวงคุณ ธาตุน้ำของก้านฟ้าเป็นคุณ และธาตุน้ำของกิ่งดินเป็นคุณ",
+          "title": "เดือน 壬子 เริ่มราววันที่ 6",
+          "tone": "good"
+        },
+        {
+          "art": "vedic",
+          "text": "อันตรทศาดาวเสาร์ในมหาทศาดาวพฤหัสบดีของคุณ ไปจนถึง 30 ต.ค. 2029 ดาวเสาร์ในดวงคุณมีกำลัง ส่วนดาวพฤหัสบดีอ่อนกำลัง",
+          "title": "ช่วงดาวพฤหัสบดี–ดาวเสาร์",
+          "tone": "mixed"
+        },
+        {
+          "art": "western",
+          "text": "ดาวยูเรนัสจรกุมดาวจันทร์ของคุณ",
+          "title": "ดาวยูเรนัสจรกุมดาวจันทร์ของคุณ",
+          "tone": "mixed"
+        },
+        {
+          "art": "ninestar",
+          "text": "เงินและความสนุกมาง่ายขึ้น และมีโอกาสเรื่องความรัก สนุกได้ แต่คุมการใช้เงินไว้",
+          "title": "ดาวของคุณอยู่ตำแหน่งตะวันตก: ช่วงเก็บเกี่ยวและความสนุก",
+          "tone": "good"
+        },
+        {
+          "art": "ziwei",
+          "text": "เดือนจันทรคตินี้ เรื่องลูก ลูกศิษย์ งานสร้างสรรค์ และความสนุกเด่นขึ้นมา มีวันดี 4 วัน และวันที่ต้องระวัง 0 วัน",
+          "title": "ตำหนักประจำเดือน: 子女 (ตำหนักบุตร)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "เดือนนี้เหมาะจะใส่ใจบ้าน ครอบครัว และหน้าที่",
+          "title": "เลขเดือนส่วนตัว 6",
+          "tone": "neutral"
+        }
+      ],
+      "good": 3,
+      "hard": 0,
+      "label": "ธันวาคม 2027",
+      "month": 12,
+      "tone": "good",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "เรื่องเด่นคือไอเดียใหม่และการหลุดจากกิจวัตรเดิม ส่วนเรื่องรองลงมาคือรายได้ที่มั่นคงและความรับผิดชอบ ในดวงคุณ ธาตุน้ำของก้านฟ้าเป็นคุณ และธาตุไม้ของกิ่งดินเป็นคุณ",
+          "title": "เดือน 壬寅 เริ่มราววันที่ 6",
+          "tone": "good"
+        },
+        {
+          "art": "vedic",
+          "text": "อันตรทศาแรกในมหาทศาดาวพฤหัสบดีของคุณ ไปจนถึง 19 เม.ย. 2027 ดาวพฤหัสบดีในดวงคุณอ่อนกำลัง",
+          "title": "ช่วงดาวพฤหัสบดี",
+          "tone": "hard"
+        },
+        {
+          "art": "western",
+          "text": "เดือนนี้ดาวเดินช้าไม่ได้ทำมุมใกล้กับดาวส่วนตัวของคุณ เดือนนี้จึงไปตามแรงของคุณเอง",
+          "title": "ไม่มีดาวเดินช้าทำมุมสำคัญ",
+          "tone": "neutral"
+        },
+        {
+          "art": "ninestar",
+          "text": "งานเพิ่มขึ้นและผู้ใหญ่เห็นความพยายามของคุณ เดินหน้าได้ แต่ระวังทำงานหนักเกินไป",
+          "title": "ดาวของคุณอยู่ตำแหน่งตะวันตกเฉียงเหนือ: ช่วงงานยุ่งและได้ผล",
+          "tone": "good"
+        },
+        {
+          "art": "ziwei",
+          "text": "เดือนจันทรคตินี้ เรื่องพี่น้อง หุ้นส่วน และเงินหมุนเวียนเด่นขึ้นมา มีวันดี 2 วัน และวันที่ต้องระวัง 1 วัน",
+          "title": "ตำหนักประจำเดือน: 兄弟 (ตำหนักพี่น้อง)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "เดือนนี้เหมาะจะเตรียมรับความเปลี่ยนแปลง การเคลื่อนไหว และคนรู้จักใหม่",
+          "title": "เลขเดือนส่วนตัว 5",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "ดาวเกตุในราศีสิงห์ เล็งดาวเสาร์ของคุณ (9 ถึง 17 ก.พ. 2027) กระทบเรื่องโชคลาภ และการงาน ดาวอังคารในราศีสิงห์ เล็งดาวเสาร์ของคุณ (9 ถึง 17 ก.พ. 2027) กระทบเรื่องโชคลาภ และการงาน",
+          "title": "ดาวจรกระทบดวง 2 ครั้ง",
+          "tone": "neutral"
+        }
+      ],
+      "good": 3,
+      "hard": 1,
+      "label": "กุมภาพันธ์ 2027",
+      "month": 2,
+      "tone": "good",
+      "year": 2027
+    }
+  ],
+  "events": [
+    {
+      "art": "numerology",
+      "date": {
+        "day": 1,
+        "month": 1,
+        "year": 2027
+      },
+      "text": "ชีวิตเปิดกว้างขึ้น ปีนี้เป็นปีของสังคม ความคิดสร้างสรรค์ และการแสดงออก ดีสำหรับการเขียน การพูด การพบปะ การเที่ยว และอะไรก็ตามที่โชว์ฝีมือ กับดักคือกระจายตัวเองไปทั่ว คอยดูเรื่องเงินและคำสัญญาไว้",
+      "title": "เลขปีส่วนตัว 3: ปีแห่งการแสดงออกและความสนุก",
+      "tone": "neutral"
+    },
+    {
+      "art": "bazi",
+      "date": {
+        "day": 4,
+        "month": 2,
+        "year": 2027
+      },
+      "text": "เรื่องเด่นคือบททดสอบใหญ่และโอกาสได้เป็นผู้นำ ส่วนเรื่องรองลงมาคือการเรียน การค้นคว้า และเวลาอยู่กับตัวเอง ในดวงคุณ ธาตุไฟของก้านฟ้าไม่เป็นคุณ และธาตุดินของกิ่งดินไม่เป็นคุณ ปีนี้นับเป็นปีที่ต้องระวังสำหรับคุณ",
+      "title": "เข้าปี 丁未 (立春)",
+      "tone": "hard"
+    },
+    {
+      "art": "ninestar",
+      "date": {
+        "day": 4,
+        "month": 2,
+        "year": 2027
+      },
+      "text": "ทั้งปีเป็นช่วงวางรากฐาน ผลมาช้า ควรวางรากฐานและทำงานอย่างสม่ำเสมอ เหมาะกับการดูแลสุขภาพและครอบครัว",
+      "title": "เข้าปีใหม่ของเก้าดาว: ดาวของคุณย้ายไปตำแหน่งตะวันตกเฉียงใต้",
+      "tone": "mixed"
+    },
+    {
+      "art": "ziwei",
+      "date": {
+        "day": 6,
+        "month": 2,
+        "year": 2027
+      },
+      "text": "ทั้งปี เรื่องเงินและการหารายได้เด่นขึ้นมา",
+      "title": "ตรุษจีน: ปีนี้ตกที่ตำหนักทรัพย์ (財帛) ของคุณ",
+      "tone": "neutral"
+    },
+    {
+      "art": "western",
+      "date": {
+        "day": 10,
+        "month": 2,
+        "year": 2027
+      },
+      "text": "ไปจนถึง 3 มี.ค. 2027 ตรวจสัญญา แผนเดินทาง และข้อความให้ดีอีกรอบ เป็นช่วงที่เหมาะกับการทบทวนและเก็บงานให้จบ",
+      "title": "ดาวพุธถอยหลัง",
+      "tone": "mixed"
+    },
+    {
+      "art": "western",
+      "date": {
+        "day": 15,
+        "month": 4,
+        "year": 2027
+      },
+      "text": "ดาวอาทิตย์กลับมาตรงที่เคยอยู่ตอนคุณเกิด ปีทางโหราศาสตร์ของคุณเริ่มรอบใหม่",
+      "title": "วันเกิดของคุณ (ดาวอาทิตย์กลับที่เดิม)",
+      "tone": "neutral"
+    },
+    {
+      "art": "vedic",
+      "date": {
+        "day": 19,
+        "month": 4,
+        "year": 2027
+      },
+      "text": "ดาวเสาร์คุมบรรยากาศไปอีก 30 เดือน และในดวงคุณดาวนี้มีกำลัง",
+      "title": "เข้าอันตรทศาดาวพฤหัสบดี–ดาวเสาร์",
+      "tone": "good"
+    },
+    {
+      "art": "western",
+      "date": {
+        "day": 11,
+        "month": 6,
+        "year": 2027
+      },
+      "text": "ไปจนถึง 5 ก.ค. 2027 ตรวจสัญญา แผนเดินทาง และข้อความให้ดีอีกรอบ เป็นช่วงที่เหมาะกับการทบทวนและเก็บงานให้จบ",
+      "title": "ดาวพุธถอยหลัง",
+      "tone": "mixed"
+    },
+    {
+      "art": "western",
+      "date": {
+        "day": 7,
+        "month": 10,
+        "year": 2027
+      },
+      "text": "ไปจนถึง 28 ต.ค. 2027 ตรวจสัญญา แผนเดินทาง และข้อความให้ดีอีกรอบ เป็นช่วงที่เหมาะกับการทบทวนและเก็บงานให้จบ",
+      "title": "ดาวพุธถอยหลัง",
+      "tone": "mixed"
+    }
+  ],
+  "hardest": [],
+  "months": [
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "เรื่องเด่นคือเพื่อน หุ้นส่วน และการแข่งขันพอดีๆ ส่วนเรื่องรองลงมาคือการเรียน การค้นคว้า และเวลาอยู่กับตัวเอง ในดวงคุณ ธาตุทองของก้านฟ้าไม่เป็นคุณ และธาตุดินของกิ่งดินไม่เป็นคุณ",
+          "title": "เดือน 辛丑 เริ่มราววันที่ 6",
+          "tone": "hard"
+        },
+        {
+          "art": "vedic",
+          "text": "อันตรทศาแรกในมหาทศาดาวพฤหัสบดีของคุณ ไปจนถึง 19 เม.ย. 2027 ดาวพฤหัสบดีในดวงคุณอ่อนกำลัง",
+          "title": "ช่วงดาวพฤหัสบดี",
+          "tone": "hard"
+        },
+        {
+          "art": "western",
+          "text": "ดาวเสาร์จรทำมุมโยคกับดาวจันทร์ของคุณ ดาวเสาร์จรกุมดาวพุธของคุณ และดาวพฤหัสบดีจรทำมุมตรีโกณกับดาวอาทิตย์ของคุณ และยังมีมุมที่เบากว่านี้อีก 1 มุม",
+          "title": "ดาวเสาร์จรทำมุมโยคกับดาวจันทร์ของคุณ",
+          "tone": "good"
+        },
+        {
+          "art": "ninestar",
+          "text": "เรื่องใหญ่ที่เริ่มใหม่ตอนนี้มีความเสี่ยง ควรทำเรื่องที่เริ่มไว้ให้เสร็จและมองเข้าข้างใน",
+          "title": "ดาวของคุณอยู่ตำแหน่งตรงกลาง: ช่วงจุดเปลี่ยน",
+          "tone": "mixed"
+        },
+        {
+          "art": "ziwei",
+          "text": "เดือนจันทรคตินี้ เรื่องลูก ลูกศิษย์ งานสร้างสรรค์ และความสนุกเด่นขึ้นมา มีวันดี 10 วัน และวันที่ต้องระวัง 2 วัน",
+          "title": "ตำหนักประจำเดือน: 子女 (ตำหนักบุตร)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "เดือนนี้เหมาะจะทำงานสม่ำเสมอและจัดระเบียบ",
+          "title": "เลขเดือนส่วนตัว 4",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "ดาวเสาร์ในราศีมีน กุมดาวอังคาร และดาวพุธของคุณ (11 ถึง 19 ม.ค. 2027) กระทบเรื่องคู่ครอง ความสูญเสีย การเงิน และบุตร ดาวเกตุในราศีกันย์ เล็งดาวอังคาร และดาวพุธของคุณ (11 ถึง 19 ม.ค. 2027) กระทบเรื่องคู่ครอง ความสูญเสีย การเงิน และบุตร",
+          "title": "ดาวจรกระทบดวง 2 ครั้ง",
+          "tone": "neutral"
+        }
+      ],
+      "good": 2,
+      "hard": 2,
+      "label": "มกราคม 2027",
+      "month": 1,
+      "tone": "mixed",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "เรื่องเด่นคือไอเดียใหม่และการหลุดจากกิจวัตรเดิม ส่วนเรื่องรองลงมาคือรายได้ที่มั่นคงและความรับผิดชอบ ในดวงคุณ ธาตุน้ำของก้านฟ้าเป็นคุณ และธาตุไม้ของกิ่งดินเป็นคุณ",
+          "title": "เดือน 壬寅 เริ่มราววันที่ 6",
+          "tone": "good"
+        },
+        {
+          "art": "vedic",
+          "text": "อันตรทศาแรกในมหาทศาดาวพฤหัสบดีของคุณ ไปจนถึง 19 เม.ย. 2027 ดาวพฤหัสบดีในดวงคุณอ่อนกำลัง",
+          "title": "ช่วงดาวพฤหัสบดี",
+          "tone": "hard"
+        },
+        {
+          "art": "western",
+          "text": "เดือนนี้ดาวเดินช้าไม่ได้ทำมุมใกล้กับดาวส่วนตัวของคุณ เดือนนี้จึงไปตามแรงของคุณเอง",
+          "title": "ไม่มีดาวเดินช้าทำมุมสำคัญ",
+          "tone": "neutral"
+        },
+        {
+          "art": "ninestar",
+          "text": "งานเพิ่มขึ้นและผู้ใหญ่เห็นความพยายามของคุณ เดินหน้าได้ แต่ระวังทำงานหนักเกินไป",
+          "title": "ดาวของคุณอยู่ตำแหน่งตะวันตกเฉียงเหนือ: ช่วงงานยุ่งและได้ผล",
+          "tone": "good"
+        },
+        {
+          "art": "ziwei",
+          "text": "เดือนจันทรคตินี้ เรื่องพี่น้อง หุ้นส่วน และเงินหมุนเวียนเด่นขึ้นมา มีวันดี 2 วัน และวันที่ต้องระวัง 1 วัน",
+          "title": "ตำหนักประจำเดือน: 兄弟 (ตำหนักพี่น้อง)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "เดือนนี้เหมาะจะเตรียมรับความเปลี่ยนแปลง การเคลื่อนไหว และคนรู้จักใหม่",
+          "title": "เลขเดือนส่วนตัว 5",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "ดาวเกตุในราศีสิงห์ เล็งดาวเสาร์ของคุณ (9 ถึง 17 ก.พ. 2027) กระทบเรื่องโชคลาภ และการงาน ดาวอังคารในราศีสิงห์ เล็งดาวเสาร์ของคุณ (9 ถึง 17 ก.พ. 2027) กระทบเรื่องโชคลาภ และการงาน",
+          "title": "ดาวจรกระทบดวง 2 ครั้ง",
+          "tone": "neutral"
+        }
+      ],
+      "good": 3,
+      "hard": 1,
+      "label": "กุมภาพันธ์ 2027",
+      "month": 2,
+      "tone": "good",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "เรื่องเด่นคือความคิดสร้างสรรค์ ความสุขใจ และสุขภาพที่ดีขึ้น ส่วนเรื่องรองลงมาคือโอกาส รายได้เสริม และชีวิตสังคมที่คึกคัก ในดวงคุณ ธาตุน้ำของก้านฟ้าเป็นคุณ และธาตุไม้ของกิ่งดินเป็นคุณ",
+          "title": "เดือน 癸卯 เริ่มราววันที่ 6",
+          "tone": "good"
+        },
+        {
+          "art": "vedic",
+          "text": "อันตรทศาแรกในมหาทศาดาวพฤหัสบดีของคุณ ไปจนถึง 19 เม.ย. 2027 ดาวพฤหัสบดีในดวงคุณอ่อนกำลัง",
+          "title": "ช่วงดาวพฤหัสบดี",
+          "tone": "hard"
+        },
+        {
+          "art": "western",
+          "text": "ดาวพฤหัสบดีจรทำมุมโยคกับลัคนาของคุณ",
+          "title": "ดาวพฤหัสบดีจรทำมุมโยคกับลัคนาของคุณ",
+          "tone": "good"
+        },
+        {
+          "art": "ninestar",
+          "text": "เงินและความสนุกมาง่ายขึ้น และมีโอกาสเรื่องความรัก สนุกได้ แต่คุมการใช้เงินไว้",
+          "title": "ดาวของคุณอยู่ตำแหน่งตะวันตก: ช่วงเก็บเกี่ยวและความสนุก",
+          "tone": "good"
+        },
+        {
+          "art": "ziwei",
+          "text": "เดือนจันทรคตินี้ ตัวคุณเองคือศูนย์กลาง เป็นช่วงตั้งทิศทางของตัวเองและเริ่มต้นใหม่ มีวันดี 8 วัน และวันที่ต้องระวัง 0 วัน",
+          "title": "ตำหนักประจำเดือน: 命宮 (ตำหนักชีวิต)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "เดือนนี้เหมาะจะใส่ใจบ้าน ครอบครัว และหน้าที่",
+          "title": "เลขเดือนส่วนตัว 6",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "ดาวเสาร์ในราศีมีน กุมดาวอังคาร และดาวพุธของคุณ (11 ถึง 19 มี.ค. 2027) กระทบเรื่องคู่ครอง ความสูญเสีย การเงิน และบุตร",
+          "title": "ดาวจรกระทบดวง 1 ครั้ง",
+          "tone": "neutral"
+        }
+      ],
+      "good": 4,
+      "hard": 1,
+      "label": "มีนาคม 2027",
+      "month": 3,
+      "tone": "good",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "เรื่องเด่นคือรายได้ที่มั่นคงและความรับผิดชอบ ส่วนเรื่องรองลงมาคือความช่วยเหลือจากผู้ใหญ่ การเรียนรู้ และการพักผ่อน ในดวงคุณ ธาตุไม้ของก้านฟ้าเป็นคุณ และธาตุดินของกิ่งดินไม่เป็นคุณ",
+          "title": "เดือน 甲辰 เริ่มราววันที่ 6",
+          "tone": "hard"
+        },
+        {
+          "art": "vedic",
+          "text": "อันตรทศาแรกในมหาทศาดาวพฤหัสบดีของคุณ ไปจนถึง 19 เม.ย. 2027 ดาวพฤหัสบดีในดวงคุณอ่อนกำลัง",
+          "title": "ช่วงดาวพฤหัสบดี",
+          "tone": "hard"
+        },
+        {
+          "art": "western",
+          "text": "ดาวเสาร์จรทำมุมโยคกับลัคนาของคุณ ดาวพฤหัสบดีจรทำมุมจตุโกณกับดาวศุกร์ของคุณ และดาวพฤหัสบดีจรทำมุมโยคกับลัคนาของคุณ และยังมีมุมที่เบากว่านี้อีก 1 มุม",
+          "title": "ดาวเสาร์จรทำมุมโยคกับลัคนาของคุณ",
+          "tone": "good"
+        },
+        {
+          "art": "ninestar",
+          "text": "งาน บ้าน หรือแผนอาจขยับเมื่อเรื่องเก่าจบลง มองว่าเป็นการเริ่มใหม่ดีกว่ายึดของเดิมไว้",
+          "title": "ดาวของคุณอยู่ตำแหน่งตะวันออกเฉียงเหนือ: ช่วงเปลี่ยนแปลง",
+          "tone": "mixed"
+        },
+        {
+          "art": "ziwei",
+          "text": "เดือนจันทรคตินี้ เรื่องพ่อแม่ ผู้ใหญ่ เจ้านาย และงานเอกสารเด่นขึ้นมา มีวันดี 3 วัน และวันที่ต้องระวัง 1 วัน",
+          "title": "ตำหนักประจำเดือน: 父母 (ตำหนักบิดามารดา)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "เดือนนี้เหมาะจะใคร่ครวญ เรียนรู้ และพักผ่อน",
+          "title": "เลขเดือนส่วนตัว 7",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "ดาวอังคารในราศีสิงห์ เล็งดาวเสาร์ของคุณ (22 ถึง 30 เม.ย. 2027) กระทบเรื่องโชคลาภ และการงาน",
+          "title": "ดาวจรกระทบดวง 1 ครั้ง",
+          "tone": "neutral"
+        }
+      ],
+      "good": 2,
+      "hard": 2,
+      "label": "เมษายน 2027",
+      "month": 4,
+      "tone": "mixed",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "เรื่องเด่นคือโอกาส รายได้เสริม และชีวิตสังคมที่คึกคัก ส่วนเรื่องรองลงมาคือการได้รับการยอมรับ การเลื่อนตำแหน่ง และพันธะต่างๆ ในดวงคุณ ธาตุไม้ของก้านฟ้าเป็นคุณ และธาตุไฟของกิ่งดินไม่เป็นคุณ",
+          "title": "เดือน 乙巳 เริ่มราววันที่ 6",
+          "tone": "hard"
+        },
+        {
+          "art": "vedic",
+          "text": "อันตรทศาดาวเสาร์ในมหาทศาดาวพฤหัสบดีของคุณ ไปจนถึง 30 ต.ค. 2029 ดาวเสาร์ในดวงคุณมีกำลัง ส่วนดาวพฤหัสบดีอ่อนกำลัง",
+          "title": "ช่วงดาวพฤหัสบดี–ดาวเสาร์",
+          "tone": "mixed"
+        },
+        {
+          "art": "western",
+          "text": "ดาวพฤหัสบดีจรทำมุมโยคกับลัคนาของคุณ และดาวพลูโตจรทำมุมตรีโกณกับดาวจันทร์ของคุณ",
+          "title": "ดาวพฤหัสบดีจรทำมุมโยคกับลัคนาของคุณ",
+          "tone": "good"
+        },
+        {
+          "art": "ninestar",
+          "text": "คนเห็นคุณมากขึ้นทั้งด้านดีและไม่ดี และเรื่องที่ซ่อนไว้จะถูกเปิดเผย ซื่อตรงไว้และเลี่ยงการทะเลาะ",
+          "title": "ดาวของคุณอยู่ตำแหน่งใต้: ช่วงอยู่ในสายตาคน",
+          "tone": "mixed"
+        },
+        {
+          "art": "ziwei",
+          "text": "เดือนจันทรคตินี้ เรื่องโลกภายใน ความสงบใจ และความสนใจส่วนตัวเด่นขึ้นมา มีวันดี 7 วัน และวันที่ต้องระวัง 2 วัน",
+          "title": "ตำหนักประจำเดือน: 福德 (ตำหนักความสุข)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "เดือนนี้เหมาะจะเร่งให้ได้ผลเรื่องงานและเงิน",
+          "title": "เลขเดือนส่วนตัว 8",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "ดาวเสาร์ในราศีมีน กุมดาวอังคาร และดาวพุธของคุณ (11 ถึง 19 พ.ค. 2027) กระทบเรื่องคู่ครอง ความสูญเสีย การเงิน และบุตร",
+          "title": "ดาวจรกระทบดวง 1 ครั้ง",
+          "tone": "neutral"
+        }
+      ],
+      "good": 2,
+      "hard": 1,
+      "label": "พฤษภาคม 2027",
+      "month": 5,
+      "tone": "mixed",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "เรื่องเด่นคือการได้รับการยอมรับ การเลื่อนตำแหน่ง และพันธะต่างๆ ส่วนเรื่องรองลงมาคือบททดสอบใหญ่และโอกาสได้เป็นผู้นำ ในดวงคุณ ธาตุไฟของก้านฟ้าไม่เป็นคุณ และธาตุไฟของกิ่งดินไม่เป็นคุณ",
+          "title": "เดือน 丙午 เริ่มราววันที่ 6",
+          "tone": "mixed"
+        },
+        {
+          "art": "vedic",
+          "text": "อันตรทศาดาวเสาร์ในมหาทศาดาวพฤหัสบดีของคุณ ไปจนถึง 30 ต.ค. 2029 ดาวเสาร์ในดวงคุณมีกำลัง ส่วนดาวพฤหัสบดีอ่อนกำลัง",
+          "title": "ช่วงดาวพฤหัสบดี–ดาวเสาร์",
+          "tone": "mixed"
+        },
+        {
+          "art": "western",
+          "text": "ดาวเสาร์จรกุมดาวอาทิตย์ของคุณ และดาวยูเรนัสจรกุมดาวจันทร์ของคุณ",
+          "title": "ดาวเสาร์จรกุมดาวอาทิตย์ของคุณ",
+          "tone": "hard"
+        },
+        {
+          "art": "ninestar",
+          "text": "งานคืบช้า ควรพัก เรียน และวางแผน เหมาะกับความรักแบบเงียบ ๆ และการทำงานกับใจตัวเอง",
+          "title": "ดาวของคุณอยู่ตำแหน่งเหนือ: ช่วงเงียบและแรงน้อย",
+          "tone": "hard"
+        },
+        {
+          "art": "ziwei",
+          "text": "เดือนจันทรคตินี้ เรื่องบ้าน ครอบครัว และที่ดินเด่นขึ้นมา มีวันดี 5 วัน และวันที่ต้องระวัง 0 วัน",
+          "title": "ตำหนักประจำเดือน: 田宅 (ตำหนักบ้านที่ดิน)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "เดือนนี้เหมาะจะปิดงานที่ค้างและเก็บกวาดให้โล่ง",
+          "title": "เลขเดือนส่วนตัว 9",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "ดาวอังคารในราศีสิงห์ เล็งดาวเสาร์ของคุณ (11 ถึง 19 มิ.ย. 2027) กระทบเรื่องโชคลาภ และการงาน ดาวพฤหัสบดีในราศีสิงห์ เล็งดาวเสาร์ของคุณ (19 ถึง 27 มิ.ย. 2027) กระทบเรื่องโชคลาภ และการงาน",
+          "title": "ดาวจรกระทบดวง 2 ครั้ง",
+          "tone": "neutral"
+        }
+      ],
+      "good": 1,
+      "hard": 2,
+      "label": "มิถุนายน 2027",
+      "month": 6,
+      "tone": "mixed",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "เรื่องเด่นคือบททดสอบใหญ่และโอกาสได้เป็นผู้นำ ส่วนเรื่องรองลงมาคือการเรียน การค้นคว้า และเวลาอยู่กับตัวเอง ในดวงคุณ ธาตุไฟของก้านฟ้าไม่เป็นคุณ และธาตุดินของกิ่งดินไม่เป็นคุณ",
+          "title": "เดือน 丁未 เริ่มราววันที่ 6",
+          "tone": "hard"
+        },
+        {
+          "art": "vedic",
+          "text": "อันตรทศาดาวเสาร์ในมหาทศาดาวพฤหัสบดีของคุณ ไปจนถึง 30 ต.ค. 2029 ดาวเสาร์ในดวงคุณมีกำลัง ส่วนดาวพฤหัสบดีอ่อนกำลัง",
+          "title": "ช่วงดาวพฤหัสบดี–ดาวเสาร์",
+          "tone": "mixed"
+        },
+        {
+          "art": "western",
+          "text": "ดาวยูเรนัสจรกุมดาวจันทร์ของคุณ, ดาวยูเรนัสจรทำมุมโยคกับดาวพุธของคุณ และดาวยูเรนัสจรทำมุมจตุโกณกับจุดกลางฟ้า (จุดการงาน)ของคุณ และยังมีมุมที่เบากว่านี้อีก 1 มุม",
+          "title": "ดาวยูเรนัสจรกุมดาวจันทร์ของคุณ",
+          "tone": "hard"
+        },
+        {
+          "art": "ninestar",
+          "text": "ผลมาช้า ควรวางรากฐานและทำงานอย่างสม่ำเสมอ เหมาะกับการดูแลสุขภาพและครอบครัว",
+          "title": "ดาวของคุณอยู่ตำแหน่งตะวันตกเฉียงใต้: ช่วงวางรากฐาน",
+          "tone": "mixed"
+        },
+        {
+          "art": "ziwei",
+          "text": "เดือนจันทรคตินี้ เรื่องอาชีพและความสำเร็จเด่นขึ้นมา มีวันดี 7 วัน และวันที่ต้องระวัง 1 วัน",
+          "title": "ตำหนักประจำเดือน: 官祿 (ตำหนักการงาน)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "เดือนนี้เหมาะจะเริ่มอะไรใหม่ และลงมือตามความคิดของตัวเอง",
+          "title": "เลขเดือนส่วนตัว 1",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "ดาวเสาร์ในราศีมีน กุมดาวอังคาร และดาวพุธของคุณ (13 ถึง 21 ก.ค. 2027) กระทบเรื่องคู่ครอง ความสูญเสีย การเงิน และบุตร ดาวอังคารในราศีกันย์ เล็งดาวอังคาร และดาวพุธของคุณ (13 ถึง 21 ก.ค. 2027) กระทบเรื่องคู่ครอง ความสูญเสีย การเงิน และบุตร ดาวเกตุในราศีพฤษภ กุมลัคนา และดาวจันทร์ของคุณ และเล็งดาวราหูของคุณ (20 ถึง 28 ก.ค. 2027) กระทบเรื่องตัวเอง พี่น้อง และการงาน",
+          "title": "ดาวจรกระทบดวง 3 ครั้ง",
+          "tone": "neutral"
+        }
+      ],
+      "good": 1,
+      "hard": 2,
+      "label": "กรกฎาคม 2027",
+      "month": 7,
+      "tone": "mixed",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "เรื่องเด่นคือความช่วยเหลือจากผู้ใหญ่ การเรียนรู้ และการพักผ่อน ส่วนเรื่องรองลงมาคือการตัดสินใจกล้าๆ และคู่แข่ง ในดวงคุณ ธาตุดินของก้านฟ้าไม่เป็นคุณ และธาตุทองของกิ่งดินไม่เป็นคุณ",
+          "title": "เดือน 戊申 เริ่มราววันที่ 6",
+          "tone": "hard"
+        },
+        {
+          "art": "vedic",
+          "text": "อันตรทศาดาวเสาร์ในมหาทศาดาวพฤหัสบดีของคุณ ไปจนถึง 30 ต.ค. 2029 ดาวเสาร์ในดวงคุณมีกำลัง ส่วนดาวพฤหัสบดีอ่อนกำลัง",
+          "title": "ช่วงดาวพฤหัสบดี–ดาวเสาร์",
+          "tone": "mixed"
+        },
+        {
+          "art": "western",
+          "text": "ดาวยูเรนัสจรทำมุมจตุโกณกับจุดกลางฟ้า (จุดการงาน)ของคุณ, ดาวยูเรนัสจรทำมุมโยคกับดาวพุธของคุณ และดาวยูเรนัสจรกุมดาวจันทร์ของคุณ",
+          "title": "ดาวยูเรนัสจรทำมุมจตุโกณกับจุดกลางฟ้า (จุดการงาน)ของคุณ",
+          "tone": "mixed"
+        },
+        {
+          "art": "ninestar",
+          "text": "พลังเพิ่มขึ้นและคนฟังเสียงคุณ ลงมือทำตามความคิดได้ แต่คิดก่อนพูด",
+          "title": "ดาวของคุณอยู่ตำแหน่งตะวันออก: ช่วงเริ่มต้นใหม่",
+          "tone": "good"
+        },
+        {
+          "art": "ziwei",
+          "text": "เดือนจันทรคตินี้ เรื่องเพื่อน ทีม และเครือข่ายเด่นขึ้นมา มีวันดี 9 วัน และวันที่ต้องระวัง 1 วัน",
+          "title": "ตำหนักประจำเดือน: 交友 (ตำหนักมิตรสหาย)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "เดือนนี้เหมาะจะช้าลง ร่วมมือกับคนอื่น และดูแลรายละเอียด",
+          "title": "เลขเดือนส่วนตัว 11",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "ดาวพฤหัสบดีในราศีสิงห์ เล็งดาวเสาร์ของคุณ (14 ถึง 22 ส.ค. 2027) กระทบเรื่องโชคลาภ และการงาน ดาวอังคารในราศีตุลย์ กุมดาวพฤหัสบดีของคุณ และเล็งดาวอาทิตย์ และดาวศุกร์ของคุณ (18 ถึง 26 ส.ค. 2027) กระทบเรื่องบ้าน เคราะห์ ลาภผล ตัวเอง และศัตรู",
+          "title": "ดาวจรกระทบดวง 2 ครั้ง",
+          "tone": "neutral"
+        }
+      ],
+      "good": 2,
+      "hard": 1,
+      "label": "สิงหาคม 2027",
+      "month": 8,
+      "tone": "mixed",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "เรื่องเด่นคือการเรียน การค้นคว้า และเวลาอยู่กับตัวเอง ส่วนเรื่องรองลงมาคือเพื่อน หุ้นส่วน และการแข่งขันพอดีๆ ในดวงคุณ ธาตุดินของก้านฟ้าไม่เป็นคุณ และธาตุทองของกิ่งดินไม่เป็นคุณ",
+          "title": "เดือน 己酉 เริ่มราววันที่ 6",
+          "tone": "hard"
+        },
+        {
+          "art": "vedic",
+          "text": "อันตรทศาดาวเสาร์ในมหาทศาดาวพฤหัสบดีของคุณ ไปจนถึง 30 ต.ค. 2029 ดาวเสาร์ในดวงคุณมีกำลัง ส่วนดาวพฤหัสบดีอ่อนกำลัง",
+          "title": "ช่วงดาวพฤหัสบดี–ดาวเสาร์",
+          "tone": "mixed"
+        },
+        {
+          "art": "western",
+          "text": "ดาวยูเรนัสจรทำมุมจตุโกณกับจุดกลางฟ้า (จุดการงาน)ของคุณ, ดาวยูเรนัสจรทำมุมโยคกับดาวพุธของคุณ และดาวยูเรนัสจรกุมดาวจันทร์ของคุณ และยังมีมุมที่เบากว่านี้อีก 3 มุม",
+          "title": "ดาวยูเรนัสจรทำมุมจตุโกณกับจุดกลางฟ้า (จุดการงาน)ของคุณ",
+          "tone": "hard"
+        },
+        {
+          "art": "ninestar",
+          "text": "การเจรจา การเดินทาง และหุ้นส่วนเป็นไปด้วยดี และชื่อเสียงของคุณกระจายออกไป ตอบรับคำชวนที่ใช่",
+          "title": "ดาวของคุณอยู่ตำแหน่งตะวันออกเฉียงใต้: ช่วงเติบโตและได้เครือข่าย",
+          "tone": "good"
+        },
+        {
+          "art": "ziwei",
+          "text": "เดือนจันทรคตินี้ เรื่องการเดินทาง การย้ายที่ และโอกาสจากข้างนอกเด่นขึ้นมา มีวันดี 4 วัน และวันที่ต้องระวัง 0 วัน",
+          "title": "ตำหนักประจำเดือน: 遷移 (ตำหนักเดินทาง)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "เดือนนี้เหมาะจะสื่อสาร สร้างสรรค์ และสนุกกับเพื่อนฝูง",
+          "title": "เลขเดือนส่วนตัว 3",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "ดาวเสาร์ในราศีมีน กุมดาวอังคาร และดาวพุธของคุณ (14 ถึง 22 ก.ย. 2027) กระทบเรื่องคู่ครอง ความสูญเสีย การเงิน และบุตร ดาวเกตุในราศีพฤษภ กุมลัคนา และดาวจันทร์ของคุณ และเล็งดาวราหูของคุณ (14 ถึง 22 ก.ย. 2027) กระทบเรื่องตัวเอง พี่น้อง และการงาน",
+          "title": "ดาวจรกระทบดวง 2 ครั้ง",
+          "tone": "neutral"
+        }
+      ],
+      "good": 2,
+      "hard": 2,
+      "label": "กันยายน 2027",
+      "month": 9,
+      "tone": "mixed",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "เรื่องเด่นคือการตัดสินใจกล้าๆ และคู่แข่ง ส่วนเรื่องรองลงมาคือความช่วยเหลือจากผู้ใหญ่ การเรียนรู้ และการพักผ่อน ในดวงคุณ ธาตุทองของก้านฟ้าไม่เป็นคุณ และธาตุดินของกิ่งดินไม่เป็นคุณ",
+          "title": "เดือน 庚戌 เริ่มราววันที่ 6",
+          "tone": "hard"
+        },
+        {
+          "art": "vedic",
+          "text": "อันตรทศาดาวเสาร์ในมหาทศาดาวพฤหัสบดีของคุณ ไปจนถึง 30 ต.ค. 2029 ดาวเสาร์ในดวงคุณมีกำลัง ส่วนดาวพฤหัสบดีอ่อนกำลัง",
+          "title": "ช่วงดาวพฤหัสบดี–ดาวเสาร์",
+          "tone": "mixed"
+        },
+        {
+          "art": "western",
+          "text": "ดาวยูเรนัสจรทำมุมจตุโกณกับจุดกลางฟ้า (จุดการงาน)ของคุณ, ดาวยูเรนัสจรทำมุมโยคกับดาวพุธของคุณ และดาวเสาร์จรกุมดาวอาทิตย์ของคุณ และยังมีมุมที่เบากว่านี้อีก 3 มุม",
+          "title": "ดาวยูเรนัสจรทำมุมจตุโกณกับจุดกลางฟ้า (จุดการงาน)ของคุณ",
+          "tone": "mixed"
+        },
+        {
+          "art": "ninestar",
+          "text": "เรื่องใหญ่ที่เริ่มใหม่ตอนนี้มีความเสี่ยง ควรทำเรื่องที่เริ่มไว้ให้เสร็จและมองเข้าข้างใน",
+          "title": "ดาวของคุณอยู่ตำแหน่งตรงกลาง: ช่วงจุดเปลี่ยน",
+          "tone": "mixed"
+        },
+        {
+          "art": "ziwei",
+          "text": "เดือนจันทรคตินี้ ร่างกายและพลังกายเป็นเรื่องหลัก เป็นช่วงที่ต้องดูแลตัวเอง มีวันดี 5 วัน และวันที่ต้องระวัง 1 วัน",
+          "title": "ตำหนักประจำเดือน: 疾厄 (ตำหนักสุขภาพ)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "เดือนนี้เหมาะจะทำงานสม่ำเสมอและจัดระเบียบ",
+          "title": "เลขเดือนส่วนตัว 4",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "ดาวอังคารในราศีพิจิก กุมดาวราหูของคุณ และเล็งลัคนา และดาวจันทร์ของคุณ (2 ถึง 10 ต.ค. 2027) กระทบเรื่องตัวเอง พี่น้อง และการงาน ดาวพฤหัสบดีในราศีสิงห์ เล็งดาวเสาร์ของคุณ (14 ถึง 22 ต.ค. 2027) กระทบเรื่องโชคลาภ และการงาน ดาวเกตุในราศีเมษ กุมดาวอาทิตย์ และดาวศุกร์ของคุณ และเล็งดาวพฤหัสบดีของคุณ (14 ถึง 22 ต.ค. 2027) กระทบเรื่องบ้าน เคราะห์ ลาภผล ตัวเอง และศัตรู",
+          "title": "ดาวจรกระทบดวง 3 ครั้ง",
+          "tone": "neutral"
+        }
+      ],
+      "good": 1,
+      "hard": 1,
+      "label": "ตุลาคม 2027",
+      "month": 10,
+      "tone": "mixed",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "เรื่องเด่นคือเพื่อน หุ้นส่วน และการแข่งขันพอดีๆ ส่วนเรื่องรองลงมาคือไอเดียใหม่และการหลุดจากกิจวัตรเดิม ในดวงคุณ ธาตุทองของก้านฟ้าไม่เป็นคุณ และธาตุน้ำของกิ่งดินเป็นคุณ",
+          "title": "เดือน 辛亥 เริ่มราววันที่ 6",
+          "tone": "mixed"
+        },
+        {
+          "art": "vedic",
+          "text": "อันตรทศาดาวเสาร์ในมหาทศาดาวพฤหัสบดีของคุณ ไปจนถึง 30 ต.ค. 2029 ดาวเสาร์ในดวงคุณมีกำลัง ส่วนดาวพฤหัสบดีอ่อนกำลัง",
+          "title": "ช่วงดาวพฤหัสบดี–ดาวเสาร์",
+          "tone": "mixed"
+        },
+        {
+          "art": "western",
+          "text": "ดาวยูเรนัสจรกุมดาวจันทร์ของคุณ, ดาวยูเรนัสจรทำมุมโยคกับดาวพุธของคุณ และดาวยูเรนัสจรทำมุมจตุโกณกับจุดกลางฟ้า (จุดการงาน)ของคุณ",
+          "title": "ดาวยูเรนัสจรกุมดาวจันทร์ของคุณ",
+          "tone": "mixed"
+        },
+        {
+          "art": "ninestar",
+          "text": "งานเพิ่มขึ้นและผู้ใหญ่เห็นความพยายามของคุณ เดินหน้าได้ แต่ระวังทำงานหนักเกินไป",
+          "title": "ดาวของคุณอยู่ตำแหน่งตะวันตกเฉียงเหนือ: ช่วงงานยุ่งและได้ผล",
+          "tone": "good"
+        },
+        {
+          "art": "ziwei",
+          "text": "เดือนจันทรคตินี้ เรื่องเงินและการหารายได้เด่นขึ้นมา มีวันดี 3 วัน และวันที่ต้องระวัง 2 วัน",
+          "title": "ตำหนักประจำเดือน: 財帛 (ตำหนักทรัพย์)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "เดือนนี้เหมาะจะเตรียมรับความเปลี่ยนแปลง การเคลื่อนไหว และคนรู้จักใหม่",
+          "title": "เลขเดือนส่วนตัว 5",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "text": "ดาวพฤหัสบดีในราศีกันย์ เล็งดาวอังคาร และดาวพุธของคุณ (13 ถึง 21 พ.ย. 2027) กระทบเรื่องคู่ครอง ความสูญเสีย การเงิน และบุตร ดาวเสาร์ในราศีมีน กุมดาวอังคาร และดาวพุธของคุณ (13 ถึง 21 พ.ย. 2027) กระทบเรื่องคู่ครอง ความสูญเสีย การเงิน และบุตร ดาวเกตุในราศีมีน กุมดาวอังคาร และดาวพุธของคุณ (13 ถึง 21 พ.ย. 2027) กระทบเรื่องคู่ครอง ความสูญเสีย การเงิน และบุตร",
+          "title": "ดาวจรกระทบดวง 3 ครั้ง",
+          "tone": "neutral"
+        }
+      ],
+      "good": 2,
+      "hard": 0,
+      "label": "พฤศจิกายน 2027",
+      "month": 11,
+      "tone": "good",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "text": "เรื่องเด่นคือไอเดียใหม่และการหลุดจากกิจวัตรเดิม ส่วนเรื่องรองลงมาคือความคิดสร้างสรรค์ ความสุขใจ และสุขภาพที่ดีขึ้น ในดวงคุณ ธาตุน้ำของก้านฟ้าเป็นคุณ และธาตุน้ำของกิ่งดินเป็นคุณ",
+          "title": "เดือน 壬子 เริ่มราววันที่ 6",
+          "tone": "good"
+        },
+        {
+          "art": "vedic",
+          "text": "อันตรทศาดาวเสาร์ในมหาทศาดาวพฤหัสบดีของคุณ ไปจนถึง 30 ต.ค. 2029 ดาวเสาร์ในดวงคุณมีกำลัง ส่วนดาวพฤหัสบดีอ่อนกำลัง",
+          "title": "ช่วงดาวพฤหัสบดี–ดาวเสาร์",
+          "tone": "mixed"
+        },
+        {
+          "art": "western",
+          "text": "ดาวยูเรนัสจรกุมดาวจันทร์ของคุณ",
+          "title": "ดาวยูเรนัสจรกุมดาวจันทร์ของคุณ",
+          "tone": "mixed"
+        },
+        {
+          "art": "ninestar",
+          "text": "เงินและความสนุกมาง่ายขึ้น และมีโอกาสเรื่องความรัก สนุกได้ แต่คุมการใช้เงินไว้",
+          "title": "ดาวของคุณอยู่ตำแหน่งตะวันตก: ช่วงเก็บเกี่ยวและความสนุก",
+          "tone": "good"
+        },
+        {
+          "art": "ziwei",
+          "text": "เดือนจันทรคตินี้ เรื่องลูก ลูกศิษย์ งานสร้างสรรค์ และความสนุกเด่นขึ้นมา มีวันดี 4 วัน และวันที่ต้องระวัง 0 วัน",
+          "title": "ตำหนักประจำเดือน: 子女 (ตำหนักบุตร)",
+          "tone": "good"
+        },
+        {
+          "art": "numerology",
+          "text": "เดือนนี้เหมาะจะใส่ใจบ้าน ครอบครัว และหน้าที่",
+          "title": "เลขเดือนส่วนตัว 6",
+          "tone": "neutral"
+        }
+      ],
+      "good": 3,
+      "hard": 0,
+      "label": "ธันวาคม 2027",
+      "month": 12,
+      "tone": "good",
+      "year": 2027
+    }
+  ]
+}

@@ -122,7 +122,7 @@ Po's words: the app should "look the same, work the same", but the inside should
 - [ ] One registry per art: each art in one folder that exports its chart, reading, calendar, good-days scorer, year-ahead reader, compatibility reader and export, so adding an art means adding one folder.
 - [ ] Shared building blocks in one place: dates and time zones, the person hook (used by Good days, Today, Year ahead, Compatibility and Export), stores in `localStorage` (keys unchanged: 32 start with `bazi.` and one is `bazi-calendar-settings`), tones and grades, small text helpers.
 - [ ] Words apart from rules, so it lines up with the translation work in step 10.
-- [ ] Keep the behaviour fixed while moving code: before starting, save the output of every reading, calendar, Good days list, Year ahead, Compatibility and Export for Po and two other test people, and check after each move that nothing changed. Every existing test must still pass.
+- [x] (Golden files added in PR 0, #67: `src/golden/`.) Keep the behaviour fixed while moving code: before starting, save the output of every reading, calendar, Good days list, Year ahead, Compatibility and Export for Po and two other test people, and check after each move that nothing changed. Every existing test must still pass.
 - [ ] Do it in small pull requests, one area at a time, never one huge change.
 - [ ] Leave room for step 13 (Po asked, 16 December 2026). Arts sit under a top level of sections, so a new section such as spellcraft can be added later as one more folder plus one registry entry, with nothing else rewritten. The home page, the header tabs, the language words and the looks read their lists from that registry. Build only the structure here, not the new sections.
 

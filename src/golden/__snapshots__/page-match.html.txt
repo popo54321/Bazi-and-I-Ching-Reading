@@ -1,0 +1,838 @@
+
+==================== en ====================
+
+<div class="calendar match-page">
+<h2>Compatibility<!-- --> 合婚</h2>
+<p class="muted">Two saved people, compared in each art the way that art matches couples or partners. Every art has its own method, so they will not always agree.</p>
+<div class="controls">
+<p class="small">First person:<!-- --> <b>Po</b> <span class="muted">(change at the top of the page)</span>
+</p>
+<label>Second person<!-- --> <select>
+<option value="london" selected="">London 1987<!-- --> · <!-- -->1987-11-03</option>
+<option value="tokyo">Tokyo 2000, no time<!-- --> · <!-- -->2000-02-29</option>
+</select>
+</label>
+<label>Match for<select>
+<option value="love" selected="">Partner or marriage</option>
+<option value="business">Business or work</option>
+</select>
+</label>
+</div>
+<div class="card mt-summary mt-good">
+<h3>Po and London 1987:<!-- --> <span class="mt-tone good">Good</span>
+</h3>
+<p>On the whole, the arts favour this match.<!-- --> <!-- -->6 of 9 arts say good; the average score is 67 of 100.</p>
+<div class="mt-bars" aria-label="Score in each art">
+<div class="mt-bar-row">
+<span class="small">Bazi</span>
+<span class="mt-bar">
+<span class="mt-fill good" style="width:62%">
+</span>
+</span>
+<span class="small mt-num">62</span>
+</div>
+<div class="mt-bar-row">
+<span class="small">Zi Wei</span>
+<span class="mt-bar">
+<span class="mt-fill mixed" style="width:57%">
+</span>
+</span>
+<span class="small mt-num">57</span>
+</div>
+<div class="mt-bar-row">
+<span class="small">Feng shui</span>
+<span class="mt-bar">
+<span class="mt-fill good" style="width:74%">
+</span>
+</span>
+<span class="small mt-num">74</span>
+</div>
+<div class="mt-bar-row">
+<span class="small">Nine Star Ki</span>
+<span class="mt-bar">
+<span class="mt-fill mixed" style="width:47%">
+</span>
+</span>
+<span class="small mt-num">47</span>
+</div>
+<div class="mt-bar-row">
+<span class="small">Korean</span>
+<span class="mt-bar">
+<span class="mt-fill good" style="width:64%">
+</span>
+</span>
+<span class="small mt-num">64</span>
+</div>
+<div class="mt-bar-row">
+<span class="small">Thai</span>
+<span class="mt-bar">
+<span class="mt-fill good" style="width:75%">
+</span>
+</span>
+<span class="small mt-num">75</span>
+</div>
+<div class="mt-bar-row">
+<span class="small">Hindu</span>
+<span class="mt-bar">
+<span class="mt-fill mixed" style="width:53%">
+</span>
+</span>
+<span class="small mt-num">53</span>
+</div>
+<div class="mt-bar-row">
+<span class="small">Western</span>
+<span class="mt-bar">
+<span class="mt-fill good" style="width:100%">
+</span>
+</span>
+<span class="small mt-num">100</span>
+</div>
+<div class="mt-bar-row">
+<span class="small">Numerology</span>
+<span class="mt-bar">
+<span class="mt-fill good" style="width:69%">
+</span>
+</span>
+<span class="small mt-num">69</span>
+</div>
+</div>
+<p class="mt-sub">Where you help each other most</p>
+<ul class="small">
+<li>
+<b>Feng shui<!-- -->:</b> <!-- -->Po is Gua 6 and London 1987 is Gua 2: they meet as 延年 (Long Life), the star of relationships, harmony at home and long life.</li>
+<li>
+<b>Thai<!-- -->:</b> <!-- -->Born on Venus (ศุกร์) and Mars (อังคาร): คู่มิตร, the two planets are friends.</li>
+<li>
+<b>Bazi<!-- -->:</b> <!-- -->The day masters 辛 and 丙 combine (天干五合, making Water): a natural pull towards each other.</li>
+<li>
+<b>Numerology<!-- -->:</b> <!-- -->Life Path: Po 15/6, London 1987 21/3. The same number family (3-6-9): a natural fit.</li>
+</ul>
+<p class="mt-sub">Where to take care</p>
+<ul class="small">
+<li>
+<b>Nine Star Ki<!-- -->:</b> <!-- -->Main stars (本命星, how you meet the world): 六白金星 (Six White Metal) and 四緑木星 (Four Green Wood) are 相剋: Po&#x27;s element controls London 1987&#x27;s, so Po can dominate without meaning to.</li>
+<li>
+<b>Zi Wei<!-- -->:</b> <!-- -->Po&#x27;s birth-year stem 甲 turns 太陽 into 化忌 (trouble and worry) in London 1987&#x27;s 福德 palace (wellbeing).</li>
+<li>
+<b>Hindu<!-- -->:</b> <!-- -->Nadi dosha: both Moons share one nadi. Tradition treats this seriously, though an astrologer may find it cancelled (for example when both share the same Moon sign and lord).</li>
+<li>
+<b>Bazi<!-- -->:</b> <!-- -->London 1987&#x27;s chart is rich in Earth 土, which Po&#x27;s chart already has too much of: Po can feel crowded or drained.</li>
+</ul>
+</div>
+<div class="card mt-art mt-good">
+<h3>Bazi<!-- --> <span class="muted">合婚</span> <span class="mt-tone good">Good</span>
+<span class="mt-score small muted"> <!-- -->62 of 100</span>
+</h3>
+<p class="mt-headline">
+<b>A good match<!-- -->.</b> <span class="small muted">Compared: <!-- -->day masters, the useful elements each brings the other, and the day and year branches<!-- -->.</span>
+</p>
+<ul class="mt-points">
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">The day masters 辛 and 丙 combine (天干五合, making Water): a natural pull towards each other.</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">To Po, London 1987&#x27;s day master is Direct Officer 正官: London 1987 brings order to Po&#x27;s life.</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">To London 1987, Po&#x27;s day master is Direct Wealth 正财: London 1987 feels responsible for Po.</span>
+</li>
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">London 1987&#x27;s chart is rich in Earth 土, which Po&#x27;s chart already has too much of: Po can feel crowded or drained.</span>
+</li>
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">Po&#x27;s chart is rich in Earth 土, which London 1987&#x27;s chart already has too much of: London 1987 can feel crowded or drained.</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Birth-year animals 戌 Dog and 卯 Rabbit combine (六合): the closest bond two branches can make.</span>
+</li>
+</ul>
+</div>
+<div class="card mt-art mt-mixed">
+<h3>Zi Wei<!-- --> <span class="muted">合盤</span> <span class="mt-tone mixed">Mixed</span>
+<span class="mt-score small muted"> <!-- -->57 of 100</span>
+</h3>
+<p class="mt-headline">
+<b>Some ease, some effort<!-- -->.</b> <span class="small muted">Compared: <!-- -->each person’s birth-year 四化 flying into the other’s palaces<!-- -->.</span>
+</p>
+<ul class="mt-points">
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">London 1987&#x27;s birth-year stem 丁 turns 太陰 into 化祿 (blessing and money) in Po&#x27;s 交友 palace (friends).</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">London 1987&#x27;s birth-year stem 丁 turns 天同 into 化權 (power) in Po&#x27;s 子女 palace (children).</span>
+</li>
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">London 1987&#x27;s birth-year stem 丁 turns 巨門 into 化忌 (trouble and worry) in Po&#x27;s 疾厄 palace (health).</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Po&#x27;s birth-year stem 甲 turns 廉貞 into 化祿 (blessing and money) in London 1987&#x27;s 子女 palace (children). Po brings London 1987 luck where it counts.</span>
+</li>
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">Po&#x27;s birth-year stem 甲 turns 太陽 into 化忌 (trouble and worry) in London 1987&#x27;s 福德 palace (wellbeing).</span>
+</li>
+</ul>
+</div>
+<div class="card mt-art mt-good">
+<h3>Feng shui<!-- --> <span class="muted">八宅</span> <span class="mt-tone good">Good</span>
+<span class="mt-score small muted"> <!-- -->74 of 100</span>
+</h3>
+<p class="mt-headline">
+<b>A good match<!-- -->.</b> <span class="small muted">Compared: <!-- -->the two Ming Gua numbers in the Eight Mansions<!-- -->.</span>
+</p>
+<ul class="mt-points">
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Po is Gua 6 and London 1987 is Gua 2: they meet as 延年 (Long Life), the star of relationships, harmony at home and long life.</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Both are in the West group, so the same directions suit you both.</span>
+</li>
+<li class="note">
+<span class="mt-mark" aria-label="note">·</span>
+<span class="small">Directions good for both of you (for a shared bed head or sofa): west, north-east, south-west and north-west.</span>
+</li>
+</ul>
+</div>
+<div class="card mt-art mt-mixed">
+<h3>Nine Star Ki<!-- --> <span class="muted">相性</span> <span class="mt-tone mixed">Mixed</span>
+<span class="mt-score small muted"> <!-- -->47 of 100</span>
+</h3>
+<p class="mt-headline">
+<b>Some ease, some effort<!-- -->.</b> <span class="small muted">Compared: <!-- -->the elements of the two main stars and the two month stars<!-- -->.</span>
+</p>
+<ul class="mt-points">
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">Main stars (本命星, how you meet the world): 六白金星 (Six White Metal) and 四緑木星 (Four Green Wood) are 相剋: Po&#x27;s element controls London 1987&#x27;s, so Po can dominate without meaning to.</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Month stars (月命星, your inner nature): 三碧木星 (Three Jade Wood) and 九紫火星 (Nine Purple Fire) are 相生, the best match in Nine Star Ki: Po&#x27;s element feeds London 1987&#x27;s.</span>
+</li>
+</ul>
+</div>
+<div class="card mt-art mt-good">
+<h3>Korean<!-- --> <span class="muted">궁합</span> <span class="mt-tone good">Good</span>
+<span class="mt-score small muted"> <!-- -->64 of 100</span>
+</h3>
+<p class="mt-headline">
+<b>A good match<!-- -->.</b> <span class="small muted">Compared: <!-- -->겉궁합 by the year animals, 속궁합 by the day pillars, and each person’s 용신<!-- -->.</span>
+</p>
+<ul class="mt-points">
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">겉궁합 (the outer match, by birth-year animal): 술(戌) 개띠 and 묘(卯) 토끼띠 are 육합(六合).</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">속궁합 (the inner match, by day pillar): the day stems 신(辛) and 병(丙) form 천간합 (天干合), a close natural bond.</span>
+</li>
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">London 1987&#x27;s chart is strongest in 토(土), Po&#x27;s 구신 (feeds what works against).</span>
+</li>
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">Po&#x27;s chart is strongest in 토(土), London 1987&#x27;s 구신 (feeds what works against).</span>
+</li>
+</ul>
+</div>
+<div class="card mt-art mt-good">
+<h3>Thai<!-- --> <span class="muted">ดวงคู่</span> <span class="mt-tone good">Good</span>
+<span class="mt-score small muted"> <!-- -->75 of 100</span>
+</h3>
+<p class="mt-headline">
+<b>A good match<!-- -->.</b> <span class="small muted">Compared: <!-- -->the birth-day planets as a Thai pair, each one’s place in the other’s ทักษา, and the rising signs<!-- -->.</span>
+</p>
+<ul class="mt-points">
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Born on Venus (ศุกร์) and Mars (อังคาร): คู่มิตร, the two planets are friends.</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">In Po&#x27;s ทักษา, London 1987&#x27;s birth day falls on ศรี (luck and charm): London 1987 brings luck and good fortune.</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">In London 1987&#x27;s ทักษา, Po&#x27;s birth day falls on อุตสาหะ (effort and work): Po makes for hard work together.</span>
+</li>
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">Rising signs (ลัคนา): Po Taurus (พฤษภ), London 1987 Gemini (มิถุน), next to each other (two and twelve): little in common.</span>
+</li>
+</ul>
+</div>
+<div class="card mt-art mt-mixed">
+<h3>Hindu<!-- --> <span class="muted">गुण मिलान</span> <span class="mt-tone mixed">Mixed</span>
+<span class="mt-score small muted"> <!-- -->53 of 100</span>
+</h3>
+<p class="mt-headline">
+<b>19 of 36 gunas: middling<!-- -->.</b> <span class="small muted">Compared: <!-- -->Ashtakoota, the 36-point match of the two Moons, and Mangal dosha<!-- -->.</span>
+</p>
+<ul class="mt-points">
+<li class="note">
+<span class="mt-mark" aria-label="note">·</span>
+<span class="small">Moon stars: Po Rohini in Vrishabha (Taurus), London 1987 Revati in Meena (Pisces).</span>
+</li>
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">Varna 0 of 1: Vaishya and Brahmin: spiritual outlook.</span>
+</li>
+<li class="note">
+<span class="mt-mark" aria-label="note">·</span>
+<span class="small">Vashya 1 of 2: Chatushpada (four-footed) and Jalachara (water): who draws whom.</span>
+</li>
+<li class="note">
+<span class="mt-mark" aria-label="note">·</span>
+<span class="small">Tara 1.5 of 3: Pratyak and Sadhana: the luck each star brings the other.</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Yoni 3 of 4: Serpent and Elephant: physical and instinctive match.</span>
+</li>
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">Graha Maitri 0.5 of 5: Venus and Jupiter, the Moon-sign lords: how your minds get on.</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Gana 6 of 6: Manushya (human) and Deva (divine): temperament.</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Bhakoot 7 of 7: Moon signs 3 and 11 from each other: family welfare and money.</span>
+</li>
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">Nadi 0 of 8: Antya and Antya: health and children.</span>
+</li>
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">Nadi dosha: both Moons share one nadi. Tradition treats this seriously, though an astrologer may find it cancelled (for example when both share the same Moon sign and lord).</span>
+</li>
+</ul>
+</div>
+<div class="card mt-art mt-good">
+<h3>Western<!-- --> <span class="muted">☉ ☽</span> <span class="mt-tone good">Good</span>
+<span class="mt-score small muted"> <!-- -->100 of 100</span>
+</h3>
+<p class="mt-headline">
+<b>A good match<!-- -->.</b> <span class="small muted">Compared: <!-- -->synastry: Sun, Moon, Venus, Mars and the rising sign across the two charts<!-- -->.</span>
+</p>
+<ul class="mt-points">
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Po&#x27;s Mars flows with London 1987&#x27;s Venus (trine, 0.3° from exact).</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Po&#x27;s rising sign helps London 1987&#x27;s Moon (sextile, 0.5° from exact).</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Po&#x27;s Sun meets London 1987&#x27;s Moon (conjunction, 6.2° from exact).</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Po&#x27;s Moon helps London 1987&#x27;s rising sign (sextile, 1.9° from exact).</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Po&#x27;s Saturn flows with London 1987&#x27;s Sun (trine, 2.2° from exact).</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Po&#x27;s Sun flows with London 1987&#x27;s Saturn (trine, 6.1° from exact).</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Po&#x27;s Jupiter meets London 1987&#x27;s Sun (conjunction, 0.7° from exact).</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Po&#x27;s Sun meets London 1987&#x27;s Jupiter (conjunction, 2.4° from exact).</span>
+</li>
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">9 lighter contacts, mostly tense on balance.</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Moons in Air and Fire signs, elements that feed each other.</span>
+</li>
+</ul>
+</div>
+<div class="card mt-art mt-good">
+<h3>Numerology<!-- --> <span class="muted">1–9</span> <span class="mt-tone good">Good</span>
+<span class="mt-score small muted"> <!-- -->69 of 100</span>
+</h3>
+<p class="mt-headline">
+<b>A good match<!-- -->.</b> <span class="small muted">Compared: <!-- -->Life Path and birthday numbers, name numbers where saved, and this year’s Personal Years<!-- -->.</span>
+</p>
+<ul class="mt-points">
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Life Path: Po 15/6, London 1987 21/3. The same number family (3-6-9): a natural fit.</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Birthday number: Po 15/6, London 1987 3. The same number family (3-6-9): a natural fit.</span>
+</li>
+<li class="note">
+<span class="mt-mark" aria-label="note">·</span>
+<span class="small">To compare name numbers too, add the full birth name of Po and London 1987 on the Numerology page.</span>
+</li>
+<li class="note">
+<span class="mt-mark" aria-label="note">·</span>
+<span class="small">In 2026, Po is in Personal Year 2 (patience, partnership and co-operation) and London 1987 in 6 (home, family, responsibility and love).</span>
+</li>
+</ul>
+</div>
+<div class="card copy-for-claude">
+<button class="btn">Copy the comparison</button>
+<span class="small muted"> <!-- -->Paste it into any AI chat to ask follow-up questions.</span>
+</div>
+<details class="small muted mt-how">
+<summary>How the scores work</summary>
+<ul>
+<li>Each art starts at 50 of 100. What helps the match adds points and what strains it takes them away. An art scoring 60 or more says good, 40 or less says hard, and anything between is mixed.</li>
+<li>In each art’s list, + is something that helps the match, − is something that strains it, and · is background with no effect on the score.</li>
+<li>The Hindu score is the Ashtakoota total out of 36, read on Drik Panchang’s scale: 21 or more is good, 17 to 20 middling. A Nadi dosha or a one-sided Mangal dosha holds a good result down to mixed.</li>
+<li>Overall, the match is called good or hard when clearly more arts lean that way, by at least a third of them.</li>
+<li>Zi Wei needs a birth time for at least one person. With no birth time, Western and Thai leave out the rising sign.</li>
+<li>For two men, two women or a business match, the arts that read a bride and a groom put the first person on the groom’s side.</li>
+</ul>
+</details>
+</div>
+
+==================== th ====================
+
+<div class="calendar match-page">
+<h2>Compatibility<!-- --> 合婚</h2>
+<p class="muted">Two saved people, compared in each art the way that art matches couples or partners. Every art has its own method, so they will not always agree.</p>
+<div class="controls">
+<p class="small">First person:<!-- --> <b>Po</b> <span class="muted">(change at the top of the page)</span>
+</p>
+<label>Second person<!-- --> <select>
+<option value="london" selected="">London 1987<!-- --> · <!-- -->1987-11-03</option>
+<option value="tokyo">Tokyo 2000, no time<!-- --> · <!-- -->2000-02-29</option>
+</select>
+</label>
+<label>Match for<select>
+<option value="love" selected="">Partner or marriage</option>
+<option value="business">Business or work</option>
+</select>
+</label>
+</div>
+<div class="card mt-summary mt-good">
+<h3>Po and London 1987:<!-- --> <span class="mt-tone good">Good</span>
+</h3>
+<p>On the whole, the arts favour this match.<!-- --> <!-- -->6 of 9 arts say good; the average score is 67 of 100.</p>
+<div class="mt-bars" aria-label="Score in each art">
+<div class="mt-bar-row">
+<span class="small">Bazi</span>
+<span class="mt-bar">
+<span class="mt-fill good" style="width:62%">
+</span>
+</span>
+<span class="small mt-num">62</span>
+</div>
+<div class="mt-bar-row">
+<span class="small">Zi Wei</span>
+<span class="mt-bar">
+<span class="mt-fill mixed" style="width:57%">
+</span>
+</span>
+<span class="small mt-num">57</span>
+</div>
+<div class="mt-bar-row">
+<span class="small">Feng shui</span>
+<span class="mt-bar">
+<span class="mt-fill good" style="width:74%">
+</span>
+</span>
+<span class="small mt-num">74</span>
+</div>
+<div class="mt-bar-row">
+<span class="small">Nine Star Ki</span>
+<span class="mt-bar">
+<span class="mt-fill mixed" style="width:47%">
+</span>
+</span>
+<span class="small mt-num">47</span>
+</div>
+<div class="mt-bar-row">
+<span class="small">Korean</span>
+<span class="mt-bar">
+<span class="mt-fill good" style="width:64%">
+</span>
+</span>
+<span class="small mt-num">64</span>
+</div>
+<div class="mt-bar-row">
+<span class="small">Thai</span>
+<span class="mt-bar">
+<span class="mt-fill good" style="width:75%">
+</span>
+</span>
+<span class="small mt-num">75</span>
+</div>
+<div class="mt-bar-row">
+<span class="small">Hindu</span>
+<span class="mt-bar">
+<span class="mt-fill mixed" style="width:53%">
+</span>
+</span>
+<span class="small mt-num">53</span>
+</div>
+<div class="mt-bar-row">
+<span class="small">Western</span>
+<span class="mt-bar">
+<span class="mt-fill good" style="width:100%">
+</span>
+</span>
+<span class="small mt-num">100</span>
+</div>
+<div class="mt-bar-row">
+<span class="small">Numerology</span>
+<span class="mt-bar">
+<span class="mt-fill good" style="width:69%">
+</span>
+</span>
+<span class="small mt-num">69</span>
+</div>
+</div>
+<p class="mt-sub">Where you help each other most</p>
+<ul class="small">
+<li>
+<b>Feng shui<!-- -->:</b> <!-- -->Po is Gua 6 and London 1987 is Gua 2: they meet as 延年 (Long Life), the star of relationships, harmony at home and long life.</li>
+<li>
+<b>Thai<!-- -->:</b> <!-- -->Born on Venus (ศุกร์) and Mars (อังคาร): คู่มิตร, the two planets are friends.</li>
+<li>
+<b>Bazi<!-- -->:</b> <!-- -->The day masters 辛 and 丙 combine (天干五合, making Water): a natural pull towards each other.</li>
+<li>
+<b>Numerology<!-- -->:</b> <!-- -->Life Path: Po 15/6, London 1987 21/3. The same number family (3-6-9): a natural fit.</li>
+</ul>
+<p class="mt-sub">Where to take care</p>
+<ul class="small">
+<li>
+<b>Nine Star Ki<!-- -->:</b> <!-- -->Main stars (本命星, how you meet the world): 六白金星 (Six White Metal) and 四緑木星 (Four Green Wood) are 相剋: Po&#x27;s element controls London 1987&#x27;s, so Po can dominate without meaning to.</li>
+<li>
+<b>Zi Wei<!-- -->:</b> <!-- -->Po&#x27;s birth-year stem 甲 turns 太陽 into 化忌 (trouble and worry) in London 1987&#x27;s 福德 palace (wellbeing).</li>
+<li>
+<b>Hindu<!-- -->:</b> <!-- -->Nadi dosha: both Moons share one nadi. Tradition treats this seriously, though an astrologer may find it cancelled (for example when both share the same Moon sign and lord).</li>
+<li>
+<b>Bazi<!-- -->:</b> <!-- -->London 1987&#x27;s chart is rich in Earth 土, which Po&#x27;s chart already has too much of: Po can feel crowded or drained.</li>
+</ul>
+</div>
+<div class="card mt-art mt-good">
+<h3>Bazi<!-- --> <span class="muted">合婚</span> <span class="mt-tone good">Good</span>
+<span class="mt-score small muted"> <!-- -->62 of 100</span>
+</h3>
+<p class="mt-headline">
+<b>A good match<!-- -->.</b> <span class="small muted">Compared: <!-- -->day masters, the useful elements each brings the other, and the day and year branches<!-- -->.</span>
+</p>
+<ul class="mt-points">
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">The day masters 辛 and 丙 combine (天干五合, making Water): a natural pull towards each other.</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">To Po, London 1987&#x27;s day master is Direct Officer 正官: London 1987 brings order to Po&#x27;s life.</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">To London 1987, Po&#x27;s day master is Direct Wealth 正财: London 1987 feels responsible for Po.</span>
+</li>
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">London 1987&#x27;s chart is rich in Earth 土, which Po&#x27;s chart already has too much of: Po can feel crowded or drained.</span>
+</li>
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">Po&#x27;s chart is rich in Earth 土, which London 1987&#x27;s chart already has too much of: London 1987 can feel crowded or drained.</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Birth-year animals 戌 Dog and 卯 Rabbit combine (六合): the closest bond two branches can make.</span>
+</li>
+</ul>
+</div>
+<div class="card mt-art mt-mixed">
+<h3>Zi Wei<!-- --> <span class="muted">合盤</span> <span class="mt-tone mixed">Mixed</span>
+<span class="mt-score small muted"> <!-- -->57 of 100</span>
+</h3>
+<p class="mt-headline">
+<b>Some ease, some effort<!-- -->.</b> <span class="small muted">Compared: <!-- -->each person’s birth-year 四化 flying into the other’s palaces<!-- -->.</span>
+</p>
+<ul class="mt-points">
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">London 1987&#x27;s birth-year stem 丁 turns 太陰 into 化祿 (blessing and money) in Po&#x27;s 交友 palace (friends).</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">London 1987&#x27;s birth-year stem 丁 turns 天同 into 化權 (power) in Po&#x27;s 子女 palace (children).</span>
+</li>
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">London 1987&#x27;s birth-year stem 丁 turns 巨門 into 化忌 (trouble and worry) in Po&#x27;s 疾厄 palace (health).</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Po&#x27;s birth-year stem 甲 turns 廉貞 into 化祿 (blessing and money) in London 1987&#x27;s 子女 palace (children). Po brings London 1987 luck where it counts.</span>
+</li>
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">Po&#x27;s birth-year stem 甲 turns 太陽 into 化忌 (trouble and worry) in London 1987&#x27;s 福德 palace (wellbeing).</span>
+</li>
+</ul>
+</div>
+<div class="card mt-art mt-good">
+<h3>Feng shui<!-- --> <span class="muted">八宅</span> <span class="mt-tone good">Good</span>
+<span class="mt-score small muted"> <!-- -->74 of 100</span>
+</h3>
+<p class="mt-headline">
+<b>A good match<!-- -->.</b> <span class="small muted">Compared: <!-- -->the two Ming Gua numbers in the Eight Mansions<!-- -->.</span>
+</p>
+<ul class="mt-points">
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Po is Gua 6 and London 1987 is Gua 2: they meet as 延年 (Long Life), the star of relationships, harmony at home and long life.</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Both are in the West group, so the same directions suit you both.</span>
+</li>
+<li class="note">
+<span class="mt-mark" aria-label="note">·</span>
+<span class="small">Directions good for both of you (for a shared bed head or sofa): west, north-east, south-west and north-west.</span>
+</li>
+</ul>
+</div>
+<div class="card mt-art mt-mixed">
+<h3>Nine Star Ki<!-- --> <span class="muted">相性</span> <span class="mt-tone mixed">Mixed</span>
+<span class="mt-score small muted"> <!-- -->47 of 100</span>
+</h3>
+<p class="mt-headline">
+<b>Some ease, some effort<!-- -->.</b> <span class="small muted">Compared: <!-- -->the elements of the two main stars and the two month stars<!-- -->.</span>
+</p>
+<ul class="mt-points">
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">Main stars (本命星, how you meet the world): 六白金星 (Six White Metal) and 四緑木星 (Four Green Wood) are 相剋: Po&#x27;s element controls London 1987&#x27;s, so Po can dominate without meaning to.</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Month stars (月命星, your inner nature): 三碧木星 (Three Jade Wood) and 九紫火星 (Nine Purple Fire) are 相生, the best match in Nine Star Ki: Po&#x27;s element feeds London 1987&#x27;s.</span>
+</li>
+</ul>
+</div>
+<div class="card mt-art mt-good">
+<h3>Korean<!-- --> <span class="muted">궁합</span> <span class="mt-tone good">Good</span>
+<span class="mt-score small muted"> <!-- -->64 of 100</span>
+</h3>
+<p class="mt-headline">
+<b>A good match<!-- -->.</b> <span class="small muted">Compared: <!-- -->겉궁합 by the year animals, 속궁합 by the day pillars, and each person’s 용신<!-- -->.</span>
+</p>
+<ul class="mt-points">
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">겉궁합 (the outer match, by birth-year animal): 술(戌) 개띠 and 묘(卯) 토끼띠 are 육합(六合).</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">속궁합 (the inner match, by day pillar): the day stems 신(辛) and 병(丙) form 천간합 (天干合), a close natural bond.</span>
+</li>
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">London 1987&#x27;s chart is strongest in 토(土), Po&#x27;s 구신 (feeds what works against).</span>
+</li>
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">Po&#x27;s chart is strongest in 토(土), London 1987&#x27;s 구신 (feeds what works against).</span>
+</li>
+</ul>
+</div>
+<div class="card mt-art mt-good">
+<h3>Thai<!-- --> <span class="muted">ดวงคู่</span> <span class="mt-tone good">Good</span>
+<span class="mt-score small muted"> <!-- -->75 of 100</span>
+</h3>
+<p class="mt-headline">
+<b>A good match<!-- -->.</b> <span class="small muted">Compared: <!-- -->the birth-day planets as a Thai pair, each one’s place in the other’s ทักษา, and the rising signs<!-- -->.</span>
+</p>
+<ul class="mt-points">
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Born on Venus (ศุกร์) and Mars (อังคาร): คู่มิตร, the two planets are friends.</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">In Po&#x27;s ทักษา, London 1987&#x27;s birth day falls on ศรี (luck and charm): London 1987 brings luck and good fortune.</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">In London 1987&#x27;s ทักษา, Po&#x27;s birth day falls on อุตสาหะ (effort and work): Po makes for hard work together.</span>
+</li>
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">Rising signs (ลัคนา): Po Taurus (พฤษภ), London 1987 Gemini (มิถุน), next to each other (two and twelve): little in common.</span>
+</li>
+</ul>
+</div>
+<div class="card mt-art mt-mixed">
+<h3>Hindu<!-- --> <span class="muted">गुण मिलान</span> <span class="mt-tone mixed">Mixed</span>
+<span class="mt-score small muted"> <!-- -->53 of 100</span>
+</h3>
+<p class="mt-headline">
+<b>19 of 36 gunas: middling<!-- -->.</b> <span class="small muted">Compared: <!-- -->Ashtakoota, the 36-point match of the two Moons, and Mangal dosha<!-- -->.</span>
+</p>
+<ul class="mt-points">
+<li class="note">
+<span class="mt-mark" aria-label="note">·</span>
+<span class="small">Moon stars: Po Rohini in Vrishabha (Taurus), London 1987 Revati in Meena (Pisces).</span>
+</li>
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">Varna 0 of 1: Vaishya and Brahmin: spiritual outlook.</span>
+</li>
+<li class="note">
+<span class="mt-mark" aria-label="note">·</span>
+<span class="small">Vashya 1 of 2: Chatushpada (four-footed) and Jalachara (water): who draws whom.</span>
+</li>
+<li class="note">
+<span class="mt-mark" aria-label="note">·</span>
+<span class="small">Tara 1.5 of 3: Pratyak and Sadhana: the luck each star brings the other.</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Yoni 3 of 4: Serpent and Elephant: physical and instinctive match.</span>
+</li>
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">Graha Maitri 0.5 of 5: Venus and Jupiter, the Moon-sign lords: how your minds get on.</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Gana 6 of 6: Manushya (human) and Deva (divine): temperament.</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Bhakoot 7 of 7: Moon signs 3 and 11 from each other: family welfare and money.</span>
+</li>
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">Nadi 0 of 8: Antya and Antya: health and children.</span>
+</li>
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">Nadi dosha: both Moons share one nadi. Tradition treats this seriously, though an astrologer may find it cancelled (for example when both share the same Moon sign and lord).</span>
+</li>
+</ul>
+</div>
+<div class="card mt-art mt-good">
+<h3>Western<!-- --> <span class="muted">☉ ☽</span> <span class="mt-tone good">Good</span>
+<span class="mt-score small muted"> <!-- -->100 of 100</span>
+</h3>
+<p class="mt-headline">
+<b>A good match<!-- -->.</b> <span class="small muted">Compared: <!-- -->synastry: Sun, Moon, Venus, Mars and the rising sign across the two charts<!-- -->.</span>
+</p>
+<ul class="mt-points">
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Po&#x27;s Mars flows with London 1987&#x27;s Venus (trine, 0.3° from exact).</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Po&#x27;s rising sign helps London 1987&#x27;s Moon (sextile, 0.5° from exact).</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Po&#x27;s Sun meets London 1987&#x27;s Moon (conjunction, 6.2° from exact).</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Po&#x27;s Moon helps London 1987&#x27;s rising sign (sextile, 1.9° from exact).</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Po&#x27;s Saturn flows with London 1987&#x27;s Sun (trine, 2.2° from exact).</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Po&#x27;s Sun flows with London 1987&#x27;s Saturn (trine, 6.1° from exact).</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Po&#x27;s Jupiter meets London 1987&#x27;s Sun (conjunction, 0.7° from exact).</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Po&#x27;s Sun meets London 1987&#x27;s Jupiter (conjunction, 2.4° from exact).</span>
+</li>
+<li class="hard">
+<span class="mt-mark" aria-label="strains">−</span>
+<span class="small">9 lighter contacts, mostly tense on balance.</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Moons in Air and Fire signs, elements that feed each other.</span>
+</li>
+</ul>
+</div>
+<div class="card mt-art mt-good">
+<h3>Numerology<!-- --> <span class="muted">1–9</span> <span class="mt-tone good">Good</span>
+<span class="mt-score small muted"> <!-- -->69 of 100</span>
+</h3>
+<p class="mt-headline">
+<b>A good match<!-- -->.</b> <span class="small muted">Compared: <!-- -->Life Path and birthday numbers, name numbers where saved, and this year’s Personal Years<!-- -->.</span>
+</p>
+<ul class="mt-points">
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Life Path: Po 15/6, London 1987 21/3. The same number family (3-6-9): a natural fit.</span>
+</li>
+<li class="good">
+<span class="mt-mark" aria-label="helps">+</span>
+<span class="small">Birthday number: Po 15/6, London 1987 3. The same number family (3-6-9): a natural fit.</span>
+</li>
+<li class="note">
+<span class="mt-mark" aria-label="note">·</span>
+<span class="small">To compare name numbers too, add the full birth name of Po and London 1987 on the Numerology page.</span>
+</li>
+<li class="note">
+<span class="mt-mark" aria-label="note">·</span>
+<span class="small">In 2026, Po is in Personal Year 2 (patience, partnership and co-operation) and London 1987 in 6 (home, family, responsibility and love).</span>
+</li>
+</ul>
+</div>
+<div class="card copy-for-claude">
+<button class="btn">Copy the comparison</button>
+<span class="small muted"> <!-- -->วางในแชต AI ไหนก็ได้ เพื่อถามต่อ</span>
+</div>
+<details class="small muted mt-how">
+<summary>How the scores work</summary>
+<ul>
+<li>Each art starts at 50 of 100. What helps the match adds points and what strains it takes them away. An art scoring 60 or more says good, 40 or less says hard, and anything between is mixed.</li>
+<li>In each art’s list, + is something that helps the match, − is something that strains it, and · is background with no effect on the score.</li>
+<li>The Hindu score is the Ashtakoota total out of 36, read on Drik Panchang’s scale: 21 or more is good, 17 to 20 middling. A Nadi dosha or a one-sided Mangal dosha holds a good result down to mixed.</li>
+<li>Overall, the match is called good or hard when clearly more arts lean that way, by at least a third of them.</li>
+<li>Zi Wei needs a birth time for at least one person. With no birth time, Western and Thai leave out the rising sign.</li>
+<li>For two men, two women or a business match, the arts that read a bride and a groom put the first person on the groom’s side.</li>
+</ul>
+</details>
+</div>

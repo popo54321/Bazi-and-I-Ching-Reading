@@ -1,0 +1,3051 @@
+
+==================== 789768 at { "day": 15, "hour": 12, "minute": 0, "month": 12, "year": 2026 } ====================
+
+{
+  "changed": {
+    "en": "Following",
+    "fullZh": "澤雷隨",
+    "lines": [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "lower": {
+      "element": "Wood",
+      "en": "Thunder",
+      "image": "雷",
+      "imageEn": "Thunder",
+      "imageTh": "ฟ้าร้อง",
+      "lines": [
+        1,
+        0,
+        0
+      ],
+      "num": 4,
+      "pinyin": "Zhèn",
+      "zh": "震"
+    },
+    "num": 17,
+    "pinyin": "Suí",
+    "upper": {
+      "element": "Metal",
+      "en": "Lake",
+      "image": "澤",
+      "imageEn": "Lake",
+      "imageTh": "บึง",
+      "lines": [
+        1,
+        1,
+        0
+      ],
+      "num": 2,
+      "pinyin": "Duì",
+      "zh": "兌"
+    },
+    "zh": "隨"
+  },
+  "day": {
+    "branch": "亥",
+    "stem": "癸"
+  },
+  "label": "庚子月 癸亥日",
+  "lines": [
+    {
+      "branch": "卯",
+      "element": "Wood",
+      "moving": false,
+      "pos": 1,
+      "relative": "子孫",
+      "response": false,
+      "spirit": "玄武",
+      "stem": "己",
+      "value": 7,
+      "void": false,
+      "world": false,
+      "yang": true
+    },
+    {
+      "branch": "丑",
+      "element": "Earth",
+      "moving": false,
+      "pos": 2,
+      "relative": "官鬼",
+      "response": true,
+      "spirit": "青龍",
+      "stem": "己",
+      "value": 8,
+      "void": true,
+      "world": false,
+      "yang": false
+    },
+    {
+      "branch": "亥",
+      "changed": {
+        "branch": "辰",
+        "element": "Earth",
+        "relative": "官鬼",
+        "stem": "庚"
+      },
+      "element": "Water",
+      "moving": true,
+      "pos": 3,
+      "relative": "兄弟",
+      "response": false,
+      "spirit": "朱雀",
+      "stem": "己",
+      "value": 9,
+      "void": false,
+      "world": false,
+      "yang": true
+    },
+    {
+      "branch": "午",
+      "element": "Fire",
+      "moving": false,
+      "pos": 4,
+      "relative": "妻財",
+      "response": false,
+      "spirit": "勾陳",
+      "stem": "庚",
+      "value": 7,
+      "void": false,
+      "world": false,
+      "yang": true
+    },
+    {
+      "branch": "申",
+      "changed": {
+        "branch": "酉",
+        "element": "Metal",
+        "relative": "父母",
+        "stem": "丁"
+      },
+      "element": "Metal",
+      "moving": true,
+      "pos": 5,
+      "relative": "父母",
+      "response": false,
+      "spirit": "螣蛇",
+      "stem": "庚",
+      "value": 6,
+      "void": false,
+      "world": true,
+      "yang": false
+    },
+    {
+      "branch": "戌",
+      "element": "Earth",
+      "moving": false,
+      "pos": 6,
+      "relative": "官鬼",
+      "response": false,
+      "spirit": "白虎",
+      "stem": "庚",
+      "value": 8,
+      "void": false,
+      "world": false,
+      "yang": false
+    }
+  ],
+  "main": {
+    "en": "Abundance",
+    "fullZh": "雷火豐",
+    "lines": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "lower": {
+      "element": "Fire",
+      "en": "Fire",
+      "image": "火",
+      "imageEn": "Fire",
+      "imageTh": "ไฟ",
+      "lines": [
+        1,
+        0,
+        1
+      ],
+      "num": 3,
+      "pinyin": "Lí",
+      "zh": "離"
+    },
+    "num": 55,
+    "pinyin": "Fēng",
+    "upper": {
+      "element": "Wood",
+      "en": "Thunder",
+      "image": "雷",
+      "imageEn": "Thunder",
+      "imageTh": "ฟ้าร้อง",
+      "lines": [
+        1,
+        0,
+        0
+      ],
+      "num": 4,
+      "pinyin": "Zhèn",
+      "zh": "震"
+    },
+    "zh": "豐"
+  },
+  "month": "子",
+  "palace": {
+    "element": "Water",
+    "en": "Water",
+    "image": "水",
+    "imageEn": "Water",
+    "imageTh": "น้ำ",
+    "lines": [
+      0,
+      1,
+      0
+    ],
+    "num": 6,
+    "pinyin": "Kǎn",
+    "zh": "坎"
+  },
+  "stage": "五世",
+  "values": [
+    7,
+    8,
+    9,
+    7,
+    6,
+    8
+  ],
+  "voids": [
+    "子",
+    "丑"
+  ]
+}
+
+==================== topic general ====================
+
+六爻 cast: Question?
+庚子月 癸亥日; void 子丑
+雷火豐 (坎 palace, 五世) → 澤雷隨
+
+6 白虎 官鬼 庚戌 Earth ⚋
+5 螣蛇 父母 庚申 Metal ⚋ × 世 → 父母 丁酉
+4 勾陳 妻財 庚午 Fire ⚊
+3 朱雀 兄弟 己亥 Water ⚊ ○ → 官鬼 庚辰
+2 青龍 官鬼 己丑 Earth ⚋ 應 空
+1 玄武 子孫 己卯 Wood ⚊
+
+Question: General question; key line 世 (the world line 世 stands for you).
+· The world line (庚申 Metal, line 5) is resting (休) in the 子 month.
++ It moves (to 酉): the matter is under way.
+Overall: Mixed.
+th:
+{
+  "points": [
+    {
+      "text": "เส้นเจ้าตัว 世 (庚申 ทอง เส้นที่ 5) กำลังพัก (休) ในเดือน 子 (ชวด)",
+      "weight": 0
+    },
+    {
+      "text": "เส้นนี้เคลื่อน (ไปเป็น 酉) เรื่องกำลังเดินหน้า",
+      "weight": 0.5
+    }
+  ],
+  "score": 0.5,
+  "tone": "mixed",
+  "topic": {
+    "en": "General question",
+    "id": "general",
+    "use": "世",
+    "why": "the world line 世 stands for you"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "申",
+      "changed": {
+        "branch": "酉",
+        "element": "Metal",
+        "relative": "父母",
+        "stem": "丁"
+      },
+      "element": "Metal",
+      "moving": true,
+      "pos": 5,
+      "relative": "父母",
+      "response": false,
+      "spirit": "螣蛇",
+      "stem": "庚",
+      "value": 6,
+      "void": false,
+      "world": true,
+      "yang": false
+    }
+  }
+}
+
+==================== topic career ====================
+
+六爻 cast: Question?
+庚子月 癸亥日; void 子丑
+雷火豐 (坎 palace, 五世) → 澤雷隨
+
+6 白虎 官鬼 庚戌 Earth ⚋
+5 螣蛇 父母 庚申 Metal ⚋ × 世 → 父母 丁酉
+4 勾陳 妻財 庚午 Fire ⚊
+3 朱雀 兄弟 己亥 Water ⚊ ○ → 官鬼 庚辰
+2 青龍 官鬼 己丑 Earth ⚋ 應 空
+1 玄武 子孫 己卯 Wood ⚊
+
+Question: Work, a job or promotion; key line 官鬼 (官鬼 is the job, the post and the boss).
+− 官鬼 (己丑 Earth, line 2) is trapped (囚) in the 子 month.
+− It is void (旬空) this ten-day week (子丑 are void): what you ask about is not there yet. It fills when the week turns or its branch is clashed.
+Overall: Leans poor.
+th:
+{
+  "points": [
+    {
+      "text": "官鬼 ธาตุอำนาจ (己丑 ดิน เส้นที่ 2) ติดกรง (囚) ในเดือน 子 (ชวด)",
+      "weight": -1
+    },
+    {
+      "text": "เส้นนี้ว่าง (旬空) ในรอบสิบวันนี้ (子丑 ว่าง) สิ่งที่ถามยังไม่มาถึง จะเต็มเมื่อขึ้นรอบสิบวันใหม่ หรือเมื่อมีวันมาปะทะกิ่งของมัน",
+      "weight": -1
+    }
+  ],
+  "score": -2,
+  "tone": "poor",
+  "topic": {
+    "en": "Work, a job or promotion",
+    "id": "career",
+    "use": "官鬼",
+    "why": "官鬼 is the job, the post and the boss"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "丑",
+      "element": "Earth",
+      "moving": false,
+      "pos": 2,
+      "relative": "官鬼",
+      "response": true,
+      "spirit": "青龍",
+      "stem": "己",
+      "value": 8,
+      "void": true,
+      "world": false,
+      "yang": false
+    }
+  }
+}
+
+==================== topic money ====================
+
+六爻 cast: Question?
+庚子月 癸亥日; void 子丑
+雷火豐 (坎 palace, 五世) → 澤雷隨
+
+6 白虎 官鬼 庚戌 Earth ⚋
+5 螣蛇 父母 庚申 Metal ⚋ × 世 → 父母 丁酉
+4 勾陳 妻財 庚午 Fire ⚊
+3 朱雀 兄弟 己亥 Water ⚊ ○ → 官鬼 庚辰
+2 青龍 官鬼 己丑 Earth ⚋ 應 空
+1 玄武 子孫 己卯 Wood ⚊
+
+Question: Money, a deal or a business; key line 妻財 (妻財 is money and goods).
+− 妻財 (庚午 Fire, line 4) is out of season (死) in the 子 month.
+− The 子 month clashes 午: broken by the month (月破), so it has little strength now.
+− The 癸亥 day controls it.
+− Line 3, 兄弟 亥, moves and attacks it (忌神動): something works against you.
++ The response line 應 (the other side) feeds the world line 世 (you): they lean towards you.
+Overall: Leans poor.
+th:
+{
+  "points": [
+    {
+      "text": "妻財 ธาตุทรัพย์ (庚午 ไฟ เส้นที่ 4) นอกฤดู (死) ในเดือน 子 (ชวด)",
+      "weight": -2
+    },
+    {
+      "text": "เดือน 子 (ชวด) ปะทะ 午 ถือว่าแตกด้วยเดือน (月破) ตอนนี้จึงแทบไม่มีกำลัง",
+      "weight": -2
+    },
+    {
+      "text": "วัน 癸亥 ข่มเส้นนี้",
+      "weight": -1
+    },
+    {
+      "text": "เส้นที่ 3 兄弟 亥 เคลื่อนมาข่ม (忌神動) มีบางอย่างขวางคุณอยู่",
+      "weight": -1.5
+    },
+    {
+      "text": "เส้นอีกฝ่าย 應 หนุนเส้นเจ้าตัว 世 อีกฝ่ายเอนมาทางคุณ",
+      "weight": 1
+    }
+  ],
+  "score": -5.5,
+  "tone": "poor",
+  "topic": {
+    "en": "Money, a deal or a business",
+    "id": "money",
+    "use": "妻財",
+    "why": "妻財 is money and goods"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "午",
+      "element": "Fire",
+      "moving": false,
+      "pos": 4,
+      "relative": "妻財",
+      "response": false,
+      "spirit": "勾陳",
+      "stem": "庚",
+      "value": 7,
+      "void": false,
+      "world": false,
+      "yang": true
+    }
+  }
+}
+
+==================== topic love-woman ====================
+
+六爻 cast: Question?
+庚子月 癸亥日; void 子丑
+雷火豐 (坎 palace, 五世) → 澤雷隨
+
+6 白虎 官鬼 庚戌 Earth ⚋
+5 螣蛇 父母 庚申 Metal ⚋ × 世 → 父母 丁酉
+4 勾陳 妻財 庚午 Fire ⚊
+3 朱雀 兄弟 己亥 Water ⚊ ○ → 官鬼 庚辰
+2 青龍 官鬼 己丑 Earth ⚋ 應 空
+1 玄武 子孫 己卯 Wood ⚊
+
+Question: Love or marriage: about a woman; key line 妻財 (for a man asking about a woman, 妻財 is the partner).
+− 妻財 (庚午 Fire, line 4) is out of season (死) in the 子 month.
+− The 子 month clashes 午: broken by the month (月破), so it has little strength now.
+− The 癸亥 day controls it.
+− Line 3, 兄弟 亥, moves and attacks it (忌神動): something works against you.
++ The response line 應 (the other side) feeds the world line 世 (you): they lean towards you.
+Overall: Leans poor.
+th:
+{
+  "points": [
+    {
+      "text": "妻財 ธาตุทรัพย์ (庚午 ไฟ เส้นที่ 4) นอกฤดู (死) ในเดือน 子 (ชวด)",
+      "weight": -2
+    },
+    {
+      "text": "เดือน 子 (ชวด) ปะทะ 午 ถือว่าแตกด้วยเดือน (月破) ตอนนี้จึงแทบไม่มีกำลัง",
+      "weight": -2
+    },
+    {
+      "text": "วัน 癸亥 ข่มเส้นนี้",
+      "weight": -1
+    },
+    {
+      "text": "เส้นที่ 3 兄弟 亥 เคลื่อนมาข่ม (忌神動) มีบางอย่างขวางคุณอยู่",
+      "weight": -1.5
+    },
+    {
+      "text": "เส้นอีกฝ่าย 應 หนุนเส้นเจ้าตัว 世 อีกฝ่ายเอนมาทางคุณ",
+      "weight": 1
+    }
+  ],
+  "score": -5.5,
+  "tone": "poor",
+  "topic": {
+    "en": "Love or marriage: about a woman",
+    "id": "love-woman",
+    "use": "妻財",
+    "why": "for a man asking about a woman, 妻財 is the partner"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "午",
+      "element": "Fire",
+      "moving": false,
+      "pos": 4,
+      "relative": "妻財",
+      "response": false,
+      "spirit": "勾陳",
+      "stem": "庚",
+      "value": 7,
+      "void": false,
+      "world": false,
+      "yang": true
+    }
+  }
+}
+
+==================== topic love-man ====================
+
+六爻 cast: Question?
+庚子月 癸亥日; void 子丑
+雷火豐 (坎 palace, 五世) → 澤雷隨
+
+6 白虎 官鬼 庚戌 Earth ⚋
+5 螣蛇 父母 庚申 Metal ⚋ × 世 → 父母 丁酉
+4 勾陳 妻財 庚午 Fire ⚊
+3 朱雀 兄弟 己亥 Water ⚊ ○ → 官鬼 庚辰
+2 青龍 官鬼 己丑 Earth ⚋ 應 空
+1 玄武 子孫 己卯 Wood ⚊
+
+Question: Love or marriage: about a man; key line 官鬼 (for a woman asking about a man, 官鬼 is the partner).
+− 官鬼 (己丑 Earth, line 2) is trapped (囚) in the 子 month.
+− It is void (旬空) this ten-day week (子丑 are void): what you ask about is not there yet. It fills when the week turns or its branch is clashed.
++ The response line 應 (the other side) feeds the world line 世 (you): they lean towards you.
+Overall: Mixed.
+th:
+{
+  "points": [
+    {
+      "text": "官鬼 ธาตุอำนาจ (己丑 ดิน เส้นที่ 2) ติดกรง (囚) ในเดือน 子 (ชวด)",
+      "weight": -1
+    },
+    {
+      "text": "เส้นนี้ว่าง (旬空) ในรอบสิบวันนี้ (子丑 ว่าง) สิ่งที่ถามยังไม่มาถึง จะเต็มเมื่อขึ้นรอบสิบวันใหม่ หรือเมื่อมีวันมาปะทะกิ่งของมัน",
+      "weight": -1
+    },
+    {
+      "text": "เส้นอีกฝ่าย 應 หนุนเส้นเจ้าตัว 世 อีกฝ่ายเอนมาทางคุณ",
+      "weight": 1
+    }
+  ],
+  "score": -1,
+  "tone": "mixed",
+  "topic": {
+    "en": "Love or marriage: about a man",
+    "id": "love-man",
+    "use": "官鬼",
+    "why": "for a woman asking about a man, 官鬼 is the partner"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "丑",
+      "element": "Earth",
+      "moving": false,
+      "pos": 2,
+      "relative": "官鬼",
+      "response": true,
+      "spirit": "青龍",
+      "stem": "己",
+      "value": 8,
+      "void": true,
+      "world": false,
+      "yang": false
+    }
+  }
+}
+
+==================== topic health ====================
+
+六爻 cast: Question?
+庚子月 癸亥日; void 子丑
+雷火豐 (坎 palace, 五世) → 澤雷隨
+
+6 白虎 官鬼 庚戌 Earth ⚋
+5 螣蛇 父母 庚申 Metal ⚋ × 世 → 父母 丁酉
+4 勾陳 妻財 庚午 Fire ⚊
+3 朱雀 兄弟 己亥 Water ⚊ ○ → 官鬼 庚辰
+2 青龍 官鬼 己丑 Earth ⚋ 應 空
+1 玄武 子孫 己卯 Wood ⚊
+
+Question: Health or an illness (your own); key line 世 (the world line 世 is you; 官鬼 is the illness and 子孫 the cure).
+· The world line (庚申 Metal, line 5) is resting (休) in the 子 month.
++ It moves (to 酉): the matter is under way.
+Overall: Mixed.
+th:
+{
+  "points": [
+    {
+      "text": "เส้นเจ้าตัว 世 (庚申 ทอง เส้นที่ 5) กำลังพัก (休) ในเดือน 子 (ชวด)",
+      "weight": 0
+    },
+    {
+      "text": "เส้นนี้เคลื่อน (ไปเป็น 酉) เรื่องกำลังเดินหน้า",
+      "weight": 0.5
+    }
+  ],
+  "score": 0.5,
+  "tone": "mixed",
+  "topic": {
+    "en": "Health or an illness (your own)",
+    "id": "health",
+    "use": "世",
+    "why": "the world line 世 is you; 官鬼 is the illness and 子孫 the cure"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "申",
+      "changed": {
+        "branch": "酉",
+        "element": "Metal",
+        "relative": "父母",
+        "stem": "丁"
+      },
+      "element": "Metal",
+      "moving": true,
+      "pos": 5,
+      "relative": "父母",
+      "response": false,
+      "spirit": "螣蛇",
+      "stem": "庚",
+      "value": 6,
+      "void": false,
+      "world": true,
+      "yang": false
+    }
+  }
+}
+
+==================== topic study ====================
+
+六爻 cast: Question?
+庚子月 癸亥日; void 子丑
+雷火豐 (坎 palace, 五世) → 澤雷隨
+
+6 白虎 官鬼 庚戌 Earth ⚋
+5 螣蛇 父母 庚申 Metal ⚋ × 世 → 父母 丁酉
+4 勾陳 妻財 庚午 Fire ⚊
+3 朱雀 兄弟 己亥 Water ⚊ ○ → 官鬼 庚辰
+2 青龍 官鬼 己丑 Earth ⚋ 應 空
+1 玄武 子孫 己卯 Wood ⚊
+
+Question: An exam, a document or a contract; key line 父母 (父母 is papers, exams and news).
+· 父母 (庚申 Metal, line 5) is resting (休) in the 子 month.
++ It moves (to 酉): the matter is under way.
+Overall: Mixed.
+th:
+{
+  "points": [
+    {
+      "text": "父母 ธาตุอุปถัมภ์ (庚申 ทอง เส้นที่ 5) กำลังพัก (休) ในเดือน 子 (ชวด)",
+      "weight": 0
+    },
+    {
+      "text": "เส้นนี้เคลื่อน (ไปเป็น 酉) เรื่องกำลังเดินหน้า",
+      "weight": 0.5
+    }
+  ],
+  "score": 0.5,
+  "tone": "mixed",
+  "topic": {
+    "en": "An exam, a document or a contract",
+    "id": "study",
+    "use": "父母",
+    "why": "父母 is papers, exams and news"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "申",
+      "changed": {
+        "branch": "酉",
+        "element": "Metal",
+        "relative": "父母",
+        "stem": "丁"
+      },
+      "element": "Metal",
+      "moving": true,
+      "pos": 5,
+      "relative": "父母",
+      "response": false,
+      "spirit": "螣蛇",
+      "stem": "庚",
+      "value": 6,
+      "void": false,
+      "world": true,
+      "yang": false
+    }
+  }
+}
+
+==================== topic home ====================
+
+六爻 cast: Question?
+庚子月 癸亥日; void 子丑
+雷火豐 (坎 palace, 五世) → 澤雷隨
+
+6 白虎 官鬼 庚戌 Earth ⚋
+5 螣蛇 父母 庚申 Metal ⚋ × 世 → 父母 丁酉
+4 勾陳 妻財 庚午 Fire ⚊
+3 朱雀 兄弟 己亥 Water ⚊ ○ → 官鬼 庚辰
+2 青龍 官鬼 己丑 Earth ⚋ 應 空
+1 玄武 子孫 己卯 Wood ⚊
+
+Question: A house, land or a car; key line 父母 (父母 is the roof over you and the vehicle that carries you).
+· 父母 (庚申 Metal, line 5) is resting (休) in the 子 month.
++ It moves (to 酉): the matter is under way.
+Overall: Mixed.
+th:
+{
+  "points": [
+    {
+      "text": "父母 ธาตุอุปถัมภ์ (庚申 ทอง เส้นที่ 5) กำลังพัก (休) ในเดือน 子 (ชวด)",
+      "weight": 0
+    },
+    {
+      "text": "เส้นนี้เคลื่อน (ไปเป็น 酉) เรื่องกำลังเดินหน้า",
+      "weight": 0.5
+    }
+  ],
+  "score": 0.5,
+  "tone": "mixed",
+  "topic": {
+    "en": "A house, land or a car",
+    "id": "home",
+    "use": "父母",
+    "why": "父母 is the roof over you and the vehicle that carries you"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "申",
+      "changed": {
+        "branch": "酉",
+        "element": "Metal",
+        "relative": "父母",
+        "stem": "丁"
+      },
+      "element": "Metal",
+      "moving": true,
+      "pos": 5,
+      "relative": "父母",
+      "response": false,
+      "spirit": "螣蛇",
+      "stem": "庚",
+      "value": 6,
+      "void": false,
+      "world": true,
+      "yang": false
+    }
+  }
+}
+
+==================== topic children ====================
+
+六爻 cast: Question?
+庚子月 癸亥日; void 子丑
+雷火豐 (坎 palace, 五世) → 澤雷隨
+
+6 白虎 官鬼 庚戌 Earth ⚋
+5 螣蛇 父母 庚申 Metal ⚋ × 世 → 父母 丁酉
+4 勾陳 妻財 庚午 Fire ⚊
+3 朱雀 兄弟 己亥 Water ⚊ ○ → 官鬼 庚辰
+2 青龍 官鬼 己丑 Earth ⚋ 應 空
+1 玄武 子孫 己卯 Wood ⚊
+
+Question: Children or pets; key line 子孫 (子孫 is children and animals in your care).
++ 子孫 (己卯 Wood, line 1) is fed by the month (相) in the 子 month.
++ The 癸亥 day feeds it.
++ Line 3, 兄弟 亥, moves and feeds it (元神動): help is coming.
+− Line 5, 父母 申, moves and attacks it (忌神動): something works against you.
+Overall: Mixed.
+th:
+{
+  "points": [
+    {
+      "text": "子孫 ธาตุแสดงออก (己卯 ไม้ เส้นที่ 1) ได้เดือนหนุน (相) ในเดือน 子 (ชวด)",
+      "weight": 1
+    },
+    {
+      "text": "วัน 癸亥 หนุนเส้นนี้",
+      "weight": 1
+    },
+    {
+      "text": "เส้นที่ 3 兄弟 亥 เคลื่อนมาหนุน (元神動) ความช่วยเหลือกำลังมา",
+      "weight": 1
+    },
+    {
+      "text": "เส้นที่ 5 父母 申 เคลื่อนมาข่ม (忌神動) มีบางอย่างขวางคุณอยู่",
+      "weight": -1.5
+    }
+  ],
+  "score": 1.5,
+  "tone": "mixed",
+  "topic": {
+    "en": "Children or pets",
+    "id": "children",
+    "use": "子孫",
+    "why": "子孫 is children and animals in your care"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "卯",
+      "element": "Wood",
+      "moving": false,
+      "pos": 1,
+      "relative": "子孫",
+      "response": false,
+      "spirit": "玄武",
+      "stem": "己",
+      "value": 7,
+      "void": false,
+      "world": false,
+      "yang": true
+    }
+  }
+}
+
+==================== topic lost ====================
+
+六爻 cast: Question?
+庚子月 癸亥日; void 子丑
+雷火豐 (坎 palace, 五世) → 澤雷隨
+
+6 白虎 官鬼 庚戌 Earth ⚋
+5 螣蛇 父母 庚申 Metal ⚋ × 世 → 父母 丁酉
+4 勾陳 妻財 庚午 Fire ⚊
+3 朱雀 兄弟 己亥 Water ⚊ ○ → 官鬼 庚辰
+2 青龍 官鬼 己丑 Earth ⚋ 應 空
+1 玄武 子孫 己卯 Wood ⚊
+
+Question: Something lost; key line 妻財 (妻財 is things you own).
+− 妻財 (庚午 Fire, line 4) is out of season (死) in the 子 month.
+− The 子 month clashes 午: broken by the month (月破), so it has little strength now.
+− The 癸亥 day controls it.
+− Line 3, 兄弟 亥, moves and attacks it (忌神動): something works against you.
+Overall: Leans poor.
+th:
+{
+  "points": [
+    {
+      "text": "妻財 ธาตุทรัพย์ (庚午 ไฟ เส้นที่ 4) นอกฤดู (死) ในเดือน 子 (ชวด)",
+      "weight": -2
+    },
+    {
+      "text": "เดือน 子 (ชวด) ปะทะ 午 ถือว่าแตกด้วยเดือน (月破) ตอนนี้จึงแทบไม่มีกำลัง",
+      "weight": -2
+    },
+    {
+      "text": "วัน 癸亥 ข่มเส้นนี้",
+      "weight": -1
+    },
+    {
+      "text": "เส้นที่ 3 兄弟 亥 เคลื่อนมาข่ม (忌神動) มีบางอย่างขวางคุณอยู่",
+      "weight": -1.5
+    }
+  ],
+  "score": -6.5,
+  "tone": "poor",
+  "topic": {
+    "en": "Something lost",
+    "id": "lost",
+    "use": "妻財",
+    "why": "妻財 is things you own"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "午",
+      "element": "Fire",
+      "moving": false,
+      "pos": 4,
+      "relative": "妻財",
+      "response": false,
+      "spirit": "勾陳",
+      "stem": "庚",
+      "value": 7,
+      "void": false,
+      "world": false,
+      "yang": true
+    }
+  }
+}
+
+==================== topic dispute ====================
+
+六爻 cast: Question?
+庚子月 癸亥日; void 子丑
+雷火豐 (坎 palace, 五世) → 澤雷隨
+
+6 白虎 官鬼 庚戌 Earth ⚋
+5 螣蛇 父母 庚申 Metal ⚋ × 世 → 父母 丁酉
+4 勾陳 妻財 庚午 Fire ⚊
+3 朱雀 兄弟 己亥 Water ⚊ ○ → 官鬼 庚辰
+2 青龍 官鬼 己丑 Earth ⚋ 應 空
+1 玄武 子孫 己卯 Wood ⚊
+
+Question: A dispute or a lawsuit; key line 世 (the world line 世 is your side and the response line 應 the other side).
+· The world line (庚申 Metal, line 5) is resting (休) in the 子 month.
++ It moves (to 酉): the matter is under way.
++ The response line 應 (the other side) feeds the world line 世 (you): they lean towards you.
+Overall: Mixed.
+th:
+{
+  "points": [
+    {
+      "text": "เส้นเจ้าตัว 世 (庚申 ทอง เส้นที่ 5) กำลังพัก (休) ในเดือน 子 (ชวด)",
+      "weight": 0
+    },
+    {
+      "text": "เส้นนี้เคลื่อน (ไปเป็น 酉) เรื่องกำลังเดินหน้า",
+      "weight": 0.5
+    },
+    {
+      "text": "เส้นอีกฝ่าย 應 หนุนเส้นเจ้าตัว 世 อีกฝ่ายเอนมาทางคุณ",
+      "weight": 1
+    }
+  ],
+  "score": 1.5,
+  "tone": "mixed",
+  "topic": {
+    "en": "A dispute or a lawsuit",
+    "id": "dispute",
+    "use": "世",
+    "why": "the world line 世 is your side and the response line 應 the other side"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "申",
+      "changed": {
+        "branch": "酉",
+        "element": "Metal",
+        "relative": "父母",
+        "stem": "丁"
+      },
+      "element": "Metal",
+      "moving": true,
+      "pos": 5,
+      "relative": "父母",
+      "response": false,
+      "spirit": "螣蛇",
+      "stem": "庚",
+      "value": 6,
+      "void": false,
+      "world": true,
+      "yang": false
+    }
+  }
+}
+
+==================== topic travel ====================
+
+六爻 cast: Question?
+庚子月 癸亥日; void 子丑
+雷火豐 (坎 palace, 五世) → 澤雷隨
+
+6 白虎 官鬼 庚戌 Earth ⚋
+5 螣蛇 父母 庚申 Metal ⚋ × 世 → 父母 丁酉
+4 勾陳 妻財 庚午 Fire ⚊
+3 朱雀 兄弟 己亥 Water ⚊ ○ → 官鬼 庚辰
+2 青龍 官鬼 己丑 Earth ⚋ 應 空
+1 玄武 子孫 己卯 Wood ⚊
+
+Question: A journey; key line 世 (the world line 世 is the traveller).
+· The world line (庚申 Metal, line 5) is resting (休) in the 子 month.
++ It moves (to 酉): the matter is under way.
+Overall: Mixed.
+th:
+{
+  "points": [
+    {
+      "text": "เส้นเจ้าตัว 世 (庚申 ทอง เส้นที่ 5) กำลังพัก (休) ในเดือน 子 (ชวด)",
+      "weight": 0
+    },
+    {
+      "text": "เส้นนี้เคลื่อน (ไปเป็น 酉) เรื่องกำลังเดินหน้า",
+      "weight": 0.5
+    }
+  ],
+  "score": 0.5,
+  "tone": "mixed",
+  "topic": {
+    "en": "A journey",
+    "id": "travel",
+    "use": "世",
+    "why": "the world line 世 is the traveller"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "申",
+      "changed": {
+        "branch": "酉",
+        "element": "Metal",
+        "relative": "父母",
+        "stem": "丁"
+      },
+      "element": "Metal",
+      "moving": true,
+      "pos": 5,
+      "relative": "父母",
+      "response": false,
+      "spirit": "螣蛇",
+      "stem": "庚",
+      "value": 6,
+      "void": false,
+      "world": true,
+      "yang": false
+    }
+  }
+}
+
+==================== 777888 at { "day": 6, "hour": 9, "minute": 30, "month": 2, "year": 2027 } ====================
+
+{
+  "changed": null,
+  "day": {
+    "branch": "辰",
+    "stem": "丙"
+  },
+  "label": "壬寅月 丙辰日",
+  "lines": [
+    {
+      "branch": "子",
+      "element": "Water",
+      "moving": false,
+      "pos": 1,
+      "relative": "妻財",
+      "response": false,
+      "spirit": "朱雀",
+      "stem": "甲",
+      "value": 7,
+      "void": true,
+      "world": false,
+      "yang": true
+    },
+    {
+      "branch": "寅",
+      "element": "Wood",
+      "moving": false,
+      "pos": 2,
+      "relative": "官鬼",
+      "response": false,
+      "spirit": "勾陳",
+      "stem": "甲",
+      "value": 7,
+      "void": false,
+      "world": false,
+      "yang": true
+    },
+    {
+      "branch": "辰",
+      "element": "Earth",
+      "moving": false,
+      "pos": 3,
+      "relative": "兄弟",
+      "response": false,
+      "spirit": "螣蛇",
+      "stem": "甲",
+      "value": 7,
+      "void": false,
+      "world": true,
+      "yang": true
+    },
+    {
+      "branch": "丑",
+      "element": "Earth",
+      "moving": false,
+      "pos": 4,
+      "relative": "兄弟",
+      "response": false,
+      "spirit": "白虎",
+      "stem": "癸",
+      "value": 8,
+      "void": true,
+      "world": false,
+      "yang": false
+    },
+    {
+      "branch": "亥",
+      "element": "Water",
+      "moving": false,
+      "pos": 5,
+      "relative": "妻財",
+      "response": false,
+      "spirit": "玄武",
+      "stem": "癸",
+      "value": 8,
+      "void": false,
+      "world": false,
+      "yang": false
+    },
+    {
+      "branch": "酉",
+      "element": "Metal",
+      "moving": false,
+      "pos": 6,
+      "relative": "子孫",
+      "response": true,
+      "spirit": "青龍",
+      "stem": "癸",
+      "value": 8,
+      "void": false,
+      "world": false,
+      "yang": false
+    }
+  ],
+  "main": {
+    "en": "Peace",
+    "fullZh": "地天泰",
+    "lines": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "lower": {
+      "element": "Metal",
+      "en": "Heaven",
+      "image": "天",
+      "imageEn": "Heaven",
+      "imageTh": "ฟ้า",
+      "lines": [
+        1,
+        1,
+        1
+      ],
+      "num": 1,
+      "pinyin": "Qián",
+      "zh": "乾"
+    },
+    "num": 11,
+    "pinyin": "Tài",
+    "upper": {
+      "element": "Earth",
+      "en": "Earth",
+      "image": "地",
+      "imageEn": "Earth",
+      "imageTh": "ดิน",
+      "lines": [
+        0,
+        0,
+        0
+      ],
+      "num": 8,
+      "pinyin": "Kūn",
+      "zh": "坤"
+    },
+    "zh": "泰"
+  },
+  "month": "寅",
+  "palace": {
+    "element": "Earth",
+    "en": "Earth",
+    "image": "地",
+    "imageEn": "Earth",
+    "imageTh": "ดิน",
+    "lines": [
+      0,
+      0,
+      0
+    ],
+    "num": 8,
+    "pinyin": "Kūn",
+    "zh": "坤"
+  },
+  "stage": "三世",
+  "values": [
+    7,
+    7,
+    7,
+    8,
+    8,
+    8
+  ],
+  "voids": [
+    "子",
+    "丑"
+  ]
+}
+
+==================== topic general ====================
+
+六爻 cast: Question?
+壬寅月 丙辰日; void 子丑
+地天泰 (坤 palace, 三世), no moving lines
+
+6 青龍 子孫 癸酉 Metal ⚋ 應
+5 玄武 妻財 癸亥 Water ⚋
+4 白虎 兄弟 癸丑 Earth ⚋ 空
+3 螣蛇 兄弟 甲辰 Earth ⚊ 世
+2 勾陳 官鬼 甲寅 Wood ⚊
+1 朱雀 妻財 甲子 Water ⚊ 空
+
+Question: General question; key line 世 (the world line 世 stands for you).
+− The world line (甲辰 Earth, line 3) is out of season (死) in the 寅 month.
++ The 丙辰 day has the same element and props it up.
+Overall: Mixed.
+th:
+{
+  "points": [
+    {
+      "text": "เส้นเจ้าตัว 世 (甲辰 ดิน เส้นที่ 3) นอกฤดู (死) ในเดือน 寅 (ขาล)",
+      "weight": -2
+    },
+    {
+      "text": "วัน 丙辰 เป็นธาตุเดียวกัน จึงช่วยค้ำไว้",
+      "weight": 1
+    }
+  ],
+  "score": -1,
+  "tone": "mixed",
+  "topic": {
+    "en": "General question",
+    "id": "general",
+    "use": "世",
+    "why": "the world line 世 stands for you"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "辰",
+      "element": "Earth",
+      "moving": false,
+      "pos": 3,
+      "relative": "兄弟",
+      "response": false,
+      "spirit": "螣蛇",
+      "stem": "甲",
+      "value": 7,
+      "void": false,
+      "world": true,
+      "yang": true
+    }
+  }
+}
+
+==================== topic career ====================
+
+六爻 cast: Question?
+壬寅月 丙辰日; void 子丑
+地天泰 (坤 palace, 三世), no moving lines
+
+6 青龍 子孫 癸酉 Metal ⚋ 應
+5 玄武 妻財 癸亥 Water ⚋
+4 白虎 兄弟 癸丑 Earth ⚋ 空
+3 螣蛇 兄弟 甲辰 Earth ⚊ 世
+2 勾陳 官鬼 甲寅 Wood ⚊
+1 朱雀 妻財 甲子 Water ⚊ 空
+
+Question: Work, a job or promotion; key line 官鬼 (官鬼 is the job, the post and the boss).
++ 官鬼 (甲寅 Wood, line 2) is in season (旺) in the 寅 month.
+Overall: Leans good.
+th:
+{
+  "points": [
+    {
+      "text": "官鬼 ธาตุอำนาจ (甲寅 ไม้ เส้นที่ 2) กำลังรุ่ง (旺) ในเดือน 寅 (ขาล)",
+      "weight": 2
+    }
+  ],
+  "score": 2,
+  "tone": "good",
+  "topic": {
+    "en": "Work, a job or promotion",
+    "id": "career",
+    "use": "官鬼",
+    "why": "官鬼 is the job, the post and the boss"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "寅",
+      "element": "Wood",
+      "moving": false,
+      "pos": 2,
+      "relative": "官鬼",
+      "response": false,
+      "spirit": "勾陳",
+      "stem": "甲",
+      "value": 7,
+      "void": false,
+      "world": false,
+      "yang": true
+    }
+  }
+}
+
+==================== topic money ====================
+
+六爻 cast: Question?
+壬寅月 丙辰日; void 子丑
+地天泰 (坤 palace, 三世), no moving lines
+
+6 青龍 子孫 癸酉 Metal ⚋ 應
+5 玄武 妻財 癸亥 Water ⚋
+4 白虎 兄弟 癸丑 Earth ⚋ 空
+3 螣蛇 兄弟 甲辰 Earth ⚊ 世
+2 勾陳 官鬼 甲寅 Wood ⚊
+1 朱雀 妻財 甲子 Water ⚊ 空
+
+Question: Money, a deal or a business; key line 妻財 (妻財 is money and goods).
+· 妻財 (甲子 Water, line 1) is resting (休) in the 寅 month.
+− The 丙辰 day controls it.
+− It is void (旬空) this ten-day week (子丑 are void): what you ask about is not there yet. It fills when the week turns or its branch is clashed.
++ The world and response lines combine (六合): the two sides can come together.
+Overall: Mixed.
+th:
+{
+  "points": [
+    {
+      "text": "妻財 ธาตุทรัพย์ (甲子 น้ำ เส้นที่ 1) กำลังพัก (休) ในเดือน 寅 (ขาล)",
+      "weight": 0
+    },
+    {
+      "text": "วัน 丙辰 ข่มเส้นนี้",
+      "weight": -1
+    },
+    {
+      "text": "เส้นนี้ว่าง (旬空) ในรอบสิบวันนี้ (子丑 ว่าง) สิ่งที่ถามยังไม่มาถึง จะเต็มเมื่อขึ้นรอบสิบวันใหม่ หรือเมื่อมีวันมาปะทะกิ่งของมัน",
+      "weight": -1
+    },
+    {
+      "text": "เส้นเจ้าตัวกับเส้นอีกฝ่ายประสานกัน (六合) สองฝ่ายตกลงกันได้",
+      "weight": 1
+    }
+  ],
+  "score": -1,
+  "tone": "mixed",
+  "topic": {
+    "en": "Money, a deal or a business",
+    "id": "money",
+    "use": "妻財",
+    "why": "妻財 is money and goods"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "子",
+      "element": "Water",
+      "moving": false,
+      "pos": 1,
+      "relative": "妻財",
+      "response": false,
+      "spirit": "朱雀",
+      "stem": "甲",
+      "value": 7,
+      "void": true,
+      "world": false,
+      "yang": true
+    }
+  }
+}
+
+==================== topic love-woman ====================
+
+六爻 cast: Question?
+壬寅月 丙辰日; void 子丑
+地天泰 (坤 palace, 三世), no moving lines
+
+6 青龍 子孫 癸酉 Metal ⚋ 應
+5 玄武 妻財 癸亥 Water ⚋
+4 白虎 兄弟 癸丑 Earth ⚋ 空
+3 螣蛇 兄弟 甲辰 Earth ⚊ 世
+2 勾陳 官鬼 甲寅 Wood ⚊
+1 朱雀 妻財 甲子 Water ⚊ 空
+
+Question: Love or marriage: about a woman; key line 妻財 (for a man asking about a woman, 妻財 is the partner).
+· 妻財 (甲子 Water, line 1) is resting (休) in the 寅 month.
+− The 丙辰 day controls it.
+− It is void (旬空) this ten-day week (子丑 are void): what you ask about is not there yet. It fills when the week turns or its branch is clashed.
++ The world and response lines combine (六合): the two sides can come together.
+Overall: Mixed.
+th:
+{
+  "points": [
+    {
+      "text": "妻財 ธาตุทรัพย์ (甲子 น้ำ เส้นที่ 1) กำลังพัก (休) ในเดือน 寅 (ขาล)",
+      "weight": 0
+    },
+    {
+      "text": "วัน 丙辰 ข่มเส้นนี้",
+      "weight": -1
+    },
+    {
+      "text": "เส้นนี้ว่าง (旬空) ในรอบสิบวันนี้ (子丑 ว่าง) สิ่งที่ถามยังไม่มาถึง จะเต็มเมื่อขึ้นรอบสิบวันใหม่ หรือเมื่อมีวันมาปะทะกิ่งของมัน",
+      "weight": -1
+    },
+    {
+      "text": "เส้นเจ้าตัวกับเส้นอีกฝ่ายประสานกัน (六合) สองฝ่ายตกลงกันได้",
+      "weight": 1
+    }
+  ],
+  "score": -1,
+  "tone": "mixed",
+  "topic": {
+    "en": "Love or marriage: about a woman",
+    "id": "love-woman",
+    "use": "妻財",
+    "why": "for a man asking about a woman, 妻財 is the partner"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "子",
+      "element": "Water",
+      "moving": false,
+      "pos": 1,
+      "relative": "妻財",
+      "response": false,
+      "spirit": "朱雀",
+      "stem": "甲",
+      "value": 7,
+      "void": true,
+      "world": false,
+      "yang": true
+    }
+  }
+}
+
+==================== topic love-man ====================
+
+六爻 cast: Question?
+壬寅月 丙辰日; void 子丑
+地天泰 (坤 palace, 三世), no moving lines
+
+6 青龍 子孫 癸酉 Metal ⚋ 應
+5 玄武 妻財 癸亥 Water ⚋
+4 白虎 兄弟 癸丑 Earth ⚋ 空
+3 螣蛇 兄弟 甲辰 Earth ⚊ 世
+2 勾陳 官鬼 甲寅 Wood ⚊
+1 朱雀 妻財 甲子 Water ⚊ 空
+
+Question: Love or marriage: about a man; key line 官鬼 (for a woman asking about a man, 官鬼 is the partner).
++ 官鬼 (甲寅 Wood, line 2) is in season (旺) in the 寅 month.
++ The world and response lines combine (六合): the two sides can come together.
+Overall: Leans good.
+th:
+{
+  "points": [
+    {
+      "text": "官鬼 ธาตุอำนาจ (甲寅 ไม้ เส้นที่ 2) กำลังรุ่ง (旺) ในเดือน 寅 (ขาล)",
+      "weight": 2
+    },
+    {
+      "text": "เส้นเจ้าตัวกับเส้นอีกฝ่ายประสานกัน (六合) สองฝ่ายตกลงกันได้",
+      "weight": 1
+    }
+  ],
+  "score": 3,
+  "tone": "good",
+  "topic": {
+    "en": "Love or marriage: about a man",
+    "id": "love-man",
+    "use": "官鬼",
+    "why": "for a woman asking about a man, 官鬼 is the partner"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "寅",
+      "element": "Wood",
+      "moving": false,
+      "pos": 2,
+      "relative": "官鬼",
+      "response": false,
+      "spirit": "勾陳",
+      "stem": "甲",
+      "value": 7,
+      "void": false,
+      "world": false,
+      "yang": true
+    }
+  }
+}
+
+==================== topic health ====================
+
+六爻 cast: Question?
+壬寅月 丙辰日; void 子丑
+地天泰 (坤 palace, 三世), no moving lines
+
+6 青龍 子孫 癸酉 Metal ⚋ 應
+5 玄武 妻財 癸亥 Water ⚋
+4 白虎 兄弟 癸丑 Earth ⚋ 空
+3 螣蛇 兄弟 甲辰 Earth ⚊ 世
+2 勾陳 官鬼 甲寅 Wood ⚊
+1 朱雀 妻財 甲子 Water ⚊ 空
+
+Question: Health or an illness (your own); key line 世 (the world line 世 is you; 官鬼 is the illness and 子孫 the cure).
+− The world line (甲辰 Earth, line 3) is out of season (死) in the 寅 month.
++ The 丙辰 day has the same element and props it up.
+Overall: Mixed.
+th:
+{
+  "points": [
+    {
+      "text": "เส้นเจ้าตัว 世 (甲辰 ดิน เส้นที่ 3) นอกฤดู (死) ในเดือน 寅 (ขาล)",
+      "weight": -2
+    },
+    {
+      "text": "วัน 丙辰 เป็นธาตุเดียวกัน จึงช่วยค้ำไว้",
+      "weight": 1
+    }
+  ],
+  "score": -1,
+  "tone": "mixed",
+  "topic": {
+    "en": "Health or an illness (your own)",
+    "id": "health",
+    "use": "世",
+    "why": "the world line 世 is you; 官鬼 is the illness and 子孫 the cure"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "辰",
+      "element": "Earth",
+      "moving": false,
+      "pos": 3,
+      "relative": "兄弟",
+      "response": false,
+      "spirit": "螣蛇",
+      "stem": "甲",
+      "value": 7,
+      "void": false,
+      "world": true,
+      "yang": true
+    }
+  }
+}
+
+==================== topic study ====================
+
+六爻 cast: Question?
+壬寅月 丙辰日; void 子丑
+地天泰 (坤 palace, 三世), no moving lines
+
+6 青龍 子孫 癸酉 Metal ⚋ 應
+5 玄武 妻財 癸亥 Water ⚋
+4 白虎 兄弟 癸丑 Earth ⚋ 空
+3 螣蛇 兄弟 甲辰 Earth ⚊ 世
+2 勾陳 官鬼 甲寅 Wood ⚊
+1 朱雀 妻財 甲子 Water ⚊ 空
+
+Question: An exam, a document or a contract; key line 父母 (父母 is papers, exams and news).
+− 父母 does not show in the hexagram, so it is read hidden (伏神) under line 2: the matter is not yet in plain view.
++ 父母 (乙巳 Fire, line 2) is fed by the month (相) in the 寅 month.
+Overall: Mixed.
+th:
+{
+  "points": [
+    {
+      "text": "父母 ธาตุอุปถัมภ์ ไม่ปรากฏใน卦 จึงอ่านเป็นเส้นซ่อน (伏神) ใต้เส้นที่ 2 เรื่องนี้ยังไม่เผยออกมาให้เห็น",
+      "weight": -1
+    },
+    {
+      "text": "父母 ธาตุอุปถัมภ์ (乙巳 ไฟ เส้นที่ 2) ได้เดือนหนุน (相) ในเดือน 寅 (ขาล)",
+      "weight": 1
+    }
+  ],
+  "score": 0,
+  "tone": "mixed",
+  "topic": {
+    "en": "An exam, a document or a contract",
+    "id": "study",
+    "use": "父母",
+    "why": "父母 is papers, exams and news"
+  },
+  "use": {
+    "hidden": true,
+    "line": {
+      "branch": "巳",
+      "element": "Fire",
+      "moving": false,
+      "pos": 2,
+      "relative": "父母",
+      "response": false,
+      "spirit": "勾陳",
+      "stem": "乙",
+      "value": 7,
+      "void": false,
+      "world": false,
+      "yang": true
+    }
+  }
+}
+
+==================== topic home ====================
+
+六爻 cast: Question?
+壬寅月 丙辰日; void 子丑
+地天泰 (坤 palace, 三世), no moving lines
+
+6 青龍 子孫 癸酉 Metal ⚋ 應
+5 玄武 妻財 癸亥 Water ⚋
+4 白虎 兄弟 癸丑 Earth ⚋ 空
+3 螣蛇 兄弟 甲辰 Earth ⚊ 世
+2 勾陳 官鬼 甲寅 Wood ⚊
+1 朱雀 妻財 甲子 Water ⚊ 空
+
+Question: A house, land or a car; key line 父母 (父母 is the roof over you and the vehicle that carries you).
+− 父母 does not show in the hexagram, so it is read hidden (伏神) under line 2: the matter is not yet in plain view.
++ 父母 (乙巳 Fire, line 2) is fed by the month (相) in the 寅 month.
+Overall: Mixed.
+th:
+{
+  "points": [
+    {
+      "text": "父母 ธาตุอุปถัมภ์ ไม่ปรากฏใน卦 จึงอ่านเป็นเส้นซ่อน (伏神) ใต้เส้นที่ 2 เรื่องนี้ยังไม่เผยออกมาให้เห็น",
+      "weight": -1
+    },
+    {
+      "text": "父母 ธาตุอุปถัมภ์ (乙巳 ไฟ เส้นที่ 2) ได้เดือนหนุน (相) ในเดือน 寅 (ขาล)",
+      "weight": 1
+    }
+  ],
+  "score": 0,
+  "tone": "mixed",
+  "topic": {
+    "en": "A house, land or a car",
+    "id": "home",
+    "use": "父母",
+    "why": "父母 is the roof over you and the vehicle that carries you"
+  },
+  "use": {
+    "hidden": true,
+    "line": {
+      "branch": "巳",
+      "element": "Fire",
+      "moving": false,
+      "pos": 2,
+      "relative": "父母",
+      "response": false,
+      "spirit": "勾陳",
+      "stem": "乙",
+      "value": 7,
+      "void": false,
+      "world": false,
+      "yang": true
+    }
+  }
+}
+
+==================== topic children ====================
+
+六爻 cast: Question?
+壬寅月 丙辰日; void 子丑
+地天泰 (坤 palace, 三世), no moving lines
+
+6 青龍 子孫 癸酉 Metal ⚋ 應
+5 玄武 妻財 癸亥 Water ⚋
+4 白虎 兄弟 癸丑 Earth ⚋ 空
+3 螣蛇 兄弟 甲辰 Earth ⚊ 世
+2 勾陳 官鬼 甲寅 Wood ⚊
+1 朱雀 妻財 甲子 Water ⚊ 空
+
+Question: Children or pets; key line 子孫 (子孫 is children and animals in your care).
+− 子孫 (癸酉 Metal, line 6) is trapped (囚) in the 寅 month.
++ The 丙辰 day feeds it.
+Overall: Mixed.
+th:
+{
+  "points": [
+    {
+      "text": "子孫 ธาตุแสดงออก (癸酉 ทอง เส้นที่ 6) ติดกรง (囚) ในเดือน 寅 (ขาล)",
+      "weight": -1
+    },
+    {
+      "text": "วัน 丙辰 หนุนเส้นนี้",
+      "weight": 1
+    }
+  ],
+  "score": 0,
+  "tone": "mixed",
+  "topic": {
+    "en": "Children or pets",
+    "id": "children",
+    "use": "子孫",
+    "why": "子孫 is children and animals in your care"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "酉",
+      "element": "Metal",
+      "moving": false,
+      "pos": 6,
+      "relative": "子孫",
+      "response": true,
+      "spirit": "青龍",
+      "stem": "癸",
+      "value": 8,
+      "void": false,
+      "world": false,
+      "yang": false
+    }
+  }
+}
+
+==================== topic lost ====================
+
+六爻 cast: Question?
+壬寅月 丙辰日; void 子丑
+地天泰 (坤 palace, 三世), no moving lines
+
+6 青龍 子孫 癸酉 Metal ⚋ 應
+5 玄武 妻財 癸亥 Water ⚋
+4 白虎 兄弟 癸丑 Earth ⚋ 空
+3 螣蛇 兄弟 甲辰 Earth ⚊ 世
+2 勾陳 官鬼 甲寅 Wood ⚊
+1 朱雀 妻財 甲子 Water ⚊ 空
+
+Question: Something lost; key line 妻財 (妻財 is things you own).
+· 妻財 (甲子 Water, line 1) is resting (休) in the 寅 month.
+− The 丙辰 day controls it.
+− It is void (旬空) this ten-day week (子丑 are void): what you ask about is not there yet. It fills when the week turns or its branch is clashed.
+Overall: Leans poor.
+th:
+{
+  "points": [
+    {
+      "text": "妻財 ธาตุทรัพย์ (甲子 น้ำ เส้นที่ 1) กำลังพัก (休) ในเดือน 寅 (ขาล)",
+      "weight": 0
+    },
+    {
+      "text": "วัน 丙辰 ข่มเส้นนี้",
+      "weight": -1
+    },
+    {
+      "text": "เส้นนี้ว่าง (旬空) ในรอบสิบวันนี้ (子丑 ว่าง) สิ่งที่ถามยังไม่มาถึง จะเต็มเมื่อขึ้นรอบสิบวันใหม่ หรือเมื่อมีวันมาปะทะกิ่งของมัน",
+      "weight": -1
+    }
+  ],
+  "score": -2,
+  "tone": "poor",
+  "topic": {
+    "en": "Something lost",
+    "id": "lost",
+    "use": "妻財",
+    "why": "妻財 is things you own"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "子",
+      "element": "Water",
+      "moving": false,
+      "pos": 1,
+      "relative": "妻財",
+      "response": false,
+      "spirit": "朱雀",
+      "stem": "甲",
+      "value": 7,
+      "void": true,
+      "world": false,
+      "yang": true
+    }
+  }
+}
+
+==================== topic dispute ====================
+
+六爻 cast: Question?
+壬寅月 丙辰日; void 子丑
+地天泰 (坤 palace, 三世), no moving lines
+
+6 青龍 子孫 癸酉 Metal ⚋ 應
+5 玄武 妻財 癸亥 Water ⚋
+4 白虎 兄弟 癸丑 Earth ⚋ 空
+3 螣蛇 兄弟 甲辰 Earth ⚊ 世
+2 勾陳 官鬼 甲寅 Wood ⚊
+1 朱雀 妻財 甲子 Water ⚊ 空
+
+Question: A dispute or a lawsuit; key line 世 (the world line 世 is your side and the response line 應 the other side).
+− The world line (甲辰 Earth, line 3) is out of season (死) in the 寅 month.
++ The 丙辰 day has the same element and props it up.
++ The world and response lines combine (六合): the two sides can come together.
+Overall: Mixed.
+th:
+{
+  "points": [
+    {
+      "text": "เส้นเจ้าตัว 世 (甲辰 ดิน เส้นที่ 3) นอกฤดู (死) ในเดือน 寅 (ขาล)",
+      "weight": -2
+    },
+    {
+      "text": "วัน 丙辰 เป็นธาตุเดียวกัน จึงช่วยค้ำไว้",
+      "weight": 1
+    },
+    {
+      "text": "เส้นเจ้าตัวกับเส้นอีกฝ่ายประสานกัน (六合) สองฝ่ายตกลงกันได้",
+      "weight": 1
+    }
+  ],
+  "score": 0,
+  "tone": "mixed",
+  "topic": {
+    "en": "A dispute or a lawsuit",
+    "id": "dispute",
+    "use": "世",
+    "why": "the world line 世 is your side and the response line 應 the other side"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "辰",
+      "element": "Earth",
+      "moving": false,
+      "pos": 3,
+      "relative": "兄弟",
+      "response": false,
+      "spirit": "螣蛇",
+      "stem": "甲",
+      "value": 7,
+      "void": false,
+      "world": true,
+      "yang": true
+    }
+  }
+}
+
+==================== topic travel ====================
+
+六爻 cast: Question?
+壬寅月 丙辰日; void 子丑
+地天泰 (坤 palace, 三世), no moving lines
+
+6 青龍 子孫 癸酉 Metal ⚋ 應
+5 玄武 妻財 癸亥 Water ⚋
+4 白虎 兄弟 癸丑 Earth ⚋ 空
+3 螣蛇 兄弟 甲辰 Earth ⚊ 世
+2 勾陳 官鬼 甲寅 Wood ⚊
+1 朱雀 妻財 甲子 Water ⚊ 空
+
+Question: A journey; key line 世 (the world line 世 is the traveller).
+− The world line (甲辰 Earth, line 3) is out of season (死) in the 寅 month.
++ The 丙辰 day has the same element and props it up.
+Overall: Mixed.
+th:
+{
+  "points": [
+    {
+      "text": "เส้นเจ้าตัว 世 (甲辰 ดิน เส้นที่ 3) นอกฤดู (死) ในเดือน 寅 (ขาล)",
+      "weight": -2
+    },
+    {
+      "text": "วัน 丙辰 เป็นธาตุเดียวกัน จึงช่วยค้ำไว้",
+      "weight": 1
+    }
+  ],
+  "score": -1,
+  "tone": "mixed",
+  "topic": {
+    "en": "A journey",
+    "id": "travel",
+    "use": "世",
+    "why": "the world line 世 is the traveller"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "辰",
+      "element": "Earth",
+      "moving": false,
+      "pos": 3,
+      "relative": "兄弟",
+      "response": false,
+      "spirit": "螣蛇",
+      "stem": "甲",
+      "value": 7,
+      "void": false,
+      "world": true,
+      "yang": true
+    }
+  }
+}
+
+==================== 696969 at { "day": 1, "hour": 23, "minute": 30, "month": 1, "year": 2027 } ====================
+
+{
+  "changed": {
+    "en": "After Completion",
+    "fullZh": "水火既濟",
+    "lines": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "lower": {
+      "element": "Fire",
+      "en": "Fire",
+      "image": "火",
+      "imageEn": "Fire",
+      "imageTh": "ไฟ",
+      "lines": [
+        1,
+        0,
+        1
+      ],
+      "num": 3,
+      "pinyin": "Lí",
+      "zh": "離"
+    },
+    "num": 63,
+    "pinyin": "Jì Jì",
+    "upper": {
+      "element": "Water",
+      "en": "Water",
+      "image": "水",
+      "imageEn": "Water",
+      "imageTh": "น้ำ",
+      "lines": [
+        0,
+        1,
+        0
+      ],
+      "num": 6,
+      "pinyin": "Kǎn",
+      "zh": "坎"
+    },
+    "zh": "既濟"
+  },
+  "day": {
+    "branch": "辰",
+    "stem": "庚"
+  },
+  "label": "庚子月 庚辰日",
+  "lines": [
+    {
+      "branch": "寅",
+      "changed": {
+        "branch": "卯",
+        "element": "Wood",
+        "relative": "父母",
+        "stem": "己"
+      },
+      "element": "Wood",
+      "moving": true,
+      "pos": 1,
+      "relative": "父母",
+      "response": false,
+      "spirit": "白虎",
+      "stem": "戊",
+      "value": 6,
+      "void": false,
+      "world": false,
+      "yang": false
+    },
+    {
+      "branch": "辰",
+      "changed": {
+        "branch": "丑",
+        "element": "Earth",
+        "relative": "子孫",
+        "stem": "己"
+      },
+      "element": "Earth",
+      "moving": true,
+      "pos": 2,
+      "relative": "子孫",
+      "response": false,
+      "spirit": "玄武",
+      "stem": "戊",
+      "value": 9,
+      "void": false,
+      "world": false,
+      "yang": true
+    },
+    {
+      "branch": "午",
+      "changed": {
+        "branch": "亥",
+        "element": "Water",
+        "relative": "官鬼",
+        "stem": "己"
+      },
+      "element": "Fire",
+      "moving": true,
+      "pos": 3,
+      "relative": "兄弟",
+      "response": false,
+      "spirit": "青龍",
+      "stem": "戊",
+      "value": 6,
+      "void": false,
+      "world": true,
+      "yang": false
+    },
+    {
+      "branch": "酉",
+      "changed": {
+        "branch": "申",
+        "element": "Metal",
+        "relative": "妻財",
+        "stem": "戊"
+      },
+      "element": "Metal",
+      "moving": true,
+      "pos": 4,
+      "relative": "妻財",
+      "response": false,
+      "spirit": "朱雀",
+      "stem": "己",
+      "value": 9,
+      "void": true,
+      "world": false,
+      "yang": true
+    },
+    {
+      "branch": "未",
+      "changed": {
+        "branch": "戌",
+        "element": "Earth",
+        "relative": "子孫",
+        "stem": "戊"
+      },
+      "element": "Earth",
+      "moving": true,
+      "pos": 5,
+      "relative": "子孫",
+      "response": false,
+      "spirit": "勾陳",
+      "stem": "己",
+      "value": 6,
+      "void": false,
+      "world": false,
+      "yang": false
+    },
+    {
+      "branch": "巳",
+      "changed": {
+        "branch": "子",
+        "element": "Water",
+        "relative": "官鬼",
+        "stem": "戊"
+      },
+      "element": "Fire",
+      "moving": true,
+      "pos": 6,
+      "relative": "兄弟",
+      "response": true,
+      "spirit": "螣蛇",
+      "stem": "己",
+      "value": 9,
+      "void": false,
+      "world": false,
+      "yang": true
+    }
+  ],
+  "main": {
+    "en": "Before Completion",
+    "fullZh": "火水未濟",
+    "lines": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "lower": {
+      "element": "Water",
+      "en": "Water",
+      "image": "水",
+      "imageEn": "Water",
+      "imageTh": "น้ำ",
+      "lines": [
+        0,
+        1,
+        0
+      ],
+      "num": 6,
+      "pinyin": "Kǎn",
+      "zh": "坎"
+    },
+    "num": 64,
+    "pinyin": "Wèi Jì",
+    "upper": {
+      "element": "Fire",
+      "en": "Fire",
+      "image": "火",
+      "imageEn": "Fire",
+      "imageTh": "ไฟ",
+      "lines": [
+        1,
+        0,
+        1
+      ],
+      "num": 3,
+      "pinyin": "Lí",
+      "zh": "離"
+    },
+    "zh": "未濟"
+  },
+  "month": "子",
+  "palace": {
+    "element": "Fire",
+    "en": "Fire",
+    "image": "火",
+    "imageEn": "Fire",
+    "imageTh": "ไฟ",
+    "lines": [
+      1,
+      0,
+      1
+    ],
+    "num": 3,
+    "pinyin": "Lí",
+    "zh": "離"
+  },
+  "stage": "三世",
+  "values": [
+    6,
+    9,
+    6,
+    9,
+    6,
+    9
+  ],
+  "voids": [
+    "申",
+    "酉"
+  ]
+}
+
+==================== topic general ====================
+
+六爻 cast: Question?
+庚子月 庚辰日; void 申酉
+火水未濟 (離 palace, 三世) → 水火既濟
+
+6 螣蛇 兄弟 己巳 Fire ⚊ ○ 應 → 官鬼 戊子
+5 勾陳 子孫 己未 Earth ⚋ × → 子孫 戊戌
+4 朱雀 妻財 己酉 Metal ⚊ ○ 空 → 妻財 戊申
+3 青龍 兄弟 戊午 Fire ⚋ × 世 → 官鬼 己亥
+2 玄武 子孫 戊辰 Earth ⚊ ○ → 子孫 己丑
+1 白虎 父母 戊寅 Wood ⚋ × → 父母 己卯
+
+Question: General question; key line 世 (the world line 世 stands for you).
+− The world line (戊午 Fire, line 3) is out of season (死) in the 子 month.
+− The 子 month clashes 午: broken by the month (月破), so it has little strength now.
+− It moves and turns into 亥, which controls it (回頭克): it is undone as it changes.
++ Line 1, 父母 寅, moves and feeds it (元神動): help is coming.
+Overall: Leans poor.
+th:
+{
+  "points": [
+    {
+      "text": "เส้นเจ้าตัว 世 (戊午 ไฟ เส้นที่ 3) นอกฤดู (死) ในเดือน 子 (ชวด)",
+      "weight": -2
+    },
+    {
+      "text": "เดือน 子 (ชวด) ปะทะ 午 ถือว่าแตกด้วยเดือน (月破) ตอนนี้จึงแทบไม่มีกำลัง",
+      "weight": -2
+    },
+    {
+      "text": "เส้นนี้เคลื่อนกลายเป็น 亥 ซึ่งย้อนมาข่ม (回頭克) เปลี่ยนแล้วกลับเสีย",
+      "weight": -2
+    },
+    {
+      "text": "เส้นที่ 1 父母 寅 เคลื่อนมาหนุน (元神動) ความช่วยเหลือกำลังมา",
+      "weight": 1
+    }
+  ],
+  "score": -5,
+  "tone": "poor",
+  "topic": {
+    "en": "General question",
+    "id": "general",
+    "use": "世",
+    "why": "the world line 世 stands for you"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "午",
+      "changed": {
+        "branch": "亥",
+        "element": "Water",
+        "relative": "官鬼",
+        "stem": "己"
+      },
+      "element": "Fire",
+      "moving": true,
+      "pos": 3,
+      "relative": "兄弟",
+      "response": false,
+      "spirit": "青龍",
+      "stem": "戊",
+      "value": 6,
+      "void": false,
+      "world": true,
+      "yang": false
+    }
+  }
+}
+
+==================== topic career ====================
+
+六爻 cast: Question?
+庚子月 庚辰日; void 申酉
+火水未濟 (離 palace, 三世) → 水火既濟
+
+6 螣蛇 兄弟 己巳 Fire ⚊ ○ 應 → 官鬼 戊子
+5 勾陳 子孫 己未 Earth ⚋ × → 子孫 戊戌
+4 朱雀 妻財 己酉 Metal ⚊ ○ 空 → 妻財 戊申
+3 青龍 兄弟 戊午 Fire ⚋ × 世 → 官鬼 己亥
+2 玄武 子孫 戊辰 Earth ⚊ ○ → 子孫 己丑
+1 白虎 父母 戊寅 Wood ⚋ × → 父母 己卯
+
+Question: Work, a job or promotion; key line 官鬼 (官鬼 is the job, the post and the boss).
+− 官鬼 does not show in the hexagram, so it is read hidden (伏神) under line 3: the matter is not yet in plain view.
++ 官鬼 (己亥 Water, line 3) is in season (旺) in the 子 month.
+− The 庚辰 day controls it.
+− Line 2, 子孫 辰, moves and attacks it (忌神動): something works against you.
++ Line 4, 妻財 酉, moves and feeds it (元神動): help is coming.
+− Line 5, 子孫 未, moves and attacks it (忌神動): something works against you.
+Overall: Leans poor.
+th:
+{
+  "points": [
+    {
+      "text": "官鬼 ธาตุอำนาจ ไม่ปรากฏใน卦 จึงอ่านเป็นเส้นซ่อน (伏神) ใต้เส้นที่ 3 เรื่องนี้ยังไม่เผยออกมาให้เห็น",
+      "weight": -1
+    },
+    {
+      "text": "官鬼 ธาตุอำนาจ (己亥 น้ำ เส้นที่ 3) กำลังรุ่ง (旺) ในเดือน 子 (ชวด)",
+      "weight": 2
+    },
+    {
+      "text": "วัน 庚辰 ข่มเส้นนี้",
+      "weight": -1
+    },
+    {
+      "text": "เส้นที่ 2 子孫 辰 เคลื่อนมาข่ม (忌神動) มีบางอย่างขวางคุณอยู่",
+      "weight": -1.5
+    },
+    {
+      "text": "เส้นที่ 4 妻財 酉 เคลื่อนมาหนุน (元神動) ความช่วยเหลือกำลังมา",
+      "weight": 1
+    },
+    {
+      "text": "เส้นที่ 5 子孫 未 เคลื่อนมาข่ม (忌神動) มีบางอย่างขวางคุณอยู่",
+      "weight": -1.5
+    }
+  ],
+  "score": -2,
+  "tone": "poor",
+  "topic": {
+    "en": "Work, a job or promotion",
+    "id": "career",
+    "use": "官鬼",
+    "why": "官鬼 is the job, the post and the boss"
+  },
+  "use": {
+    "hidden": true,
+    "line": {
+      "branch": "亥",
+      "element": "Water",
+      "moving": false,
+      "pos": 3,
+      "relative": "官鬼",
+      "response": false,
+      "spirit": "青龍",
+      "stem": "己",
+      "value": 6,
+      "void": false,
+      "world": false,
+      "yang": false
+    }
+  }
+}
+
+==================== topic money ====================
+
+六爻 cast: Question?
+庚子月 庚辰日; void 申酉
+火水未濟 (離 palace, 三世) → 水火既濟
+
+6 螣蛇 兄弟 己巳 Fire ⚊ ○ 應 → 官鬼 戊子
+5 勾陳 子孫 己未 Earth ⚋ × → 子孫 戊戌
+4 朱雀 妻財 己酉 Metal ⚊ ○ 空 → 妻財 戊申
+3 青龍 兄弟 戊午 Fire ⚋ × 世 → 官鬼 己亥
+2 玄武 子孫 戊辰 Earth ⚊ ○ → 子孫 己丑
+1 白虎 父母 戊寅 Wood ⚋ × → 父母 己卯
+
+Question: Money, a deal or a business; key line 妻財 (妻財 is money and goods).
+· 妻財 (己酉 Metal, line 4) is resting (休) in the 子 month.
++ The 庚辰 day feeds it.
+− It is void (旬空) this ten-day week (申酉 are void): what you ask about is not there yet. It fills when the week turns or its branch is clashed.
++ It moves (to 申): the matter is under way.
++ Line 2, 子孫 辰, moves and feeds it (元神動): help is coming.
+− Line 3, 兄弟 午, moves and attacks it (忌神動): something works against you.
++ Line 5, 子孫 未, moves and feeds it (元神動): help is coming.
+− Line 6, 兄弟 巳, moves and attacks it (忌神動): something works against you.
+Overall: Mixed.
+th:
+{
+  "points": [
+    {
+      "text": "妻財 ธาตุทรัพย์ (己酉 ทอง เส้นที่ 4) กำลังพัก (休) ในเดือน 子 (ชวด)",
+      "weight": 0
+    },
+    {
+      "text": "วัน 庚辰 หนุนเส้นนี้",
+      "weight": 1
+    },
+    {
+      "text": "เส้นนี้ว่าง (旬空) ในรอบสิบวันนี้ (申酉 ว่าง) สิ่งที่ถามยังไม่มาถึง จะเต็มเมื่อขึ้นรอบสิบวันใหม่ หรือเมื่อมีวันมาปะทะกิ่งของมัน",
+      "weight": -1
+    },
+    {
+      "text": "เส้นนี้เคลื่อน (ไปเป็น 申) เรื่องกำลังเดินหน้า",
+      "weight": 0.5
+    },
+    {
+      "text": "เส้นที่ 2 子孫 辰 เคลื่อนมาหนุน (元神動) ความช่วยเหลือกำลังมา",
+      "weight": 1
+    },
+    {
+      "text": "เส้นที่ 3 兄弟 午 เคลื่อนมาข่ม (忌神動) มีบางอย่างขวางคุณอยู่",
+      "weight": -1.5
+    },
+    {
+      "text": "เส้นที่ 5 子孫 未 เคลื่อนมาหนุน (元神動) ความช่วยเหลือกำลังมา",
+      "weight": 1
+    },
+    {
+      "text": "เส้นที่ 6 兄弟 巳 เคลื่อนมาข่ม (忌神動) มีบางอย่างขวางคุณอยู่",
+      "weight": -1.5
+    }
+  ],
+  "score": -0.5,
+  "tone": "mixed",
+  "topic": {
+    "en": "Money, a deal or a business",
+    "id": "money",
+    "use": "妻財",
+    "why": "妻財 is money and goods"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "酉",
+      "changed": {
+        "branch": "申",
+        "element": "Metal",
+        "relative": "妻財",
+        "stem": "戊"
+      },
+      "element": "Metal",
+      "moving": true,
+      "pos": 4,
+      "relative": "妻財",
+      "response": false,
+      "spirit": "朱雀",
+      "stem": "己",
+      "value": 9,
+      "void": true,
+      "world": false,
+      "yang": true
+    }
+  }
+}
+
+==================== topic love-woman ====================
+
+六爻 cast: Question?
+庚子月 庚辰日; void 申酉
+火水未濟 (離 palace, 三世) → 水火既濟
+
+6 螣蛇 兄弟 己巳 Fire ⚊ ○ 應 → 官鬼 戊子
+5 勾陳 子孫 己未 Earth ⚋ × → 子孫 戊戌
+4 朱雀 妻財 己酉 Metal ⚊ ○ 空 → 妻財 戊申
+3 青龍 兄弟 戊午 Fire ⚋ × 世 → 官鬼 己亥
+2 玄武 子孫 戊辰 Earth ⚊ ○ → 子孫 己丑
+1 白虎 父母 戊寅 Wood ⚋ × → 父母 己卯
+
+Question: Love or marriage: about a woman; key line 妻財 (for a man asking about a woman, 妻財 is the partner).
+· 妻財 (己酉 Metal, line 4) is resting (休) in the 子 month.
++ The 庚辰 day feeds it.
+− It is void (旬空) this ten-day week (申酉 are void): what you ask about is not there yet. It fills when the week turns or its branch is clashed.
++ It moves (to 申): the matter is under way.
++ Line 2, 子孫 辰, moves and feeds it (元神動): help is coming.
+− Line 3, 兄弟 午, moves and attacks it (忌神動): something works against you.
++ Line 5, 子孫 未, moves and feeds it (元神動): help is coming.
+− Line 6, 兄弟 巳, moves and attacks it (忌神動): something works against you.
+Overall: Mixed.
+th:
+{
+  "points": [
+    {
+      "text": "妻財 ธาตุทรัพย์ (己酉 ทอง เส้นที่ 4) กำลังพัก (休) ในเดือน 子 (ชวด)",
+      "weight": 0
+    },
+    {
+      "text": "วัน 庚辰 หนุนเส้นนี้",
+      "weight": 1
+    },
+    {
+      "text": "เส้นนี้ว่าง (旬空) ในรอบสิบวันนี้ (申酉 ว่าง) สิ่งที่ถามยังไม่มาถึง จะเต็มเมื่อขึ้นรอบสิบวันใหม่ หรือเมื่อมีวันมาปะทะกิ่งของมัน",
+      "weight": -1
+    },
+    {
+      "text": "เส้นนี้เคลื่อน (ไปเป็น 申) เรื่องกำลังเดินหน้า",
+      "weight": 0.5
+    },
+    {
+      "text": "เส้นที่ 2 子孫 辰 เคลื่อนมาหนุน (元神動) ความช่วยเหลือกำลังมา",
+      "weight": 1
+    },
+    {
+      "text": "เส้นที่ 3 兄弟 午 เคลื่อนมาข่ม (忌神動) มีบางอย่างขวางคุณอยู่",
+      "weight": -1.5
+    },
+    {
+      "text": "เส้นที่ 5 子孫 未 เคลื่อนมาหนุน (元神動) ความช่วยเหลือกำลังมา",
+      "weight": 1
+    },
+    {
+      "text": "เส้นที่ 6 兄弟 巳 เคลื่อนมาข่ม (忌神動) มีบางอย่างขวางคุณอยู่",
+      "weight": -1.5
+    }
+  ],
+  "score": -0.5,
+  "tone": "mixed",
+  "topic": {
+    "en": "Love or marriage: about a woman",
+    "id": "love-woman",
+    "use": "妻財",
+    "why": "for a man asking about a woman, 妻財 is the partner"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "酉",
+      "changed": {
+        "branch": "申",
+        "element": "Metal",
+        "relative": "妻財",
+        "stem": "戊"
+      },
+      "element": "Metal",
+      "moving": true,
+      "pos": 4,
+      "relative": "妻財",
+      "response": false,
+      "spirit": "朱雀",
+      "stem": "己",
+      "value": 9,
+      "void": true,
+      "world": false,
+      "yang": true
+    }
+  }
+}
+
+==================== topic love-man ====================
+
+六爻 cast: Question?
+庚子月 庚辰日; void 申酉
+火水未濟 (離 palace, 三世) → 水火既濟
+
+6 螣蛇 兄弟 己巳 Fire ⚊ ○ 應 → 官鬼 戊子
+5 勾陳 子孫 己未 Earth ⚋ × → 子孫 戊戌
+4 朱雀 妻財 己酉 Metal ⚊ ○ 空 → 妻財 戊申
+3 青龍 兄弟 戊午 Fire ⚋ × 世 → 官鬼 己亥
+2 玄武 子孫 戊辰 Earth ⚊ ○ → 子孫 己丑
+1 白虎 父母 戊寅 Wood ⚋ × → 父母 己卯
+
+Question: Love or marriage: about a man; key line 官鬼 (for a woman asking about a man, 官鬼 is the partner).
+− 官鬼 does not show in the hexagram, so it is read hidden (伏神) under line 3: the matter is not yet in plain view.
++ 官鬼 (己亥 Water, line 3) is in season (旺) in the 子 month.
+− The 庚辰 day controls it.
+− Line 2, 子孫 辰, moves and attacks it (忌神動): something works against you.
++ Line 4, 妻財 酉, moves and feeds it (元神動): help is coming.
+− Line 5, 子孫 未, moves and attacks it (忌神動): something works against you.
+Overall: Leans poor.
+th:
+{
+  "points": [
+    {
+      "text": "官鬼 ธาตุอำนาจ ไม่ปรากฏใน卦 จึงอ่านเป็นเส้นซ่อน (伏神) ใต้เส้นที่ 3 เรื่องนี้ยังไม่เผยออกมาให้เห็น",
+      "weight": -1
+    },
+    {
+      "text": "官鬼 ธาตุอำนาจ (己亥 น้ำ เส้นที่ 3) กำลังรุ่ง (旺) ในเดือน 子 (ชวด)",
+      "weight": 2
+    },
+    {
+      "text": "วัน 庚辰 ข่มเส้นนี้",
+      "weight": -1
+    },
+    {
+      "text": "เส้นที่ 2 子孫 辰 เคลื่อนมาข่ม (忌神動) มีบางอย่างขวางคุณอยู่",
+      "weight": -1.5
+    },
+    {
+      "text": "เส้นที่ 4 妻財 酉 เคลื่อนมาหนุน (元神動) ความช่วยเหลือกำลังมา",
+      "weight": 1
+    },
+    {
+      "text": "เส้นที่ 5 子孫 未 เคลื่อนมาข่ม (忌神動) มีบางอย่างขวางคุณอยู่",
+      "weight": -1.5
+    }
+  ],
+  "score": -2,
+  "tone": "poor",
+  "topic": {
+    "en": "Love or marriage: about a man",
+    "id": "love-man",
+    "use": "官鬼",
+    "why": "for a woman asking about a man, 官鬼 is the partner"
+  },
+  "use": {
+    "hidden": true,
+    "line": {
+      "branch": "亥",
+      "element": "Water",
+      "moving": false,
+      "pos": 3,
+      "relative": "官鬼",
+      "response": false,
+      "spirit": "青龍",
+      "stem": "己",
+      "value": 6,
+      "void": false,
+      "world": false,
+      "yang": false
+    }
+  }
+}
+
+==================== topic health ====================
+
+六爻 cast: Question?
+庚子月 庚辰日; void 申酉
+火水未濟 (離 palace, 三世) → 水火既濟
+
+6 螣蛇 兄弟 己巳 Fire ⚊ ○ 應 → 官鬼 戊子
+5 勾陳 子孫 己未 Earth ⚋ × → 子孫 戊戌
+4 朱雀 妻財 己酉 Metal ⚊ ○ 空 → 妻財 戊申
+3 青龍 兄弟 戊午 Fire ⚋ × 世 → 官鬼 己亥
+2 玄武 子孫 戊辰 Earth ⚊ ○ → 子孫 己丑
+1 白虎 父母 戊寅 Wood ⚋ × → 父母 己卯
+
+Question: Health or an illness (your own); key line 世 (the world line 世 is you; 官鬼 is the illness and 子孫 the cure).
+− The world line (戊午 Fire, line 3) is out of season (死) in the 子 month.
+− The 子 month clashes 午: broken by the month (月破), so it has little strength now.
+− It moves and turns into 亥, which controls it (回頭克): it is undone as it changes.
++ Line 1, 父母 寅, moves and feeds it (元神動): help is coming.
++ 子孫, the cure, moves on line 2: treatment works.
+Overall: Leans poor.
+th:
+{
+  "points": [
+    {
+      "text": "เส้นเจ้าตัว 世 (戊午 ไฟ เส้นที่ 3) นอกฤดู (死) ในเดือน 子 (ชวด)",
+      "weight": -2
+    },
+    {
+      "text": "เดือน 子 (ชวด) ปะทะ 午 ถือว่าแตกด้วยเดือน (月破) ตอนนี้จึงแทบไม่มีกำลัง",
+      "weight": -2
+    },
+    {
+      "text": "เส้นนี้เคลื่อนกลายเป็น 亥 ซึ่งย้อนมาข่ม (回頭克) เปลี่ยนแล้วกลับเสีย",
+      "weight": -2
+    },
+    {
+      "text": "เส้นที่ 1 父母 寅 เคลื่อนมาหนุน (元神動) ความช่วยเหลือกำลังมา",
+      "weight": 1
+    },
+    {
+      "text": "子孫 ตัวยา เคลื่อนที่เส้นที่ 2 การรักษาได้ผล",
+      "weight": 1
+    }
+  ],
+  "score": -4,
+  "tone": "poor",
+  "topic": {
+    "en": "Health or an illness (your own)",
+    "id": "health",
+    "use": "世",
+    "why": "the world line 世 is you; 官鬼 is the illness and 子孫 the cure"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "午",
+      "changed": {
+        "branch": "亥",
+        "element": "Water",
+        "relative": "官鬼",
+        "stem": "己"
+      },
+      "element": "Fire",
+      "moving": true,
+      "pos": 3,
+      "relative": "兄弟",
+      "response": false,
+      "spirit": "青龍",
+      "stem": "戊",
+      "value": 6,
+      "void": false,
+      "world": true,
+      "yang": false
+    }
+  }
+}
+
+==================== topic study ====================
+
+六爻 cast: Question?
+庚子月 庚辰日; void 申酉
+火水未濟 (離 palace, 三世) → 水火既濟
+
+6 螣蛇 兄弟 己巳 Fire ⚊ ○ 應 → 官鬼 戊子
+5 勾陳 子孫 己未 Earth ⚋ × → 子孫 戊戌
+4 朱雀 妻財 己酉 Metal ⚊ ○ 空 → 妻財 戊申
+3 青龍 兄弟 戊午 Fire ⚋ × 世 → 官鬼 己亥
+2 玄武 子孫 戊辰 Earth ⚊ ○ → 子孫 己丑
+1 白虎 父母 戊寅 Wood ⚋ × → 父母 己卯
+
+Question: An exam, a document or a contract; key line 父母 (父母 is papers, exams and news).
++ 父母 (戊寅 Wood, line 1) is fed by the month (相) in the 子 month.
++ It moves (to 卯): the matter is under way.
+− Line 4, 妻財 酉, moves and attacks it (忌神動): something works against you.
+Overall: Mixed.
+th:
+{
+  "points": [
+    {
+      "text": "父母 ธาตุอุปถัมภ์ (戊寅 ไม้ เส้นที่ 1) ได้เดือนหนุน (相) ในเดือน 子 (ชวด)",
+      "weight": 1
+    },
+    {
+      "text": "เส้นนี้เคลื่อน (ไปเป็น 卯) เรื่องกำลังเดินหน้า",
+      "weight": 0.5
+    },
+    {
+      "text": "เส้นที่ 4 妻財 酉 เคลื่อนมาข่ม (忌神動) มีบางอย่างขวางคุณอยู่",
+      "weight": -1.5
+    }
+  ],
+  "score": 0,
+  "tone": "mixed",
+  "topic": {
+    "en": "An exam, a document or a contract",
+    "id": "study",
+    "use": "父母",
+    "why": "父母 is papers, exams and news"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "寅",
+      "changed": {
+        "branch": "卯",
+        "element": "Wood",
+        "relative": "父母",
+        "stem": "己"
+      },
+      "element": "Wood",
+      "moving": true,
+      "pos": 1,
+      "relative": "父母",
+      "response": false,
+      "spirit": "白虎",
+      "stem": "戊",
+      "value": 6,
+      "void": false,
+      "world": false,
+      "yang": false
+    }
+  }
+}
+
+==================== topic home ====================
+
+六爻 cast: Question?
+庚子月 庚辰日; void 申酉
+火水未濟 (離 palace, 三世) → 水火既濟
+
+6 螣蛇 兄弟 己巳 Fire ⚊ ○ 應 → 官鬼 戊子
+5 勾陳 子孫 己未 Earth ⚋ × → 子孫 戊戌
+4 朱雀 妻財 己酉 Metal ⚊ ○ 空 → 妻財 戊申
+3 青龍 兄弟 戊午 Fire ⚋ × 世 → 官鬼 己亥
+2 玄武 子孫 戊辰 Earth ⚊ ○ → 子孫 己丑
+1 白虎 父母 戊寅 Wood ⚋ × → 父母 己卯
+
+Question: A house, land or a car; key line 父母 (父母 is the roof over you and the vehicle that carries you).
++ 父母 (戊寅 Wood, line 1) is fed by the month (相) in the 子 month.
++ It moves (to 卯): the matter is under way.
+− Line 4, 妻財 酉, moves and attacks it (忌神動): something works against you.
+Overall: Mixed.
+th:
+{
+  "points": [
+    {
+      "text": "父母 ธาตุอุปถัมภ์ (戊寅 ไม้ เส้นที่ 1) ได้เดือนหนุน (相) ในเดือน 子 (ชวด)",
+      "weight": 1
+    },
+    {
+      "text": "เส้นนี้เคลื่อน (ไปเป็น 卯) เรื่องกำลังเดินหน้า",
+      "weight": 0.5
+    },
+    {
+      "text": "เส้นที่ 4 妻財 酉 เคลื่อนมาข่ม (忌神動) มีบางอย่างขวางคุณอยู่",
+      "weight": -1.5
+    }
+  ],
+  "score": 0,
+  "tone": "mixed",
+  "topic": {
+    "en": "A house, land or a car",
+    "id": "home",
+    "use": "父母",
+    "why": "父母 is the roof over you and the vehicle that carries you"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "寅",
+      "changed": {
+        "branch": "卯",
+        "element": "Wood",
+        "relative": "父母",
+        "stem": "己"
+      },
+      "element": "Wood",
+      "moving": true,
+      "pos": 1,
+      "relative": "父母",
+      "response": false,
+      "spirit": "白虎",
+      "stem": "戊",
+      "value": 6,
+      "void": false,
+      "world": false,
+      "yang": false
+    }
+  }
+}
+
+==================== topic children ====================
+
+六爻 cast: Question?
+庚子月 庚辰日; void 申酉
+火水未濟 (離 palace, 三世) → 水火既濟
+
+6 螣蛇 兄弟 己巳 Fire ⚊ ○ 應 → 官鬼 戊子
+5 勾陳 子孫 己未 Earth ⚋ × → 子孫 戊戌
+4 朱雀 妻財 己酉 Metal ⚊ ○ 空 → 妻財 戊申
+3 青龍 兄弟 戊午 Fire ⚋ × 世 → 官鬼 己亥
+2 玄武 子孫 戊辰 Earth ⚊ ○ → 子孫 己丑
+1 白虎 父母 戊寅 Wood ⚋ × → 父母 己卯
+
+Question: Children or pets; key line 子孫 (子孫 is children and animals in your care).
+− 子孫 (戊辰 Earth, line 2) is trapped (囚) in the 子 month.
++ The 庚辰 day has the same element and props it up.
++ It moves (to 丑): the matter is under way.
+− Line 1, 父母 寅, moves and attacks it (忌神動): something works against you.
++ Line 3, 兄弟 午, moves and feeds it (元神動): help is coming.
++ Line 6, 兄弟 巳, moves and feeds it (元神動): help is coming.
+Overall: Mixed.
+th:
+{
+  "points": [
+    {
+      "text": "子孫 ธาตุแสดงออก (戊辰 ดิน เส้นที่ 2) ติดกรง (囚) ในเดือน 子 (ชวด)",
+      "weight": -1
+    },
+    {
+      "text": "วัน 庚辰 เป็นธาตุเดียวกัน จึงช่วยค้ำไว้",
+      "weight": 1
+    },
+    {
+      "text": "เส้นนี้เคลื่อน (ไปเป็น 丑) เรื่องกำลังเดินหน้า",
+      "weight": 0.5
+    },
+    {
+      "text": "เส้นที่ 1 父母 寅 เคลื่อนมาข่ม (忌神動) มีบางอย่างขวางคุณอยู่",
+      "weight": -1.5
+    },
+    {
+      "text": "เส้นที่ 3 兄弟 午 เคลื่อนมาหนุน (元神動) ความช่วยเหลือกำลังมา",
+      "weight": 1
+    },
+    {
+      "text": "เส้นที่ 6 兄弟 巳 เคลื่อนมาหนุน (元神動) ความช่วยเหลือกำลังมา",
+      "weight": 1
+    }
+  ],
+  "score": 1,
+  "tone": "mixed",
+  "topic": {
+    "en": "Children or pets",
+    "id": "children",
+    "use": "子孫",
+    "why": "子孫 is children and animals in your care"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "辰",
+      "changed": {
+        "branch": "丑",
+        "element": "Earth",
+        "relative": "子孫",
+        "stem": "己"
+      },
+      "element": "Earth",
+      "moving": true,
+      "pos": 2,
+      "relative": "子孫",
+      "response": false,
+      "spirit": "玄武",
+      "stem": "戊",
+      "value": 9,
+      "void": false,
+      "world": false,
+      "yang": true
+    }
+  }
+}
+
+==================== topic lost ====================
+
+六爻 cast: Question?
+庚子月 庚辰日; void 申酉
+火水未濟 (離 palace, 三世) → 水火既濟
+
+6 螣蛇 兄弟 己巳 Fire ⚊ ○ 應 → 官鬼 戊子
+5 勾陳 子孫 己未 Earth ⚋ × → 子孫 戊戌
+4 朱雀 妻財 己酉 Metal ⚊ ○ 空 → 妻財 戊申
+3 青龍 兄弟 戊午 Fire ⚋ × 世 → 官鬼 己亥
+2 玄武 子孫 戊辰 Earth ⚊ ○ → 子孫 己丑
+1 白虎 父母 戊寅 Wood ⚋ × → 父母 己卯
+
+Question: Something lost; key line 妻財 (妻財 is things you own).
+· 妻財 (己酉 Metal, line 4) is resting (休) in the 子 month.
++ The 庚辰 day feeds it.
+− It is void (旬空) this ten-day week (申酉 are void): what you ask about is not there yet. It fills when the week turns or its branch is clashed.
++ It moves (to 申): the matter is under way.
++ Line 2, 子孫 辰, moves and feeds it (元神動): help is coming.
+− Line 3, 兄弟 午, moves and attacks it (忌神動): something works against you.
++ Line 5, 子孫 未, moves and feeds it (元神動): help is coming.
+− Line 6, 兄弟 巳, moves and attacks it (忌神動): something works against you.
+Overall: Mixed.
+th:
+{
+  "points": [
+    {
+      "text": "妻財 ธาตุทรัพย์ (己酉 ทอง เส้นที่ 4) กำลังพัก (休) ในเดือน 子 (ชวด)",
+      "weight": 0
+    },
+    {
+      "text": "วัน 庚辰 หนุนเส้นนี้",
+      "weight": 1
+    },
+    {
+      "text": "เส้นนี้ว่าง (旬空) ในรอบสิบวันนี้ (申酉 ว่าง) สิ่งที่ถามยังไม่มาถึง จะเต็มเมื่อขึ้นรอบสิบวันใหม่ หรือเมื่อมีวันมาปะทะกิ่งของมัน",
+      "weight": -1
+    },
+    {
+      "text": "เส้นนี้เคลื่อน (ไปเป็น 申) เรื่องกำลังเดินหน้า",
+      "weight": 0.5
+    },
+    {
+      "text": "เส้นที่ 2 子孫 辰 เคลื่อนมาหนุน (元神動) ความช่วยเหลือกำลังมา",
+      "weight": 1
+    },
+    {
+      "text": "เส้นที่ 3 兄弟 午 เคลื่อนมาข่ม (忌神動) มีบางอย่างขวางคุณอยู่",
+      "weight": -1.5
+    },
+    {
+      "text": "เส้นที่ 5 子孫 未 เคลื่อนมาหนุน (元神動) ความช่วยเหลือกำลังมา",
+      "weight": 1
+    },
+    {
+      "text": "เส้นที่ 6 兄弟 巳 เคลื่อนมาข่ม (忌神動) มีบางอย่างขวางคุณอยู่",
+      "weight": -1.5
+    }
+  ],
+  "score": -0.5,
+  "tone": "mixed",
+  "topic": {
+    "en": "Something lost",
+    "id": "lost",
+    "use": "妻財",
+    "why": "妻財 is things you own"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "酉",
+      "changed": {
+        "branch": "申",
+        "element": "Metal",
+        "relative": "妻財",
+        "stem": "戊"
+      },
+      "element": "Metal",
+      "moving": true,
+      "pos": 4,
+      "relative": "妻財",
+      "response": false,
+      "spirit": "朱雀",
+      "stem": "己",
+      "value": 9,
+      "void": true,
+      "world": false,
+      "yang": true
+    }
+  }
+}
+
+==================== topic dispute ====================
+
+六爻 cast: Question?
+庚子月 庚辰日; void 申酉
+火水未濟 (離 palace, 三世) → 水火既濟
+
+6 螣蛇 兄弟 己巳 Fire ⚊ ○ 應 → 官鬼 戊子
+5 勾陳 子孫 己未 Earth ⚋ × → 子孫 戊戌
+4 朱雀 妻財 己酉 Metal ⚊ ○ 空 → 妻財 戊申
+3 青龍 兄弟 戊午 Fire ⚋ × 世 → 官鬼 己亥
+2 玄武 子孫 戊辰 Earth ⚊ ○ → 子孫 己丑
+1 白虎 父母 戊寅 Wood ⚋ × → 父母 己卯
+
+Question: A dispute or a lawsuit; key line 世 (the world line 世 is your side and the response line 應 the other side).
+− The world line (戊午 Fire, line 3) is out of season (死) in the 子 month.
+− The 子 month clashes 午: broken by the month (月破), so it has little strength now.
+− It moves and turns into 亥, which controls it (回頭克): it is undone as it changes.
++ Line 1, 父母 寅, moves and feeds it (元神動): help is coming.
+Overall: Leans poor.
+th:
+{
+  "points": [
+    {
+      "text": "เส้นเจ้าตัว 世 (戊午 ไฟ เส้นที่ 3) นอกฤดู (死) ในเดือน 子 (ชวด)",
+      "weight": -2
+    },
+    {
+      "text": "เดือน 子 (ชวด) ปะทะ 午 ถือว่าแตกด้วยเดือน (月破) ตอนนี้จึงแทบไม่มีกำลัง",
+      "weight": -2
+    },
+    {
+      "text": "เส้นนี้เคลื่อนกลายเป็น 亥 ซึ่งย้อนมาข่ม (回頭克) เปลี่ยนแล้วกลับเสีย",
+      "weight": -2
+    },
+    {
+      "text": "เส้นที่ 1 父母 寅 เคลื่อนมาหนุน (元神動) ความช่วยเหลือกำลังมา",
+      "weight": 1
+    }
+  ],
+  "score": -5,
+  "tone": "poor",
+  "topic": {
+    "en": "A dispute or a lawsuit",
+    "id": "dispute",
+    "use": "世",
+    "why": "the world line 世 is your side and the response line 應 the other side"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "午",
+      "changed": {
+        "branch": "亥",
+        "element": "Water",
+        "relative": "官鬼",
+        "stem": "己"
+      },
+      "element": "Fire",
+      "moving": true,
+      "pos": 3,
+      "relative": "兄弟",
+      "response": false,
+      "spirit": "青龍",
+      "stem": "戊",
+      "value": 6,
+      "void": false,
+      "world": true,
+      "yang": false
+    }
+  }
+}
+
+==================== topic travel ====================
+
+六爻 cast: Question?
+庚子月 庚辰日; void 申酉
+火水未濟 (離 palace, 三世) → 水火既濟
+
+6 螣蛇 兄弟 己巳 Fire ⚊ ○ 應 → 官鬼 戊子
+5 勾陳 子孫 己未 Earth ⚋ × → 子孫 戊戌
+4 朱雀 妻財 己酉 Metal ⚊ ○ 空 → 妻財 戊申
+3 青龍 兄弟 戊午 Fire ⚋ × 世 → 官鬼 己亥
+2 玄武 子孫 戊辰 Earth ⚊ ○ → 子孫 己丑
+1 白虎 父母 戊寅 Wood ⚋ × → 父母 己卯
+
+Question: A journey; key line 世 (the world line 世 is the traveller).
+− The world line (戊午 Fire, line 3) is out of season (死) in the 子 month.
+− The 子 month clashes 午: broken by the month (月破), so it has little strength now.
+− It moves and turns into 亥, which controls it (回頭克): it is undone as it changes.
++ Line 1, 父母 寅, moves and feeds it (元神動): help is coming.
+Overall: Leans poor.
+th:
+{
+  "points": [
+    {
+      "text": "เส้นเจ้าตัว 世 (戊午 ไฟ เส้นที่ 3) นอกฤดู (死) ในเดือน 子 (ชวด)",
+      "weight": -2
+    },
+    {
+      "text": "เดือน 子 (ชวด) ปะทะ 午 ถือว่าแตกด้วยเดือน (月破) ตอนนี้จึงแทบไม่มีกำลัง",
+      "weight": -2
+    },
+    {
+      "text": "เส้นนี้เคลื่อนกลายเป็น 亥 ซึ่งย้อนมาข่ม (回頭克) เปลี่ยนแล้วกลับเสีย",
+      "weight": -2
+    },
+    {
+      "text": "เส้นที่ 1 父母 寅 เคลื่อนมาหนุน (元神動) ความช่วยเหลือกำลังมา",
+      "weight": 1
+    }
+  ],
+  "score": -5,
+  "tone": "poor",
+  "topic": {
+    "en": "A journey",
+    "id": "travel",
+    "use": "世",
+    "why": "the world line 世 is the traveller"
+  },
+  "use": {
+    "hidden": false,
+    "line": {
+      "branch": "午",
+      "changed": {
+        "branch": "亥",
+        "element": "Water",
+        "relative": "官鬼",
+        "stem": "己"
+      },
+      "element": "Fire",
+      "moving": true,
+      "pos": 3,
+      "relative": "兄弟",
+      "response": false,
+      "spirit": "青龍",
+      "stem": "戊",
+      "value": 6,
+      "void": false,
+      "world": true,
+      "yang": false
+    }
+  }
+}

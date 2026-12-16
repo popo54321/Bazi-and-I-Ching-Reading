@@ -1,0 +1,48 @@
+// Golden output of the Good days finder for Po in Bangkok, every art together:
+// 31 days from 1 January 2027, three purposes (any matter, wedding, moving house),
+// daytime only on and off, English and Thai; the ranking; and the calendar file
+// of the chosen days. Each art alone is in gooddays-alone.test.ts.
+// See fixtures.ts for how to update after a meant change.
+import { describe, expect, it, vi } from 'vitest'
+vi.hoisted(() => {
+  ;(globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env.TZ = 'UTC'
+  vi.useFakeTimers({ toFake: ['Date'] })
+  vi.setSystemTime(new Date('2026-12-15T05:00:00Z'))
+})
+import { dayEvents } from '../calendar/gooddays/calendarFile'
+import { rankDays } from '../calendar/gooddays/finder'
+import { ART_ORDER } from '../calendar/gooddays/types'
+import { toIcs } from '../calendar/ics'
+import { purposeById } from '../calendar/purposes'
+import { BANGKOK } from '../systems/vedic/panchang'
+import { LANGS, TODAY, head } from './fixtures'
+import { PURPOSE_IDS, dayText, rankedText, run } from './gooddaysText'
+
+describe('golden: good days, every art together', () => {
+  for (const purposeId of PURPOSE_IDS) {
+    it(`every art together: ${purposeId}`, async () => {
+      const out: string[] = []
+      for (const lang of LANGS)
+        for (const daytimeOnly of [true, false]) {
+          const days = run(ART_ORDER, purposeId, daytimeOnly, lang)
+          out.push(head(`${lang}, daytime only ${daytimeOnly}`), ...days.map((d) => dayText(d)))
+          out.push(head(`${lang}, daytime only ${daytimeOnly}: ranked`), rankedText(days))
+        }
+      await expect(out.join('\n')).toMatchFileSnapshot(`__snapshots__/gooddays-all-${purposeId}.txt`)
+    }, 60_000)
+  }
+
+  it('calendar file of the chosen days', async () => {
+    const out: string[] = []
+    for (const purposeId of PURPOSE_IDS) {
+      // The calendar file is English whatever the page language, as the page builds it.
+      const purpose = purposeById(purposeId)!
+      const days = rankDays(run(ART_ORDER, purposeId, true, 'en')).slice(0, 5).sort((a, b) => a.iso.localeCompare(b.iso))
+      for (const shape of ['best', 'day'] as const) {
+        const events = dayEvents(days, { purpose, place: BANGKOK, name: 'Po', waking: true, shape, key: 'all' })
+        out.push(head(`${purposeId}, ${shape}`), toIcs(events, `Good days: ${purpose.en}`, TODAY))
+      }
+    }
+    await expect(out.join('\n')).toMatchFileSnapshot('__snapshots__/gooddays-ics.txt')
+  }, 60_000)
+})

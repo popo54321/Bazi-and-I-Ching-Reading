@@ -1,0 +1,943 @@
+
+==================== Markdown, no chart ====================
+
+# Bazi calendar 2026
+
+Times are local clock time, UTC+7. Month pillars change at the exact "jie" solar term moment; the year pillar changes at 立春 (Start of Spring). Day pillars change at 23:00 (the 子 hour starts the new day); the dates below show the pillar from 00:00 to 23:00. No true-solar-time correction.
+
+## Solar terms
+
+| Term | English | Type | Local time |
+|---|---|---|---|
+| 大雪 | Major Snow | jie, starts 子 month | 2026-12-07 09:52 |
+| 冬至 | Winter Solstice | qi | 2026-12-22 03:50 |
+
+## Days
+
+| Date | Wkday | Day | Month | Year | Lunar | Officer | Clash | Solar term (local time) |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-01 | Tue | 己酉 | 己亥 | 丙午 | 十月廿三 | 开 | (癸卯)兔 |  |
+| 2026-12-02 | Wed | 庚戌 | 己亥 | 丙午 | 十月廿四 | 闭 | (甲辰)龙 |  |
+| 2026-12-03 | Thu | 辛亥 | 己亥 | 丙午 | 十月廿五 | 建 | (乙巳)蛇 |  |
+| 2026-12-04 | Fri | 壬子 | 己亥 | 丙午 | 十月廿六 | 除 | (丙午)马 |  |
+| 2026-12-05 | Sat | 癸丑 | 己亥 | 丙午 | 十月廿七 | 满 | (丁未)羊 |  |
+| 2026-12-06 | Sun | 甲寅 | 己亥 | 丙午 | 十月廿八 | 平 | (戊申)猴 |  |
+| 2026-12-07 | Mon | 乙卯 | 己亥→庚子 @09:52 | 丙午 | 十月廿九 | 平 | (己酉)鸡 | 大雪 Major Snow 09:52 |
+| 2026-12-08 | Tue | 丙辰 | 庚子 | 丙午 | 十月三十 | 定 | (庚戌)狗 |  |
+| 2026-12-09 | Wed | 丁巳 | 庚子 | 丙午 | 冬月初一 | 执 | (辛亥)猪 |  |
+| 2026-12-10 | Thu | 戊午 | 庚子 | 丙午 | 冬月初二 | 破 | (壬子)鼠 |  |
+| 2026-12-11 | Fri | 己未 | 庚子 | 丙午 | 冬月初三 | 危 | (癸丑)牛 |  |
+| 2026-12-12 | Sat | 庚申 | 庚子 | 丙午 | 冬月初四 | 成 | (甲寅)虎 |  |
+| 2026-12-13 | Sun | 辛酉 | 庚子 | 丙午 | 冬月初五 | 收 | (乙卯)兔 |  |
+| 2026-12-14 | Mon | 壬戌 | 庚子 | 丙午 | 冬月初六 | 开 | (丙辰)龙 |  |
+| 2026-12-15 | Tue | 癸亥 | 庚子 | 丙午 | 冬月初七 | 闭 | (丁巳)蛇 |  |
+| 2026-12-16 | Wed | 甲子 | 庚子 | 丙午 | 冬月初八 | 建 | (戊午)马 |  |
+| 2026-12-17 | Thu | 乙丑 | 庚子 | 丙午 | 冬月初九 | 除 | (己未)羊 |  |
+| 2026-12-18 | Fri | 丙寅 | 庚子 | 丙午 | 冬月初十 | 满 | (庚申)猴 |  |
+| 2026-12-19 | Sat | 丁卯 | 庚子 | 丙午 | 冬月十一 | 平 | (辛酉)鸡 |  |
+| 2026-12-20 | Sun | 戊辰 | 庚子 | 丙午 | 冬月十二 | 定 | (壬戌)狗 |  |
+| 2026-12-21 | Mon | 己巳 | 庚子 | 丙午 | 冬月十三 | 执 | (癸亥)猪 |  |
+| 2026-12-22 | Tue | 庚午 | 庚子 | 丙午 | 冬月十四 | 破 | (甲子)鼠 | 冬至 Winter Solstice 03:50 |
+| 2026-12-23 | Wed | 辛未 | 庚子 | 丙午 | 冬月十五 | 危 | (乙丑)牛 |  |
+| 2026-12-24 | Thu | 壬申 | 庚子 | 丙午 | 冬月十六 | 成 | (丙寅)虎 |  |
+| 2026-12-25 | Fri | 癸酉 | 庚子 | 丙午 | 冬月十七 | 收 | (丁卯)兔 |  |
+| 2026-12-26 | Sat | 甲戌 | 庚子 | 丙午 | 冬月十八 | 开 | (戊辰)龙 |  |
+| 2026-12-27 | Sun | 乙亥 | 庚子 | 丙午 | 冬月十九 | 闭 | (己巳)蛇 |  |
+| 2026-12-28 | Mon | 丙子 | 庚子 | 丙午 | 冬月二十 | 建 | (庚午)马 |  |
+| 2026-12-29 | Tue | 丁丑 | 庚子 | 丙午 | 冬月廿一 | 除 | (辛未)羊 |  |
+| 2026-12-30 | Wed | 戊寅 | 庚子 | 丙午 | 冬月廿二 | 满 | (壬申)猴 |  |
+| 2026-12-31 | Thu | 己卯 | 庚子 | 丙午 | 冬月廿三 | 平 | (癸酉)鸡 |  |
+
+
+==================== Markdown, Po ====================
+
+# Bazi calendar 2026
+
+Times are local clock time, UTC+7. Month pillars change at the exact "jie" solar term moment; the year pillar changes at 立春 (Start of Spring). Day pillars change at 23:00 (the 子 hour starts the new day); the dates below show the pillar from 00:00 to 23:00. No true-solar-time correction.
+
+My natal chart: year 甲戌, month 戊辰, day 辛未, hour 癸巳. Day Master 辛 — Xin Wei (Yin Metal Goat).
+
+## Solar terms
+
+| Term | English | Type | Local time |
+|---|---|---|---|
+| 大雪 | Major Snow | jie, starts 子 month | 2026-12-07 09:52 |
+| 冬至 | Winter Solstice | qi | 2026-12-22 03:50 |
+
+## Days
+
+| Date | Wkday | Day | Month | Year | Lunar | Officer | Clash | Solar term (local time) | Day stem god | Day branch god | Interactions with chart |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-01 | Tue | 己酉 | 己亥 | 丙午 | 十月廿三 | 开 | (癸卯)兔 |  | 偏印 Indirect Resource | 比肩 Friend | 天干合 year (己–甲 combine (Earth)); 六害 year (酉–戌 harm); 六合 month (酉–辰 combine (Metal)); 半合 hour (酉巳 half Metal frame) |
+| 2026-12-02 | Wed | 庚戌 | 己亥 | 丙午 | 十月廿四 | 闭 | (甲辰)龙 |  | 劫财 Rob Wealth | 正印 Direct Resource | 天干冲 year (庚–甲 clash); 六冲 month (戌–辰 clash); 六破 day (戌–未 destruction); 刑 day (戌–未 punishment (bullying)) |
+| 2026-12-03 | Thu | 辛亥 | 己亥 | 丙午 | 十月廿五 | 建 | (乙巳)蛇 |  | 比肩 Friend | 伤官 Hurting Officer | 六冲 hour (亥–巳 clash) |
+| 2026-12-04 | Fri | 壬子 | 己亥 | 丙午 | 十月廿六 | 除 | (丙午)马 |  | 伤官 Hurting Officer | 食神 Eating God | 六害 day (子–未 harm); 半合 month (子辰 half Water frame) |
+| 2026-12-05 | Sat | 癸丑 | 己亥 | 丙午 | 十月廿七 | 满 | (丁未)羊 |  | 食神 Eating God | 偏印 Indirect Resource | 刑 year (丑–戌 punishment (bullying)); 天干合 month (癸–戊 combine (Fire)); 六破 month (丑–辰 destruction); 六冲 day (丑–未 clash); 刑 day (丑–未 punishment (bullying)) |
+| 2026-12-06 | Sun | 甲寅 | 己亥 | 丙午 | 十月廿八 | 平 | (戊申)猴 |  | 正财 Direct Wealth | 正财 Direct Wealth | 六害 hour (寅–巳 harm); 刑 hour (寅–巳 punishment (ungrateful)) |
+| 2026-12-07 | Mon | 乙卯 | 己亥→庚子 @09:52 | 丙午 | 十月廿九 | 平 | (己酉)鸡 | 大雪 Major Snow 09:52 | 偏财 Indirect Wealth | 偏财 Indirect Wealth | 六合 year (卯–戌 combine (Fire)); 六害 month (卯–辰 harm); 天干冲 day (乙–辛 clash); 半合 day (卯未 half Wood frame) |
+| 2026-12-08 | Tue | 丙辰 | 庚子 | 丙午 | 十月三十 | 定 | (庚戌)狗 |  | 正官 Direct Officer | 正印 Direct Resource | 六冲 year (辰–戌 clash); 自刑 month (辰–辰 self-punishment); 天干合 day (丙–辛 combine (Water)) |
+| 2026-12-09 | Wed | 丁巳 | 庚子 | 丙午 | 冬月初一 | 执 | (辛亥)猪 |  | 七杀 Seven Killings | 正官 Direct Officer | 天干冲 hour (丁–癸 clash) |
+| 2026-12-10 | Thu | 戊午 | 庚子 | 丙午 | 冬月初二 | 破 | (壬子)鼠 |  | 正印 Direct Resource | 七杀 Seven Killings | 六合 day (午–未 combine (Fire/Earth)); 天干合 hour (戊–癸 combine (Fire)); 半合 year (午戌 half Fire frame); 三会 hour+day (Completes 巳午未 Fire frame) |
+| 2026-12-11 | Fri | 己未 | 庚子 | 丙午 | 冬月初三 | 危 | (癸丑)牛 |  | 偏印 Indirect Resource | 偏印 Indirect Resource | 天干合 year (己–甲 combine (Earth)); 六破 year (未–戌 destruction); 刑 year (未–戌 punishment (bullying)) |
+| 2026-12-12 | Sat | 庚申 | 庚子 | 丙午 | 冬月初四 | 成 | (甲寅)虎 |  | 劫财 Rob Wealth | 劫财 Rob Wealth | 天干冲 year (庚–甲 clash); 六合 hour (申–巳 combine (Water)); 六破 hour (申–巳 destruction); 刑 hour (申–巳 punishment (ungrateful)) |
+| 2026-12-13 | Sun | 辛酉 | 庚子 | 丙午 | 冬月初五 | 收 | (乙卯)兔 |  | 比肩 Friend | 比肩 Friend | 六害 year (酉–戌 harm); 六合 month (酉–辰 combine (Metal)); 半合 hour (酉巳 half Metal frame) |
+| 2026-12-14 | Mon | 壬戌 | 庚子 | 丙午 | 冬月初六 | 开 | (丙辰)龙 |  | 伤官 Hurting Officer | 正印 Direct Resource | 六冲 month (戌–辰 clash); 六破 day (戌–未 destruction); 刑 day (戌–未 punishment (bullying)) |
+| 2026-12-15 | Tue | 癸亥 | 庚子 | 丙午 | 冬月初七 | 闭 | (丁巳)蛇 |  | 食神 Eating God | 伤官 Hurting Officer | 天干合 month (癸–戊 combine (Fire)); 六冲 hour (亥–巳 clash) |
+| 2026-12-16 | Wed | 甲子 | 庚子 | 丙午 | 冬月初八 | 建 | (戊午)马 |  | 正财 Direct Wealth | 食神 Eating God | 六害 day (子–未 harm); 半合 month (子辰 half Water frame) |
+| 2026-12-17 | Thu | 乙丑 | 庚子 | 丙午 | 冬月初九 | 除 | (己未)羊 |  | 偏财 Indirect Wealth | 偏印 Indirect Resource | 刑 year (丑–戌 punishment (bullying)); 六破 month (丑–辰 destruction); 天干冲 day (乙–辛 clash); 六冲 day (丑–未 clash); 刑 day (丑–未 punishment (bullying)); 反吟/天克地冲 day (Stem and branch both clash your day pillar) |
+| 2026-12-18 | Fri | 丙寅 | 庚子 | 丙午 | 冬月初十 | 满 | (庚申)猴 |  | 正官 Direct Officer | 正财 Direct Wealth | 天干合 day (丙–辛 combine (Water)); 六害 hour (寅–巳 harm); 刑 hour (寅–巳 punishment (ungrateful)) |
+| 2026-12-19 | Sat | 丁卯 | 庚子 | 丙午 | 冬月十一 | 平 | (辛酉)鸡 |  | 七杀 Seven Killings | 偏财 Indirect Wealth | 六合 year (卯–戌 combine (Fire)); 六害 month (卯–辰 harm); 天干冲 hour (丁–癸 clash); 半合 day (卯未 half Wood frame) |
+| 2026-12-20 | Sun | 戊辰 | 庚子 | 丙午 | 冬月十二 | 定 | (壬戌)狗 |  | 正印 Direct Resource | 正印 Direct Resource | 六冲 year (辰–戌 clash); 自刑 month (辰–辰 self-punishment); 伏吟 month (Same pillar as your month pillar (戊辰)); 天干合 hour (戊–癸 combine (Fire)) |
+| 2026-12-21 | Mon | 己巳 | 庚子 | 丙午 | 冬月十三 | 执 | (癸亥)猪 |  | 偏印 Indirect Resource | 正官 Direct Officer | 天干合 year (己–甲 combine (Earth)) |
+| 2026-12-22 | Tue | 庚午 | 庚子 | 丙午 | 冬月十四 | 破 | (甲子)鼠 | 冬至 Winter Solstice 03:50 | 劫财 Rob Wealth | 七杀 Seven Killings | 天干冲 year (庚–甲 clash); 六合 day (午–未 combine (Fire/Earth)); 半合 year (午戌 half Fire frame); 三会 hour+day (Completes 巳午未 Fire frame) |
+| 2026-12-23 | Wed | 辛未 | 庚子 | 丙午 | 冬月十五 | 危 | (乙丑)牛 |  | 比肩 Friend | 偏印 Indirect Resource | 六破 year (未–戌 destruction); 刑 year (未–戌 punishment (bullying)); 伏吟 day (Same pillar as your day pillar (辛未)) |
+| 2026-12-24 | Thu | 壬申 | 庚子 | 丙午 | 冬月十六 | 成 | (丙寅)虎 |  | 伤官 Hurting Officer | 劫财 Rob Wealth | 六合 hour (申–巳 combine (Water)); 六破 hour (申–巳 destruction); 刑 hour (申–巳 punishment (ungrateful)) |
+| 2026-12-25 | Fri | 癸酉 | 庚子 | 丙午 | 冬月十七 | 收 | (丁卯)兔 |  | 食神 Eating God | 比肩 Friend | 六害 year (酉–戌 harm); 天干合 month (癸–戊 combine (Fire)); 六合 month (酉–辰 combine (Metal)); 半合 hour (酉巳 half Metal frame) |
+| 2026-12-26 | Sat | 甲戌 | 庚子 | 丙午 | 冬月十八 | 开 | (戊辰)龙 |  | 正财 Direct Wealth | 正印 Direct Resource | 伏吟 year (Same pillar as your year pillar (甲戌)); 六冲 month (戌–辰 clash); 六破 day (戌–未 destruction); 刑 day (戌–未 punishment (bullying)) |
+| 2026-12-27 | Sun | 乙亥 | 庚子 | 丙午 | 冬月十九 | 闭 | (己巳)蛇 |  | 偏财 Indirect Wealth | 伤官 Hurting Officer | 天干冲 day (乙–辛 clash); 六冲 hour (亥–巳 clash) |
+| 2026-12-28 | Mon | 丙子 | 庚子 | 丙午 | 冬月二十 | 建 | (庚午)马 |  | 正官 Direct Officer | 食神 Eating God | 天干合 day (丙–辛 combine (Water)); 六害 day (子–未 harm); 半合 month (子辰 half Water frame) |
+| 2026-12-29 | Tue | 丁丑 | 庚子 | 丙午 | 冬月廿一 | 除 | (辛未)羊 |  | 七杀 Seven Killings | 偏印 Indirect Resource | 刑 year (丑–戌 punishment (bullying)); 六破 month (丑–辰 destruction); 六冲 day (丑–未 clash); 刑 day (丑–未 punishment (bullying)); 天干冲 hour (丁–癸 clash) |
+| 2026-12-30 | Wed | 戊寅 | 庚子 | 丙午 | 冬月廿二 | 满 | (壬申)猴 |  | 正印 Direct Resource | 正财 Direct Wealth | 天干合 hour (戊–癸 combine (Fire)); 六害 hour (寅–巳 harm); 刑 hour (寅–巳 punishment (ungrateful)) |
+| 2026-12-31 | Thu | 己卯 | 庚子 | 丙午 | 冬月廿三 | 平 | (癸酉)鸡 |  | 偏印 Indirect Resource | 偏财 Indirect Wealth | 天干合 year (己–甲 combine (Earth)); 六合 year (卯–戌 combine (Fire)); 六害 month (卯–辰 harm); 半合 day (卯未 half Wood frame) |
+
+
+==================== CSV, Po ====================
+
+Date,Wkday,Day,Month,Year,Lunar,Officer,Clash,Solar term (local time),Day stem god,Day branch god,Interactions with chart
+2026-12-01,Tue,己酉,己亥,丙午,十月廿三,开,(癸卯)兔,,偏印 Indirect Resource,比肩 Friend,天干合 year (己–甲 combine (Earth)); 六害 year (酉–戌 harm); 六合 month (酉–辰 combine (Metal)); 半合 hour (酉巳 half Metal frame)
+2026-12-02,Wed,庚戌,己亥,丙午,十月廿四,闭,(甲辰)龙,,劫财 Rob Wealth,正印 Direct Resource,天干冲 year (庚–甲 clash); 六冲 month (戌–辰 clash); 六破 day (戌–未 destruction); 刑 day (戌–未 punishment (bullying))
+2026-12-03,Thu,辛亥,己亥,丙午,十月廿五,建,(乙巳)蛇,,比肩 Friend,伤官 Hurting Officer,六冲 hour (亥–巳 clash)
+2026-12-04,Fri,壬子,己亥,丙午,十月廿六,除,(丙午)马,,伤官 Hurting Officer,食神 Eating God,六害 day (子–未 harm); 半合 month (子辰 half Water frame)
+2026-12-05,Sat,癸丑,己亥,丙午,十月廿七,满,(丁未)羊,,食神 Eating God,偏印 Indirect Resource,刑 year (丑–戌 punishment (bullying)); 天干合 month (癸–戊 combine (Fire)); 六破 month (丑–辰 destruction); 六冲 day (丑–未 clash); 刑 day (丑–未 punishment (bullying))
+2026-12-06,Sun,甲寅,己亥,丙午,十月廿八,平,(戊申)猴,,正财 Direct Wealth,正财 Direct Wealth,六害 hour (寅–巳 harm); 刑 hour (寅–巳 punishment (ungrateful))
+2026-12-07,Mon,乙卯,己亥→庚子 @09:52,丙午,十月廿九,平,(己酉)鸡,大雪 Major Snow 09:52,偏财 Indirect Wealth,偏财 Indirect Wealth,六合 year (卯–戌 combine (Fire)); 六害 month (卯–辰 harm); 天干冲 day (乙–辛 clash); 半合 day (卯未 half Wood frame)
+2026-12-08,Tue,丙辰,庚子,丙午,十月三十,定,(庚戌)狗,,正官 Direct Officer,正印 Direct Resource,六冲 year (辰–戌 clash); 自刑 month (辰–辰 self-punishment); 天干合 day (丙–辛 combine (Water))
+2026-12-09,Wed,丁巳,庚子,丙午,冬月初一,执,(辛亥)猪,,七杀 Seven Killings,正官 Direct Officer,天干冲 hour (丁–癸 clash)
+2026-12-10,Thu,戊午,庚子,丙午,冬月初二,破,(壬子)鼠,,正印 Direct Resource,七杀 Seven Killings,六合 day (午–未 combine (Fire/Earth)); 天干合 hour (戊–癸 combine (Fire)); 半合 year (午戌 half Fire frame); 三会 hour+day (Completes 巳午未 Fire frame)
+2026-12-11,Fri,己未,庚子,丙午,冬月初三,危,(癸丑)牛,,偏印 Indirect Resource,偏印 Indirect Resource,天干合 year (己–甲 combine (Earth)); 六破 year (未–戌 destruction); 刑 year (未–戌 punishment (bullying))
+2026-12-12,Sat,庚申,庚子,丙午,冬月初四,成,(甲寅)虎,,劫财 Rob Wealth,劫财 Rob Wealth,天干冲 year (庚–甲 clash); 六合 hour (申–巳 combine (Water)); 六破 hour (申–巳 destruction); 刑 hour (申–巳 punishment (ungrateful))
+2026-12-13,Sun,辛酉,庚子,丙午,冬月初五,收,(乙卯)兔,,比肩 Friend,比肩 Friend,六害 year (酉–戌 harm); 六合 month (酉–辰 combine (Metal)); 半合 hour (酉巳 half Metal frame)
+2026-12-14,Mon,壬戌,庚子,丙午,冬月初六,开,(丙辰)龙,,伤官 Hurting Officer,正印 Direct Resource,六冲 month (戌–辰 clash); 六破 day (戌–未 destruction); 刑 day (戌–未 punishment (bullying))
+2026-12-15,Tue,癸亥,庚子,丙午,冬月初七,闭,(丁巳)蛇,,食神 Eating God,伤官 Hurting Officer,天干合 month (癸–戊 combine (Fire)); 六冲 hour (亥–巳 clash)
+2026-12-16,Wed,甲子,庚子,丙午,冬月初八,建,(戊午)马,,正财 Direct Wealth,食神 Eating God,六害 day (子–未 harm); 半合 month (子辰 half Water frame)
+2026-12-17,Thu,乙丑,庚子,丙午,冬月初九,除,(己未)羊,,偏财 Indirect Wealth,偏印 Indirect Resource,刑 year (丑–戌 punishment (bullying)); 六破 month (丑–辰 destruction); 天干冲 day (乙–辛 clash); 六冲 day (丑–未 clash); 刑 day (丑–未 punishment (bullying)); 反吟/天克地冲 day (Stem and branch both clash your day pillar)
+2026-12-18,Fri,丙寅,庚子,丙午,冬月初十,满,(庚申)猴,,正官 Direct Officer,正财 Direct Wealth,天干合 day (丙–辛 combine (Water)); 六害 hour (寅–巳 harm); 刑 hour (寅–巳 punishment (ungrateful))
+2026-12-19,Sat,丁卯,庚子,丙午,冬月十一,平,(辛酉)鸡,,七杀 Seven Killings,偏财 Indirect Wealth,六合 year (卯–戌 combine (Fire)); 六害 month (卯–辰 harm); 天干冲 hour (丁–癸 clash); 半合 day (卯未 half Wood frame)
+2026-12-20,Sun,戊辰,庚子,丙午,冬月十二,定,(壬戌)狗,,正印 Direct Resource,正印 Direct Resource,六冲 year (辰–戌 clash); 自刑 month (辰–辰 self-punishment); 伏吟 month (Same pillar as your month pillar (戊辰)); 天干合 hour (戊–癸 combine (Fire))
+2026-12-21,Mon,己巳,庚子,丙午,冬月十三,执,(癸亥)猪,,偏印 Indirect Resource,正官 Direct Officer,天干合 year (己–甲 combine (Earth))
+2026-12-22,Tue,庚午,庚子,丙午,冬月十四,破,(甲子)鼠,冬至 Winter Solstice 03:50,劫财 Rob Wealth,七杀 Seven Killings,天干冲 year (庚–甲 clash); 六合 day (午–未 combine (Fire/Earth)); 半合 year (午戌 half Fire frame); 三会 hour+day (Completes 巳午未 Fire frame)
+2026-12-23,Wed,辛未,庚子,丙午,冬月十五,危,(乙丑)牛,,比肩 Friend,偏印 Indirect Resource,六破 year (未–戌 destruction); 刑 year (未–戌 punishment (bullying)); 伏吟 day (Same pillar as your day pillar (辛未))
+2026-12-24,Thu,壬申,庚子,丙午,冬月十六,成,(丙寅)虎,,伤官 Hurting Officer,劫财 Rob Wealth,六合 hour (申–巳 combine (Water)); 六破 hour (申–巳 destruction); 刑 hour (申–巳 punishment (ungrateful))
+2026-12-25,Fri,癸酉,庚子,丙午,冬月十七,收,(丁卯)兔,,食神 Eating God,比肩 Friend,六害 year (酉–戌 harm); 天干合 month (癸–戊 combine (Fire)); 六合 month (酉–辰 combine (Metal)); 半合 hour (酉巳 half Metal frame)
+2026-12-26,Sat,甲戌,庚子,丙午,冬月十八,开,(戊辰)龙,,正财 Direct Wealth,正印 Direct Resource,伏吟 year (Same pillar as your year pillar (甲戌)); 六冲 month (戌–辰 clash); 六破 day (戌–未 destruction); 刑 day (戌–未 punishment (bullying))
+2026-12-27,Sun,乙亥,庚子,丙午,冬月十九,闭,(己巳)蛇,,偏财 Indirect Wealth,伤官 Hurting Officer,天干冲 day (乙–辛 clash); 六冲 hour (亥–巳 clash)
+2026-12-28,Mon,丙子,庚子,丙午,冬月二十,建,(庚午)马,,正官 Direct Officer,食神 Eating God,天干合 day (丙–辛 combine (Water)); 六害 day (子–未 harm); 半合 month (子辰 half Water frame)
+2026-12-29,Tue,丁丑,庚子,丙午,冬月廿一,除,(辛未)羊,,七杀 Seven Killings,偏印 Indirect Resource,刑 year (丑–戌 punishment (bullying)); 六破 month (丑–辰 destruction); 六冲 day (丑–未 clash); 刑 day (丑–未 punishment (bullying)); 天干冲 hour (丁–癸 clash)
+2026-12-30,Wed,戊寅,庚子,丙午,冬月廿二,满,(壬申)猴,,正印 Direct Resource,正财 Direct Wealth,天干合 hour (戊–癸 combine (Fire)); 六害 hour (寅–巳 harm); 刑 hour (寅–巳 punishment (ungrateful))
+2026-12-31,Thu,己卯,庚子,丙午,冬月廿三,平,(癸酉)鸡,,偏印 Indirect Resource,偏财 Indirect Wealth,天干合 year (己–甲 combine (Earth)); 六合 year (卯–戌 combine (Fire)); 六害 month (卯–辰 harm); 半合 day (卯未 half Wood frame)
+
+
+==================== Days ====================
+
+[
+  {
+    "clash": "(癸卯)兔",
+    "date": "2026-12-01",
+    "day": {
+      "branch": "酉",
+      "stem": "己"
+    },
+    "lunar": {
+      "day": "廿三",
+      "leap": false,
+      "month": "十"
+    },
+    "month": {
+      "branch": "亥",
+      "stem": "己"
+    },
+    "naYin": "大驿土",
+    "officer": "开",
+    "terms": [],
+    "weekday": "Tue",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(甲辰)龙",
+    "date": "2026-12-02",
+    "day": {
+      "branch": "戌",
+      "stem": "庚"
+    },
+    "lunar": {
+      "day": "廿四",
+      "leap": false,
+      "month": "十"
+    },
+    "month": {
+      "branch": "亥",
+      "stem": "己"
+    },
+    "naYin": "钗钏金",
+    "officer": "闭",
+    "terms": [],
+    "weekday": "Wed",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(乙巳)蛇",
+    "date": "2026-12-03",
+    "day": {
+      "branch": "亥",
+      "stem": "辛"
+    },
+    "lunar": {
+      "day": "廿五",
+      "leap": false,
+      "month": "十"
+    },
+    "month": {
+      "branch": "亥",
+      "stem": "己"
+    },
+    "naYin": "钗钏金",
+    "officer": "建",
+    "terms": [],
+    "weekday": "Thu",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(丙午)马",
+    "date": "2026-12-04",
+    "day": {
+      "branch": "子",
+      "stem": "壬"
+    },
+    "lunar": {
+      "day": "廿六",
+      "leap": false,
+      "month": "十"
+    },
+    "month": {
+      "branch": "亥",
+      "stem": "己"
+    },
+    "naYin": "桑柘木",
+    "officer": "除",
+    "terms": [],
+    "weekday": "Fri",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(丁未)羊",
+    "date": "2026-12-05",
+    "day": {
+      "branch": "丑",
+      "stem": "癸"
+    },
+    "lunar": {
+      "day": "廿七",
+      "leap": false,
+      "month": "十"
+    },
+    "month": {
+      "branch": "亥",
+      "stem": "己"
+    },
+    "naYin": "桑柘木",
+    "officer": "满",
+    "terms": [],
+    "weekday": "Sat",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(戊申)猴",
+    "date": "2026-12-06",
+    "day": {
+      "branch": "寅",
+      "stem": "甲"
+    },
+    "lunar": {
+      "day": "廿八",
+      "leap": false,
+      "month": "十"
+    },
+    "month": {
+      "branch": "亥",
+      "stem": "己"
+    },
+    "naYin": "大溪水",
+    "officer": "平",
+    "terms": [],
+    "weekday": "Sun",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(己酉)鸡",
+    "date": "2026-12-07",
+    "day": {
+      "branch": "卯",
+      "stem": "乙"
+    },
+    "lunar": {
+      "day": "廿九",
+      "leap": false,
+      "month": "十"
+    },
+    "month": {
+      "branch": "亥",
+      "stem": "己"
+    },
+    "monthChange": {
+      "at": "09:52",
+      "month": {
+        "branch": "子",
+        "stem": "庚"
+      },
+      "year": {
+        "branch": "午",
+        "stem": "丙"
+      }
+    },
+    "naYin": "大溪水",
+    "officer": "平",
+    "terms": [
+      {
+        "en": "Major Snow",
+        "kind": "jie",
+        "time": "09:52",
+        "zh": "大雪"
+      }
+    ],
+    "weekday": "Mon",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(庚戌)狗",
+    "date": "2026-12-08",
+    "day": {
+      "branch": "辰",
+      "stem": "丙"
+    },
+    "lunar": {
+      "day": "三十",
+      "leap": false,
+      "month": "十"
+    },
+    "month": {
+      "branch": "子",
+      "stem": "庚"
+    },
+    "naYin": "沙中土",
+    "officer": "定",
+    "terms": [],
+    "weekday": "Tue",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(辛亥)猪",
+    "date": "2026-12-09",
+    "day": {
+      "branch": "巳",
+      "stem": "丁"
+    },
+    "lunar": {
+      "day": "初一",
+      "leap": false,
+      "month": "冬"
+    },
+    "month": {
+      "branch": "子",
+      "stem": "庚"
+    },
+    "naYin": "沙中土",
+    "officer": "执",
+    "terms": [],
+    "weekday": "Wed",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(壬子)鼠",
+    "date": "2026-12-10",
+    "day": {
+      "branch": "午",
+      "stem": "戊"
+    },
+    "lunar": {
+      "day": "初二",
+      "leap": false,
+      "month": "冬"
+    },
+    "month": {
+      "branch": "子",
+      "stem": "庚"
+    },
+    "naYin": "天上火",
+    "officer": "破",
+    "terms": [],
+    "weekday": "Thu",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(癸丑)牛",
+    "date": "2026-12-11",
+    "day": {
+      "branch": "未",
+      "stem": "己"
+    },
+    "lunar": {
+      "day": "初三",
+      "leap": false,
+      "month": "冬"
+    },
+    "month": {
+      "branch": "子",
+      "stem": "庚"
+    },
+    "naYin": "天上火",
+    "officer": "危",
+    "terms": [],
+    "weekday": "Fri",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(甲寅)虎",
+    "date": "2026-12-12",
+    "day": {
+      "branch": "申",
+      "stem": "庚"
+    },
+    "lunar": {
+      "day": "初四",
+      "leap": false,
+      "month": "冬"
+    },
+    "month": {
+      "branch": "子",
+      "stem": "庚"
+    },
+    "naYin": "石榴木",
+    "officer": "成",
+    "terms": [],
+    "weekday": "Sat",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(乙卯)兔",
+    "date": "2026-12-13",
+    "day": {
+      "branch": "酉",
+      "stem": "辛"
+    },
+    "lunar": {
+      "day": "初五",
+      "leap": false,
+      "month": "冬"
+    },
+    "month": {
+      "branch": "子",
+      "stem": "庚"
+    },
+    "naYin": "石榴木",
+    "officer": "收",
+    "terms": [],
+    "weekday": "Sun",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(丙辰)龙",
+    "date": "2026-12-14",
+    "day": {
+      "branch": "戌",
+      "stem": "壬"
+    },
+    "lunar": {
+      "day": "初六",
+      "leap": false,
+      "month": "冬"
+    },
+    "month": {
+      "branch": "子",
+      "stem": "庚"
+    },
+    "naYin": "大海水",
+    "officer": "开",
+    "terms": [],
+    "weekday": "Mon",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(丁巳)蛇",
+    "date": "2026-12-15",
+    "day": {
+      "branch": "亥",
+      "stem": "癸"
+    },
+    "lunar": {
+      "day": "初七",
+      "leap": false,
+      "month": "冬"
+    },
+    "month": {
+      "branch": "子",
+      "stem": "庚"
+    },
+    "naYin": "大海水",
+    "officer": "闭",
+    "terms": [],
+    "weekday": "Tue",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(戊午)马",
+    "date": "2026-12-16",
+    "day": {
+      "branch": "子",
+      "stem": "甲"
+    },
+    "lunar": {
+      "day": "初八",
+      "leap": false,
+      "month": "冬"
+    },
+    "month": {
+      "branch": "子",
+      "stem": "庚"
+    },
+    "naYin": "海中金",
+    "officer": "建",
+    "terms": [],
+    "weekday": "Wed",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(己未)羊",
+    "date": "2026-12-17",
+    "day": {
+      "branch": "丑",
+      "stem": "乙"
+    },
+    "lunar": {
+      "day": "初九",
+      "leap": false,
+      "month": "冬"
+    },
+    "month": {
+      "branch": "子",
+      "stem": "庚"
+    },
+    "naYin": "海中金",
+    "officer": "除",
+    "terms": [],
+    "weekday": "Thu",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(庚申)猴",
+    "date": "2026-12-18",
+    "day": {
+      "branch": "寅",
+      "stem": "丙"
+    },
+    "lunar": {
+      "day": "初十",
+      "leap": false,
+      "month": "冬"
+    },
+    "month": {
+      "branch": "子",
+      "stem": "庚"
+    },
+    "naYin": "炉中火",
+    "officer": "满",
+    "terms": [],
+    "weekday": "Fri",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(辛酉)鸡",
+    "date": "2026-12-19",
+    "day": {
+      "branch": "卯",
+      "stem": "丁"
+    },
+    "lunar": {
+      "day": "十一",
+      "leap": false,
+      "month": "冬"
+    },
+    "month": {
+      "branch": "子",
+      "stem": "庚"
+    },
+    "naYin": "炉中火",
+    "officer": "平",
+    "terms": [],
+    "weekday": "Sat",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(壬戌)狗",
+    "date": "2026-12-20",
+    "day": {
+      "branch": "辰",
+      "stem": "戊"
+    },
+    "lunar": {
+      "day": "十二",
+      "leap": false,
+      "month": "冬"
+    },
+    "month": {
+      "branch": "子",
+      "stem": "庚"
+    },
+    "naYin": "大林木",
+    "officer": "定",
+    "terms": [],
+    "weekday": "Sun",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(癸亥)猪",
+    "date": "2026-12-21",
+    "day": {
+      "branch": "巳",
+      "stem": "己"
+    },
+    "lunar": {
+      "day": "十三",
+      "leap": false,
+      "month": "冬"
+    },
+    "month": {
+      "branch": "子",
+      "stem": "庚"
+    },
+    "naYin": "大林木",
+    "officer": "执",
+    "terms": [],
+    "weekday": "Mon",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(甲子)鼠",
+    "date": "2026-12-22",
+    "day": {
+      "branch": "午",
+      "stem": "庚"
+    },
+    "lunar": {
+      "day": "十四",
+      "leap": false,
+      "month": "冬"
+    },
+    "month": {
+      "branch": "子",
+      "stem": "庚"
+    },
+    "naYin": "路旁土",
+    "officer": "破",
+    "terms": [
+      {
+        "en": "Winter Solstice",
+        "kind": "qi",
+        "time": "03:50",
+        "zh": "冬至"
+      }
+    ],
+    "weekday": "Tue",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(乙丑)牛",
+    "date": "2026-12-23",
+    "day": {
+      "branch": "未",
+      "stem": "辛"
+    },
+    "lunar": {
+      "day": "十五",
+      "leap": false,
+      "month": "冬"
+    },
+    "month": {
+      "branch": "子",
+      "stem": "庚"
+    },
+    "naYin": "路旁土",
+    "officer": "危",
+    "terms": [],
+    "weekday": "Wed",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(丙寅)虎",
+    "date": "2026-12-24",
+    "day": {
+      "branch": "申",
+      "stem": "壬"
+    },
+    "lunar": {
+      "day": "十六",
+      "leap": false,
+      "month": "冬"
+    },
+    "month": {
+      "branch": "子",
+      "stem": "庚"
+    },
+    "naYin": "剑锋金",
+    "officer": "成",
+    "terms": [],
+    "weekday": "Thu",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(丁卯)兔",
+    "date": "2026-12-25",
+    "day": {
+      "branch": "酉",
+      "stem": "癸"
+    },
+    "lunar": {
+      "day": "十七",
+      "leap": false,
+      "month": "冬"
+    },
+    "month": {
+      "branch": "子",
+      "stem": "庚"
+    },
+    "naYin": "剑锋金",
+    "officer": "收",
+    "terms": [],
+    "weekday": "Fri",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(戊辰)龙",
+    "date": "2026-12-26",
+    "day": {
+      "branch": "戌",
+      "stem": "甲"
+    },
+    "lunar": {
+      "day": "十八",
+      "leap": false,
+      "month": "冬"
+    },
+    "month": {
+      "branch": "子",
+      "stem": "庚"
+    },
+    "naYin": "山头火",
+    "officer": "开",
+    "terms": [],
+    "weekday": "Sat",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(己巳)蛇",
+    "date": "2026-12-27",
+    "day": {
+      "branch": "亥",
+      "stem": "乙"
+    },
+    "lunar": {
+      "day": "十九",
+      "leap": false,
+      "month": "冬"
+    },
+    "month": {
+      "branch": "子",
+      "stem": "庚"
+    },
+    "naYin": "山头火",
+    "officer": "闭",
+    "terms": [],
+    "weekday": "Sun",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(庚午)马",
+    "date": "2026-12-28",
+    "day": {
+      "branch": "子",
+      "stem": "丙"
+    },
+    "lunar": {
+      "day": "二十",
+      "leap": false,
+      "month": "冬"
+    },
+    "month": {
+      "branch": "子",
+      "stem": "庚"
+    },
+    "naYin": "涧下水",
+    "officer": "建",
+    "terms": [],
+    "weekday": "Mon",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(辛未)羊",
+    "date": "2026-12-29",
+    "day": {
+      "branch": "丑",
+      "stem": "丁"
+    },
+    "lunar": {
+      "day": "廿一",
+      "leap": false,
+      "month": "冬"
+    },
+    "month": {
+      "branch": "子",
+      "stem": "庚"
+    },
+    "naYin": "涧下水",
+    "officer": "除",
+    "terms": [],
+    "weekday": "Tue",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(壬申)猴",
+    "date": "2026-12-30",
+    "day": {
+      "branch": "寅",
+      "stem": "戊"
+    },
+    "lunar": {
+      "day": "廿二",
+      "leap": false,
+      "month": "冬"
+    },
+    "month": {
+      "branch": "子",
+      "stem": "庚"
+    },
+    "naYin": "城头土",
+    "officer": "满",
+    "terms": [],
+    "weekday": "Wed",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  },
+  {
+    "clash": "(癸酉)鸡",
+    "date": "2026-12-31",
+    "day": {
+      "branch": "卯",
+      "stem": "己"
+    },
+    "lunar": {
+      "day": "廿三",
+      "leap": false,
+      "month": "冬"
+    },
+    "month": {
+      "branch": "子",
+      "stem": "庚"
+    },
+    "naYin": "城头土",
+    "officer": "平",
+    "terms": [],
+    "weekday": "Thu",
+    "year": {
+      "branch": "午",
+      "stem": "丙"
+    }
+  }
+]

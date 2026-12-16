@@ -1,0 +1,506 @@
+
+==================== en ====================
+
+<div class="cal-groups">
+<span class="small muted">Calendar of:</span>
+<button class="person-chip" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif">East Asian<!-- --> <span class="small">中 · 한 · 日</span>
+</button>
+<button class="person-chip active" style="--accent:#7b1e2e;--gold:#c25e0a;--accent3:#c25e0a;--bg:#fbf2e4;--card:#fffaf1;--border:#e5cdab;--heading:#7b1e2e;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif Devanagari&#x27;, &#x27;Kohinoor Devanagari&#x27;, &#x27;Nirmala UI&#x27;, &#x27;Mangal&#x27;, serif">Indian and Thai<!-- --> <span class="small">भा · ไทย</span>
+</button>
+<button class="person-chip" style="--accent:#1f2f5c;--gold:#3a73ad;--accent3:#3a73ad;--bg:#f5efe0;--card:#fdf9ef;--border:#d6caab;--heading:#1f2f5c;--heading-font:Garamond, &#x27;EB Garamond&#x27;, Baskerville, &#x27;Baskerville Old Face&#x27;, &#x27;Hoefler Text&#x27;, Georgia, serif">Western<!-- --> <span class="small">☉ · 1–9</span>
+</button>
+</div>
+<div class="cal-arts">
+<button class="person-chip active" style="--accent:#7b1e2e;--gold:#c25e0a;--accent3:#c25e0a;--bg:#fbf2e4;--card:#fffaf1;--border:#e5cdab;--heading:#7b1e2e;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif Devanagari&#x27;, &#x27;Kohinoor Devanagari&#x27;, &#x27;Nirmala UI&#x27;, &#x27;Mangal&#x27;, serif">Hindu<!-- --> <span class="small">पञ्चाङ्ग</span>
+</button>
+<button class="person-chip" style="--accent:#1e5b3a;--gold:#a07a17;--accent3:#a07a17;--bg:#f3f0e2;--card:#fcfbf3;--border:#d4cdab;--heading:#184a2f;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif Thai&#x27;, &#x27;Sukhumvit Set&#x27;, &#x27;Leelawadee UI&#x27;, &#x27;Thonburi&#x27;, &#x27;Tahoma&#x27;, serif">Thai<!-- --> <span class="small">ปฏิทินไทย</span>
+</button>
+</div>
+<div class="art-theme cal-theme" style="--accent:#7b1e2e;--gold:#c25e0a;--accent3:#c25e0a;--bg:#fbf2e4;--card:#fffaf1;--border:#e5cdab;--heading:#7b1e2e;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif Devanagari&#x27;, &#x27;Kohinoor Devanagari&#x27;, &#x27;Nirmala UI&#x27;, &#x27;Mangal&#x27;, serif" data-art="vedic">
+<div class="calendar vd-cal">
+<h2>Hindu calendar पञ्चाङ्ग · Panchang</h2>
+<div class="controls">
+<label>Year<!-- --> <input size="6" type="text" inputMode="numeric" value="2026"/>
+</label>
+<label>Month<select>
+<option value="1">January</option>
+<option value="2">February</option>
+<option value="3">March</option>
+<option value="4">April</option>
+<option value="5">May</option>
+<option value="6">June</option>
+<option value="7">July</option>
+<option value="8">August</option>
+<option value="9">September</option>
+<option value="10">October</option>
+<option value="11">November</option>
+<option value="12" selected="">December</option>
+</select>
+</label>
+<label>Place<select>
+<option value="person" selected="">Bangkok (Po’s birth place)</option>
+<option value="bangkok">Bangkok</option>
+</select>
+</label>
+</div>
+<p class="small muted">Times are for Bangkok (Asia/Bangkok). Each Hindu day runs from sunrise to sunrise, so each square shows the tithi (lunar day) and nakshatra (Moon’s mansion) at sunrise. Lunar months (amanta, new moon to new moon): Kartika, Margashirsha.</p>
+<div class="vd-legend">
+<span>
+<i class="vd-key today">
+</i> <!-- -->today</span>
+<span>
+<i class="vd-key gen-good">
+</i> <!-- -->generally good for new starts</span>
+<span>
+<i class="vd-key gen-bad">
+</i> <!-- -->avoid new starts (empty tithi, new moon, Bhadra or harsh yoga)</span>
+<span>
+<i class="vd-key good">
+</i> <!-- -->good for Po (Tara Bala and Chandra Bala both strong)</span>
+<span>
+<i class="vd-key bad">
+</i> <!-- -->difficult for Po (bad star or Moon 8th)</span>
+<span>
+<b class="vd-mark holy">Ekadashi</b> <!-- -->fasting day and other holy days</span>
+</div>
+<div class="grid">
+<div class="wd">Sun</div>
+<div class="wd">Mon</div>
+<div class="wd">Tue</div>
+<div class="wd">Wed</div>
+<div class="wd">Thu</div>
+<div class="wd">Fri</div>
+<div class="wd">Sat</div>
+<div>
+</div>
+<div>
+</div>
+<button class="day   feel-bad ">
+<span class="date">1</span>
+<span class="vd-tithi">Kri 8 Ashtami</span>
+<span class="vd-nak">Magha</span>
+</button>
+<button class="day   feel-neutral v-challenging">
+<span class="date">2</span>
+<span class="vd-tithi">Kri 9 Navami</span>
+<span class="vd-nak">Purva Phalguni</span>
+</button>
+<button class="day   feel-neutral v-favourable">
+<span class="date">3</span>
+<span class="vd-tithi">Kri 10 Dashami</span>
+<span class="vd-nak">Uttara Phalguni</span>
+</button>
+<button class="day   feel-neutral v-favourable">
+<span class="date">4</span>
+<span class="vd-tithi">Kri 11 Ekadash</span>
+<span class="vd-nak">Hasta</span>
+<span class="vd-mark holy">Ekadashi</span>
+</button>
+<button class="day   feel-good v-favourable">
+<span class="date">5</span>
+<span class="vd-tithi">Kri 12 Dwadash</span>
+<span class="vd-nak">Chitra</span>
+</button>
+<button class="day   feel-bad ">
+<span class="date">6</span>
+<span class="vd-tithi">Kri 13 Trayoda</span>
+<span class="vd-nak">Swati</span>
+<span class="vd-mark holy">Pradosha</span>
+</button>
+<button class="day   feel-good v-challenging">
+<span class="date">7</span>
+<span class="vd-tithi">Kri 14 Chaturd</span>
+<span class="vd-nak">Vishakha</span>
+</button>
+<button class="day   feel-bad ">
+<span class="date">8</span>
+<span class="vd-tithi">Kri 15 Amavasy</span>
+<span class="vd-nak">Anuradha</span>
+<span class="vd-mark holy">Amavasya</span>
+</button>
+<button class="day   feel-good ">
+<span class="date">9</span>
+<span class="vd-tithi">Kri 15 Amavasy</span>
+<span class="vd-nak">Jyeshtha</span>
+</button>
+<button class="day   feel-bad ">
+<span class="date">10</span>
+<span class="vd-tithi">Shu 1 Pratipa</span>
+<span class="vd-nak">Mula</span>
+<span class="vd-mark bad">Moon 8th</span>
+</button>
+<button class="day   feel-bad ">
+<span class="date">11</span>
+<span class="vd-tithi">Shu 2 Dwitiya</span>
+<span class="vd-nak">Purva Ashadha</span>
+<span class="vd-mark bad">Moon 8th</span>
+</button>
+<button class="day   feel-bad v-favourable">
+<span class="date">12</span>
+<span class="vd-tithi">Shu 3 Tritiya</span>
+<span class="vd-nak">Uttara Ashadha</span>
+<span class="vd-mark bad">Moon 8th</span>
+</button>
+<button class="day   feel-neutral v-challenging">
+<span class="date">13</span>
+<span class="vd-tithi">Shu 4 Chaturt</span>
+<span class="vd-nak">Uttara Ashadha</span>
+</button>
+<button class="day   feel-neutral ">
+<span class="date">14</span>
+<span class="vd-tithi">Shu 5 Pancham</span>
+<span class="vd-nak">Shravana</span>
+</button>
+<button class="day today  feel-good ">
+<span class="date">15</span>
+<span class="vd-tithi">Shu 6 Shashth</span>
+<span class="vd-nak">Dhanishtha</span>
+</button>
+<button class="day   feel-bad ">
+<span class="date">16</span>
+<span class="vd-tithi">Shu 7 Saptami</span>
+<span class="vd-nak">Shatabhisha</span>
+<span class="vd-mark holy">Sankranti</span>
+</button>
+<button class="day   feel-good ">
+<span class="date">17</span>
+<span class="vd-tithi">Shu 8 Ashtami</span>
+<span class="vd-nak">Purva Bhadrapada</span>
+</button>
+<button class="day   feel-bad v-challenging">
+<span class="date">18</span>
+<span class="vd-tithi">Shu 9 Navami</span>
+<span class="vd-nak">Uttara Bhadrapada</span>
+</button>
+<button class="day   feel-good v-favourable">
+<span class="date">19</span>
+<span class="vd-tithi">Shu 10 Dashami</span>
+<span class="vd-nak">Revati</span>
+</button>
+<button class="day   feel-bad ">
+<span class="date">20</span>
+<span class="vd-tithi">Shu 11 Ekadash</span>
+<span class="vd-nak">Ashwini</span>
+<span class="vd-mark holy">Ekadashi</span>
+</button>
+<button class="day   feel-neutral v-favourable">
+<span class="date">21</span>
+<span class="vd-tithi">Shu 12 Dwadash</span>
+<span class="vd-nak">Bharani</span>
+</button>
+<button class="day   feel-good v-favourable">
+<span class="date">22</span>
+<span class="vd-tithi">Shu 13 Trayoda</span>
+<span class="vd-nak">Krittika</span>
+</button>
+<button class="day   feel-neutral ">
+<span class="date">23</span>
+<span class="vd-tithi">Shu 14 Chaturd</span>
+<span class="vd-nak">Rohini</span>
+</button>
+<button class="day   feel-bad v-favourable">
+<span class="date">24</span>
+<span class="vd-tithi">Shu 15 Purnima</span>
+<span class="vd-nak">Ardra</span>
+<span class="vd-mark holy">Purnima</span>
+</button>
+<button class="day   feel-neutral v-favourable">
+<span class="date">25</span>
+<span class="vd-tithi">Kri 2 Dwitiya</span>
+<span class="vd-nak">Punarvasu</span>
+</button>
+<button class="day   feel-bad ">
+<span class="date">26</span>
+<span class="vd-tithi">Kri 3 Tritiya</span>
+<span class="vd-nak">Pushya</span>
+</button>
+<button class="day   feel-good v-challenging">
+<span class="date">27</span>
+<span class="vd-tithi">Kri 4 Chaturt</span>
+<span class="vd-nak">Ashlesha</span>
+</button>
+<button class="day   feel-bad v-favourable">
+<span class="date">28</span>
+<span class="vd-tithi">Kri 5 Pancham</span>
+<span class="vd-nak">Magha</span>
+</button>
+<button class="day   feel-neutral ">
+<span class="date">29</span>
+<span class="vd-tithi">Kri 6 Shashth</span>
+<span class="vd-nak">Purva Phalguni</span>
+</button>
+<button class="day   feel-neutral v-favourable">
+<span class="date">30</span>
+<span class="vd-tithi">Kri 7 Saptami</span>
+<span class="vd-nak">Uttara Phalguni</span>
+</button>
+<button class="day   feel-neutral ">
+<span class="date">31</span>
+<span class="vd-tithi">Kri 8 Ashtami</span>
+<span class="vd-nak">Hasta</span>
+</button>
+</div>
+<section>
+<h3>How to read this calendar</h3>
+<ul class="small">
+<li>Tithi: the lunar day, 12° of the Moon’s gain on the Sun. Shukla (Shu) is the waxing half, Krishna (Kri) the waning half.</li>
+<li>Rahu Kalam: an eighth of the daylight, by weekday, avoided for new ventures across South India.</li>
+<li>Tara Bala: the day’s nakshatra counted from your birth nakshatra; Chandra Bala: the day’s Moon sign counted from your Moon sign. Indian astrologers check both before choosing a day (muhurta).</li>
+<li>Ekadashi is marked by the sunrise (Smarta) rule. Positions use the Lahiri ayanamsa, so dates match most Indian panchangs; regional calendars can differ by a day for festivals.</li>
+</ul>
+</section>
+</div>
+</div>
+
+==================== th ====================
+
+<div class="cal-groups">
+<span class="small muted">Calendar of:</span>
+<button class="person-chip" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif">East Asian<!-- --> <span class="small">中 · 한 · 日</span>
+</button>
+<button class="person-chip active" style="--accent:#7b1e2e;--gold:#c25e0a;--accent3:#c25e0a;--bg:#fbf2e4;--card:#fffaf1;--border:#e5cdab;--heading:#7b1e2e;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif Devanagari&#x27;, &#x27;Kohinoor Devanagari&#x27;, &#x27;Nirmala UI&#x27;, &#x27;Mangal&#x27;, serif">Indian and Thai<!-- --> <span class="small">भा · ไทย</span>
+</button>
+<button class="person-chip" style="--accent:#1f2f5c;--gold:#3a73ad;--accent3:#3a73ad;--bg:#f5efe0;--card:#fdf9ef;--border:#d6caab;--heading:#1f2f5c;--heading-font:Garamond, &#x27;EB Garamond&#x27;, Baskerville, &#x27;Baskerville Old Face&#x27;, &#x27;Hoefler Text&#x27;, Georgia, serif">Western<!-- --> <span class="small">☉ · 1–9</span>
+</button>
+</div>
+<div class="cal-arts">
+<button class="person-chip active" style="--accent:#7b1e2e;--gold:#c25e0a;--accent3:#c25e0a;--bg:#fbf2e4;--card:#fffaf1;--border:#e5cdab;--heading:#7b1e2e;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif Devanagari&#x27;, &#x27;Kohinoor Devanagari&#x27;, &#x27;Nirmala UI&#x27;, &#x27;Mangal&#x27;, serif">Hindu<!-- --> <span class="small">पञ्चाङ्ग</span>
+</button>
+<button class="person-chip" style="--accent:#1e5b3a;--gold:#a07a17;--accent3:#a07a17;--bg:#f3f0e2;--card:#fcfbf3;--border:#d4cdab;--heading:#184a2f;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif Thai&#x27;, &#x27;Sukhumvit Set&#x27;, &#x27;Leelawadee UI&#x27;, &#x27;Thonburi&#x27;, &#x27;Tahoma&#x27;, serif">Thai<!-- --> <span class="small">ปฏิทินไทย</span>
+</button>
+</div>
+<div class="art-theme cal-theme" style="--accent:#7b1e2e;--gold:#c25e0a;--accent3:#c25e0a;--bg:#fbf2e4;--card:#fffaf1;--border:#e5cdab;--heading:#7b1e2e;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif Devanagari&#x27;, &#x27;Kohinoor Devanagari&#x27;, &#x27;Nirmala UI&#x27;, &#x27;Mangal&#x27;, serif" data-art="vedic">
+<div class="calendar vd-cal">
+<h2>ปฏิทินฮินดู पञ्चाङ्ग · ปัญจางค์</h2>
+<div class="controls">
+<label>ปี (ค.ศ.)<!-- --> <input size="6" type="text" inputMode="numeric" value="2026"/>
+</label>
+<label>เดือน<select>
+<option value="1">January</option>
+<option value="2">February</option>
+<option value="3">March</option>
+<option value="4">April</option>
+<option value="5">May</option>
+<option value="6">June</option>
+<option value="7">July</option>
+<option value="8">August</option>
+<option value="9">September</option>
+<option value="10">October</option>
+<option value="11">November</option>
+<option value="12" selected="">December</option>
+</select>
+</label>
+<label>สถานที่<select>
+<option value="person" selected="">Bangkok (Po’s birth place)</option>
+<option value="bangkok">กรุงเทพฯ</option>
+</select>
+</label>
+</div>
+<p class="small muted">Times are for Bangkok (Asia/Bangkok). Each Hindu day runs from sunrise to sunrise, so each square shows the tithi (lunar day) and nakshatra (Moon’s mansion) at sunrise. Lunar months (amanta, new moon to new moon): Kartika, Margashirsha.</p>
+<div class="vd-legend">
+<span>
+<i class="vd-key today">
+</i> <!-- -->วันนี้</span>
+<span>
+<i class="vd-key gen-good">
+</i> <!-- -->โดยรวมเหมาะกับการเริ่มเรื่องใหม่</span>
+<span>
+<i class="vd-key gen-bad">
+</i> <!-- -->ไม่ควรเริ่มเรื่องใหม่ (ดิถีว่าง วันดับ ภัทรา หรือโยคร้าย)</span>
+<span>
+<i class="vd-key good">
+</i> <!-- -->good for Po (Tara Bala and Chandra Bala both strong)</span>
+<span>
+<i class="vd-key bad">
+</i> <!-- -->difficult for Po (bad star or Moon 8th)</span>
+<span>
+<b class="vd-mark holy">เอกาทศี</b> <!-- -->วันถือศีลอดและวันศักดิ์สิทธิ์อื่นๆ</span>
+</div>
+<div class="grid">
+<div class="wd">Sun</div>
+<div class="wd">Mon</div>
+<div class="wd">Tue</div>
+<div class="wd">Wed</div>
+<div class="wd">Thu</div>
+<div class="wd">Fri</div>
+<div class="wd">Sat</div>
+<div>
+</div>
+<div>
+</div>
+<button class="day   feel-bad ">
+<span class="date">1</span>
+<span class="vd-tithi">Kri 8 Ashtami</span>
+<span class="vd-nak">Magha</span>
+</button>
+<button class="day   feel-neutral v-challenging">
+<span class="date">2</span>
+<span class="vd-tithi">Kri 9 Navami</span>
+<span class="vd-nak">Purva Phalguni</span>
+</button>
+<button class="day   feel-neutral v-favourable">
+<span class="date">3</span>
+<span class="vd-tithi">Kri 10 Dashami</span>
+<span class="vd-nak">Uttara Phalguni</span>
+</button>
+<button class="day   feel-neutral v-favourable">
+<span class="date">4</span>
+<span class="vd-tithi">Kri 11 Ekadash</span>
+<span class="vd-nak">Hasta</span>
+<span class="vd-mark holy">Ekadashi</span>
+</button>
+<button class="day   feel-good v-favourable">
+<span class="date">5</span>
+<span class="vd-tithi">Kri 12 Dwadash</span>
+<span class="vd-nak">Chitra</span>
+</button>
+<button class="day   feel-bad ">
+<span class="date">6</span>
+<span class="vd-tithi">Kri 13 Trayoda</span>
+<span class="vd-nak">Swati</span>
+<span class="vd-mark holy">Pradosha</span>
+</button>
+<button class="day   feel-good v-challenging">
+<span class="date">7</span>
+<span class="vd-tithi">Kri 14 Chaturd</span>
+<span class="vd-nak">Vishakha</span>
+</button>
+<button class="day   feel-bad ">
+<span class="date">8</span>
+<span class="vd-tithi">Kri 15 Amavasy</span>
+<span class="vd-nak">Anuradha</span>
+<span class="vd-mark holy">Amavasya</span>
+</button>
+<button class="day   feel-good ">
+<span class="date">9</span>
+<span class="vd-tithi">Kri 15 Amavasy</span>
+<span class="vd-nak">Jyeshtha</span>
+</button>
+<button class="day   feel-bad ">
+<span class="date">10</span>
+<span class="vd-tithi">Shu 1 Pratipa</span>
+<span class="vd-nak">Mula</span>
+<span class="vd-mark bad">จันทร์ภพ 8</span>
+</button>
+<button class="day   feel-bad ">
+<span class="date">11</span>
+<span class="vd-tithi">Shu 2 Dwitiya</span>
+<span class="vd-nak">Purva Ashadha</span>
+<span class="vd-mark bad">จันทร์ภพ 8</span>
+</button>
+<button class="day   feel-bad v-favourable">
+<span class="date">12</span>
+<span class="vd-tithi">Shu 3 Tritiya</span>
+<span class="vd-nak">Uttara Ashadha</span>
+<span class="vd-mark bad">จันทร์ภพ 8</span>
+</button>
+<button class="day   feel-neutral v-challenging">
+<span class="date">13</span>
+<span class="vd-tithi">Shu 4 Chaturt</span>
+<span class="vd-nak">Uttara Ashadha</span>
+</button>
+<button class="day   feel-neutral ">
+<span class="date">14</span>
+<span class="vd-tithi">Shu 5 Pancham</span>
+<span class="vd-nak">Shravana</span>
+</button>
+<button class="day today  feel-good ">
+<span class="date">15</span>
+<span class="vd-tithi">Shu 6 Shashth</span>
+<span class="vd-nak">Dhanishtha</span>
+</button>
+<button class="day   feel-bad ">
+<span class="date">16</span>
+<span class="vd-tithi">Shu 7 Saptami</span>
+<span class="vd-nak">Shatabhisha</span>
+<span class="vd-mark holy">Sankranti</span>
+</button>
+<button class="day   feel-good ">
+<span class="date">17</span>
+<span class="vd-tithi">Shu 8 Ashtami</span>
+<span class="vd-nak">Purva Bhadrapada</span>
+</button>
+<button class="day   feel-bad v-challenging">
+<span class="date">18</span>
+<span class="vd-tithi">Shu 9 Navami</span>
+<span class="vd-nak">Uttara Bhadrapada</span>
+</button>
+<button class="day   feel-good v-favourable">
+<span class="date">19</span>
+<span class="vd-tithi">Shu 10 Dashami</span>
+<span class="vd-nak">Revati</span>
+</button>
+<button class="day   feel-bad ">
+<span class="date">20</span>
+<span class="vd-tithi">Shu 11 Ekadash</span>
+<span class="vd-nak">Ashwini</span>
+<span class="vd-mark holy">Ekadashi</span>
+</button>
+<button class="day   feel-neutral v-favourable">
+<span class="date">21</span>
+<span class="vd-tithi">Shu 12 Dwadash</span>
+<span class="vd-nak">Bharani</span>
+</button>
+<button class="day   feel-good v-favourable">
+<span class="date">22</span>
+<span class="vd-tithi">Shu 13 Trayoda</span>
+<span class="vd-nak">Krittika</span>
+</button>
+<button class="day   feel-neutral ">
+<span class="date">23</span>
+<span class="vd-tithi">Shu 14 Chaturd</span>
+<span class="vd-nak">Rohini</span>
+</button>
+<button class="day   feel-bad v-favourable">
+<span class="date">24</span>
+<span class="vd-tithi">Shu 15 Purnima</span>
+<span class="vd-nak">Ardra</span>
+<span class="vd-mark holy">Purnima</span>
+</button>
+<button class="day   feel-neutral v-favourable">
+<span class="date">25</span>
+<span class="vd-tithi">Kri 2 Dwitiya</span>
+<span class="vd-nak">Punarvasu</span>
+</button>
+<button class="day   feel-bad ">
+<span class="date">26</span>
+<span class="vd-tithi">Kri 3 Tritiya</span>
+<span class="vd-nak">Pushya</span>
+</button>
+<button class="day   feel-good v-challenging">
+<span class="date">27</span>
+<span class="vd-tithi">Kri 4 Chaturt</span>
+<span class="vd-nak">Ashlesha</span>
+</button>
+<button class="day   feel-bad v-favourable">
+<span class="date">28</span>
+<span class="vd-tithi">Kri 5 Pancham</span>
+<span class="vd-nak">Magha</span>
+</button>
+<button class="day   feel-neutral ">
+<span class="date">29</span>
+<span class="vd-tithi">Kri 6 Shashth</span>
+<span class="vd-nak">Purva Phalguni</span>
+</button>
+<button class="day   feel-neutral v-favourable">
+<span class="date">30</span>
+<span class="vd-tithi">Kri 7 Saptami</span>
+<span class="vd-nak">Uttara Phalguni</span>
+</button>
+<button class="day   feel-neutral ">
+<span class="date">31</span>
+<span class="vd-tithi">Kri 8 Ashtami</span>
+<span class="vd-nak">Hasta</span>
+</button>
+</div>
+<section>
+<h3>How to read this calendar</h3>
+<ul class="small">
+<li>Tithi: the lunar day, 12° of the Moon’s gain on the Sun. Shukla (Shu) is the waxing half, Krishna (Kri) the waning half.</li>
+<li>Rahu Kalam: an eighth of the daylight, by weekday, avoided for new ventures across South India.</li>
+<li>Tara Bala: the day’s nakshatra counted from your birth nakshatra; Chandra Bala: the day’s Moon sign counted from your Moon sign. Indian astrologers check both before choosing a day (muhurta).</li>
+<li>Ekadashi is marked by the sunrise (Smarta) rule. Positions use the Lahiri ayanamsa, so dates match most Indian panchangs; regional calendars can differ by a day for festivals.</li>
+</ul>
+</section>
+</div>
+</div>

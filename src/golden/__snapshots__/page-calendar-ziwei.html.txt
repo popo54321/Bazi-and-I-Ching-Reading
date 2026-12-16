@@ -1,0 +1,440 @@
+
+==================== en ====================
+
+<div class="cal-groups">
+<span class="small muted">Calendar of:</span>
+<button class="person-chip active" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif">East Asian<!-- --> <span class="small">中 · 한 · 日</span>
+</button>
+<button class="person-chip" style="--accent:#7b1e2e;--gold:#c25e0a;--accent3:#c25e0a;--bg:#fbf2e4;--card:#fffaf1;--border:#e5cdab;--heading:#7b1e2e;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif Devanagari&#x27;, &#x27;Kohinoor Devanagari&#x27;, &#x27;Nirmala UI&#x27;, &#x27;Mangal&#x27;, serif">Indian and Thai<!-- --> <span class="small">भा · ไทย</span>
+</button>
+<button class="person-chip" style="--accent:#1f2f5c;--gold:#3a73ad;--accent3:#3a73ad;--bg:#f5efe0;--card:#fdf9ef;--border:#d6caab;--heading:#1f2f5c;--heading-font:Garamond, &#x27;EB Garamond&#x27;, Baskerville, &#x27;Baskerville Old Face&#x27;, &#x27;Hoefler Text&#x27;, Georgia, serif">Western<!-- --> <span class="small">☉ · 1–9</span>
+</button>
+</div>
+<div class="cal-arts">
+<button class="person-chip" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif">Chinese almanac<!-- --> <span class="small">萬年曆</span>
+</button>
+<button class="person-chip active" style="--accent:#5b2a86;--gold:#9a7419;--accent3:#9a7419;--bg:#f4eff6;--card:#fcfafd;--border:#d6c8df;--heading:#4a1f70;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti TC&#x27;, &#x27;PMingLiU&#x27;, &#x27;MingLiU&#x27;, serif">Zi Wei<!-- --> <span class="small">紫微</span>
+</button>
+<button class="person-chip" style="--accent:#1f6b52;--gold:#8a682c;--accent3:#8a682c;--bg:#edf2ea;--card:#fafcf7;--border:#c2d2bd;--heading:#195843;--heading-font:&#x27;Hoefler Text&#x27;, Georgia, &#x27;Kaiti TC&#x27;, &#x27;STKaiti&#x27;, &#x27;KaiTi&#x27;, &#x27;BiauKai&#x27;, &#x27;Noto Serif TC&#x27;, serif">Feng shui<!-- --> <span class="small">玄空飛星</span>
+</button>
+<button class="person-chip" style="--accent:#1f4e8c;--gold:#b3261e;--accent3:#b08300;--bg:#f9f7f1;--card:#fffefa;--border:#dcd5c4;--heading:#1f4e8c;--heading-font:Georgia, &#x27;Nanum Myeongjo&#x27;, &#x27;AppleMyungjo&#x27;, &#x27;Batang&#x27;, &#x27;Noto Serif KR&#x27;, serif">Korean<!-- --> <span class="small">만세력</span>
+</button>
+<button class="person-chip" style="--accent:#2b3a6b;--gold:#c0442a;--accent3:#c0442a;--bg:#f4f1e8;--card:#fdfbf6;--border:#d4cdbc;--heading:#24315c;--heading-font:&#x27;Iowan Old Style&#x27;, Georgia, &#x27;Hiragino Mincho ProN&#x27;, &#x27;Yu Mincho&#x27;, &#x27;YuMincho&#x27;, &#x27;Noto Serif JP&#x27;, &#x27;MS PMincho&#x27;, serif">Japanese<!-- --> <span class="small">九星 六曜</span>
+</button>
+</div>
+<div class="art-theme cal-theme" style="--accent:#5b2a86;--gold:#9a7419;--accent3:#9a7419;--bg:#f4eff6;--card:#fcfafd;--border:#d6c8df;--heading:#4a1f70;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti TC&#x27;, &#x27;PMingLiU&#x27;, &#x27;MingLiU&#x27;, serif" data-art="ziwei">
+<div class="calendar zw-cal">
+<h2>Zi Wei calendar 紫微 · 流月 and 流日</h2>
+<div class="controls">
+<label>Year<!-- --> <input size="6" type="text" inputMode="numeric" value="2026"/>
+</label>
+<label>Month<select>
+<option value="1">January</option>
+<option value="2">February</option>
+<option value="3">March</option>
+<option value="4">April</option>
+<option value="5">May</option>
+<option value="6">June</option>
+<option value="7">July</option>
+<option value="8">August</option>
+<option value="9">September</option>
+<option value="10">October</option>
+<option value="11">November</option>
+<option value="12" selected="">December</option>
+</select>
+</label>
+</div>
+<p class="small muted">For Po. Each day falls in one palace of the chart (流日), counted from the month&#x27;s palace (流月). The day&#x27;s heavenly stem turns four stars into 化祿 (gain), 化權 (authority), 化科 (recognition) and 化忌 (obstacle). A green edge marks a good day, where gain reaches the day&#x27;s palace and no obstacle sits on it; a red edge marks a day to take care, mainly where the obstacle lands on the day&#x27;s palace. This is a simple guide built on the classical method.</p>
+<div class="grid">
+<div class="wd">Sun</div>
+<div class="wd">Mon</div>
+<div class="wd">Tue</div>
+<div class="wd">Wed</div>
+<div class="wd">Thu</div>
+<div class="wd">Fri</div>
+<div class="wd">Sat</div>
+<div>
+</div>
+<div>
+</div>
+<button class="day feel-neutral">
+<span class="date">1</span>
+<span class="zw-day-palace">交友</span>
+<span class="zw-day-gz">己<!-- -->酉</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">2</span>
+<span class="zw-day-palace">遷移</span>
+<span class="zw-day-gz">庚<!-- -->戌</span>
+</button>
+<button class="day feel-good">
+<span class="date">3</span>
+<span class="zw-day-palace">疾厄</span>
+<span class="zw-day-gz">辛<!-- -->亥</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">4</span>
+<span class="zw-day-palace">財帛</span>
+<span class="zw-day-gz">壬<!-- -->子</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">5</span>
+<span class="zw-day-palace">子女</span>
+<span class="zw-day-gz">癸<!-- -->丑</span>
+</button>
+<button class="day feel-good">
+<span class="date">6</span>
+<span class="zw-day-palace">夫妻</span>
+<span class="zw-day-gz">甲<!-- -->寅</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">7</span>
+<span class="zw-day-palace">兄弟</span>
+<span class="zw-day-gz">乙<!-- -->卯</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">8</span>
+<span class="zw-day-palace">命宮</span>
+<span class="zw-day-gz">丙<!-- -->辰</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">9</span>
+<span class="zw-day-palace">財帛</span>
+<span class="zw-day-gz">丁<!-- -->巳<span class="zw-newmonth"> 初一</span>
+</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">10</span>
+<span class="zw-day-palace">子女</span>
+<span class="zw-day-gz">戊<!-- -->午</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">11</span>
+<span class="zw-day-palace">夫妻</span>
+<span class="zw-day-gz">己<!-- -->未</span>
+</button>
+<button class="day feel-good">
+<span class="date">12</span>
+<span class="zw-day-palace">兄弟</span>
+<span class="zw-day-gz">庚<!-- -->申</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">13</span>
+<span class="zw-day-palace">命宮</span>
+<span class="zw-day-gz">辛<!-- -->酉</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">14</span>
+<span class="zw-day-palace">父母</span>
+<span class="zw-day-gz">壬<!-- -->戌</span>
+</button>
+<button class="day feel-good today">
+<span class="date">15</span>
+<span class="zw-day-palace">福德</span>
+<span class="zw-day-gz">癸<!-- -->亥</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">16</span>
+<span class="zw-day-palace">田宅</span>
+<span class="zw-day-gz">甲<!-- -->子</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">17</span>
+<span class="zw-day-palace">官祿</span>
+<span class="zw-day-gz">乙<!-- -->丑</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">18</span>
+<span class="zw-day-palace">交友</span>
+<span class="zw-day-gz">丙<!-- -->寅</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">19</span>
+<span class="zw-day-palace">遷移</span>
+<span class="zw-day-gz">丁<!-- -->卯</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">20</span>
+<span class="zw-day-palace">疾厄</span>
+<span class="zw-day-gz">戊<!-- -->辰</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">21</span>
+<span class="zw-day-palace">財帛</span>
+<span class="zw-day-gz">己<!-- -->巳</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">22</span>
+<span class="zw-day-palace">子女</span>
+<span class="zw-day-gz">庚<!-- -->午</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">23</span>
+<span class="zw-day-palace">夫妻</span>
+<span class="zw-day-gz">辛<!-- -->未</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">24</span>
+<span class="zw-day-palace">兄弟</span>
+<span class="zw-day-gz">壬<!-- -->申</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">25</span>
+<span class="zw-day-palace">命宮</span>
+<span class="zw-day-gz">癸<!-- -->酉</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">26</span>
+<span class="zw-day-palace">父母</span>
+<span class="zw-day-gz">甲<!-- -->戌</span>
+</button>
+<button class="day feel-good">
+<span class="date">27</span>
+<span class="zw-day-palace">福德</span>
+<span class="zw-day-gz">乙<!-- -->亥</span>
+</button>
+<button class="day feel-good">
+<span class="date">28</span>
+<span class="zw-day-palace">田宅</span>
+<span class="zw-day-gz">丙<!-- -->子</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">29</span>
+<span class="zw-day-palace">官祿</span>
+<span class="zw-day-gz">丁<!-- -->丑</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">30</span>
+<span class="zw-day-palace">交友</span>
+<span class="zw-day-gz">戊<!-- -->寅</span>
+</button>
+<button class="day feel-good">
+<span class="date">31</span>
+<span class="zw-day-palace">遷移</span>
+<span class="zw-day-gz">己<!-- -->卯</span>
+</button>
+</div>
+<p class="small">
+<span class="zw-key good">good day</span> <span class="zw-key bad">take care</span> ·<!-- --> <!-- -->The palace name in each square is where the day falls in your chart. 初一 marks the first day of a lunar month, when the month palace moves on.</p>
+</div>
+</div>
+
+==================== th ====================
+
+<div class="cal-groups">
+<span class="small muted">Calendar of:</span>
+<button class="person-chip active" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif">East Asian<!-- --> <span class="small">中 · 한 · 日</span>
+</button>
+<button class="person-chip" style="--accent:#7b1e2e;--gold:#c25e0a;--accent3:#c25e0a;--bg:#fbf2e4;--card:#fffaf1;--border:#e5cdab;--heading:#7b1e2e;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif Devanagari&#x27;, &#x27;Kohinoor Devanagari&#x27;, &#x27;Nirmala UI&#x27;, &#x27;Mangal&#x27;, serif">Indian and Thai<!-- --> <span class="small">भा · ไทย</span>
+</button>
+<button class="person-chip" style="--accent:#1f2f5c;--gold:#3a73ad;--accent3:#3a73ad;--bg:#f5efe0;--card:#fdf9ef;--border:#d6caab;--heading:#1f2f5c;--heading-font:Garamond, &#x27;EB Garamond&#x27;, Baskerville, &#x27;Baskerville Old Face&#x27;, &#x27;Hoefler Text&#x27;, Georgia, serif">Western<!-- --> <span class="small">☉ · 1–9</span>
+</button>
+</div>
+<div class="cal-arts">
+<button class="person-chip" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif">Chinese almanac<!-- --> <span class="small">萬年曆</span>
+</button>
+<button class="person-chip active" style="--accent:#5b2a86;--gold:#9a7419;--accent3:#9a7419;--bg:#f4eff6;--card:#fcfafd;--border:#d6c8df;--heading:#4a1f70;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti TC&#x27;, &#x27;PMingLiU&#x27;, &#x27;MingLiU&#x27;, serif">Zi Wei<!-- --> <span class="small">紫微</span>
+</button>
+<button class="person-chip" style="--accent:#1f6b52;--gold:#8a682c;--accent3:#8a682c;--bg:#edf2ea;--card:#fafcf7;--border:#c2d2bd;--heading:#195843;--heading-font:&#x27;Hoefler Text&#x27;, Georgia, &#x27;Kaiti TC&#x27;, &#x27;STKaiti&#x27;, &#x27;KaiTi&#x27;, &#x27;BiauKai&#x27;, &#x27;Noto Serif TC&#x27;, serif">Feng shui<!-- --> <span class="small">玄空飛星</span>
+</button>
+<button class="person-chip" style="--accent:#1f4e8c;--gold:#b3261e;--accent3:#b08300;--bg:#f9f7f1;--card:#fffefa;--border:#dcd5c4;--heading:#1f4e8c;--heading-font:Georgia, &#x27;Nanum Myeongjo&#x27;, &#x27;AppleMyungjo&#x27;, &#x27;Batang&#x27;, &#x27;Noto Serif KR&#x27;, serif">Korean<!-- --> <span class="small">만세력</span>
+</button>
+<button class="person-chip" style="--accent:#2b3a6b;--gold:#c0442a;--accent3:#c0442a;--bg:#f4f1e8;--card:#fdfbf6;--border:#d4cdbc;--heading:#24315c;--heading-font:&#x27;Iowan Old Style&#x27;, Georgia, &#x27;Hiragino Mincho ProN&#x27;, &#x27;Yu Mincho&#x27;, &#x27;YuMincho&#x27;, &#x27;Noto Serif JP&#x27;, &#x27;MS PMincho&#x27;, serif">Japanese<!-- --> <span class="small">九星 六曜</span>
+</button>
+</div>
+<div class="art-theme cal-theme" style="--accent:#5b2a86;--gold:#9a7419;--accent3:#9a7419;--bg:#f4eff6;--card:#fcfafd;--border:#d6c8df;--heading:#4a1f70;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti TC&#x27;, &#x27;PMingLiU&#x27;, &#x27;MingLiU&#x27;, serif" data-art="ziwei">
+<div class="calendar zw-cal">
+<h2>ปฏิทินจื่อเวย 紫微 · 流月 และ 流日</h2>
+<div class="controls">
+<label>ปี<!-- --> <input size="6" type="text" inputMode="numeric" value="2026"/>
+</label>
+<label>เดือน<select>
+<option value="1">January</option>
+<option value="2">February</option>
+<option value="3">March</option>
+<option value="4">April</option>
+<option value="5">May</option>
+<option value="6">June</option>
+<option value="7">July</option>
+<option value="8">August</option>
+<option value="9">September</option>
+<option value="10">October</option>
+<option value="11">November</option>
+<option value="12" selected="">December</option>
+</select>
+</label>
+</div>
+<p class="small muted">For Po. Each day falls in one palace of the chart (流日), counted from the month&#x27;s palace (流月). The day&#x27;s heavenly stem turns four stars into 化祿 (gain), 化權 (authority), 化科 (recognition) and 化忌 (obstacle). A green edge marks a good day, where gain reaches the day&#x27;s palace and no obstacle sits on it; a red edge marks a day to take care, mainly where the obstacle lands on the day&#x27;s palace. This is a simple guide built on the classical method.</p>
+<div class="grid">
+<div class="wd">Sun</div>
+<div class="wd">Mon</div>
+<div class="wd">Tue</div>
+<div class="wd">Wed</div>
+<div class="wd">Thu</div>
+<div class="wd">Fri</div>
+<div class="wd">Sat</div>
+<div>
+</div>
+<div>
+</div>
+<button class="day feel-neutral">
+<span class="date">1</span>
+<span class="zw-day-palace">交友</span>
+<span class="zw-day-gz">己<!-- -->酉</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">2</span>
+<span class="zw-day-palace">遷移</span>
+<span class="zw-day-gz">庚<!-- -->戌</span>
+</button>
+<button class="day feel-good">
+<span class="date">3</span>
+<span class="zw-day-palace">疾厄</span>
+<span class="zw-day-gz">辛<!-- -->亥</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">4</span>
+<span class="zw-day-palace">財帛</span>
+<span class="zw-day-gz">壬<!-- -->子</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">5</span>
+<span class="zw-day-palace">子女</span>
+<span class="zw-day-gz">癸<!-- -->丑</span>
+</button>
+<button class="day feel-good">
+<span class="date">6</span>
+<span class="zw-day-palace">夫妻</span>
+<span class="zw-day-gz">甲<!-- -->寅</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">7</span>
+<span class="zw-day-palace">兄弟</span>
+<span class="zw-day-gz">乙<!-- -->卯</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">8</span>
+<span class="zw-day-palace">命宮</span>
+<span class="zw-day-gz">丙<!-- -->辰</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">9</span>
+<span class="zw-day-palace">財帛</span>
+<span class="zw-day-gz">丁<!-- -->巳<span class="zw-newmonth"> 初一</span>
+</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">10</span>
+<span class="zw-day-palace">子女</span>
+<span class="zw-day-gz">戊<!-- -->午</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">11</span>
+<span class="zw-day-palace">夫妻</span>
+<span class="zw-day-gz">己<!-- -->未</span>
+</button>
+<button class="day feel-good">
+<span class="date">12</span>
+<span class="zw-day-palace">兄弟</span>
+<span class="zw-day-gz">庚<!-- -->申</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">13</span>
+<span class="zw-day-palace">命宮</span>
+<span class="zw-day-gz">辛<!-- -->酉</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">14</span>
+<span class="zw-day-palace">父母</span>
+<span class="zw-day-gz">壬<!-- -->戌</span>
+</button>
+<button class="day feel-good today">
+<span class="date">15</span>
+<span class="zw-day-palace">福德</span>
+<span class="zw-day-gz">癸<!-- -->亥</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">16</span>
+<span class="zw-day-palace">田宅</span>
+<span class="zw-day-gz">甲<!-- -->子</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">17</span>
+<span class="zw-day-palace">官祿</span>
+<span class="zw-day-gz">乙<!-- -->丑</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">18</span>
+<span class="zw-day-palace">交友</span>
+<span class="zw-day-gz">丙<!-- -->寅</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">19</span>
+<span class="zw-day-palace">遷移</span>
+<span class="zw-day-gz">丁<!-- -->卯</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">20</span>
+<span class="zw-day-palace">疾厄</span>
+<span class="zw-day-gz">戊<!-- -->辰</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">21</span>
+<span class="zw-day-palace">財帛</span>
+<span class="zw-day-gz">己<!-- -->巳</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">22</span>
+<span class="zw-day-palace">子女</span>
+<span class="zw-day-gz">庚<!-- -->午</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">23</span>
+<span class="zw-day-palace">夫妻</span>
+<span class="zw-day-gz">辛<!-- -->未</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">24</span>
+<span class="zw-day-palace">兄弟</span>
+<span class="zw-day-gz">壬<!-- -->申</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">25</span>
+<span class="zw-day-palace">命宮</span>
+<span class="zw-day-gz">癸<!-- -->酉</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">26</span>
+<span class="zw-day-palace">父母</span>
+<span class="zw-day-gz">甲<!-- -->戌</span>
+</button>
+<button class="day feel-good">
+<span class="date">27</span>
+<span class="zw-day-palace">福德</span>
+<span class="zw-day-gz">乙<!-- -->亥</span>
+</button>
+<button class="day feel-good">
+<span class="date">28</span>
+<span class="zw-day-palace">田宅</span>
+<span class="zw-day-gz">丙<!-- -->子</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">29</span>
+<span class="zw-day-palace">官祿</span>
+<span class="zw-day-gz">丁<!-- -->丑</span>
+</button>
+<button class="day feel-neutral">
+<span class="date">30</span>
+<span class="zw-day-palace">交友</span>
+<span class="zw-day-gz">戊<!-- -->寅</span>
+</button>
+<button class="day feel-good">
+<span class="date">31</span>
+<span class="zw-day-palace">遷移</span>
+<span class="zw-day-gz">己<!-- -->卯</span>
+</button>
+</div>
+<p class="small">
+<span class="zw-key good">วันดี</span> <span class="zw-key bad">ต้องระวัง</span> ·<!-- --> <!-- -->ชื่อตำหนักในแต่ละช่องคือตำหนักที่วันนั้นตกในดวงของคุณ 初一 คือวันแรกของเดือนจันทรคติ ซึ่งเป็นวันที่ตำหนักของเดือนขยับไป</p>
+</div>
+</div>

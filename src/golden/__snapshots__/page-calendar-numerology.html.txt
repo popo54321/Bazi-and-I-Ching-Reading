@@ -1,0 +1,436 @@
+
+==================== en ====================
+
+<div class="cal-groups">
+<span class="small muted">Calendar of:</span>
+<button class="person-chip" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif">East Asian<!-- --> <span class="small">中 · 한 · 日</span>
+</button>
+<button class="person-chip" style="--accent:#7b1e2e;--gold:#c25e0a;--accent3:#c25e0a;--bg:#fbf2e4;--card:#fffaf1;--border:#e5cdab;--heading:#7b1e2e;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif Devanagari&#x27;, &#x27;Kohinoor Devanagari&#x27;, &#x27;Nirmala UI&#x27;, &#x27;Mangal&#x27;, serif">Indian and Thai<!-- --> <span class="small">भा · ไทย</span>
+</button>
+<button class="person-chip active" style="--accent:#1f2f5c;--gold:#3a73ad;--accent3:#3a73ad;--bg:#f5efe0;--card:#fdf9ef;--border:#d6caab;--heading:#1f2f5c;--heading-font:Garamond, &#x27;EB Garamond&#x27;, Baskerville, &#x27;Baskerville Old Face&#x27;, &#x27;Hoefler Text&#x27;, Georgia, serif">Western<!-- --> <span class="small">☉ · 1–9</span>
+</button>
+</div>
+<div class="cal-arts">
+<button class="person-chip" style="--accent:#1f2f5c;--gold:#3a73ad;--accent3:#3a73ad;--bg:#f5efe0;--card:#fdf9ef;--border:#d6caab;--heading:#1f2f5c;--heading-font:Garamond, &#x27;EB Garamond&#x27;, Baskerville, &#x27;Baskerville Old Face&#x27;, &#x27;Hoefler Text&#x27;, Georgia, serif">Western<!-- --> <span class="small">☉ ☽</span>
+</button>
+<button class="person-chip active" style="--accent:#1b5d87;--gold:#b0502c;--accent3:#b0502c;--bg:#f6f2ea;--card:#fffcf6;--border:#dad0bf;--heading:#164c70;--heading-font:Optima, Candara, &#x27;Gill Sans&#x27;, &#x27;Gill Sans MT&#x27;, &#x27;Segoe UI&#x27;, sans-serif">Numerology<!-- --> <span class="small">1–9</span>
+</button>
+</div>
+<div class="art-theme cal-theme" style="--accent:#1b5d87;--gold:#b0502c;--accent3:#b0502c;--bg:#f6f2ea;--card:#fffcf6;--border:#dad0bf;--heading:#164c70;--heading-font:Optima, Candara, &#x27;Gill Sans&#x27;, &#x27;Gill Sans MT&#x27;, &#x27;Segoe UI&#x27;, sans-serif" data-art="numerology">
+<div class="calendar nu-cal">
+<h2>Numerology calendar</h2>
+<div class="controls">
+<label>Year<!-- --> <input size="6" type="text" inputMode="numeric" value="2026"/>
+</label>
+<label>Month<select>
+<option value="1">January</option>
+<option value="2">February</option>
+<option value="3">March</option>
+<option value="4">April</option>
+<option value="5">May</option>
+<option value="6">June</option>
+<option value="7">July</option>
+<option value="8">August</option>
+<option value="9">September</option>
+<option value="10">October</option>
+<option value="11">November</option>
+<option value="12" selected="">December</option>
+</select>
+</label>
+</div>
+<p class="small">2026 is a Universal Year 1 and December a Universal Month 4: the mood everyone shares.<!-- --> <!-- -->For Po (Life Path 15/6): Personal Year<!-- --> <b>11/2</b>, a year of patience and partnership; Personal Month <b>5</b>, expect change, movement and new contacts.</p>
+<p class="small muted">Each day shows its Universal Day number (U), the same for everyone.<!-- --> <!-- -->The large number is Po&#x27;s Personal Day (birth month + birth day + the date, reduced). Gold marks days that equal the Life Path; green edges mark days in the same number family (1-5-7, 2-4-8 or 3-6-9), which flow easily; red edges mark days that equal the current Challenge number, when that lesson tends to show up. Numerology has no truly bad days, only days that suit some things better than others.</p>
+<div class="grid">
+<div class="wd">Sun</div>
+<div class="wd">Mon</div>
+<div class="wd">Tue</div>
+<div class="wd">Wed</div>
+<div class="wd">Thu</div>
+<div class="wd">Fri</div>
+<div class="wd">Sat</div>
+<div>
+</div>
+<div>
+</div>
+<button class="day nu-day feel-mine">
+<span class="date">1</span>
+<span class="nu-pd">6</span>
+<span class="nu-ud">U <!-- -->5</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">2</span>
+<span class="nu-pd">7</span>
+<span class="nu-ud">U <!-- -->6</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">3</span>
+<span class="nu-pd">8</span>
+<span class="nu-ud">U <!-- -->7</span>
+</button>
+<button class="day nu-day feel-good">
+<span class="date">4</span>
+<span class="nu-pd">9</span>
+<span class="nu-ud">U <!-- -->8</span>
+</button>
+<button class="day nu-day feel-test">
+<span class="date">5</span>
+<span class="nu-pd">1</span>
+<span class="nu-ud">U <!-- -->9</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">6</span>
+<span class="nu-pd">2</span>
+<span class="nu-ud">U <!-- -->1</span>
+<span class="nu-badge gold">11</span>
+</button>
+<button class="day nu-day feel-good">
+<span class="date">7</span>
+<span class="nu-pd">3</span>
+<span class="nu-ud">U <!-- -->2</span>
+<span class="nu-badge gold">11</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">8</span>
+<span class="nu-pd">4</span>
+<span class="nu-ud">U <!-- -->3</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">9</span>
+<span class="nu-pd">5</span>
+<span class="nu-ud">U <!-- -->4</span>
+</button>
+<button class="day nu-day feel-mine">
+<span class="date">10</span>
+<span class="nu-pd">6</span>
+<span class="nu-ud">U <!-- -->5</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">11</span>
+<span class="nu-pd">7</span>
+<span class="nu-ud">U <!-- -->6</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">12</span>
+<span class="nu-pd">8</span>
+<span class="nu-ud">U <!-- -->7</span>
+</button>
+<button class="day nu-day feel-good">
+<span class="date">13</span>
+<span class="nu-pd">9</span>
+<span class="nu-ud">U <!-- -->8</span>
+</button>
+<button class="day nu-day feel-test">
+<span class="date">14</span>
+<span class="nu-pd">1</span>
+<span class="nu-ud">U <!-- -->9</span>
+</button>
+<button class="day nu-day feel-neutral today">
+<span class="date">15</span>
+<span class="nu-pd">2</span>
+<span class="nu-ud">U <!-- -->1</span>
+<span class="nu-badge gold">11</span>
+</button>
+<button class="day nu-day feel-good">
+<span class="date">16</span>
+<span class="nu-pd">3</span>
+<span class="nu-ud">U <!-- -->2</span>
+<span class="nu-badge gold">11</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">17</span>
+<span class="nu-pd">4</span>
+<span class="nu-ud">U <!-- -->3</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">18</span>
+<span class="nu-pd">5</span>
+<span class="nu-ud">U <!-- -->4</span>
+</button>
+<button class="day nu-day feel-mine">
+<span class="date">19</span>
+<span class="nu-pd">6</span>
+<span class="nu-ud">U <!-- -->5</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">20</span>
+<span class="nu-pd">7</span>
+<span class="nu-ud">U <!-- -->6</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">21</span>
+<span class="nu-pd">8</span>
+<span class="nu-ud">U <!-- -->7</span>
+</button>
+<button class="day nu-day feel-good">
+<span class="date">22</span>
+<span class="nu-pd">9</span>
+<span class="nu-ud">U <!-- -->8</span>
+</button>
+<button class="day nu-day feel-test">
+<span class="date">23</span>
+<span class="nu-pd">1</span>
+<span class="nu-ud">U <!-- -->9</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">24</span>
+<span class="nu-pd">2</span>
+<span class="nu-ud">U <!-- -->1</span>
+<span class="nu-badge gold">11</span>
+</button>
+<button class="day nu-day feel-good">
+<span class="date">25</span>
+<span class="nu-pd">3</span>
+<span class="nu-ud">U <!-- -->2</span>
+<span class="nu-badge gold">11</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">26</span>
+<span class="nu-pd">4</span>
+<span class="nu-ud">U <!-- -->3</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">27</span>
+<span class="nu-pd">5</span>
+<span class="nu-ud">U <!-- -->4</span>
+</button>
+<button class="day nu-day feel-mine">
+<span class="date">28</span>
+<span class="nu-pd">6</span>
+<span class="nu-ud">U <!-- -->5</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">29</span>
+<span class="nu-pd">7</span>
+<span class="nu-ud">U <!-- -->6</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">30</span>
+<span class="nu-pd">8</span>
+<span class="nu-ud">U <!-- -->7</span>
+</button>
+<button class="day nu-day feel-good">
+<span class="date">31</span>
+<span class="nu-pd">9</span>
+<span class="nu-ud">U <!-- -->8</span>
+</button>
+</div>
+</div>
+</div>
+
+==================== th ====================
+
+<div class="cal-groups">
+<span class="small muted">Calendar of:</span>
+<button class="person-chip" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif">East Asian<!-- --> <span class="small">中 · 한 · 日</span>
+</button>
+<button class="person-chip" style="--accent:#7b1e2e;--gold:#c25e0a;--accent3:#c25e0a;--bg:#fbf2e4;--card:#fffaf1;--border:#e5cdab;--heading:#7b1e2e;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif Devanagari&#x27;, &#x27;Kohinoor Devanagari&#x27;, &#x27;Nirmala UI&#x27;, &#x27;Mangal&#x27;, serif">Indian and Thai<!-- --> <span class="small">भा · ไทย</span>
+</button>
+<button class="person-chip active" style="--accent:#1f2f5c;--gold:#3a73ad;--accent3:#3a73ad;--bg:#f5efe0;--card:#fdf9ef;--border:#d6caab;--heading:#1f2f5c;--heading-font:Garamond, &#x27;EB Garamond&#x27;, Baskerville, &#x27;Baskerville Old Face&#x27;, &#x27;Hoefler Text&#x27;, Georgia, serif">Western<!-- --> <span class="small">☉ · 1–9</span>
+</button>
+</div>
+<div class="cal-arts">
+<button class="person-chip" style="--accent:#1f2f5c;--gold:#3a73ad;--accent3:#3a73ad;--bg:#f5efe0;--card:#fdf9ef;--border:#d6caab;--heading:#1f2f5c;--heading-font:Garamond, &#x27;EB Garamond&#x27;, Baskerville, &#x27;Baskerville Old Face&#x27;, &#x27;Hoefler Text&#x27;, Georgia, serif">Western<!-- --> <span class="small">☉ ☽</span>
+</button>
+<button class="person-chip active" style="--accent:#1b5d87;--gold:#b0502c;--accent3:#b0502c;--bg:#f6f2ea;--card:#fffcf6;--border:#dad0bf;--heading:#164c70;--heading-font:Optima, Candara, &#x27;Gill Sans&#x27;, &#x27;Gill Sans MT&#x27;, &#x27;Segoe UI&#x27;, sans-serif">Numerology<!-- --> <span class="small">1–9</span>
+</button>
+</div>
+<div class="art-theme cal-theme" style="--accent:#1b5d87;--gold:#b0502c;--accent3:#b0502c;--bg:#f6f2ea;--card:#fffcf6;--border:#dad0bf;--heading:#164c70;--heading-font:Optima, Candara, &#x27;Gill Sans&#x27;, &#x27;Gill Sans MT&#x27;, &#x27;Segoe UI&#x27;, sans-serif" data-art="numerology">
+<div class="calendar nu-cal">
+<h2>ปฏิทินเลขศาสตร์</h2>
+<div class="controls">
+<label>ปี<!-- --> <input size="6" type="text" inputMode="numeric" value="2026"/>
+</label>
+<label>เดือน<select>
+<option value="1">January</option>
+<option value="2">February</option>
+<option value="3">March</option>
+<option value="4">April</option>
+<option value="5">May</option>
+<option value="6">June</option>
+<option value="7">July</option>
+<option value="8">August</option>
+<option value="9">September</option>
+<option value="10">October</option>
+<option value="11">November</option>
+<option value="12" selected="">December</option>
+</select>
+</label>
+</div>
+<p class="small">ปี 2026 เป็นเลขปีสากล 1 และเดือนDecemberเป็นเลขเดือนสากล 4 คือบรรยากาศที่ทุกคนรู้สึกร่วมกัน<!-- --> <!-- -->สำหรับPo (เลขเส้นทางชีวิต 15/6) เลขปีส่วนตัว<!-- --> <b>11/2</b> a year of patience and partnership เลขเดือนส่วนตัว <b>5</b> expect change, movement and new contacts</p>
+<p class="small muted">แต่ละวันแสดงเลขวันสากล (U) ซึ่งเหมือนกันทุกคน<!-- --> <!-- -->เลขตัวใหญ่คือเลขวันส่วนตัวของPo (เดือนเกิด + วันเกิด + วันที่นั้น แล้วลดเป็นเลขหลักเดียว) สีทองคือวันที่ตรงกับเลขเส้นทางชีวิต ขอบเขียวคือวันที่อยู่กลุ่มเลขเดียวกัน (1-5-7, 2-4-8 หรือ 3-6-9) ซึ่งทุกอย่างมักลื่นไหล ขอบแดงคือวันที่ตรงกับเลขบททดสอบตอนนี้ ซึ่งบทเรียนนั้นมักโผล่มา เลขศาสตร์ไม่มีวันร้ายจริง ๆ มีแต่วันที่เหมาะกับบางเรื่องมากกว่าเรื่องอื่น</p>
+<div class="grid">
+<div class="wd">Sun</div>
+<div class="wd">Mon</div>
+<div class="wd">Tue</div>
+<div class="wd">Wed</div>
+<div class="wd">Thu</div>
+<div class="wd">Fri</div>
+<div class="wd">Sat</div>
+<div>
+</div>
+<div>
+</div>
+<button class="day nu-day feel-mine">
+<span class="date">1</span>
+<span class="nu-pd">6</span>
+<span class="nu-ud">U <!-- -->5</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">2</span>
+<span class="nu-pd">7</span>
+<span class="nu-ud">U <!-- -->6</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">3</span>
+<span class="nu-pd">8</span>
+<span class="nu-ud">U <!-- -->7</span>
+</button>
+<button class="day nu-day feel-good">
+<span class="date">4</span>
+<span class="nu-pd">9</span>
+<span class="nu-ud">U <!-- -->8</span>
+</button>
+<button class="day nu-day feel-test">
+<span class="date">5</span>
+<span class="nu-pd">1</span>
+<span class="nu-ud">U <!-- -->9</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">6</span>
+<span class="nu-pd">2</span>
+<span class="nu-ud">U <!-- -->1</span>
+<span class="nu-badge gold">11</span>
+</button>
+<button class="day nu-day feel-good">
+<span class="date">7</span>
+<span class="nu-pd">3</span>
+<span class="nu-ud">U <!-- -->2</span>
+<span class="nu-badge gold">11</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">8</span>
+<span class="nu-pd">4</span>
+<span class="nu-ud">U <!-- -->3</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">9</span>
+<span class="nu-pd">5</span>
+<span class="nu-ud">U <!-- -->4</span>
+</button>
+<button class="day nu-day feel-mine">
+<span class="date">10</span>
+<span class="nu-pd">6</span>
+<span class="nu-ud">U <!-- -->5</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">11</span>
+<span class="nu-pd">7</span>
+<span class="nu-ud">U <!-- -->6</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">12</span>
+<span class="nu-pd">8</span>
+<span class="nu-ud">U <!-- -->7</span>
+</button>
+<button class="day nu-day feel-good">
+<span class="date">13</span>
+<span class="nu-pd">9</span>
+<span class="nu-ud">U <!-- -->8</span>
+</button>
+<button class="day nu-day feel-test">
+<span class="date">14</span>
+<span class="nu-pd">1</span>
+<span class="nu-ud">U <!-- -->9</span>
+</button>
+<button class="day nu-day feel-neutral today">
+<span class="date">15</span>
+<span class="nu-pd">2</span>
+<span class="nu-ud">U <!-- -->1</span>
+<span class="nu-badge gold">11</span>
+</button>
+<button class="day nu-day feel-good">
+<span class="date">16</span>
+<span class="nu-pd">3</span>
+<span class="nu-ud">U <!-- -->2</span>
+<span class="nu-badge gold">11</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">17</span>
+<span class="nu-pd">4</span>
+<span class="nu-ud">U <!-- -->3</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">18</span>
+<span class="nu-pd">5</span>
+<span class="nu-ud">U <!-- -->4</span>
+</button>
+<button class="day nu-day feel-mine">
+<span class="date">19</span>
+<span class="nu-pd">6</span>
+<span class="nu-ud">U <!-- -->5</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">20</span>
+<span class="nu-pd">7</span>
+<span class="nu-ud">U <!-- -->6</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">21</span>
+<span class="nu-pd">8</span>
+<span class="nu-ud">U <!-- -->7</span>
+</button>
+<button class="day nu-day feel-good">
+<span class="date">22</span>
+<span class="nu-pd">9</span>
+<span class="nu-ud">U <!-- -->8</span>
+</button>
+<button class="day nu-day feel-test">
+<span class="date">23</span>
+<span class="nu-pd">1</span>
+<span class="nu-ud">U <!-- -->9</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">24</span>
+<span class="nu-pd">2</span>
+<span class="nu-ud">U <!-- -->1</span>
+<span class="nu-badge gold">11</span>
+</button>
+<button class="day nu-day feel-good">
+<span class="date">25</span>
+<span class="nu-pd">3</span>
+<span class="nu-ud">U <!-- -->2</span>
+<span class="nu-badge gold">11</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">26</span>
+<span class="nu-pd">4</span>
+<span class="nu-ud">U <!-- -->3</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">27</span>
+<span class="nu-pd">5</span>
+<span class="nu-ud">U <!-- -->4</span>
+</button>
+<button class="day nu-day feel-mine">
+<span class="date">28</span>
+<span class="nu-pd">6</span>
+<span class="nu-ud">U <!-- -->5</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">29</span>
+<span class="nu-pd">7</span>
+<span class="nu-ud">U <!-- -->6</span>
+</button>
+<button class="day nu-day feel-neutral">
+<span class="date">30</span>
+<span class="nu-pd">8</span>
+<span class="nu-ud">U <!-- -->7</span>
+</button>
+<button class="day nu-day feel-good">
+<span class="date">31</span>
+<span class="nu-pd">9</span>
+<span class="nu-ud">U <!-- -->8</span>
+</button>
+</div>
+</div>
+</div>

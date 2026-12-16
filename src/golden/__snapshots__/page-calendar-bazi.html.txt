@@ -1,0 +1,786 @@
+
+==================== en ====================
+
+<div class="cal-groups">
+<span class="small muted">Calendar of:</span>
+<button class="person-chip active" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif">East Asian<!-- --> <span class="small">中 · 한 · 日</span>
+</button>
+<button class="person-chip" style="--accent:#7b1e2e;--gold:#c25e0a;--accent3:#c25e0a;--bg:#fbf2e4;--card:#fffaf1;--border:#e5cdab;--heading:#7b1e2e;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif Devanagari&#x27;, &#x27;Kohinoor Devanagari&#x27;, &#x27;Nirmala UI&#x27;, &#x27;Mangal&#x27;, serif">Indian and Thai<!-- --> <span class="small">भा · ไทย</span>
+</button>
+<button class="person-chip" style="--accent:#1f2f5c;--gold:#3a73ad;--accent3:#3a73ad;--bg:#f5efe0;--card:#fdf9ef;--border:#d6caab;--heading:#1f2f5c;--heading-font:Garamond, &#x27;EB Garamond&#x27;, Baskerville, &#x27;Baskerville Old Face&#x27;, &#x27;Hoefler Text&#x27;, Georgia, serif">Western<!-- --> <span class="small">☉ · 1–9</span>
+</button>
+</div>
+<div class="cal-arts">
+<button class="person-chip active" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif">Chinese almanac<!-- --> <span class="small">萬年曆</span>
+</button>
+<button class="person-chip" style="--accent:#5b2a86;--gold:#9a7419;--accent3:#9a7419;--bg:#f4eff6;--card:#fcfafd;--border:#d6c8df;--heading:#4a1f70;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti TC&#x27;, &#x27;PMingLiU&#x27;, &#x27;MingLiU&#x27;, serif">Zi Wei<!-- --> <span class="small">紫微</span>
+</button>
+<button class="person-chip" style="--accent:#1f6b52;--gold:#8a682c;--accent3:#8a682c;--bg:#edf2ea;--card:#fafcf7;--border:#c2d2bd;--heading:#195843;--heading-font:&#x27;Hoefler Text&#x27;, Georgia, &#x27;Kaiti TC&#x27;, &#x27;STKaiti&#x27;, &#x27;KaiTi&#x27;, &#x27;BiauKai&#x27;, &#x27;Noto Serif TC&#x27;, serif">Feng shui<!-- --> <span class="small">玄空飛星</span>
+</button>
+<button class="person-chip" style="--accent:#1f4e8c;--gold:#b3261e;--accent3:#b08300;--bg:#f9f7f1;--card:#fffefa;--border:#dcd5c4;--heading:#1f4e8c;--heading-font:Georgia, &#x27;Nanum Myeongjo&#x27;, &#x27;AppleMyungjo&#x27;, &#x27;Batang&#x27;, &#x27;Noto Serif KR&#x27;, serif">Korean<!-- --> <span class="small">만세력</span>
+</button>
+<button class="person-chip" style="--accent:#2b3a6b;--gold:#c0442a;--accent3:#c0442a;--bg:#f4f1e8;--card:#fdfbf6;--border:#d4cdbc;--heading:#24315c;--heading-font:&#x27;Iowan Old Style&#x27;, Georgia, &#x27;Hiragino Mincho ProN&#x27;, &#x27;Yu Mincho&#x27;, &#x27;YuMincho&#x27;, &#x27;Noto Serif JP&#x27;, &#x27;MS PMincho&#x27;, serif">Japanese<!-- --> <span class="small">九星 六曜</span>
+</button>
+</div>
+<div class="art-theme cal-theme" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif" data-art="bazi">
+<div class="calendar">
+<h2>Bazi calendar 萬年曆</h2>
+<div class="controls">
+<label>Year<!-- --> <input size="6" type="text" inputMode="numeric" value="2026"/>
+</label>
+<label>Month<select>
+<option value="1">January</option>
+<option value="2">February</option>
+<option value="3">March</option>
+<option value="4">April</option>
+<option value="5">May</option>
+<option value="6">June</option>
+<option value="7">July</option>
+<option value="8">August</option>
+<option value="9">September</option>
+<option value="10">October</option>
+<option value="11">November</option>
+<option value="12" selected="">December</option>
+</select>
+</label>
+<label>Time zone (UTC±hours)<!-- --> <input size="5" type="text" inputMode="decimal" value="0"/>
+</label>
+<label>Hour 23:00–00:00 belongs to<select>
+<option value="next-day" selected="">the next day</option>
+<option value="same-day">the same day</option>
+</select>
+</label>
+<label class="wide">Chart to compare (year month day hour)<!-- --> <input placeholder="庚午 戊寅 甲子 丙寅" value=""/>
+</label>
+</div>
+<div class="grid">
+<div class="wd">Mon</div>
+<div class="wd">Tue</div>
+<div class="wd">Wed</div>
+<div class="wd">Thu</div>
+<div class="wd">Fri</div>
+<div class="wd">Sat</div>
+<div class="wd">Sun</div>
+<div>
+</div>
+<button class="day  ">
+<span class="date">1</span>
+<span class="lunar">廿三</span>
+<span class="pillar el-earth">己酉</span>
+</button>
+<button class="day  ">
+<span class="date">2</span>
+<span class="lunar">廿四</span>
+<span class="pillar el-metal">庚戌</span>
+</button>
+<button class="day  ">
+<span class="date">3</span>
+<span class="lunar">廿五</span>
+<span class="pillar el-metal">辛亥</span>
+</button>
+<button class="day  ">
+<span class="date">4</span>
+<span class="lunar">廿六</span>
+<span class="pillar el-water">壬子</span>
+</button>
+<button class="day  ">
+<span class="date">5</span>
+<span class="lunar">廿七</span>
+<span class="pillar el-water">癸丑</span>
+</button>
+<button class="day  ">
+<span class="date">6</span>
+<span class="lunar">廿八</span>
+<span class="pillar el-wood">甲寅</span>
+</button>
+<button class="day  ">
+<span class="date">7</span>
+<span class="lunar">廿九</span>
+<span class="pillar el-wood">乙卯</span>
+<span class="term jie">大雪</span>
+</button>
+<button class="day  ">
+<span class="date">8</span>
+<span class="lunar">三十</span>
+<span class="pillar el-fire">丙辰</span>
+</button>
+<button class="day  ">
+<span class="date">9</span>
+<span class="lunar">冬月</span>
+<span class="pillar el-fire">丁巳</span>
+</button>
+<button class="day  ">
+<span class="date">10</span>
+<span class="lunar">初二</span>
+<span class="pillar el-earth">戊午</span>
+</button>
+<button class="day  ">
+<span class="date">11</span>
+<span class="lunar">初三</span>
+<span class="pillar el-earth">己未</span>
+</button>
+<button class="day  ">
+<span class="date">12</span>
+<span class="lunar">初四</span>
+<span class="pillar el-metal">庚申</span>
+</button>
+<button class="day  ">
+<span class="date">13</span>
+<span class="lunar">初五</span>
+<span class="pillar el-metal">辛酉</span>
+</button>
+<button class="day  ">
+<span class="date">14</span>
+<span class="lunar">初六</span>
+<span class="pillar el-water">壬戌</span>
+</button>
+<button class="day  ">
+<span class="date">15</span>
+<span class="lunar">初七</span>
+<span class="pillar el-water">癸亥</span>
+</button>
+<button class="day  ">
+<span class="date">16</span>
+<span class="lunar">初八</span>
+<span class="pillar el-wood">甲子</span>
+</button>
+<button class="day  ">
+<span class="date">17</span>
+<span class="lunar">初九</span>
+<span class="pillar el-wood">乙丑</span>
+</button>
+<button class="day  ">
+<span class="date">18</span>
+<span class="lunar">初十</span>
+<span class="pillar el-fire">丙寅</span>
+</button>
+<button class="day  ">
+<span class="date">19</span>
+<span class="lunar">十一</span>
+<span class="pillar el-fire">丁卯</span>
+</button>
+<button class="day  ">
+<span class="date">20</span>
+<span class="lunar">十二</span>
+<span class="pillar el-earth">戊辰</span>
+</button>
+<button class="day  ">
+<span class="date">21</span>
+<span class="lunar">十三</span>
+<span class="pillar el-earth">己巳</span>
+<span class="term qi">冬至</span>
+</button>
+<button class="day  ">
+<span class="date">22</span>
+<span class="lunar">十四</span>
+<span class="pillar el-metal">庚午</span>
+</button>
+<button class="day  ">
+<span class="date">23</span>
+<span class="lunar">十五</span>
+<span class="pillar el-metal">辛未</span>
+</button>
+<button class="day  ">
+<span class="date">24</span>
+<span class="lunar">十六</span>
+<span class="pillar el-water">壬申</span>
+</button>
+<button class="day  ">
+<span class="date">25</span>
+<span class="lunar">十七</span>
+<span class="pillar el-water">癸酉</span>
+</button>
+<button class="day  ">
+<span class="date">26</span>
+<span class="lunar">十八</span>
+<span class="pillar el-wood">甲戌</span>
+</button>
+<button class="day  ">
+<span class="date">27</span>
+<span class="lunar">十九</span>
+<span class="pillar el-wood">乙亥</span>
+</button>
+<button class="day  ">
+<span class="date">28</span>
+<span class="lunar">二十</span>
+<span class="pillar el-fire">丙子</span>
+</button>
+<button class="day  ">
+<span class="date">29</span>
+<span class="lunar">廿一</span>
+<span class="pillar el-fire">丁丑</span>
+</button>
+<button class="day  ">
+<span class="date">30</span>
+<span class="lunar">廿二</span>
+<span class="pillar el-earth">戊寅</span>
+</button>
+<button class="day  ">
+<span class="date">31</span>
+<span class="lunar">廿三</span>
+<span class="pillar el-earth">己卯</span>
+</button>
+</div>
+<div class="export">
+<button>Copy month for Claude</button>
+<button>Copy year for Claude</button>
+<button>Download year as CSV</button>
+</div>
+<section>
+<h2>Solar terms 2026</h2>
+<table>
+<tbody>
+<tr class="jie">
+<td>小寒</td>
+<td>Minor Cold</td>
+<td>starts 丑 month</td>
+<td>05 Jan 08:23</td>
+</tr>
+<tr class="qi">
+<td>大寒</td>
+<td>Major Cold</td>
+<td>
+</td>
+<td>20 Jan 01:44</td>
+</tr>
+<tr class="jie">
+<td>立春</td>
+<td>Start of Spring</td>
+<td>starts 寅 month</td>
+<td>03 Feb 20:02</td>
+</tr>
+<tr class="qi">
+<td>雨水</td>
+<td>Rain Water</td>
+<td>
+</td>
+<td>18 Feb 15:51</td>
+</tr>
+<tr class="jie">
+<td>惊蛰</td>
+<td>Awakening of Insects</td>
+<td>starts 卯 month</td>
+<td>05 Mar 13:59</td>
+</tr>
+<tr class="qi">
+<td>春分</td>
+<td>Spring Equinox</td>
+<td>
+</td>
+<td>20 Mar 14:45</td>
+</tr>
+<tr class="jie">
+<td>清明</td>
+<td>Clear and Bright</td>
+<td>starts 辰 month</td>
+<td>04 Apr 18:40</td>
+</tr>
+<tr class="qi">
+<td>谷雨</td>
+<td>Grain Rain</td>
+<td>
+</td>
+<td>20 Apr 01:39</td>
+</tr>
+<tr class="jie">
+<td>立夏</td>
+<td>Start of Summer</td>
+<td>starts 巳 month</td>
+<td>05 May 11:48</td>
+</tr>
+<tr class="qi">
+<td>小满</td>
+<td>Grain Buds</td>
+<td>
+</td>
+<td>21 May 00:36</td>
+</tr>
+<tr class="jie">
+<td>芒种</td>
+<td>Grain in Ear</td>
+<td>starts 午 month</td>
+<td>05 Jun 15:48</td>
+</tr>
+<tr class="qi">
+<td>夏至</td>
+<td>Summer Solstice</td>
+<td>
+</td>
+<td>21 Jun 08:24</td>
+</tr>
+<tr class="jie">
+<td>小暑</td>
+<td>Minor Heat</td>
+<td>starts 未 month</td>
+<td>07 Jul 01:56</td>
+</tr>
+<tr class="qi">
+<td>大暑</td>
+<td>Major Heat</td>
+<td>
+</td>
+<td>22 Jul 19:13</td>
+</tr>
+<tr class="jie">
+<td>立秋</td>
+<td>Start of Autumn</td>
+<td>starts 申 month</td>
+<td>07 Aug 11:42</td>
+</tr>
+<tr class="qi">
+<td>处暑</td>
+<td>End of Heat</td>
+<td>
+</td>
+<td>23 Aug 02:18</td>
+</tr>
+<tr class="jie">
+<td>白露</td>
+<td>White Dew</td>
+<td>starts 酉 month</td>
+<td>07 Sep 14:41</td>
+</tr>
+<tr class="qi">
+<td>秋分</td>
+<td>Autumn Equinox</td>
+<td>
+</td>
+<td>23 Sep 00:05</td>
+</tr>
+<tr class="jie">
+<td>寒露</td>
+<td>Cold Dew</td>
+<td>starts 戌 month</td>
+<td>08 Oct 06:29</td>
+</tr>
+<tr class="qi">
+<td>霜降</td>
+<td>Frost Descent</td>
+<td>
+</td>
+<td>23 Oct 09:37</td>
+</tr>
+<tr class="jie">
+<td>立冬</td>
+<td>Start of Winter</td>
+<td>starts 亥 month</td>
+<td>07 Nov 09:52</td>
+</tr>
+<tr class="qi">
+<td>小雪</td>
+<td>Minor Snow</td>
+<td>
+</td>
+<td>22 Nov 07:23</td>
+</tr>
+<tr class="jie">
+<td>大雪</td>
+<td>Major Snow</td>
+<td>starts 子 month</td>
+<td>07 Dec 02:52</td>
+</tr>
+<tr class="qi">
+<td>冬至</td>
+<td>Winter Solstice</td>
+<td>
+</td>
+<td>21 Dec 20:50</td>
+</tr>
+</tbody>
+</table>
+</section>
+</div>
+</div>
+
+==================== th ====================
+
+<div class="cal-groups">
+<span class="small muted">Calendar of:</span>
+<button class="person-chip active" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif">East Asian<!-- --> <span class="small">中 · 한 · 日</span>
+</button>
+<button class="person-chip" style="--accent:#7b1e2e;--gold:#c25e0a;--accent3:#c25e0a;--bg:#fbf2e4;--card:#fffaf1;--border:#e5cdab;--heading:#7b1e2e;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif Devanagari&#x27;, &#x27;Kohinoor Devanagari&#x27;, &#x27;Nirmala UI&#x27;, &#x27;Mangal&#x27;, serif">Indian and Thai<!-- --> <span class="small">भा · ไทย</span>
+</button>
+<button class="person-chip" style="--accent:#1f2f5c;--gold:#3a73ad;--accent3:#3a73ad;--bg:#f5efe0;--card:#fdf9ef;--border:#d6caab;--heading:#1f2f5c;--heading-font:Garamond, &#x27;EB Garamond&#x27;, Baskerville, &#x27;Baskerville Old Face&#x27;, &#x27;Hoefler Text&#x27;, Georgia, serif">Western<!-- --> <span class="small">☉ · 1–9</span>
+</button>
+</div>
+<div class="cal-arts">
+<button class="person-chip active" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif">Chinese almanac<!-- --> <span class="small">萬年曆</span>
+</button>
+<button class="person-chip" style="--accent:#5b2a86;--gold:#9a7419;--accent3:#9a7419;--bg:#f4eff6;--card:#fcfafd;--border:#d6c8df;--heading:#4a1f70;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti TC&#x27;, &#x27;PMingLiU&#x27;, &#x27;MingLiU&#x27;, serif">Zi Wei<!-- --> <span class="small">紫微</span>
+</button>
+<button class="person-chip" style="--accent:#1f6b52;--gold:#8a682c;--accent3:#8a682c;--bg:#edf2ea;--card:#fafcf7;--border:#c2d2bd;--heading:#195843;--heading-font:&#x27;Hoefler Text&#x27;, Georgia, &#x27;Kaiti TC&#x27;, &#x27;STKaiti&#x27;, &#x27;KaiTi&#x27;, &#x27;BiauKai&#x27;, &#x27;Noto Serif TC&#x27;, serif">Feng shui<!-- --> <span class="small">玄空飛星</span>
+</button>
+<button class="person-chip" style="--accent:#1f4e8c;--gold:#b3261e;--accent3:#b08300;--bg:#f9f7f1;--card:#fffefa;--border:#dcd5c4;--heading:#1f4e8c;--heading-font:Georgia, &#x27;Nanum Myeongjo&#x27;, &#x27;AppleMyungjo&#x27;, &#x27;Batang&#x27;, &#x27;Noto Serif KR&#x27;, serif">Korean<!-- --> <span class="small">만세력</span>
+</button>
+<button class="person-chip" style="--accent:#2b3a6b;--gold:#c0442a;--accent3:#c0442a;--bg:#f4f1e8;--card:#fdfbf6;--border:#d4cdbc;--heading:#24315c;--heading-font:&#x27;Iowan Old Style&#x27;, Georgia, &#x27;Hiragino Mincho ProN&#x27;, &#x27;Yu Mincho&#x27;, &#x27;YuMincho&#x27;, &#x27;Noto Serif JP&#x27;, &#x27;MS PMincho&#x27;, serif">Japanese<!-- --> <span class="small">九星 六曜</span>
+</button>
+</div>
+<div class="art-theme cal-theme" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif" data-art="bazi">
+<div class="calendar">
+<h2>Bazi calendar 萬年曆</h2>
+<div class="controls">
+<label>Year<!-- --> <input size="6" type="text" inputMode="numeric" value="2026"/>
+</label>
+<label>Month<select>
+<option value="1">January</option>
+<option value="2">February</option>
+<option value="3">March</option>
+<option value="4">April</option>
+<option value="5">May</option>
+<option value="6">June</option>
+<option value="7">July</option>
+<option value="8">August</option>
+<option value="9">September</option>
+<option value="10">October</option>
+<option value="11">November</option>
+<option value="12" selected="">December</option>
+</select>
+</label>
+<label>Time zone (UTC±hours)<!-- --> <input size="5" type="text" inputMode="decimal" value="0"/>
+</label>
+<label>Hour 23:00–00:00 belongs to<select>
+<option value="next-day" selected="">the next day</option>
+<option value="same-day">the same day</option>
+</select>
+</label>
+<label class="wide">Chart to compare (year month day hour)<!-- --> <input placeholder="庚午 戊寅 甲子 丙寅" value=""/>
+</label>
+</div>
+<div class="grid">
+<div class="wd">Mon</div>
+<div class="wd">Tue</div>
+<div class="wd">Wed</div>
+<div class="wd">Thu</div>
+<div class="wd">Fri</div>
+<div class="wd">Sat</div>
+<div class="wd">Sun</div>
+<div>
+</div>
+<button class="day  ">
+<span class="date">1</span>
+<span class="lunar">廿三</span>
+<span class="pillar el-earth">己酉</span>
+</button>
+<button class="day  ">
+<span class="date">2</span>
+<span class="lunar">廿四</span>
+<span class="pillar el-metal">庚戌</span>
+</button>
+<button class="day  ">
+<span class="date">3</span>
+<span class="lunar">廿五</span>
+<span class="pillar el-metal">辛亥</span>
+</button>
+<button class="day  ">
+<span class="date">4</span>
+<span class="lunar">廿六</span>
+<span class="pillar el-water">壬子</span>
+</button>
+<button class="day  ">
+<span class="date">5</span>
+<span class="lunar">廿七</span>
+<span class="pillar el-water">癸丑</span>
+</button>
+<button class="day  ">
+<span class="date">6</span>
+<span class="lunar">廿八</span>
+<span class="pillar el-wood">甲寅</span>
+</button>
+<button class="day  ">
+<span class="date">7</span>
+<span class="lunar">廿九</span>
+<span class="pillar el-wood">乙卯</span>
+<span class="term jie">大雪</span>
+</button>
+<button class="day  ">
+<span class="date">8</span>
+<span class="lunar">三十</span>
+<span class="pillar el-fire">丙辰</span>
+</button>
+<button class="day  ">
+<span class="date">9</span>
+<span class="lunar">冬月</span>
+<span class="pillar el-fire">丁巳</span>
+</button>
+<button class="day  ">
+<span class="date">10</span>
+<span class="lunar">初二</span>
+<span class="pillar el-earth">戊午</span>
+</button>
+<button class="day  ">
+<span class="date">11</span>
+<span class="lunar">初三</span>
+<span class="pillar el-earth">己未</span>
+</button>
+<button class="day  ">
+<span class="date">12</span>
+<span class="lunar">初四</span>
+<span class="pillar el-metal">庚申</span>
+</button>
+<button class="day  ">
+<span class="date">13</span>
+<span class="lunar">初五</span>
+<span class="pillar el-metal">辛酉</span>
+</button>
+<button class="day  ">
+<span class="date">14</span>
+<span class="lunar">初六</span>
+<span class="pillar el-water">壬戌</span>
+</button>
+<button class="day  ">
+<span class="date">15</span>
+<span class="lunar">初七</span>
+<span class="pillar el-water">癸亥</span>
+</button>
+<button class="day  ">
+<span class="date">16</span>
+<span class="lunar">初八</span>
+<span class="pillar el-wood">甲子</span>
+</button>
+<button class="day  ">
+<span class="date">17</span>
+<span class="lunar">初九</span>
+<span class="pillar el-wood">乙丑</span>
+</button>
+<button class="day  ">
+<span class="date">18</span>
+<span class="lunar">初十</span>
+<span class="pillar el-fire">丙寅</span>
+</button>
+<button class="day  ">
+<span class="date">19</span>
+<span class="lunar">十一</span>
+<span class="pillar el-fire">丁卯</span>
+</button>
+<button class="day  ">
+<span class="date">20</span>
+<span class="lunar">十二</span>
+<span class="pillar el-earth">戊辰</span>
+</button>
+<button class="day  ">
+<span class="date">21</span>
+<span class="lunar">十三</span>
+<span class="pillar el-earth">己巳</span>
+<span class="term qi">冬至</span>
+</button>
+<button class="day  ">
+<span class="date">22</span>
+<span class="lunar">十四</span>
+<span class="pillar el-metal">庚午</span>
+</button>
+<button class="day  ">
+<span class="date">23</span>
+<span class="lunar">十五</span>
+<span class="pillar el-metal">辛未</span>
+</button>
+<button class="day  ">
+<span class="date">24</span>
+<span class="lunar">十六</span>
+<span class="pillar el-water">壬申</span>
+</button>
+<button class="day  ">
+<span class="date">25</span>
+<span class="lunar">十七</span>
+<span class="pillar el-water">癸酉</span>
+</button>
+<button class="day  ">
+<span class="date">26</span>
+<span class="lunar">十八</span>
+<span class="pillar el-wood">甲戌</span>
+</button>
+<button class="day  ">
+<span class="date">27</span>
+<span class="lunar">十九</span>
+<span class="pillar el-wood">乙亥</span>
+</button>
+<button class="day  ">
+<span class="date">28</span>
+<span class="lunar">二十</span>
+<span class="pillar el-fire">丙子</span>
+</button>
+<button class="day  ">
+<span class="date">29</span>
+<span class="lunar">廿一</span>
+<span class="pillar el-fire">丁丑</span>
+</button>
+<button class="day  ">
+<span class="date">30</span>
+<span class="lunar">廿二</span>
+<span class="pillar el-earth">戊寅</span>
+</button>
+<button class="day  ">
+<span class="date">31</span>
+<span class="lunar">廿三</span>
+<span class="pillar el-earth">己卯</span>
+</button>
+</div>
+<div class="export">
+<button>Copy month for Claude</button>
+<button>Copy year for Claude</button>
+<button>Download year as CSV</button>
+</div>
+<section>
+<h2>Solar terms 2026</h2>
+<table>
+<tbody>
+<tr class="jie">
+<td>小寒</td>
+<td>Minor Cold</td>
+<td>starts 丑 month</td>
+<td>05 Jan 08:23</td>
+</tr>
+<tr class="qi">
+<td>大寒</td>
+<td>Major Cold</td>
+<td>
+</td>
+<td>20 Jan 01:44</td>
+</tr>
+<tr class="jie">
+<td>立春</td>
+<td>Start of Spring</td>
+<td>starts 寅 month</td>
+<td>03 Feb 20:02</td>
+</tr>
+<tr class="qi">
+<td>雨水</td>
+<td>Rain Water</td>
+<td>
+</td>
+<td>18 Feb 15:51</td>
+</tr>
+<tr class="jie">
+<td>惊蛰</td>
+<td>Awakening of Insects</td>
+<td>starts 卯 month</td>
+<td>05 Mar 13:59</td>
+</tr>
+<tr class="qi">
+<td>春分</td>
+<td>Spring Equinox</td>
+<td>
+</td>
+<td>20 Mar 14:45</td>
+</tr>
+<tr class="jie">
+<td>清明</td>
+<td>Clear and Bright</td>
+<td>starts 辰 month</td>
+<td>04 Apr 18:40</td>
+</tr>
+<tr class="qi">
+<td>谷雨</td>
+<td>Grain Rain</td>
+<td>
+</td>
+<td>20 Apr 01:39</td>
+</tr>
+<tr class="jie">
+<td>立夏</td>
+<td>Start of Summer</td>
+<td>starts 巳 month</td>
+<td>05 May 11:48</td>
+</tr>
+<tr class="qi">
+<td>小满</td>
+<td>Grain Buds</td>
+<td>
+</td>
+<td>21 May 00:36</td>
+</tr>
+<tr class="jie">
+<td>芒种</td>
+<td>Grain in Ear</td>
+<td>starts 午 month</td>
+<td>05 Jun 15:48</td>
+</tr>
+<tr class="qi">
+<td>夏至</td>
+<td>Summer Solstice</td>
+<td>
+</td>
+<td>21 Jun 08:24</td>
+</tr>
+<tr class="jie">
+<td>小暑</td>
+<td>Minor Heat</td>
+<td>starts 未 month</td>
+<td>07 Jul 01:56</td>
+</tr>
+<tr class="qi">
+<td>大暑</td>
+<td>Major Heat</td>
+<td>
+</td>
+<td>22 Jul 19:13</td>
+</tr>
+<tr class="jie">
+<td>立秋</td>
+<td>Start of Autumn</td>
+<td>starts 申 month</td>
+<td>07 Aug 11:42</td>
+</tr>
+<tr class="qi">
+<td>处暑</td>
+<td>End of Heat</td>
+<td>
+</td>
+<td>23 Aug 02:18</td>
+</tr>
+<tr class="jie">
+<td>白露</td>
+<td>White Dew</td>
+<td>starts 酉 month</td>
+<td>07 Sep 14:41</td>
+</tr>
+<tr class="qi">
+<td>秋分</td>
+<td>Autumn Equinox</td>
+<td>
+</td>
+<td>23 Sep 00:05</td>
+</tr>
+<tr class="jie">
+<td>寒露</td>
+<td>Cold Dew</td>
+<td>starts 戌 month</td>
+<td>08 Oct 06:29</td>
+</tr>
+<tr class="qi">
+<td>霜降</td>
+<td>Frost Descent</td>
+<td>
+</td>
+<td>23 Oct 09:37</td>
+</tr>
+<tr class="jie">
+<td>立冬</td>
+<td>Start of Winter</td>
+<td>starts 亥 month</td>
+<td>07 Nov 09:52</td>
+</tr>
+<tr class="qi">
+<td>小雪</td>
+<td>Minor Snow</td>
+<td>
+</td>
+<td>22 Nov 07:23</td>
+</tr>
+<tr class="jie">
+<td>大雪</td>
+<td>Major Snow</td>
+<td>starts 子 month</td>
+<td>07 Dec 02:52</td>
+</tr>
+<tr class="qi">
+<td>冬至</td>
+<td>Winter Solstice</td>
+<td>
+</td>
+<td>21 Dec 20:50</td>
+</tr>
+</tbody>
+</table>
+</section>
+</div>
+</div>

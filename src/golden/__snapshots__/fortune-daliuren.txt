@@ -1,0 +1,706 @@
+
+==================== cast 2026-12-15 12:00 ====================
+
+{
+  "also": [],
+  "day": {
+    "branch": "亥",
+    "stem": "癸"
+  },
+  "daytime": true,
+  "general": "寅",
+  "generals": {
+    "丑": "勾陳",
+    "亥": "天空",
+    "午": "天后",
+    "卯": "朱雀",
+    "子": "青龍",
+    "寅": "六合",
+    "巳": "貴人",
+    "戌": "白虎",
+    "未": "太陰",
+    "申": "玄武",
+    "辰": "螣蛇",
+    "酉": "太常"
+  },
+  "hour": "午",
+  "label": "癸亥日 午時, 功曹 寅 general (after 小雪)",
+  "lessons": [
+    {
+      "lower": "癸",
+      "n": 1,
+      "rel": "上生下",
+      "seat": "丑",
+      "upper": "酉"
+    },
+    {
+      "lower": "酉",
+      "n": 2,
+      "rel": "上剋下",
+      "seat": "酉",
+      "upper": "巳"
+    },
+    {
+      "lower": "亥",
+      "n": 3,
+      "rel": "上剋下",
+      "seat": "亥",
+      "upper": "未"
+    },
+    {
+      "lower": "未",
+      "n": 4,
+      "rel": "上剋下",
+      "seat": "未",
+      "upper": "卯"
+    }
+  ],
+  "method": "涉害",
+  "plate": {
+    "丑": "酉",
+    "亥": "未",
+    "午": "寅",
+    "卯": "亥",
+    "子": "申",
+    "寅": "戌",
+    "巳": "丑",
+    "戌": "午",
+    "未": "卯",
+    "申": "辰",
+    "辰": "子",
+    "酉": "巳"
+  },
+  "qi": "小雪",
+  "transmissions": [
+    {
+      "branch": "未",
+      "general": "太陰",
+      "kin": "官鬼",
+      "stem": "己",
+      "void": false
+    },
+    {
+      "branch": "卯",
+      "general": "朱雀",
+      "kin": "子孫",
+      "stem": "乙",
+      "void": false
+    },
+    {
+      "branch": "亥",
+      "general": "天空",
+      "kin": "兄弟",
+      "stem": "癸",
+      "void": false
+    }
+  ],
+  "voids": [
+    "子",
+    "丑"
+  ]
+}
+
+==================== cast 2026-12-15 12:00: text ====================
+
+大六壬: Question?
+癸亥日 午時, 功曹 寅 general (after 小雪)
+Daytime noble; void 子丑
+Four lessons: 1) 酉 over 癸 (上生下); 2) 巳 over 酉 (上剋下); 3) 未 over 亥 (上剋下); 4) 卯 over 未 (上剋下)
+Method: 涉害. Wading through harm (涉害): several lessons have harm and kinship cannot choose; the one seated deepest in harm is taken.
+Three transmissions: 己未 太陰 Great Yin 官鬼 → 乙卯 朱雀 Vermilion Bird 子孫 → 癸亥 天空 Heavenly Void 兄弟
++ The start, 未 with 太陰 (Great Yin): quiet help, women and hidden plans; as 官鬼, work, the law, a husband or boyfriend; also illness and pressure.
+− The middle, 卯 with 朱雀 (Vermilion Bird): words, letters, news and quarrels; as 子孫, children, joy and rest; it removes trouble.
+− The end, 亥 with 天空 (Heavenly Void): empty talk, deceit and plans with no substance; as 兄弟, peers and rivals; money shared or spent.
+Overall: Mixed.
+
+==================== cast 2026-12-15 12:00: leaning (en) ====================
+
+label: 癸亥日 午時, 功曹 寅 general (after 小雪)
+{
+  "points": [
+    {
+      "stage": 0,
+      "text": "The start, 未 with 太陰 (Great Yin): quiet help, women and hidden plans; as 官鬼, work, the law, a husband or boyfriend; also illness and pressure.",
+      "weight": 0.5
+    },
+    {
+      "stage": 1,
+      "text": "The middle, 卯 with 朱雀 (Vermilion Bird): words, letters, news and quarrels; as 子孫, children, joy and rest; it removes trouble.",
+      "weight": -0.5
+    },
+    {
+      "stage": 2,
+      "text": "The end, 亥 with 天空 (Heavenly Void): empty talk, deceit and plans with no substance; as 兄弟, peers and rivals; money shared or spent.",
+      "weight": -0.5
+    }
+  ],
+  "tone": "mixed"
+}
+
+==================== cast 2026-12-15 12:00: leaning (th) ====================
+
+label: 癸亥日 午時 · แม่ทัพเดือน 功曹 寅 (หลัง 小雪)
+{
+  "points": [
+    {
+      "stage": 0,
+      "text": "ทอดแรก 未 คู่กับ 太陰 (หยินใหญ่) หมายถึงความช่วยเหลือเงียบ ๆ ผู้หญิง และแผนลับ ในฐานะ 官鬼 (ธาตุอำนาจ) คืองาน กฎหมาย สามีหรือแฟนหนุ่ม รวมถึงโรคและแรงกดดัน",
+      "weight": 0.5
+    },
+    {
+      "stage": 1,
+      "text": "ทอดกลาง 卯 คู่กับ 朱雀 (หงส์แดง) หมายถึงคำพูด จดหมาย ข่าวสาร และการทะเลาะ ในฐานะ 子孫 (ธาตุแสดงออก) คือลูก ความสุข และการพักผ่อน ช่วยปัดเรื่องร้าย",
+      "weight": -0.5
+    },
+    {
+      "stage": 2,
+      "text": "ทอดท้าย 亥 คู่กับ 天空 (ฟ้าว่าง) หมายถึงคำพูดลม ๆ แล้ง ๆ การหลอกลวง และแผนที่ไม่มีอะไรจริง ในฐานะ 兄弟 (ธาตุเพื่อน) คือเพื่อนและคู่แข่ง เงินที่ต้องแบ่งหรือจ่ายออกไป",
+      "weight": -0.5
+    }
+  ],
+  "tone": "mixed"
+}
+
+==================== cast 2027-02-06 09:30 ====================
+
+{
+  "also": [],
+  "day": {
+    "branch": "辰",
+    "stem": "丙"
+  },
+  "daytime": true,
+  "general": "子",
+  "generals": {
+    "丑": "朱雀",
+    "亥": "貴人",
+    "午": "白虎",
+    "卯": "勾陳",
+    "子": "螣蛇",
+    "寅": "六合",
+    "巳": "天空",
+    "戌": "天后",
+    "未": "太常",
+    "申": "玄武",
+    "辰": "青龍",
+    "酉": "太陰"
+  },
+  "hour": "巳",
+  "label": "丙辰日 巳時, 神后 子 general (after 大寒)",
+  "lessons": [
+    {
+      "lower": "丙",
+      "n": 1,
+      "rel": "上剋下",
+      "seat": "巳",
+      "upper": "子"
+    },
+    {
+      "lower": "子",
+      "n": 2,
+      "rel": "上剋下",
+      "seat": "子",
+      "upper": "未"
+    },
+    {
+      "lower": "辰",
+      "n": 3,
+      "rel": "下賊上",
+      "seat": "辰",
+      "upper": "亥"
+    },
+    {
+      "lower": "亥",
+      "n": 4,
+      "rel": "下賊上",
+      "seat": "亥",
+      "upper": "午"
+    }
+  ],
+  "method": "比用",
+  "plate": {
+    "丑": "申",
+    "亥": "午",
+    "午": "丑",
+    "卯": "戌",
+    "子": "未",
+    "寅": "酉",
+    "巳": "子",
+    "戌": "巳",
+    "未": "寅",
+    "申": "卯",
+    "辰": "亥",
+    "酉": "辰"
+  },
+  "qi": "大寒",
+  "transmissions": [
+    {
+      "branch": "午",
+      "general": "白虎",
+      "kin": "兄弟",
+      "stem": "戊",
+      "void": false
+    },
+    {
+      "branch": "丑",
+      "general": "朱雀",
+      "kin": "子孫",
+      "void": true
+    },
+    {
+      "branch": "申",
+      "general": "玄武",
+      "kin": "妻財",
+      "stem": "庚",
+      "void": false
+    }
+  ],
+  "voids": [
+    "子",
+    "丑"
+  ]
+}
+
+==================== cast 2027-02-06 09:30: text ====================
+
+大六壬: Question?
+丙辰日 巳時, 神后 子 general (after 大寒)
+Daytime noble; void 子丑
+Four lessons: 1) 子 over 丙 (上剋下); 2) 未 over 子 (上剋下); 3) 亥 over 辰 (下賊上); 4) 午 over 亥 (下賊上)
+Method: 比用. Kinship (比用): several lessons have harm; the one that matches the day stem’s yin or yang is taken.
+Three transmissions: 戊午 白虎 White Tiger 兄弟 → –丑 朱雀 Vermilion Bird 子孫 void → 庚申 玄武 Black Warrior 妻財
+− The start, 午 with 白虎 (White Tiger): force, illness, injury and loss; as 兄弟, peers and rivals; money shared or spent.
+− The middle, 丑 with 朱雀 (Vermilion Bird): words, letters, news and quarrels; as 子孫, children, joy and rest; it removes trouble.
+− 丑 is void this ten-day week, so that stage comes to little.
+− The end, 申 with 玄武 (Black Warrior): theft, secrets and loss; as 妻財, money, a wife or girlfriend, and goods.
++ The day stem (you) controls the end: you can take hold of the result, with effort.
+Overall: Leans poor.
+
+==================== cast 2027-02-06 09:30: leaning (en) ====================
+
+label: 丙辰日 巳時, 神后 子 general (after 大寒)
+{
+  "points": [
+    {
+      "stage": 0,
+      "text": "The start, 午 with 白虎 (White Tiger): force, illness, injury and loss; as 兄弟, peers and rivals; money shared or spent.",
+      "weight": -0.5
+    },
+    {
+      "stage": 1,
+      "text": "The middle, 丑 with 朱雀 (Vermilion Bird): words, letters, news and quarrels; as 子孫, children, joy and rest; it removes trouble.",
+      "weight": -0.5
+    },
+    {
+      "text": "丑 is void this ten-day week, so that stage comes to little.",
+      "weight": -0.5
+    },
+    {
+      "stage": 2,
+      "text": "The end, 申 with 玄武 (Black Warrior): theft, secrets and loss; as 妻財, money, a wife or girlfriend, and goods.",
+      "weight": -0.5
+    },
+    {
+      "text": "The day stem (you) controls the end: you can take hold of the result, with effort.",
+      "weight": 0.5
+    }
+  ],
+  "tone": "poor"
+}
+
+==================== cast 2027-02-06 09:30: leaning (th) ====================
+
+label: 丙辰日 巳時 · แม่ทัพเดือน 神后 子 (หลัง 大寒)
+{
+  "points": [
+    {
+      "stage": 0,
+      "text": "ทอดแรก 午 คู่กับ 白虎 (เสือขาว) หมายถึงความรุนแรง ความเจ็บป่วย การบาดเจ็บ และการสูญเสีย ในฐานะ 兄弟 (ธาตุเพื่อน) คือเพื่อนและคู่แข่ง เงินที่ต้องแบ่งหรือจ่ายออกไป",
+      "weight": -0.5
+    },
+    {
+      "stage": 1,
+      "text": "ทอดกลาง 丑 คู่กับ 朱雀 (หงส์แดง) หมายถึงคำพูด จดหมาย ข่าวสาร และการทะเลาะ ในฐานะ 子孫 (ธาตุแสดงออก) คือลูก ความสุข และการพักผ่อน ช่วยปัดเรื่องร้าย",
+      "weight": -0.5
+    },
+    {
+      "text": "丑 ว่างในรอบสิบวันนี้ ช่วงนั้นจึงไม่ค่อยเป็นผล",
+      "weight": -0.5
+    },
+    {
+      "stage": 2,
+      "text": "ทอดท้าย 申 คู่กับ 玄武 (เต่าดำ) หมายถึงการลักขโมย ความลับ และการสูญเสีย ในฐานะ 妻財 (ธาตุทรัพย์) คือเงิน ภรรยาหรือแฟนสาว และข้าวของ",
+      "weight": -0.5
+    },
+    {
+      "text": "ก้านของวัน (ตัวคุณ) ข่มทอดท้าย คุณคุมผลได้ แต่ต้องออกแรง",
+      "weight": 0.5
+    }
+  ],
+  "tone": "poor"
+}
+
+==================== board 甲子, 午 hour, general 亥 ====================
+
+{
+  "also": [],
+  "day": {
+    "branch": "子",
+    "stem": "甲"
+  },
+  "daytime": true,
+  "general": "亥",
+  "generals": {
+    "丑": "貴人",
+    "亥": "朱雀",
+    "午": "白虎",
+    "卯": "太陰",
+    "子": "螣蛇",
+    "寅": "天后",
+    "巳": "太常",
+    "戌": "六合",
+    "未": "天空",
+    "申": "青龍",
+    "辰": "玄武",
+    "酉": "勾陳"
+  },
+  "hour": "午",
+  "label": "",
+  "lessons": [
+    {
+      "lower": "甲",
+      "n": 1,
+      "rel": "下賊上",
+      "seat": "寅",
+      "upper": "未"
+    },
+    {
+      "lower": "未",
+      "n": 2,
+      "rel": "下賊上",
+      "seat": "未",
+      "upper": "子"
+    },
+    {
+      "lower": "子",
+      "n": 3,
+      "rel": "下賊上",
+      "seat": "子",
+      "upper": "巳"
+    },
+    {
+      "lower": "巳",
+      "n": 4,
+      "rel": "下生上",
+      "seat": "巳",
+      "upper": "戌"
+    }
+  ],
+  "method": "比用",
+  "plate": {
+    "丑": "午",
+    "亥": "辰",
+    "午": "亥",
+    "卯": "申",
+    "子": "巳",
+    "寅": "未",
+    "巳": "戌",
+    "戌": "卯",
+    "未": "子",
+    "申": "丑",
+    "辰": "酉",
+    "酉": "寅"
+  },
+  "transmissions": [
+    {
+      "branch": "子",
+      "general": "螣蛇",
+      "kin": "父母",
+      "stem": "甲",
+      "void": false
+    },
+    {
+      "branch": "巳",
+      "general": "太常",
+      "kin": "子孫",
+      "stem": "己",
+      "void": false
+    },
+    {
+      "branch": "戌",
+      "general": "六合",
+      "kin": "妻財",
+      "void": true
+    }
+  ],
+  "voids": [
+    "戌",
+    "亥"
+  ]
+}
+
+==================== board 甲子, 午 hour, general 亥: text ====================
+
+大六壬: Question?
+甲子日 午時, general 亥
+Daytime noble; void 戌亥
+Four lessons: 1) 未 over 甲 (下賊上); 2) 子 over 未 (下賊上); 3) 巳 over 子 (下賊上); 4) 戌 over 巳 (下生上)
+Method: 比用. Kinship (比用): several lessons have harm; the one that matches the day stem’s yin or yang is taken.
+Three transmissions: 甲子 螣蛇 Flying Serpent 父母 → 己巳 太常 Grand Constant 子孫 → –戌 六合 Six Harmony 妻財 void
+− The start, 子 with 螣蛇 (Flying Serpent): fright, worry and strange happenings; as 父母, elders, documents, a home and help that supports you.
++ The middle, 巳 with 太常 (Grand Constant): food, clothing, feasts and steady gains; as 子孫, children, joy and rest; it removes trouble.
++ The end, 戌 with 六合 (Six Harmony): agreements, marriage, go-betweens and deals; as 妻財, money, a wife or girlfriend, and goods.
+− 戌 is void this ten-day week, so that stage comes to little.
++ The day stem (you) controls the end: you can take hold of the result, with effort.
+Overall: Mixed.
+
+==================== board 甲子, 午 hour, general 亥: leaning (en) ====================
+
+label: 
+{
+  "points": [
+    {
+      "stage": 0,
+      "text": "The start, 子 with 螣蛇 (Flying Serpent): fright, worry and strange happenings; as 父母, elders, documents, a home and help that supports you.",
+      "weight": -0.5
+    },
+    {
+      "stage": 1,
+      "text": "The middle, 巳 with 太常 (Grand Constant): food, clothing, feasts and steady gains; as 子孫, children, joy and rest; it removes trouble.",
+      "weight": 0.5
+    },
+    {
+      "stage": 2,
+      "text": "The end, 戌 with 六合 (Six Harmony): agreements, marriage, go-betweens and deals; as 妻財, money, a wife or girlfriend, and goods.",
+      "weight": 0.5
+    },
+    {
+      "text": "戌 is void this ten-day week, so that stage comes to little.",
+      "weight": -0.5
+    },
+    {
+      "text": "The day stem (you) controls the end: you can take hold of the result, with effort.",
+      "weight": 0.5
+    }
+  ],
+  "tone": "mixed"
+}
+
+==================== board 甲子, 午 hour, general 亥: leaning (th) ====================
+
+label: 甲子日 午時 · แม่ทัพเดือน 登明 亥
+{
+  "points": [
+    {
+      "stage": 0,
+      "text": "ทอดแรก 子 คู่กับ 螣蛇 (งูบิน) หมายถึงความตกใจ ความกังวล และเรื่องแปลกประหลาด ในฐานะ 父母 (ธาตุอุปถัมภ์) คือผู้ใหญ่ เอกสาร บ้าน และความช่วยเหลือที่ค้ำคุณไว้",
+      "weight": -0.5
+    },
+    {
+      "stage": 1,
+      "text": "ทอดกลาง 巳 คู่กับ 太常 (ไท่ฉาง) หมายถึงอาหาร เสื้อผ้า งานเลี้ยง และรายได้ที่มั่นคง ในฐานะ 子孫 (ธาตุแสดงออก) คือลูก ความสุข และการพักผ่อน ช่วยปัดเรื่องร้าย",
+      "weight": 0.5
+    },
+    {
+      "stage": 2,
+      "text": "ทอดท้าย 戌 คู่กับ 六合 (หกประสาน) หมายถึงข้อตกลง การแต่งงาน คนกลาง และการค้า ในฐานะ 妻財 (ธาตุทรัพย์) คือเงิน ภรรยาหรือแฟนสาว และข้าวของ",
+      "weight": 0.5
+    },
+    {
+      "text": "戌 ว่างในรอบสิบวันนี้ ช่วงนั้นจึงไม่ค่อยเป็นผล",
+      "weight": -0.5
+    },
+    {
+      "text": "ก้านของวัน (ตัวคุณ) ข่มทอดท้าย คุณคุมผลได้ แต่ต้องออกแรง",
+      "weight": 0.5
+    }
+  ],
+  "tone": "mixed"
+}
+
+==================== board 癸亥, 子 hour, general 子 (伏吟) ====================
+
+{
+  "also": [],
+  "day": {
+    "branch": "亥",
+    "stem": "癸"
+  },
+  "daytime": false,
+  "general": "子",
+  "generals": {
+    "丑": "太陰",
+    "亥": "太常",
+    "午": "六合",
+    "卯": "貴人",
+    "子": "玄武",
+    "寅": "天后",
+    "巳": "朱雀",
+    "戌": "白虎",
+    "未": "勾陳",
+    "申": "青龍",
+    "辰": "螣蛇",
+    "酉": "天空"
+  },
+  "hour": "子",
+  "label": "",
+  "lessons": [
+    {
+      "lower": "癸",
+      "n": 1,
+      "rel": "上剋下",
+      "seat": "丑",
+      "upper": "丑"
+    },
+    {
+      "lower": "丑",
+      "n": 2,
+      "rel": "比和",
+      "seat": "丑",
+      "upper": "丑"
+    },
+    {
+      "lower": "亥",
+      "n": 3,
+      "rel": "比和",
+      "seat": "亥",
+      "upper": "亥"
+    },
+    {
+      "lower": "亥",
+      "n": 4,
+      "rel": "比和",
+      "seat": "亥",
+      "upper": "亥"
+    }
+  ],
+  "method": "伏吟",
+  "plate": {
+    "丑": "丑",
+    "亥": "亥",
+    "午": "午",
+    "卯": "卯",
+    "子": "子",
+    "寅": "寅",
+    "巳": "巳",
+    "戌": "戌",
+    "未": "未",
+    "申": "申",
+    "辰": "辰",
+    "酉": "酉"
+  },
+  "transmissions": [
+    {
+      "branch": "丑",
+      "general": "太陰",
+      "kin": "官鬼",
+      "void": true
+    },
+    {
+      "branch": "戌",
+      "general": "白虎",
+      "kin": "官鬼",
+      "stem": "壬",
+      "void": false
+    },
+    {
+      "branch": "未",
+      "general": "勾陳",
+      "kin": "官鬼",
+      "stem": "己",
+      "void": false
+    }
+  ],
+  "voids": [
+    "子",
+    "丑"
+  ]
+}
+
+==================== board 癸亥, 子 hour, general 子 (伏吟): text ====================
+
+大六壬: Question?
+癸亥日 子時, general 子
+Night-time noble; void 子丑
+Four lessons: 1) 丑 over 癸 (上剋下); 2) 丑 over 丑 (比和); 3) 亥 over 亥 (比和); 4) 亥 over 亥 (比和)
+Method: 伏吟. Hidden groan (伏吟): the heaven plate lies exactly on the earth plate; things are stuck and quiet.
+Three transmissions: –丑 太陰 Great Yin 官鬼 void → 壬戌 白虎 White Tiger 官鬼 → 己未 勾陳 Hooked Array 官鬼
++ The start, 丑 with 太陰 (Great Yin): quiet help, women and hidden plans; as 官鬼, work, the law, a husband or boyfriend; also illness and pressure.
+− 丑 is void this ten-day week, so that stage comes to little.
+− The middle, 戌 with 白虎 (White Tiger): force, illness, injury and loss; as 官鬼, work, the law, a husband or boyfriend; also illness and pressure.
+− The end, 未 with 勾陳 (Hooked Array): delay, land, fights and lawsuits; as 官鬼, work, the law, a husband or boyfriend; also illness and pressure.
+− The end controls the day stem (you): the outcome presses on you.
+− Hidden groan: things are stuck; waiting suits better than moving.
+Overall: Leans poor.
+
+==================== board 癸亥, 子 hour, general 子 (伏吟): leaning (en) ====================
+
+label: 
+{
+  "points": [
+    {
+      "stage": 0,
+      "text": "The start, 丑 with 太陰 (Great Yin): quiet help, women and hidden plans; as 官鬼, work, the law, a husband or boyfriend; also illness and pressure.",
+      "weight": 0.5
+    },
+    {
+      "text": "丑 is void this ten-day week, so that stage comes to little.",
+      "weight": -0.5
+    },
+    {
+      "stage": 1,
+      "text": "The middle, 戌 with 白虎 (White Tiger): force, illness, injury and loss; as 官鬼, work, the law, a husband or boyfriend; also illness and pressure.",
+      "weight": -0.5
+    },
+    {
+      "stage": 2,
+      "text": "The end, 未 with 勾陳 (Hooked Array): delay, land, fights and lawsuits; as 官鬼, work, the law, a husband or boyfriend; also illness and pressure.",
+      "weight": -0.5
+    },
+    {
+      "text": "The end controls the day stem (you): the outcome presses on you.",
+      "weight": -1.5
+    },
+    {
+      "text": "Hidden groan: things are stuck; waiting suits better than moving.",
+      "weight": -0.5
+    }
+  ],
+  "tone": "poor"
+}
+
+==================== board 癸亥, 子 hour, general 子 (伏吟): leaning (th) ====================
+
+label: 癸亥日 子時 · แม่ทัพเดือน 神后 子
+{
+  "points": [
+    {
+      "stage": 0,
+      "text": "ทอดแรก 丑 คู่กับ 太陰 (หยินใหญ่) หมายถึงความช่วยเหลือเงียบ ๆ ผู้หญิง และแผนลับ ในฐานะ 官鬼 (ธาตุอำนาจ) คืองาน กฎหมาย สามีหรือแฟนหนุ่ม รวมถึงโรคและแรงกดดัน",
+      "weight": 0.5
+    },
+    {
+      "text": "丑 ว่างในรอบสิบวันนี้ ช่วงนั้นจึงไม่ค่อยเป็นผล",
+      "weight": -0.5
+    },
+    {
+      "stage": 1,
+      "text": "ทอดกลาง 戌 คู่กับ 白虎 (เสือขาว) หมายถึงความรุนแรง ความเจ็บป่วย การบาดเจ็บ และการสูญเสีย ในฐานะ 官鬼 (ธาตุอำนาจ) คืองาน กฎหมาย สามีหรือแฟนหนุ่ม รวมถึงโรคและแรงกดดัน",
+      "weight": -0.5
+    },
+    {
+      "stage": 2,
+      "text": "ทอดท้าย 未 คู่กับ 勾陳 (โกวเฉิน) หมายถึงความล่าช้า ที่ดิน การวิวาท และคดีความ ในฐานะ 官鬼 (ธาตุอำนาจ) คืองาน กฎหมาย สามีหรือแฟนหนุ่ม รวมถึงโรคและแรงกดดัน",
+      "weight": -0.5
+    },
+    {
+      "text": "ทอดท้ายข่มก้านของวัน (ตัวคุณ) ผลลัพธ์จะกดดันคุณ",
+      "weight": -1.5
+    },
+    {
+      "text": "ครวญซ่อน เรื่องติดขัด รอดีกว่าขยับ",
+      "weight": -0.5
+    }
+  ],
+  "tone": "poor"
+}
