@@ -156,10 +156,16 @@ Po wants the app to grow past birth charts and day charts into practice and beli
 
 - [ ] Give the app a new name. "Magic is Real" is only a working name: Po and Claude choose the real one together once every step above is finished. The storage keys keep their `bazi.` start.
 - [x] Ask Po which sections come first. Po's order (16 December 2026), which replaces the earlier list of spellcraft, witchcraft and pagan traditions:
-  1. **The charts section that exists now** (birth charts, day charts, calendars, good days). Its name is still to choose.
+  1. **The charts section that exists now** (birth charts, day charts, calendars, good days). Suggested name: "Destiny" / "ดวงชะตา"; Po to confirm.
   2. **Potions and remedies**: herbs and plants from East to West and what each is good for, then traditional remedies made from them.
   3. **Charms**: stones and gems, and how to make your own lucky bracelet or charm.
   4. **Places to pray**: which temple or shrine to visit to ask for what (love, work, money, health and so on), and how to pray there. Start with Thailand, then the rest of Asia.
+- [ ] More sections, after the four above (Po agreed on 16 December 2026; roadmap only, not to build yet). Each works offline, because it looks things up rather than writing open-ended readings:
+  5. **Dream meanings (ทำนายฝัน)**: pick or type what you dreamt and get its meaning in the Thai, Chinese and Western traditions, with the lucky numbers each gives.
+  6. **Signs and everyday beliefs (ลางบอกเหตุ)**: an eye twitching by side and time of day, a house lizard calling, birds and black cats, and the everyday dos and don'ts (no haircut on Wednesday, no cutting nails at night), across cultures.
+  7. **Lucky names and numbers (ชื่อมงคล, เบอร์มงคล, ทะเบียนรถ)**: check or choose a name, phone number or car plate. Much of it already exists inside numerology and the Thai art.
+  8. **Home (บ้านมงคล)**: the feng shui compass below, good days to move house, where to put the bed, the door and the shrine, and plants for the home.
+  9. **Festivals and offerings**: what to do and offer at Songkran, Chinese New Year, Loy Krathong, the Hungry Ghost month and ancestor days, tied to the calendar.
 - [ ] Fortune telling (Plum Blossom, 六爻, 小六壬, 大六壬): keep what exists, but don't expand it. Po finds the readings too general without an online AI, and may drop it later.
 - [ ] Each new section is one folder in `src/sections/` plus one line in `SECTIONS` (see HANDOVER "How to add a section"). It uses the same plain words as the rest of the app, names each tradition's own sources, and points out where a herb or remedy can be unsafe (pregnancy, medicines, allergies).
 - [ ] Before writing a section, check with Po which traditions and places come first in it.
