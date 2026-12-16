@@ -5,8 +5,8 @@
 // of src/reading/__snapshots__/readings.txt in the pull request.
 import { describe, expect, it } from 'vitest'
 import { computeChart, type ChartInput } from '../chart/engine/chart'
-import { readPlumBlossom } from '../iching/cast'
-import { plumReading } from '../iching/reading'
+import { readPlumBlossom } from '../arts/plum/cast'
+import { plumReading } from '../arts/plum/reading'
 import { flyingStarsReading } from '../arts/flyingstars/reading'
 import { kuaProfile } from '../arts/flyingstars/flyingstars'
 import type { Home } from '../arts/flyingstars/home'

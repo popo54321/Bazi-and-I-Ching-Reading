@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { chartPairs, findFrames, fullPunishments, interact, PAIR_KINDS, pairRelations, parseChart, parsePillar, tenGod, type Branch, type Pillar } from '.'
 import { natalInteractions, type PillarKey, type SimplePillar } from '../../shared/analysis'
 import { relationsOf } from '../../systems/saju/saju'
-import { combines } from '../../fortune/liuyao/liuyao'
+import { combines } from '../../arts/liuyao/liuyao'
 import { tenGod as exportTenGod } from '../../export/derive'
 
 const P = (gz: string): Pillar => parsePillar(gz)

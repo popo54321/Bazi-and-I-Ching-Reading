@@ -4,14 +4,14 @@
 // have no English left in them.
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { castYao, YAO_TOPICS } from './liuyao/liuyao'
-import { YaoResult } from './liuyao/LiuYaoPage'
-import { buildChart, castLiuren } from './daliuren/daliuren'
-import { LiurenResult } from './daliuren/DaLiuRenPage'
-import { castByTime, countPalaces, XLR_TOPICS } from './xiaoliuren/xiaoliuren'
-import { XlrAnswer } from './xiaoliuren/XiaoLiuRenPage'
-import { readPlumBlossom } from '../iching/cast'
-import { PlumResult } from '../iching/PlumPage'
+import { castYao, YAO_TOPICS } from '../arts/liuyao/liuyao'
+import { YaoResult } from '../arts/liuyao/LiuYaoPage'
+import { buildChart, castLiuren } from '../arts/daliuren/daliuren'
+import { LiurenResult } from '../arts/daliuren/DaLiuRenPage'
+import { castByTime, countPalaces, XLR_TOPICS } from '../arts/xiaoliuren/xiaoliuren'
+import { XlrAnswer } from '../arts/xiaoliuren/XiaoLiuRenPage'
+import { readPlumBlossom } from '../arts/plum/cast'
+import { PlumResult } from '../arts/plum/PlumPage'
 import type { Lang } from '../i18n/lang'
 
 const state = vi.hoisted(() => ({ lang: 'en' as 'en' | 'th' }))
