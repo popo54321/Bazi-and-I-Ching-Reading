@@ -1,13 +1,14 @@
 // "Install the app" button with the steps each kind of phone needs.
 import { useState } from 'react'
-import { tr, useLang } from '../i18n/lang'
+import { useLang } from '../i18n/lang'
+import { tFor } from '../core/text'
 import { promptInstall, useInstallState } from './install'
 
 export default function InstallButton({ compact = false }: { compact?: boolean }) {
   const state = useInstallState()
   const [help, setHelp] = useState(false)
   const [lang] = useLang()
-  const t = (en: string, th: string) => tr({ en, th }, lang)
+  const t = tFor(lang)
   const th = lang === 'th'
   if (state === 'installed')
     return compact ? null : <p className="small muted install-note">{t('Installed as an app on this device. It works with no connection.', 'ติดตั้งเป็นแอปในเครื่องนี้แล้ว ใช้ได้แม้ไม่มีอินเทอร์เน็ต')}</p>

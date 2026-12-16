@@ -3,7 +3,8 @@ import { BRANCH_INFO, ELEMENT_CN, STEM_INFO, type TenGod } from '../shared/ganzh
 import { assessPillar, flowYears } from '../shared/flow'
 import { lifeStage, type ChartResult } from './engine/chart'
 import ChartAnalysisView from './ChartAnalysisView'
-import { pick, tr, useLang } from '../i18n/lang'
+import { pick, useLang } from '../i18n/lang'
+import { tFor } from '../core/text'
 import { BAZI_WORDS, type BaziWords } from '../reading/baziWords'
 import { flowNoteFacts, relFacts } from '../reading/baziReading'
 
@@ -31,7 +32,7 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
   const [picked, setPicked] = useState<number | null>(null)
   const [lang] = useLang()
   const w = pick(BAZI_WORDS, lang)
-  const t = (en: string, th: string) => tr({ en, th }, lang)
+  const t = tFor(lang)
 
   return (
     <>

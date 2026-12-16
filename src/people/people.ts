@@ -4,6 +4,7 @@ import { useSyncExternalStore } from 'react'
 import { normaliseGender } from '../chart/engine/chart'
 import { DEFAULT_FORM, type FormState } from '../chart/formState'
 import { tr, type Lang } from '../i18n/lang'
+import { download } from '../core/text'
 
 export interface Person {
   id: string
@@ -173,12 +174,7 @@ export function importPeople(text: string, mode: 'merge' | 'replace' = 'merge'):
 }
 
 export function downloadPeople(): void {
-  const blob = new Blob([exportPeople()], { type: 'application/json' })
-  const a = document.createElement('a')
-  a.href = URL.createObjectURL(blob)
-  a.download = `bazi-people-${new Date().toISOString().slice(0, 10)}.json`
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+  download(`bazi-people-${new Date().toISOString().slice(0, 10)}.json`, exportPeople(), 'application/json')
 }
 
 /** For tests. */

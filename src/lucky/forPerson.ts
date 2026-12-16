@@ -7,14 +7,7 @@ import { STARS } from '../systems/ninestar/ninestar'
 import { TH as NINESTAR_TH } from '../systems/ninestar/words.th'
 import { vedicFromChart } from '../systems/vedic/reading'
 import { chineseDayLuck, chineseLuck, nineStarLuck, numerologyLuck, thaiDayLuck, thaiPersonLuck, vedicDayLuck, vedicLuck, westernLuck, type ArtLuck, type ThaiPlanet } from './lucky'
-
-const safe = <T,>(f: () => T): T | undefined => {
-  try {
-    return f()
-  } catch {
-    return undefined
-  }
-}
+import { safe } from '../core/text'
 
 export function personLuck(chart: ChartResult): ArtLuck[] {
   const p = gdPerson(chart)

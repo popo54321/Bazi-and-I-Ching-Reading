@@ -36,7 +36,6 @@ export interface ArtMatch {
 }
 
 export const clamp = (n: number) => Math.max(0, Math.min(100, Math.round(n)))
-export const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
 export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 export const good = (text: string, weight: number): MatchPoint => ({ tone: 'good', text, weight })

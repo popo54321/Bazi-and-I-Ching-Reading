@@ -7,6 +7,7 @@ import { formToInput, type FormState } from '../chart/formState'
 import { BRANCH_INFO } from '../shared/ganzhi'
 import type { ZiHourRule } from '../shared/settings'
 import { tr, type Lang } from '../i18n/lang'
+import { tFor } from '../core/text'
 
 export function personInput(form: FormState, ziHourRule: ZiHourRule): ChartInput {
   return formToInput({ ...form, ziHourRule })
@@ -36,7 +37,7 @@ const pillarText = (c: ChartResult, k: 'day' | 'hour') => {
 
 /** Plain notes, in English or Thai, on whether sun time and the 23:00 rule change this birth's chart. */
 export function timeNotes(form: FormState, ziHourRule: ZiHourRule, lang: Lang = 'en'): TimeNotes {
-  const t = (en: string, th: string) => tr({ en, th }, lang)
+  const t = tFor(lang)
   if (form.timeUnknown) return { solar: t('Birth time unknown, so this setting has no effect.', 'ไม่ทราบเวลาเกิด ตัวเลือกนี้จึงไม่มีผล') }
   const out: TimeNotes = {}
   try {

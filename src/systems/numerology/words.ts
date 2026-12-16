@@ -24,6 +24,7 @@ import {
   type YearText,
 } from './texts'
 import { TH } from './words.th'
+import { andList as list } from '../../core/text'
 
 /** The core positions, as karmic debts and master numbers name them. */
 export type Pos = 'lifePath' | 'expression' | 'soul' | 'personality' | 'birthday'
@@ -281,7 +282,6 @@ export interface PlainWords extends PlainTables {
   headline: (o: { like: string; adj: string; talent?: string; year: number; gist: string }) => string
 }
 
-const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
 const lower = (x: string) => x.charAt(0).toLowerCase() + x.slice(1)
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']

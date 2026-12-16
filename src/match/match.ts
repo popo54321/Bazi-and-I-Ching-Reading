@@ -6,6 +6,7 @@ import { numerologyMatch, westernMatch } from './west'
 import { pick, type Lang } from '../i18n/lang'
 import { MATCH_WORDS } from './words'
 import type { ArtMatch, MatchPerson, MatchPoint, MatchTone, Purpose } from './types'
+import { safeOr } from '../core/text'
 
 export interface Highlight extends MatchPoint {
   art: string
@@ -23,14 +24,6 @@ export interface Match {
   cautions: Highlight[]
   /** Arts left out, with the reason. */
   skipped: { name: string; why: string }[]
-}
-
-const safe = <T,>(f: () => T): T | null => {
-  try {
-    return f()
-  } catch {
-    return null
-  }
 }
 
 /** Good or hard overall when the net of the arts reaches a third of them, as Year ahead marks a month. */
@@ -63,7 +56,7 @@ export function compare(a: MatchPerson, b: MatchPerson, purpose: Purpose, today 
   const arts: ArtMatch[] = []
   const skipped: Match['skipped'] = []
   for (const [name, run, why] of runs) {
-    const r = safe(run)
+    const r = safeOr(run, null)
     if (r) arts.push(r)
     else skipped.push({ name, why })
   }

@@ -3,12 +3,7 @@ import type { Gender, ZiHourRule } from './engine/chart'
 import { BUILT_IN_PLACES, searchPlaces, type Place } from './engine/places'
 import type { FormState } from './formState'
 import { artTimeOf, type ArtTime } from './engine/artTime'
-import { tr, useLang } from '../i18n/lang'
-
-const useT = () => {
-  const [lang] = useLang()
-  return (en: string, th: string) => tr({ en, th }, lang)
-}
+import { useT } from '../core/text'
 
 export interface TimeNotes {
   solar?: string

@@ -5,7 +5,8 @@ import { useZiHourRule } from '../shared/settings'
 import { BRANCH_INFO, STEM_INFO } from '../shared/ganzhi'
 import { activePerson, addPerson, downloadPeople, importPeople, personLabel, removePerson, setActive, setLocked, setMe, updatePerson, usePeople } from './people'
 import { chartFor, timeNotes } from './personChart'
-import { tr, useLang } from '../i18n/lang'
+import { useLang } from '../i18n/lang'
+import { tFor } from '../core/text'
 import '../chart/chart.css'
 import './people.css'
 
@@ -14,7 +15,7 @@ const PILLAR_TH: Record<string, string> = { year: 'ปี', month: 'เดือ
 export default function ProfilePage({ onRead }: { onRead: () => void }) {
   const s = usePeople()
   const [lang] = useLang()
-  const t = (en: string, th: string) => tr({ en, th }, lang)
+  const t = tFor(lang)
   const person = activePerson(s)
   const [zi, setZi] = useZiHourRule()
   const form = useMemo(() => ({ ...person.form, ziHourRule: zi }), [person.form, zi])

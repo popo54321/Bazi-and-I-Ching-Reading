@@ -2,6 +2,7 @@
 // no Thai script. Each table mirrors a detailed table in texts.ts.
 import type { ReukGroup } from 'suriyayatra'
 import type { Body, DayPlanet } from './thai'
+import { andList } from '../../core/text'
 
 /** Each planet as the side of the person it stands for. */
 export const PLAIN_BODY: Record<Body, { label: string; gift: string; watch: string }> = {
@@ -85,7 +86,5 @@ export const PLAIN_REUK: Record<ReukGroup, string> = {
   samano: 'You are drawn to peace, learning and a quiet inner life',
 }
 
-/** "a, b and c" from a list. */
-export const andList = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
 /** "a; b; c" text from texts.ts as "a, b and c". */
 export const fromSemi = (x: string) => andList(x.split(/;\s*/))

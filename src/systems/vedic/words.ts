@@ -37,6 +37,7 @@ import {
   monthYear,
 } from './plainTexts'
 import { TH } from './words.th'
+import { andList as list } from '../../core/text'
 
 export type Strength = 'strong' | 'weak' | 'mixed'
 export type DoshaStatus = 'present' | 'cancelled' | 'absent' | 'partial'
@@ -435,7 +436,6 @@ export interface VedicWords {
   }
 }
 
-const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
 const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
 const num = (n: number) => NUM[n] ?? String(n)

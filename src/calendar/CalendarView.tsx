@@ -28,6 +28,7 @@ import { thaiList } from '../i18n/thai';
 import { TEN_GOD as TEN_GOD_TH, TH as BAZI_TH } from '../reading/baziWords.th';
 import type { Relation } from './interactions';
 import { MONTHS_SHORT_TH, MONTHS_TH, SOLAR_TERM_TH, WEEKDAY_TH } from './words.th';
+import { download } from '../core/text';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -85,13 +86,6 @@ function flowNotesTh(f: ReturnType<typeof assessPillar>, strength: StrengthResul
   weigh(f.branchElement, 'กิ่งดิน');
   for (const r of f.relations) if (r.type === 'clash') out.push(`ชงกิ่งดินของ${pillarsTh(r.with)}ของคุณ (${relTh(r)})`);
   return out;
-}
-
-function download(name: string, text: string, type: string) {
-  const url = URL.createObjectURL(new Blob([text], { type }));
-  const a = Object.assign(document.createElement('a'), { href: url, download: name });
-  a.click();
-  URL.revokeObjectURL(url);
 }
 
 const el = (s: Stem) => `el-${stemElement(s).toLowerCase()}`;

@@ -86,12 +86,6 @@ export function offsetLabel(timeZone: string, ms: number): string {
   return v === 'GMT' ? 'UTC+00:00' : v.replace('GMT', 'UTC')
 }
 
-/** Joins a list, or gives a dash when it is empty, so every field keeps its place. */
-export const list = (xs: (string | null | undefined | false)[], sep = ', ') => {
-  const ys = xs.filter((x): x is string => !!x)
-  return ys.length ? ys.join(sep) : '-'
-}
-
 /** Moves Markdown headings down so a pasted text sits under the export's own headings. */
 /** Shift Markdown headings so the highest one sits at `top` (and none is higher). */
 export function demote(text: string, top: number): string {
@@ -111,12 +105,4 @@ export function readingText(r: Reading, level = 4): string {
     if (s.bullets?.length) out.push('', ...s.bullets.map((b) => `- ${b}`))
   }
   return out.join('\n')
-}
-
-export const safe = <T,>(f: () => T): T | null => {
-  try {
-    return f()
-  } catch {
-    return null
-  }
 }

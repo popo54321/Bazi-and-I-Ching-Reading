@@ -2,6 +2,7 @@
 // calendar can open: good days and good times as events.
 import type { ArtDay, TimeSlot, YMD } from './gooddays/types'
 import { combinedSlots } from '../today/today'
+import { download } from '../core/text'
 
 export interface IcsEvent {
   /** Stable id, so opening the same file twice updates the event instead of adding a copy. */
@@ -87,14 +88,7 @@ export function toIcs(events: IcsEvent[], name: string, now: Date = new Date()):
 
 /** Saves the text as a file through the browser. */
 export function downloadIcs(fileName: string, text: string): void {
-  const url = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' }))
-  const a = document.createElement('a')
-  a.href = url
-  a.download = fileName
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  download(fileName, text, 'text/calendar;charset=utf-8')
 }
 
 const WAKE_FROM = 7 * 60

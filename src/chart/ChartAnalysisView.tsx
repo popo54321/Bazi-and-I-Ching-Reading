@@ -1,7 +1,8 @@
 import { ELEMENT_CN, type Element } from '../shared/ganzhi'
 import { STRUCTURE_ZH, type ChartAnalysis, type PillarKey } from '../shared/analysis'
 import type { ChartResult } from './engine/chart'
-import { pick, tr, useLang } from '../i18n/lang'
+import { pick, useLang } from '../i18n/lang'
+import { tFor } from '../core/text'
 import { thaiList } from '../i18n/thai'
 import { BAZI_WORDS } from '../reading/baziWords'
 import { patternFacts, relFacts, strengthFacts } from '../reading/baziReading'
@@ -38,7 +39,7 @@ export default function ChartAnalysisView({ chart }: { chart: ChartResult }) {
   const s = a.strength
   const [lang] = useLang()
   const w = pick(BAZI_WORDS, lang)
-  const t = (en: string, th: string) => tr({ en, th }, lang)
+  const t = tFor(lang)
   const th = lang === 'th'
   const PILLAR = (k: PillarKey) => (th ? `เสา${w.pillarCap[k]}` : w.pillarCap[k])
   const pf = patternFacts(a, chart.pillars.map((p) => ({ key: p.key, stem: p.stem, branch: p.branch })))

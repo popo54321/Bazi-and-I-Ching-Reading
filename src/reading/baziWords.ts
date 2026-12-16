@@ -11,8 +11,9 @@ import type { Verdict } from '../shared/flow'
 import { DAY_MASTER, ELEMENT_LIFE, PATTERN_TEXT, TEN_GOD_THEME, VERDICT_TEXT } from './texts'
 import {
   AREA_PLAIN, AREA_SHORT, ELEMENT_PLAIN, MISSING_ROLE_PLAIN, PATTERN_PLAIN, POLARITY_PLAIN, ROLE_PLAIN, STAR_PLAIN, PALACE_PLAIN, STEM_TIP, VERDICT_PLAIN, WORK_PLAIN,
-  alsoList, cap, flatList, list, plural, selfNature,
+  alsoList, cap, flatList, plural, selfNature,
 } from './baziPlain'
+import { andList as list } from '../core/text'
 import { TH } from './baziWords.th'
 
 export type SeasonState = '旺' | '相' | '休' | '囚' | '死'

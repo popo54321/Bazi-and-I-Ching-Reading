@@ -13,6 +13,7 @@ import { PURPOSE_PALACE } from './gooddays/ziwei'
 import { usePageArt } from '../systems/pageTheme'
 import { FAMILIES, familyInfo, familyOf, groupOfArt, type FamilyId } from '../systems/groups'
 import { tr, useLang, type Lang, type Tr } from '../i18n/lang'
+import { tFor } from '../core/text'
 import { thaiList } from '../i18n/thai'
 import { GRADE_TH, WEEKDAY_TH } from './words.th'
 import { GROUP_THEME } from '../systems/themes'
@@ -233,7 +234,7 @@ function DayCard({ d, all, waking, picked, onPick, lang }: { d: DayResult; all: 
 export default function GoodDaysView() {
   const who = useGdPerson()
   const [lang] = useLang()
-  const T = (en: string, th: string) => tr({ en, th }, lang)
+  const T = tFor(lang)
   const [art, setArtState] = useState<Choice>(loadArt)
   const chosenGroup = art.startsWith('group:') ? (art.slice(6) as FamilyId) : null
   usePageArt(art === 'all' ? null : chosenGroup ? GROUP_THEME[familyInfo(chosenGroup).groups[0]] : (art as ArtId))

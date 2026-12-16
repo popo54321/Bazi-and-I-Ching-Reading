@@ -5,8 +5,8 @@ import type { Element, Stem, TenGod } from '../shared/ganzhi'
 import type { PillarKey } from '../shared/analysis'
 import type { Verdict } from '../shared/flow'
 import { DAY_MASTER, ELEMENT_LIFE } from './texts'
+import { andList as list } from '../core/text'
 
-export const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
 /** Joins phrases that may hold "and" themselves, e.g. "x, as well as y". */
 export const alsoList = (xs: string[], joiner = ', as well as ') => xs.join(joiner)
 /** Splits lists such as "3 and 8" or "Centre, North-east and South-west" and joins them as one list. */

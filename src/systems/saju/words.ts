@@ -45,6 +45,7 @@ import {
   godText,
 } from './texts'
 import { TH } from './words.th'
+import { andList as list } from '../../core/text'
 
 /** The three tests of strength, as facts. */
 export interface StrengthFacts {
@@ -330,7 +331,6 @@ export interface SajuWords {
   plainHeadline: (o: { image: string; trait: string; core: 'strong' | 'weak' | 'balanced'; gist: string }) => string
 }
 
-const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
 const pk = (k: PillarKey) => `${PILLAR_KO[k].ko} (${PILLAR_KO[k].en.toLowerCase()} pillar)`
 const GROUP_EN: Record<Structure, string> = { Companion: 'peers', Output: 'output', Wealth: 'wealth', Influence: 'authority', Resource: 'resource' }
