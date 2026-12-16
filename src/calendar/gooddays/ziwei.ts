@@ -9,7 +9,7 @@ import { ZIWEI_WORDS } from '../../systems/ziwei/words'
 import { doubleHours } from './chinese'
 import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from './types'
 import { forPurpose } from '../purposes'
-import { gdWords } from './words'
+import { gdWords } from './wordSet'
 
 /** The natal palaces that govern each purpose, the main one first. */
 export const PURPOSE_PALACE: Record<string, PalaceName[]> = {
@@ -62,7 +62,7 @@ const DAYTIME: Branch[] = ['辰', '巳', '午', '未', '申', '酉', '戌']
 export function ziweiDay(ctx: DayCtx): ArtDay | null {
   const c = ctx.person?.ziwei
   if (!c) return null
-  const words = gdWords(ctx.lang)
+  const words = gdWords(ctx.lang, ctx.plain)
   const w = words.ziwei
   const pname = (cc: ZiweiChart, pos: number) => w.palace(cc.palaces[mod(pos)].name)
   const t = new Tally()

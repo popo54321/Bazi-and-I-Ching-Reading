@@ -9,7 +9,8 @@ import { zoneOffsetMinutes } from '../../chart/engine/time'
 import { doubleHours } from './chinese'
 import { Tally, type ArtDay, type DayCtx, type Place, type SlotRating, type TimeSlot, type YMD } from './types'
 import { ruleId } from '../purposes'
-import { gdWords, type GoodDaysWords } from './words'
+import { gdWords } from './wordSet'
+import type { GoodDaysWords } from './words'
 
 const cache = new Map<string, KoreanDay[]>()
 export function koreanDayOf(y: number, m: number, d: number): KoreanDay {
@@ -45,7 +46,7 @@ const clash = (a: Branch, b: Branch) => SIX_CLASH.has(pairKey(a, b))
 
 export function koreanDay(ctx: DayCtx): ArtDay {
   const pid = ruleId(ctx.purpose)
-  const words = gdWords(ctx.lang)
+  const words = gdWords(ctx.lang, ctx.plain)
   const w = words.korean
   const t = new Tally()
   const d = koreanDayOf(ctx.date.year, ctx.date.month, ctx.date.day)

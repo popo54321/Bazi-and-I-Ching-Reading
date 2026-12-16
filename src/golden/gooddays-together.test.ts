@@ -11,12 +11,16 @@ vi.hoisted(() => {
 })
 import { dayEvents } from '../calendar/gooddays/calendarFile'
 import { rankDays } from '../calendar/gooddays/finder'
+import { TERM } from '../calendar/gooddays/term'
 import { ART_ORDER } from '../calendar/gooddays/types'
 import { toIcs } from '../calendar/ics'
 import { purposeById } from '../calendar/purposes'
 import { BANGKOK } from '../systems/vedic/panchang'
 import { LANGS, TODAY, head } from './fixtures'
 import { PURPOSE_IDS, dayText, rankedText, run } from './gooddaysText'
+
+/** A term after its words, up to the next field (" | ") or the end of the line. */
+const TERM_RE = new RegExp(`${TERM}([^|\\n]*?)(?= \\| |$)`, 'gm')
 
 describe('golden: good days, every art together', () => {
   for (const purposeId of PURPOSE_IDS) {
@@ -31,6 +35,18 @@ describe('golden: good days, every art together', () => {
       await expect(out.join('\n')).toMatchFileSnapshot(`__snapshots__/gooddays-all-${purposeId}.txt`)
     }, 60_000)
   }
+
+  it('plain screen words', async () => {
+    // What the Good days page shows (ROADMAP 8e): everyday words first, the art's terms after ⟨⟩.
+    // The first week only, for every purpose and language; the scores are those above.
+    const out: string[] = []
+    for (const purposeId of PURPOSE_IDS)
+      for (const lang of LANGS) {
+        const days = run(ART_ORDER, purposeId, true, lang, true).slice(0, 7)
+        out.push(head(`${purposeId}, ${lang}`), ...days.map((d) => dayText(d, lang, purposeId === 'any').replace(TERM_RE, ' ⟨$1⟩')))
+      }
+    await expect(out.join('\n')).toMatchFileSnapshot('__snapshots__/gooddays-plain.txt')
+  }, 60_000)
 
   it('calendar file of the chosen days', async () => {
     const out: string[] = []

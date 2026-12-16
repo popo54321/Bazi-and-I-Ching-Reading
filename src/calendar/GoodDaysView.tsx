@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Solar } from 'lunar-typescript'
 import './calendar.css'
 import './gooddays/gooddays.css'
 import '../people/people.css'
@@ -10,6 +11,9 @@ import { BANGKOK } from '../core/time'
 import { findDays, rankDays, type DayResult } from './gooddays/finder'
 import { ART_NAMES, ART_ORDER, artNameIn, type ArtDay, type ArtId } from './gooddays/types'
 import { PURPOSE_PALACE } from './gooddays/ziwei'
+import { PALACE_PLAIN } from './gooddays/words.plain'
+import { PALACE_PLAIN_TH } from './gooddays/words.plain.th'
+import TermText from './gooddays/TermText'
 import { usePageArt } from '../systems/pageTheme'
 import { FAMILIES, familyInfo, familyOf, groupOfArt, type FamilyId } from '../systems/groups'
 import { tr, useLang, type Lang, type Tr } from '../i18n/lang'
@@ -52,7 +56,47 @@ const loadArt = (): Choice => {
   return v && isChoice(v) ? v : 'all'
 }
 
-/** What each art weighs, in one or two plain sentences, shown under the art buttons. */
+/** What each art weighs, in everyday words, shown under the art buttons. */
+const ART_PLAIN: Record<ArtId, Tr> = {
+  bazi: {
+    en: 'Looks each day up in the Chinese almanac: what it says the day is good and bad for, and whether the day and its hours are lucky. With your birth details it also checks whether the day suits you or clashes with you. Days that clash with you, or that the almanac rules out, are marked Avoid.',
+    th: 'เปิดปฏิทินจีนดูทีละวัน ว่าวันนั้นเหมาะหรือไม่เหมาะกับอะไร และวันกับยามนั้นดีหรือไม่ ถ้ามีข้อมูลเกิด จะดูด้วยว่าวันนั้นเข้ากับคุณหรือขัดกับคุณ วันที่ขัดกับคุณหรือวันที่ปฏิทินห้ามไว้จะขึ้นว่าควรเลี่ยง',
+  },
+  thai: {
+    en: 'Uses Thai custom: this year’s lucky and unlucky weekdays, lucky and unlucky days of the lunar month, Buddhist holy days, and old rules such as no wedding on a Wednesday. With your birth details it checks which weekdays are good or bad for someone born on your day. The best time is the most fitting block of an hour and a half.',
+    th: 'ใช้ตำราไทย ดูวันดีวันร้ายประจำปีนี้ ค่ำดีค่ำร้าย วันพระ และธรรมเนียมอย่างห้ามแต่งงานวันพุธ ถ้ามีข้อมูลเกิด จะดูว่าวันไหนดีหรือร้ายกับคนที่เกิดวันเดียวกับคุณ เวลาดีที่สุดคือช่วงชั่วโมงครึ่งที่เหมาะที่สุด',
+  },
+  western: {
+    en: 'Western astrology for choosing a time: which sign the Moon is in and whether it is growing or shrinking, times when the Moon is idle, planets that seem to move backwards, eclipses, and how the day’s planets meet your birth chart. The best time is a planet’s hour that suits what you plan.',
+    th: 'ใช้โหราศาสตร์ตะวันตกหาเวลา ดูว่าดวงจันทร์อยู่ราศีไหน ข้างขึ้นหรือข้างแรม ช่วงที่ดวงจันทร์ไม่ทำมุมกับดาวใด ดาวที่ดูเหมือนเดินถอยหลัง คราส และดาววันนั้นส่งผลกับดวงเกิดของคุณอย่างไร เวลาดีที่สุดคือชั่วโมงของดาวที่เข้ากับเรื่องที่จะทำ',
+  },
+  ninestar: {
+    en: 'The Japanese almanac: the six-day cycle of lucky and unlucky days printed on Japanese calendars, and its special lucky days and days to avoid. With your birth details it also checks how the day’s energy meets yours and which directions are lucky for you.',
+    th: 'ใช้ปฏิทินญี่ปุ่น ดูรอบหกวันที่พิมพ์ไว้ในปฏิทินญี่ปุ่น วันดีพิเศษ และวันที่ควรเลี่ยง ถ้ามีข้อมูลเกิด จะดูว่าพลังของวันเข้ากับคุณไหม และทิศไหนดีกับคุณ',
+  },
+  saju: {
+    en: 'The Korean almanac: days free of the wandering spirit (the classic moving days), the 12-day cycle of what each day is good for, clashes with your birth day and year, leap-month customs, your three hard years and Korean holidays.',
+    th: 'ใช้ปฏิทินเกาหลี ดูวันที่ผีเร่ร่อนไม่อยู่ (วันย้ายบ้านตามธรรมเนียม) รอบสิบสองวันว่าแต่ละวันเหมาะกับอะไร วันที่ขัดกับวันเกิดและปีเกิดของคุณ ธรรมเนียมเดือนแทรก สามปีเคราะห์ของคุณ และวันหยุดเกาหลี',
+  },
+  numerology: {
+    en: 'Adds up the date and your birth date to give your number for the day, and checks it against what you plan (1 starts, 2 partnerships, 3 launches, 4 contracts and steady work, 5 travel and change, 6 home, marriage and moving, 7 study and healing, 8 money and business, 9 endings). Everyone’s number for the day counts for half. Numerology has no hours.',
+    th: 'บวกเลขวันที่กับวันเกิดของคุณเป็นเลขประจำวันของคุณ แล้วเทียบกับเรื่องที่จะทำ (1 เริ่มต้น 2 หุ้นส่วนและคู่ 3 เปิดตัว 4 สัญญาและงานที่ต้องสม่ำเสมอ 5 เดินทางและเปลี่ยนแปลง 6 บ้าน แต่งงาน และย้ายบ้าน 7 เรียนและรักษาตัว 8 เงินและธุรกิจ 9 ปิดเรื่องเก่า) เลขประจำวันของทุกคนนับครึ่งเดียว ศาสตร์ตัวเลขไม่แบ่งชั่วโมง',
+  },
+  flyingstars: {
+    en: 'Feng shui day choosing: the day’s star, the 12-day cycle, days that clash with the year or month, and the directions with bad stars this year and month, which matter most when you move or build.',
+    th: 'เลือกวันแบบฮวงจุ้ย ดูดาวประจำวัน รอบสิบสองวัน วันที่ขัดกับปีหรือเดือน และทิศที่มีดาวร้ายในปีนี้และเดือนนี้ ซึ่งสำคัญที่สุดตอนย้ายบ้านหรือก่อสร้าง',
+  },
+  ziwei: {
+    en: 'Zi Wei: which part of your birth chart the day falls on, and whether the day brings gain or an obstacle to the part that rules what you plan. Then it finds the two-hour block that helps that part most. Needs a birth time.',
+    th: 'จื่อเวย: ดูว่าวันนั้นตกที่เรื่องไหนในดวงเกิดของคุณ และนำโชคลาภหรืออุปสรรคมาที่เรื่องที่จะทำหรือไม่ แล้วหาช่วงสองชั่วโมงที่หนุนเรื่องนั้นที่สุด ต้องมีเวลาเกิด',
+  },
+  vedic: {
+    en: 'Hindu almanac timing: the day of the moon, the star group the Moon is in, the weekday, lucky and unlucky pairings of Sun and Moon, how the Moon stands to your birth Moon, and the seasons when weddings and house-warmings wait. It picks a time clear of the day’s unlucky stretches.',
+    th: 'ใช้ปฏิทินฮินดูหาเวลา ดูข้างขึ้นข้างแรม กลุ่มดาวที่ดวงจันทร์อยู่ วันในสัปดาห์ ดวงอาทิตย์กับดวงจันทร์จับคู่ดีหรือร้าย ดวงจันทร์วันนั้นกับดวงจันทร์ตอนเกิดของคุณ และฤดูที่งานแต่งกับขึ้นบ้านใหม่ต้องรอ แล้วเลือกเวลาที่พ้นช่วงร้ายประจำวัน',
+  },
+}
+
+/** What each art weighs in its own terms, under "Details" below the plain words. */
 const ART_METHOD: Record<ArtId, string> = {
   bazi: 'Ranks each day by the Chinese almanac (suitable and unsuitable activities, Yellow and Black Path gods, the 12 Officers, the 28 Mansions) and, with a chart, by your useful elements and clashes with your own pillars. Days that clash your day branch, or that the almanac rules out, are marked Avoid.',
   thai: 'Uses this Thai year’s กาลโยค weekdays (วันธงชัย victory day, วันอธิบดี lordship day, วันอุบาทว์ misfortune day, วันโลกาวินาศ ruin day), the textbook lunar-day rules, your ทักษา weekday roles (your own วันกาลกิณี, misfortune weekday, is ruled out), วันพระ (Buddhist holy days) and other customs, and the Moon’s ฤกษ์ (lunar mansion group). The best time is the most fitting ยามอัฐกาล watch.',
@@ -79,7 +123,37 @@ const ART_METHOD_TH: Record<ArtId, string> = {
 }
 const artMethod = (a: ArtId, lang: Lang) => (lang === 'th' ? ART_METHOD_TH[a] : ART_METHOD[a])
 
-function ArtBlock({ a, showName, waking, lang }: { a: ArtDay; showName: boolean; waking: boolean; lang: Lang }) {
+/** The plain words for the chosen arts, with each art's own terms under a Details toggle. */
+function ArtMethods({ arts, lang }: { arts: ArtId[]; lang: Lang }) {
+  const named = arts.length > 1
+  return (
+    <div className="small muted">
+      {arts.map((a) => (
+        <p key={a}>
+          {named && <b>{artInGroup(a, lang)}: </b>}
+          {tr(ART_PLAIN[a], lang)}
+        </p>
+      ))}
+      <details className="tech">
+        <summary>{tr({ en: 'Details: how each art decides, in its own terms', th: 'รายละเอียด: หลักของแต่ละศาสตร์ในศัพท์ของศาสตร์นั้น' }, lang)}</summary>
+        {arts.map((a) => (
+          <p key={a}>
+            {named && <b>{artInGroup(a, lang)}: </b>}
+            {artMethod(a, lang)}
+          </p>
+        ))}
+      </details>
+    </div>
+  )
+}
+
+/** The day's pillar (干支) for the almanac details. */
+const dayPillar = (iso: string) => {
+  const [y, m, d] = iso.split('-').map(Number)
+  return Solar.fromYmd(y, m, d).getLunar().getDayInGanZhi()
+}
+
+function ArtBlock({ a, iso, showName, waking, lang }: { a: ArtDay; iso: string; showName: boolean; waking: boolean; lang: Lang }) {
   const [open, setOpen] = useState(false)
   const al = a.almanac
   const th = lang === 'th'
@@ -92,24 +166,31 @@ function ArtBlock({ a, showName, waking, lang }: { a: ArtDay; showName: boolean;
           <span className={`grade ${a.grade.toLowerCase()}`}>{gradeWord(a.grade, lang)}</span>
         </div>
       )}
-      {a.best && <div className="small">{tr({ en: 'Best time: ', th: 'เวลาดีที่สุด: ' }, lang)}{a.best}</div>}
+      {a.best && (
+        <div className="small">
+          {tr({ en: 'Best time: ', th: 'เวลาดีที่สุด: ' }, lang)}
+          <TermText s={a.best} />
+        </div>
+      )}
       <SlotTimeline slots={a.slots} note={a.slotsNote} waking={waking} />
       <ul className="small">
         {a.reasons.map((r) => (
           <li key={r} className="harmony">
-            {r}
+            <TermText s={r} />
           </li>
         ))}
         {a.warnings.map((r) => (
           <li key={r} className="tension">
-            {r}
+            <TermText s={r} />
           </li>
         ))}
       </ul>
       {al && (
         <>
           <button className="link-btn small" onClick={() => setOpen(!open)}>
-            {open ? tr({ en: 'Hide almanac', th: 'ซ่อนปฏิทินจีน' }, lang) : tr({ en: 'Full almanac for this day', th: 'ดูปฏิทินจีนเต็มของวันนี้' }, lang)}
+            {open
+              ? tr({ en: 'Hide the almanac details', th: 'ซ่อนรายละเอียดปฏิทินจีน' }, lang)
+              : tr({ en: 'Details: the full Chinese almanac for this day', th: 'รายละเอียด: ปฏิทินจีนเต็มของวันนี้' }, lang)}
           </button>
           {open && th && (
             <div className="small almanac">
@@ -119,6 +200,7 @@ function ArtBlock({ a, showName, waking, lang }: { a: ArtDay; showName: boolean;
               <p>
                 <b>ควรเลี่ยง 忌:</b> {words(al.ji)}
               </p>
+              <p>เสาวัน {dayPillar(iso)}</p>
               <p>
                 เจ้าวัน {al.officer} {OFFICER_TH[al.officer] ?? ''} · {al.yellowPath ? 'วันทางเหลือง' : 'วันทางดำ'} เทพประจำวัน {al.god} · ดาวฤกษ์ {al.mansion} ({al.mansionLucky ? 'ดี' : 'ไม่ดี'}) · ชง {al.clashDesc} · ทิศอัปมงคล (煞) {al.shaDirection}
               </p>
@@ -138,6 +220,7 @@ function ArtBlock({ a, showName, waking, lang }: { a: ArtDay; showName: boolean;
               <p>
                 <b>Avoid 忌:</b> {words(al.ji)}
               </p>
+              <p>Day pillar {dayPillar(iso)}</p>
               <p>
                 Officer {al.officer} {al.officerEn} · {al.yellowPath ? 'Yellow' : 'Black'} Path god {al.god} · Mansion {al.mansion} (
                 {al.mansionLucky ? 'lucky' : 'unlucky'}) · Clashes {al.clashDesc} · Sha {al.shaDirection}
@@ -215,13 +298,13 @@ function DayCard({ d, all, waking, picked, onPick, lang }: { d: DayResult; all: 
                   </h4>
                 )}
                 {arts.map((a) => (
-                  <ArtBlock key={a.art} a={a} showName waking={waking} lang={lang} />
+                  <ArtBlock key={a.art} a={a} iso={d.iso} showName waking={waking} lang={lang} />
                 ))}
               </div>
             ))}
         </>
       ) : (
-        <ArtBlock a={d.arts[0]} showName={false} waking={waking} lang={lang} />
+        <ArtBlock a={d.arts[0]} iso={d.iso} showName={false} waking={waking} lang={lang} />
       )}
     </div>
   )
@@ -270,6 +353,7 @@ export default function GoodDaysView() {
       weekendsOnly: when === 'weekends',
       daytimeOnly: daytime,
       lang,
+      plain: true,
     })
   }, [art, purpose, from, span, person, when, daytime, place, lang])
 
@@ -290,14 +374,12 @@ export default function GoodDaysView() {
   const tickedDays = results.filter((d) => picked.has(d.iso))
   const save = (list: DayResult[]) => {
     if (!list.length) return
-    // The calendar file stays in English, like Export, so Thai results are worked out again in English.
-    const inEnglish =
-      lang === 'en'
-        ? list
-        : list.map((r) => {
-            const [y, m, d] = r.iso.split('-').map(Number)
-            return findDays(artsOf(art), { purpose, from: { year: y, month: m, day: d }, days: 1, person, place, daytimeOnly: daytime })[0] ?? r
-          })
+    // The calendar file stays in English, like Export, and in the ordinary wording (the screen's plain
+    // words carry term marks), so every day is worked out again for it.
+    const inEnglish = list.map((r) => {
+      const [y, m, d] = r.iso.split('-').map(Number)
+      return findDays(artsOf(art), { purpose, from: { year: y, month: m, day: d }, days: 1, person, place, daytimeOnly: daytime })[0] ?? r
+    })
     const events = dayEvents(byDate(inEnglish), { purpose, place, name: person ? who?.name : undefined, waking: daytime, shape, key: art.replace(':', '-') })
     downloadIcs(`good-days-${purpose.id}-${list.length === 1 ? list[0].iso : `${byDate(list)[0].iso}-on`}.ics`, toIcs(events, `Good days: ${purpose.en}`))
   }
@@ -332,22 +414,23 @@ export default function GoodDaysView() {
           ))}
         </div>
       </div>
-      <p className="small muted">
-        {art === 'all'
-          ? T(
+      {art === 'all' ? (
+        <p className="small muted">
+          {T(
               'Each art judges every day by its own classical day-choosing rules, grouped here by the culture it comes from. Days are ranked by how many arts call the day good, less how many say avoid. Open a day to see each art’s reasons and how its hours of the day rate. The arts often disagree; a day most of them accept is the safest choice.',
               'แต่ละศาสตร์ตัดสินทุกวันด้วยหลักเลือกวันแบบดั้งเดิมของตัวเอง และจัดกลุ่มตามวัฒนธรรมที่มา วันต่าง ๆ เรียงตามจำนวนศาสตร์ที่ว่าดี หักด้วยจำนวนที่ว่าควรเลี่ยง เปิดดูวันไหนก็ได้เพื่ออ่านเหตุผลของแต่ละศาสตร์และคะแนนของแต่ละช่วงเวลา ศาสตร์ต่าง ๆ มักเห็นไม่ตรงกัน วันที่ศาสตร์ส่วนใหญ่ยอมรับจึงปลอดภัยที่สุด',
-            )
-          : all
-            ? (() => {
-                const g = GD_GROUPS.find((x) => x.id === chosenGroup)
-                return T(
-                  `The ${g?.name.en} arts read together: ${arts.map((a) => ART_METHOD[a]).join(' ')}`,
-                  `ศาสตร์กลุ่ม${g ? tr(g.name, lang) : ''}อ่านรวมกัน: ${arts.map((a) => ART_METHOD_TH[a]).join(' ')}`,
-                )
-              })()
-            : artMethod(art as ArtId, lang)}
-      </p>
+          )}
+        </p>
+      ) : (
+        <>
+          {all && (
+            <p className="small muted">
+              {T(`The ${GD_GROUPS.find((x) => x.id === chosenGroup)?.name.en} arts, read together:`, `ศาสตร์กลุ่ม${(() => { const g = GD_GROUPS.find((x) => x.id === chosenGroup); return g ? tr(g.name, lang) : '' })()}อ่านรวมกัน:`)}
+            </p>
+          )}
+          <ArtMethods arts={arts} lang={lang} />
+        </>
+      )}
       <div className="controls">
         <label>
           {T('What for', 'ทำอะไร')}
@@ -435,8 +518,15 @@ export default function GoodDaysView() {
       {art === 'ziwei' && (
         <p className="small muted">
           {(() => {
-            const names = forPurpose(PURPOSE_PALACE, purpose).map((n) => (n.endsWith('宮') ? n : `${n}宮`))
-            return T(`For this purpose Zi Wei reads your ${names.join(' and ')} palace.`, `สำหรับเรื่องนี้ จื่อเวยดูตำหนัก ${thaiList(names)} ของคุณ`)
+            const palaces = forPurpose(PURPOSE_PALACE, purpose)
+            const names = palaces.map((n) => (n.endsWith('宮') ? n : `${n}宮`))
+            const plain = palaces.map((n) => (lang === 'th' ? PALACE_PLAIN_TH : PALACE_PLAIN)[n as keyof typeof PALACE_PLAIN] ?? n)
+            return (
+              <>
+                {T(`For this, Zi Wei looks at the ${plain.join(' and ')} part of your chart.`, `สำหรับเรื่องนี้ จื่อเวยดูเรื่อง${thaiList(plain)}ในดวงของคุณ`)}{' '}
+                <span className="gd-term-inline">{names.join(' ')}</span>
+              </>
+            )
           })()}
         </p>
       )}
@@ -485,22 +575,40 @@ export default function GoodDaysView() {
           </p>
         )}
       </div>
+      {all && (
+        <p className="small muted gd-legend">
+          {T(
+            'Each art’s mark: ★ excellent, ✓ good, · fair, ✗ avoid. Open a day to see why.',
+            'เครื่องหมายของแต่ละศาสตร์: ★ ดีมาก ✓ ดี · พอใช้ ✗ ควรเลี่ยง เปิดดูวันไหนก็ได้เพื่ออ่านเหตุผล',
+          )}
+        </p>
+      )}
       <div className="good-list">
         {shown.map((d) => (
           <DayCard key={`${art}-${d.iso}`} d={d} all={all} waking={daytime} picked={picked.has(d.iso)} onPick={() => pick(d.iso)} lang={lang} />
         ))}
       </div>
       {lang === 'th' ? (
-        <p className="small muted">
-          ถ้าแต่ละสำนักว่าไว้ไม่ตรงกัน จะใช้หลักที่คนใช้มากที่สุด หลักไทยตามตำราพื้นฐาน ดวงจันทร์ว่างนับจากมุมสุดท้ายที่ดวงจันทร์ทำกับดาวดวงใดก็ได้ตั้งแต่ดวงอาทิตย์ถึงดาวพลูโต
-          ช่วงห้ามตามฤดูของฮินดู (ขรมาส จาตุรมาส) ใช้ตามธรรมเนียมอินเดียเหนือ การเลือกวันเป็นธรรมเนียมไว้ช่วยคิด ไม่ได้รับประกันว่าผลจะออกมาอย่างไร
-        </p>
+        <div className="small muted">
+          <p>ถ้าแต่ละสำนักว่าไว้ไม่ตรงกัน แอปใช้หลักที่คนใช้มากที่สุด การเลือกวันเป็นธรรมเนียมไว้ช่วยคิด ไม่ได้รับประกันว่าผลจะออกมาอย่างไร</p>
+          <details className="tech">
+            <summary>รายละเอียด: ใช้หลักของสำนักไหน</summary>
+            <p>
+              หลักไทยตามตำราพื้นฐาน ดวงจันทร์ว่างราศีนับจากมุมสุดท้ายที่ดวงจันทร์ทำกับดาวดวงใดก็ได้ตั้งแต่ดวงอาทิตย์ถึงดาวพลูโต ช่วงห้ามตามฤดูของฮินดู (ขรมาส จาตุรมาส) ใช้ตามธรรมเนียมอินเดียเหนือ
+            </p>
+          </details>
+        </div>
       ) : (
-        <p className="small muted">
-          Where schools differ, the most widely used rule is taken: Thai rules follow the standard textbook (ตำราพื้นฐาน); the Moon is void of
-          course after its last aspect to any planet from the Sun to Pluto; Hindu season bars (Kharmas, Chaturmas) follow North Indian
-          practice. Choosing a day is a tradition to reflect on, not a promise of how things will go.
-        </p>
+        <div className="small muted">
+          <p>Where schools differ, the app takes the most widely used rule. Choosing a day is a tradition to think with, not a promise of how things will go.</p>
+          <details className="tech">
+            <summary>Details: which school’s rules</summary>
+            <p>
+              Thai rules follow the standard textbook (ตำราพื้นฐาน); the Moon is void of course after its last aspect to any planet from the Sun to
+              Pluto; Hindu season bars (Kharmas, Chaturmas) follow North Indian practice.
+            </p>
+          </details>
+        </div>
       )}
     </div>
   )
@@ -513,13 +621,22 @@ function PurposeNote({ purpose, lang }: { purpose: Purpose; lang: Lang }) {
   if (lang === 'th')
     return (
       <p className="small muted">
-        {purpose.terms.length > 0 && <>ปฏิทินจีนดูเรื่องนี้จาก {thaiList(purpose.terms.map((t) => `${t} ${activityWord(t, lang)}`))} </>}
+        {purpose.terms.length > 0 && (
+          <>
+            ปฏิทินจีนดูว่าวันนั้นขึ้นว่าเหมาะกับ{thaiList(purpose.terms.map((t) => activityWord(t, lang)))}หรือไม่ <span className="gd-term-inline">{purpose.terms.join(' ')}</span>{' '}
+          </>
+        )}
         {base && <>ศาสตร์ที่ไม่มีหลักของตัวเองสำหรับเรื่องนี้ จะใช้หลักของเรื่อง “{base.th}”</>}
       </p>
     )
   return (
     <p className="small muted">
-      {purpose.terms.length > 0 && <>The Chinese almanac judges this by {purpose.terms.map((t) => `${t} ${activityWord(t).toLowerCase()}`).join(', ')}. </>}
+      {purpose.terms.length > 0 && (
+        <>
+          The Chinese almanac looks for days it marks good for {purpose.terms.map((t) => activityWord(t).toLowerCase()).join(', ')}.{' '}
+          <span className="gd-term-inline">{purpose.terms.join(' ')}</span>{' '}
+        </>
+      )}
       {base && <>Arts with no rule of their own for it use their rules for {base.en.toLowerCase()}.</>}
     </p>
   )

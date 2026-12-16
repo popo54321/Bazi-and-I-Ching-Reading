@@ -9,7 +9,9 @@ import { fmtTime, siderealLon, sunMoon } from '../../systems/vedic/vedic'
 import { sunDay } from './sun'
 import { Tally, type ArtDay, type DayCtx, type Place, type SlotRating, type TimeSlot } from './types'
 import { forPurpose, ruleId } from '../purposes'
-import { gdWords, type ChogNote, type GoodDaysWords, type NakClass, type VedicBar } from './words'
+import { gdWords } from './wordSet'
+import { appendText } from './term'
+import type { ChogNote, GoodDaysWords, NakClass, VedicBar } from './words'
 import { WAKING, addDays } from '../../core/time'
 
 const cache = new Map<string, PanchangDay[]>()
@@ -78,7 +80,7 @@ const at = (s: ReturnType<typeof spans>, t: number) => (s.find((x) => t >= x.fro
 
 export function vedicDay(ctx: DayCtx): ArtDay {
   const pid = ruleId(ctx.purpose)
-  const words = gdWords(ctx.lang)
+  const words = gdWords(ctx.lang, ctx.plain)
   const w = words.vedic
   const t = new Tally()
   const d = panchangDay(ctx.date, ctx.place)
@@ -296,7 +298,7 @@ function muhurtaSlots(ctx: DayCtx, d: PanchangDay, prev: PanchangDay, mid: numbe
     else if (abhijit && inside(from, abhijit)) slot = { from, to, rating: 'good', label: w.abhijit, note: w.abhijitNote, use: ABHIJIT_USE }
     else {
       const r = chogRating(c.c, pid)
-      slot = { from, to, label: `${cName}${whose}`, rating: r.rating, note: w.chogNote[r.note], use: CHOG_USE[CHOG[c.c].name] }
+      slot = { from, to, label: appendText(cName, whose), rating: r.rating, note: w.chogNote[r.note], use: CHOG_USE[CHOG[c.c].name] }
     }
     const last = out[out.length - 1]
     if (last && last.label === slot.label && last.rating === slot.rating && last.note === slot.note && last.to === from) last.to = to

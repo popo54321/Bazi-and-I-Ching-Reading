@@ -4,7 +4,7 @@ import { ageOn, cycleAt, cycleLabel, personalDay, personalMonth, personalYear, u
 import { dayFeel } from '../../systems/numerology/calendarDays'
 import { Tally, type ArtDay, type DayCtx } from './types'
 import { forPurpose, ruleId } from '../purposes'
-import { gdWords } from './words'
+import { gdWords } from './wordSet'
 
 /**
  * For each purpose: the best day numbers, other good ones, and numbers that work against it.
@@ -50,7 +50,7 @@ const FIT: Record<string, { best: number[]; good: number[]; poor: number[]; mast
 
 export function numerologyDay(ctx: DayCtx): ArtDay {
   const fit = forPurpose(FIT, ctx.purpose)
-  const w = gdWords(ctx.lang).numerology
+  const w = gdWords(ctx.lang, ctx.plain).numerology
   const t = new Tally()
   const { year, month, day } = ctx.date
   const ud = universalDay(year, month, day)
