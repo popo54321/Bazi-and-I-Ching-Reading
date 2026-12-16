@@ -16,7 +16,8 @@ import { elKo } from './saju/korean'
 import { VERDICT_KO } from './saju/texts'
 import { SIGN_EN as THAI_SIGN_EN } from '../arts/thai/thai'
 import { THAI_TOGETHER_EN, type ThaiTogetherWords } from '../arts/thai/togetherWords'
-import { NAKSHATRAS, RASHI, SIGN_EN as VEDIC_SIGN_EN, type Graha } from './vedic/vedic'
+import { SIGN_EN as VEDIC_SIGN_EN } from '../arts/vedic/vedic'
+import { VEDIC_TOGETHER_EN, type VedicTogetherWords } from '../arts/vedic/togetherWords'
 import type { Dignity, ElementW } from '../arts/western/western'
 import { MAIN_STAR_TEXT, PALACE_TEXT } from './ziwei/texts'
 import type { MainStar, PalaceName } from './ziwei/ziwei'
@@ -92,17 +93,7 @@ export interface TogetherWords {
     samjaeValue: (from: number, to: number) => string
   }
   thai: ThaiTogetherWords
-  vedic: {
-    lagna: (known: boolean) => string
-    sign: (s: number) => string
-    nak: string
-    nakValue: (nak: number, sign: number) => string
-    dasha: string
-    dashaValue: (maha: Graha, antar: Graha, end: number) => string
-    sadeSati: string
-    sadeSatiNow: (end: number) => string
-    sadeSatiNext: (start: number, end: number) => string
-  }
+  vedic: VedicTogetherWords
   western: {
     sun: string
     moon: string
@@ -144,7 +135,6 @@ export interface TogetherWords {
   }
 }
 
-const fmtDate = (ms: number) => new Date(ms).toISOString().slice(0, 10)
 const dirName = (p: Palace) => PALACE_EN[p]
 const describe = (ds: DirEl[]) => list(ds.map((d) => `${dirName(d.p)} (${d.e})`))
 const zwStars = (m: ZwMains) => (m.stars.length ? `${m.stars.join(' ')}${m.borrowed ? ' (borrowed from the opposite palace)' : ''}` : 'no main star')
@@ -209,17 +199,7 @@ export const EN: TogetherWords = {
     samjaeValue: (a, b) => `${a} to ${b}`,
   },
   thai: THAI_TOGETHER_EN,
-  vedic: {
-    lagna: (known) => (known ? 'Lagna (rising sign)' : 'Chandra lagna (Moon as first house)'),
-    sign: (s) => `${RASHI[s]} (${VEDIC_SIGN_EN[s]})`,
-    nak: 'Moon nakshatra',
-    nakValue: (n, s) => `${NAKSHATRAS[n]}, in ${RASHI[s]}`,
-    dasha: 'Dasha now',
-    dashaValue: (maha, antar, end) => `${maha}–${antar}, until ${fmtDate(end)}`,
-    sadeSati: 'Sade Sati',
-    sadeSatiNow: (end) => `running until ${fmtDate(end)}`,
-    sadeSatiNext: (start, end) => `next from ${fmtDate(start).slice(0, 7)} to ${fmtDate(end).slice(0, 7)}`,
-  },
+  vedic: VEDIC_TOGETHER_EN,
   western: {
     sun: 'Sun',
     moon: 'Moon',

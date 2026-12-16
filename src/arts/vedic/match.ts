@@ -1,13 +1,14 @@
-// Compatibility in the Hindu art: the Vedic Ashtakoota (Guna Milan, 36 points) with the
-// Mangal dosha check. Thai astrology's reader is in arts/thai/match.ts.
-import { vedicFromChart } from '../systems/vedic/reading'
-import { kujaDosha } from '../systems/vedic/yogas'
-import { SIGN_LORD, type Graha, type VedicChart } from '../systems/vedic/vedic'
-import { TARAS, taraOf } from '../systems/vedic/panchang'
-import { pick, type Lang } from '../i18n/lang'
-import { MATCH_WORDS, VARNA, type KootaId } from './words'
-import { MATCH_PLAIN } from './plainView'
-import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, type MatchTone, type Purpose, type Topic, bondOf } from './types'
+// Compatibility in Hindu astrology: the Vedic Ashtakoota (Guna Milan, 36 points) with the
+// Mangal dosha check.
+import { vedicFromChart } from './reading'
+import { kujaDosha } from './yogas'
+import { SIGN_LORD, type Graha, type VedicChart } from './vedic'
+import { TARAS, taraOf } from './panchang'
+import { pick, type Lang } from '../../i18n/lang'
+import { MATCH_WORDS } from '../../match/words'
+import { VARNA, type KootaId } from './matchWords'
+import { MATCH_PLAIN } from '../../match/plainView'
+import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, type MatchTone, type Purpose, type Topic, bondOf } from '../../match/types'
 
 // ---------- Vedic Ashtakoota ----------
 // Tables follow the North Indian practice as coded in the open-source PyJHora (after saravali.de)

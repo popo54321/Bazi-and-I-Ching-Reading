@@ -3,7 +3,7 @@ import { findDays, rankDays, type DayResult } from '../calendar/gooddays/finder'
 import { hm, type ArtDay } from '../calendar/gooddays/types'
 import { purposeById } from '../calendar/purposes'
 import { tr } from '../i18n/lang'
-import { BANGKOK } from '../systems/vedic/panchang'
+import { BANGKOK } from '../arts/vedic/panchang'
 import { PEOPLE, gdOf, inLang } from './fixtures'
 import type { ArtId } from '../arts/types'
 

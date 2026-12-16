@@ -2,9 +2,7 @@
 // The arts' own terms stay in their script, as in English (六合, 용신, 化忌, ทักษา);
 // the Thai names follow each art's own Thai word set: ธาตุประจำตัว and the สิบเทพ
 // names from Bazi, ตำหนัก for Zi Wei palaces, เลขกัว for feng shui, ลัคนา and
-// ราศี for the signs. Hindu terms follow the Vedic word set (src/systems/vedic/words.th.ts):
-// ดาวจันทร์, ฤกษ์ with the suriyayatra star names, the ตารา names, เทวคณะ and the rest,
-// and กุชโทษ (มังคลิกโทษ) for Mangal dosha.
+// ราศี for the signs. The Hindu words are in src/arts/vedic/matchWords.th.ts.
 import { thaiList } from '../i18n/thai'
 import { ELEMENT_CN, type Branch, type Element } from '../core/ganzhi'
 import { ELEMENT as E, TEN_GOD } from '../reading/baziWords.th'
@@ -14,14 +12,11 @@ import { TH as NS } from '../systems/ninestar/words.th'
 import { TH as FS } from '../systems/flyingstars/words.th'
 import type { MansionStar } from '../systems/flyingstars/flyingstars'
 import { HUA_TH, PALACE_TH } from '../systems/ziwei/texts.th'
-import { NAKSHATRA_TH } from 'suriyayatra'
-import { S } from '../arts/thai/thai'
-import { GANA_TH, TARA_TH } from '../systems/vedic/texts.th'
-import type { Graha } from '../systems/vedic/vedic'
 import type { Aspect } from '../arts/western/western'
 import type { MatchWords } from './words'
 import { NUMEROLOGY_MATCH_TH } from '../arts/numerology/matchWords.th'
 import { THAI_MATCH_TH } from '../arts/thai/matchWords.th'
+import { VEDIC_MATCH_TH } from '../arts/vedic/matchWords.th'
 
 const list = thaiList
 
@@ -41,20 +36,6 @@ const MANSION_ABOUT: Record<MansionStar, string> = {
   jueMing: 'ความสูญเสีย ความเจ็บป่วย และแผนพัง',
 }
 
-
-export const VARNA = ['กษัตริย์', 'แพศย์', 'ศูทร', 'พราหมณ์']
-export const VASHYA = ['สัตว์สี่เท้า', 'มนุษย์', 'สัตว์น้ำ', 'สัตว์ป่า', 'แมลง']
-/** The ตารา names as the Vedic calendar writes them (ชันมะ, สัมปัต and so on). */
-export const TARA = TARA_TH.map((t) => t.name)
-export const YONI = ['ม้า', 'ช้าง', 'แกะ', 'งู', 'สุนัข', 'แมว', 'หนู', 'วัว', 'ควาย', 'เสือ', 'กวาง', 'ลิง', 'พังพอน', 'สิงโต']
-/** "เทวคณะ (นิสัยแบบเทวดา)" and so on: the name and gloss from the Vedic word set, without its description. */
-export const GANA = (['Deva', 'Manushya', 'Rakshasa'] as const).map((g) => GANA_TH[g].slice(0, GANA_TH[g].indexOf(')') + 1))
-export const NADI = ['อาทิ', 'มัธยะ', 'อันตยะ']
-const NAKSHATRA = NAKSHATRA_TH
-const GRAHA: Record<Graha, string> = {
-  Sun: 'ดาวอาทิตย์', Moon: 'ดาวจันทร์', Mars: 'ดาวอังคาร', Mercury: 'ดาวพุธ', Jupiter: 'ดาวพฤหัสบดี', Venus: 'ดาวศุกร์', Saturn: 'ดาวเสาร์', Rahu: 'ราหู', Ketu: 'เกตุ',
-} as Record<Graha, string>
-export const KOOTA = { Varna: 'วรรณะ', Vashya: 'วัศยะ', Tara: 'ตารา', Yoni: 'โยนิ', 'Graha Maitri': 'เคราะห์ไมตรี', Gana: 'คณะ', Bhakoot: 'ภกูฏ', Nadi: 'นาฑี' } as const
 
 const POINT: Record<Aspect['a'], string> = {
   Sun: 'ดาวอาทิตย์', Moon: 'ดาวจันทร์', Mercury: 'ดาวพุธ', Venus: 'ดาวศุกร์', Mars: 'ดาวอังคาร', Jupiter: 'ดาวพฤหัสบดี', Saturn: 'ดาวเสาร์',
@@ -193,27 +174,7 @@ export const TH: MatchWords = {
 
   ...THAI_MATCH_TH,
 
-  kootaName: (k) => KOOTA[k],
-  varna: (b, g) => `วรรณะ${VARNA[b]}กับ${VARNA[g]} ดูความเชื่อและมุมมองทางธรรม`,
-  vashya: (b, g) => `${VASHYA[b]}กับ${VASHYA[g]} ดูว่าใครดึงดูดใคร`,
-  tara: (b, g) => `${TARA[b]}กับ${TARA[g]} ดูโชคที่ฤกษ์ของแต่ละคนนำมาให้อีกฝ่าย`,
-  yoni: (b, g) => `${YONI[b]}กับ${YONI[g]} ดูความเข้ากันทางกายและสัญชาตญาณ`,
-  maitri: (b, g) => `${GRAHA[b]}กับ${GRAHA[g]} เจ้าราศีของดาวจันทร์ ดูว่าความคิดเข้ากันแค่ไหน`,
-  gana: (b, g) => `${GANA[b]} กับ${GANA[g]} ดูอุปนิสัย`,
-  bhakoot: (n) => `ราศีของดาวจันทร์${n === 1 ? 'เดียวกัน' : n === 7 ? 'ตรงข้ามกัน' : `ห่างกัน ${Math.min(n, 14 - n)} และ ${Math.max(n, 14 - n)} ราศี`} ดูความเป็นอยู่ของครอบครัวและเรื่องเงิน`,
-  nadi: (b, g) => `นาฑี${NADI[b]}กับ${NADI[g]} ดูสุขภาพและลูก`,
-  moonStars: (boy, nb, sb, girl, ng, sg) => `ฤกษ์ของดาวจันทร์ ${boy} ฤกษ์${NAKSHATRA[nb]} ในราศี${S.SIGN_TH[sb]} ${girl} ฤกษ์${NAKSHATRA[ng]} ในราศี${S.SIGN_TH[sg]}`,
-  groomSide: (boy) => `อัษฏกูฏเขียนไว้สำหรับเจ้าบ่าวกับเจ้าสาว ในที่นี้อ่าน ${boy} เป็นฝ่ายเจ้าบ่าว`,
-  kootaLine: (name, got, max, text) => `${name} ${got} จาก ${max} คะแนน ${text}`,
-  nadiDosha: 'นาฑีโทษ ดาวจันทร์ทั้งสองอยู่นาฑีเดียวกัน ตำราถือเป็นเรื่องใหญ่ แต่โหรอาจเห็นว่าโทษนี้หักล้างไปแล้ว เช่น เมื่อดาวจันทร์อยู่ราศีเดียวกันและมีเจ้าราศีเดียวกัน',
-  bhakootDosha: 'ภกูฏโทษ ราศีของดาวจันทร์ทั้งสองห่างกันในระยะที่ไม่ดี แต่มักหักล้างได้เมื่อเจ้าราศีของดาวจันทร์ทั้งสองเป็นดาวดวงเดียวกันหรือเป็นมิตรกัน',
-  gunaHead: (total, level) => `${total} จาก 36 คะแนน ${{ excellent: 'ดีเยี่ยม', good: 'ดีมาก', mixed: 'พอใช้', hard: 'ต่ำกว่าเกณฑ์ปกติ' }[level]}`,
-  workHead: (got) => `${got} จาก 21 คะแนน ในกูฏที่ใช้ดูเรื่องงาน`,
-  workNote: 'อัษฏกูฏทำไว้ดูคู่แต่งงาน ถ้าดูคู่ทำงาน โหรจะดูตารา (โชค) เคราะห์ไมตรี (ความคิดเข้ากัน) คณะ (อุปนิสัย) และภกูฏ (เงินที่หาร่วมกัน) เป็นหลัก',
-  kinHead: (got) => `${got} จาก 21 คะแนน ในกูฏที่ใช้ดูไมตรีและอุปนิสัย`,
-  kinNote: 'อัษฏกูฏทำไว้ดูคู่แต่งงาน ถ้าดูครอบครัวหรือเพื่อน โหรจะดูตารา (โชค) เคราะห์ไมตรี (ความคิดเข้ากัน) คณะ (อุปนิสัย) และภกูฏ (ความเจริญที่มีร่วมกัน) เป็นหลัก',
-  mangalBoth: 'ทั้งคู่มีกุชโทษ (มังคลิกโทษ โทษของดาวอังคารที่ดูก่อนแต่งงาน) ตำราว่าจึงหักล้างกันไป',
-  mangalOne: (has, not) => `${has} มีกุชโทษ (มังคลิกโทษ โทษของดาวอังคารที่ดูก่อนแต่งงาน) แต่ ${not} ไม่มี ตำราเตือนเรื่องนี้ก่อนแต่งงาน โหรหลายคนจะให้แก้เคล็ดหรือหาเหตุที่หักล้างโทษ`,
+  ...VEDIC_MATCH_TH,
 
   point: (k) => POINT[k],
   aspectVerb: { Conjunction: 'อยู่ตรงกับ', Opposition: 'อยู่ตรงข้ามกับ', Trine: 'ส่งเสริม', Square: 'ขัดกับ', Sextile: 'ช่วย', Quincunx: 'ไม่ค่อยลงรอยกับ' },

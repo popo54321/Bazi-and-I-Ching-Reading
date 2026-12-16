@@ -38,8 +38,8 @@ import { fsMonth } from '../../systems/flyingstars/calendarDays'
 import { FLYINGSTARS_WORDS } from '../../systems/flyingstars/words'
 import { DayDetail as ZiweiDetail } from '../../systems/ziwei/ZiweiCalendar'
 import { flowMonth, ziweiChart } from '../../systems/ziwei/ziwei'
-import { DayDetail as VedicDetail, DayDetailTh as VedicDetailTh } from '../../systems/vedic/VedicCalendar'
-import { BANGKOK, panchangMonth } from '../../systems/vedic/panchang'
+import { DayDetail as VedicDetail, DayDetailTh as VedicDetailTh } from '../../arts/vedic/VedicCalendar'
+import { BANGKOK, panchangMonth } from '../../arts/vedic/panchang'
 
 /** Han, kana, Hangul and Devanagari: the arts' own scripts. */
 const ART_SCRIPT = /\p{Script=Han}|\p{Script=Hiragana}|\p{Script=Katakana}|\p{Script=Hangul}|\p{Script=Devanagari}/u

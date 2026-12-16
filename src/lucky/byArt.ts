@@ -1,15 +1,12 @@
 // Each art's lucky colours and numbers, for a person and for a day, as the registry
 // holds them (arts/registry.ts). forPerson.ts gathers them in the registry's order.
 import { Solar } from 'lunar-typescript'
-import type { ChartResult } from '../chart/engine/chart'
 import type { GdPerson } from '../calendar/gooddays/person'
 import { STEM_INFO, splitGanZhi } from '../core/ganzhi'
 import type { YMD } from '../core/time'
 import { STARS } from '../systems/ninestar/ninestar'
 import { TH as NINESTAR_TH } from '../systems/ninestar/words.th'
-import { vedicFromChart } from '../systems/vedic/reading'
-import { chineseDayLuck, chineseLuck, nineStarLuck, vedicDayLuck, vedicLuck, vedicPersonDayLuck, type ArtLuck } from './lucky'
-import { safe } from '../core/text'
+import { chineseDayLuck, chineseLuck, nineStarLuck, type ArtLuck } from './lucky'
 
 // ---------- For a person ----------
 
@@ -17,11 +14,6 @@ export function baziPerson(p: GdPerson): ArtLuck {
   const dm = p.pillars.find((x) => x.key === 'day')!.stem
   const g = p.chart.input.gender === 'female' ? 'female' : 'male'
   return chineseLuck(STEM_INFO[dm].element, p.strength, g)
-}
-
-export function vedicPerson(p: GdPerson): ArtLuck | null {
-  const v = safe(() => vedicFromChart(p.chart))
-  return v ? vedicLuck(v.lagnaKnown ? v.lagna.sign : v.grahas[1].sign, v.lagnaKnown) : null
 }
 
 export function nineStarPerson(p: GdPerson): ArtLuck | null {
@@ -36,22 +28,8 @@ export function nineStarPerson(p: GdPerson): ArtLuck | null {
 // and their personal day number. With no one chosen, only the Thai and Hindu general
 // colours of the day are given.
 
-const vedicCache = new WeakMap<ChartResult, { firstSign: number; lagnaKnown: boolean } | null>()
-function vedicStart(chart: ChartResult) {
-  if (!vedicCache.has(chart)) {
-    const v = safe(() => vedicFromChart(chart))
-    vedicCache.set(chart, v ? { firstSign: v.lagnaKnown ? v.lagna.sign : v.grahas[1].sign, lagnaKnown: v.lagnaKnown } : null)
-  }
-  return vedicCache.get(chart)!
-}
-
 export function baziDay(date: YMD, _weekday: number, person: GdPerson | null): ArtLuck | null {
   if (!person) return null
   const gz = Solar.fromYmd(date.year, date.month, date.day).getLunar().getDayInGanZhi()
   return chineseDayLuck(STEM_INFO[splitGanZhi(gz).stem].element, gz, person.strength)
-}
-
-export function vedicDay(_date: YMD, weekday: number, person: GdPerson | null): ArtLuck {
-  const v = person ? vedicStart(person.chart) : null
-  return v ? vedicPersonDayLuck(weekday, v.firstSign, v.lagnaKnown) : vedicDayLuck(weekday)
 }

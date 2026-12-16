@@ -8,7 +8,7 @@ import SajuCalendar from '../systems/saju/SajuCalendar'
 import NumerologyCalendar from './numerology/NumerologyCalendar'
 import FlyingStarsCalendar from '../systems/flyingstars/FlyingStarsCalendar'
 import ZiweiCalendar from '../systems/ziwei/ZiweiCalendar'
-import VedicCalendar from '../systems/vedic/VedicCalendar'
+import VedicCalendar from './vedic/VedicCalendar'
 import type { ArtCalendar, ArtId } from './types'
 
 export const ART_CALENDARS: Record<ArtId, ArtCalendar> = {

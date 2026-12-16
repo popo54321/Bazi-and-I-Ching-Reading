@@ -4,7 +4,7 @@
 // Sun, Moon and Ascendant, and the planetary hour.
 import { PLANET_HOUR_USE, VOC_USE } from '../../calendar/gooddays/hourUse'
 import { A, norm, placePoint, pointLon, SIGNS, type Body, type Sign } from '../../astro/ephemeris'
-import { fmtTime } from '../../systems/vedic/vedic'
+import { fmtTime } from '../vedic/vedic'
 import { sunDay } from '../../calendar/gooddays/sun'
 import { zoneOffsetMinutes } from '../../chart/engine/time'
 import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from '../../calendar/gooddays/types'

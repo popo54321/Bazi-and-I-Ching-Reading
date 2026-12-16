@@ -5,6 +5,7 @@
 import type { ArtBase, ArtId } from './types'
 import { numerologyBase } from './numerology/base'
 import { thaiBase } from './thai/base'
+import { vedicBase } from './vedic/base'
 import { westernBase } from './western/base'
 
 /**
@@ -152,30 +153,7 @@ export const ART_BASE: Record<ArtId, ArtBase> = {
     },
   },
   thai: thaiBase,
-  vedic: {
-    id: 'vedic',
-    culture: 'indian',
-    names: {
-      short: { en: 'Hindu', th: 'ฮินดู' },
-      native: 'मुहूर्त',
-      method: 'muhurta from the panchang',
-      seal: 'ज्यो',
-      calendar: { name: { en: 'Hindu', th: 'ฮินดู' }, native: 'पञ्चाङ्ग' },
-      exportLabel: ['Vedic', 'ज्योतिष'],
-      exportTh: 'ดวงฮินดู',
-    },
-    theme: {
-      accent: '#7b1e2e',
-      accent2: '#c25e0a',
-      accent3: '#c25e0a',
-      paper: '#fbf2e4',
-      card: '#fffaf1',
-      border: '#e5cdab',
-      heading: '#7b1e2e',
-      font: "'Palatino Linotype', Palatino, 'Book Antiqua', 'Noto Serif Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', serif",
-      look: 'Saffron and maroon.',
-    },
-  },
+  vedic: vedicBase,
   western: westernBase,
   numerology: numerologyBase,
 }
