@@ -25,10 +25,11 @@ import {
   type Star,
 } from './flyingstars'
 import { MountainRing, NatalGrid } from './FsGrid'
-import { homeChart, loadHomes, newHomeId, readSectors, saveHomes, visitNote, type Home, type Sector } from './home'
+import { homeChart, loadHomes, newHomeId, readSectors, saveHomes, visitKinds, type Home, type Sector } from './home'
 import { chartSummary, flyingStarsReading, flyingStarsText } from './reading'
 import { PALACE_ZH } from './texts'
 import { FLYINGSTARS_WORDS } from './words'
+import { PLAIN_FS_VIEW, cellKind } from './plainView'
 import { pick, tr, useLang } from '../../i18n/lang'
 import './flyingstars.css'
 
@@ -60,20 +61,17 @@ export default function FlyingStarsView({ chart: base, name }: { chart: ChartRes
   return (
     <>
       <section className="card fs-chart">
-        <h2>玄空飛星 · {tr({ en: 'Feng shui Flying Stars', th: 'ฮวงจุ้ยดาวเหิน' })}</h2>
-        <p className="small muted">
-          {tr({
-            en: 'Two classical schools work together here. Eight Mansions (八宅) gives your personal Gua number (命卦) and your good and bad directions from your birth year. Flying Stars (玄空飛星, Xuan Kong) reads your home from the way it faces and when it was built or moved into, and shows how each year and month changes it.',
-            th: 'หน้านี้ใช้ตำราสองสำนักร่วมกัน สำนักแปดทิศ (八宅) ให้เลขกัว (命卦) และทิศดีทิศร้ายประจำตัวจากปีเกิด ส่วนดาวเหิน (玄空飛星) อ่านบ้านจากทิศที่หน้าบ้านหันไปและช่วงที่สร้างหรือย้ายเข้า แล้วบอกว่าแต่ละปีแต่ละเดือนบ้านเปลี่ยนไปอย่างไร',
-          })}
-        </p>
+        <h2>
+          {tr({ en: 'Feng shui Flying Stars', th: 'ฮวงจุ้ยดาวเหิน' })} <span className="cn small muted">玄空飛星</span>
+        </h2>
+        <p className="small">{PLAIN_FS_VIEW[lang].intro}</p>
         <div className="fs-kua">
           <KuaBody kua={kua} />
         </div>
       </section>
 
       <section className="card fs-homes">
-        <h3>{tr({ en: 'Your homes', th: 'บ้านของคุณ' })} 宅</h3>
+        <h3>{tr({ en: 'Your homes', th: 'บ้านของคุณ' })}</h3>
         <p className="small muted">{tr({ en: 'Save the places you spend time in, such as home and office. They are kept in this browser for this person only.', th: 'บันทึกที่ที่คุณใช้เวลาอยู่ เช่น บ้านและที่ทำงาน ข้อมูลเก็บไว้ในเบราว์เซอร์นี้ เฉพาะของคนนี้เท่านั้น' })}</p>
         <div className="fs-home-tabs">
           {homes.map((h) => (
@@ -123,30 +121,32 @@ export default function FlyingStarsView({ chart: base, name }: { chart: ChartRes
 function KuaBody({ kua }: { kua: KuaProfile }) {
   const [lang] = useLang()
   const w = pick(FLYINGSTARS_WORDS, lang)
+  const pv = PLAIN_FS_VIEW[lang]
   const th = lang === 'th'
   const at = (p: Palace): MansionStar | undefined => (Object.entries(kua.dirs).find(([, v]) => v === p)?.[0] as MansionStar | undefined)
+  const item = (m: MansionStar, cls: string) => (
+    <li key={m} className={cls}>
+      <b>{w.palace[kua.dirs[m]]}</b>: {pv.mansion[m]}{' '}
+      <span className="muted">
+        <span className="cn">{w.mansion[m].zh}</span> {w.mansion[m].en}
+      </span>
+    </li>
+  )
   return (
     <div className="fs-kua-body">
       <div>
         <p className="fs-big">
-          {tr({ en: 'Gua', th: 'เลขกัว' })} <b>{kua.kua}</b> <span className="cn">{w.kua[kua.kua].trigram}</span> · {th ? `กลุ่ม${w.group[kua.group]}` : `${kua.group} group`}
+          {pv.number[0]} <b>{kua.kua}</b>
+          <span className="fs-term">
+            {pv.number[1]} · <span className="cn">{w.kua[kua.kua].trigram}</span> · {th ? `กลุ่ม${w.group[kua.group]}` : `${kua.group} group`} {kua.group === 'East' ? '東四命' : '西四命'}
+          </span>
         </p>
         <p className="small">
-          {th
-            ? `ปีสุริยคติ ${kua.solarYear} นับแบบ${kua.gender === 'male' ? 'ผู้ชาย' : 'ผู้หญิง'}${kua.raw === 5 ? ` (เลข 5 กลายเป็น ${kua.kua} สำหรับ${kua.gender === 'male' ? 'ผู้ชาย' : 'ผู้หญิง'} ตามหลักที่ใช้ทั่วไป บางสำนักต่างออกไป)` : ''}`
-            : `Solar year ${kua.solarYear}, ${kua.gender} count${kua.raw === 5 ? ` (5 becomes ${kua.kua} for ${kua.gender === 'male' ? 'men' : 'women'}, the usual rule; some schools differ)` : ''}.`}
+          {pv.how({ year: kua.solarYear, male: kua.gender === 'male', tie: kua.raw === 5 })} {pv.group(kua.group === 'East')}
         </p>
         <ul className="small fs-mansions">
-          {GOOD_MANSIONS.map((m) => (
-            <li key={m} className="good-text">
-              <b className="cn">{w.mansion[m].zh}</b> {w.mansion[m].en}: {w.palace[kua.dirs[m]]}
-            </li>
-          ))}
-          {BAD_MANSIONS.map((m) => (
-            <li key={m} className="bad-text">
-              <b className="cn">{w.mansion[m].zh}</b> {w.mansion[m].en}: {w.palace[kua.dirs[m]]}
-            </li>
-          ))}
+          {GOOD_MANSIONS.map((m) => item(m, 'good-text'))}
+          {BAD_MANSIONS.map((m) => item(m, 'bad-text'))}
         </ul>
       </div>
       <div className="fs-sgrid fs-kgrid" aria-label={tr({ en: 'Your directions, south at the top', th: 'ทิศของคุณ ทิศใต้อยู่ด้านบน' })}>
@@ -154,9 +154,19 @@ function KuaBody({ kua }: { kua: KuaProfile }) {
           const m = at(p)
           const good = m && GOOD_MANSIONS.includes(m)
           return (
-            <div key={p} className={`fs-scell${m ? (good ? ' good' : ' bad') : ''}`}>
+            <div key={p} className={`fs-scell${m ? (good ? ' good' : ' bad') : ''}`} title={m ? `${w.palace[p]}: ${pv.mansion[m]}` : undefined}>
               <span className="fs-dir">{p === 'C' ? '' : w.palace[p]}</span>
-              {m ? <b className="cn">{w.mansion[m].zh}</b> : <b>{kua.kua}</b>}
+              {m ? (
+                <>
+                  <b className="fs-kword">{pv.mansionShort[m]}</b>
+                  <span className="cn fs-kzh">{w.mansion[m].zh}</span>
+                </>
+              ) : (
+                <>
+                  <b>{kua.kua}</b>
+                  <span className="fs-kzh">{pv.yourNumber}</span>
+                </>
+              )}
             </div>
           )
         })}
@@ -168,6 +178,7 @@ function KuaBody({ kua }: { kua: KuaProfile }) {
 function HomeForm({ home, onSave, onCancel }: { home: Home; onSave: (h: Home) => void; onCancel: () => void }) {
   const [lang] = useLang()
   const w = pick(FLYINGSTARS_WORDS, lang)
+  const pv = PLAIN_FS_VIEW[lang]
   const th = lang === 'th'
   const [h, setH] = useState<Home>(home)
   const [yearText, setYearText] = useState(home.year ? String(home.year) : '')
@@ -184,7 +195,7 @@ function HomeForm({ home, onSave, onCancel }: { home: Home; onSave: (h: Home) =>
           <input value={h.name} onChange={(e) => setH({ ...h, name: e.target.value })} />
         </label>
         <label>
-          {tr({ en: 'Facing (compass degrees)', th: 'ทิศหน้าบ้าน (องศาเข็มทิศ)' })}
+          {pv.facingLabel}
           <NumberInput min={0} max={359.9} step={0.5} size={6} value={h.facing} onValue={(facing) => setH({ ...h, facing })} />
         </label>
         <label className="wide">
@@ -207,13 +218,13 @@ function HomeForm({ home, onSave, onCancel }: { home: Home; onSave: (h: Home) =>
           />
         </label>
         <label>
-          {tr({ en: 'Period', th: 'ยุค' })} 元運
+          {pv.periodLabel} <span className="cn muted">元運</span>
           <select value={h.period} onChange={(e) => setH({ ...h, period: Number(e.target.value) as Star })}>
             {PERIODS.map((p) => {
               const s = periodStart(p, h.year ?? 2030)
               return (
                 <option key={p} value={p}>
-                  {th ? `ยุค ${p}: ${s} ถึง ${s + 19}` : `Period ${p}: ${s} to ${s + 19}`}
+                  {pv.periodOption(s, s + 19, p)}
                 </option>
               )
             })}
@@ -223,31 +234,27 @@ function HomeForm({ home, onSave, onCancel }: { home: Home; onSave: (h: Home) =>
       <div className="fs-form-body">
         <MountainRing facing={facing} />
         <div className="small">
-          {th ? (
-            <p>
-              หน้าบ้าน <b>{Math.round(facing * 10) / 10}°</b> อยู่ในทิศย่อย <b className="cn">{fm.zh}</b> ({label(fm)}) หลังบ้านอยู่ที่ <b className="cn">{c.sitting.zh}</b> ({label(c.sitting)}) คือ <b className="cn">{c.sitting.zh}山{c.facing.zh}向</b>
-            </p>
-          ) : (
-            <p>
-              Facing <b>{Math.round(facing * 10) / 10}°</b> is in <b className="cn">{fm.zh}</b> ({label(fm)}, {w.palace[fm.palace]}). The back sits in <b className="cn">{c.sitting.zh}</b> ({label(c.sitting)}): <b className="cn">{c.sitting.zh}山{c.facing.zh}向</b>.
-            </p>
-          )}
           <p>
-            {th
-              ? c.method === 'replacement'
-                ? `ห่างจากกึ่งกลางของ ${fm.zh} ${off}° เอียงไปทาง ${c.leansTo.zh} จึงใช้ผังแทนดาว (替卦)`
-                : `ห่างจากกึ่งกลางของ ${fm.zh} ${off}° จึงใช้ผังปกติ (下卦)`
-              : c.method === 'replacement'
-                ? `${off}° from the middle of ${fm.zh}, leaning to ${c.leansTo.zh}: the replacement chart (替卦) is used.`
-                : `${off}° from the middle of ${fm.zh}: the normal chart (下卦) is used.`}
-            {c.voidLine && (th ? ` ทิศนี้อยู่บนเส้นแบ่งทิศย่อย (${c.voidLine === 'major' ? '大空亡' : '小空亡'}) ควรวัดใหม่` : ` This is on the line between mountains (${c.voidLine === 'major' ? '大空亡' : '小空亡'}): measure again.`)}
+            <b>{pv.faces(w.palace[fm.palace], `${Math.round(facing * 10) / 10}°`)}</b>{' '}
+            {c.method === 'replacement' ? pv.adjusted(off) : pv.usual}
+            {c.voidLine && ` ${pv.onLine}`}
           </p>
           <p className="muted">
-            {tr({
-              en: "How to measure: stand outside the main door (or at the front of the building; for a flat, use the building's main face or your balcony side, as your teacher prefers) and point a compass straight out, away from the house. Take a few readings away from cars and metal. The facing is the side with the most light, view or activity, usually the main door side. The period is when the home was built, or when you moved in; some teachers also reset it after a major renovation. Years change at 立春, about 4 February.",
-              th: 'วิธีวัด: ยืนนอกประตูหลัก (หรือหน้าอาคาร ถ้าเป็นคอนโดให้ใช้ด้านหน้าหลักของอาคารหรือด้านระเบียง ตามที่อาจารย์ของคุณแนะนำ) แล้วถือเข็มทิศชี้ตรงออกไปจากบ้าน วัดหลาย ๆ ครั้งให้ห่างจากรถและโลหะ ทิศหน้าบ้านคือด้านที่มีแสง วิว หรือความเคลื่อนไหวมากที่สุด มักเป็นด้านประตูหลัก ยุคนับจากปีที่สร้างบ้านหรือปีที่ย้ายเข้า บางอาจารย์นับใหม่หลังรีโนเวตใหญ่ ปีเปลี่ยนที่ 立春 ราว 4 กุมภาพันธ์',
-            })}
+            {th ? (
+              <>
+                ทิศย่อย <span className="cn">{fm.zh}</span> ({label(fm)}) หลังบ้านอยู่ที่ <span className="cn">{c.sitting.zh}</span> ({label(c.sitting)}) คือ <span className="cn">{c.sitting.zh}山{c.facing.zh}向</span>{' '}
+                {c.method === 'replacement' ? `เอียงไปทาง ${c.leansTo.zh} ใช้ผังแทนดาว (替卦)` : 'ใช้ผังปกติ (下卦)'}
+                {c.voidLine && ` (${c.voidLine === 'major' ? '大空亡' : '小空亡'})`}
+              </>
+            ) : (
+              <>
+                Mountain <span className="cn">{fm.zh}</span> ({label(fm)}); the back sits in <span className="cn">{c.sitting.zh}</span> ({label(c.sitting)}): <span className="cn">{c.sitting.zh}山{c.facing.zh}向</span>,{' '}
+                {c.method === 'replacement' ? `leaning to ${c.leansTo.zh}, replacement chart 替卦` : 'normal chart 下卦'}
+                {c.voidLine && ` (${c.voidLine === 'major' ? '大空亡' : '小空亡'})`}.
+              </>
+            )}
           </p>
+          <p className="muted">{pv.measure}</p>
         </div>
       </div>
       <div className="fs-form-buttons">
@@ -261,6 +268,7 @@ function HomeForm({ home, onSave, onCancel }: { home: Home; onSave: (h: Home) =>
 function HomeChart({ home, kua, today, onEdit, onDelete }: { home: Home; kua: KuaProfile; today: Date; onEdit: () => void; onDelete: () => void }) {
   const [lang] = useLang()
   const w = pick(FLYINGSTARS_WORDS, lang)
+  const pv = PLAIN_FS_VIEW[lang]
   const th = lang === 'th'
   const c = useMemo(() => homeChart(home), [home])
   const sectors = useMemo(() => readSectors(c, lang), [c, lang])
@@ -273,19 +281,25 @@ function HomeChart({ home, kua, today, onEdit, onDelete }: { home: Home; kua: Ku
   const s = sectors.find((x) => x.palace === sel)!
   const mansion = Object.entries(kua.dirs).find(([, v]) => v === sel)?.[0] as MansionStar | undefined
   const said = (st: Star, state: Sector['mountainState']) => (timely(state) ? w.starFs[st].timely : w.starFs[st].untimely)
-  const visits = (b: Star, a: typeof yo.afflictions, kind: 'year' | 'month') => visitNote(c, sel, b, a, kind, lang).map((n) => (th ? ` · ${n}` : `; ${n}`)).join('')
+  const visits = (b: Star, a: typeof yo.afflictions, kind: 'year' | 'month') => {
+    const notes = visitKinds(c, sel, b, a, kind).map((k) => pv.visit[k](kind))
+    return notes.length ? (th ? notes.join(' · ') : notes.join('; ')) : pv.nothing
+  }
   const dot = th ? '' : '.'
+  const cell = pv.cellSentence[cellKind(s, sel)]
+  const start = periodStart(c.period, home.year ?? today.getFullYear())
   return (
     <div className="fs-home">
       <p>
-        <b>{chartSummary(c, lang)}</b>{' '}
+        <b>{pv.summary({ back: w.palace[c.sitting.palace], front: w.palace[c.facing.palace], from: start, to: start + 19 })}</b>{' '}
         <button className="link" onClick={onEdit}>{tr({ en: 'edit', th: 'แก้ไข' })}</button> · <button className="link" onClick={onDelete}>{tr({ en: 'remove', th: 'ลบ' })}</button>
+        <span className="fs-term">{chartSummary(c, lang)}</span>
       </p>
       {c.formations.length > 0 && (
         <p className="fs-forms">
           {c.formations.map((f) => (
-            <span key={f} className={`fs-form-tag ${w.formation[f].good === false ? 'bad' : 'good'}`} title={w.formation[f].text}>
-              {w.formation[f].zh} {w.formation[f].en}
+            <span key={f} className={`fs-form-tag ${w.formation[f].good === false ? 'bad' : 'good'}`} title={w.plainFormation[f]}>
+              {pv.formation[f]} <span className="cn fs-tag-zh">{w.formation[f].zh}</span>
             </span>
           ))}
         </p>
@@ -294,42 +308,50 @@ function HomeChart({ home, kua, today, onEdit, onDelete }: { home: Home; kua: Ku
         <div>
           <NatalGrid chart={c} sectors={sectors} year={showYear ? yo.board : undefined} month={showMonth ? mo.board : undefined} selected={sel} onPick={setSel} />
           <p className="small">
-            <label><input type="checkbox" checked={showYear} onChange={(e) => setShowYear(e.target.checked)} /> {th ? `ปี ${now.year} (ป)` : `year ${now.year} (Y)`}</label>{' '}
-            <label><input type="checkbox" checked={showMonth} onChange={(e) => setShowMonth(e.target.checked)} /> {th ? `เดือน ${mo.afflictions.branch} (ด)` : `month ${mo.afflictions.branch} (M)`}</label>
+            <label><input type="checkbox" checked={showYear} onChange={(e) => setShowYear(e.target.checked)} /> {pv.showYear(now.year)}</label>{' '}
+            <label><input type="checkbox" checked={showMonth} onChange={(e) => setShowMonth(e.target.checked)} /> {pv.showMonth}</label>
           </p>
         </div>
         <div className="fs-sector small">
           <h4>
-            {sel === 'C' ? tr({ en: 'Centre', th: 'ตรงกลาง' }) : w.palace[sel]} <span className="cn">{PALACE_ZH[sel]}</span>
-            {sel === c.facing.palace ? tr({ en: ' · front (facing)', th: ' · หน้าบ้าน' }) : sel === c.sitting.palace ? tr({ en: ' · back (sitting)', th: ' · หลังบ้าน' }) : ''}
+            {sel === 'C' ? pv.centre : w.palace[sel]}
+            {sel === c.facing.palace ? ` · ${pv.front}` : sel === c.sitting.palace ? ` · ${pv.back}` : ''} <span className="cn muted">{PALACE_ZH[sel]}</span>
           </h4>
           <p>
-            {tr({ en: 'Mountain star', th: 'ดาวภูเขา' })} <b>{s.mountain}</b> ({w.starFs[s.mountain].zh}, {w.timeliness[s.mountainState].zh} {w.timeliness[s.mountainState].en}) · {tr({ en: 'facing star', th: 'ดาวหน้าบ้าน' })} <b>{s.facing}</b> ({w.starFs[s.facing].zh}, {w.timeliness[s.facingState].zh} {w.timeliness[s.facingState].en}) · {tr({ en: 'base', th: 'ดาวยุค' })} {s.base}
+            <b>{cell}</b>
           </p>
-          <p>{s.pair}{dot}</p>
           <p>{tr({ en: 'People and health', th: 'คนและสุขภาพ' })}: {said(s.mountain, s.mountainState)}{dot}</p>
           <p>{tr({ en: 'Money and activity', th: 'เงินและความเคลื่อนไหว' })}: {said(s.facing, s.facingState)}{dot}</p>
           {s.suits.length > 0 && <p><b>{tr({ en: 'Suits:', th: 'เหมาะกับ:' })}</b> {th ? w.list(s.suits) : `${s.suits.join('; ')}.`}</p>}
-          {s.cures.map((x) => <p key={x}><b>{tr({ en: 'Balance:', th: 'ปรับสมดุล:' })}</b> {x}</p>)}
+          {s.cures.map((x) => <p key={x}><b>{pv.balance}:</b> {x}</p>)}
           {mansion && (
             <p>
-              <b>{tr({ en: 'For you (八宅):', th: 'สำหรับคุณ (八宅):' })}</b>{' '}
-              {th ? `ทิศนี้คือทิศ ${w.mansion[mansion].zh} ${w.mansion[mansion].en} ของคุณ ${w.mansion[mansion].text}` : `this is your ${w.mansion[mansion].zh} ${w.mansion[mansion].en} direction, ${w.mansion[mansion].text}.`}
+              <b>{pv.forYou}:</b> {w.mansion[mansion].text}{dot}{' '}
+              <span className="muted">
+                (<span className="cn">八宅 {w.mansion[mansion].zh}</span> {w.mansion[mansion].en})
+              </span>
             </p>
           )}
           {sel !== 'C' && (
-            <p>
-              <b>{tr({ en: 'This year:', th: 'ปีนี้:' })}</b> {tr({ en: 'star', th: 'ดาว' })} {yo.board[sel]}{visits(yo.board[sel], yo.afflictions, 'year')}{dot} <b>{tr({ en: 'This month:', th: 'เดือนนี้:' })}</b> {tr({ en: 'star', th: 'ดาว' })} {mo.board[sel]}{visits(mo.board[sel], mo.afflictions, 'month')}{dot}
-            </p>
+            <>
+              <p>
+                <b>{pv.thisYear}:</b> {visits(yo.board[sel], yo.afflictions, 'year')}{dot} <span className="muted">({pv.yearStar(yo.board[sel])})</span>
+              </p>
+              <p>
+                <b>{pv.thisMonth}:</b> {visits(mo.board[sel], mo.afflictions, 'month')}{dot} <span className="muted">({pv.monthStar(mo.board[sel])})</span>
+              </p>
+            </>
           )}
+          <details className="fs-tech">
+            <summary>{pv.details}</summary>
+            <p>
+              {pv.stars({ m: `${s.mountain} (${w.starFs[s.mountain].zh}, ${w.timeliness[s.mountainState].zh} ${w.timeliness[s.mountainState].en})`, f: `${s.facing} (${w.starFs[s.facing].zh}, ${w.timeliness[s.facingState].zh} ${w.timeliness[s.facingState].en})`, base: s.base })}
+            </p>
+            <p>{s.pair}{dot}</p>
+          </details>
         </div>
       </div>
-      <p className="small muted">
-        {tr({
-          en: 'South is at the top, as on Chinese charts and the Nine Star boards. In each square the mountain star (山星, people and health) is top left, the facing star (向星, money) top right and the base star (運星) below. Click a square for its reading. Green squares are the strongest, red the weakest.',
-          th: 'ทิศใต้อยู่ด้านบน เหมือนผังจีนและผังดาวเก้าดวง ในแต่ละช่อง ดาวภูเขา (山星 คนและสุขภาพ) อยู่มุมซ้ายบน ดาวหน้าบ้าน (向星 เงิน) อยู่มุมขวาบน และดาวยุค (運星) อยู่ด้านล่าง กดที่ช่องเพื่ออ่านคำทำนาย ช่องสีเขียวแข็งที่สุด ช่องสีแดงอ่อนที่สุด',
-        })}
-      </p>
+      <p className="small muted">{pv.gridNote}</p>
     </div>
   )
 }

@@ -20,6 +20,7 @@ import {
 } from './flyingstars'
 import { pick, type Lang } from '../../i18n/lang'
 import { FLYINGSTARS_WORDS } from './words'
+import type { VisitKind } from './plainView'
 
 export interface Home {
   id: string
@@ -109,24 +110,31 @@ export const homeChart = (h: Home) => natalChart(h.period, h.facing)
 
 export const readSectors = (c: NatalChart, lang: Lang = 'en') => FLIGHT.map((p) => readSector(c, p, lang))
 
+/** What the annual (or monthly) star adds to a sector, as kinds the words can carry. */
+export function visitKinds(c: NatalChart, palace: Palace, visitor: Star, a?: Afflictions, kind: 'year' | 'month' = 'year'): VisitKind[] {
+  const out: VisitKind[] = []
+  const m = c.mountainStars[palace]
+  const f = c.facingStars[palace]
+  if (visitor === 5) out.push(m === 5 || f === 5 || m === 2 || f === 2 ? 'fiveOnHeavy' : 'five')
+  else if (visitor === 2) out.push(m === 5 || f === 5 ? 'twoOnFive' : 'two')
+  else if (visitor === c.period) out.push('period')
+  else if (visitor === 3 && (m === 2 || f === 2)) out.push('threeOnTwo')
+  else if (visitor === 7 && (m === 3 || f === 3)) out.push('sevenOnThree')
+  else if (visitor === 9 && (m === 5 || f === 5 || m === 2 || f === 2)) out.push('nineOnEarth')
+  if (a) {
+    if (kind === 'year' && a.taiSui.palace === palace) out.push('taiSui')
+    if (a.breaker.palace === palace) out.push('breaker')
+    if (a.sanSha.palace === palace) out.push('sanSha')
+  }
+  return out
+}
+
 /** What the annual (or monthly) star adds to a sector. */
 export function visitNote(c: NatalChart, palace: Palace, visitor: Star, a?: Afflictions, kind: 'year' | 'month' = 'year', lang: Lang = 'en'): string[] {
   const v = pick(FLYINGSTARS_WORDS, lang).visit
-  const out: string[] = []
-  const m = c.mountainStars[palace]
-  const f = c.facingStars[palace]
-  if (visitor === 5) out.push(m === 5 || f === 5 || m === 2 || f === 2 ? v.fiveOnHeavy : v.five)
-  else if (visitor === 2) out.push(m === 5 || f === 5 ? v.twoOnFive : v.two)
-  else if (visitor === c.period) out.push(v.period)
-  else if (visitor === 3 && (m === 2 || f === 2)) out.push(v.threeOnTwo)
-  else if (visitor === 7 && (m === 3 || f === 3)) out.push(v.sevenOnThree)
-  else if (visitor === 9 && (m === 5 || f === 5 || m === 2 || f === 2)) out.push(v.nineOnEarth)
-  if (a) {
-    if (kind === 'year' && a.taiSui.palace === palace) out.push(v.taiSui(a.taiSui.zh))
-    if (a.breaker.palace === palace) out.push(v.breaker(kind, a.breaker.zh))
-    if (a.sanSha.palace === palace) out.push(v.sanSha)
-  }
-  return out
+  return visitKinds(c, palace, visitor, a, kind).map((k) =>
+    k === 'taiSui' ? v.taiSui(a!.taiSui.zh) : k === 'breaker' ? v.breaker(kind, a!.breaker.zh) : v[k],
+  )
 }
 
 /** Does the person's Gua fit the house in Eight Mansions? */
