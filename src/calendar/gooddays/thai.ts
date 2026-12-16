@@ -37,6 +37,11 @@ const FIT: Record<string, { places: Place[]; reuk: Reuk[]; auspicious?: boolean 
   pets: { places: ['บริวาร', 'ศรี'], reuk: ['phumipalo'] },
   lawsuit: { places: ['เดช', 'มนตรี'], reuk: ['racha'] },
   funeral: { places: ['มนตรี', 'อายุ'], reuk: ['samano'], auspicious: false },
+  // Modern purposes with places of their own: fun with friends (ศรี, บริวาร) in เทวีฤกษ์, the day of
+  // effort (อุตสาหะ) and might (เดช) for a challenge, and a first date read as an engagement is.
+  gaming: { places: ['ศรี', 'บริวาร'], reuk: ['thewi'] },
+  challenge: { places: ['อุตสาหะ', 'เดช'], reuk: ['racha'] },
+  firstdate: { places: ['ศรี', 'บริวาร', 'มนตรี'], reuk: ['thewi', 'mahatthano'] },
 }
 const BAD_REUK: Reuk[] = ['thalittho', 'choro', 'phetchakhat']
 /** ดิถีอัคนิโรธ undertakings and the purposes they touch. Only the purposes named here are warned: the list is about particular undertakings, so a flight is not warned off by "travel by water". */

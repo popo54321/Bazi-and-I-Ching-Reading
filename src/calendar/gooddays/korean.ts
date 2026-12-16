@@ -41,6 +41,8 @@ const OFFICER_FIT: Record<string, { good: string[]; avoid: string[] }> = {
 /** 손 (the wandering spirit) by lunar day: 1–2 east, 3–4 south, 5–6 west, 7–8 north, 9–10 none. */
 const SON_DIR = ['none', 'east', 'east', 'south', 'south', 'west', 'west', 'north', 'north', 'none']
 const OFFICE_CLOSED = new Set(['contract', 'property', 'business', 'job', 'lawsuit', 'interview', 'medical'])
+/** Purposes based on a lawsuit that need no open office: contests are often held on holidays. */
+const NO_OFFICE = new Set(['ranked', 'competition'])
 
 const clash = (a: Branch, b: Branch) => SIX_CLASH.has(pairKey(a, b))
 
@@ -94,7 +96,7 @@ export function koreanDay(ctx: DayCtx): ArtDay {
 
   // Holidays.
   for (const h of d.holidays) {
-    if (h.publicHoliday && OFFICE_CLOSED.has(pid)) t.bad(1, w.holidayClosed(h))
+    if (h.publicHoliday && OFFICE_CLOSED.has(pid) && !NO_OFFICE.has(ctx.purpose.id)) t.bad(1, w.holidayClosed(h))
     else if (h.traditional && (pid === 'wedding' || pid === 'move') && (h.ko === '설날' || h.ko === '추석')) t.bad(1, w.holidayFamily(h))
     else if (h.traditional && pid === 'prayer') t.good(1, w.holidayRite(h))
   }

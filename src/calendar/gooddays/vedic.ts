@@ -65,6 +65,7 @@ const NAK: Record<string, number[]> = {
   solidfood: [0, 3, 4, 6, 7, 11, 12, 13, 14, 16, 20, 21, 22, 23, 25, 26], // Annaprashana
   car: [0, 3, 4, 6, 7, 11, 12, 13, 14, 16, 20, 21, 22, 23, 25, 26], // Vahana: fixed, swift, soft and movable
   gold: [0, 3, 6, 7, 11, 12, 13, 14, 16, 20, 22, 25, 26], // Abhushana (jewellery)
+  collectibles: [0, 3, 6, 7, 11, 12, 13, 14, 16, 20, 22, 25, 26], // read like jewellery: something bought to keep
 }
 const STARTS = new Set(['any', 'wedding', 'engagement', 'business', 'contract', 'money', 'move', 'property', 'renovation', 'travel', 'job', 'interview', 'launch', 'study', 'bed', 'planting', 'pets'])
 const SAMSKARA = new Set(['wedding', 'engagement', 'move']) // weddings and house-warming carry the season bars

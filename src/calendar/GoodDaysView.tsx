@@ -646,10 +646,11 @@ export default function GoodDaysView() {
 /** What the chosen purpose is judged by: the almanac's own words for it, and the broader purpose other arts fall back on. */
 function PurposeNote({ purpose, lang }: { purpose: Purpose; lang: Lang }) {
   const base = purpose.base ? purposeById(purpose.base) : undefined
-  if (!purpose.terms.length && !base) return null
+  if (!purpose.terms.length && !base && !purpose.note) return null
   if (lang === 'th')
     return (
       <p className="small muted">
+        {purpose.note && <>{purpose.note.th} </>}
         {purpose.terms.length > 0 && (
           <>
             ปฏิทินจีนดูว่าวันนั้นขึ้นว่าเหมาะกับ{thaiList(purpose.terms.map((t) => activityWord(t, lang)))}หรือไม่ <span className="gd-term-inline">{purpose.terms.join(' ')}</span>{' '}
@@ -660,6 +661,7 @@ function PurposeNote({ purpose, lang }: { purpose: Purpose; lang: Lang }) {
     )
   return (
     <p className="small muted">
+      {purpose.note && <>{purpose.note.en} </>}
       {purpose.terms.length > 0 && (
         <>
           The Chinese almanac looks for days it marks good for {purpose.terms.map((t) => activityWord(t).toLowerCase()).join(', ')}.{' '}
