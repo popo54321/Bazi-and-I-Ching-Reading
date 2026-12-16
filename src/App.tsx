@@ -1,20 +1,44 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { PageArtContext, applyPageTheme } from './systems/pageTheme'
-import ProfilePage from './people/ProfilePage'
-import ReadPage from './systems/ReadPage'
 import PageGuard from './shared/PageGuard'
-import CalendarPage from './calendar/CalendarPage'
-import GoodDaysView from './calendar/GoodDaysView'
-import ExportPage from './export/calendar/ExportPage'
-import AtlasHome from './home/AtlasHome'
-import TodayPage from './today/TodayPage'
-import YearAheadPage from './yearahead/YearAheadPage'
-import MatchPage from './match/MatchPage'
-import FortunePage from './fortune/FortunePage'
-import LearnPage from './learn/LearnPage'
 import { useSyncMe } from './people/useSyncMe'
 import PersonSwitch from './people/PersonSwitch'
 import { LANGS, tr, useLang } from './i18n/lang'
+
+// Each page loads when its tab is first opened, so the first screen downloads
+// less JavaScript. The style sheets are not split with them: src/styles.ts loads
+// them all up front, in one fixed order.
+// A tab left open across a deploy asks for page files that no longer exist.
+// Reload once to fetch the new version; a second failure shows the error box.
+function page<T>(load: () => Promise<T>): Promise<T> {
+  const key = 'atlas-page-reload'
+  return load().then(
+    (m) => {
+      sessionStorage.removeItem(key)
+      return m
+    },
+    (e: unknown) => {
+      if (!sessionStorage.getItem(key)) {
+        sessionStorage.setItem(key, '1')
+        location.reload()
+        return new Promise<T>(() => {})
+      }
+      throw e
+    },
+  )
+}
+
+const AtlasHome = lazy(() => page(() => import('./pages/home/AtlasHome')))
+const TodayPage = lazy(() => page(() => import('./pages/today/TodayPage')))
+const ProfilePage = lazy(() => page(() => import('./people/ProfilePage')))
+const ReadPage = lazy(() => page(() => import('./pages/readings/ReadPage')))
+const CalendarPage = lazy(() => page(() => import('./pages/calendar/CalendarPage')))
+const GoodDaysView = lazy(() => page(() => import('./pages/gooddays/GoodDaysView')))
+const YearAheadPage = lazy(() => page(() => import('./pages/yearahead/YearAheadPage')))
+const MatchPage = lazy(() => page(() => import('./pages/match/MatchPage')))
+const FortunePage = lazy(() => page(() => import('./pages/fortune/FortunePage')))
+const LearnPage = lazy(() => page(() => import('./pages/learn/LearnPage')))
+const ExportPage = lazy(() => page(() => import('./pages/export/ExportPage')))
 
 // Every tab of the app. A tab whose page is still being built has ready: false
 // and stays hidden. `note` and `icon` are for the links on the atlas page.
@@ -103,22 +127,24 @@ export default function App() {
       </header>
       <main key={lang}>
         <PageGuard key={tab} page={tab}>
-          {tab === 'home' && (
-            <AtlasHome
-              links={TABS.filter((t) => t.id !== 'home' && t.id !== 'read').map(({ id, label, note, icon }) => ({ id, label: tr(label, lang), note: tr(note, lang), icon }))}
-              onGo={(id) => choose(id as TabId)}
-            />
-          )}
-          {tab === 'today' && <TodayPage />}
-          {tab === 'people' && <ProfilePage onRead={() => choose('read')} />}
-          {tab === 'read' && <ReadPage onEdit={() => choose('people')} />}
-          {tab === 'calendar' && <CalendarPage />}
-          {tab === 'gooddays' && <GoodDaysView />}
-          {tab === 'year' && <YearAheadPage />}
-          {tab === 'match' && <MatchPage />}
-          {tab === 'fortune' && <FortunePage />}
-          {tab === 'learn' && <LearnPage />}
-          {tab === 'export' && <ExportPage />}
+          <Suspense fallback={<p className="small muted">{tr({ en: 'Loading…', th: 'กำลังโหลด…' }, lang)}</p>}>
+            {tab === 'home' && (
+              <AtlasHome
+                links={TABS.filter((t) => t.id !== 'home' && t.id !== 'read').map(({ id, label, note, icon }) => ({ id, label: tr(label, lang), note: tr(note, lang), icon }))}
+                onGo={(id) => choose(id as TabId)}
+              />
+            )}
+            {tab === 'today' && <TodayPage />}
+            {tab === 'people' && <ProfilePage onRead={() => choose('read')} />}
+            {tab === 'read' && <ReadPage onEdit={() => choose('people')} />}
+            {tab === 'calendar' && <CalendarPage />}
+            {tab === 'gooddays' && <GoodDaysView />}
+            {tab === 'year' && <YearAheadPage />}
+            {tab === 'match' && <MatchPage />}
+            {tab === 'fortune' && <FortunePage />}
+            {tab === 'learn' && <LearnPage />}
+            {tab === 'export' && <ExportPage />}
+          </Suspense>
         </PageGuard>
       </main>
       <footer className="app-footer">

@@ -21,15 +21,16 @@ npm run build    # production build
 - `src/arts/bazi/` – Bazi: chart page, almanac calendar page, analysis, reading and words, Good days, Year ahead, Compatibility, Export section, lucky colours and the chart text export for Claude (`claude/`)
 - `src/core/almanac/` – the Chinese almanac and day-by-day Bazi calendar for any year (no React; the command-line calendar `scripts/calendar.ts` uses it)
 - `src/chart/` – the birth details form; maths in `src/chart/engine/`
-- `src/calendar/` – the Calendar and Good days tabs
-- `src/export/calendar/` – the Export tab: one Markdown document for Claude with any arts' profiles and day-by-day calendar over a chosen period
+- `src/pages/` – one folder per tab page (atlas, Today, Readings, Year ahead, Compatibility, Good days, Calendar, Fortune telling, About the arts, Export), loaded when the tab opens
+- `src/calendar/` – the day-choosing rules and words the Calendar and Good days tabs share
+- `src/export/calendar/` – the Export tab's document: one Markdown document for Claude with any arts' profiles and day-by-day calendar over a chosen period
 - `src/people/` – saved people, download and load
-- `src/systems/` – each art in its own folder, the groups by tradition (`groups.ts`), the group page with its "Read together" summary (`GroupPage.tsx`, `together.ts`) and the per-art themes (`themes.ts`)
+- `src/systems/` – each art in its own folder, the groups by tradition (`groups.ts`), the "Read together" summary (`together.ts`; the group page is `src/pages/readings/GroupPage.tsx`) and the per-art themes (`themes.ts`)
 - `src/astro/` – Western planet positions and houses
-- `src/home/` – the atlas: the map on the first page
-- `src/today/` – the Today tab; `src/yearahead/` – the Year ahead tab; `src/match/` – the Compatibility tab
-- `src/arts/plum/` – Plum Blossom I Ching; `src/arts/liuyao/`, `src/arts/xiaoliuren/`, `src/arts/daliuren/` – three coins, finger reckoning, Great Six Ren; `src/fortune/` – the Fortune telling tab
-- `src/learn/` – the About the arts tab
+- `src/pages/home/` – the atlas: the map on the first page
+- `src/pages/today/` – the Today tab; `src/yearahead/` and `src/match/` – the Year ahead and Compatibility engines (their pages are in `src/pages/`)
+- `src/arts/plum/` – Plum Blossom I Ching; `src/arts/liuyao/`, `src/arts/xiaoliuren/`, `src/arts/daliuren/` – three coins, finger reckoning, Great Six Ren; `src/pages/fortune/` – the Fortune telling tab
+- `src/learn/` – the About the arts articles list and types (the page is `src/pages/learn/`)
 - `src/install/` – the Install the app button
 - `src/shared/settings.ts` – settings shared by every page (the 23:00 day rule)
 - `docs/decisions.md` – the rules and defaults chosen, and why

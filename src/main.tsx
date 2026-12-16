@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './index.css'
+import './styles'
 import App from './App.tsx'
 import { setUpInstall } from './install/install'
 import { getLang } from './i18n/lang'

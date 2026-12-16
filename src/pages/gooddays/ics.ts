@@ -1,0 +1,103 @@
+// Calendar files (.ics, the iCalendar format of RFC 5545) that a phone or computer
+// calendar can open: good days and good times as events.
+import type { ArtDay, TimeSlot, YMD } from '../../calendar/gooddays/types'
+import { combinedSlots } from '../today/today'
+import { download } from '../../core/text'
+import { WAKING, addDays, pad2 } from '../../core/time'
+
+export interface IcsEvent {
+  /** Stable id, so opening the same file twice updates the event instead of adding a copy. */
+  uid: string
+  date: YMD
+  /** Minutes after local midnight at `timeZone`. Leave both out for an all-day event. */
+  from?: number
+  to?: number
+  timeZone: string
+  title: string
+  description?: string
+}
+
+const ymd = (d: YMD) => `${d.year}${pad2(d.month)}${pad2(d.day)}`
+
+/** The zone's offset from UTC in minutes at a moment. */
+function offsetAt(timeZone: string, t: number): number {
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(t))
+  const get = (k: string) => Number(parts.find((p) => p.type === k)?.value)
+  return (Date.UTC(get('year'), get('month') - 1, get('day'), get('hour'), get('minute'), get('second')) - t) / 60_000
+}
+
+/** The moment (ms since 1970) of a local date and minute in a time zone. Minutes past 1440 run into the next day. */
+export function zonedTime(d: YMD, minute: number, timeZone: string): number {
+  const guess = Date.UTC(d.year, d.month - 1, d.day) + minute * 60_000
+  // Two passes settle the offset even on the day the clocks change.
+  const first = guess - offsetAt(timeZone, guess) * 60_000
+  return guess - offsetAt(timeZone, first) * 60_000
+}
+
+const utcStamp = (t: number) => {
+  const d = new Date(t)
+  return `${d.getUTCFullYear()}${pad2(d.getUTCMonth() + 1)}${pad2(d.getUTCDate())}T${pad2(d.getUTCHours())}${pad2(d.getUTCMinutes())}00Z`
+}
+
+/** Text escaped for an iCalendar value. */
+export const icsText = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n')
+
+/** Lines longer than 75 bytes are folded onto continuation lines that start with a space. */
+export function fold(line: string): string {
+  const bytes = new TextEncoder()
+  const out: string[] = []
+  let cur = ''
+  let size = 0
+  for (const ch of line) {
+    const n = bytes.encode(ch).length
+    if (size + n > (out.length ? 74 : 75)) {
+      out.push(cur)
+      cur = ''
+      size = 0
+    }
+    cur += ch
+    size += n
+  }
+  out.push(cur)
+  return out.join('\r\n ')
+}
+
+/** A whole calendar file holding the events. `now` is the time stamp written into each event. */
+export function toIcs(events: IcsEvent[], name: string, now: Date = new Date()): string {
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Destiny Atlas//Good days//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', `X-WR-CALNAME:${icsText(name)}`]
+  for (const e of events) {
+    lines.push('BEGIN:VEVENT', `UID:${e.uid}`, `DTSTAMP:${utcStamp(now.getTime())}`)
+    if (e.from === undefined || e.to === undefined) {
+      lines.push(`DTSTART;VALUE=DATE:${ymd(e.date)}`, `DTEND;VALUE=DATE:${ymd(addDays(e.date, 1))}`, 'TRANSP:TRANSPARENT')
+    } else {
+      lines.push(`DTSTART:${utcStamp(zonedTime(e.date, e.from, e.timeZone))}`, `DTEND:${utcStamp(zonedTime(e.date, e.to, e.timeZone))}`)
+    }
+    lines.push(`SUMMARY:${icsText(e.title)}`)
+    if (e.description) lines.push(`DESCRIPTION:${icsText(e.description)}`)
+    lines.push('END:VEVENT')
+  }
+  lines.push('END:VCALENDAR')
+  return lines.map(fold).join('\r\n') + '\r\n'
+}
+
+/** Saves the text as a file through the browser. */
+export function downloadIcs(fileName: string, text: string): void {
+  download(fileName, text, 'text/calendar;charset=utf-8')
+}
+
+/** Good stretches cut to waking hours when asked, dropping any left shorter than 15 minutes. */
+export function goodStretches(slots: TimeSlot[], waking: boolean): TimeSlot[] {
+  return slots
+    .filter((s) => s.rating === 'good')
+    .map((s) => (waking ? { ...s, from: Math.max(s.from, WAKING.from), to: Math.min(s.to, WAKING.to) } : s))
+    .filter((s) => s.to - s.from >= 15)
+}
+
+/** The longest good stretch of a day: across the arts when there are several, or the one art's own. */
+export function bestStretch(arts: ArtDay[], waking: boolean): TimeSlot | undefined {
+  const slots = arts.length === 1 ? (arts[0].slots ?? []) : combinedSlots(arts)
+  return goodStretches(slots, waking).sort((a, b) => b.to - b.from - (a.to - a.from) || a.from - b.from)[0]
+}
+
+/** "HH:MM" from minutes after midnight, with the hour wrapped at 24. */
+export const hhmmWrap = (m: number) => `${pad2(Math.floor(m / 60) % 24)}:${pad2(m % 60)}`

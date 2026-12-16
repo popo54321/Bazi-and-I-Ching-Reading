@@ -9,15 +9,15 @@ vi.hoisted(() => {
   vi.setSystemTime(new Date('2026-12-15T05:00:00Z'))
 })
 import { renderToString } from 'react-dom/server'
-import { todayEvents } from '../calendar/gooddays/calendarFile'
+import { todayEvents } from '../pages/gooddays/calendarFile'
 import { combine, findDays } from '../calendar/gooddays/finder'
 import type { GdPerson } from '../calendar/gooddays/person'
 import { ART_ORDER, hm, type Place } from '../calendar/gooddays/types'
-import { toIcs } from '../calendar/ics'
+import { toIcs } from '../pages/gooddays/ics'
 import { purposeById } from '../calendar/purposes'
 import { dayLuck } from '../lucky/forPerson'
-import TodayPage from '../today/TodayPage'
-import { combinedSlots, nextGood, nowIn, slotAt } from '../today/today'
+import TodayPage from '../pages/today/TodayPage'
+import { combinedSlots, nextGood, nowIn, slotAt } from '../pages/today/today'
 import { BANGKOK } from '../arts/vedic/panchang'
 import { LANGS, PEOPLE, TODAY, gdOf, head, htmlLines, inLang, savePeople, stable } from './fixtures'
 
