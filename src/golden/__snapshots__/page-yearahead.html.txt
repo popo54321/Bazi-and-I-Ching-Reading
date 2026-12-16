@@ -47,22 +47,22 @@
 </div>
 <div class="card ya-summary">
 <p>
-<b>Best months:</b> <!-- -->May 2027.</p>
+<b>Best months:</b> <!-- -->May 2027, November 2027, March 2027.</p>
 <p>
-<b>Hardest months:</b> <!-- -->January 2027.</p>
+<b>Hardest months:</b> <!-- -->January 2027, April 2027, February 2027.</p>
 <div class="ya-strip" aria-label="Month by month">
-<span class="ya-cell mixed" title="December 2026: Mixed">Dec</span>
+<span class="ya-cell hard" title="December 2026: Hard">Dec</span>
 <span class="ya-cell hard" title="January 2027: Hard">Jan</span>
-<span class="ya-cell mixed" title="February 2027: Mixed">Feb</span>
-<span class="ya-cell mixed" title="March 2027: Mixed">Mar</span>
-<span class="ya-cell mixed" title="April 2027: Mixed">Apr</span>
+<span class="ya-cell hard" title="February 2027: Hard">Feb</span>
+<span class="ya-cell good" title="March 2027: Good">Mar</span>
+<span class="ya-cell hard" title="April 2027: Hard">Apr</span>
 <span class="ya-cell good" title="May 2027: Good">May</span>
 <span class="ya-cell mixed" title="June 2027: Mixed">Jun</span>
 <span class="ya-cell mixed" title="July 2027: Mixed">Jul</span>
-<span class="ya-cell mixed" title="August 2027: Mixed">Aug</span>
-<span class="ya-cell mixed" title="September 2027: Mixed">Sep</span>
+<span class="ya-cell good" title="August 2027: Good">Aug</span>
+<span class="ya-cell good" title="September 2027: Good">Sep</span>
 <span class="ya-cell mixed" title="October 2027: Mixed">Oct</span>
-<span class="ya-cell mixed" title="November 2027: Mixed">Nov</span>
+<span class="ya-cell good" title="November 2027: Good">Nov</span>
 </div>
 </div>
 <h3>Dates to note</h3>
@@ -147,13 +147,13 @@
 </ul>
 <p>The mark beside each month comes from counting the arts that rate it. It is Good when the arts saying good outnumber those saying hard by at least a third of the arts that rate the month, Hard the other way round, and Mixed otherwise. With five arts rating, that means a lead of two.</p>
 </div>
-<div class="card ya-month ya-mixed">
-<h3>December 2026<!-- --> <span class="ya-tone mixed">Mixed</span>
+<div class="card ya-month ya-hard">
+<h3>December 2026<!-- --> <span class="ya-tone hard">Hard</span>
 <span class="small muted"> <!-- -->3 of 5 say good, 1 hard</span>
 </h3>
 <div class="agree-head">
 <p class="agree-head-line">
-<span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">Good for work, love and health; unclear for travel and home and family; not a day for money and study.</span> <span class="small muted">1 of 3 traditions agree.</span>
+<span class="agree-badge avoid">Avoid</span> <span class="agree-sentence">Good for work, love and health; unclear for travel and home and family; not a day for money and study.</span> <span class="small muted">1 of 3 traditions agree.</span>
 </p>
 </div>
 <ul class="agree-sides small">
@@ -164,13 +164,13 @@
 <h4>Where they agree, where they differ</h4>
 <p class="small muted">👍 says yes, 👎 says no, — neither. Tap a row to see each tradition and each art.</p>
 <ul>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Work</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -184,22 +184,22 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Love</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Chinese: strongly yes">Chinese<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Health</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -208,8 +208,8 @@
 <span class="agree-row-label">Travel</span>
 <span class="agree-badge split">Split</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Western: no">Western<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Chinese: strongly yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly no">Western<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
@@ -220,7 +220,7 @@
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: no">Western<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly no">Western<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
@@ -231,7 +231,7 @@
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -296,7 +296,7 @@
 </h3>
 <div class="agree-head">
 <p class="agree-head-line">
-<span class="agree-badge avoid">Avoid</span> <span class="agree-sentence">Unclear for home and family; not a day for money, travel and study.</span> <span class="small muted">1 of 3 traditions agree.</span>
+<span class="agree-badge avoid">Avoid</span> <span class="agree-sentence">Good for work and health; unclear for home and family; not a day for money, travel and study.</span> <span class="small muted">1 of 3 traditions agree.</span>
 </p>
 </div>
 <ul class="agree-sides small">
@@ -306,13 +306,13 @@
 <h4>Where they agree, where they differ</h4>
 <p class="small muted">👍 says yes, 👎 says no, — neither. Tap a row to see each tradition and each art.</p>
 <ul>
-<li class="agree-row v-mixed">
+<li class="agree-row v-good">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Work</span>
-<span class="agree-badge mixed">Mixed</span>
+<span class="agree-badge good">Good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -335,13 +335,13 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-mixed">
+<li class="agree-row v-good">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Health</span>
-<span class="agree-badge mixed">Mixed</span>
+<span class="agree-badge good">Good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -351,7 +351,7 @@
 <span class="agree-badge avoid">Avoid</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Western: no">Western<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly no">Western<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
@@ -362,7 +362,7 @@
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: no">Western<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly no">Western<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
@@ -373,7 +373,7 @@
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
 <span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -432,25 +432,14 @@
 </li>
 </ul>
 </div>
-<div class="card ya-month ya-mixed">
-<h3>February 2027<!-- --> <span class="ya-tone mixed">Mixed</span>
+<div class="card ya-month ya-hard">
+<h3>February 2027<!-- --> <span class="ya-tone hard">Hard</span>
 <span class="small muted"> <!-- -->3 of 4 say good, 1 hard</span>
 </h3>
-<div class="agree-head is-split">
+<div class="agree-head">
 <p class="agree-head-line">
-<span class="agree-badge split">Split</span> <span class="agree-sentence">The traditions disagree on most things.</span> </p>
-<div class="agree-split-note small">
-<p>Chinese says yes; Thai and Indian says no.</p>
-<ul class="agree-sides">
-<li class="yes">Chinese says yes: A busy, productive time</li>
-<li class="no">Thai and Indian says no: Growth and learning</li>
-</ul>
-<p class="agree-nearest">No later month in this view has every tradition agreeing.</p>
-<p class="agree-follow">
-<button class="btn secondary">Follow Chinese</button>
-<button class="btn secondary">Follow Thai and Indian</button>
+<span class="agree-badge avoid">Avoid</span> <span class="agree-sentence">Good for work, love, health and travel; unclear for money, study and home and family.</span> <span class="small muted">1 of 2 traditions agree.</span>
 </p>
-</div>
 </div>
 <ul class="agree-sides small">
 <li>Money: Chinese sees a good month; Thai and Indian sees a hard one.</li>
@@ -480,30 +469,30 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Love</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
-</span>
-</button>
-</li>
-<li class="agree-row v-mixed">
-<button class="agree-row-head" aria-expanded="false">
-<span class="agree-row-label">Health</span>
-<span class="agree-badge mixed">Mixed</span>
-<span class="agree-marks small">
-<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Chinese: strongly yes">Chinese<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
 <li class="agree-row v-good">
 <button class="agree-row-head" aria-expanded="false">
-<span class="agree-row-label">Travel</span>
+<span class="agree-row-label">Health</span>
 <span class="agree-badge good">Good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+</span>
+</button>
+</li>
+<li class="agree-row v-veryGood">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Travel</span>
+<span class="agree-badge veryGood">Very good</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: strongly yes">Chinese<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -582,25 +571,14 @@
 </li>
 </ul>
 </div>
-<div class="card ya-month ya-mixed">
-<h3>March 2027<!-- --> <span class="ya-tone mixed">Mixed</span>
+<div class="card ya-month ya-good">
+<h3>March 2027<!-- --> <span class="ya-tone good">Good</span>
 <span class="small muted"> <!-- -->4 of 5 say good, 1 hard</span>
 </h3>
-<div class="agree-head is-split">
+<div class="agree-head">
 <p class="agree-head-line">
-<span class="agree-badge split">Split</span> <span class="agree-sentence">The traditions disagree on most things.</span> </p>
-<div class="agree-split-note small">
-<p>Chinese and Western say yes; Thai and Indian says no.</p>
-<ul class="agree-sides">
-<li class="yes">Chinese says yes: The month puts you yourself at the centre: a time of personal direction and new starts</li>
-<li class="no">Thai and Indian says no: Growth and learning</li>
-</ul>
-<p class="agree-nearest">No later month in this view has every tradition agreeing.</p>
-<p class="agree-follow">
-<button class="btn secondary">Follow Chinese</button>
-<button class="btn secondary">Follow Thai and Indian</button>
+<span class="agree-badge good">Good</span> <span class="agree-sentence">Good for work, love, health and travel; unclear for money, study and home and family.</span> <span class="small muted">2 of 3 traditions agree.</span>
 </p>
-</div>
 </div>
 <ul class="agree-sides small">
 <li>Money: Chinese sees a good month; Thai and Indian sees a hard one.</li>
@@ -645,7 +623,7 @@
 <span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: strongly yes">Chinese<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -733,18 +711,15 @@
 </li>
 </ul>
 </div>
-<div class="card ya-month ya-mixed">
-<h3>April 2027<!-- --> <span class="ya-tone mixed">Mixed</span>
+<div class="card ya-month ya-hard">
+<h3>April 2027<!-- --> <span class="ya-tone hard">Hard</span>
 <span class="small muted"> <!-- -->2 of 5 say good, 2 hard</span>
 </h3>
 <div class="agree-head">
 <p class="agree-head-line">
-<span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">Good for health; unclear for home and family; not a day for money and study.</span> <span class="small muted">1 of 3 traditions agree.</span>
+<span class="agree-badge avoid">Avoid</span> <span class="agree-sentence">Good for health; not a day for money, study and home and family.</span> <span class="small muted">1 of 3 traditions agree.</span>
 </p>
 </div>
-<ul class="agree-sides small">
-<li>Home and family: Western sees a good month; Thai and Indian sees a hard one.</li>
-</ul>
 <section class="agree-rows" aria-label="Where they agree, where they differ">
 <h4>Where they agree, where they differ</h4>
 <p class="small muted">👍 says yes, 👎 says no, — neither. Tap a row to see each tradition and each art.</p>
@@ -779,10 +754,10 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Health</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
@@ -808,14 +783,14 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-split was-split">
+<li class="agree-row v-avoid">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Home and family</span>
-<span class="agree-badge split">Split</span>
+<span class="agree-badge avoid">Avoid</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
 <span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -880,7 +855,7 @@
 </h3>
 <div class="agree-head">
 <p class="agree-head-line">
-<span class="agree-badge good">Good</span> <span class="agree-sentence">Good for work and health; unclear for home and family; not a day for money and study.</span> <span class="small muted">1 of 3 traditions agree.</span>
+<span class="agree-badge veryGood">Very good</span> <span class="agree-sentence">Good for work and health; unclear for home and family; not a day for money and study.</span> <span class="small muted">2 of 3 traditions agree.</span>
 </p>
 </div>
 <ul class="agree-sides small">
@@ -890,10 +865,10 @@
 <h4>Where they agree, where they differ</h4>
 <p class="small muted">👍 says yes, 👎 says no, — neither. Tap a row to see each tradition and each art.</p>
 <ul>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Work</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
@@ -906,7 +881,7 @@
 <span class="agree-badge avoid">Avoid</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
@@ -945,7 +920,7 @@
 <span class="agree-badge avoid">Avoid</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
@@ -955,8 +930,8 @@
 <span class="agree-badge split">Split</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -1021,25 +996,24 @@
 </h3>
 <div class="agree-head">
 <p class="agree-head-line">
-<span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">Good for love, health and travel; unclear for work and home and family; not a day for money.</span> <span class="small muted">3 of 3 traditions agree.</span>
+<span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">Good for work, love, health and travel; unclear for home and family; not a day for money.</span> <span class="small muted">1 of 3 traditions agree.</span>
 </p>
 </div>
 <ul class="agree-sides small">
-<li>Work: Thai and Indian sees a good month; Western sees a hard one.</li>
 <li>Home and family: Chinese sees a good month; Thai and Indian sees a hard one.</li>
 </ul>
 <section class="agree-rows" aria-label="Where they agree, where they differ">
 <h4>Where they agree, where they differ</h4>
 <p class="small muted">👍 says yes, 👎 says no, — neither. Tap a row to see each tradition and each art.</p>
 <ul>
-<li class="agree-row v-split was-split">
+<li class="agree-row v-good">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Work</span>
-<span class="agree-badge split">Split</span>
+<span class="agree-badge good">Good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Western: no">Western<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly no">Western<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
@@ -1049,23 +1023,23 @@
 <span class="agree-badge avoid">Avoid</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Love</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Health</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
@@ -1073,10 +1047,10 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Travel</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
 </span>
@@ -1088,7 +1062,7 @@
 <span class="agree-badge mixed">Mixed</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
@@ -1097,8 +1071,8 @@
 <span class="agree-row-label">Home and family</span>
 <span class="agree-badge split">Split</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Chinese: strongly yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
 </span>
 </button>
@@ -1164,23 +1138,22 @@
 </h3>
 <div class="agree-head">
 <p class="agree-head-line">
-<span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">Good for health and travel; unclear for work and study; not a day for money.</span> <span class="small muted">3 of 3 traditions agree.</span>
+<span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">Good for work, health and travel; unclear for study; not a day for money and home and family.</span> <span class="small muted">2 of 3 traditions agree.</span>
 </p>
 </div>
 <ul class="agree-sides small">
-<li>Work: Thai and Indian sees a good month; Western sees a hard one.</li>
 <li>Study: Western sees a good month; Thai and Indian and Chinese see a hard one.</li>
 </ul>
 <section class="agree-rows" aria-label="Where they agree, where they differ">
 <h4>Where they agree, where they differ</h4>
 <p class="small muted">👍 says yes, 👎 says no, — neither. Tap a row to see each tradition and each art.</p>
 <ul>
-<li class="agree-row v-split was-split">
+<li class="agree-row v-good">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Work</span>
-<span class="agree-badge split">Split</span>
+<span class="agree-badge good">Good</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Western: strongly no">Western<!-- --> <!-- -->👎</span>
 </span>
@@ -1192,7 +1165,7 @@
 <span class="agree-badge avoid">Avoid</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
@@ -1205,10 +1178,10 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Health</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
@@ -1216,13 +1189,13 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Travel</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -1232,18 +1205,18 @@
 <span class="agree-badge split">Split</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
-<li class="agree-row v-mixed">
+<li class="agree-row v-avoid">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Home and family</span>
-<span class="agree-badge mixed">Mixed</span>
+<span class="agree-badge avoid">Avoid</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
 </span>
 </button>
@@ -1303,13 +1276,13 @@
 </li>
 </ul>
 </div>
-<div class="card ya-month ya-mixed">
-<h3>August 2027<!-- --> <span class="ya-tone mixed">Mixed</span>
+<div class="card ya-month ya-good">
+<h3>August 2027<!-- --> <span class="ya-tone good">Good</span>
 <span class="small muted"> <!-- -->2 of 5 say good, 1 hard</span>
 </h3>
 <div class="agree-head">
 <p class="agree-head-line">
-<span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">Good for work, health and travel; unclear for study; not a day for money and home and family.</span> <span class="small muted">3 of 3 traditions agree.</span>
+<span class="agree-badge good">Good</span> <span class="agree-sentence">Good for work, health and travel; unclear for study; not a day for money and home and family.</span> <span class="small muted">2 of 3 traditions agree.</span>
 </p>
 </div>
 <ul class="agree-sides small">
@@ -1319,14 +1292,14 @@
 <h4>Where they agree, where they differ</h4>
 <p class="small muted">👍 says yes, 👎 says no, — neither. Tap a row to see each tradition and each art.</p>
 <ul>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Work</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Chinese: strongly yes">Chinese<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Western: no">Western<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly no">Western<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
@@ -1336,7 +1309,7 @@
 <span class="agree-badge avoid">Avoid</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
@@ -1349,10 +1322,10 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Health</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
@@ -1360,13 +1333,13 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Travel</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -1376,8 +1349,8 @@
 <span class="agree-badge split">Split</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -1387,7 +1360,7 @@
 <span class="agree-badge avoid">Avoid</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
 </span>
 </button>
@@ -1447,29 +1420,28 @@
 </li>
 </ul>
 </div>
-<div class="card ya-month ya-mixed">
-<h3>September 2027<!-- --> <span class="ya-tone mixed">Mixed</span>
+<div class="card ya-month ya-good">
+<h3>September 2027<!-- --> <span class="ya-tone good">Good</span>
 <span class="small muted"> <!-- -->2 of 5 say good, 2 hard</span>
 </h3>
 <div class="agree-head">
 <p class="agree-head-line">
-<span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">Good for love, health and travel; unclear for work and study; not a day for home and family.</span> <span class="small muted">3 of 3 traditions agree.</span>
+<span class="agree-badge good">Good</span> <span class="agree-sentence">Good for work, love, health and travel; unclear for study; not a day for home and family.</span> <span class="small muted">2 of 3 traditions agree.</span>
 </p>
 </div>
 <ul class="agree-sides small">
-<li>Work: Thai and Indian sees a good month; Western sees a hard one.</li>
 <li>Study: Western sees a good month; Thai and Indian and Chinese see a hard one.</li>
 </ul>
 <section class="agree-rows" aria-label="Where they agree, where they differ">
 <h4>Where they agree, where they differ</h4>
 <p class="small muted">👍 says yes, 👎 says no, — neither. Tap a row to see each tradition and each art.</p>
 <ul>
-<li class="agree-row v-split was-split">
+<li class="agree-row v-good">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Work</span>
-<span class="agree-badge split">Split</span>
+<span class="agree-badge good">Good</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Western: strongly no">Western<!-- --> <!-- -->👎</span>
 </span>
@@ -1480,24 +1452,24 @@
 <span class="agree-row-label">Money</span>
 <span class="agree-badge mixed">Mixed</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Love</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Health</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
@@ -1505,13 +1477,13 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Travel</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Chinese: strongly yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -1521,8 +1493,8 @@
 <span class="agree-badge split">Split</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -1532,7 +1504,7 @@
 <span class="agree-badge avoid">Avoid</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
 </span>
 </button>
@@ -1598,7 +1570,7 @@
 </h3>
 <div class="agree-head">
 <p class="agree-head-line">
-<span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">Good for love and health; unclear for work, money and study; not a day for home and family.</span> <span class="small muted">3 of 3 traditions agree.</span>
+<span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">Good for love, health and travel; unclear for work, money and study; not a day for home and family.</span> <span class="small muted">1 of 3 traditions agree.</span>
 </p>
 </div>
 <ul class="agree-sides small">
@@ -1627,25 +1599,25 @@
 <span class="agree-badge split">Split</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Love</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Health</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
@@ -1653,13 +1625,13 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-mixed">
+<li class="agree-row v-good">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Travel</span>
-<span class="agree-badge mixed">Mixed</span>
+<span class="agree-badge good">Good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -1669,8 +1641,8 @@
 <span class="agree-badge split">Split</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -1680,7 +1652,7 @@
 <span class="agree-badge avoid">Avoid</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
 </span>
 </button>
@@ -1740,31 +1712,30 @@
 </li>
 </ul>
 </div>
-<div class="card ya-month ya-mixed">
-<h3>November 2027<!-- --> <span class="ya-tone mixed">Mixed</span>
+<div class="card ya-month ya-good">
+<h3>November 2027<!-- --> <span class="ya-tone good">Good</span>
 <span class="small muted"> <!-- -->2 of 5 say good</span>
 </h3>
 <div class="agree-head">
 <p class="agree-head-line">
-<span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">Good for work, love, health and travel; unclear for money and study.</span> <span class="small muted">2 of 3 traditions agree.</span>
+<span class="agree-badge good">Good</span> <span class="agree-sentence">Good for work, love, health, travel and study; unclear for money.</span> <span class="small muted">3 of 3 traditions agree.</span>
 </p>
 </div>
 <ul class="agree-sides small">
 <li>Money: Chinese sees a good month; Thai and Indian sees a hard one.</li>
-<li>Study: Western and Chinese see a good month; Thai and Indian sees a hard one.</li>
 </ul>
 <section class="agree-rows" aria-label="Where they agree, where they differ">
 <h4>Where they agree, where they differ</h4>
 <p class="small muted">👍 says yes, 👎 says no, — neither. Tap a row to see each tradition and each art.</p>
 <ul>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Work</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Chinese: strongly yes">Chinese<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Western: no">Western<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly no">Western<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
@@ -1773,24 +1744,24 @@
 <span class="agree-row-label">Money</span>
 <span class="agree-badge split">Split</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Chinese: strongly yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Love</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Health</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
@@ -1798,24 +1769,24 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Travel</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
-<li class="agree-row v-split was-split">
+<li class="agree-row v-good">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Study</span>
-<span class="agree-badge split">Split</span>
+<span class="agree-badge good">Good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -1825,7 +1796,7 @@
 <span class="agree-badge mixed">Mixed</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
 </span>
 </button>
@@ -1959,22 +1930,22 @@
 </div>
 <div class="card ya-summary">
 <p>
-<b>เดือนที่ดีที่สุด:</b> <!-- -->May 2027</p>
+<b>เดือนที่ดีที่สุด:</b> <!-- -->May 2027 November 2027 March 2027</p>
 <p>
-<b>เดือนที่หนักที่สุด:</b> <!-- -->January 2027</p>
+<b>เดือนที่หนักที่สุด:</b> <!-- -->January 2027 April 2027 February 2027</p>
 <div class="ya-strip" aria-label="ทีละเดือน">
-<span class="ya-cell mixed" title="December 2026: กลาง ๆ">Dec</span>
+<span class="ya-cell hard" title="December 2026: หนัก">Dec</span>
 <span class="ya-cell hard" title="January 2027: หนัก">Jan</span>
-<span class="ya-cell mixed" title="February 2027: กลาง ๆ">Feb</span>
-<span class="ya-cell mixed" title="March 2027: กลาง ๆ">Mar</span>
-<span class="ya-cell mixed" title="April 2027: กลาง ๆ">Apr</span>
+<span class="ya-cell hard" title="February 2027: หนัก">Feb</span>
+<span class="ya-cell good" title="March 2027: ดี">Mar</span>
+<span class="ya-cell hard" title="April 2027: หนัก">Apr</span>
 <span class="ya-cell good" title="May 2027: ดี">May</span>
 <span class="ya-cell mixed" title="June 2027: กลาง ๆ">Jun</span>
 <span class="ya-cell mixed" title="July 2027: กลาง ๆ">Jul</span>
-<span class="ya-cell mixed" title="August 2027: กลาง ๆ">Aug</span>
-<span class="ya-cell mixed" title="September 2027: กลาง ๆ">Sep</span>
+<span class="ya-cell good" title="August 2027: ดี">Aug</span>
+<span class="ya-cell good" title="September 2027: ดี">Sep</span>
 <span class="ya-cell mixed" title="October 2027: กลาง ๆ">Oct</span>
-<span class="ya-cell mixed" title="November 2027: กลาง ๆ">Nov</span>
+<span class="ya-cell good" title="November 2027: ดี">Nov</span>
 </div>
 </div>
 <h3>วันที่ควรจำ</h3>
@@ -2059,13 +2030,13 @@
 </ul>
 <p>เครื่องหมายข้างชื่อเดือนมาจากการนับศาสตร์ที่ให้คะแนน ถ้าศาสตร์ที่บอกว่าดีมีมากกว่าศาสตร์ที่บอกว่าหนักอย่างน้อยหนึ่งในสามของศาสตร์ที่ให้คะแนน เดือนนั้นได้ “ดี” ถ้ากลับกันได้ “หนัก” นอกนั้นได้ “กลาง ๆ” เช่น ถ้ามีห้าศาสตร์ให้คะแนน ฝั่งหนึ่งต้องนำอีกฝั่งสองศาสตร์</p>
 </div>
-<div class="card ya-month ya-mixed">
-<h3>December 2026<!-- --> <span class="ya-tone mixed">กลาง ๆ</span>
+<div class="card ya-month ya-hard">
+<h3>December 2026<!-- --> <span class="ya-tone hard">หนัก</span>
 <span class="small muted"> <!-- -->ดี 3 จาก 5 ศาสตร์ หนัก 1</span>
 </h3>
 <div class="agree-head">
 <p class="agree-head-line">
-<span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">Good for work, love and health; unclear for travel and home and family; not a day for money and study.</span> <span class="small muted">1 of 3 traditions agree.</span>
+<span class="agree-badge avoid">Avoid</span> <span class="agree-sentence">Good for work, love and health; unclear for travel and home and family; not a day for money and study.</span> <span class="small muted">1 of 3 traditions agree.</span>
 </p>
 </div>
 <ul class="agree-sides small">
@@ -2076,13 +2047,13 @@
 <h4>Where they agree, where they differ</h4>
 <p class="small muted">👍 says yes, 👎 says no, — neither. Tap a row to see each tradition and each art.</p>
 <ul>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Work</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -2096,22 +2067,22 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Love</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Chinese: strongly yes">Chinese<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Health</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -2120,8 +2091,8 @@
 <span class="agree-row-label">Travel</span>
 <span class="agree-badge split">Split</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Western: no">Western<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Chinese: strongly yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly no">Western<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
@@ -2132,7 +2103,7 @@
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: no">Western<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly no">Western<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
@@ -2143,7 +2114,7 @@
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -2208,7 +2179,7 @@
 </h3>
 <div class="agree-head">
 <p class="agree-head-line">
-<span class="agree-badge avoid">Avoid</span> <span class="agree-sentence">Unclear for home and family; not a day for money, travel and study.</span> <span class="small muted">1 of 3 traditions agree.</span>
+<span class="agree-badge avoid">Avoid</span> <span class="agree-sentence">Good for work and health; unclear for home and family; not a day for money, travel and study.</span> <span class="small muted">1 of 3 traditions agree.</span>
 </p>
 </div>
 <ul class="agree-sides small">
@@ -2218,13 +2189,13 @@
 <h4>Where they agree, where they differ</h4>
 <p class="small muted">👍 says yes, 👎 says no, — neither. Tap a row to see each tradition and each art.</p>
 <ul>
-<li class="agree-row v-mixed">
+<li class="agree-row v-good">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Work</span>
-<span class="agree-badge mixed">Mixed</span>
+<span class="agree-badge good">Good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -2247,13 +2218,13 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-mixed">
+<li class="agree-row v-good">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Health</span>
-<span class="agree-badge mixed">Mixed</span>
+<span class="agree-badge good">Good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -2263,7 +2234,7 @@
 <span class="agree-badge avoid">Avoid</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Western: no">Western<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly no">Western<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
@@ -2274,7 +2245,7 @@
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: no">Western<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly no">Western<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
@@ -2285,7 +2256,7 @@
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
 <span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -2344,25 +2315,14 @@
 </li>
 </ul>
 </div>
-<div class="card ya-month ya-mixed">
-<h3>February 2027<!-- --> <span class="ya-tone mixed">กลาง ๆ</span>
+<div class="card ya-month ya-hard">
+<h3>February 2027<!-- --> <span class="ya-tone hard">หนัก</span>
 <span class="small muted"> <!-- -->ดี 3 จาก 4 ศาสตร์ หนัก 1</span>
 </h3>
-<div class="agree-head is-split">
+<div class="agree-head">
 <p class="agree-head-line">
-<span class="agree-badge split">Split</span> <span class="agree-sentence">The traditions disagree on most things.</span> </p>
-<div class="agree-split-note small">
-<p>Chinese says yes; Thai and Indian says no.</p>
-<ul class="agree-sides">
-<li class="yes">Chinese says yes: A busy, productive time</li>
-<li class="no">Thai and Indian says no: Growth and learning</li>
-</ul>
-<p class="agree-nearest">No later month in this view has every tradition agreeing.</p>
-<p class="agree-follow">
-<button class="btn secondary">Follow Chinese</button>
-<button class="btn secondary">Follow Thai and Indian</button>
+<span class="agree-badge avoid">Avoid</span> <span class="agree-sentence">Good for work, love, health and travel; unclear for money, study and home and family.</span> <span class="small muted">1 of 2 traditions agree.</span>
 </p>
-</div>
 </div>
 <ul class="agree-sides small">
 <li>Money: Chinese sees a good month; Thai and Indian sees a hard one.</li>
@@ -2392,30 +2352,30 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Love</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
-</span>
-</button>
-</li>
-<li class="agree-row v-mixed">
-<button class="agree-row-head" aria-expanded="false">
-<span class="agree-row-label">Health</span>
-<span class="agree-badge mixed">Mixed</span>
-<span class="agree-marks small">
-<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Chinese: strongly yes">Chinese<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
 <li class="agree-row v-good">
 <button class="agree-row-head" aria-expanded="false">
-<span class="agree-row-label">Travel</span>
+<span class="agree-row-label">Health</span>
 <span class="agree-badge good">Good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+</span>
+</button>
+</li>
+<li class="agree-row v-veryGood">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Travel</span>
+<span class="agree-badge veryGood">Very good</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: strongly yes">Chinese<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -2494,25 +2454,14 @@
 </li>
 </ul>
 </div>
-<div class="card ya-month ya-mixed">
-<h3>March 2027<!-- --> <span class="ya-tone mixed">กลาง ๆ</span>
+<div class="card ya-month ya-good">
+<h3>March 2027<!-- --> <span class="ya-tone good">ดี</span>
 <span class="small muted"> <!-- -->ดี 4 จาก 5 ศาสตร์ หนัก 1</span>
 </h3>
-<div class="agree-head is-split">
+<div class="agree-head">
 <p class="agree-head-line">
-<span class="agree-badge split">Split</span> <span class="agree-sentence">The traditions disagree on most things.</span> </p>
-<div class="agree-split-note small">
-<p>Chinese and Western say yes; Thai and Indian says no.</p>
-<ul class="agree-sides">
-<li class="yes">Chinese says yes: The month puts you yourself at the centre: a time of personal direction and new starts</li>
-<li class="no">Thai and Indian says no: Growth and learning</li>
-</ul>
-<p class="agree-nearest">No later month in this view has every tradition agreeing.</p>
-<p class="agree-follow">
-<button class="btn secondary">Follow Chinese</button>
-<button class="btn secondary">Follow Thai and Indian</button>
+<span class="agree-badge good">Good</span> <span class="agree-sentence">Good for work, love, health and travel; unclear for money, study and home and family.</span> <span class="small muted">2 of 3 traditions agree.</span>
 </p>
-</div>
 </div>
 <ul class="agree-sides small">
 <li>Money: Chinese sees a good month; Thai and Indian sees a hard one.</li>
@@ -2557,7 +2506,7 @@
 <span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: strongly yes">Chinese<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -2645,18 +2594,15 @@
 </li>
 </ul>
 </div>
-<div class="card ya-month ya-mixed">
-<h3>April 2027<!-- --> <span class="ya-tone mixed">กลาง ๆ</span>
+<div class="card ya-month ya-hard">
+<h3>April 2027<!-- --> <span class="ya-tone hard">หนัก</span>
 <span class="small muted"> <!-- -->ดี 2 จาก 5 ศาสตร์ หนัก 2</span>
 </h3>
 <div class="agree-head">
 <p class="agree-head-line">
-<span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">Good for health; unclear for home and family; not a day for money and study.</span> <span class="small muted">1 of 3 traditions agree.</span>
+<span class="agree-badge avoid">Avoid</span> <span class="agree-sentence">Good for health; not a day for money, study and home and family.</span> <span class="small muted">1 of 3 traditions agree.</span>
 </p>
 </div>
-<ul class="agree-sides small">
-<li>Home and family: Western sees a good month; Thai and Indian sees a hard one.</li>
-</ul>
 <section class="agree-rows" aria-label="Where they agree, where they differ">
 <h4>Where they agree, where they differ</h4>
 <p class="small muted">👍 says yes, 👎 says no, — neither. Tap a row to see each tradition and each art.</p>
@@ -2691,10 +2637,10 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Health</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
@@ -2720,14 +2666,14 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-split was-split">
+<li class="agree-row v-avoid">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Home and family</span>
-<span class="agree-badge split">Split</span>
+<span class="agree-badge avoid">Avoid</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
 <span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -2792,7 +2738,7 @@
 </h3>
 <div class="agree-head">
 <p class="agree-head-line">
-<span class="agree-badge good">Good</span> <span class="agree-sentence">Good for work and health; unclear for home and family; not a day for money and study.</span> <span class="small muted">1 of 3 traditions agree.</span>
+<span class="agree-badge veryGood">Very good</span> <span class="agree-sentence">Good for work and health; unclear for home and family; not a day for money and study.</span> <span class="small muted">2 of 3 traditions agree.</span>
 </p>
 </div>
 <ul class="agree-sides small">
@@ -2802,10 +2748,10 @@
 <h4>Where they agree, where they differ</h4>
 <p class="small muted">👍 says yes, 👎 says no, — neither. Tap a row to see each tradition and each art.</p>
 <ul>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Work</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
@@ -2818,7 +2764,7 @@
 <span class="agree-badge avoid">Avoid</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
@@ -2857,7 +2803,7 @@
 <span class="agree-badge avoid">Avoid</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
@@ -2867,8 +2813,8 @@
 <span class="agree-badge split">Split</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -2933,25 +2879,24 @@
 </h3>
 <div class="agree-head">
 <p class="agree-head-line">
-<span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">Good for love, health and travel; unclear for work and home and family; not a day for money.</span> <span class="small muted">3 of 3 traditions agree.</span>
+<span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">Good for work, love, health and travel; unclear for home and family; not a day for money.</span> <span class="small muted">1 of 3 traditions agree.</span>
 </p>
 </div>
 <ul class="agree-sides small">
-<li>Work: Thai and Indian sees a good month; Western sees a hard one.</li>
 <li>Home and family: Chinese sees a good month; Thai and Indian sees a hard one.</li>
 </ul>
 <section class="agree-rows" aria-label="Where they agree, where they differ">
 <h4>Where they agree, where they differ</h4>
 <p class="small muted">👍 says yes, 👎 says no, — neither. Tap a row to see each tradition and each art.</p>
 <ul>
-<li class="agree-row v-split was-split">
+<li class="agree-row v-good">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Work</span>
-<span class="agree-badge split">Split</span>
+<span class="agree-badge good">Good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Western: no">Western<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly no">Western<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
@@ -2961,23 +2906,23 @@
 <span class="agree-badge avoid">Avoid</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Love</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Health</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
@@ -2985,10 +2930,10 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Travel</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
 </span>
@@ -3000,7 +2945,7 @@
 <span class="agree-badge mixed">Mixed</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
@@ -3009,8 +2954,8 @@
 <span class="agree-row-label">Home and family</span>
 <span class="agree-badge split">Split</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Chinese: strongly yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
 </span>
 </button>
@@ -3076,23 +3021,22 @@
 </h3>
 <div class="agree-head">
 <p class="agree-head-line">
-<span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">Good for health and travel; unclear for work and study; not a day for money.</span> <span class="small muted">3 of 3 traditions agree.</span>
+<span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">Good for work, health and travel; unclear for study; not a day for money and home and family.</span> <span class="small muted">2 of 3 traditions agree.</span>
 </p>
 </div>
 <ul class="agree-sides small">
-<li>Work: Thai and Indian sees a good month; Western sees a hard one.</li>
 <li>Study: Western sees a good month; Thai and Indian and Chinese see a hard one.</li>
 </ul>
 <section class="agree-rows" aria-label="Where they agree, where they differ">
 <h4>Where they agree, where they differ</h4>
 <p class="small muted">👍 says yes, 👎 says no, — neither. Tap a row to see each tradition and each art.</p>
 <ul>
-<li class="agree-row v-split was-split">
+<li class="agree-row v-good">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Work</span>
-<span class="agree-badge split">Split</span>
+<span class="agree-badge good">Good</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Western: strongly no">Western<!-- --> <!-- -->👎</span>
 </span>
@@ -3104,7 +3048,7 @@
 <span class="agree-badge avoid">Avoid</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
@@ -3117,10 +3061,10 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Health</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
@@ -3128,13 +3072,13 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Travel</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -3144,18 +3088,18 @@
 <span class="agree-badge split">Split</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
-<li class="agree-row v-mixed">
+<li class="agree-row v-avoid">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Home and family</span>
-<span class="agree-badge mixed">Mixed</span>
+<span class="agree-badge avoid">Avoid</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
 </span>
 </button>
@@ -3215,13 +3159,13 @@
 </li>
 </ul>
 </div>
-<div class="card ya-month ya-mixed">
-<h3>August 2027<!-- --> <span class="ya-tone mixed">กลาง ๆ</span>
+<div class="card ya-month ya-good">
+<h3>August 2027<!-- --> <span class="ya-tone good">ดี</span>
 <span class="small muted"> <!-- -->ดี 2 จาก 5 ศาสตร์ หนัก 1</span>
 </h3>
 <div class="agree-head">
 <p class="agree-head-line">
-<span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">Good for work, health and travel; unclear for study; not a day for money and home and family.</span> <span class="small muted">3 of 3 traditions agree.</span>
+<span class="agree-badge good">Good</span> <span class="agree-sentence">Good for work, health and travel; unclear for study; not a day for money and home and family.</span> <span class="small muted">2 of 3 traditions agree.</span>
 </p>
 </div>
 <ul class="agree-sides small">
@@ -3231,14 +3175,14 @@
 <h4>Where they agree, where they differ</h4>
 <p class="small muted">👍 says yes, 👎 says no, — neither. Tap a row to see each tradition and each art.</p>
 <ul>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Work</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Chinese: strongly yes">Chinese<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Western: no">Western<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly no">Western<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
@@ -3248,7 +3192,7 @@
 <span class="agree-badge avoid">Avoid</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
@@ -3261,10 +3205,10 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Health</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
@@ -3272,13 +3216,13 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Travel</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -3288,8 +3232,8 @@
 <span class="agree-badge split">Split</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -3299,7 +3243,7 @@
 <span class="agree-badge avoid">Avoid</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
 </span>
 </button>
@@ -3359,29 +3303,28 @@
 </li>
 </ul>
 </div>
-<div class="card ya-month ya-mixed">
-<h3>September 2027<!-- --> <span class="ya-tone mixed">กลาง ๆ</span>
+<div class="card ya-month ya-good">
+<h3>September 2027<!-- --> <span class="ya-tone good">ดี</span>
 <span class="small muted"> <!-- -->ดี 2 จาก 5 ศาสตร์ หนัก 2</span>
 </h3>
 <div class="agree-head">
 <p class="agree-head-line">
-<span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">Good for love, health and travel; unclear for work and study; not a day for home and family.</span> <span class="small muted">3 of 3 traditions agree.</span>
+<span class="agree-badge good">Good</span> <span class="agree-sentence">Good for work, love, health and travel; unclear for study; not a day for home and family.</span> <span class="small muted">2 of 3 traditions agree.</span>
 </p>
 </div>
 <ul class="agree-sides small">
-<li>Work: Thai and Indian sees a good month; Western sees a hard one.</li>
 <li>Study: Western sees a good month; Thai and Indian and Chinese see a hard one.</li>
 </ul>
 <section class="agree-rows" aria-label="Where they agree, where they differ">
 <h4>Where they agree, where they differ</h4>
 <p class="small muted">👍 says yes, 👎 says no, — neither. Tap a row to see each tradition and each art.</p>
 <ul>
-<li class="agree-row v-split was-split">
+<li class="agree-row v-good">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Work</span>
-<span class="agree-badge split">Split</span>
+<span class="agree-badge good">Good</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Western: strongly no">Western<!-- --> <!-- -->👎</span>
 </span>
@@ -3392,24 +3335,24 @@
 <span class="agree-row-label">Money</span>
 <span class="agree-badge mixed">Mixed</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Love</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Health</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
@@ -3417,13 +3360,13 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Travel</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Chinese: strongly yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -3433,8 +3376,8 @@
 <span class="agree-badge split">Split</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -3444,7 +3387,7 @@
 <span class="agree-badge avoid">Avoid</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
 </span>
 </button>
@@ -3510,7 +3453,7 @@
 </h3>
 <div class="agree-head">
 <p class="agree-head-line">
-<span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">Good for love and health; unclear for work, money and study; not a day for home and family.</span> <span class="small muted">3 of 3 traditions agree.</span>
+<span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">Good for love, health and travel; unclear for work, money and study; not a day for home and family.</span> <span class="small muted">1 of 3 traditions agree.</span>
 </p>
 </div>
 <ul class="agree-sides small">
@@ -3539,25 +3482,25 @@
 <span class="agree-badge split">Split</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Love</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Health</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
@@ -3565,13 +3508,13 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-mixed">
+<li class="agree-row v-good">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Travel</span>
-<span class="agree-badge mixed">Mixed</span>
+<span class="agree-badge good">Good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -3581,8 +3524,8 @@
 <span class="agree-badge split">Split</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -3592,7 +3535,7 @@
 <span class="agree-badge avoid">Avoid</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
 </span>
 </button>
@@ -3652,31 +3595,30 @@
 </li>
 </ul>
 </div>
-<div class="card ya-month ya-mixed">
-<h3>November 2027<!-- --> <span class="ya-tone mixed">กลาง ๆ</span>
+<div class="card ya-month ya-good">
+<h3>November 2027<!-- --> <span class="ya-tone good">ดี</span>
 <span class="small muted"> <!-- -->ดี 2 จาก 5 ศาสตร์</span>
 </h3>
 <div class="agree-head">
 <p class="agree-head-line">
-<span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">Good for work, love, health and travel; unclear for money and study.</span> <span class="small muted">2 of 3 traditions agree.</span>
+<span class="agree-badge good">Good</span> <span class="agree-sentence">Good for work, love, health, travel and study; unclear for money.</span> <span class="small muted">3 of 3 traditions agree.</span>
 </p>
 </div>
 <ul class="agree-sides small">
 <li>Money: Chinese sees a good month; Thai and Indian sees a hard one.</li>
-<li>Study: Western and Chinese see a good month; Thai and Indian sees a hard one.</li>
 </ul>
 <section class="agree-rows" aria-label="Where they agree, where they differ">
 <h4>Where they agree, where they differ</h4>
 <p class="small muted">👍 says yes, 👎 says no, — neither. Tap a row to see each tradition and each art.</p>
 <ul>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Work</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Chinese: strongly yes">Chinese<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Western: no">Western<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly no">Western<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
@@ -3685,24 +3627,24 @@
 <span class="agree-row-label">Money</span>
 <span class="agree-badge split">Split</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Chinese: strongly yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Love</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Health</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
@@ -3710,24 +3652,24 @@
 </span>
 </button>
 </li>
-<li class="agree-row v-good">
+<li class="agree-row v-veryGood">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Travel</span>
-<span class="agree-badge good">Good</span>
+<span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
-<li class="agree-row v-split was-split">
+<li class="agree-row v-good">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Study</span>
-<span class="agree-badge split">Split</span>
+<span class="agree-badge good">Good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
-<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
@@ -3737,7 +3679,7 @@
 <span class="agree-badge mixed">Mixed</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
-<span class="agree-mark" title="Thai and Indian: no">Thai and Indian<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
 </span>
 </button>
