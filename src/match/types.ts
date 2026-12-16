@@ -32,6 +32,10 @@ export interface MatchPoint {
   weight: number
   /** For a hard point: what it is about. */
   topic?: Topic
+  /** The same point in everyday words, for the screen (plainView.ts). The text stays as it was, for "Copy for Claude". */
+  plain?: string
+  /** The art's own words for the point, shown after the plain words in small grey type. */
+  term?: string
 }
 
 export interface ArtMatch {
@@ -54,6 +58,8 @@ export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 export const good = (text: string, weight: number): MatchPoint => ({ tone: 'good', text, weight })
 export const hard = (text: string, weight: number, topic?: Topic): MatchPoint => ({ tone: 'hard', text, weight: -Math.abs(weight), ...(topic ? { topic } : {}) })
 export const note = (text: string): MatchPoint => ({ tone: 'note', text, weight: 0 })
+/** Adds the everyday words and the art's term to a point. */
+export const say = (p: MatchPoint, plain: string, term = ''): MatchPoint => ({ ...p, plain, ...(term ? { term } : {}) })
 
 /** The usual reading of a score: good from 60, hard at 40 or below. */
 export const toneOf = (score: number): MatchTone => (score >= 60 ? 'good' : score <= 40 ? 'hard' : 'mixed')

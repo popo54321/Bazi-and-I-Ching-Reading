@@ -24,7 +24,8 @@ export type PairKind = 'mit' | 'sompon' | 'thatu' | 'sattru'
 export type SignKind = 'kum' | 'trikon' | 'yok' | 'leng' | 'hard' | 'next'
 export type KootaId = 'Varna' | 'Vashya' | 'Tara' | 'Yoni' | 'Graha Maitri' | 'Gana' | 'Bhakoot' | 'Nadi'
 export type ArtKey = 'bazi' | 'ziwei' | 'flyingstars' | 'ninestar' | 'saju' | 'thai' | 'vedic' | 'western' | 'numerology'
-type GodLines = Record<TenGod, (head: string, me: string, other: string) => string>
+/** What one day master is to the other, after the head: a tail in plain words, without a full stop. */
+type GodLines = Record<TenGod, (me: string, other: string) => string>
 
 export const VARNA = ['Kshatriya', 'Vaishya', 'Shudra', 'Brahmin'] as const
 export const VASHYA = ['Chatushpada', 'Manava', 'Jalachara', 'Vanachara', 'Keeta'] as const
@@ -56,6 +57,8 @@ export interface MatchWords {
   godLove: GodLines
   godWork: GodLines
   godKin: GodLines
+  /** Puts the head (who is what to whom) before a god line. */
+  godText: (head: string, tail: string) => string
   supplyGood: (other: string, me: string, el: string) => string
   supplyBad: (other: string, me: string, el: string) => string
   dayBranches: (x: string, y: string, love: boolean, rel: string) => string
@@ -198,41 +201,42 @@ export const EN: MatchWords = {
   husbandMain: (head) => `${head}, the textbook husband star for a woman: respect, order and commitment.`,
   husband: (head) => `${head}, a husband star for a woman: strong attraction, with some pressure.`,
   godLove: {
-    比肩: (h) => `${h}: equals and friends who understand each other.`,
-    劫财: (h) => `${h}: equals who can compete, especially over money.`,
-    食神: (h, me, o) => `${h}: ${me} enjoys looking after ${o}.`,
-    伤官: (h, me, o) => `${h}: ${me} tends to correct ${o}, which can sting.`,
-    偏财: (h, me) => `${h}: ${me} enjoys and manages the bond.`,
-    正财: (h, me, o) => `${h}: ${me} feels responsible for ${o}.`,
-    七杀: (h, me, o) => `${h}: ${o} pushes ${me} hard.`,
-    正官: (h, me, o) => `${h}: ${o} brings order to ${me}'s life.`,
-    偏印: (h, me, o) => `${h}: ${o} understands ${me} in an unusual, intuitive way.`,
-    正印: (h, me, o) => `${h}: ${o} nurtures and protects ${me}.`,
+    比肩: () => `equals and friends who understand each other`,
+    劫财: () => `equals who can compete, especially over money`,
+    食神: (me, o) => `${me} enjoys looking after ${o}`,
+    伤官: (me, o) => `${me} tends to correct ${o}, which can sting`,
+    偏财: (me) => `${me} enjoys and manages the bond`,
+    正财: (me, o) => `${me} feels responsible for ${o}`,
+    七杀: (me, o) => `${o} pushes ${me} hard`,
+    正官: (me, o) => `${o} brings order to ${me}'s life`,
+    偏印: (me, o) => `${o} understands ${me} in an unusual, intuitive way`,
+    正印: (me, o) => `${o} nurtures and protects ${me}`,
   },
   godWork: {
-    比肩: (h) => `${h}: equal partners with the same drive.`,
-    劫财: (h) => `${h}: rivals over money and credit, so keep the accounts and roles clear.`,
-    食神: (h, me, o) => `${h}: ${me}'s ideas and skills feed ${o}'s work.`,
-    伤官: (h, me, o) => `${h}: ${me} challenges ${o}'s way of doing things.`,
-    偏财: (h, me, o) => `${h}: ${me} can turn ${o}'s work into income, and leads.`,
-    正财: (h, me, o) => `${h}: ${me} can rely on ${o} for steady results.`,
-    七杀: (h, me, o) => `${h}: ${o} drives ${me} hard, with pressure and deadlines.`,
-    正官: (h, me, o) => `${h}: ${o} brings structure and rules that ${me} follows.`,
-    偏印: (h, _me, o) => `${h}: ${o} brings unusual know-how and backing.`,
-    正印: (h, me, o) => `${h}: ${o} backs, teaches and protects ${me}.`,
+    比肩: () => `equal partners with the same drive`,
+    劫财: () => `rivals over money and credit, so keep the accounts and roles clear`,
+    食神: (me, o) => `${me}'s ideas and skills feed ${o}'s work`,
+    伤官: (me, o) => `${me} challenges ${o}'s way of doing things`,
+    偏财: (me, o) => `${me} can turn ${o}'s work into income, and leads`,
+    正财: (me, o) => `${me} can rely on ${o} for steady results`,
+    七杀: (me, o) => `${o} drives ${me} hard, with pressure and deadlines`,
+    正官: (me, o) => `${o} brings structure and rules that ${me} follows`,
+    偏印: (_me, o) => `${o} brings unusual know-how and backing`,
+    正印: (me, o) => `${o} backs, teaches and protects ${me}`,
   },
   godKin: {
-    比肩: (h) => `${h}: equals who understand each other, like close friends or siblings.`,
-    劫财: (h) => `${h}: equals who can compete for attention, credit or money.`,
-    食神: (h, me, o) => `${h}: ${me} enjoys looking after ${o} and sharing good times.`,
-    伤官: (h, me, o) => `${h}: ${me} is quick to criticise ${o}, so watch the tone.`,
-    偏财: (h, me) => `${h}: ${me} takes the lead and keeps things lively.`,
-    正财: (h, me, o) => `${h}: ${me} feels responsible for ${o} and takes care of practical things.`,
-    七杀: (h, me, o) => `${h}: ${o} pushes ${me} hard and can feel overbearing.`,
-    正官: (h, me, o) => `${h}: ${o} guides ${me} and sets the rules ${me} respects.`,
-    偏印: (h, me, o) => `${h}: ${o} understands ${me} in an unusual, intuitive way.`,
-    正印: (h, me, o) => `${h}: ${o} nurtures, teaches and protects ${me}.`,
+    比肩: () => `equals who understand each other, like close friends or siblings`,
+    劫财: () => `equals who can compete for attention, credit or money`,
+    食神: (me, o) => `${me} enjoys looking after ${o} and sharing good times`,
+    伤官: (me, o) => `${me} is quick to criticise ${o}, so watch the tone`,
+    偏财: (me) => `${me} takes the lead and keeps things lively`,
+    正财: (me, o) => `${me} feels responsible for ${o} and takes care of practical things`,
+    七杀: (me, o) => `${o} pushes ${me} hard and can feel overbearing`,
+    正官: (me, o) => `${o} guides ${me} and sets the rules ${me} respects`,
+    偏印: (me, o) => `${o} understands ${me} in an unusual, intuitive way`,
+    正印: (me, o) => `${o} nurtures, teaches and protects ${me}`,
   },
+  godText: (head, tail) => `${head}: ${tail}.`,
   supplyGood: (o, me, el) => `${o}'s chart is rich in ${el}, which ${me}'s chart needs: being together tops up what ${me} lacks.`,
   supplyBad: (o, me, el) => `${o}'s chart is rich in ${el}, which ${me}'s chart already has too much of: ${me} can feel crowded or drained.`,
   dayBranches: (x, y, love, rel) => `Day branches ${x} and ${y} (${love ? 'the spouse palace 夫妻宮, the most personal part of the chart' : 'how each of you is in private, day to day'}) ${rel}.`,

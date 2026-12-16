@@ -43,3 +43,14 @@
 .mt-watch li + li {
   margin-top: 0.45rem;
 }
+
+/* Plain words first (ROADMAP 8e): the art's term on its own line in small grey type, the full reading under Details. */
+.mt-term {
+  display: block;
+  font-size: 0.85em;
+}
+.mt-looks { display: block; }
+.mt-tech { margin-top: 0.5rem; }
+.mt-tech ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
+.mt-tech p { margin: 0.3rem 0 0; }
+.mt-tech summary { cursor: pointer; }

@@ -47,8 +47,8 @@ describe('Compatibility in Thai', () => {
   it('has Thai for every table key', () => {
     for (const k of Object.keys(EN.branch) as (keyof typeof EN.branch)[]) expect(TH.branch[k]).toBeTruthy()
     for (const k of Object.keys(EN.godLove) as (keyof typeof EN.godLove)[]) {
-      expect(TH.godLove[k]('h', 'a', 'b')).toBeTruthy()
-      expect(TH.godWork[k]('h', 'a', 'b')).toBeTruthy()
+      expect(TH.godLove[k]('a', 'b')).toBeTruthy()
+      expect(TH.godWork[k]('a', 'b')).toBeTruthy()
     }
     for (const k of Object.keys(EN.place) as (keyof typeof EN.place)[]) expect(TH.place[k].text).toBeTruthy()
     for (const k of Object.keys(EN.artName) as (keyof typeof EN.artName)[]) {
@@ -69,7 +69,7 @@ describe('Compatibility in Thai', () => {
           const m = compare(people[i], people[j], purpose, today, 'th')
           const v = matchAdvice(m, people[i], people[j], 'th')
           const all = [
-            ...m.arts.flatMap((a) => [a.name, a.headline, a.method, ...a.points.map((p) => p.text)]),
+            ...m.arts.flatMap((a) => [a.name, a.headline, a.method, ...a.points.flatMap((p) => [p.text, ...(p.plain ? [p.plain] : []), ...(p.term ? [p.term] : [])])]),
             ...m.skipped.flatMap((s) => [s.name, s.why]),
             ...v.watch.flatMap((x) => [x.title, x.tip, ...x.arts]),
             ...v.roles.flatMap((r) => r.roles.flatMap((x) => [x.text, ...x.arts])),

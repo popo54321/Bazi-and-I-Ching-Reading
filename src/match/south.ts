@@ -6,8 +6,9 @@ import { kujaDosha } from '../systems/vedic/yogas'
 import { SIGN_LORD, type Graha, type VedicChart } from '../systems/vedic/vedic'
 import { TARAS, taraOf } from '../systems/vedic/panchang'
 import { pick, type Lang } from '../i18n/lang'
-import { MATCH_WORDS, VARNA, type KootaId, type MatchWords, type TaksaPlace } from './words'
-import { finish, good, hard, note, type ArtMatch, type MatchPerson, type MatchPoint, type MatchTone, type Purpose, type Topic, bondOf } from './types'
+import { MATCH_WORDS, VARNA, type KootaId, type MatchWords, type SignKind, type TaksaPlace } from './words'
+import { MATCH_PLAIN, type MatchPlainWords } from './plainView'
+import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, type MatchTone, type Purpose, type Topic, bondOf } from './types'
 
 // ---------- Thai ----------
 
@@ -24,44 +25,43 @@ const PLACE: Record<TaksaPlace, Record<Purpose, number>> = {
 const PAIR_WEIGHT = { mit: 15, sompon: 10, thatu: 5, sattru: -12 } as const
 
 /** Thai sign relation, counted inclusively as Thai astrologers count. */
-function signPoint(label: string, a: MatchPerson, sa: number, b: MatchPerson, sb: number, w: MatchWords): MatchPoint {
+function signPoint(label: string, a: MatchPerson, sa: number, b: MatchPerson, sb: number, w: MatchWords, p: MatchPlainWords, rising: boolean): MatchPoint {
   const kind = S.aspect(sa, sb)
   const n = S.signCount(sa, sb)
   const head = w.signHead(label, a.name, sa, b.name, sb)
-  if (kind === 'kum') return good(w.sign.kum(head), 4)
-  if (kind === 'trikon') return good(w.sign.trikon(head), 8)
-  if (kind === 'yok') return good(w.sign.yok(head), 5)
-  if (kind === 'leng') return note(w.sign.leng(head))
-  if (n === 6 || n === 8) return hard(w.sign.hard(head), 6, 'pace')
-  return hard(w.sign.next(head), 3, 'pace')
+  const k: SignKind = kind === 'kum' || kind === 'trikon' || kind === 'yok' || kind === 'leng' ? kind : n === 6 || n === 8 ? 'hard' : 'next'
+  const text = w.sign[k](head)
+  const pt = k === 'kum' ? good(text, 4) : k === 'trikon' ? good(text, 8) : k === 'yok' ? good(text, 5) : k === 'leng' ? note(text) : k === 'hard' ? hard(text, 6, 'pace') : hard(text, 3, 'pace')
+  return say(pt, p.signLine(rising ? p.signWhere.rising : p.signWhere.moon, p.sign[k]), p.signTerm(rising, sa, sb, k))
 }
 
 export function thaiMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, lang: Lang = 'en'): ArtMatch | null {
   const words = pick(MATCH_WORDS, lang)
+  const pw = pick(MATCH_PLAIN, lang)
   const ta = thaiChart(a.chart)
   const tb = thaiChart(b.chart)
   const pa = ta.weekday.planet
   const pb = tb.weekday.planet
   const points: MatchPoint[] = []
   const head = words.bornOn(pa, pb)
-  if (pa === pb) points.push(good(words.sameDay(head), 5))
+  if (pa === pb) points.push(say(good(words.sameDay(head), 5), pw.sameDay(pa), pw.bornTerm(pa, pb)))
   for (const k of S.planetPair(pa, pb)) {
     const w = PAIR_WEIGHT[k]
     const t = words.pairLine(head, S.PAIR_TH[k], words.pair[k])
-    points.push(w > 0 ? good(t, w) : hard(t, -w, 'temper'))
+    points.push(say(w > 0 ? good(t, w) : hard(t, -w, 'temper'), pw.pair[k], pw.pairTerm(k, pa, pb)))
   }
   for (const [me, mine, other, theirs] of [[a, pa, b, pb], [b, pb, a, pa]] as const) {
     if (mine === theirs) continue
     const place = S.taksaPlace(mine, theirs)
     const w = PLACE[place][purpose]
     const t = words.taksa(me.name, other.name, place)
-    points.push(w > 0 ? good(t, w) : hard(t, -w, 'luck'))
+    points.push(say(w > 0 ? good(t, w) : hard(t, -w, 'luck'), pw.taksa[place](me.name, other.name), pw.taksaTerm(me.name, other.name, place)))
   }
-  if (ta.lagna && tb.lagna) points.push(signPoint(words.risingSigns, a, ta.lagna.sign, b, tb.lagna.sign, words))
+  if (ta.lagna && tb.lagna) points.push(signPoint(words.risingSigns, a, ta.lagna.sign, b, tb.lagna.sign, words, pw, true))
   else {
     const ma = ta.planets.find((p) => p.key === 'moon')!.sign
     const mb = tb.planets.find((p) => p.key === 'moon')!.sign
-    points.push(signPoint(words.moonSigns, a, ma, b, mb, words))
+    points.push(signPoint(words.moonSigns, a, ma, b, mb, words, pw, false))
   }
   return finish({ art: 'thai', name: words.artName.thai, native: 'ดวงคู่', method: words.method.thai, points, purpose }, words)
 }
@@ -137,6 +137,8 @@ export interface Koota {
   max: number
   got: number
   text: string
+  /** The koota's own words, short, for the grey note after the plain words. */
+  detail: string
 }
 
 export interface Ashtakoota {
@@ -161,32 +163,33 @@ const moonOf = (c: VedicChart): MoonFacts => {
 /** The eight kootas, read for a boy and a girl as the tradition sets it out. */
 export function ashtakoota(boy: MoonFacts, girl: MoonFacts, lang: Lang = 'en'): Ashtakoota {
   const w = pick(MATCH_WORDS, lang)
+  const d = pick(MATCH_PLAIN, lang).kootaDetail
   const ks: Koota[] = []
   const vb = varnaOf(boy.sign)
   const vg = varnaOf(girl.sign)
-  ks.push({ name: 'Varna', max: 1, got: VARNA_RANK[VARNA[vb]] >= VARNA_RANK[VARNA[vg]] ? 1 : 0, text: w.varna(vb, vg) })
+  ks.push({ name: 'Varna', max: 1, got: VARNA_RANK[VARNA[vb]] >= VARNA_RANK[VARNA[vg]] ? 1 : 0, text: w.varna(vb, vg), detail: d.varna(vb, vg) })
   const sb = vashyaOf(boy.lon)
   const sg = vashyaOf(girl.lon)
-  ks.push({ name: 'Vashya', max: 2, got: VASHYA_TABLE[sg][sb], text: w.vashya(sb, sg) })
+  ks.push({ name: 'Vashya', max: 2, got: VASHYA_TABLE[sg][sb], text: w.vashya(sb, sg), detail: d.vashya(sb, sg) })
   const t1 = taraOf(girl.nak, boy.nak)
   const t2 = taraOf(boy.nak, girl.nak)
   const bad = (t: number) => TARAS[t].good === false
-  ks.push({ name: 'Tara', max: 3, got: (bad(t1) ? 0 : 1.5) + (bad(t2) ? 0 : 1.5), text: w.tara(t1, t2) })
+  ks.push({ name: 'Tara', max: 3, got: (bad(t1) ? 0 : 1.5) + (bad(t2) ? 0 : 1.5), text: w.tara(t1, t2), detail: d.tara(t1, t2) })
   const yb = YONI_OF[boy.nak]
   const yg = YONI_OF[girl.nak]
-  ks.push({ name: 'Yoni', max: 4, got: YONI_TABLE[yg][yb], text: w.yoni(yb, yg) })
+  ks.push({ name: 'Yoni', max: 4, got: YONI_TABLE[yg][yb], text: w.yoni(yb, yg), detail: d.yoni(yb, yg) })
   const lb = SIGN_LORD[boy.sign]
   const lg = SIGN_LORD[girl.sign]
-  ks.push({ name: 'Graha Maitri', max: 5, got: MAITRI_TABLE[MAITRI_ORDER.indexOf(lg)][MAITRI_ORDER.indexOf(lb)], text: w.maitri(lb, lg) })
+  ks.push({ name: 'Graha Maitri', max: 5, got: MAITRI_TABLE[MAITRI_ORDER.indexOf(lg)][MAITRI_ORDER.indexOf(lb)], text: w.maitri(lb, lg), detail: d.maitri(lb, lg) })
   const gb = GANA_OF(boy.nak)
   const gg = GANA_OF(girl.nak)
-  ks.push({ name: 'Gana', max: 6, got: GANA_TABLE[gg][gb], text: w.gana(gb, gg) })
+  ks.push({ name: 'Gana', max: 6, got: GANA_TABLE[gg][gb], text: w.gana(gb, gg), detail: d.gana(gb, gg) })
   const n = ((boy.sign - girl.sign + 12) % 12) + 1
   const bhakoot = [2, 12, 5, 9, 6, 8].includes(n) ? 0 : 7
-  ks.push({ name: 'Bhakoot', max: 7, got: bhakoot, text: w.bhakoot(n) })
+  ks.push({ name: 'Bhakoot', max: 7, got: bhakoot, text: w.bhakoot(n), detail: d.bhakoot(n) })
   const nb = NADI_OF(boy.nak)
   const ng = NADI_OF(girl.nak)
-  ks.push({ name: 'Nadi', max: 8, got: nb === ng ? 0 : 8, text: w.nadi(nb, ng) })
+  ks.push({ name: 'Nadi', max: 8, got: nb === ng ? 0 : 8, text: w.nadi(nb, ng), detail: d.nadi(nb, ng) })
   return { kootas: ks, total: ks.reduce((s, k) => s + k.got, 0), bhakootDosha: bhakoot === 0, nadiDosha: nb === ng }
 }
 
@@ -204,6 +207,7 @@ const fmtPts = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1))
 
 export function vedicMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, lang: Lang = 'en'): ArtMatch | null {
   const w = pick(MATCH_WORDS, lang)
+  const pw = pick(MATCH_PLAIN, lang)
   const ca = vedicFromChart(a.chart)
   const cb = vedicFromChart(b.chart)
   const ga = a.chart.input.gender
@@ -214,27 +218,34 @@ export function vedicMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, lan
   const points: MatchPoint[] = []
   const mb = moonOf(boyC)
   const mg = moonOf(girlC)
-  points.push(note(w.moonStars(boyP.name, mb.nak, mb.sign, girlP.name, mg.nak, mg.sign)))
-  if (!(ga === 'male' && gb === 'female') && !(ga === 'female' && gb === 'male')) points.push(note(w.groomSide(boyP.name)))
+  const stars = w.moonStars(boyP.name, mb.nak, mb.sign, girlP.name, mg.nak, mg.sign)
+  points.push(say(note(stars), pw.moonStars, stars))
+  if (!(ga === 'male' && gb === 'female') && !(ga === 'female' && gb === 'male')) {
+    const side = w.groomSide(boyP.name)
+    points.push(say(note(side), pw.groomSide(boyP.name)))
+  }
   const kootaPoint = (x: Koota) => {
-    const t = w.kootaLine(w.kootaName(x.name), fmtPts(x.got), x.max, x.text)
-    return x.got >= x.max * 0.75 ? good(t, 0) : x.got <= x.max * 0.25 ? hard(t, 0, KOOTA_TOPIC[x.name]) : note(t)
+    const got = fmtPts(x.got)
+    const t = w.kootaLine(w.kootaName(x.name), got, x.max, x.text)
+    const pt = x.got >= x.max * 0.75 ? good(t, 0) : x.got <= x.max * 0.25 ? hard(t, 0, KOOTA_TOPIC[x.name]) : note(t)
+    return say(pt, pw.kootaLine(pw.koota[x.name], x.got, x.max, got), pw.kootaTerm(w.kootaName(x.name), got, x.max, x.detail))
   }
   let score: number
   let tone: MatchTone
   let headline: string
   if (purpose === 'love') {
     points.push(...k.kootas.map(kootaPoint))
-    if (k.nadiDosha) points.push(hard(w.nadiDosha, 8, 'health'))
-    if (k.bhakootDosha) points.push(hard(w.bhakootDosha, 7, 'money'))
+    if (k.nadiDosha) points.push(say(hard(w.nadiDosha, 8, 'health'), pw.nadiDosha, pw.doshaTerm.nadi))
+    if (k.bhakootDosha) points.push(say(hard(w.bhakootDosha, 7, 'money'), pw.bhakootDosha, pw.doshaTerm.bhakoot))
     score = Math.round((k.total / 36) * 100)
     tone = gunaTone(k)
     headline = w.gunaHead(fmtPts(k.total), k.total >= 31 ? 'excellent' : tone)
   } else {
-    const work = k.kootas.filter((x) => ['Tara', 'Graha Maitri', 'Gana', 'Bhakoot'].includes(x.name))
-    points.push(note(bondOf(purpose) === 'work' ? w.workNote : w.kinNote))
-    points.push(...work.map(kootaPoint))
-    const got = work.reduce((s, x) => s + x.got, 0)
+    const workKootas = k.kootas.filter((x) => ['Tara', 'Graha Maitri', 'Gana', 'Bhakoot'].includes(x.name))
+    const work = bondOf(purpose) === 'work'
+    points.push(say(note(work ? w.workNote : w.kinNote), pw.fourChecks(work), pw.fourChecksTerm))
+    points.push(...workKootas.map(kootaPoint))
+    const got = workKootas.reduce((s, x) => s + x.got, 0)
     score = Math.round((got / 21) * 100)
     tone = score >= 60 ? 'good' : score <= 40 ? 'hard' : 'mixed'
     headline = bondOf(purpose) === 'work' ? w.workHead(fmtPts(got)) : w.kinHead(fmtPts(got))
@@ -243,9 +254,10 @@ export function vedicMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, lan
   const da = kujaDosha(ca).status === 'present'
   const db = kujaDosha(cb).status === 'present'
   if (purpose === 'love') {
-    if (da && db) points.push(note(w.mangalBoth))
+    if (da && db) points.push(say(note(w.mangalBoth), pw.mangalBoth, pw.doshaTerm.mangal))
     else if (da || db) {
-      points.push(hard(w.mangalOne(da ? a.name : b.name, da ? b.name : a.name), 8, 'temper'))
+      const [has, not] = da ? [a.name, b.name] : [b.name, a.name]
+      points.push(say(hard(w.mangalOne(has, not), 8, 'temper'), pw.mangalOne(has, not), pw.doshaTerm.mangal))
       if (tone === 'good') tone = 'mixed'
     }
   }
