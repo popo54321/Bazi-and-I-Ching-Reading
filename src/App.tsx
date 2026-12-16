@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { PageArtContext, applyPageTheme } from './systems/pageTheme'
 import ProfilePage from './people/ProfilePage'
 import ReadPage from './systems/ReadPage'
+import PageGuard from './shared/PageGuard'
 import CalendarPage from './calendar/CalendarPage'
 import GoodDaysView from './calendar/GoodDaysView'
 import ExportPage from './export/calendar/ExportPage'
@@ -98,22 +99,24 @@ export default function App() {
         </nav>
       </header>
       <main key={lang}>
-        {tab === 'home' && (
-          <AtlasHome
-            links={TABS.filter((t) => t.id !== 'home' && t.id !== 'read').map(({ id, label, note, icon }) => ({ id, label: tr(label, lang), note: tr(note, lang), icon }))}
-            onGo={(id) => choose(id as TabId)}
-          />
-        )}
-        {tab === 'today' && <TodayPage />}
-        {tab === 'people' && <ProfilePage onRead={() => choose('read')} />}
-        {tab === 'read' && <ReadPage onEdit={() => choose('people')} />}
-        {tab === 'calendar' && <CalendarPage />}
-        {tab === 'gooddays' && <GoodDaysView />}
-        {tab === 'year' && <YearAheadPage />}
-        {tab === 'match' && <MatchPage />}
-        {tab === 'fortune' && <FortunePage />}
-        {tab === 'learn' && <LearnPage />}
-        {tab === 'export' && <ExportPage />}
+        <PageGuard key={tab} page={tab}>
+          {tab === 'home' && (
+            <AtlasHome
+              links={TABS.filter((t) => t.id !== 'home' && t.id !== 'read').map(({ id, label, note, icon }) => ({ id, label: tr(label, lang), note: tr(note, lang), icon }))}
+              onGo={(id) => choose(id as TabId)}
+            />
+          )}
+          {tab === 'today' && <TodayPage />}
+          {tab === 'people' && <ProfilePage onRead={() => choose('read')} />}
+          {tab === 'read' && <ReadPage onEdit={() => choose('people')} />}
+          {tab === 'calendar' && <CalendarPage />}
+          {tab === 'gooddays' && <GoodDaysView />}
+          {tab === 'year' && <YearAheadPage />}
+          {tab === 'match' && <MatchPage />}
+          {tab === 'fortune' && <FortunePage />}
+          {tab === 'learn' && <LearnPage />}
+          {tab === 'export' && <ExportPage />}
+        </PageGuard>
       </main>
       <footer className="app-footer">
         <b>{tr({ en: 'For entertainment only. This app cannot predict the future.', th: 'เพื่อความบันเทิงเท่านั้น แอปนี้ทำนายอนาคตไม่ได้' }, lang)}</b>{' '}
