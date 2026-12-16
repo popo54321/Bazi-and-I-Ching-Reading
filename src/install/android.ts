@@ -1,0 +1,28 @@
+// The "Download for Android" link: the APK that .github/workflows/android.yml builds
+// and puts on a GitHub release (HANDOVER.md, "Android app").
+
+/** The Android app's package id. Never change it: phones treat a new id as a different app. */
+export const ANDROID_PACKAGE = 'io.github.popo54321.destinyatlas'
+
+/**
+ * Set to true once the first real release (signed with Po's key) exists. Until then the
+ * link gives the test build, which is signed with a throwaway key on every build.
+ */
+export const REAL_APK_RELEASED = false
+
+const RELEASES = 'https://github.com/popo54321/Destiny-Atlas/releases'
+const REAL_APK_URL = `${RELEASES}/latest/download/destiny-atlas.apk`
+const TEST_APK_URL = `${RELEASES}/download/android-test/destiny-atlas-test.apk`
+
+export const androidApkUrl = (released = REAL_APK_RELEASED): string => (released ? REAL_APK_URL : TEST_APK_URL)
+
+/**
+ * Show the download only in a browser on an Android phone or tablet, and not inside the
+ * installed app (opened from the home screen, or the Android app, which tells the page
+ * it came from "android-app://" plus its package id).
+ */
+export function showAndroidDownload(opts: { userAgent: string; standalone: boolean; referrer: string }): boolean {
+  if (!/Android/i.test(opts.userAgent)) return false
+  if (opts.standalone) return false
+  return !opts.referrer.startsWith(`android-app://${ANDROID_PACKAGE}`)
+}
