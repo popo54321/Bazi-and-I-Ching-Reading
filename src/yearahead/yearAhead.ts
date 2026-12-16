@@ -349,6 +349,10 @@ export function yearAhead(p: GdPerson, start: { year: number; month: number }, c
     ...safeOr(() => numerologyEvents(p, from, to, w), []),
     ...safeOr(() => sajuEvents(p, from, to, w), []),
   ].sort((a, b) => msOf(a.date) - msOf(b.date))
+  return withRanks(months, events)
+}
+
+function withRanks(months: YaMonth[], events: YearAhead['events']): YearAhead {
   const score = (m: YaMonth) => m.good - m.hard
   const ranked = [...months].sort((a, b) => score(b) - score(a) || a.year - b.year || a.month - b.month)
   return {
@@ -357,5 +361,18 @@ export function yearAhead(p: GdPerson, start: { year: number; month: number }, c
     best: ranked.filter((m) => m.tone === 'good').slice(0, 3),
     hardest: ranked.reverse().filter((m) => m.tone === 'hard').slice(0, 3),
   }
+}
+
+/** Every art that has something to say in this year: in a month or on a date. */
+export const yearArts = (ya: YearAhead): ArtId[] => [...new Set([...ya.months.flatMap((m) => m.arts.map((a) => a.art)), ...ya.events.map((e) => e.art)])]
+
+/** The year with some arts left out: each month's mark, the best and hardest months and the dates are worked out again. */
+export function filterYear(ya: YearAhead, hidden: ArtId[]): YearAhead {
+  if (!hidden.length) return ya
+  const months = ya.months.map((m) => {
+    const arts = m.arts.filter((a) => !hidden.includes(a.art))
+    return { ...m, arts, ...monthTone(arts) }
+  })
+  return withRanks(months, ya.events.filter((e) => !hidden.includes(e.art)))
 }
 

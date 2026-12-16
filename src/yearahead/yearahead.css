@@ -31,3 +31,7 @@
   .ya-events li .small { grid-column: 1 / -1; }
   .ya-cell { font-size: 0.6rem; }
 }
+
+/* Art filter */
+.ya-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; margin: 0 0 0.8rem; }
+.ya-filter .person-chip:not(.active) { opacity: 0.55; }
