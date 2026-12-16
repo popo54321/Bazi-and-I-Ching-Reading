@@ -19,7 +19,7 @@ import { numerologyChart, numerologyReading } from './numerology/reading'
 import { gzKo } from './saju/korean'
 import { nextSamjae, sajuReading, sajuYearOf } from './saju/reading'
 import { sajuChart } from './saju/saju'
-import { systemText, type SystemId } from './systems'
+import { systemText } from './systems'
 import { thaiChart } from './thai/thai'
 import { thaiReading } from './thai/reading'
 import { cheiroPlanet, TOGETHER_WORDS, type DirEl, type TogetherWords, type WesternLink, type ZwMains } from './togetherWords'
@@ -29,6 +29,7 @@ import { westernReading } from './western/reading'
 import { MAIN_STAR_TEXT } from './ziwei/texts'
 import { ziweiReading } from './ziwei/reading'
 import { lunarOf, mainStarsAt, mod, periodFor, ziweiChart, type MainStar, type ZiweiChart } from './ziwei/ziwei'
+import type { ArtId } from '../arts/types'
 
 export interface Fact {
   label: string
@@ -36,7 +37,7 @@ export interface Fact {
 }
 
 export interface ArtSummary {
-  id: SystemId
+  id: ArtId
   name: string
   native: string
   headline: string
@@ -135,7 +136,7 @@ const zwMains = (c: ZiweiChart, pos: number): ZwMains => {
   return { stars: mainStarsAt(c, mod(pos + 6)).map((s) => s.name as MainStar), borrowed: true }
 }
 
-function summaryOf(id: SystemId, x: Context): Omit<ArtSummary, 'id' | 'name' | 'native'> {
+function summaryOf(id: ArtId, x: Context): Omit<ArtSummary, 'id' | 'name' | 'native'> {
   const base = x.base
   const w = x.w
   switch (id) {
@@ -435,7 +436,7 @@ function notesFor(g: GroupId, x: Context): TogetherNote[] {
 }
 
 /** Summaries of every art in a group and the points where they meet, in the reader's language. A failing art is skipped, not fatal. */
-export function readTogether(group: GroupId, arts: SystemId[], base: ChartResult, opts: TogetherOptions = {}, lang: Lang = 'en'): Together {
+export function readTogether(group: GroupId, arts: ArtId[], base: ChartResult, opts: TogetherOptions = {}, lang: Lang = 'en'): Together {
   const x = new Context(base, opts.today ?? new Date(), opts, lang)
   const out: ArtSummary[] = []
   for (const id of arts) {

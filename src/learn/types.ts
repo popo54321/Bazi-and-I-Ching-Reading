@@ -1,11 +1,11 @@
+import type { ArtId } from '../arts/types'
 // The shape of one article on the About the arts page.
 //
 // Po's rule (ROADMAP 8e): everyday words come first, and the art's own word
 // follows in small grey type. So a heading, a list item and an entry in
 // "Words to know" each carry their plain words and the term apart.
-import type { SystemId } from '../systems/systems'
 
-export type ArticleId = SystemId | 'iching'
+export type ArticleId = ArtId | 'iching'
 
 /** One item in a list of the art's parts: what it means first, the term after, then more. */
 export interface ListItem {

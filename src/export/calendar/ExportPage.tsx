@@ -9,7 +9,6 @@ import { PurposeOptions } from '../../calendar/PurposeOptions'
 import { FAMILIES, familyArts } from '../../systems/groups'
 import { tr, useLang } from '../../i18n/lang'
 import { download, tFor } from '../../core/text'
-import type { SystemId } from '../../systems/systems'
 import { groupThemeStyle, themeStyle } from '../../systems/themes'
 import { usePageArt } from '../../systems/pageTheme'
 import { loadHomes } from '../../systems/flyingstars/home'
@@ -20,21 +19,11 @@ import { DEFAULT_INCLUDE, EXPORT_ARTS, checkRequest, estimateChars, exportTasks,
 import { MAX_DAYS, PRESETS, parseIso, presetRange, spanDays, type PresetId } from './range'
 import { isoOf, type YMD } from '../../core/time'
 import { KEYS, readJson, writeJson } from '../../core/store'
+import { ART_BASE } from '../../arts/registry'
+import type { ArtId } from '../../arts/types'
 import '../../systems/themes.css'
 import './export.css'
 
-/** Short labels for the art ticks, in the export's order. */
-const ART_TH: Record<SystemId, string> = {
-  bazi: 'ดวงจีน',
-  ziwei: 'จื่อเวย',
-  flyingstars: 'ฮวงจุ้ย',
-  ninestar: 'ดาวเก้าดวง',
-  saju: 'ซาจู',
-  thai: 'ดวงไทย',
-  vedic: 'ดวงฮินดู',
-  western: 'โหราศาสตร์ตะวันตก',
-  numerology: 'เลขศาสตร์',
-}
 const PRESET_TH: Record<PresetId, string> = {
   today: 'วันนี้',
   week: 'สัปดาห์นี้',
@@ -45,24 +34,12 @@ const PRESET_TH: Record<PresetId, string> = {
   next12m: '12 เดือนข้างหน้า',
 }
 
-const ART_LABEL: Record<SystemId, [string, string]> = {
-  bazi: ['Bazi', '八字'],
-  ziwei: ['Zi Wei', '紫微斗數'],
-  flyingstars: ['Feng shui', '飛星'],
-  ninestar: ['Nine Star Ki', '九星'],
-  saju: ['Saju', '사주'],
-  thai: ['Thai', 'โหราศาสตร์'],
-  vedic: ['Vedic', 'ज्योतिष'],
-  western: ['Western', '☉ ☽'],
-  numerology: ['Numerology', '1–9'],
-}
-
 const ALL_ARTS = EXPORT_ARTS.map((a) => a.id)
 /** Above this an export may be too long to paste into one chat. */
 const BIG = 300_000
 
 interface Options {
-  arts: SystemId[]
+  arts: ArtId[]
   preset: PresetId | 'custom'
   from: string
   to: string
@@ -108,7 +85,7 @@ function exportPerson(r: PersonResult | null, names: NameEntry): { person?: Expo
 }
 
 interface Part {
-  art?: SystemId
+  art?: ArtId
   text: string
 }
 
@@ -226,8 +203,8 @@ export default function ExportPage() {
     download(`calendar-${fileSafe(result.name)}-${result.from}-to-${result.to}.md`, text, 'text/markdown;charset=utf-8')
   }
 
-  const toggleArt = (id: SystemId, on: boolean) => update({ arts: ALL_ARTS.filter((a) => (a === id ? on : opts.arts.includes(a))) })
-  const pickOnly = (ids: SystemId[]) => update({ arts: ALL_ARTS.filter((a) => ids.includes(a)) })
+  const toggleArt = (id: ArtId, on: boolean) => update({ arts: ALL_ARTS.filter((a) => (a === id ? on : opts.arts.includes(a))) })
+  const pickOnly = (ids: ArtId[]) => update({ arts: ALL_ARTS.filter((a) => ids.includes(a)) })
 
   return (
     <div className="export-page">
@@ -271,7 +248,7 @@ export default function ExportPage() {
           <div className="export-arts">
             {ALL_ARTS.map((id) => (
               <label key={id} className={`export-art${opts.arts.includes(id) ? ' on' : ''}`} style={themeStyle(id)}>
-                <input type="checkbox" checked={opts.arts.includes(id)} onChange={(e) => toggleArt(id, e.target.checked)} /> {lang === 'th' ? ART_TH[id] : ART_LABEL[id][0]} <span className="small">{ART_LABEL[id][1]}</span>
+                <input type="checkbox" checked={opts.arts.includes(id)} onChange={(e) => toggleArt(id, e.target.checked)} /> {lang === 'th' ? ART_BASE[id].names.exportTh : ART_BASE[id].names.exportLabel[0]} <span className="small">{ART_BASE[id].names.exportLabel[1]}</span>
               </label>
             ))}
           </div>

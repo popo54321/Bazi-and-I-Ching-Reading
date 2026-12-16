@@ -1,11 +1,12 @@
 // Thai text for the All systems page: each art's name,
 // origin and the rest, in the same shape as SYSTEMS. Each art keeps
 // its own native name; only an English second part is put into Thai.
-import type { SystemId, SystemInfo } from './systems'
+import type { SystemInfo } from './systems'
+import type { ArtId } from '../arts/types'
 
 export type SystemText = Pick<SystemInfo, 'name' | 'native' | 'origin' | 'how' | 'goodAt' | 'limits' | 'needs'>
 
-export const SYSTEMS_TH: Record<SystemId, SystemText> = {
+export const SYSTEMS_TH: Record<ArtId, SystemText> = {
   bazi: {
     name: 'ดวงจีน',
     native: '八字 · สี่เสาชะตา',

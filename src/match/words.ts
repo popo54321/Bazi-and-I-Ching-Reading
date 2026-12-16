@@ -17,13 +17,13 @@ import { elKo } from '../systems/saju/korean'
 import { TH } from './words.th'
 import type { Bond, MatchTone, Purpose } from './types'
 import { andList as list } from '../core/text'
+import type { ArtId } from '../arts/types'
 
 export type BranchKind = 'same' | 'combine' | 'trine' | 'clash' | 'harm' | 'punish' | 'destroy' | 'wonjin' | 'none'
 export type TaksaPlace = (typeof S.TAKSA_PLACES)[number]
 export type PairKind = 'mit' | 'sompon' | 'thatu' | 'sattru'
 export type SignKind = 'kum' | 'trikon' | 'yok' | 'leng' | 'hard' | 'next'
 export type KootaId = 'Varna' | 'Vashya' | 'Tara' | 'Yoni' | 'Graha Maitri' | 'Gana' | 'Bhakoot' | 'Nadi'
-export type ArtKey = 'bazi' | 'ziwei' | 'flyingstars' | 'ninestar' | 'saju' | 'thai' | 'vedic' | 'western' | 'numerology'
 /** What one day master is to the other, after the head: a tail in plain words, without a full stop. */
 type GodLines = Record<TenGod, (me: string, other: string) => string>
 
@@ -38,8 +38,8 @@ export const NADI = ['Adi', 'Madhya', 'Antya'] as const
 export interface MatchWords {
   list: (xs: string[]) => string
   /** The art's name on the page and in "left out". */
-  artName: Record<ArtKey, string>
-  method: Record<ArtKey, string> & { vedicWork: string; westernWork: string; vedicKin: string; westernKin: string }
+  artName: Record<ArtId, string>
+  method: Record<ArtId, string> & { vedicWork: string; westernWork: string; vedicKin: string; westernKin: string }
   headline: Record<MatchTone, Record<Purpose, string>>
   skip: { unread: string; needsTime: string }
 

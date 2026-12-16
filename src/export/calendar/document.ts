@@ -4,33 +4,18 @@
 import { PURPOSES } from '../../calendar/goodDays'
 import { findDays, rankDays } from '../../calendar/gooddays/finder'
 import { gdPerson } from '../../calendar/gooddays/person'
-import { ART_NAMES, type ArtId } from '../../calendar/gooddays/types'
-import { ALL_GROUPED } from '../../systems/groups'
-import type { SystemId } from '../../systems/systems'
-import { baziExport, flyingStarsExport, ziweiExport } from './arts/chinese'
-import { nineStarExport, sajuExport } from './arts/eastAsia'
-import { thaiExport, vedicExport } from './arts/south'
+import { ART_NAMES } from '../../calendar/gooddays/types'
 import type { ArtExport, ArtState } from './arts/types'
-import { numerologyExport, westernExport } from './arts/west'
 import { demote, offsetLabel, pickPlace, readingText, type ExportCtx, type ExportPerson, type PlaceChoice } from './context'
 import { dashList as list } from '../../core/text'
 import { daysInMonth, isoOf, pad2, type YMD } from '../../core/time'
 import { MAX_DAYS, WEEKDAY, daysBetween, monthsOf, spanDays } from './range'
+import { ARTS, ORDER } from '../../arts/registry'
+import type { ArtId } from '../../arts/types'
 
-const BY_ID: Record<SystemId, ArtExport> = {
-  bazi: baziExport,
-  ziwei: ziweiExport,
-  flyingstars: flyingStarsExport,
-  ninestar: nineStarExport,
-  saju: sajuExport,
-  thai: thaiExport,
-  vedic: vedicExport,
-  western: westernExport,
-  numerology: numerologyExport,
-}
 /** The arts in the app's group order (Chinese, Japanese, Korean, Thai, Indian, Western). */
-export const EXPORT_ARTS: ArtExport[] = ALL_GROUPED.map((id) => BY_ID[id])
-export const artExport = (id: SystemId) => BY_ID[id]
+export const EXPORT_ARTS: ArtExport[] = ORDER.culture.map((id) => ARTS[id].export)
+export const artExport = (id: ArtId) => ARTS[id].export
 
 export interface Include {
   /** Each art's full chart data (its "Copy chart data" text). */
@@ -51,7 +36,7 @@ export interface ExportRequest {
   person: ExportPerson
   /** A second person, for compatibility questions: birth details, profiles and periods. */
   second?: ExportPerson | null
-  arts: SystemId[]
+  arts: ArtId[]
   from: YMD
   to: YMD
   include: Include
@@ -64,7 +49,7 @@ export interface ExportRequest {
 export interface ExportTask {
   label: string
   /** The art this piece belongs to, so the preview can show it in that art's colours. */
-  art?: SystemId
+  art?: ArtId
   run: () => string
 }
 
@@ -126,7 +111,7 @@ export function exportTasks(req: ExportRequest): ExportTask[] {
   const n = main.days.length
   const purpose = inc.goodDays ? PURPOSES.find((p) => p.id === inc.goodDays) ?? null : null
   const tasks: ExportTask[] = []
-  const add = (label: string, run: () => string, art?: SystemId) => tasks.push({ label, run, art })
+  const add = (label: string, run: () => string, art?: ArtId) => tasks.push({ label, run, art })
   const first = main.days[0]
   const last = main.days[n - 1]
 
@@ -234,8 +219,6 @@ export function buildExport(req: ExportRequest): string {
 }
 
 /** Rough characters per day line for each art, measured on real exports; used for the size estimate. */
-export const CHARS_PER_DAY: Record<SystemId, number> = { bazi: 330, ziwei: 190, flyingstars: 150, ninestar: 230, saju: 210, thai: 420, vedic: 400, western: 230, numerology: 170 }
-const PROFILE_CHARS: Record<SystemId, number> = { bazi: 2400, ziwei: 1200, flyingstars: 500, ninestar: 1600, saju: 2200, thai: 1300, vedic: 3500, western: 1700, numerology: 1500 }
 const READING_CHARS = 7000
 
 /** A size estimate in characters, before building. */
@@ -245,10 +228,10 @@ export function estimateChars(req: Pick<ExportRequest, 'arts' | 'from' | 'to' | 
   const people = req.second ? 2 : 1
   let total = 2500
   for (const id of req.arts) {
-    if (req.include.profile) total += PROFILE_CHARS[id] * people
+    if (req.include.profile) total += ARTS[id].exportSize.profile * people
     if (req.include.reading) total += READING_CHARS * people
     if (req.include.periods) total += (300 + 150 * months) * people
-    if (req.include.days) total += 300 + CHARS_PER_DAY[id] * n
+    if (req.include.days) total += 300 + ARTS[id].exportSize.perDay * n
   }
   if (req.include.goodDays) total += 1500 + n * (40 + 22 * req.arts.length)
   return Math.round(total)

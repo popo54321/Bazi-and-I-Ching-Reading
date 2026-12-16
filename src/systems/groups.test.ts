@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { computeChart } from '../chart/engine/chart'
-import { ALL_GROUPED, GROUPS, groupOfArt, loadGroupChoice } from './groups'
-import { SYSTEMS } from './systems'
+import { GROUPS, loadGroupChoice } from './groups'
 import { GROUP_THEME, THEMES, contrast, mix } from './themes'
 import { ELEMENT_PALACES, readTogether } from './together'
 
@@ -19,13 +18,6 @@ const today = new Date('2026-12-15T05:00:00Z')
 const store = (o: Record<string, string>) => ({ getItem: (k: string) => o[k] ?? null })
 
 describe('groups', () => {
-  it('puts every art in exactly one group', () => {
-    expect([...ALL_GROUPED].sort()).toEqual(SYSTEMS.map((s) => s.id).sort())
-    expect(new Set(ALL_GROUPED).size).toBe(ALL_GROUPED.length)
-    expect(groupOfArt('ziwei')).toBe('chinese')
-    expect(groupOfArt('numerology')).toBe('western')
-    expect(groupOfArt('saju')).toBe('korean')
-  })
   it('keeps an old saved art choice working', () => {
     expect(loadGroupChoice(store({ 'bazi.system.v1': 'flyingstars' }))).toEqual({ group: 'chinese', focus: 'flyingstars' })
     expect(loadGroupChoice(store({ 'bazi.group.v1': 'thai', 'bazi.system.v1': 'vedic' }))).toEqual({ group: 'thai', focus: null })

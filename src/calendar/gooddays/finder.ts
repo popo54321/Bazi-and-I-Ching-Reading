@@ -1,35 +1,16 @@
 // The Good days finder for one art or all of them together.
 import type { Lang } from '../../i18n/lang'
 import type { Purpose } from '../goodDays'
-import { chineseDay } from './chinese'
-import { flyingStarsDay } from './flyingstars'
-import { japaneseDay } from './japanese'
-import { koreanDay } from './korean'
-import { numerologyDay } from './numerology'
 import type { GdPerson } from './person'
-import { thaiDay } from './thai'
-import { ART_ORDER, GRADE_POINTS, round1, type ArtDay, type ArtId, type DayCtx, type Grade, type Place, type YMD } from './types'
-import { vedicDay } from './vedic'
+import { ART_ORDER, GRADE_POINTS, round1, type ArtDay, type DayCtx, type Grade, type Place, type YMD } from './types'
 import { isoOf } from '../../core/time'
 import { dayNetGrade } from '../../core/tone'
-import { westernDay } from './western'
-import { ziweiDay } from './ziwei'
-
-const SCORERS: Record<ArtId, (ctx: DayCtx) => ArtDay | null> = {
-  bazi: chineseDay,
-  thai: thaiDay,
-  western: westernDay,
-  ninestar: japaneseDay,
-  saju: koreanDay,
-  numerology: numerologyDay,
-  flyingstars: flyingStarsDay,
-  ziwei: ziweiDay,
-  vedic: vedicDay,
-}
+import { ARTS } from '../../arts/registry'
+import type { ArtId } from '../../arts/types'
 
 export function artDay(art: ArtId, ctx: DayCtx): ArtDay | null {
   try {
-    return SCORERS[art](ctx)
+    return ARTS[art].goodDays(ctx)
   } catch {
     return null // an art outside its date range
   }

@@ -1,13 +1,13 @@
 import type { Reading } from '../../../reading/types'
-import type { SystemId } from '../../../systems/systems'
 import type { ExportCtx, ExportPerson } from '../context'
+import type { ArtId } from '../../../arts/types'
 
 /** Scratch space an art keeps while its day lines are built in chunks (e.g. terms for a glossary). */
 export type ArtState = Record<string, unknown>
 
 /** How one art takes part in the calendar export. Every function calls the art's own calculation code. */
 export interface ArtExport {
-  id: SystemId
+  id: ArtId
   /** Section title, English then native, e.g. "Bazi 八字". */
   title: string
   /** One line: the school and the main rules this app follows for the art. */

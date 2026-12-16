@@ -14,17 +14,18 @@ const ARTS = [
   { id: 'xiaoliuren', name: { en: 'Finger counting 小六壬', th: 'นับนิ้ว 小六壬' }, page: XiaoLiuRenPage },
   { id: 'daliuren', name: { en: 'Great Six Ren 大六壬', th: 'ต้าลิ่วเหริน 大六壬' }, page: DaLiuRenPage },
 ] as const
-type ArtKey = (typeof ARTS)[number]['id']
+/** The fortune arts (oracles), apart from the chart arts' ArtId. */
+type OracleId = (typeof ARTS)[number]['id']
 
-function saved(): ArtKey {
+function saved(): OracleId {
   const v = read(KEYS.fortuneArt)
   return ARTS.find((a) => a.id === v)?.id ?? 'plum'
 }
 
 export default function FortunePage() {
   const [lang] = useLang()
-  const [art, setArt] = useState<ArtKey>(saved)
-  const choose = (a: ArtKey) => {
+  const [art, setArt] = useState<OracleId>(saved)
+  const choose = (a: OracleId) => {
     setArt(a)
     write(KEYS.fortuneArt, a) // storage blocked: the choice holds for this visit
   }

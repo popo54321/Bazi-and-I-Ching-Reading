@@ -4,11 +4,12 @@ import type { Purpose } from '../goodDays'
 import type { Almanac } from '../almanac'
 import type { GdPerson } from './person'
 import { WAKING, pad2, type Place, type YMD } from '../../core/time'
+import { ART_BASE, ORDER } from '../../arts/base'
+import type { ArtId } from '../../arts/types'
 import type { Grade, SlotRating } from '../../core/tone'
 
 export type { Place, YMD } from '../../core/time'
 
-export type ArtId = 'bazi' | 'thai' | 'western' | 'ninestar' | 'saju' | 'numerology' | 'flyingstars' | 'ziwei' | 'vedic'
 export type { Grade, SlotRating } from '../../core/tone'
 
 /** One stretch of the day in an art's own hour system, rated for the purpose. */
@@ -62,35 +63,18 @@ export interface DayCtx {
   plain?: boolean
 }
 
-export const ART_NAMES: Record<ArtId, { name: string; native: string; method: string }> = {
-  bazi: { name: 'Chinese', native: '擇日', method: 'Chinese almanac and your Bazi chart' },
-  thai: { name: 'Thai', native: 'ฤกษ์', method: 'Thai day rules and your ทักษา' },
-  western: { name: 'Western', native: '☉ ☽', method: 'electional astrology' },
-  ninestar: { name: 'Japanese', native: '六曜 九星', method: 'Japanese almanac days and Nine Star Ki' },
-  saju: { name: 'Korean', native: '택일', method: 'Korean almanac and your Saju' },
-  numerology: { name: 'Numerology', native: '1–9', method: 'Personal and Universal Day numbers' },
-  flyingstars: { name: 'Feng shui', native: '玄空飛星', method: 'daily Flying Star, officer and afflicted directions' },
-  ziwei: { name: 'Zi Wei', native: '紫微', method: 'day palace and day-stem 四化 in your chart' },
-  vedic: { name: 'Hindu', native: 'मुहूर्त', method: 'muhurta from the panchang' },
-}
+/** Each art's Good days name, native name and method, from the registry. */
+export const ART_NAMES = Object.fromEntries(
+  ORDER.info.map((id) => [id, { name: ART_BASE[id].names.short.en, native: ART_BASE[id].names.native, method: ART_BASE[id].names.method }]),
+) as Record<ArtId, { name: string; native: string; method: string }>
 
 /** The art names above in Thai, for the views (Export keeps the English). */
-export const ART_NAMES_TH: Record<ArtId, string> = {
-  bazi: 'จีน',
-  thai: 'ไทย',
-  western: 'ตะวันตก',
-  ninestar: 'ญี่ปุ่น',
-  saju: 'เกาหลี',
-  numerology: 'เลขศาสตร์',
-  flyingstars: 'ฮวงจุ้ย',
-  ziwei: 'จื่อเวย',
-  vedic: 'ฮินดู',
-}
+export const ART_NAMES_TH = Object.fromEntries(ORDER.info.map((id) => [id, ART_BASE[id].names.short.th])) as Record<ArtId, string>
 
 /** An art's short name in the language shown. */
 export const artNameIn = (a: ArtId, lang: Lang = getLang()): string => (lang === 'th' ? ART_NAMES_TH[a] : ART_NAMES[a].name)
 
-export const ART_ORDER: ArtId[] = ['bazi', 'thai', 'western', 'ninestar', 'saju', 'numerology', 'flyingstars', 'ziwei', 'vedic']
+export const ART_ORDER: ArtId[] = [...ORDER.info]
 
 export const GRADE_POINTS: Record<Grade, number> = { Excellent: 3, Good: 2, Fair: 1, Avoid: -2 }
 
