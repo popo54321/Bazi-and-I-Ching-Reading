@@ -6,7 +6,8 @@ import { S, type DayPlanet } from '../../systems/thai/thai'
 import { dayPlanetOf, taksaFeel, yamAttakan, THAI_CLOCK_SHIFT } from '../../systems/thai/thaiDays'
 import { Tally, hm, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from './types'
 import { forPurpose, ruleId } from '../purposes'
-import { gdWords, type GoodDaysWords } from './words'
+import { gdWords } from './wordSet'
+import type { GoodDaysWords } from './words'
 import { WAKING } from '../../core/time'
 
 type Place = S.TaksaPlace
@@ -67,7 +68,7 @@ export function thaiDay(ctx: DayCtx): ArtDay {
   const d = ctx.date
   const fit = forPurpose(FIT, ctx.purpose)
   const auspicious = fit.auspicious !== false
-  const words = gdWords(ctx.lang)
+  const words = gdWords(ctx.lang, ctx.plain)
   const w = words.thai
   const t = new Tally()
   const rules = S.thaiDayRules(d)

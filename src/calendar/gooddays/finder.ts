@@ -46,6 +46,8 @@ export interface FinderOptions {
   daytimeOnly?: boolean
   /** The language of the reasons, notes and labels (default English). Calendar files and Export keep English. */
   lang?: Lang
+  /** Plain words for the Good days screen (term.ts); calendar files and Export leave it off. */
+  plain?: boolean
 }
 
 export interface DayResult {
@@ -86,7 +88,7 @@ export function findDays(arts: ArtId[], opts: FinderOptions): DayResult[] {
     const weekday = t.getUTCDay()
     const weekend = weekday === 0 || weekday === 6
     if ((opts.weekdaysOnly && weekend) || (opts.weekendsOnly && !weekend)) continue
-    const ctx: DayCtx = { date, iso: isoOf(date), weekday, purpose: opts.purpose, person: opts.person, place: opts.place, daytimeOnly: opts.daytimeOnly ?? true, lang: opts.lang }
+    const ctx: DayCtx = { date, iso: isoOf(date), weekday, purpose: opts.purpose, person: opts.person, place: opts.place, daytimeOnly: opts.daytimeOnly ?? true, lang: opts.lang, plain: opts.plain }
     const results = list.map((a) => artDay(a, ctx)).filter((x): x is ArtDay => !!x)
     if (!results.length) continue
     out.push({ date, iso: ctx.iso, weekday, arts: results, ...combine(results) })

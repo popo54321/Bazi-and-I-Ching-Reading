@@ -31,11 +31,11 @@ export function dayText(d: DayResult, slots?: 'en' | 'th', full = true): string 
 }
 
 const runs = new Map<string, DayResult[]>()
-/** findDays for Po in Bangkok, 31 days from 1 January 2027 (kept, so the same run is not done twice). */
-export function run(arts: ArtId[], purposeId: string, daytimeOnly: boolean, lang: 'en' | 'th'): DayResult[] {
-  const key = `${arts.join(',')}|${purposeId}|${daytimeOnly}|${lang}`
+/** findDays (plain: the Good days screen's words) for Po in Bangkok, 31 days from 1 January 2027 (kept, so the same run is not done twice). */
+export function run(arts: ArtId[], purposeId: string, daytimeOnly: boolean, lang: 'en' | 'th', plain = false): DayResult[] {
+  const key = `${arts.join(',')}|${purposeId}|${daytimeOnly}|${lang}|${plain}`
   let r = runs.get(key)
-  if (!r) runs.set(key, (r = inLang(lang, () => findDays(arts, { purpose: purposeById(purposeId)!, from: FROM, days: DAYS, person: gdOf(PEOPLE[0]), place: BANGKOK, daytimeOnly, lang }))))
+  if (!r) runs.set(key, (r = inLang(lang, () => findDays(arts, { purpose: purposeById(purposeId)!, from: FROM, days: DAYS, person: gdOf(PEOPLE[0]), place: BANGKOK, daytimeOnly, lang, plain }))))
   return r
 }
 

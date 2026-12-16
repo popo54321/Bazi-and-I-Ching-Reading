@@ -10,7 +10,8 @@ import type { Role } from '../purposes'
 import { SIX_CLASH, pairKey, BRANCHES, BRANCH_INFO, STEM_INFO, type Branch, type Stem } from '../../core/ganzhi'
 import { assessPillar } from '../../shared/flow'
 import type { ArtDay, DayCtx, SlotRating, TimeSlot } from './types'
-import { gdWords, type ChineseDayFacts, type GoodDaysWords } from './words'
+import { gdWords } from './wordSet'
+import type { ChineseDayFacts, GoodDaysWords } from './words'
 export { HOUR_GOD_EN } from './words'
 
 /** One piece of a double hour inside the civil day. */
@@ -141,7 +142,7 @@ function dayFacts(a: Almanac, stem: Stem, branch: Branch, purpose: Purpose, char
 }
 
 export function chineseDay(ctx: DayCtx): ArtDay {
-  const words = gdWords(ctx.lang)
+  const words = gdWords(ctx.lang, ctx.plain)
   const w = words.chinese
   const { year, month, day } = ctx.date
   const l = Solar.fromYmd(year, month, day).getLunar()
@@ -169,7 +170,8 @@ export function chineseDay(ctx: DayCtx): ArtDay {
     art: 'bazi',
     score: r.score,
     grade,
-    reasons: [w.dayPillar(`${r.stem}${r.branch}`), ...(own ? own.reasons : r.reasons)],
+    // The plain screen words leave the day pillar out (it shows under the almanac details instead).
+    reasons: [w.dayPillar(`${r.stem}${r.branch}`), ...(own ? own.reasons : r.reasons)].filter(Boolean),
     warnings: own ? own.warnings : r.warnings,
     best,
     slots: chineseSlots(a, l, ctx, chart, words),

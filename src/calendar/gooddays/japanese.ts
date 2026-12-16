@@ -5,7 +5,8 @@ import { ROKUYO_USE } from './hourUse'
 import { STARS, dayDirections, dayInfo, monthPeriod, relation, solarYearMonth, yearPeriod, type Palace, type Rokuyo } from '../../systems/ninestar/ninestar'
 import type { Lang } from '../../i18n/lang'
 import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from './types'
-import { gdWords, type JapanMark, type KokuPart } from './words'
+import { gdWords } from './wordSet'
+import type { JapanMark, KokuPart } from './words'
 import { ruleId } from '../purposes'
 
 const STARTS = new Set(['any', 'wedding', 'engagement', 'business', 'contract', 'money', 'move', 'property', 'renovation', 'travel', 'job', 'launch', 'study', 'planting', 'pets'])
@@ -47,8 +48,8 @@ const ROKUYO_HOURS: Record<Rokuyo, [number, number, SlotRating][]> = {
 }
 
 /** The day's 刻, split where the 六曜's good and bad times change, each rated for the purpose. */
-export function rokuyoSlots(r: Rokuyo, pid: string, lang?: Lang): TimeSlot[] {
-  const w = gdWords(lang).japanese
+export function rokuyoSlots(r: Rokuyo, pid: string, lang?: Lang, plain = false): TimeSlot[] {
+  const w = gdWords(lang, plain).japanese
   // Each stretch carries a key for its reason (its place in the list, or a fixed key) so stretches merge alike in every language.
   const parts = ROKUYO_HOURS[r].map(([a, b, rating], i): [number, number, SlotRating, string, string] => {
     if (r === '友引' && pid === 'funeral') return [a, b, 'poor', 'funeral', w.tomobikiFuneralHour]
@@ -80,7 +81,7 @@ export function rokuyoSlots(r: Rokuyo, pid: string, lang?: Lang): TimeSlot[] {
 
 export function japaneseDay(ctx: DayCtx): ArtDay {
   const pid = ruleId(ctx.purpose)
-  const w = gdWords(ctx.lang).japanese
+  const w = gdWords(ctx.lang, ctx.plain).japanese
   const t = new Tally()
   const info = dayInfo(ctx.date)
   const r = info.rokuyo
@@ -157,7 +158,7 @@ export function japaneseDay(ctx: DayCtx): ArtDay {
   const best = w.rokuyoTime[r] ? w.best(r, heads) : undefined
   return t.done('ninestar', [5, 3, -1.5], {
     best,
-    slots: rokuyoSlots(r, pid, ctx.lang),
+    slots: rokuyoSlots(r, pid, ctx.lang, ctx.plain),
     slotsNote: w.slotsNote(r),
   })
 }

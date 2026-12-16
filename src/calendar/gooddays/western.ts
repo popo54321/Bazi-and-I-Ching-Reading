@@ -9,7 +9,8 @@ import { sunDay } from './sun'
 import { zoneOffsetMinutes } from '../../chart/engine/time'
 import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from './types'
 import { forPurpose, ruleId } from '../purposes'
-import { gdWords, type GoodDaysWords } from './words'
+import { gdWords } from './wordSet'
+import type { GoodDaysWords } from './words'
 import { WAKING } from '../../core/time'
 
 /** Purposes that involve cutting, which the old Full Moon rule keeps away from. */
@@ -181,7 +182,7 @@ export function isRetrograde(body: Body, ms: number): boolean {
 export function westernDay(ctx: DayCtx): ArtDay {
   const rule = forPurpose(R, ctx.purpose)
   const pid = ruleId(ctx.purpose)
-  const w = gdWords(ctx.lang).western
+  const w = gdWords(ctx.lang, ctx.plain).western
   const t = new Tally()
   const tz = ctx.place.timeZone
   const sun = sunDay(ctx.date, ctx.place)

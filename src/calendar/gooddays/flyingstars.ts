@@ -12,7 +12,8 @@ import type { Branch } from '../../core/ganzhi'
 import { doubleHours } from './chinese'
 import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot, type YMD } from './types'
 import { ruleId } from '../purposes'
-import { gdWords, type FsAffliction, type FsStarWhy, type GoodDaysWords } from './words'
+import { gdWords } from './wordSet'
+import type { FsAffliction, FsStarWhy, GoodDaysWords } from './words'
 import { dateAtOffset } from '../../core/time'
 
 const ACT: Record<string, Activity | undefined> = {
@@ -24,7 +25,7 @@ const HOUSE = new Set(['move', 'renovation', 'property', 'bed'])
 
 export function flyingStarsDay(ctx: DayCtx): ArtDay {
   const pid = ruleId(ctx.purpose)
-  const words = gdWords(ctx.lang)
+  const words = gdWords(ctx.lang, ctx.plain)
   const w = words.flyingstars
   const t = new Tally()
   const d = fsDay(ctx.date, ctx.lang ?? 'en')

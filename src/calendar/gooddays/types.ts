@@ -59,6 +59,8 @@ export interface DayCtx {
   daytimeOnly: boolean
   /** The language the reasons, notes and labels are written in (default English). */
   lang?: Lang
+  /** Plain words for the Good days screen, with the art's terms kept apart (term.ts). Off for calendar files, Export and Today. */
+  plain?: boolean
 }
 
 export const ART_NAMES: Record<ArtId, { name: string; native: string; method: string }> = {

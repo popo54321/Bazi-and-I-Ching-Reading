@@ -23,48 +23,48 @@ import { KARANA_NAME_TH, LUNAR_MONTH_TH, TARA_TH, VARA_TH, WEEKDAY_TH, YOGA_NAME
 import { karanaName } from '../../systems/vedic/vedic'
 import type { GoodDaysWords } from './words'
 
-const list = thaiList
-const semi = (xs: string[]) => xs.join(' · ')
+export const list = thaiList
+export const semi = (xs: string[]) => xs.join(' · ')
 
 // The almanac's own Thai activity words, so Good days and the almanac card say the same thing.
 export { ACTIVITY_TH } from '../almanac'
-const act = thActivity
-const acts = (terms: string[]) => list(terms.map(act))
+export const act = thActivity
+export const acts = (terms: string[]) => list(terms.map(act))
 
 /** The twelve hour gods, under every spelling the Chinese and Korean almanacs use. */
-const GOD_TH: Record<string, string> = {
+export const GOD_TH: Record<string, string> = {
   青龍: 'มังกรเขียว', 青龙: 'มังกรเขียว', 靑龍: 'มังกรเขียว', 明堂: 'หอสว่าง', 金匱: 'หีบทอง', 金匮: 'หีบทอง', 天德: 'คุณธรรมสวรรค์', 玉堂: 'หอหยก',
   司命: 'ผู้คุมชะตา', 天刑: 'โทษสวรรค์', 朱雀: 'หงส์แดง', 白虎: 'เสือขาว', 天牢: 'คุกสวรรค์', 玄武: 'เต่าดำ', 勾陳: 'ตะขอเกี่ยว', 勾陈: 'ตะขอเกี่ยว',
 }
-const god = (g: string) => (GOD_TH[g] ? `${g} (${GOD_TH[g]})` : g)
+export const god = (g: string) => (GOD_TH[g] ? `${g} (${GOD_TH[g]})` : g)
 /** The twelve animals by branch, as Thai names them. */
-const ANIMAL: Record<Branch, string> = { 子: 'ชวด', 丑: 'ฉลู', 寅: 'ขาล', 卯: 'เถาะ', 辰: 'มะโรง', 巳: 'มะเส็ง', 午: 'มะเมีย', 未: 'มะแม', 申: 'วอก', 酉: 'ระกา', 戌: 'จอ', 亥: 'กุน' }
-const ANIMAL_LIST = Object.values(ANIMAL)
-const EL: Record<Element, string> = { Wood: 'ไม้', Fire: 'ไฟ', Earth: 'ดิน', Metal: 'ทอง', Water: 'น้ำ' }
-const PILLAR: Record<PillarName, string> = { year: 'ปี', month: 'เดือน', day: 'วัน', hour: 'ยาม' }
-const ROLE: Record<Role, string> = { Wealth: 'ธาตุทรัพย์', Output: 'ธาตุแสดงออก', Influence: 'ธาตุอำนาจ', Resource: 'ธาตุอุปถัมภ์', Companion: 'ธาตุเพื่อน' }
+export const ANIMAL: Record<Branch, string> = { 子: 'ชวด', 丑: 'ฉลู', 寅: 'ขาล', 卯: 'เถาะ', 辰: 'มะโรง', 巳: 'มะเส็ง', 午: 'มะเมีย', 未: 'มะแม', 申: 'วอก', 酉: 'ระกา', 戌: 'จอ', 亥: 'กุน' }
+export const ANIMAL_LIST = Object.values(ANIMAL)
+export const EL: Record<Element, string> = { Wood: 'ไม้', Fire: 'ไฟ', Earth: 'ดิน', Metal: 'ทอง', Water: 'น้ำ' }
+export const PILLAR: Record<PillarName, string> = { year: 'ปี', month: 'เดือน', day: 'วัน', hour: 'ยาม' }
+export const ROLE: Record<Role, string> = { Wealth: 'ธาตุทรัพย์', Output: 'ธาตุแสดงออก', Influence: 'ธาตุอำนาจ', Resource: 'ธาตุอุปถัมภ์', Companion: 'ธาตุเพื่อน' }
 /** The twelve day officers (建除), keyed as lunar-typescript writes them. */
-const OFFICER: Record<string, string> = { 建: 'ตั้ง', 除: 'ขจัด', 满: 'เต็ม', 平: 'ราบ', 定: 'มั่น', 执: 'ยึด', 破: 'แตก', 危: 'ภัย', 成: 'สำเร็จ', 收: 'เก็บ', 开: 'เปิด', 闭: 'ปิด' }
-const officer = (zh: string) => (OFFICER[zh] ? `${zh} (${OFFICER[zh]})` : zh)
+export const OFFICER: Record<string, string> = { 建: 'ตั้ง', 除: 'ขจัด', 满: 'เต็ม', 平: 'ราบ', 定: 'มั่น', 执: 'ยึด', 破: 'แตก', 危: 'ภัย', 成: 'สำเร็จ', 收: 'เก็บ', 开: 'เปิด', 闭: 'ปิด' }
+export const officer = (zh: string) => (OFFICER[zh] ? `${zh} (${OFFICER[zh]})` : zh)
 
 /** "ยาม 甲子 (ชวด)", with the 子 hour's two halves named. */
-const hourName = (gz: string, branch: Branch, part: -1 | 0 | 1, late: string) =>
+export const hourName = (gz: string, branch: Branch, part: -1 | 0 | 1, late: string) =>
   `ยาม ${gz} (${ANIMAL[branch]})${part === 1 ? ` ${late}` : branch === '子' ? ' ยาม 子 ช่วงต้น' : ''}`
 
-const DAY = ['วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์']
+export const DAY = ['วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์']
 
-const SIGN: Record<Sign, string> = {
+export const SIGN: Record<Sign, string> = {
   Aries: 'ราศีเมษ', Taurus: 'ราศีพฤษภ', Gemini: 'ราศีเมถุน', Cancer: 'ราศีกรกฎ', Leo: 'ราศีสิงห์', Virgo: 'ราศีกันย์',
   Libra: 'ราศีตุลย์', Scorpio: 'ราศีพิจิก', Sagittarius: 'ราศีธนู', Capricorn: 'ราศีมังกร', Aquarius: 'ราศีกุมภ์', Pisces: 'ราศีมีน',
 }
-const MOD = { cardinal: 'จรราศี', fixed: 'สถิรราศี', mutable: 'ทวิภาวะราศี' }
-const PLANET: Record<Body, string> = {
+export const MOD = { cardinal: 'จรราศี', fixed: 'สถิรราศี', mutable: 'ทวิภาวะราศี' }
+export const PLANET: Record<Body, string> = {
   Sun: 'อาทิตย์', Moon: 'จันทร์', Mercury: 'พุธ', Venus: 'ศุกร์', Mars: 'อังคาร', Jupiter: 'พฤหัส', Saturn: 'เสาร์',
   Uranus: 'ยูเรนัส', Neptune: 'เนปจูน', Pluto: 'พลูโต',
 } as Record<Body, string>
-const ASPECT: Record<number, string> = { 0: 'กุม', 60: 'โยค', 90: 'จตุโกณ', 120: 'ตรีโกณ', 180: 'เล็ง' }
-const TARGET = { Sun: 'ดาวอาทิตย์', Moon: 'ดาวจันทร์', Ascendant: 'ลัคนา' }
-const GLOSS: Record<string, string> = {
+export const ASPECT: Record<number, string> = { 0: 'กุม', 60: 'โยค', 90: 'จตุโกณ', 120: 'ตรีโกณ', 180: 'เล็ง' }
+export const TARGET = { Sun: 'ดาวอาทิตย์', Moon: 'ดาวจันทร์', Ascendant: 'ลัคนา' }
+export const GLOSS: Record<string, string> = {
   Sun: 'ยศศักดิ์ ฐานะ และการติดต่อผู้ใหญ่',
   Moon: 'การเดินทาง มหาชน และเรื่องบ้าน',
   Mercury: 'การเขียน เซ็นเอกสาร ค้าขาย และส่งข่าว',
@@ -76,11 +76,11 @@ const GLOSS: Record<string, string> = {
 const ECLIPSE_KIND: Record<string, string> = { total: 'เต็มดวง', partial: 'บางส่วน', annular: 'วงแหวน', penumbral: 'เงามัว', hybrid: 'ผสม' }
 const MONTH_SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']
 
-const ROKUYO: Record<Rokuyo, string> = { 大安: 'สงบสุขใหญ่', 赤口: 'ปากแดง', 先勝: 'ชนะก่อน', 友引: 'ดึงเพื่อน', 先負: 'แพ้ก่อน', 仏滅: 'วันพระพุทธเจ้าดับ' }
-const rk = (r: Rokuyo) => `${r} (${ROKUYO[r]})`
-const dir = (p: Palace) => `ทิศ${NS.palace[p]}`
-const dirs = (ps: Palace[]) => list(ps.map(dir))
-const ROKUYO_TIME: Record<Rokuyo, string | undefined> = {
+export const ROKUYO: Record<Rokuyo, string> = { 大安: 'สงบสุขใหญ่', 赤口: 'ปากแดง', 先勝: 'ชนะก่อน', 友引: 'ดึงเพื่อน', 先負: 'แพ้ก่อน', 仏滅: 'วันพระพุทธเจ้าดับ' }
+export const rk = (r: Rokuyo) => `${r} (${ROKUYO[r]})`
+export const dir = (p: Palace) => `ทิศ${NS.palace[p]}`
+export const dirs = (ps: Palace[]) => list(ps.map(dir))
+export const ROKUYO_TIME: Record<Rokuyo, string | undefined> = {
   大安: 'ได้ทั้งวัน (大安 ดีตลอดวัน)',
   先勝: 'ช่วงเช้าก่อนเที่ยง (先勝 "ใครเร็วคนนั้นชนะ")',
   友引: 'ช่วงเช้าหรือเย็น เลี่ยง 11:00–13:00 (友引)',
@@ -89,13 +89,13 @@ const ROKUYO_TIME: Record<Rokuyo, string | undefined> = {
   仏滅: undefined,
 }
 
-const SON_DIR: Record<string, string> = { east: 'ตะวันออก', south: 'ใต้', west: 'ตะวันตก', north: 'เหนือ', none: 'กลาง' }
-const SI_KO = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해']
-const ko = (o: { ko: string; hanja: string }) => `12직 ${o.ko} ${o.hanja} (${OFFICER_TH[o.ko]?.name ?? o.hanja})`
-const holiday = (h: { ko: string }) => (HOLIDAY_TH[h.ko] ? `${h.ko} ${HOLIDAY_TH[h.ko]}` : h.ko)
+export const SON_DIR: Record<string, string> = { east: 'ตะวันออก', south: 'ใต้', west: 'ตะวันตก', north: 'เหนือ', none: 'กลาง' }
+export const SI_KO = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해']
+export const ko = (o: { ko: string; hanja: string }) => `12직 ${o.ko} ${o.hanja} (${OFFICER_TH[o.ko]?.name ?? o.hanja})`
+export const holiday = (h: { ko: string }) => (HOLIDAY_TH[h.ko] ? `${h.ko} ${HOLIDAY_TH[h.ko]}` : h.ko)
 
-const FS_NAME: Record<Star, string> = { 1: 'หนึ่งขาว', 2: 'สองดำ', 3: 'สามเขียวหยก', 4: 'สี่เขียว', 5: 'ห้าเหลือง', 6: 'หกขาว', 7: 'เจ็ดแดง', 8: 'แปดขาว', 9: 'เก้าม่วง' }
-const ja2 = (s: Star) => STARS[s].ja.slice(0, 2)
+export const FS_NAME: Record<Star, string> = { 1: 'หนึ่งขาว', 2: 'สองดำ', 3: 'สามเขียวหยก', 4: 'สี่เขียว', 5: 'ห้าเหลือง', 6: 'หกขาว', 7: 'เจ็ดแดง', 8: 'แปดขาว', 9: 'เก้าม่วง' }
+export const ja2 = (s: Star) => STARS[s].ja.slice(0, 2)
 const FS_WHY = {
   ruling: 'ดาวครองยุค 9',
   white: 'ดาวขาว',
@@ -107,16 +107,16 @@ const FS_WHY = {
   five: 'ห้าเหลือง',
 }
 
-const tam = (n: PalaceName) => `ตำหนัก${PALACE_TH[n].en}`
-const HUA: Record<Hua, string> = { 祿: 'ลาภ', 權: 'อำนาจ', 科: 'ชื่อเสียง', 忌: 'อุปสรรค' }
+export const tam = (n: PalaceName) => `ตำหนัก${PALACE_TH[n].en}`
+export const HUA: Record<Hua, string> = { 祿: 'ลาภ', 權: 'อำนาจ', 科: 'ชื่อเสียง', 忌: 'อุปสรรค' }
 
 /** The 27 nakshatras as Thai astrology writes them. */
-const NAK = [
+export const NAK = [
   'อัศวินี', 'ภรณี', 'กฤตติกา', 'โรหิณี', 'มฤคศิรา', 'อารทรา', 'ปุนัพสุ', 'ปุษยะ', 'อาศเลษา', 'มาฆะ', 'ปุรพผลคุนี', 'อุตรผลคุนี', 'หัสตะ', 'จิตรา',
   'สวาตี', 'วิสาขา', 'อนุราธา', 'เชษฐา', 'มูละ', 'ปุรพาษาฒ', 'อุตราษาฒ', 'ศรวณะ', 'ธนิษฐา', 'ศตภิษัช', 'ปุรพภัทรบท', 'อุตรภัทรบท', 'เรวดี',
 ]
-const CHOG: Record<string, string> = { Udveg: 'อุทเวค', Chal: 'จร', Labh: 'ลาภ', Amrit: 'อมฤต', Kaal: 'กาล', Shubh: 'ศุภ', Rog: 'โรค' }
-const CHOG_GLOSS: Record<string, string> = { Udveg: 'ความกังวล', Chal: 'เคลื่อนไหว', Labh: 'ผลได้', Amrit: 'น้ำอมฤต', Kaal: 'สูญเสีย', Shubh: 'มงคล', Rog: 'เจ็บป่วย' }
+export const CHOG: Record<string, string> = { Udveg: 'อุทเวค', Chal: 'จร', Labh: 'ลาภ', Amrit: 'อมฤต', Kaal: 'กาล', Shubh: 'ศุภ', Rog: 'โรค' }
+export const CHOG_GLOSS: Record<string, string> = { Udveg: 'ความกังวล', Chal: 'เคลื่อนไหว', Labh: 'ผลได้', Amrit: 'น้ำอมฤต', Kaal: 'สูญเสีย', Shubh: 'มงคล', Rog: 'เจ็บป่วย' }
 
 export const TH: GoodDaysWords = {
   comma: list,
