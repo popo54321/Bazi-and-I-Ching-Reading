@@ -1,5 +1,6 @@
 // The "Download for Android" link: the APK that .github/workflows/android.yml builds
 // and puts on a GitHub release (HANDOVER.md, "Android app").
+import type { Channel } from '../core/channel/channel.ts'
 
 /** The Android app's package id. Never change it: phones treat a new id as a different app. */
 export const ANDROID_PACKAGE = 'io.github.popo54321.destinyatlas'
@@ -19,9 +20,11 @@ export const androidApkUrl = (released = REAL_APK_RELEASED): string => (released
 /**
  * Show the download only in a browser on an Android phone or tablet, and not inside the
  * installed app (opened from the home screen, or the Android app, which tells the page
- * it came from "android-app://" plus its package id).
+ * it came from "android-app://" plus its package id). Never in the test version: the
+ * Android app opens the live site (HANDOVER "Test version (next)").
  */
-export function showAndroidDownload(opts: { userAgent: string; standalone: boolean; referrer: string }): boolean {
+export function showAndroidDownload(opts: { userAgent: string; standalone: boolean; referrer: string; channel?: Channel }): boolean {
+  if (opts.channel === 'next') return false
   if (!/Android/i.test(opts.userAgent)) return false
   if (opts.standalone) return false
   return !opts.referrer.startsWith(`android-app://${ANDROID_PACKAGE}`)

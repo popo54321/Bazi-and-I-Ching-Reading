@@ -12,7 +12,7 @@ Po has given full authority to decide details and keep going until everything is
 
 ## Where things stand
 
-- Live site: https://popo54321.github.io/Destiny-Atlas/ (deploys on every push to `main`).
+- Live site: https://popo54321.github.io/Destiny-Atlas/ (deploys on every push to `main`). Test version of step 13, Holy Moo: https://popo54321.github.io/Destiny-Atlas/next/, from the branch `next` (HANDOVER "Test version (next)").
 - Repository renamed from `Bazi-and-I-Ching-Reading` to `Destiny-Atlas` by Po on 15 December 2026. The build uses relative paths (`base: './'`), so the new address works with no change. Saved people stay in the browser under keys that start with `bazi.`; never rename those keys.
 - 16 December 2026: every step up to 12 is done (last: #115). Step 7 and 11's Android app is out (`android-v1`), and step 12's rebuild is finished (#94–#113). Only step 13 is open, and it waits for Po to say go.
 - Merged and live (as of #33): nine arts (Bazi, Zi Wei Dou Shu, Flying Stars, Nine Star Ki, Korean Saju, Thai, Vedic, Western astrology, numerology) grouped by culture with "Read together"; a calendar per art; Good days for every art with rated time slots per art, grouped by culture, and a waking-hours switch; Plum Blossom I Ching; Export tab for Claude; a plain-English mode on every reading; a theme per art across the whole page; a lock on each saved person; every page fits a phone screen.
@@ -150,11 +150,13 @@ Po's words: the app should "look the same, work the same", but the inside should
 - [x] Do it in small pull requests, one area at a time, never one huge change (23 pull requests, #67–#112 and PR 21).
 - [x] Leave room for step 13 (Po asked, 16 December 2026, done in #111). Arts sit under a top level of sections, so a new section such as spellcraft can be added later as one more folder plus one registry entry, with nothing else rewritten. The home page, the header tabs, the language words and the looks read their lists from that registry. Build only the structure here, not the new sections.
 
-### 13. A wider app, working name "Magic is Real" (Po asked, 16 December 2026; later, after every step above)
+### 13. A wider app: Holy Moo (Po asked, 16 December 2026; later, after every step above)
 
 Po wants the app to grow past birth charts and day charts into practice and belief. Finish the steps above first: this is not the priority.
 
-- [ ] Give the app a new name. "Magic is Real" is only a working name: Po and Claude choose the real one together once every step above is finished. The storage keys keep their `bazi.` start.
+- [x] Give the app a new name. Po chose **Holy Moo**, with a cow as its mascot (มู as in มูเตลู), on 16 December 2026; we found no app of that name. It replaces the working name "Magic is Real". The storage keys keep their `bazi.` start.
+- [x] A test version to build it in: all of step 13 happens on the branch `next`, shown at https://popo54321.github.io/Destiny-Atlas/next/ with its own saved data, its own offline copy and a "Test version" badge, while `main` stays the live app. When Po says so, `next` replaces `main` (HANDOVER "Test version (next)").
+- [ ] The rename itself and the new look, on `next`: the name, the cow mascot, the page design, the web manifest and every text that says Destiny Atlas.
 - [x] Ask Po which sections come first. Po's order (16 December 2026), which replaces the earlier list of spellcraft, witchcraft and pagan traditions:
   1. **The charts section that exists now** (birth charts, day charts, calendars, good days). Its name is still to choose.
   2. **Potions and remedies**: herbs and plants from East to West and what each is good for, then traditional remedies made from them.

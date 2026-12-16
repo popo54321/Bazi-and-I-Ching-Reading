@@ -1,3 +1,10 @@
+# Checks and deploys the live app from `main`, and with it the test version from the
+# branch `next` (HANDOVER "Test version (next)"):
+#   https://popo54321.github.io/Destiny-Atlas/        main, the app everyone uses
+#   https://popo54321.github.io/Destiny-Atlas/next/   next, Po's test version
+# Both go out in one Pages deploy, always from `main`, because the github-pages
+# environment only takes deploys from main. A push to `next` runs next.yml, which
+# checks it and then starts this workflow on main.
 name: Test and deploy to GitHub Pages
 
 on:
@@ -11,9 +18,12 @@ permissions:
   pages: write
   id-token: write
 
+# Deploys queue instead of cancelling each other, so a push to main and a new test
+# version never knock each other out. GitHub keeps only the newest waiting run, and
+# that run builds the newest main and the newest next, so nothing is lost.
 concurrency:
   group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -31,6 +41,36 @@ jobs:
       # Readable colours: every page in Chromium, no text below 4.5:1 (HANDOVER "Readable colours").
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run contrast
+
+      # The test version. next.yml has already checked it; here it is only built.
+      # If it fails to build, the live app still goes out, without /next/.
+      - name: Look for the test version (branch next)
+        id: next
+        if: github.event_name != 'pull_request'
+        run: |
+          if git ls-remote --exit-code --heads origin next >/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No branch next: deploying the live app only."
+          fi
+      - if: steps.next.outputs.exists == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: next
+          path: next-src
+      - name: Build the test version into dist/next
+        id: nextbuild
+        if: steps.next.outputs.exists == 'true'
+        continue-on-error: true
+        working-directory: next-src
+        run: |
+          npm ci
+          npm run build:next
+          rm -rf ../dist/next
+          cp -r dist ../dist/next
+      - if: steps.nextbuild.outcome == 'failure'
+        run: echo "::warning::The test version (branch next) did not build, so /next/ is left out of this deploy."
+
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:

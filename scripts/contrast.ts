@@ -11,6 +11,7 @@
 //
 //   npm run contrast              check, list what fails
 //   npm run contrast -- --quick   Thai only, plain mode (a faster look)
+//   npm run contrast -- --next    the test version (HANDOVER "Test version (next)")
 //
 // Needs Chromium for Playwright: `npx playwright install chromium` once.
 // Text that is only decoration can opt out with a data-contrast-ignore attribute
@@ -19,6 +20,8 @@ import { chromium, type Page } from 'playwright'
 import { createServer } from 'vite'
 
 const quick = process.argv.includes('--quick')
+/** The test version: Vite's "next" mode. Its storage copies the live keys set below on first load. */
+const next = process.argv.includes('--next')
 
 /** Po and a second person (the golden fixtures' Po and London), so Compatibility has two. */
 const PEOPLE = {
@@ -242,7 +245,7 @@ async function openAll(page: Page) {
 }
 
 async function main() {
-  const server = await createServer({ server: { port: 0, host: '127.0.0.1' }, logLevel: 'error' })
+  const server = await createServer({ ...(next ? { mode: 'next' } : {}), server: { port: 0, host: '127.0.0.1' }, logLevel: 'error' })
   await server.listen()
   const addr = server.httpServer!.address()
   const url = `http://127.0.0.1:${typeof addr === 'object' && addr ? addr.port : 5173}/`

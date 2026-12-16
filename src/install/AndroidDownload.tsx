@@ -1,4 +1,5 @@
 // "Download for Android": the APK link, shown next to the install button on Android browsers.
+import { CHANNEL } from '../core/channel/channel.ts'
 import { useWords } from '../core/text/t.ts'
 import { androidApkUrl, REAL_APK_RELEASED, showAndroidDownload } from './android.ts'
 import { INSTALL_WORDS } from './words.ts'
@@ -10,6 +11,7 @@ function onAndroidBrowser(): boolean {
     userAgent: nav.userAgent,
     standalone: window.matchMedia?.('(display-mode: standalone)').matches || nav.standalone === true,
     referrer: document.referrer,
+    channel: CHANNEL,
   })
 }
 

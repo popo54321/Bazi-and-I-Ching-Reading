@@ -2,6 +2,7 @@
 // Chrome, Edge and Samsung Internet offer an install prompt (the
 // beforeinstallprompt event); Safari on iPhone and iPad does not, so there the
 // app shows the Share, then Add to Home Screen steps instead.
+import { CHANNEL, type Channel } from '../core/channel/channel.ts'
 import { createStore, useStore } from '../core/store/index.ts'
 
 interface InstallPromptEvent extends Event {
@@ -26,11 +27,20 @@ export function setUpInstall(win: Window = window): void {
   })
   if (import.meta.env.PROD && 'serviceWorker' in navigator) {
     win.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {
+      navigator.serviceWorker.register(serviceWorkerUrl(CHANNEL)).catch(() => {
         // No offline copy, but the app still works online.
       })
     })
   }
+}
+
+/**
+ * The offline worker's address. The test version, served at /Destiny-Atlas/next/, registers
+ * its own copy of sw.js there (so its scope is /Destiny-Atlas/next/) and tells it, with
+ * ?channel=next, to keep its own cache. The live app's worker leaves /next/ alone (sw.js).
+ */
+export function serviceWorkerUrl(channel: Channel): string {
+  return channel === 'next' ? './sw.js?channel=next' : './sw.js'
 }
 
 export type InstallState = 'installed' | 'prompt' | 'ios' | 'manual'

@@ -1,12 +1,14 @@
 # Handover: Destiny Atlas
 
-Updated 15 December 2026. This file is the single source of truth for whoever (person or Claude) picks the project up next. Read it before changing anything.
+Updated 16 December 2026. This file is the single source of truth for whoever (person or Claude) picks the project up next. Read it before changing anything.
 
 Owner: Po (GitHub `popo54321`), based in Bangkok (UTC+7). Po prefers plain, direct British English, and wants every page readable by anyone who can read English: explain each term the first time it appears.
 
 Live site: https://popo54321.github.io/Destiny-Atlas/ (GitHub Pages, deployed on every push to `main`). Repository: `popo54321/Destiny-Atlas` (renamed from `Bazi-and-I-Ching-Reading` on 15 December 2026; GitHub redirects the old repository address). Saved data lives in the browser under the same `popo54321.github.io` site, so it carried over; the storage keys still start with `bazi.` and must stay that way.
 
 Name: **Destiny Atlas** (Po's choice, 15 December 2026), tagline "Your chart and your good days, from six traditions". The first tab is the atlas: an old adventure map with a compass, where each culture is a place to tap (`src/pages/home/`). Oracle Isle on the map opens the Fortune telling tab.
+
+New name to come: **Holy Moo**, with a cow as its mascot (Po's choice, 16 December 2026; มู as in มูเตลู). It belongs to the wider app (ROADMAP step 13), which is built on the branch `next` and tried out at https://popo54321.github.io/Destiny-Atlas/next/. The live app stays Destiny Atlas until `next` replaces `main`. See "Test version (next)" at the end of this file.
 
 ## 1. The goal
 
@@ -103,6 +105,8 @@ npm test           # Vitest, all tests (1,040 at the last count)
 npm run lint       # oxlint, must show 0 warnings
 npm run build      # type check and production build
 npm run contrast   # opens every page in Chromium and lists any text too faint to read
+npm run build:next             # the test version (see "Test version (next)")
+npm run contrast -- --next     # the colour check on the test version
 ```
 
 Workflow used so far: one branch per change (`claude/<name>`), a draft pull request with a Before / After / How description, wait for the "build" check, then squash-merge. The "deploy" check runs only on `main`.
@@ -120,7 +124,7 @@ Workflow used so far: one branch per change (`claude/<name>`), a draft pull requ
 
 - **Thai translation ภาษาไทย:** done (see "Languages: English and Thai").
 - **Chinese translation 中文:** Po scrapped it on 15 December 2026.
-- **A wider app, working name "Magic is Real"** (Po asked, 16 December 2026; ROADMAP step 13, after everything else): sections by type (spellcraft, herbs and plants, witchcraft, pagan traditions, local beliefs about magic, fortune telling, and today's charts and readings), each breaking down into its arts. The final name is chosen with Po later. The step 12 rebuild should make a new section one folder plus one registry entry. Also planned there: a feng shui compass (羅盤) that reads the phone's compass for a house reading with the existing Flying Stars.
+- **A wider app, Holy Moo** (first called "Magic is Real"; Po asked, 16 December 2026; ROADMAP step 13, after everything else): sections by type (spellcraft, herbs and plants, witchcraft, pagan traditions, local beliefs about magic, fortune telling, and today's charts and readings), each breaking down into its arts. Po named it Holy Moo on 16 December 2026, and it is built on the branch `next` ("Test version (next)"). The step 12 rebuild should make a new section one folder plus one registry entry. Also planned there: a feng shui compass (羅盤) that reads the phone's compass for a house reading with the existing Flying Stars.
 
 ## 6b. Ideas for more arts (for Po to choose)
 
@@ -469,3 +473,34 @@ Po: "Some text colour hard to read. Make sure this never happened again." The gr
 **The two checks.**
 - `src/systems/readableColours.test.ts` runs in `npm test`. It reads every style sheet and checks the shared text colours on the paper, card and every light tinted cell of the atlas look and each art's theme. It also checks every rule that sets both a text colour and a background, every text colour set on its own, and that no rule puts opacity on text (disabled controls and map lines may have it).
 - `npm run contrast` (`scripts/contrast.ts`) starts Vite, opens the app in Chromium with Po and a second person saved, and visits every tab, every art on Readings and Calendar, both languages, plain and full detail, Readings again at phone width, each fortune art after one cast, and Today and Year ahead with one art switched off. It opens every "Details" toggle, then measures each visible piece of text (SVG labels too) against the colour behind it, blending parent backgrounds, opacity and brightness filters. It lists each failure with its place, colours, ratio and a sample of the text, and exits with an error. It takes about a minute and a half. The first time on a new machine, run `npx playwright install chromium`. CI runs it after the build. Text that is only decoration can opt out with a `data-contrast-ignore` attribute, but that should be rare.
+
+## Test version (next) (added 16 December 2026)
+
+Po wants to turn the app into Holy Moo (ROADMAP step 13) without touching the app everyone uses until it is ready. So there are two versions of the app on the same site:
+
+| | Live app | Test version |
+|---|---|---|
+| Branch | `main` | `next` (kept for good) |
+| Address | https://popo54321.github.io/Destiny-Atlas/ | https://popo54321.github.io/Destiny-Atlas/next/ |
+| Built with | `npm run build` | `npm run build:next` (Vite's `next` mode) |
+| Saved data | the 34 keys in `core/store/keys.ts`, unchanged | the same keys with `next:` in front |
+| Home-screen name | Destiny Atlas | Holy Moo (test) |
+| Header | as now | a red "Test version" (เวอร์ชันทดลอง) badge after the name |
+| Android download button | shown on Android | hidden: the Android app opens the live site |
+
+**How to work on it.** Branch off `next` (`claude/<name>`), open the pull request into `next`, not `main`, and merge it as usual. Each push to `next` runs `.github/workflows/next.yml` ("Test version (next)"): lint, tests, the test build and the colour check on the test version (`npm run contrast -- --next`). If all pass, it starts "Test and deploy to GitHub Pages" (`deploy.yml`) on `main` with `gh workflow run`. That run checks and builds `main` as before, then checks out `next` into `next-src`, builds it with `npm run build:next` and copies it into `dist/next/`, so both go out in one Pages deploy. Deploys always run on `main`, because the `github-pages` environment only takes deploys from `main`, so Po has no setting to change. A push to `main` also rebuilds the test version from the newest `next`. Deploys queue rather than cancel each other. If the test version fails to build there, the live app still goes out, without `/next/`, and the run shows a warning. Merge `main` into `next` now and then, so fixes on the live app reach the test version too.
+
+**Which version a build is.** `src/core/channel/channel.ts` gives `CHANNEL` (`'live'` or `'next'`) and `IS_NEXT`, read from `VITE_CHANNEL`. Only the `next` mode sets it, through `.env.next`; `npm run build`, `npm run dev`, the tests and the plain-Node calendar script are all live. Use `IS_NEXT` only for what tells the two apart (the badge, the storage prefix, the offline worker, the Android button). Holy Moo's new pages and look go straight into the code on `next`, not behind the flag. Run the tests as `npm test`, in the live channel, on both branches: many tests set the live keys straight into storage, so they fail if forced into the next channel with `VITE_CHANNEL=next`. The test version's own behaviour has tests that switch the channel themselves.
+
+**Separate saved data.** Both versions sit on `popo54321.github.io`, so they share the browser's storage. In the test version every key gets `next:` in front (`storageKey` in `core/store/storage.ts`; everything goes through `read`, `write`, `readJson`, `writeJson` and `remove`, and `systems/groups.ts` now does too). The first time the test version reads anything in a browser, `copyLiveDataOnce` copies each of the 34 live keys that holds something to its `next:` copy, so Po's saved people come along, and sets `next:copied.v1` so it never copies again. From then on the two never touch: the test version only ever read the live keys that once, and the live app never reads a `next:` key. The live app works exactly as before, with the same 34 key names. A new key goes in `keys.ts` as usual and gets the prefix in the test version by itself. Tests: `src/core/channel/channel.test.ts`.
+
+**Offline worker.** The same `public/sw.js` runs twice: the live app registers `./sw.js` (scope `/Destiny-Atlas/`) and the test version registers `./sw.js?channel=next` from `/Destiny-Atlas/next/`, so its scope is `/Destiny-Atlas/next/` (`serviceWorkerUrl` in `src/install/install.ts`). The live scope also covers `/next/`, so the live worker leaves every request under `next/` to the network (`belongsToOtherChannel`). Until the test version's own worker is installed, the browser simply fetches it. Caches belong to the whole site, so each worker uses and clears only its own (`destiny-atlas-v1` and `holy-moo-next-v1`). The manifest's `start_url`, `scope` and `id` are `./`, which is `/Destiny-Atlas/next/` for the test version, so it installs as a separate app. `vite.config.ts` renames it to "Holy Moo (test)" in the built manifest and in the iPhone home-screen title, in the `next` mode only. Tests: `src/install/sw.test.ts`. Checked on 16 December 2026 in Chromium against a copy of the site with the test version in `next/`: after the live app, `/next/` showed the test version with its own worker; both opened offline, each its own; the live cache held nothing from `/next/`; and the live app's older worker, already on a phone, updated cleanly the first time `/next/` was opened.
+
+**When Po says the test version should replace the live app:**
+
+1. On `next`, merge `main` in (`git merge origin/main`), so nothing on the live app is lost, and push. Wait for "Test version (next)" to pass and check the test address once more.
+2. Open a pull request from `next` into `main`. Use a merge commit, not a squash, so `next` can carry on from it. Wait for the "build" check, then merge.
+3. There is no flag to turn off: `main` is built with `npm run build`, which is always the live channel. The push to `main` deploys the new app at the main address, with the live keys and no prefix, no badge and the real manifest name. If the new name should show on home screens, change `name` and `short_name` in `public/manifest.webmanifest` and the iPhone title in `index.html` as part of the rename, and keep the manifest `id` as `./` and the Android package id as it is, so installed apps update in place.
+4. Everyone, Po included, then sees their own live data in the new app: the `next:` copies are not moved back. If Po saved people or changes in the test version that he wants to keep, he downloads them there first (Birth details, download) and loads the file in the live app afterwards. The `next:` keys left in his browser do no harm; they are only read by a test version.
+5. After that, either keep `next` going for the next round (it already matches `main`), or delete the branch: the next deploy then leaves `/next/` out. The Android app needs nothing: it opens the live site and gets the new version on its next start. Keep the `next` channel code (`channel.ts`, `.env.next`, the plugin in `vite.config.ts`, `next.yml`) for the next round.
+

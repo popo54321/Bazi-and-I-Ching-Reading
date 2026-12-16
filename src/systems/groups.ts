@@ -6,7 +6,7 @@ import { ART_BASE, ORDER } from '../arts/base.ts'
 import type { ArtId, CultureId } from '../arts/ids.ts'
 import { getLang, type Lang, type Tr } from '../i18n/lang.ts'
 import { GROUPS_TH } from './groups.th.ts'
-import { KEYS, readJson, write, writeJson } from '../core/store/index.ts'
+import { KEYS, read, readJson, write, writeJson, type StorageKey } from '../core/store/index.ts'
 
 export type GroupId = CultureId
 
@@ -155,7 +155,10 @@ export interface GroupChoice {
 const isGroup = (v: string | null | undefined): v is GroupId => GROUPS.some((g) => g.id === v)
 
 /** Reads the saved choice. An old saved art id still works: it opens that art's group at that art. */
-export function loadGroupChoice(store: Pick<Storage, 'getItem'> | undefined = globalThis.localStorage): GroupChoice {
+/** The app's own storage (with the test version's prefix, see core/store/storage.ts); tests pass a stand-in. */
+const APP_STORE = { getItem: (k: StorageKey) => read(k), setItem: (k: StorageKey, v: string) => write(k, v) }
+
+export function loadGroupChoice(store: { getItem(key: StorageKey): string | null } | undefined = APP_STORE): GroupChoice {
   const v = store?.getItem(KEYS.group)
   if (v === 'all') return { group: null, focus: null }
   if (isGroup(v)) return { group: v, focus: null }
@@ -167,7 +170,7 @@ export function loadGroupChoice(store: Pick<Storage, 'getItem'> | undefined = gl
 }
 
 /** Saves a group to open next time the Readings tab opens (used by the atlas map). */
-export function saveGroupChoice(group: GroupId | null, store: Pick<Storage, 'setItem'> | undefined = globalThis.localStorage): void {
+export function saveGroupChoice(group: GroupId | null, store: { setItem(key: StorageKey, value: string): void } | undefined = APP_STORE): void {
   try {
     store?.setItem(KEYS.group, group ?? 'all')
   } catch {
