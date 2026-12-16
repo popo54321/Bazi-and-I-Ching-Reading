@@ -1,16 +1,16 @@
-import { Solar } from 'lunar-typescript';
-import { LIBRARY_UTC_OFFSET, type LocalDateTime, compare, shiftOffset } from './time.ts';
-import type { Branch } from '../ganzhi/index.ts';
+import { Solar } from 'lunar-typescript'
+import { LIBRARY_UTC_OFFSET, type LocalDateTime, compare, shiftOffset } from './time.ts'
+import type { Branch } from '../ganzhi/index.ts'
 
 export interface SolarTermInfo {
   /** Simplified Chinese name, as lunar-typescript spells it. */
-  zh: string;
-  pinyin: string;
-  en: string;
+  zh: string
+  pinyin: string
+  en: string
   /** "Jie" terms start a Bazi month; "Qi" terms sit in the middle of one. */
-  kind: 'jie' | 'qi';
+  kind: 'jie' | 'qi'
   /** For jie terms: the branch of the Bazi month that starts here. */
-  monthBranch?: Branch;
+  monthBranch?: Branch
 }
 
 /** The 24 terms in calendar order, starting with Minor Cold (early January). */
@@ -39,41 +39,41 @@ export const SOLAR_TERMS: SolarTermInfo[] = [
   { zh: '小雪', pinyin: 'Xiaoxue', en: 'Minor Snow', kind: 'qi' },
   { zh: '大雪', pinyin: 'Daxue', en: 'Major Snow', kind: 'jie', monthBranch: '子' },
   { zh: '冬至', pinyin: 'Dongzhi', en: 'Winter Solstice', kind: 'qi' },
-];
+]
 
 // lunar-typescript uses pinyin keys for the terms that belong to the
 // neighbouring year (e.g. DA_XUE, DONG_ZHI); map them back to Chinese.
 const KEY_ALIASES: Record<string, string> = {
   DONG_ZHI: '冬至', XIAO_HAN: '小寒', DA_HAN: '大寒', LI_CHUN: '立春', YU_SHUI: '雨水', JING_ZHE: '惊蛰',
   DA_XUE: '大雪',
-};
+}
 
-const BY_ZH = new Map(SOLAR_TERMS.map((t) => [t.zh, t]));
+const BY_ZH = new Map(SOLAR_TERMS.map((t) => [t.zh, t]))
 
 export interface SolarTermMoment extends SolarTermInfo {
   /** Moment of the term in the requested UTC offset (wall clock). */
-  at: LocalDateTime;
+  at: LocalDateTime
 }
 
 function toLdt(s: Solar): LocalDateTime {
-  return { year: s.getYear(), month: s.getMonth(), day: s.getDay(), hour: s.getHour(), minute: s.getMinute(), second: s.getSecond() };
+  return { year: s.getYear(), month: s.getMonth(), day: s.getDay(), hour: s.getHour(), minute: s.getMinute(), second: s.getSecond() }
 }
 
 /** All term moments the library knows around a Gregorian year, converted to `utcOffset`. */
 function termsAround(year: number, utcOffset: number): SolarTermMoment[] {
-  const seen = new Map<string, SolarTermMoment>();
+  const seen = new Map<string, SolarTermMoment>()
   for (const [m, d] of [[1, 15], [6, 15], [12, 15]] as const) {
-    const table = Solar.fromYmd(year, m, d).getLunar().getJieQiTable();
+    const table = Solar.fromYmd(year, m, d).getLunar().getJieQiTable()
     for (const [key, solar] of Object.entries(table)) {
-      const zh = KEY_ALIASES[key] ?? key;
-      const info = BY_ZH.get(zh);
-      if (!info) continue;
-      const at = shiftOffset(toLdt(solar), LIBRARY_UTC_OFFSET, utcOffset);
-      const id = `${zh}@${at.year}-${at.month}-${at.day}`;
-      if (!seen.has(id)) seen.set(id, { ...info, at });
+      const zh = KEY_ALIASES[key] ?? key
+      const info = BY_ZH.get(zh)
+      if (!info) continue
+      const at = shiftOffset(toLdt(solar), LIBRARY_UTC_OFFSET, utcOffset)
+      const id = `${zh}@${at.year}-${at.month}-${at.day}`
+      if (!seen.has(id)) seen.set(id, { ...info, at })
     }
   }
-  return [...seen.values()].sort((a, b) => compare(a.at, b.at));
+  return [...seen.values()].sort((a, b) => compare(a.at, b.at))
 }
 
 /**
@@ -81,13 +81,13 @@ function termsAround(year: number, utcOffset: number): SolarTermMoment[] {
  * Usually exactly 24; checked by tests across a wide range of years.
  */
 export function getSolarTerms(year: number, utcOffset: number): SolarTermMoment[] {
-  return termsAround(year, utcOffset).filter((t) => t.at.year === year);
+  return termsAround(year, utcOffset).filter((t) => t.at.year === year)
 }
 
 /** Terms from the year before through the year after — handy for edge-of-year lookups. */
 export function getSolarTermsSpan(year: number, utcOffset: number): SolarTermMoment[] {
-  const all = [...termsAround(year - 1, utcOffset), ...termsAround(year, utcOffset), ...termsAround(year + 1, utcOffset)];
-  const seen = new Map<string, SolarTermMoment>();
-  for (const t of all) seen.set(`${t.zh}@${t.at.year}-${t.at.month}-${t.at.day}`, t);
-  return [...seen.values()].sort((a, b) => compare(a.at, b.at));
+  const all = [...termsAround(year - 1, utcOffset), ...termsAround(year, utcOffset), ...termsAround(year + 1, utcOffset)]
+  const seen = new Map<string, SolarTermMoment>()
+  for (const t of all) seen.set(`${t.zh}@${t.at.year}-${t.at.month}-${t.at.day}`, t)
+  return [...seen.values()].sort((a, b) => compare(a.at, b.at))
 }
