@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react'
 import ReadingView from '../reading/ReadingView'
 import CopyText from '../systems/CopyText'
 import HexagramFigure from './HexagramFigure'
-import { readPlumBlossom, type CastInput, type CastMethod, type Moment } from './cast'
+import { readPlumBlossom, type CastInput, type CastMethod, type Moment, type PlumReading } from './cast'
+import { Head, Note } from '../systems/PlainTerm'
 import { DIRECTIONS, SIGN_GROUPS, splitWords } from './signs'
 import { plumReading, plumText } from './reading'
 import { TOPICS, type Topic } from './texts'
@@ -36,6 +37,30 @@ function loadHistory(): Saved[] {
   return Array.isArray(v) ? v : []
 }
 
+/** The three pictures, the reading and the copy button for one cast. Exported for the plain-words test. */
+export function PlumResult({ result, topic, question }: { result: PlumReading; topic: Topic; question: string }) {
+  const [lang] = useLang()
+  const reading = useMemo(() => plumReading(result, topic, question || undefined, lang), [result, topic, question, lang])
+  return (
+    <>
+      <section className="card">
+        <div className="hex-row">
+          <HexagramFigure hex={result.main} title={<Head l={[tr({ en: 'Situation', th: 'สถานการณ์' }), '本卦']} />} moving={result.movingLine} bodyPosition={result.bodyPosition} />
+          <span className="hex-arrow">→</span>
+          <HexagramFigure hex={result.mutual} title={<Head l={[tr({ en: 'Unfolding', th: 'ระหว่างทาง' }), '互卦']} />} />
+          <span className="hex-arrow">→</span>
+          <HexagramFigure hex={result.changed} title={<Head l={[tr({ en: 'Outcome', th: 'ผลลัพธ์' }), '變卦']} />} />
+        </div>
+        <p className="small muted" style={{ textAlign: 'center' }}>
+          {tr({ en: 'The coloured lines are you. The mark beside a line shows the line that is changing.', th: 'เส้นสีคือตัวคุณ เครื่องหมายข้างเส้นบอกว่าเส้นไหนกำลังเปลี่ยน' })}
+        </p>
+      </section>
+      <ReadingView reading={reading} title={tr({ en: 'Reading', th: 'คำทำนาย' })} />
+      <CopyText text={plumText(result, topic, question || undefined)} label={tr({ en: 'Copy reading data', th: 'คัดลอกข้อมูลคำทำนาย' })} />
+    </>
+  )
+}
+
 export default function PlumPage() {
   const [question, setQuestion] = useState('')
   const [topic, setTopic] = useState<Topic>('general')
@@ -53,7 +78,6 @@ export default function PlumPage() {
   const w = pick(PLUM_WORDS, lang)
 
   const result = useMemo(() => (cast ? readPlumBlossom(cast.input, cast.when) : null), [cast])
-  const reading = useMemo(() => (result && cast ? plumReading(result, cast.topic, cast.question || undefined, lang) : null), [result, cast, lang])
 
   const doCast = () => {
     setError('')
@@ -87,11 +111,14 @@ export default function PlumPage() {
   return (
     <div className="plum-page">
       <section className="card">
-        <h2>梅花易數 · {tr({ en: 'Plum Blossom I Ching', th: 'เหมยฮัวอี้ชู่' })}</h2>
+        <h2>
+          {tr({ en: 'Plum Blossom: one question for the I Ching', th: 'ดอกเหมย: ถามอี้จิงหนึ่งข้อ' })}
+          <Note>梅花易數</Note>
+        </h2>
         <p>
           {tr({
-            en: 'Hold one clear question in mind, then cast. Plum Blossom I Ching was set down by the Song dynasty sage Shao Yong (邵雍). Instead of coins or yarrow stalks it uses the moment you ask, or numbers that come to you, to build a hexagram from the I Ching (易經), then reads it through the five elements.',
-            th: 'ตั้งคำถามให้ชัดไว้ในใจหนึ่งข้อ แล้วกดเสี่ยงทาย เหมยฮัวอี้ชู่เป็นวิชาของเซ่าหยง (邵雍) ปราชญ์สมัยราชวงศ์ซ่ง แทนที่จะโยนเหรียญหรือใช้ก้านหญ้า วิชานี้ใช้เวลาที่คุณถาม หรือตัวเลขที่ผุดขึ้นมา สร้างเป็นกว้าจากคัมภีร์อี้จิง (易經) แล้วอ่านผ่านธาตุทั้งห้า',
+            en: 'Hold one clear question in mind, then cast. Instead of coins, this uses the moment you ask, or numbers that come to you, to pick one of the 64 pictures of the I Ching (易經), the old Chinese book of changes, and reads it through the five elements. The Song dynasty sage Shao Yong (邵雍) set it down.',
+            th: 'ตั้งคำถามให้ชัดไว้ในใจหนึ่งข้อ แล้วกดเสี่ยงทาย วิชานี้ไม่ใช้เหรียญ แต่ใช้เวลาที่คุณถาม หรือตัวเลขที่ผุดขึ้นมา เลือกหนึ่งใน 64 ภาพของคัมภีร์อี้จิง (易經) ตำราจีนโบราณว่าด้วยความเปลี่ยนแปลง แล้วอ่านผ่านธาตุทั้งห้า เซ่าหยง (邵雍) ปราชญ์สมัยราชวงศ์ซ่งเป็นผู้วางวิชานี้ไว้',
           })}
         </p>
         <p className="small muted">
@@ -202,50 +229,36 @@ export default function PlumPage() {
             </div>
           )}
           <p className="small muted">
-            {method === 'time' && tr({ en: 'The traditional way: the year animal, lunar month, lunar day and two-hour period of the moment you ask make the hexagram.', th: 'วิธีดั้งเดิม: นักษัตรของปี เดือนจันทรคติ วันจันทรคติ และยาม (ช่วงสองชั่วโมง) ของเวลาที่คุณถาม รวมกันเป็นกว้า' })}
-            {method === 'numbers' && tr({ en: 'Think of two numbers, or use ones you notice (a house number, a count of things you see). The first makes the upper trigram, the second the lower, and the hour is added for the moving line.', th: 'นึกตัวเลขสองตัว หรือใช้ตัวเลขที่เห็นรอบตัว (บ้านเลขที่ หรือจำนวนของที่เห็น) ตัวแรกเป็นลักษณ์บน ตัวที่สองเป็นลักษณ์ล่าง แล้วบวกยามเข้าไปเพื่อหาเส้นเคลื่อน' })}
-            {method === 'three-numbers' && tr({ en: 'Three numbers: upper trigram, lower trigram and moving line, with nothing added.', th: 'ตัวเลขสามตัว: ลักษณ์บน ลักษณ์ล่าง และเส้นเคลื่อน ไม่บวกอะไรเพิ่ม' })}
+            {method === 'time' && tr({ en: 'The traditional way: the year animal, lunar month, lunar day and two-hour period of the moment you ask make your answer.', th: 'วิธีดั้งเดิม: นักษัตรของปี เดือนจันทรคติ วันจันทรคติ และยาม (ช่วงสองชั่วโมง) ของเวลาที่คุณถาม รวมกันเป็นคำตอบ' })}
+            {method === 'numbers' && tr({ en: 'Think of two numbers, or use ones you notice, such as a house number or a count of things you see. The first number picks the top picture, the second the bottom one, and the hour is added to find the changing line.', th: 'นึกตัวเลขสองตัว หรือใช้ตัวเลขที่เห็นรอบตัว เช่น บ้านเลขที่ หรือจำนวนของที่เห็น ตัวแรกเลือกภาพบน ตัวที่สองเลือกภาพล่าง แล้วบวกยามเข้าไปเพื่อหาเส้นที่กำลังเปลี่ยน' })}
+            {method === 'three-numbers' && tr({ en: 'Three numbers: the top picture, the bottom picture and the changing line, with nothing added.', th: 'ตัวเลขสามตัว: ภาพบน ภาพล่าง และเส้นที่กำลังเปลี่ยน ไม่บวกอะไรเพิ่ม' })}
             {method === 'count' &&
               tr({
-                en: 'The classic counting method (物數占, 聲音占): count something that catches your attention as you think of the question, such as birds on a wire, knocks at the door or a bell’s strokes. The count makes the upper trigram; the count plus the hour makes the lower trigram and the moving line.',
-                th: 'วิธีนับแบบในตำรา (物數占, 聲音占): ระหว่างนึกถึงคำถาม ให้นับสิ่งที่สะดุดตาหรือสะดุดหู เช่น นกที่เกาะสายไฟ เสียงเคาะประตู หรือเสียงระฆัง จำนวนที่นับได้เป็นลักษณ์บน จำนวนนั้นบวกยามเป็นลักษณ์ล่างและเส้นเคลื่อน',
+                en: 'Count something that catches your attention as you think of the question, such as birds on a wire, knocks at the door or a bell’s strokes. The count picks the top picture, and the count plus the hour picks the bottom picture and the changing line. This is the classic counting method (物數占, 聲音占).',
+                th: 'ระหว่างนึกถึงคำถาม ให้นับสิ่งที่สะดุดตาหรือสะดุดหู เช่น นกที่เกาะสายไฟ เสียงเคาะประตู หรือเสียงระฆัง จำนวนที่นับได้เลือกภาพบน จำนวนนั้นบวกยามเลือกภาพล่างและเส้นที่กำลังเปลี่ยน เป็นวิธีนับแบบในตำรา (物數占, 聲音占)',
               })}
             {method === 'sign' &&
               tr({
-                en: 'Reading the signs around you (外應): Shao Yong cast from what happened in front of him, such as two sparrows fighting on a plum branch. Pick what caught your eye and where it was. The thing gives the upper trigram, by the images of the 說卦傳; the direction gives the lower trigram, by the Later Heaven (後天) compass; the hour joins the moving-line sum.',
-                th: 'อ่านลางรอบตัว (外應): เซ่าหยงตั้งกว้าจากสิ่งที่เกิดตรงหน้า เช่น นกกระจอกสองตัวตีกันบนกิ่งเหมย เลือกสิ่งที่สะดุดตาและทิศที่เห็น สิ่งนั้นให้ลักษณ์บนตามภาพใน 說卦傳 ทิศให้ลักษณ์ล่างตามผังฟ้าหลัง (後天) และยามบวกเข้าไปในผลรวมของเส้นเคลื่อน',
+                en: 'Pick what caught your eye and where it was. Shao Yong cast from what happened in front of him, such as two sparrows fighting on a plum branch. What you saw picks the top picture, the direction picks the bottom one, and the hour helps find the changing line (外應, by the images of the 說卦傳 and the Later Heaven 後天 compass).',
+                th: 'เลือกสิ่งที่สะดุดตาและทิศที่เห็น เซ่าหยงตั้งคำถามจากสิ่งที่เกิดตรงหน้า เช่น นกกระจอกสองตัวตีกันบนกิ่งเหมย สิ่งที่เห็นเลือกภาพบน ทิศเลือกภาพล่าง และยามช่วยหาเส้นที่กำลังเปลี่ยน (外應 ตามภาพใน 說卦傳 และผังฟ้าหลัง 後天)',
               })}
             {method === 'word' &&
               tr({
-                en: 'The word method (字占): the classic splits a phrase in two, the smaller part on top, and counts the strokes of the Chinese characters. For other scripts this counts letters instead: the words are split in two (fewer words on top), or a single word down the middle. For Chinese, you can count the strokes yourself and use “two numbers”.',
-                th: 'วิธีใช้คำ (字占): ตำราแบ่งวลีเป็นสองส่วน ส่วนที่น้อยกว่าอยู่บน แล้วนับขีดของตัวอักษรจีน สำหรับภาษาอื่น แอปนับตัวอักษรแทน ถ้ามีหลายคำจะแบ่งคำเป็นสองกลุ่ม (กลุ่มที่น้อยกว่าอยู่บน) ถ้ามีคำเดียวจะผ่ากลางคำ ถ้าเป็นภาษาจีน นับขีดเองแล้วใช้ “ตัวเลขสองตัว” ได้',
+                en: 'Type a word, a name or the first words you hear. The classic splits a phrase in two, the smaller part on top, and counts the strokes of the Chinese characters (字占). For other scripts the app counts letters instead: the words are split in two, fewer words on top, or a single word down the middle. For Chinese, count the strokes yourself and use “two numbers”.',
+                th: 'พิมพ์คำ ชื่อ หรือคำแรกที่ได้ยิน ตำราแบ่งวลีเป็นสองส่วน ส่วนที่น้อยกว่าอยู่บน แล้วนับขีดของตัวอักษรจีน (字占) สำหรับภาษาอื่น แอปนับตัวอักษรแทน ถ้ามีหลายคำจะแบ่งคำเป็นสองกลุ่ม กลุ่มที่น้อยกว่าอยู่บน ถ้ามีคำเดียวจะผ่ากลางคำ ถ้าเป็นภาษาจีน นับขีดเองแล้วใช้ “ตัวเลขสองตัว” ได้',
               })}
           </p>
           {error && <p className="error">{error}</p>}
           <div>
-            <button className="btn" onClick={doCast}>{tr({ en: 'Cast the hexagram', th: 'ตั้งกว้า' })} 起卦</button>
+            <button className="btn" onClick={doCast}>
+              {tr({ en: 'Get my answer', th: 'ดูคำตอบ' })}
+              <Note>起卦</Note>
+            </button>
           </div>
         </div>
       </section>
 
-      {result && reading && cast && (
-        <>
-          <section className="card">
-            <div className="hex-row">
-              <HexagramFigure hex={result.main} title={`${tr({ en: 'Situation', th: 'สถานการณ์' })} 本卦`} moving={result.movingLine} bodyPosition={result.bodyPosition} />
-              <span className="hex-arrow">→</span>
-              <HexagramFigure hex={result.mutual} title={`${tr({ en: 'Unfolding', th: 'ระหว่างทาง' })} 互卦`} />
-              <span className="hex-arrow">→</span>
-              <HexagramFigure hex={result.changed} title={`${tr({ en: 'Outcome', th: 'ผลลัพธ์' })} 變卦`} />
-            </div>
-            <p className="small muted" style={{ textAlign: 'center' }}>
-              {tr({ en: 'Red lines are the body (you); the mark beside a line shows the moving line.', th: 'เส้นสีแดงคือตัว (คุณ) เครื่องหมายข้างเส้นบอกว่าเส้นไหนเป็นเส้นเคลื่อน' })}
-            </p>
-          </section>
-          <ReadingView reading={reading} title={tr({ en: 'Reading', th: 'คำทำนาย' })} />
-          <CopyText text={plumText(result, cast.topic, cast.question || undefined)} label={tr({ en: 'Copy reading data', th: 'คัดลอกข้อมูลคำทำนาย' })} />
-        </>
-      )}
+      {result && cast && <PlumResult result={result} topic={cast.topic} question={cast.question} />}
 
       {history.length > 0 && (
         <section className="card plum-history">
@@ -256,7 +269,7 @@ export default function PlumPage() {
               return (
                 <li key={h.at}>
                   <button className="link" onClick={() => setCast(h)}>
-                    {new Date(h.at).toLocaleString()}: {h.question || w.topic[h.topic]}, {r.main.fullZh} → {r.changed.fullZh}
+                    {new Date(h.at).toLocaleString()}: {h.question || w.topic[h.topic]}, {w.hexName(r.main)} {r.main.fullZh} → {w.hexName(r.changed)} {r.changed.fullZh}
                   </button>
                 </li>
               )

@@ -1,14 +1,12 @@
 // Thai words for the 六爻 (ลิ่วเหยา) judgement and page. Same shape as EN in words.ts.
-// Chinese terms stay beside the Thai, as they do in English. Terms used:
-// 世 เส้นเจ้าตัว, 應 เส้นอีกฝ่าย, 用神 เส้นหลัก, moving line เส้นเคลื่อน,
-// 旬空 ว่าง, 八宮 เรือน, 六神 หกเทพ, branch กิ่ง.
+// The tables keep the Chinese terms beside the Thai; the judgement (point) is in
+// everyday Thai, with the line names from plainWords.th.ts.
 import type { Relative } from './liuyao'
 import type { KeyName, LiuyaoWords } from './words'
-import { ANIMAL_TH, ELEMENT_TH, KIN_TH, TONE_TH } from '../terms.th'
-import type { Branch } from '../../core/ganzhi'
+import { ELEMENT_TH, KIN_TH, TONE_TH } from '../terms.th'
+import { REL_TH } from './plainWords.th'
 
-const relName = (rel: Relative | '世') => (rel === '世' ? 'เส้นเจ้าตัว 世' : `${rel} ${KIN_TH[rel]}`)
-const month = (b: string) => `เดือน ${b} (${ANIMAL_TH[b as Branch]})`
+const name = (k: KeyName) => (k.world ? 'เส้นของตัวคุณ' : `เส้นที่หมายถึง${REL_TH[k.relative as Relative]}`)
 
 export const TH: LiuyaoWords = {
   element: ELEMENT_TH,
@@ -42,29 +40,31 @@ export const TH: LiuyaoWords = {
     travel: { label: 'การเดินทาง', why: 'เส้นเจ้าตัว 世 คือคนเดินทาง' },
   },
   tone: TONE_TH,
-  season: { 旺: 'กำลังรุ่ง (旺)', 相: 'ได้เดือนหนุน (相)', 休: 'กำลังพัก (休)', 囚: 'ติดกรง (囚)', 死: 'นอกฤดู (死)' },
+  // The judgement is shown on screen only (the copied text stays English), so it is in
+  // everyday Thai with no Chinese terms (ROADMAP 8e).
+  season: { 旺: 'มีแรงเต็มที่', 相: 'กำลังมีแรงขึ้น', 休: 'กำลังพัก', 囚: 'ถูกกดไว้', 死: 'อ่อนที่สุด' },
   point: {
-    name: (k: KeyName) => `${relName(k.relative)} (${k.stem}${k.branch} ${ELEMENT_TH[k.element]} เส้นที่ ${k.pos})`,
-    hidden: (rel, pos) => `${relName(rel)} ไม่ปรากฏใน卦 จึงอ่านเป็นเส้นซ่อน (伏神) ใต้เส้นที่ ${pos} เรื่องนี้ยังไม่เผยออกมาให้เห็น`,
-    month: (name, season, m) => `${name} ${season} ใน${month(m)}`,
-    monthBreak: (m, branch) => `${month(m)} ปะทะ ${branch} ถือว่าแตกด้วยเดือน (月破) ตอนนี้จึงแทบไม่มีกำลัง`,
-    daySame: (day) => `วัน ${day} เป็นธาตุเดียวกัน จึงช่วยค้ำไว้`,
-    dayFeeds: (day) => `วัน ${day} หนุนเส้นนี้`,
-    dayControls: (day) => `วัน ${day} ข่มเส้นนี้`,
-    dayStirs: 'วันปะทะเส้นนี้ แต่เส้นนี้มีกำลัง การปะทะจึงปลุกให้ขยับ (暗動)',
-    dayBreaks: 'วันปะทะเส้นนี้ตอนที่ยังอ่อน ถือว่าแตกด้วยวัน (日破)',
-    void: (voids) => `เส้นนี้ว่าง (旬空) ในรอบสิบวันนี้ (${voids} ว่าง) สิ่งที่ถามยังไม่มาถึง จะเต็มเมื่อขึ้นรอบสิบวันใหม่ หรือเมื่อมีวันมาปะทะกิ่งของมัน`,
-    turnFeeds: (to) => `เส้นนี้เคลื่อนกลายเป็น ${to} ซึ่งย้อนมาหนุน (回頭生) ยิ่งเปลี่ยนยิ่งได้`,
-    turnControls: (to) => `เส้นนี้เคลื่อนกลายเป็น ${to} ซึ่งย้อนมาข่ม (回頭克) เปลี่ยนแล้วกลับเสีย`,
-    turnClashes: (to) => `เส้นนี้เคลื่อนกลายเป็น ${to} ซึ่งปะทะกัน (化沖) เรื่องจะพลิกและอาจขาดกลางทาง`,
-    turnMoves: (to) => `เส้นนี้เคลื่อน (ไปเป็น ${to}) เรื่องกำลังเดินหน้า`,
-    lineFeeds: (pos, rel, branch) => `เส้นที่ ${pos} ${rel} ${branch} เคลื่อนมาหนุน (元神動) ความช่วยเหลือกำลังมา`,
-    lineAttacks: (pos, rel, branch) => `เส้นที่ ${pos} ${rel} ${branch} เคลื่อนมาข่ม (忌神動) มีบางอย่างขวางคุณอยู่`,
-    responseFeeds: 'เส้นอีกฝ่าย 應 หนุนเส้นเจ้าตัว 世 อีกฝ่ายเอนมาทางคุณ',
-    responseControls: 'เส้นอีกฝ่าย 應 ข่มเส้นเจ้าตัว 世 อีกฝ่ายได้เปรียบ',
-    combine: 'เส้นเจ้าตัวกับเส้นอีกฝ่ายประสานกัน (六合) สองฝ่ายตกลงกันได้',
-    clash: 'เส้นเจ้าตัวกับเส้นอีกฝ่ายปะทะกัน ต่างฝ่ายต่างดึงไปคนละทาง',
-    illness: (pos) => `官鬼 ตัวโรค เคลื่อนที่เส้นที่ ${pos} อาการยังกำเริบอยู่`,
-    cure: (pos) => `子孫 ตัวยา เคลื่อนที่เส้นที่ ${pos} การรักษาได้ผล`,
+    name,
+    hidden: (rel) => `${rel === '世' ? 'เส้นของตัวคุณ' : `เส้นที่หมายถึง${REL_TH[rel]}`} ไม่ปรากฏในผลครั้งนี้ แอปจึงไปหาจากเบื้องหลัง เรื่องนี้ยังไม่เผยออกมาให้เห็น`,
+    month: (n, season) => `${n} ${season}ในเดือนนี้`,
+    monthBreak: () => 'เดือนนี้ดึงสวนเส้นนี้ ตอนนี้จึงแทบไม่มีแรง',
+    daySame: () => 'วันที่ถามช่วยค้ำเส้นนี้ไว้',
+    dayFeeds: () => 'วันที่ถามเติมแรงให้เส้นนี้',
+    dayControls: () => 'วันที่ถามกดเส้นนี้ไว้',
+    dayStirs: 'วันที่ถามมากระทบเส้นนี้ แต่เส้นนี้มีแรง เรื่องจึงเริ่มขยับ',
+    dayBreaks: 'วันที่ถามมากระทบเส้นนี้ตอนที่ยังอ่อน เส้นนี้จึงแตก',
+    void: () => 'เส้นนี้ยังว่าง สิ่งที่ถามยังมาไม่ถึง อาจเต็มเมื่อขึ้นรอบสิบวันถัดไป',
+    turnFeeds: () => 'เส้นนี้กำลังเปลี่ยน และสิ่งที่กลายไปเป็นย้อนมาเติมแรง ยิ่งเปลี่ยนยิ่งดี',
+    turnControls: () => 'เส้นนี้กำลังเปลี่ยนเป็นสิ่งที่ย้อนมากด เปลี่ยนแล้วกลับเสีย',
+    turnClashes: () => 'เส้นนี้กำลังเปลี่ยนเป็นขั้วตรงข้าม เรื่องจะพลิกและอาจขาดกลางทาง',
+    turnMoves: () => 'เส้นนี้กำลังเปลี่ยน เรื่องเดินหน้าไปแล้ว',
+    lineFeeds: (pos, rel) => `เส้นที่หมายถึง${REL_TH[rel]} (เส้นที่ ${pos}) กำลังเปลี่ยนและมาช่วย ความช่วยเหลือกำลังมา`,
+    lineAttacks: (pos, rel) => `เส้นที่หมายถึง${REL_TH[rel]} (เส้นที่ ${pos}) กำลังเปลี่ยนและมาขวาง มีบางอย่างขวางทางคุณอยู่`,
+    responseFeeds: 'เส้นของอีกฝ่ายช่วยเส้นของคุณ อีกฝ่ายเอนมาทางคุณ',
+    responseControls: 'เส้นของอีกฝ่ายกดเส้นของคุณ อีกฝ่ายได้เปรียบ',
+    combine: 'เส้นของคุณกับของอีกฝ่ายเข้ากันได้ สองฝ่ายตกลงกันได้',
+    clash: 'เส้นของคุณกับของอีกฝ่ายปะทะกัน ต่างฝ่ายต่างดึงไปคนละทาง',
+    illness: (pos) => `เส้นของโรค (เส้นที่ ${pos}) กำลังเปลี่ยน อาการยังกำเริบอยู่`,
+    cure: (pos) => `เส้นของยา (เส้นที่ ${pos}) กำลังเปลี่ยน การรักษาได้ผล`,
   },
 }

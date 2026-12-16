@@ -1,7 +1,8 @@
 // The 小六壬 page: count the lunar month, day and hour round six places on the hand.
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import CopyText from '../../systems/CopyText'
 import { pick, tr, useLang } from '../../i18n/lang'
+import { Note } from '../../systems/PlainTerm'
 import { castByTime, countPalaces, PALACES, XLR_TOPICS, type Moment, type XlrResult, type XlrTopic } from './xiaoliuren'
 import { EN, XLR_WORDS } from './words'
 import '../../iching/plum.css'
@@ -71,6 +72,51 @@ function resultText(r: XlrResult, topic: XlrTopic, question: string): string {
   ].join('\n')
 }
 
+/** The answer, the hand and the verse for one count. Exported for the plain-words test. */
+export function XlrAnswer({ r, topic, question }: { r: XlrResult; topic: XlrTopic; question: string }) {
+  const [lang] = useLang()
+  const w = pick(XLR_WORDS, lang)
+  const pw = w.palace[r.palace.name]
+  return (
+    <>
+      <section className={`card xlr-result ${r.palace.tone}`}>
+        <div className="xlr-top">
+          <div className="xlr-handbox">
+            <Hand r={r} />
+            <ul className="xlr-legend small">
+              {PALACES.map((p) => (
+                <li key={p.name} className={p.name === r.palace.name ? 'on' : ''}>
+                  <span className="xlr-cjk">{p.name}</span> {w.palace[p.name].en}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3>
+              {pw.en}
+              <Note>
+                {r.palace.name} {pw.sound}
+              </Note>{' '}
+              <span className={`xlr-tone ${r.palace.tone}`}>{w.tone[r.palace.tone]}</span>
+            </h3>
+            <p>{pw.plain}</p>
+            <p>
+              <b>{w.topic[topic]}:</b> {pw.answers[topic]}
+            </p>
+          </div>
+        </div>
+        <p className="small muted">
+          {r.label ? `${w.timeLabel(r)}${lang === 'th' ? ' · ' : '. '}` : ''}
+          {w.steps(r)}
+        </p>
+        <p className="small muted">{tr({ en: 'The old verse, as commonly printed (the wording varies a little between books):', th: 'บทกลอนเก่าตามที่พิมพ์กันทั่วไป (ถ้อยคำในแต่ละเล่มต่างกันเล็กน้อย)' })}</p>
+        <p className="small xlr-verse">{r.palace.verse}</p>
+      </section>
+      <CopyText text={resultText(r, topic, question)} label={tr({ en: 'Copy the answer', th: 'คัดลอกคำตอบ' })} />
+    </>
+  )
+}
+
 export default function XiaoLiuRenPage() {
   const [lang] = useLang()
   const w = pick(XLR_WORDS, lang)
@@ -94,16 +140,24 @@ export default function XiaoLiuRenPage() {
     setShown({ r: countPalaces(n[0], n[1], n[2]), topic, question: question.trim() })
   }
   const r = shown?.r
-  const text = useMemo(() => (shown ? resultText(shown.r, shown.topic, shown.question) : ''), [shown])
 
   return (
     <div className="plum-page">
       <section className="card">
-        <h2>{tr({ en: '小六壬 · Small Six Ren (finger reckoning)', th: '小六壬 · เสี่ยวลิ่วเหริน (นับนิ้ว)' })}</h2>
+        <h2>
+          {tr({ en: 'Finger counting: a quick answer', th: 'นับนิ้ว: คำตอบเร็ว ๆ' })}
+          <Note>小六壬</Note>
+        </h2>
         <p>
           {tr({
-            en: 'A quick answer counted on the fingers, credited by tradition to Li Chunfeng 李淳風 of the Tang dynasty and also called 馬前課, “the reading before the horse”, because it can be done in the saddle. Six places on the hand each give an answer; the lunar month, day and hour decide where the count stops.',
-            th: 'คำตอบเร็วที่นับเอาบนนิ้วมือ ตำนานว่าเป็นของหลี่ฉุนเฟิง 李淳風 สมัยราชวงศ์ถัง อีกชื่อคือ 馬前課 “ดูหน้าม้า” เพราะนั่งบนหลังม้าก็นับได้ บนมือมีหกจุด แต่ละจุดให้คำตอบต่างกัน เดือน วัน และยามตามจันทรคติเป็นตัวกำหนดว่าจะนับไปหยุดที่จุดไหน',
+            en: 'A quick answer counted on the fingers. Six places on the hand each give an answer, and the lunar month, day and hour decide where the count stops.',
+            th: 'คำตอบเร็วที่นับเอาบนนิ้วมือ บนมือมีหกจุด แต่ละจุดให้คำตอบต่างกัน เดือน วัน และยามตามจันทรคติเป็นตัวกำหนดว่าจะนับไปหยุดที่จุดไหน',
+          })}
+        </p>
+        <p className="small muted">
+          {tr({
+            en: 'Tradition credits it to Li Chunfeng 李淳風 of the Tang dynasty. It is also called 馬前課, “the reading before the horse”, because it can be done in the saddle.',
+            th: 'ตำนานว่าเป็นของหลี่ฉุนเฟิง 李淳風 สมัยราชวงศ์ถัง อีกชื่อคือ 馬前課 “ดูหน้าม้า” เพราะนั่งบนหลังม้าก็นับได้',
           })}
         </p>
         <div className="plum-form">
@@ -155,8 +209,8 @@ export default function XiaoLiuRenPage() {
           <p className="small muted">
             {method === 'time'
               ? tr({
-                  en: 'The first lunar month starts at 大安. Count on to the month, then count the lunar day starting from that place, then the double hour (子 is 1, 丑 2 and so on).',
-                  th: 'เดือนอ้าย (เดือนแรกตามจันทรคติ) เริ่มที่ 大安 นับต่อไปจนถึงเดือนที่ถาม จากจุดนั้นนับวันตามจันทรคติ แล้วนับยามต่อ (ยามชวด 子 เป็น 1 ยามฉลู 丑 เป็น 2 ไล่ไปเรื่อย ๆ)',
+                  en: 'The first lunar month starts at Great Peace (大安). Count on to the month, then count the lunar day starting from that place, then the two-hour period (the Rat hour 子 is 1, the Ox hour 丑 is 2 and so on).',
+                  th: 'เดือนอ้าย (เดือนแรกตามจันทรคติ) เริ่มที่สงบใหญ่ (大安) นับต่อไปจนถึงเดือนที่ถาม จากจุดนั้นนับวันตามจันทรคติ แล้วนับยามต่อ (ยามชวด 子 เป็น 1 ยามฉลู 丑 เป็น 2 ไล่ไปเรื่อย ๆ)',
                 })
               : tr({
                   en: 'Three numbers that come to mind stand in for the month, the day and the hour, and are counted the same way.',
@@ -172,32 +226,7 @@ export default function XiaoLiuRenPage() {
         </div>
       </section>
 
-      {r && shown && (
-        <>
-          <section className={`card xlr-result ${r.palace.tone}`}>
-            <div className="xlr-top">
-              <Hand r={r} />
-              <div>
-                <h3>
-                  {r.palace.name} <span className="small muted">{w.palace[r.palace.name].sound}, {w.palace[r.palace.name].en}</span>{' '}
-                  <span className={`xlr-tone ${r.palace.tone}`}>{w.tone[r.palace.tone]}</span>
-                </h3>
-                <p>{w.palace[r.palace.name].plain}</p>
-                <p>
-                  <b>{w.topic[shown.topic]}:</b> {w.palace[r.palace.name].answers[shown.topic]}
-                </p>
-              </div>
-            </div>
-            <p className="small muted">
-              {r.label ? `${w.timeLabel(r)}${lang === 'th' ? ' · ' : '. '}` : ''}
-              {w.steps(r)}
-            </p>
-            <p className="small xlr-verse">{r.palace.verse}</p>
-            <p className="small muted">{tr({ en: 'The verse as commonly printed; the wording varies a little between books.', th: 'บทกลอนตามที่พิมพ์กันทั่วไป ถ้อยคำในแต่ละเล่มต่างกันเล็กน้อย' })}</p>
-          </section>
-          <CopyText text={text} label={tr({ en: 'Copy the answer', th: 'คัดลอกคำตอบ' })} />
-        </>
-      )}
+      {r && shown && <XlrAnswer r={r} topic={shown.topic} question={shown.question} />}
     </div>
   )
 }

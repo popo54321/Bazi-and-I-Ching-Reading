@@ -5,8 +5,7 @@
 import type { LiurenWords } from './words'
 import { ELEMENT_TH, KIN_TH, TONE_TH } from '../terms.th'
 import { GENERAL_NAME } from './daliuren'
-
-const STAGE = ['ทอดแรก', 'ทอดกลาง', 'ทอดท้าย']
+import { STAGE_TH } from './plainWords.th'
 
 const GENERAL: LiurenWords['general'] = {
   貴人: { en: 'ผู้ใหญ่อุปถัมภ์', good: true, means: 'ความช่วยเหลือจากผู้มีตำแหน่ง ความเมตตา และการคุ้มครอง' },
@@ -51,14 +50,15 @@ export const TH: LiurenWords = {
   tone: TONE_TH,
   label: (c) =>
     `${c.day.stem}${c.day.branch}日 ${c.hour}時 · แม่ทัพเดือน ${GENERAL_NAME[c.general]} ${c.general}${c.qi ? ` (หลัง ${c.qi})` : ''}`,
+  // The leaning is shown on screen only (the copied text stays English), so it is in
+  // everyday Thai with no Chinese terms (ROADMAP 8e).
   point: {
-    transmission: ({ stage, branch, general, kin }) =>
-      `${STAGE[stage]} ${branch} คู่กับ ${general} (${GENERAL[general].en}) หมายถึง${GENERAL[general].means} ในฐานะ ${kin} (${KIN_TH[kin]}) คือ${KIN[kin]}`,
-    void: (branch) => `${branch} ว่างในรอบสิบวันนี้ ช่วงนั้นจึงไม่ค่อยเป็นผล`,
-    endFeeds: 'ทอดท้ายหนุนก้านของวัน (ตัวคุณ) ผลลัพธ์จะเกื้อหนุนคุณ',
-    endControls: 'ทอดท้ายข่มก้านของวัน (ตัวคุณ) ผลลัพธ์จะกดดันคุณ',
-    youControl: 'ก้านของวัน (ตัวคุณ) ข่มทอดท้าย คุณคุมผลได้ แต่ต้องออกแรง',
-    fuyin: 'ครวญซ่อน เรื่องติดขัด รอดีกว่าขยับ',
-    fanyin: 'ครวญย้อน เรื่องกลับไปกลับมา เตรียมใจรับการพลิกผัน',
+    transmission: ({ stage, general, kin }) => `${STAGE_TH[stage]} ${GENERAL[general].means} เกี่ยวกับ${KIN[kin]}`,
+    void: (_branch, stage) => `${stage === undefined ? 'ช่วงหนึ่ง' : STAGE_TH[stage]}ยังว่างอยู่ ช่วงนั้นจึงไม่ค่อยเป็นผล`,
+    endFeeds: 'ตอนจบช่วยคุณ ผลลัพธ์จะเกื้อหนุนคุณ',
+    endControls: 'ตอนจบกดดันคุณ ผลลัพธ์จะหนักสำหรับคุณ',
+    youControl: 'คุณคุมตอนจบได้ แต่ต้องออกแรง',
+    fuyin: 'กระดานนิ่งสนิท เรื่องติดขัด รอดีกว่าขยับ',
+    fanyin: 'กระดานกลับหัวทั้งกระดาน เรื่องกลับไปกลับมา เตรียมใจรับการพลิกผัน',
   },
 }

@@ -8,7 +8,7 @@ import { Solar } from 'lunar-typescript'
 import { BRANCHES, BRANCH_INFO, CONTROLS, GENERATES, SIX_COMBINE, STEMS, pairKey, type Branch, type Element, type Stem } from '../../core/ganzhi'
 import { hexagramByLines, trigramByLines, type Hexagram, type Line, type Trigram } from '../../iching/data'
 import { pick, type Lang } from '../../i18n/lang'
-import { LIUYAO_WORDS, type Season } from './words'
+import { LIUYAO_WORDS, type LiuyaoWords, type Season } from './words'
 
 /** A coin throw: how many of the three coins landed heads (heads count 3, tails 2). */
 export type Throw = 0 | 1 | 2 | 3
@@ -261,8 +261,9 @@ function hiddenLine(c: YaoCast, rel: Relative): YaoLine | null {
   return { ...c.lines[i], stem: nj[i].stem, branch: nj[i].branch, element: el(nj[i].branch), relative: rel, moving: false, changed: undefined, void: c.voids.includes(nj[i].branch), world: false, response: false }
 }
 
-export function judge(c: YaoCast, topicId: YaoTopic, lang: Lang = 'en'): YaoJudgement {
-  const w = pick(LIUYAO_WORDS, lang)
+/** Judges the cast. The words default to the language's set; the page passes the everyday set (LIUYAO_PLAIN) instead. */
+export function judge(c: YaoCast, topicId: YaoTopic, lang: Lang = 'en', words?: LiuyaoWords): YaoJudgement {
+  const w = words ?? pick(LIUYAO_WORDS, lang)
   const p = w.point
   const topic = YAO_TOPICS.find((t) => t.id === topicId) ?? YAO_TOPICS[0]
   const points: YaoJudgement['points'] = []

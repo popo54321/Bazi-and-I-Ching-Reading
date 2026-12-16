@@ -9,7 +9,7 @@
 .lr-lessons { display: flex; gap: 0.4rem; }
 .lr-lesson { display: grid; justify-items: center; gap: 0.1rem; border: 1px solid var(--border); border-radius: 6px; padding: 0.35rem 0.3rem; font-family: var(--cjk); flex: 1 1 0; min-width: 3.4rem; max-width: 5.5rem; }
 .lr-lesson .small { font-size: 0.7rem; }
-.lr-lesson b { font-size: 1.2rem; }
+.lr-lesson b { font-size: 0.95rem; font-family: var(--sans); text-align: center; }
 .lr-trans { padding-left: 1.2rem; display: grid; gap: 0.4rem; }
 .lr-tone.good { color: var(--wood); }
 .lr-tone.mixed { color: var(--earth); }
@@ -17,3 +17,6 @@
 .lr-verdict.good { border-left: 4px solid var(--wood); }
 .lr-verdict.mixed { border-left: 4px solid var(--earth); }
 .lr-verdict.poor { border-left: 4px solid var(--fire); }
+.lr-verdict h4 { margin: 0.6rem 0 0.3rem; font-size: 0.95rem; }
+.lr-lesson > .small { font-family: var(--sans); text-align: center; }
+.lr-lesson .small.lr-rel { font-size: 0.72rem; }

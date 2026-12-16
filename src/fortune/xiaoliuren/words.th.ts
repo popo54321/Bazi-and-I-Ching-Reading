@@ -1,6 +1,7 @@
 // Thai words for the 小六壬 (เสี่ยวลิ่วเหริน) answer and page. Same shape as EN in words.ts.
 // The six places keep their Chinese names, with a Thai reading and meaning beside them.
 import type { XlrWords } from './words'
+import type { PalaceName } from './xiaoliuren'
 import { ANIMAL_TH } from '../terms.th'
 
 export const TH: XlrWords = {
@@ -94,5 +95,8 @@ export const TH: XlrWords = {
   },
   tone: { good: 'ดี', mixed: 'ช้า', poor: 'ร้าย' },
   timeLabel: (r) => (r.hourBranch ? `เดือน ${r.month} วันที่ ${r.day} ตามจันทรคติจีน ยาม${ANIMAL_TH[r.hourBranch]} (${r.hourBranch})` : ''),
-  steps: (r) => `เดือน ${r.month} หยุดที่ ${r.steps[0]} วัน ${r.day} หยุดที่ ${r.steps[1]} ยาม ${r.hour} หยุดที่ ${r.steps[2]} ตัวเลขเล็กบนมือคือจุดที่หยุดแต่ละครั้ง`,
+  steps: (r) => {
+    const at = (n: PalaceName) => `${TH.palace[n].en} (${n})`
+    return `เดือน ${r.month} หยุดที่${at(r.steps[0])} วัน ${r.day} หยุดที่${at(r.steps[1])} ยาม ${r.hour} หยุดที่${at(r.steps[2])} ตัวเลขเล็กบนมือคือจุดที่หยุดแต่ละครั้ง`
+  },
 }

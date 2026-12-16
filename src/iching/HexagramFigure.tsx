@@ -1,9 +1,10 @@
+import type { ReactNode } from 'react'
 import { pick, useLang } from '../i18n/lang'
 import type { Hexagram } from './data'
 import { PLUM_WORDS } from './words'
 
 /** Draws a hexagram top line first, as it is read on the page. */
-export default function HexagramFigure({ hex, title, moving, bodyPosition }: { hex: Hexagram; title: string; moving?: number; bodyPosition?: 'upper' | 'lower' }) {
+export default function HexagramFigure({ hex, title, moving, bodyPosition }: { hex: Hexagram; title: ReactNode; moving?: number; bodyPosition?: 'upper' | 'lower' }) {
   const [lang] = useLang()
   const w = pick(PLUM_WORDS, lang)
   return (
