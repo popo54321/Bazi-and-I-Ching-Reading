@@ -3,7 +3,7 @@ import type { ChartResult } from '../../chart/engine/chart'
 import ReadingView from '../../reading/ReadingView'
 import CopyText from '../CopyText'
 import { setNameEntry, useNameEntry } from './names'
-import { cycleLabel, isVowelAt, label, personalYear, pythValue, type Reduced, type YRule } from './numerology'
+import { cycleLabel, isVowelAt, label, nameParts, personalYear, pythValue, type Reduced, type YRule } from './numerology'
 import { essenceRuns, numerologyChart, numerologyReading, numerologyText } from './reading'
 import { THAI_TABLE, pairKey, phoneCheck, plateCheck } from './thaiNumbers'
 import { pick, tr, useLang } from '../../i18n/lang'
@@ -80,7 +80,13 @@ export default function NumerologyView({ chart: base, name, personId }: { chart:
           </label>
         </div>
         {usingStored && <p className="small nu-note">{tr({ en: 'This is the name saved for this person. If it is a nickname, replace it with the full name at birth.', th: 'นี่คือชื่อที่บันทึกไว้ของคนนี้ ถ้าเป็นชื่อเล่น ให้เปลี่ยนเป็นชื่อเต็มตอนเกิด' })}</p>}
-        {!f && birthField.trim() && <p className="small nu-note">{tr({ en: 'The Pythagorean numbers need Latin letters. Enter the romanised spelling here and the Thai script in the Thai name box.', th: 'เลขแบบพีทาโกรัสต้องใช้ตัวอักษรอังกฤษ ใส่ตัวสะกดภาษาอังกฤษที่นี่ และใส่ชื่อภาษาไทยในช่องชื่อภาษาไทย' })}</p>}
+        {!f && birthField.trim() && (
+          <p className="small nu-note">
+            {nameParts(birthField).length
+              ? tr({ en: 'The name numbers need at least one vowel and one consonant. Keep typing the full name at birth.', th: 'เลขจากชื่อต้องมีทั้งสระและพยัญชนะอย่างน้อยอย่างละตัว พิมพ์ชื่อเต็มตอนเกิดต่อได้เลย' })
+              : tr({ en: 'The Pythagorean numbers need Latin letters. Enter the romanised spelling here and the Thai script in the Thai name box.', th: 'เลขแบบพีทาโกรัสต้องใช้ตัวอักษรอังกฤษ ใส่ตัวสะกดภาษาอังกฤษที่นี่ และใส่ชื่อภาษาไทยในช่องชื่อภาษาไทย' })}
+          </p>
+        )}
       </section>
 
       <section className="card nu-chart">
