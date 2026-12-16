@@ -13,7 +13,8 @@ import { QUARTER, eventsBetween, retroPeriods, type WEvent } from '../../../syst
 import type { HouseSystem } from '../../../astro/ephemeris'
 import { byMonths, cached, dateTimeIn, offsetLabel, timeOn, type ExportCtx, type ExportPerson } from '../context'
 import { dashList as list } from '../../../core/text'
-import { WEEKDAY, isoOf, monthsOf, type DayRef } from '../range'
+import { WEEKDAY, monthsOf, type DayRef } from '../range'
+import { isoOf } from '../../../core/time'
 import type { ArtExport } from './types'
 
 const wd = (d: DayRef) => `${d.iso} ${WEEKDAY[d.weekday]}`

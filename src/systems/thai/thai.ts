@@ -2,10 +2,11 @@ import * as S from 'suriyayatra'
 import type { ChartResult } from '../../chart/engine/chart'
 import { artTimeOf, type ThaiDayStart } from '../../chart/engine/artTime'
 import { zoneOffsetMinutes } from '../../chart/engine/time'
+import { addDays, dateAtOffset, pad2, type YMD } from '../../core/time'
 
 export type Body = S.Body
 export type DayPlanet = S.DayPlanet
-export type YMD = { year: number; month: number; day: number }
+export type { YMD } from '../../core/time'
 
 export const BODY_EN: Record<Body, string> = {
   sun: 'Sun',
@@ -80,12 +81,11 @@ export interface ThaiChart {
   today: YMD
 }
 
-const fmt2 = (n: number) => String(n).padStart(2, '0')
-export const fmtThaiDeg = (p: { sign: number; degree: number; minute: number }) => `${p.degree}°${fmt2(p.minute)}′ ${SIGN_EN[p.sign]} (${S.SIGN_TH[p.sign]})`
+export const fmtThaiDeg = (p: { sign: number; degree: number; minute: number }) => `${p.degree}°${pad2(p.minute)}′ ${SIGN_EN[p.sign]} (${S.SIGN_TH[p.sign]})`
 
 /** Thai calendar date (UTC+7) of a moment in time. */
 export function thaiDateOf(ms: number): YMD & { hour: number; minute: number } {
-  const d = new Date(ms + 7 * 3600_000)
+  const d = dateAtOffset(ms, 7)
   return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate(), hour: d.getUTCHours(), minute: d.getUTCMinutes() }
 }
 
@@ -94,8 +94,6 @@ const ord = (n: number) => `${n}${n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2
 export function lunarEn(l: { day: number; phase: string; month: number; secondEighth?: boolean }): string {
   return `${ord(l.day)} day of the ${l.phase} moon, ${l.secondEighth ? 'second 8th' : ord(l.month)} month`
 }
-
-const addDays = (d: YMD, n: number): YMD => S.fromJdn(S.toJdn(d) + n)
 
 /**
  * When the Thai birth day starts, on the birth clock: 06:00 by the textbook (ตำราพื้นฐาน),

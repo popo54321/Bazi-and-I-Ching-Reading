@@ -13,7 +13,8 @@ import { sajuChart, seun, type SajuChart } from '../../../systems/saju/saju'
 import { VERDICT_KO } from '../../../systems/saju/texts'
 import { byMonths, cached, type ExportPerson } from '../context'
 import { dashList as list } from '../../../core/text'
-import { WEEKDAY, isoOf, type DayRef } from '../range'
+import { WEEKDAY, type DayRef } from '../range'
+import { isoOf } from '../../../core/time'
 import type { ArtExport } from './types'
 
 const wd = (d: DayRef) => `${d.iso} ${WEEKDAY[d.weekday]}`

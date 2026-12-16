@@ -1,6 +1,7 @@
 // The day broken into an art's own time slots, as a coloured bar and a list.
 import { tr, type Tr } from '../../i18n/lang'
-import { DAY_FROM, DAY_TO, hm, wakingSlots, type SlotRating, type TimeSlot } from './types'
+import { WAKING } from '../../core/time'
+import { hm, wakingSlots, type SlotRating, type TimeSlot } from './types'
 
 const WORD: Record<SlotRating, Tr> = { good: { en: 'Good', th: 'ดี' }, fair: { en: 'Fair', th: 'พอใช้' }, poor: { en: 'Poor', th: 'ไม่ดี' } }
 
@@ -8,8 +9,8 @@ const WORD: Record<SlotRating, Tr> = { good: { en: 'Good', th: 'ดี' }, fair:
 export default function SlotTimeline({ slots, note, waking, now }: { slots?: TimeSlot[]; note?: string; waking: boolean; now?: number }) {
   if (!slots || !slots.length) return note ? <p className="small muted gd-noslots">{note}</p> : null
   const shown = waking ? wakingSlots(slots) : slots
-  const start = waking ? DAY_FROM : 0
-  const span = (waking ? DAY_TO : 1440) - start
+  const start = waking ? WAKING.from : 0
+  const span = (waking ? WAKING.to : 1440) - start
   return (
     <div className="gd-slots">
       {note && <p className="small muted">{note}</p>}
@@ -27,7 +28,7 @@ export default function SlotTimeline({ slots, note, waking, now }: { slots?: Tim
       <div className="gd-bar-scale small muted" aria-hidden="true">
         <span>{hm(start)}</span>
         <span>{hm(start + span / 2)}</span>
-        <span>{waking ? hm(DAY_TO) : '24:00'}</span>
+        <span>{waking ? hm(WAKING.to) : '24:00'}</span>
       </div>
       <ul className="gd-slot-list small">
         {shown.map((s, i) => (

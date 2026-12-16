@@ -1,5 +1,5 @@
 // Date ranges for the calendar export: presets, a custom from/to, and the days in between.
-export type YMD = { year: number; month: number; day: number }
+import { addDays, daysInMonth, isoOf, type YMD } from '../../core/time'
 
 export interface DayRef extends YMD {
   iso: string
@@ -11,8 +11,6 @@ export interface DayRef extends YMD {
 export const MAX_DAYS = 366
 
 export const WEEKDAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
-export const pad2 = (n: number) => String(n).padStart(2, '0')
-export const isoOf = (d: YMD) => `${d.year}-${pad2(d.month)}-${pad2(d.day)}`
 const dayNum = (d: YMD) => Math.floor(Date.UTC(d.year, d.month - 1, d.day) / 86_400_000)
 const fromNum = (n: number): YMD => {
   const t = new Date(n * 86_400_000)
@@ -26,7 +24,6 @@ export function parseIso(s: string): YMD | null {
   return isoOf(fromNum(dayNum(d))) === s.trim() ? d : null
 }
 
-export const addDays = (d: YMD, n: number): YMD => fromNum(dayNum(d) + n)
 /** Days from `from` to `to`, both included (0 or less when `to` is before `from`). */
 export const spanDays = (from: YMD, to: YMD) => dayNum(to) - dayNum(from) + 1
 
@@ -78,7 +75,7 @@ export function presetRange(id: PresetId, today: YMD): { from: YMD; to: YMD } {
       return { from, to: addDays(from, 6) }
     }
     case 'month':
-      return { from: { ...today, day: 1 }, to: { ...today, day: new Date(Date.UTC(today.year, today.month, 0)).getUTCDate() } }
+      return { from: { ...today, day: 1 }, to: { ...today, day: daysInMonth(today.year, today.month) } }
     case 'next30':
       return { from: today, to: addDays(today, 29) }
     case 'next3m':
@@ -95,6 +92,5 @@ export function addMonths(d: YMD, n: number): YMD {
   const k = d.year * 12 + (d.month - 1) + n
   const year = Math.floor(k / 12)
   const month = (k % 12) + 1
-  const last = new Date(Date.UTC(year, month, 0)).getUTCDate()
-  return { year, month, day: Math.min(d.day, last) }
+  return { year, month, day: Math.min(d.day, daysInMonth(year, month)) }
 }

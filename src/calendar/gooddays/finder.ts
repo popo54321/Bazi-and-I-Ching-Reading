@@ -8,8 +8,9 @@ import { koreanDay } from './korean'
 import { numerologyDay } from './numerology'
 import type { GdPerson } from './person'
 import { thaiDay } from './thai'
-import { ART_ORDER, GRADE_POINTS, pad2, round1, type ArtDay, type ArtId, type DayCtx, type Grade, type Place, type YMD } from './types'
+import { ART_ORDER, GRADE_POINTS, round1, type ArtDay, type ArtId, type DayCtx, type Grade, type Place, type YMD } from './types'
 import { vedicDay } from './vedic'
+import { isoOf } from '../../core/time'
 import { westernDay } from './western'
 import { ziweiDay } from './ziwei'
 
@@ -85,7 +86,7 @@ export function findDays(arts: ArtId[], opts: FinderOptions): DayResult[] {
     const weekday = t.getUTCDay()
     const weekend = weekday === 0 || weekday === 6
     if ((opts.weekdaysOnly && weekend) || (opts.weekendsOnly && !weekend)) continue
-    const ctx: DayCtx = { date, iso: `${date.year}-${pad2(date.month)}-${pad2(date.day)}`, weekday, purpose: opts.purpose, person: opts.person, place: opts.place, daytimeOnly: opts.daytimeOnly ?? true, lang: opts.lang }
+    const ctx: DayCtx = { date, iso: isoOf(date), weekday, purpose: opts.purpose, person: opts.person, place: opts.place, daytimeOnly: opts.daytimeOnly ?? true, lang: opts.lang }
     const results = list.map((a) => artDay(a, ctx)).filter((x): x is ArtDay => !!x)
     if (!results.length) continue
     out.push({ date, iso: ctx.iso, weekday, arts: results, ...combine(results) })

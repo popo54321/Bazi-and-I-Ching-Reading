@@ -19,7 +19,8 @@ import { HUA_TEXT, PALACE_TEXT } from '../../../systems/ziwei/texts'
 import { flowMonth, lunarOf, periodFor, ziweiChart, type FlowDay, type ZiweiChart } from '../../../systems/ziwei/ziwei'
 import { byMonths, cached, offsetLabel, type ExportCtx, type ExportPerson } from '../context'
 import { dashList as list } from '../../../core/text'
-import { WEEKDAY, isoOf, type DayRef } from '../range'
+import { WEEKDAY, type DayRef } from '../range'
+import { isoOf } from '../../../core/time'
 import type { ArtExport } from './types'
 
 const pillarsOf = (p: ExportPerson) => p.chart.pillars.map((x) => ({ key: x.key, stem: x.stem, branch: x.branch }))

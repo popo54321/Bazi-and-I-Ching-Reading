@@ -7,7 +7,8 @@ import { PURPOSES, PURPOSE_GROUPS, forPurpose, purposeById, ruleId } from '../pu
 import { BANGKOK } from '../../systems/vedic/panchang'
 import { artDay } from './finder'
 import { gdPerson } from './person'
-import { ART_ORDER, pad2, type ArtDay, type ArtId } from './types'
+import { pad2 } from '../../core/time'
+import { ART_ORDER, type ArtDay, type ArtId } from './types'
 
 const po = gdPerson(
   computeChart({ date: { year: 1994, month: 4, day: 15 }, time: { hour: 9, minute: 31 }, timeZone: 'Asia/Bangkok', longitude: 100.5, latitude: 13.75, gender: 'male', useTrueSolarTime: false, ziHourRule: 'next-day' }),

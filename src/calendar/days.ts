@@ -3,6 +3,7 @@ import { BRANCHES, STEMS, type Pillar, type Stem, parsePillar, stemIndex } from 
 import { getSolarTermsSpan, type SolarTermMoment } from './solarTerms.ts';
 import type { ZiHourRule } from '../shared/settings.ts';
 import { LIBRARY_UTC_OFFSET, type LocalDateTime, addMinutes, daysInMonth, formatDate, shiftOffset } from './time.ts';
+import { pad2 } from '../core/time/date.ts';
 
 export const MIN_YEAR = 1583; // first full Gregorian year; earlier dates mix Julian/Gregorian rules
 export const MAX_YEAR = 9999;
@@ -58,11 +59,10 @@ function pillarsAt(local: LocalDateTime, utcOffset: number): { month: Pillar; ye
 export function hourPillars(dayStem: Stem, rule: ZiHourRule = 'next-day'): HourPillar[] {
   const base = (stemIndex(dayStem) % 5) * 2; // Five Rats rule
   const out: HourPillar[] = [];
-  const pad = (n: number) => String(n).padStart(2, '0');
   out.push({ range: '00:00–01:00', pillar: { stem: STEMS[base % 10], branch: '子' } });
   for (let b = 1; b < 12; b++) {
     const start = b * 2 - 1;
-    out.push({ range: `${pad(start)}:00–${pad(start + 2)}:00`, pillar: { stem: STEMS[(base + b) % 10], branch: BRANCHES[b] } });
+    out.push({ range: `${pad2(start)}:00–${pad2(start + 2)}:00`, pillar: { stem: STEMS[(base + b) % 10], branch: BRANCHES[b] } });
   }
   out.push({ range: '23:00–24:00', pillar: { stem: STEMS[(base + 12) % 10], branch: '子' }, ...(rule === 'next-day' ? { nextDay: true } : {}) });
   return out;
@@ -96,14 +96,13 @@ export function getCalendar(year: number, opts: CalendarOptions = {}): CalendarD
       const start = pillarsAt({ year, month, day, hour: 0, minute: 0, second: 0 }, utcOffset);
       const todays = termsByDate.get(date) ?? [];
       const jie = todays.find((t) => t.kind === 'jie');
-      const pad = (n: number) => String(n).padStart(2, '0');
-      const entry: CalendarDay = {
+          const entry: CalendarDay = {
         date,
         weekday: WEEKDAYS[solar.getWeek()],
         day: parsePillar(lunar.getDayInGanZhi()),
         month: start.month,
         year: start.year,
-        terms: todays.map((t) => ({ zh: t.zh, en: t.en, kind: t.kind, time: `${pad(t.at.hour)}:${pad(t.at.minute)}` })),
+        terms: todays.map((t) => ({ zh: t.zh, en: t.en, kind: t.kind, time: `${pad2(t.at.hour)}:${pad2(t.at.minute)}` })),
         lunar: { month: lunar.getMonthInChinese(), day: lunar.getDayInChinese(), leap: lunar.getMonth() < 0 },
         officer: lunar.getZhiXing(),
         clash: lunar.getDayChongDesc(),
@@ -112,7 +111,7 @@ export function getCalendar(year: number, opts: CalendarOptions = {}): CalendarD
       if (jie) {
         // One minute after the term, to be safely past the boundary.
         const after = pillarsAt(addMinutes(jie.at, 1), utcOffset);
-        entry.monthChange = { at: `${pad(jie.at.hour)}:${pad(jie.at.minute)}`, month: after.month, year: after.year };
+        entry.monthChange = { at: `${pad2(jie.at.hour)}:${pad2(jie.at.minute)}`, month: after.month, year: after.year };
       }
       days.push(entry);
     }

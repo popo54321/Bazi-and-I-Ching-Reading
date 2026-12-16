@@ -7,8 +7,8 @@ import { pick, useLang } from '../i18n/lang'
 import { tFor } from '../core/text'
 import { BAZI_WORDS, type BaziWords } from '../reading/baziWords'
 import { flowNoteFacts, relFacts } from '../reading/baziReading'
+import { pad2 } from '../core/time'
 
-const pad = (n: number) => String(n).padStart(2, '0')
 
 function God({ g, w }: { g: TenGod; w: BaziWords }) {
   return (
@@ -46,8 +46,8 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
           · {w.polEl(dm.polarity, dm.element)}
           {t('. Day and hour pillars use ', ' เสาวันและเสายามใช้')}
           {chart.input.useTrueSolarTime ? t('true solar time', 'เวลาสุริยะจริง') : t('clock time', 'เวลานาฬิกา')}{' '}
-          {u.year}-{pad(u.month)}-{pad(u.day)}
-          {chart.input.time && ` ${pad(u.hour)}:${pad(u.minute)}`}
+          {u.year}-{pad2(u.month)}-{pad2(u.day)}
+          {chart.input.time && ` ${pad2(u.hour)}:${pad2(u.minute)}`}
           {chart.solarCorrectionMinutes !== 0 &&
             (lang === 'th'
               ? ` (ห่างจากเวลานาฬิกา ${chart.solarCorrectionMinutes > 0 ? '+' : ''}${chart.solarCorrectionMinutes} นาที)`
@@ -174,19 +174,19 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
           {lang === 'th' ? (
             <p className="small muted">
               {chart.luck.forward ? 'เดินหน้า' : 'เดินถอยหลัง'} วัยจรแรกเริ่มหลังเกิด {chart.luck.startAfter.years} ปี {chart.luck.startAfter.months} เดือน{' '}
-              {chart.luck.startAfter.days} วัน ราววันที่ {chart.luck.startDate.year}-{pad(chart.luck.startDate.month)}-{pad(chart.luck.startDate.day)}
+              {chart.luck.startAfter.days} วัน ราววันที่ {chart.luck.startDate.year}-{pad2(chart.luck.startDate.month)}-{pad2(chart.luck.startDate.day)}
             </p>
           ) : (
             <p className="small muted">
               Running {chart.luck.forward ? 'forward' : 'backward'}. First pillar starts {chart.luck.startAfter.years} years{' '}
               {chart.luck.startAfter.months} months {chart.luck.startAfter.days} days after birth, around{' '}
-              {chart.luck.startDate.year}-{pad(chart.luck.startDate.month)}-{pad(chart.luck.startDate.day)}.
+              {chart.luck.startDate.year}-{pad2(chart.luck.startDate.month)}-{pad2(chart.luck.startDate.day)}.
             </p>
           )}
           <div className="luck">
             {chart.luck.pillars.map((l, i, all) => {
               // Exact changeover: each pillar starts on the same day of the year, ten years apart.
-              const md = `${pad(chart.luck.startDate.month)}-${pad(chart.luck.startDate.day)}`
+              const md = `${pad2(chart.luck.startDate.month)}-${pad2(chart.luck.startDate.day)}`
               const today = new Date().toISOString().slice(0, 10)
               const starts = (p: { startYear: number }) => `${p.startYear}-${md}`
               const next = all[i + 1]

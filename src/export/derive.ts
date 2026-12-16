@@ -4,6 +4,7 @@ import { STEM_INFO, BRANCH_INFO, splitGanZhi } from "../shared/ganzhi";
 import { LunarUtil, Solar } from "lunar-typescript";
 import { analyseChart, palaces } from "../shared/analysis";
 import { assessPillar } from "../shared/flow";
+import { dateAtOffset } from "../core/time";
 
 // Tables are shared with the chart generator so both use the same hidden stems.
 export const STEMS = STEM_INFO;
@@ -92,7 +93,7 @@ export function elementCounts(pillars: PillarInput[]) {
  * Beijing time, so the instant is read there.
  */
 export function yearPillarFor(date: Date): PillarInput {
-  const bj = new Date(date.getTime() + 8 * 3600_000);
+  const bj = dateAtOffset(date.getTime(), 8);
   const lunar = Solar.fromYmdHms(
     bj.getUTCFullYear(), bj.getUTCMonth() + 1, bj.getUTCDate(),
     bj.getUTCHours(), bj.getUTCMinutes(), bj.getUTCSeconds(),

@@ -1,11 +1,12 @@
 import { Solar } from 'lunar-typescript'
 import { A } from '../../astro/ephemeris'
 import type { ChartResult } from '../../chart/engine/chart'
+import { dateAtOffset, daysInMonth, type YMD } from '../../core/time'
 
 export type Star = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
 export type Palace = 'C' | 'NW' | 'W' | 'NE' | 'S' | 'N' | 'SW' | 'E' | 'SE'
 export type Element = 'water' | 'earth' | 'wood' | 'metal' | 'fire'
-export type YMD = { year: number; month: number; day: number }
+export type { YMD } from '../../core/time'
 
 export const STARS: Record<Star, { ja: string; kana: string; en: string; element: Element; colour: string; hex: string; home: Palace; trigram: string }> = {
   1: { ja: '一白水星', kana: 'いっぱくすいせい', en: 'One White Water', element: 'water', colour: 'white', hex: '#8a9bb0', home: 'N', trigram: '坎' },
@@ -47,7 +48,7 @@ const jdn = (d: YMD) => Math.floor(Date.UTC(d.year, d.month - 1, d.day) / 864000
 export const dayCycle = (d: YMD) => (((jdn(d) + 49) % 60) + 60) % 60
 
 function jstJdn(date: Date) {
-  const t = new Date(date.getTime() + 9 * 3600_000)
+  const t = dateAtOffset(date.getTime(), 9)
   return jdn({ year: t.getUTCFullYear(), month: t.getUTCMonth() + 1, day: t.getUTCDate() })
 }
 function nearestJiazi(j: number) {
@@ -163,7 +164,7 @@ export function dayInfo(d: YMD): DayInfo {
 
 /** Solar year and month (1 = 寅 month) of a moment, by the exact solar terms. */
 export function solarYearMonth(ms: number): { year: number; month: number; yearBranch: string; monthBranch: string } {
-  const t = new Date(ms + 8 * 3600_000)
+  const t = dateAtOffset(ms, 8)
   const l = Solar.fromYmdHms(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate(), t.getUTCHours(), t.getUTCMinutes(), 0).getLunar()
   const yg = l.getYearInGanZhiExact()
   const mid = Solar.fromYmd(t.getUTCFullYear(), 7, 1).getLunar().getYearInGanZhiExact()
@@ -239,6 +240,6 @@ export function dayDirections(c: NineStarChart, info: DayInfo): DirectionInfo[] 
 }
 
 export function nineStarMonth(year: number, month: number): DayInfo[] {
-  const n = new Date(Date.UTC(year, month, 0)).getUTCDate()
+  const n = daysInMonth(year, month)
   return Array.from({ length: n }, (_, i) => dayInfo({ year, month, day: i + 1 }))
 }

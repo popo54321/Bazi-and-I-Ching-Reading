@@ -5,6 +5,7 @@ import { dayStar, type Star, type YMD } from '../ninestar/ninestar'
 import { pick, type Lang } from '../../i18n/lang'
 import { BRANCHES } from './flyingstars'
 import { EN, FLYINGSTARS_WORDS, type Activity, type FlyingStarsWords } from './words'
+import { daysInMonth } from '../../core/time'
 
 export type { Activity }
 export type Verdict = 'good' | 'neutral' | 'bad'
@@ -81,7 +82,7 @@ export function dayGanzhi(d: YMD): string {
 }
 
 export function fsMonth(year: number, month: number, lang: Lang = 'en'): FsDay[] {
-  const n = new Date(Date.UTC(year, month, 0)).getUTCDate()
+  const n = daysInMonth(year, month)
   return Array.from({ length: n }, (_, i) => fsDay({ year, month, day: i + 1 }, lang))
 }
 

@@ -48,11 +48,7 @@ export const formatDate = (t: Pick<LocalDateTime, 'year' | 'month' | 'day'>) => 
 export const formatTime = (t: LocalDateTime) => `${pad(t.hour)}:${pad(t.minute)}`;
 export const formatDateTime = (t: LocalDateTime) => `${formatDate(t)} ${formatTime(t)}`;
 
-export function daysInMonth(year: number, month: number): number {
-  const d = new Date(0);
-  d.setUTCFullYear(year, month, 0);
-  return d.getUTCDate();
-}
+export { daysInMonth } from '../core/time/date.ts';
 
 export function formatOffset(offset: number): string {
   const sign = offset < 0 ? '-' : '+';

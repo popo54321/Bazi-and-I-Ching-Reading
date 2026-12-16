@@ -13,6 +13,7 @@ import { doubleHours } from './chinese'
 import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot, type YMD } from './types'
 import { ruleId } from '../purposes'
 import { gdWords, type FsAffliction, type FsStarWhy, type GoodDaysWords } from './words'
+import { dateAtOffset } from '../../core/time'
 
 const ACT: Record<string, Activity | undefined> = {
   move: 'move', property: 'move', bed: 'move',
@@ -114,7 +115,7 @@ function solstices(year: number) {
   let s = solCache.get(year)
   if (!s) {
     const ymd = (d: Date) => {
-      const t = new Date(d.getTime() + 8 * 3_600_000)
+      const t = dateAtOffset(d.getTime(), 8)
       return t.getUTCFullYear() * 10000 + (t.getUTCMonth() + 1) * 100 + t.getUTCDate()
     }
     const x = A.Seasons(year)

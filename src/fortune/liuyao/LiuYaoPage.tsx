@@ -9,6 +9,7 @@ import { LIUYAO_WORDS, type LiuyaoWords } from './words'
 import '../../iching/plum.css'
 import '../../people/people.css'
 import './liuyao.css'
+import { pad2 } from '../../core/time'
 
 interface Saved {
   at: string
@@ -29,8 +30,7 @@ function nowMoment(): Moment {
   const d = new Date()
   return { year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate(), hour: d.getHours(), minute: d.getMinutes() }
 }
-const pad = (n: number) => String(n).padStart(2, '0')
-const toLocal = (m: Moment) => `${m.year}-${pad(m.month)}-${pad(m.day)}T${pad(m.hour)}:${pad(m.minute)}`
+const toLocal = (m: Moment) => `${m.year}-${pad2(m.month)}-${pad2(m.day)}T${pad2(m.hour)}:${pad2(m.minute)}`
 function fromLocal(s: string): Moment | null {
   const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(s)
   return m ? { year: +m[1], month: +m[2], day: +m[3], hour: +m[4], minute: +m[5] } : null

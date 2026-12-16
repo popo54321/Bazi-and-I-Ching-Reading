@@ -21,6 +21,7 @@ import { thaiChart, upcomingTransits, type Body } from '../systems/thai/thai'
 import { pick, type Lang } from '../i18n/lang'
 import { EN, YA_WORDS, type ThaiPoint, type YaWords } from './words'
 import { safeOr } from '../core/text'
+import { dateAtOffset } from '../core/time'
 
 export type Tone = 'good' | 'mixed' | 'hard' | 'neutral'
 
@@ -62,7 +63,7 @@ export const YA_ART: Partial<Record<ArtId, { name: string; how: string }>> = EN.
 export const fmtYmd = (d: YMD, lang: Lang = 'en') => pick(YA_WORDS, lang).date(d)
 const ymdOf = (ms: number): YMD => {
   // Dates are given on Bangkok's calendar (UTC+7), where the app's places and the user live.
-  const d = new Date(ms + 7 * 3_600_000)
+  const d = dateAtOffset(ms, 7)
   return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() }
 }
 const msOf = (d: YMD, hour = 12) => Date.UTC(d.year, d.month - 1, d.day, hour - 7)

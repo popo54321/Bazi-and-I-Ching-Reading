@@ -8,6 +8,7 @@ import { BRANCH_INFO } from '../shared/ganzhi'
 import type { ZiHourRule } from '../shared/settings'
 import { tr, type Lang } from '../i18n/lang'
 import { tFor } from '../core/text'
+import { pad2 } from '../core/time'
 
 export function personInput(form: FormState, ziHourRule: ZiHourRule): ChartInput {
   return formToInput({ ...form, ziHourRule })
@@ -28,8 +29,7 @@ const HOUR_RANGE: Record<string, string> = {
 }
 const HOUR_RANGE_TH: Record<string, string> = Object.fromEntries(Object.entries(HOUR_RANGE).map(([k, v]) => [k, v.replace(' to ', ' ถึง ')]))
 const ANIMAL_TH: Record<string, string> = { 子: 'ชวด', 丑: 'ฉลู', 寅: 'ขาล', 卯: 'เถาะ', 辰: 'มะโรง', 巳: 'มะเส็ง', 午: 'มะเมีย', 未: 'มะแม', 申: 'วอก', 酉: 'ระกา', 戌: 'จอ', 亥: 'กุน' }
-const pad = (n: number) => String(n).padStart(2, '0')
-const hhmm = (h: number, m: number) => `${pad(h)}:${pad(m)}`
+const hhmm = (h: number, m: number) => `${pad2(h)}:${pad2(m)}`
 const pillarText = (c: ChartResult, k: 'day' | 'hour') => {
   const p = c.pillars.find((x) => x.key === k)
   return p ? `${p.stem}${p.branch}` : ''
@@ -132,7 +132,7 @@ export function toMyChart(c: ChartResult, name?: string): MyChart {
     name: name || undefined,
     gender: c.input.gender,
     birthYear: c.input.date.year,
-    birth: `${c.input.date.year}-${pad(c.input.date.month)}-${pad(c.input.date.day)}${t ? ` ${pad(t.hour)}:${pad(t.minute)}` : ''}`,
+    birth: `${c.input.date.year}-${pad2(c.input.date.month)}-${pad2(c.input.date.day)}${t ? ` ${pad2(t.hour)}:${pad2(t.minute)}` : ''}`,
     pillars: { year: gz('year')!, month: gz('month')!, day: gz('day')!, hour: gz('hour') },
   }
 }

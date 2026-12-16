@@ -1,11 +1,10 @@
 // Shared pieces of the calendar export: the person, the place, the range and small text helpers.
 import type { ChartResult } from '../../chart/engine/chart'
-import type { Place } from '../../calendar/gooddays/types'
 import type { Reading } from '../../reading/types'
 import type { Home } from '../../systems/flyingstars/home'
 import type { NameEntry } from '../../systems/numerology/names'
-import { BANGKOK } from '../../systems/vedic/panchang'
-import type { DayRef, YMD } from './range'
+import { BANGKOK, type Place, type YMD } from '../../core/time'
+import type { DayRef } from './range'
 import { monthsOf } from './range'
 
 export interface ExportPerson {
@@ -65,7 +64,7 @@ export function byMonths<T>(ctx: Pick<ExportCtx, 'from' | 'to'>, month: (year: n
 // ---------- Text helpers ----------
 
 /** 24-hour "HH:MM" of a moment in a time zone. */
-export function hhmm(ms: number, timeZone: string): string {
+export function hhmmIn(ms: number, timeZone: string): string {
   return new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ms))
 }
 /** "YYYY-MM-DD" of a moment in a time zone. */
@@ -75,9 +74,9 @@ export function isoIn(ms: number, timeZone: string): string {
 /** "HH:MM", with the date in front when it falls on another day than `dayIso`. */
 export function timeOn(ms: number, timeZone: string, dayIso: string): string {
   const d = isoIn(ms, timeZone)
-  return d === dayIso ? hhmm(ms, timeZone) : `${d} ${hhmm(ms, timeZone)}`
+  return d === dayIso ? hhmmIn(ms, timeZone) : `${d} ${hhmmIn(ms, timeZone)}`
 }
-export const dateTimeIn = (ms: number, timeZone: string) => `${isoIn(ms, timeZone)} ${hhmm(ms, timeZone)}`
+export const dateTimeIn = (ms: number, timeZone: string) => `${isoIn(ms, timeZone)} ${hhmmIn(ms, timeZone)}`
 
 /** UTC offset of a zone at a moment, as "UTC+07:00". */
 export function offsetLabel(timeZone: string, ms: number): string {

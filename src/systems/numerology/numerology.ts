@@ -1,5 +1,6 @@
 // Numerology calculations: Pythagorean (main method, after Hans Decoz's procedures),
 // Chaldean (after Cheiro) and the shared date cycles. Pure functions, no state.
+import type { YMD } from '../../core/time'
 
 export const MASTERS = [11, 22, 33] as const
 export const KARMIC_DEBTS = [13, 14, 16, 19] as const
@@ -199,11 +200,7 @@ export function nameNumbers(name: string, y: YRule = 'auto'): NameNumbers | null
 
 // ---------- Birth date ----------
 
-export interface YMD {
-  year: number
-  month: number
-  day: number
-}
+export type { YMD } from '../../core/time'
 
 export interface Cycle {
   number: Reduced

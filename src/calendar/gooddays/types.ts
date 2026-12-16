@@ -3,17 +3,12 @@ import { getLang, type Lang, type Tr } from '../../i18n/lang'
 import type { Purpose } from '../goodDays'
 import type { Almanac } from '../almanac'
 import type { GdPerson } from './person'
+import { WAKING, pad2, type Place, type YMD } from '../../core/time'
+
+export type { Place, YMD } from '../../core/time'
 
 export type ArtId = 'bazi' | 'thai' | 'western' | 'ninestar' | 'saju' | 'numerology' | 'flyingstars' | 'ziwei' | 'vedic'
 export type Grade = 'Excellent' | 'Good' | 'Fair' | 'Avoid'
-export type YMD = { year: number; month: number; day: number }
-
-export interface Place {
-  name: string
-  latitude: number
-  longitude: number
-  timeZone: string
-}
 
 export type SlotRating = 'good' | 'fair' | 'poor'
 
@@ -105,7 +100,6 @@ export function gradeOf(score: number, blocked: boolean, cut: [number, number, n
 }
 
 export const round1 = (n: number) => Math.round(n * 10) / 10
-export const pad2 = (n: number) => String(n).padStart(2, '0')
 export const hm = (minutes: number) => `${pad2(Math.floor((((minutes % 1440) + 1440) % 1440) / 60))}:${pad2(((Math.round(minutes) % 60) + 60) % 60)}`
 
 /** Minimal builder for an ArtDay: collect points, reasons and warnings. */
@@ -131,12 +125,9 @@ export class Tally {
   }
 }
 
-export const DAY_FROM = 7 * 60
-export const DAY_TO = 21 * 60
-
 /** The slots that fall in waking hours, clipped to 07:00 to 21:00. */
 export function wakingSlots(slots: TimeSlot[]): TimeSlot[] {
   return slots
-    .filter((s) => s.to > DAY_FROM && s.from < DAY_TO)
-    .map((s) => ({ ...s, from: Math.max(s.from, DAY_FROM), to: Math.min(s.to, DAY_TO) }))
+    .filter((s) => s.to > WAKING.from && s.from < WAKING.to)
+    .map((s) => ({ ...s, from: Math.max(s.from, WAKING.from), to: Math.min(s.to, WAKING.to) }))
 }

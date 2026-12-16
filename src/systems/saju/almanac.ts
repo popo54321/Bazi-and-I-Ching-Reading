@@ -10,6 +10,7 @@
 // lunar-typescript, which works in Beijing time.
 import * as A from 'astronomy-engine'
 import { BRANCHES, STEMS, type Branch, type Stem } from '../../shared/ganzhi'
+import { daysInMonth } from '../../core/time'
 
 const DAY = 86_400_000
 const KST = 9 * 3_600_000
@@ -305,7 +306,7 @@ export function koreanMonth(year: number, month: number): KoreanDay[] {
   const ws = termsAround(year).find((t) => t.hanja === '冬至' && fromDayNumber(t.day).year === year - 1)
   const hansik = ws ? ws.day + 105 : NaN
   const days: KoreanDay[] = []
-  const last = new Date(Date.UTC(year, month, 0)).getUTCDate()
+  const last = daysInMonth(year, month)
   for (let d = 1; d <= last; d++) {
     const n = dayNumber(year, month, d)
     const lm = months.find((x) => x.start <= n && n < x.end)!

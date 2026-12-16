@@ -14,7 +14,8 @@ import type { ArtExport, ArtState } from './arts/types'
 import { numerologyExport, westernExport } from './arts/west'
 import { demote, offsetLabel, pickPlace, readingText, type ExportCtx, type ExportPerson, type PlaceChoice } from './context'
 import { dashList as list } from '../../core/text'
-import { MAX_DAYS, WEEKDAY, daysBetween, isoOf, monthsOf, pad2, spanDays, type YMD } from './range'
+import { daysInMonth, isoOf, pad2, type YMD } from '../../core/time'
+import { MAX_DAYS, WEEKDAY, daysBetween, monthsOf, spanDays } from './range'
 
 const BY_ID: Record<SystemId, ArtExport> = {
   bazi: baziExport,
@@ -98,8 +99,7 @@ function ctxFor(req: ExportRequest, person: ExportPerson, from: YMD, to: YMD, to
 function chunks(from: YMD, to: YMD): { from: YMD; to: YMD }[] {
   return monthsOf(from, to).map(({ year, month }) => {
     const a = year === from.year && month === from.month ? from : { year, month, day: 1 }
-    const last = new Date(Date.UTC(year, month, 0)).getUTCDate()
-    const b = year === to.year && month === to.month ? to : { year, month, day: last }
+    const b = year === to.year && month === to.month ? to : { year, month, day: daysInMonth(year, month) }
     return { from: a, to: b }
   })
 }

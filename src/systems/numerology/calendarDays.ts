@@ -1,5 +1,6 @@
 // Days of a month in numerology: the Universal Day and, for a person, the Personal Day.
 import { ageOn, cycleAt, inFamily, personalDay, single, universalDay, type CycleNumber, type DateNumbers, type YMD } from './numerology'
+import { daysInMonth } from '../../core/time'
 
 export type DayFeel = 'mine' | 'good' | 'test' | 'neutral'
 
@@ -18,7 +19,7 @@ export function dayFeel(pd: number, lifePath: number, challenge: number): DayFee
 }
 
 export function numerologyMonth(year: number, month: number, me?: { birth: YMD; date: DateNumbers }): NumDay[] {
-  const n = new Date(Date.UTC(year, month, 0)).getUTCDate()
+  const n = daysInMonth(year, month)
   return Array.from({ length: n }, (_, k) => {
     const date = { year, month, day: k + 1 }
     const ud = universalDay(year, month, k + 1)

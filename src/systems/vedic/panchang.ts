@@ -4,14 +4,9 @@
 import { localToUtc } from '../../chart/engine/time'
 import { A } from '../../astro/ephemeris'
 import { BAD_YOGAS, nakshatraOf, panchangIndices, sunMoon, type Graha } from './vedic'
+import { daysInMonth, pad2, type Place } from '../../core/time'
 
-export interface Place {
-  name: string
-  latitude: number
-  longitude: number
-  timeZone: string
-}
-export const BANGKOK: Place = { name: 'Bangkok', latitude: 13.75, longitude: 100.5, timeZone: 'Asia/Bangkok' }
+export { BANGKOK, type Place } from '../../core/time'
 
 export interface Limb {
   index: number
@@ -115,11 +110,10 @@ export function amantaMonth(ms: number): { month: number; adhika: boolean; newMo
   return { month: (s0 + 1) % 12, adhika: s0 === s1, newMoon: nm }
 }
 
-const pad = (n: number) => String(n).padStart(2, '0')
 
 export function panchangMonth(year: number, month: number, place: Place): PanchangDay[] {
   const obs = new A.Observer(place.latitude, place.longitude, 0)
-  const nDays = new Date(Date.UTC(year, month, 0)).getUTCDate()
+  const nDays = daysInMonth(year, month)
   const midnight = (d: number) => localToUtc({ year, month, day: d, hour: 0, minute: 0 }, place.timeZone)
   const rises: number[] = []
   for (let d = 1; d <= nDays + 2; d++) rises.push(sunEvent(obs, 1, midnight(d)))
@@ -169,7 +163,7 @@ export function panchangMonth(year: number, month: number, place: Place): Pancha
     const good = [2, 3, 5, 7, 10, 11, 12, 13, 15, 17, 18, 20, 22, 25, 26, 27].includes(t) && !BAD_YOGAS.has(p.yoga) && !cautions.length
 
     days.push({
-      iso: `${year}-${pad(month)}-${pad(d)}`,
+      iso: `${year}-${pad2(month)}-${pad2(d)}`,
       date: { year, month, day: d },
       weekday: wd,
       sunrise,

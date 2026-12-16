@@ -1,7 +1,7 @@
 // Good days and Today as calendar events, for a calendar file a phone can open.
 import type { DayResult } from './finder'
 import { ART_NAMES, type ArtDay, type Place, type TimeSlot, type YMD } from './types'
-import { bestStretch, goodStretches, hhmm, type IcsEvent } from '../ics'
+import { bestStretch, goodStretches, hhmmWrap, type IcsEvent } from '../ics'
 
 export type EventShape = 'day' | 'best'
 
@@ -28,7 +28,7 @@ function notes(d: DayResult, c: Common, slot?: TimeSlot): string {
   const head = [
     `Picked by Destiny Atlas${c.name ? ` for ${c.name}` : ''}, for: ${c.purpose.en}.`,
     d.arts.length > 1 ? `${d.agree} of ${d.arts.length} arts say good${d.against ? `, ${d.against} say avoid` : ''}.` : '',
-    slot ? `${hhmm(slot.from)}–${hhmm(slot.to)} is the longest stretch the ${d.arts.length > 1 ? 'arts rate good together' : 'art rates good'}. Times are for ${c.place.name}.` : '',
+    slot ? `${hhmmWrap(slot.from)}–${hhmmWrap(slot.to)} is the longest stretch the ${d.arts.length > 1 ? 'arts rate good together' : 'art rates good'}. Times are for ${c.place.name}.` : '',
   ].filter(Boolean)
   return [...head, '', ...d.arts.map(artLine), '', 'A tradition to reflect on, not a promise of how things will go.'].join('\n')
 }

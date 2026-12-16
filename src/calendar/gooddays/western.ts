@@ -10,6 +10,7 @@ import { zoneOffsetMinutes } from '../../chart/engine/time'
 import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from './types'
 import { forPurpose, ruleId } from '../purposes'
 import { gdWords, type GoodDaysWords } from './words'
+import { WAKING } from '../../core/time'
 
 /** Purposes that involve cutting, which the old Full Moon rule keeps away from. */
 const SURGERY = new Set(['medical', 'surgery', 'dental', 'cosmetic'])
@@ -185,8 +186,8 @@ export function westernDay(ctx: DayCtx): ArtDay {
   const tz = ctx.place.timeZone
   const sun = sunDay(ctx.date, ctx.place)
   const noon = (sun.sunrise + sun.sunset) / 2
-  const dayFrom = ctx.daytimeOnly ? Math.max(sun.midnight + 7 * H, sun.sunrise) : sun.sunrise
-  const dayTo = ctx.daytimeOnly ? sun.midnight + 21 * H : sun.sunset
+  const dayFrom = ctx.daytimeOnly ? Math.max(sun.midnight + WAKING.from * 60_000, sun.sunrise) : sun.sunrise
+  const dayTo = ctx.daytimeOnly ? sun.midnight + WAKING.to * 60_000 : sun.sunset
 
   const moonLon = pointLon('Moon', new Date(noon))
   const ms = Math.floor(moonLon / 30)
