@@ -1,9 +1,7 @@
 import { useMemo, useState } from 'react'
 import { KEYS, useMonthState } from '../../core/store'
 import NumberInput from '../../shared/NumberInput'
-import { activePerson, usePeople } from '../../people/people'
-import { chartFor } from '../../people/personChart'
-import { useZiHourRule } from '../../shared/settings'
+import { usePerson } from '../../people/usePerson'
 import Board from './Board'
 import { flowMonth, periodFor, ziweiChart, type FlowDay, type ZiweiChart } from './ziwei'
 import { pick, tr, useLang, type Lang } from '../../i18n/lang'
@@ -21,17 +19,13 @@ const WEEK_TH = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.']
 const monthsOf = (lang: Lang) => (lang === 'th' ? MONTHS_TH : MONTHS)
 
 /** The person this calendar is for: the one marked as "me", or else the active person. */
-function usePerson() {
-  const s = usePeople()
-  const [zi] = useZiHourRule()
+function useWho() {
+  const who = usePerson()
   return useMemo(() => {
-    const p = activePerson(s)
-    if (!p) return null
-    const { chart } = chartFor(p.form, zi)
-    if (!chart) return null
-    const z = ziweiChart(chart)
-    return { name: p.form.name.trim() || tr({ en: 'this person', th: 'คนนี้' }), isMe: p.id === s.meId, chart: z }
-  }, [s, zi])
+    if (!who) return null
+    const z = ziweiChart(who.chart)
+    return { name: who.person.form.name.trim() || tr({ en: 'this person', th: 'คนนี้' }), isMe: who.isMe, chart: z }
+  }, [who])
 }
 
 export default function ZiweiCalendar() {
@@ -41,7 +35,7 @@ export default function ZiweiCalendar() {
     const t = new Date()
     return `${t.getFullYear()}-${t.getMonth() + 1}-${t.getDate()}`
   })
-  const who = usePerson()
+  const who = useWho()
   const [lang] = useLang()
   const w = pick(ZIWEI_WORDS, lang)
   const zc = ZW_CAL[lang]

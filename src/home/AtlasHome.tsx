@@ -6,7 +6,7 @@ import type { KeyboardEvent } from 'react'
 import { GROUPS, groupText, saveGroupChoice, type GroupId } from '../systems/groups'
 import { tr, useLang, type Tr } from '../i18n/lang'
 import { usePageArt } from '../systems/pageTheme'
-import { activePerson, usePeople } from '../people/people'
+import { useActivePerson } from '../people/usePerson'
 import { DEFAULT_FORM } from '../chart/formState'
 import './atlas.css'
 
@@ -72,8 +72,7 @@ export default function AtlasHome({ links, onGo }: { links: AtlasLink[]; onGo: (
   usePageArt(null)
   const [lang] = useLang()
   const t = (x: Tr) => tr(x, lang)
-  const s = usePeople()
-  const person = activePerson(s)
+  const { person } = useActivePerson()
   const hasPerson = JSON.stringify(person.form) !== JSON.stringify(DEFAULT_FORM)
   const name = person.form.name.trim()
   const openGroup = (g: GroupId) => {

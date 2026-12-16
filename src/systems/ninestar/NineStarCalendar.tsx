@@ -1,9 +1,7 @@
 import { useMemo, useState } from 'react'
 import { KEYS, useMonthState } from '../../core/store'
 import NumberInput from '../../shared/NumberInput'
-import { activePerson, usePeople } from '../../people/people'
-import { chartFor } from '../../people/personChart'
-import { useZiHourRule } from '../../shared/settings'
+import { usePerson } from '../../people/usePerson'
 import Board from './Board'
 import { STARS, board, dayDirections, monthPeriod, nineStarChart, nineStarMonth, relation, solarYearMonth, type DayInfo, type NineStarChart } from './ninestar'
 import { starName } from './reading'
@@ -42,15 +40,11 @@ const MARK_TH: Record<string, { en: string; text: string }> = {
 const ROK_CLASS: Record<string, string> = { 大安: 'rok-taian', 仏滅: 'rok-butsumetsu' }
 
 function useMe() {
-  const s = usePeople()
-  const [zi] = useZiHourRule()
+  const who = usePerson()
   return useMemo(() => {
-    const me = activePerson(s)
-    if (!me) return null
-    const { chart } = chartFor(me.form, zi)
-    if (!chart) return null
-    return { name: me.form.name.trim() || tr({ en: 'you', th: 'คุณ' }), chart: nineStarChart(chart) }
-  }, [s, zi])
+    if (!who) return null
+    return { name: who.person.form.name.trim() || tr({ en: 'you', th: 'คุณ' }), chart: nineStarChart(who.chart) }
+  }, [who])
 }
 
 const feelOf = (me: NineStarChart, d: DayInfo) => {

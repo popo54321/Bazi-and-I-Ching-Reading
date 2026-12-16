@@ -1,9 +1,7 @@
 import { useMemo, useState } from 'react'
 import { KEYS, useMonthState } from '../../core/store'
 import NumberInput from '../../shared/NumberInput'
-import { activePerson, usePeople } from '../../people/people'
-import { chartFor } from '../../people/personChart'
-import { useZiHourRule } from '../../shared/settings'
+import { usePerson } from '../../people/usePerson'
 import { pick, tr, useLang, type Lang } from '../../i18n/lang'
 import { DAY_PLANET_EN, DAY_PLANET_TH, S, SIGN_EN, THAI_DIGIT, lunarEn, thaiChart, type DayPlanet } from './thai'
 import { dayScore, taksaFeel, thaiMonth, thaiTime, yamAttakan, type ThaiDay } from './thaiDays'
@@ -49,16 +47,12 @@ const HOLY_EN: Record<string, string> = {
 }
 
 function useMe() {
-  const s = usePeople()
-  const [zi] = useZiHourRule()
+  const who = usePerson()
   return useMemo(() => {
-    const me = activePerson(s)
-    if (!me) return null
-    const { chart } = chartFor(me.form, zi)
-    if (!chart) return null
-    const c = thaiChart(chart)
-    return { name: me.form.name.trim() || tr({ en: 'you', th: 'คุณ' }), planet: c.weekday.planet }
-  }, [s, zi])
+    if (!who) return null
+    const c = thaiChart(who.chart)
+    return { name: who.person.form.name.trim() || tr({ en: 'you', th: 'คุณ' }), planet: c.weekday.planet }
+  }, [who])
 }
 
 function shortLunar(d: ThaiDay) {

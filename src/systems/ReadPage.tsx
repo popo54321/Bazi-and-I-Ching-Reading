@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
-import { activePerson, personLabel, usePeople } from '../people/people'
-import { chartFor } from '../people/personChart'
-import { useZiHourRule } from '../shared/settings'
+import { personLabel } from '../people/people'
+import { usePersonChart } from '../people/usePerson'
 import SystemsPage from './SystemsPage'
 import FamilyPage from './FamilyPage'
 import { FAMILIES, familyOf, groupOfArt, useGroupChoice } from './groups'
@@ -15,11 +14,9 @@ import '../chart/chart.css'
 import '../people/people.css'
 
 export default function ReadPage({ onEdit }: { onEdit: () => void }) {
-  const s = usePeople()
-  const person = activePerson(s)
-  const [zi] = useZiHourRule()
+  const result = usePersonChart()
+  const { person, index } = result
   const [choice, choose, clearFocus] = useGroupChoice()
-  const result = useMemo(() => chartFor(person.form, zi), [person.form, zi])
   const name = person.form.name.trim() || undefined
   const family = choice.group ? familyOf(choice.group) : null
   // Lucky colours and Life periods are views across every art, so they take the place of the family page.
@@ -33,7 +30,7 @@ export default function ReadPage({ onEdit }: { onEdit: () => void }) {
     <div className="read-page">
       <div className="card read-bar">
         <p className="small read-who">
-          <b>{personLabel(person, s.people.indexOf(person), getLang())}</b> · {person.form.date}
+          <b>{personLabel(person, index, getLang())}</b> · {person.form.date}
           {person.form.timeUnknown ? '' : ` ${person.form.time}`}{' '}
           <button className="link" onClick={onEdit}>
             {tr({ en: 'edit details', th: 'แก้ไขข้อมูล' })}

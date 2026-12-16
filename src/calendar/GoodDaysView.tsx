@@ -23,7 +23,7 @@ import { thaiList } from '../i18n/thai'
 import { GRADE_TH, WEEKDAY_TH } from './words.th'
 import { GROUP_THEME } from '../systems/themes'
 import SlotTimeline from './gooddays/SlotTimeline'
-import { useGdPerson } from './gooddays/useGdPerson'
+import { usePerson } from '../people/usePerson'
 import { timesPlace, type TimesChoice } from './gooddays/timesPlace'
 import PlaceSearch from '../chart/PlaceSearch'
 import { Note } from '../systems/PlainTerm'
@@ -315,7 +315,7 @@ function DayCard({ d, all, waking, picked, onPick, lang }: { d: DayResult; all: 
 }
 
 export default function GoodDaysView() {
-  const who = useGdPerson()
+  const who = usePerson()
   const [lang] = useLang()
   const T = tFor(lang)
   const [art, setArtState] = useState<Choice>(loadArt)
@@ -344,7 +344,7 @@ export default function GoodDaysView() {
   const all = arts.length > 1
   const max = all ? MAX_ALL : MAX_ONE
   const span = Math.min(Math.max(days || 1, 1), max)
-  const person = useChart && who ? who.person : null
+  const person = useChart && who ? who.views : null
 
   const results = useMemo(() => {
     const [y, m, d] = from.split('-').map(Number)

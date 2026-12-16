@@ -1,9 +1,7 @@
 import { useMemo, useState } from 'react'
 import { KEYS, useMonthState } from '../../core/store'
 import NumberInput from '../../shared/NumberInput'
-import { activePerson, usePeople } from '../../people/people'
-import { chartFor } from '../../people/personChart'
-import { useZiHourRule } from '../../shared/settings'
+import { usePerson } from '../../people/usePerson'
 import { POINT_GLYPH, SIGN_GLYPH, placePoint, BODIES, type Point } from '../../astro/ephemeris'
 import { pick, tr, useLang } from '../../i18n/lang'
 import { transits, westernChart } from './western'
@@ -20,16 +18,14 @@ const hm = (d: Date) => `${String(d.getHours()).padStart(2, '0')}:${String(d.get
 const dm = (d: Date, w: WesternWords) => `${d.getDate()} ${w === WESTERN_WORDS.en ? w.months[d.getMonth()].slice(0, 3) : w.months[d.getMonth()]}`
 
 function useMe() {
-  const s = usePeople()
-  const [zi] = useZiHourRule()
+  const who = usePerson()
   return useMemo(() => {
-    const me = activePerson(s)
-    const { chart } = chartFor(me.form, zi)
-    if (!chart) return null
+    if (!who) return null
+    const { person: me, chart } = who
     const { latitude, longitude } = chart.input
     const natal = westernChart(chart.utcMillis, { timeKnown: !!chart.input.time, latitude, longitude })
     return { name: me.form.name.trim() || 'you', natal, place: latitude != null && longitude != null ? { latitude, longitude } : null }
-  }, [s, zi])
+  }, [who])
 }
 
 const GLYPH = ['●', '◐', '○', '◑']

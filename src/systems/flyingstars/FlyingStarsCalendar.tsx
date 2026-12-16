@@ -2,9 +2,7 @@ import { useMemo, useState } from 'react'
 import { KEYS, useMonthState } from '../../core/store'
 import NumberInput from '../../shared/NumberInput'
 import { activityWord } from '../../calendar/almanac'
-import { activePerson, usePeople } from '../../people/people'
-import { chartFor } from '../../people/personChart'
-import { useZiHourRule } from '../../shared/settings'
+import { usePerson } from '../../people/usePerson'
 import { STARS, board, solarYearMonth } from '../ninestar/ninestar'
 import { avoidDay, clashesPerson, fsMonth, type Activity, type FsDay } from './calendarDays'
 import { BRANCH_ANIMAL, BRANCHES, monthOverlay, yearBranchOf, yearOverlay, type Overlay, type Palace } from './flyingstars'
@@ -22,16 +20,13 @@ const WEEK: Record<Lang, string[]> = { en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', '
 const ACTS: Activity[] = ['move', 'renovate', 'start']
 
 function useMe() {
-  const s = usePeople()
-  const [zi] = useZiHourRule()
+  const who = usePerson()
   return useMemo(() => {
-    const me = activePerson(s)
-    if (!me) return null
-    const { chart } = chartFor(me.form, zi)
-    if (!chart) return null
+    if (!who) return null
+    const { person: me, chart } = who
     const sy = solarYearMonth(chart.utcMillis).year
     return { name: me.form.name.trim(), yearBranch: yearBranchOf(sy), homes: loadHomes(me.id) }
-  }, [s, zi])
+  }, [who])
 }
 
 function marks(o: Overlay, year?: Overlay): Partial<Record<Palace, string[]>> {

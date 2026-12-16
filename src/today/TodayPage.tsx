@@ -11,7 +11,7 @@ import TodayTimeline from './TodayTimeline'
 import { HOUR_ADVICE, artDayLine, dayAdvice, slotWords, splitBest } from './plainToday'
 import { ART_NAMES, ART_ORDER, artNameIn, hm, type ArtDay, type ArtId, type Grade, type Place, type SlotRating } from '../calendar/gooddays/types'
 import type { GdPerson } from '../calendar/gooddays/person'
-import { useGdPerson } from '../calendar/gooddays/useGdPerson'
+import { usePerson } from '../people/usePerson'
 import { FAMILIES, familyOf, groupOfArt } from '../systems/groups'
 import { usePageArt } from '../systems/pageTheme'
 import { BANGKOK } from '../core/time'
@@ -82,7 +82,7 @@ function artsFor(iso: string, purposeId: string, place: Place, waking: boolean, 
 
 export default function TodayPage() {
   usePageArt(null)
-  const who = useGdPerson()
+  const who = usePerson()
   const [lang] = useLang()
   const [saved, setSaved] = useState(load)
   const set = (patch: Partial<Saved>) => {
@@ -98,7 +98,7 @@ export default function TodayPage() {
   const iso = now.iso
   const { purpose: purposeId, place: placeChoice, waking } = saved
   const birthPlace = who?.birthPlace ?? null
-  const person = who?.person ?? null
+  const person = who?.views ?? null
 
   // About 25 ms for all nine arts, so recomputing on each 30-second clock tick is fine.
   const atPlace = placeChoice === 'birth' && birthPlace ? birthPlace : BANGKOK

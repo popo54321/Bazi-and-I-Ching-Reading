@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { KEYS, useMonthState } from '../../core/store'
 import NumberInput from '../../shared/NumberInput'
-import { activePerson, usePeople } from '../../people/people'
+import { useActivePerson } from '../../people/usePerson'
 import { ageOn, cycleAt, cycleLabel, dateNumbers, label, personalMonth, personalYear, single, universalMonth, universalYear, type DateNumbers, type YMD } from './numerology'
 import { numerologyMonth, type NumDay } from './calendarDays'
 import { pick, tr, useLang } from '../../i18n/lang'
@@ -18,15 +18,15 @@ interface Me {
   date: DateNumbers
 }
 
+/** Numerology needs only the birth date, so it reads the person without a chart. */
 function useMe(): Me | null {
-  const s = usePeople()
+  const { person: me } = useActivePerson()
   return useMemo(() => {
-    const me = activePerson(s)
     const [year, month, day] = me.form.date.split('-').map(Number)
     if (!year || !month || !day) return null
     const birth = { year, month, day }
     return { name: me.form.name.trim() || tr({ en: 'you', th: 'คุณ' }), birth, date: dateNumbers(birth) }
-  }, [s])
+  }, [me])
 }
 
 export default function NumerologyCalendar() {
