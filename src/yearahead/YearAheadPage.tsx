@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react'
 import '../calendar/calendar.css'
 import './yearahead.css'
-import { useGdPerson } from '../calendar/gooddays/useGdPerson'
+import { usePerson } from '../people/usePerson'
 import { usePageArt } from '../systems/pageTheme'
 import { filterYear, fmtYmd, yearAhead, yearArts, type Tone, type YaMonth } from './yearAhead'
 import type { ArtId } from '../calendar/gooddays/types'
@@ -139,13 +139,13 @@ function ToneKey() {
 
 export default function YearAheadPage() {
   usePageArt(null)
-  const who = useGdPerson()
+  const who = usePerson()
   const [lang] = useLang()
   const w = pick(YA_WORDS, lang)
   const choices = useMemo(() => startChoices(lang), [lang])
   const [startKey, setStartKey] = useState(choices[0].key)
   const start = choices.find((c) => c.key === startKey) ?? choices[0]
-  const person = who?.person ?? null
+  const person = who?.views ?? null
   // About half a second of sums, so only when the person or the start month changes.
   const full = useMemo(() => (person ? yearAhead(person, { year: start.year, month: start.month }, 12, lang) : null), [person, start.year, start.month, lang])
   const [hidden, setHidden] = useState<ArtId[]>(loadHidden)

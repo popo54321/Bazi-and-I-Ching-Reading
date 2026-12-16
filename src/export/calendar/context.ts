@@ -6,6 +6,7 @@ import type { NameEntry } from '../../systems/numerology/names'
 import { BANGKOK, type Place, type YMD } from '../../core/time'
 import type { DayRef } from './range'
 import { monthsOf } from './range'
+import { birthPlace } from '../../people/personChart'
 
 export interface ExportPerson {
   id: string
@@ -32,11 +33,7 @@ export interface ExportCtx {
   today: Date
 }
 
-/** The birth place of a chart, when it has coordinates. */
-export function birthPlace(c: ChartResult): Place | null {
-  const { latitude, longitude, timeZone, placeName } = c.input
-  return latitude != null && longitude != null ? { name: placeName || 'birth place', latitude, longitude, timeZone } : null
-}
+export { birthPlace }
 
 export function pickPlace(c: ChartResult, choice: PlaceChoice): { place: Place; fallback: boolean } {
   if (choice === 'bangkok') return { place: BANGKOK, fallback: false }

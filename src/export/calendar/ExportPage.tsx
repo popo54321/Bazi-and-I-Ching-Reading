@@ -1,8 +1,9 @@
 // The Export tab: pick a person, the arts and a time frame, and get one Markdown
 // document that Claude can read: the profiles, the periods and a day-by-day calendar.
 import { useMemo, useRef, useState } from 'react'
-import { activePerson, personLabel, usePeople, type Person } from '../../people/people'
-import { chartFor } from '../../people/personChart'
+import { personLabel } from '../../people/people'
+import PersonSelect from '../../people/PersonSelect'
+import { personFor, usePersonChart, type PersonResult } from '../../people/usePerson'
 import { useZiHourRule } from '../../shared/settings'
 import { PurposeOptions } from '../../calendar/PurposeOptions'
 import { FAMILIES, familyArts } from '../../systems/groups'
@@ -99,9 +100,9 @@ function saveOptions(o: Options): void {
 }
 
 /** A saved person as the export needs them, or an error when the birth details do not work. */
-function exportPerson(p: Person | undefined, label: string, zi: Parameters<typeof chartFor>[1], names: NameEntry): { person?: ExportPerson; error?: string } {
-  if (!p) return {}
-  const { chart, error } = chartFor(p.form, zi)
+function exportPerson(r: PersonResult | null, names: NameEntry): { person?: ExportPerson; error?: string } {
+  if (!r) return {}
+  const { person: p, name: label, chart, error } = r
   if (!chart) return { error: `${label}: ${error ?? tr({ en: 'the birth details are incomplete.', th: 'ข้อมูลเกิดยังไม่ครบ' })}` }
   return { person: { id: p.id, name: label, chart, names } }
 }
@@ -125,7 +126,8 @@ function blocks(parts: Part[]): Part[] {
 const fileSafe = (s: string) => s.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'person'
 
 export default function ExportPage() {
-  const s = usePeople()
+  const who = usePersonChart()
+  const s = who.people
   const [lang] = useLang()
   const t = tFor(lang)
   const [zi] = useZiHourRule()
@@ -147,14 +149,14 @@ export default function ExportPage() {
   const setInclude = (i: Partial<Include>) => update({ include: { ...opts.include, ...i } })
 
   const index = (id: string) => s.people.findIndex((x) => x.id === id)
-  const mainP = activePerson(s)
+  const mainP = who.person
   const secondP = secondId && secondId !== mainP.id ? s.people.find((x) => x.id === secondId) : undefined
   const mainNames = useNameEntry(mainP.id)
   const secondNames = useNameEntry(secondP?.id)
-  const mainLabel = personLabel(mainP, index(mainP.id))
-  const secondLabel = secondP ? personLabel(secondP, index(secondP.id)) : ''
-  const main = useMemo(() => exportPerson(mainP, mainLabel, zi, mainNames), [mainP, mainLabel, zi, mainNames])
-  const second = useMemo(() => exportPerson(secondP, secondLabel, zi, secondNames), [secondP, secondLabel, zi, secondNames])
+  // The first person comes from the header; the second is worked out the same way.
+  const whoB = useMemo(() => (secondP ? personFor(s, secondP, zi) : null), [s, secondP, zi])
+  const main = useMemo(() => exportPerson(who, mainNames), [who, mainNames])
+  const second = useMemo(() => exportPerson(whoB, secondNames), [whoB, secondNames])
 
   // The range: a preset counts from today; Custom uses the two dates as typed.
   const range = useMemo(() => {
@@ -246,16 +248,7 @@ export default function ExportPage() {
           </p>
           <label className="small">
             {t('Second person, for compatibility (optional)', 'คนที่สอง สำหรับดูดวงสมพงษ์ (ไม่ใส่ก็ได้)')}{' '}
-            <select value={secondP?.id ?? ''} onChange={(e) => setSecondId(e.target.value)}>
-              <option value="">{t('None', 'ไม่มี')}</option>
-              {s.people.map((p, i) =>
-                p.id === mainP.id ? null : (
-                  <option key={p.id} value={p.id}>
-                    {personLabel(p, i, lang)} · {p.form.date}
-                  </option>
-                ),
-              )}
-            </select>
+            <PersonSelect value={secondP?.id ?? ''} onChange={setSecondId} lang={lang} exclude={mainP.id} none={t('None', 'ไม่มี')} showDate />
           </label>
           {secondP && <p className="small muted">{t("The second person's birth details, profiles and periods are added. Day-by-day lines are for the first person only.", 'เพิ่มข้อมูลเกิด ข้อมูลดวง และช่วงดวงของคนที่สองด้วย ส่วนบรรทัดรายวันเป็นของคนแรกเท่านั้น')}</p>}
         </fieldset>

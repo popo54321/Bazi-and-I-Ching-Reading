@@ -3,8 +3,10 @@ import ChartForm from '../chart/ChartForm'
 import type { FormState } from '../chart/formState'
 import { useZiHourRule } from '../shared/settings'
 import { BRANCH_INFO, STEM_INFO } from '../core/ganzhi'
-import { activePerson, addPerson, downloadPeople, importPeople, personLabel, removePerson, setActive, setLocked, setMe, updatePerson, usePeople } from './people'
-import { chartFor, timeNotes } from './personChart'
+import { addPerson, downloadPeople, importPeople, personLabel, removePerson, setActive, setLocked, setMe, updatePerson } from './people'
+import { timeNotes } from './personChart'
+import { usePersonChart } from './usePerson'
+import PersonSelect from './PersonSelect'
 import { useLang } from '../i18n/lang'
 import { tFor } from '../core/text'
 import { ANIMAL_TH, ELEMENT_TH } from '../fortune/terms.th'
@@ -15,10 +17,10 @@ const PILLAR_TH: Record<string, string> = { year: 'ปี', month: 'เดือ
 const ELEMENT_EN: Record<string, string> = { Wood: 'wood', Fire: 'fire', Earth: 'earth', Metal: 'metal', Water: 'water' }
 
 export default function ProfilePage({ onRead }: { onRead: () => void }) {
-  const s = usePeople()
+  const result = usePersonChart()
+  const { people: s, person } = result
   const [lang] = useLang()
   const t = tFor(lang)
-  const person = activePerson(s)
   const [zi, setZi] = useZiHourRule()
   const form = useMemo(() => ({ ...person.form, ziHourRule: zi }), [person.form, zi])
   const locked = !!person.locked
@@ -27,7 +29,6 @@ export default function ProfilePage({ onRead }: { onRead: () => void }) {
     if (f.ziHourRule !== zi) setZi(f.ziHourRule)
     updatePerson(person.id, f)
   }
-  const result = useMemo(() => chartFor(person.form, zi), [person.form, zi])
   const notes = useMemo(() => timeNotes(person.form, zi, lang), [person.form, zi, lang])
   const label = personLabel(person, undefined, lang)
   const fileRef = useRef<HTMLInputElement>(null)
@@ -48,13 +49,7 @@ export default function ProfilePage({ onRead }: { onRead: () => void }) {
     <div className="profile-page">
       <section className="card people-bar">
         <div className="people-list">
-          {s.people.map((p, i) => (
-            <button key={p.id} className={`person-chip${p.id === person.id ? ' active' : ''}`} onClick={() => setActive(p.id)}>
-              {personLabel(p, i, lang)}
-              {p.id === s.meId && <span className="me-tag">{t('me', 'ฉัน')}</span>}
-              {p.locked && <span className="lock-tag" title={t('Locked', 'ล็อกอยู่')}>🔒</span>}
-            </button>
-          ))}
+          <PersonSelect value={person.id} onChange={setActive} lang={lang} chips />
           <button className="person-chip add" onClick={() => addPerson()}>
             {t('+ Add person', '+ เพิ่มคน')}
           </button>

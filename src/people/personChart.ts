@@ -8,7 +8,7 @@ import { BRANCH_INFO, type Branch } from '../core/ganzhi'
 import type { ZiHourRule } from '../shared/settings'
 import type { Lang } from '../i18n/lang'
 import { tFor } from '../core/text'
-import { pad2 } from '../core/time'
+import { pad2, type Place } from '../core/time'
 
 export function personInput(form: FormState, ziHourRule: ZiHourRule): ChartInput {
   return formToInput({ ...form, ziHourRule })
@@ -21,6 +21,12 @@ export function chartFor(form: FormState, ziHourRule: ZiHourRule): { chart?: Cha
   } catch (e) {
     return { error: (e as Error).message }
   }
+}
+
+/** The birth place of a chart, when it has coordinates. */
+export function birthPlace(c: ChartResult): Place | null {
+  const { latitude, longitude, timeZone, placeName } = c.input
+  return latitude != null && longitude != null ? { name: placeName || 'birth place', latitude, longitude, timeZone } : null
 }
 
 const HOUR_RANGE: Record<string, string> = {

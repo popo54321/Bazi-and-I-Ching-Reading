@@ -1,9 +1,8 @@
 import { useMemo, useState } from 'react'
 import { KEYS, read, useMonthState, write } from '../../core/store'
 import NumberInput from '../../shared/NumberInput'
-import { activePerson, personLabel, usePeople } from '../../people/people'
-import { chartFor } from '../../people/personChart'
-import { useZiHourRule } from '../../shared/settings'
+import { personLabel } from '../../people/people'
+import { usePerson } from '../../people/usePerson'
 import { BANGKOK, LUNAR_MONTHS, TARAS, panchangMonth, personalDay, type Limb, type PanchangDay, type Place } from './panchang'
 import { vedicFromChart } from './reading'
 import { KARANA_GLOSS, SPECIAL_TEXT, YOGA_GLOSS } from './texts'
@@ -37,19 +36,17 @@ const chandraTh = (cb: { house: number; good: boolean | null }) =>
 const tithiDay = (t: number) => `${t <= 15 ? 'ขึ้น' : 'แรม'} ${((t - 1) % 15) + 1} ค่ำ`
 const placeTh = (name: string) => (name === BANGKOK.name ? 'กรุงเทพฯ' : name === 'birth place' ? 'สถานที่เกิด' : name)
 
-function usePerson() {
-  const s = usePeople()
-  const [zi] = useZiHourRule()
+function useMe() {
+  const who = usePerson()
   return useMemo(() => {
-    const p = activePerson(s)
-    const { chart } = chartFor(p.form, zi)
-    if (!chart) return null
+    if (!who) return null
+    const { person: p, index, chart } = who
     const v = vedicFromChart(chart)
     const moon = v.grahas[1]
     const { latitude, longitude, timeZone, placeName } = chart.input
     const place: Place | null = latitude != null && longitude != null ? { name: placeName || p.form.place?.name || 'birth place', latitude, longitude, timeZone } : null
-    return { name: personLabel(p, s.people.indexOf(p), getLang()), nak: moon.nak, moonSign: moon.sign, place }
-  }, [s, zi])
+    return { name: personLabel(p, index, getLang()), nak: moon.nak, moonSign: moon.sign, place }
+  }, [who])
 }
 
 const localIso = (ms: number, tz: string) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms))
@@ -58,7 +55,7 @@ export default function VedicCalendar() {
   const [ym, setYm] = useMonthState(KEYS.vedicCalendar)
   const [usePersonPlace, setUsePersonPlace] = useState(() => read(KEYS.vedicCalendarPlace) !== 'bangkok')
   const [selected, setSelected] = useState<string>()
-  const me = usePerson()
+  const me = useMe()
   const set = (p: Partial<typeof ym>) => {
     setYm(p)
     setSelected(undefined)
@@ -176,7 +173,7 @@ export default function VedicCalendar() {
 
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
 
-export function DayDetail({ d, place, me }: { d: PanchangDay; place: Place; me: ReturnType<typeof usePerson> }) {
+export function DayDetail({ d, place, me }: { d: PanchangDay; place: Place; me: ReturnType<typeof useMe> }) {
   const tz = place.timeZone
   const vc = VD_CAL.en
   const t = (ms: number) => `${fmtTime(ms, tz)}${localIso(ms, tz) !== d.iso ? ' (next day)' : ''}`
@@ -257,7 +254,7 @@ export function DayDetail({ d, place, me }: { d: PanchangDay; place: Place; me: 
 }
 
 /** The day in Thai. Same facts as DayDetail; the English one feeds nothing else. */
-export function DayDetailTh({ d, place, me }: { d: PanchangDay; place: Place; me: ReturnType<typeof usePerson> }) {
+export function DayDetailTh({ d, place, me }: { d: PanchangDay; place: Place; me: ReturnType<typeof useMe> }) {
   const tz = place.timeZone
   const vc = VD_CAL.th
   const t = (ms: number) => `${fmtTime(ms, tz)} น.${localIso(ms, tz) !== d.iso ? ' (วันถัดไป)' : ''}`

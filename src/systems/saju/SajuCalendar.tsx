@@ -2,10 +2,8 @@ import { useMemo, useState } from 'react'
 import { KEYS, useMonthState } from '../../core/store'
 import NumberInput from '../../shared/NumberInput'
 import { lifeStage, naYinOf } from '../../chart/engine/chart'
-import { activePerson, usePeople } from '../../people/people'
-import { chartFor } from '../../people/personChart'
+import { usePerson } from '../../people/usePerson'
 import { pairKey, SIX_CLASH, tenGod, type Branch, type Stem } from '../../core/ganzhi'
-import { useZiHourRule } from '../../shared/settings'
 import { koreanMonth, type KoreanDay } from './almanac'
 import { BRANCH_KO, BRANCH_TTI, STAGE_KO, STEM_KO, TEN_GOD_KO, gzKo } from './korean'
 import { pick, useLang, type Lang } from '../../i18n/lang'
@@ -35,18 +33,15 @@ interface Me {
 }
 
 function useMe(): Me | null {
-  const s = usePeople()
-  const [zi] = useZiHourRule()
+  const who = usePerson()
   return useMemo(() => {
     // The person marked as "me", or else the person picked on the Read page.
-    const p = activePerson(s)
-    if (!p) return null
-    const { chart } = chartFor(p.form, zi)
-    if (!chart) return null
+    if (!who) return null
+    const { person: p, chart } = who
     const day = chart.pillars.find((x) => x.key === 'day')!
     const year = chart.pillars.find((x) => x.key === 'year')!
     return { name: p.form.name.trim() || 'you', dayStem: day.stem, dayBranch: day.branch, yearBranch: year.branch }
-  }, [s, zi])
+  }, [who])
 }
 
 const clashes = (a: Branch, b: Branch) => SIX_CLASH.has(pairKey(a, b))

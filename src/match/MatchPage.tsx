@@ -2,10 +2,10 @@
 import { useMemo, useState } from 'react'
 import '../calendar/calendar.css'
 import './match.css'
-import { gdPerson } from '../calendar/gooddays/person'
-import { activePerson, personLabel, usePeople, type Person } from '../people/people'
-import { chartFor } from '../people/personChart'
-import { useZiHourRule, type ZiHourRule } from '../shared/settings'
+import { personLabel, type Person } from '../people/people'
+import PersonSelect from '../people/PersonSelect'
+import { personFor, usePersonChart, type PersonView } from '../people/usePerson'
+import { useZiHourRule } from '../shared/settings'
 import { useNameEntry } from '../systems/numerology/names'
 import { usePageArt } from '../systems/pageTheme'
 import CopyText from '../systems/CopyText'
@@ -66,10 +66,8 @@ const OVERALL: Record<MatchTone, Record<Purpose, { en: string; th: string }>> = 
   },
 }
 
-function toMatchPerson(p: Person | undefined, label: string, zi: ZiHourRule, names: MatchPerson['names']): MatchPerson | null {
-  if (!p) return null
-  const { chart } = chartFor(p.form, zi)
-  return chart ? { ...gdPerson(chart, label), names } : null
+function toMatchPerson(v: PersonView | null | undefined, names: MatchPerson['names']): MatchPerson | null {
+  return v ? { ...v.views, names } : null
 }
 
 function ArtCard({ m, purpose, lang }: { m: ArtMatch; purpose: Purpose; lang: Lang }) {
@@ -218,7 +216,8 @@ export default function MatchPage() {
   usePageArt(null)
   const [lang] = useLang()
   const t = tFor(lang)
-  const s = usePeople()
+  const who = usePersonChart()
+  const s = who.people
   const [zi] = useZiHourRule()
   const [saved, setSaved] = useState<Saved>(loadSaved)
   const update = (x: Saved) => {
@@ -227,35 +226,24 @@ export default function MatchPage() {
     writeJson(KEYS.match, next) // storage full or blocked: skipped
   }
   const people = s.people
-  const pa = activePerson(s)
+  const pa: Person | undefined = who.person
   const pb = people.find((p) => p.id === saved.b && p.id !== pa?.id) ?? people.find((p) => p.id !== pa?.id)
   const purpose: Purpose = isPurpose(saved.purpose) ? saved.purpose : 'love'
   const namesA = useNameEntry(pa?.id)
   const namesB = useNameEntry(pb?.id)
   const nA = JSON.stringify(namesA)
   const nB = JSON.stringify(namesB)
+  // The first person comes from the header; the second is worked out the same way.
+  const whoB = useMemo(() => (pb ? personFor(s, pb, zi) : null), [s, pb, zi])
   const result = useMemo(() => {
-    const label = (p: Person | undefined) => (p ? personLabel(p, people.indexOf(p)) : '')
-    const a = toMatchPerson(pa, label(pa), zi, JSON.parse(nA))
-    const b = toMatchPerson(pb, label(pb), zi, JSON.parse(nB))
+    const a = toMatchPerson(who.view, JSON.parse(nA))
+    const b = toMatchPerson(whoB?.view, JSON.parse(nB))
     if (!a || !b) return null
     const m = compare(a, b, purpose, undefined, lang)
     // The text for an AI chat stays English, whatever the page shows.
     const en = lang === 'en' ? m : compare(a, b, purpose, undefined, 'en')
     return { a, b, m, en, v: matchAdvice(m, a, b, lang), vEn: matchAdvice(en, a, b, 'en') }
-  }, [people, pa, pb, zi, purpose, nA, nB, lang])
-
-  const pick = (which: 'a' | 'b', value: string, other?: Person) => (
-    <select value={value} onChange={(e) => update({ [which]: e.target.value })}>
-      {people.map((p, i) =>
-        p.id === other?.id ? null : (
-          <option key={p.id} value={p.id}>
-            {personLabel(p, i, getLang())} · {p.form.date}
-          </option>
-        ),
-      )}
-    </select>
-  )
+  }, [who.view, whoB, purpose, nA, nB, lang])
 
   return (
     <div className="calendar match-page">
@@ -277,7 +265,7 @@ export default function MatchPage() {
               {t('First person:', 'คนแรก:')} <b>{personLabel(pa, people.indexOf(pa), getLang())}</b> <span className="muted">{t('(change at the top of the page)', '(เปลี่ยนได้ที่ด้านบนของหน้า)')}</span>
             </p>
             <label>
-              {t('Second person', 'คนที่สอง')} {pick('b', pb.id, pa)}
+              {t('Second person', 'คนที่สอง')} <PersonSelect value={pb.id} onChange={(b) => update({ b })} lang={getLang()} exclude={pa.id} showDate />
             </label>
             <label>
               {t('Match for', 'ดูคู่แบบ')}
