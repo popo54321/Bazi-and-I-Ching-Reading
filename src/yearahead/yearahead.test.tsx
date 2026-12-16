@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server'
 import { computeChart } from '../chart/engine/chart'
 import { gdPerson } from '../calendar/gooddays/person'
 import YearAheadPage from './YearAheadPage'
-import { monthTone, yearAhead, type ArtMonth } from './yearAhead'
+import { filterYear, monthTone, yearAhead, yearArts, type ArtMonth } from './yearAhead'
 
 const mem = new Map<string, string>()
 beforeAll(() => {
@@ -85,5 +85,21 @@ describe('Year ahead', () => {
     expect(html).toContain('Month by month')
     expect(html).toContain('Best months')
     expect(html).toContain('Dates to note')
+  })
+
+  it('filters arts out and works the marks out again', () => {
+    expect(filterYear(ya, [])).toBe(ya)
+    const arts = yearArts(ya)
+    expect(arts).toContain('bazi')
+    const onlyBazi = filterYear(ya, arts.filter((a) => a !== 'bazi'))
+    for (const m of onlyBazi.months) {
+      expect(m.arts.map((a) => a.art)).toEqual(['bazi'])
+      expect(m.tone).toBe(monthTone(m.arts).tone)
+    }
+    expect(onlyBazi.events.every((e) => e.art === 'bazi')).toBe(true)
+    for (const m of onlyBazi.best) expect(m.tone).toBe('good')
+    const none = filterYear(ya, arts)
+    expect(none.months.every((m) => m.tone === 'neutral' && !m.arts.length)).toBe(true)
+    expect(none.events).toEqual([])
   })
 })

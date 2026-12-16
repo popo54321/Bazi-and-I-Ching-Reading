@@ -22,6 +22,17 @@
 </select>
 </label>
 </div>
+<div class="ya-filter" role="group" aria-label="Arts to show">
+<span class="small muted">Show:</span>
+<button class="person-chip active" aria-pressed="true">Bazi</button>
+<button class="person-chip active" aria-pressed="true">Hindu</button>
+<button class="person-chip active" aria-pressed="true">Western</button>
+<button class="person-chip active" aria-pressed="true">Nine Star Ki</button>
+<button class="person-chip active" aria-pressed="true">Zi Wei</button>
+<button class="person-chip active" aria-pressed="true">Numerology</button>
+<button class="person-chip active" aria-pressed="true">Thai</button>
+<button class="link-btn small">Clear all</button>
+</div>
 <div class="card ya-summary">
 <p>
 <b>Best months:</b> <!-- -->March 2027, December 2026, February 2027.</p>
@@ -751,6 +762,17 @@
 <option value="2027-12">December 2027</option>
 </select>
 </label>
+</div>
+<div class="ya-filter" role="group" aria-label="ศาสตร์ที่จะแสดง">
+<span class="small muted">แสดง:</span>
+<button class="person-chip active" aria-pressed="true">Bazi</button>
+<button class="person-chip active" aria-pressed="true">Hindu</button>
+<button class="person-chip active" aria-pressed="true">Western</button>
+<button class="person-chip active" aria-pressed="true">Nine Star Ki</button>
+<button class="person-chip active" aria-pressed="true">Zi Wei</button>
+<button class="person-chip active" aria-pressed="true">Numerology</button>
+<button class="person-chip active" aria-pressed="true">Thai</button>
+<button class="link-btn small">ไม่เลือกเลย</button>
 </div>
 <div class="card ya-summary">
 <p>

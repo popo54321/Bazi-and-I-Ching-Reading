@@ -5,7 +5,8 @@ import '../calendar/calendar.css'
 import './yearahead.css'
 import { useGdPerson } from '../calendar/gooddays/useGdPerson'
 import { usePageArt } from '../systems/pageTheme'
-import { fmtYmd, yearAhead, type Tone, type YaMonth } from './yearAhead'
+import { filterYear, fmtYmd, yearAhead, yearArts, type Tone, type YaMonth } from './yearAhead'
+import type { ArtId } from '../calendar/gooddays/types'
 import { YA_WORDS } from './words'
 import { pick, tr, useLang, type Lang, type Tr } from '../i18n/lang'
 import { dateAtOffset } from '../core/time'
@@ -17,6 +18,24 @@ const TONE: Record<Tone, Tr> = {
   neutral: { en: 'Not rated', th: 'ไม่ให้คะแนน' },
 }
 const toneWord = (t: Tone) => tr(TONE[t])
+
+const KEY = 'bazi.yearahead.v1'
+/** Arts switched off with the filter, kept between visits. */
+function loadHidden(): ArtId[] {
+  try {
+    const v = JSON.parse(globalThis.localStorage?.getItem(KEY) ?? '{}') as { hidden?: unknown }
+    return Array.isArray(v.hidden) ? v.hidden.filter((a): a is ArtId => typeof a === 'string') : []
+  } catch {
+    return []
+  }
+}
+function saveHidden(hidden: ArtId[]) {
+  try {
+    globalThis.localStorage?.setItem(KEY, JSON.stringify({ hidden }))
+  } catch {
+    /* storage full or blocked */
+  }
+}
 /** Short month names for the strip. */
 const STRIP: Record<Lang, string[]> = {
   en: YA_WORDS.en.months.map((m) => m.slice(0, 3)),
@@ -123,7 +142,15 @@ export default function YearAheadPage() {
   const start = choices.find((c) => c.key === startKey) ?? choices[0]
   const person = who?.person ?? null
   // About half a second of sums, so only when the person or the start month changes.
-  const ya = useMemo(() => (person ? yearAhead(person, { year: start.year, month: start.month }, 12, lang) : null), [person, start.year, start.month, lang])
+  const full = useMemo(() => (person ? yearAhead(person, { year: start.year, month: start.month }, 12, lang) : null), [person, start.year, start.month, lang])
+  const [hidden, setHidden] = useState<ArtId[]>(loadHidden)
+  const setHide = (next: ArtId[]) => {
+    setHidden(next)
+    saveHidden(next)
+  }
+  const ya = useMemo(() => (full ? filterYear(full, hidden) : null), [full, hidden])
+  const allArts = full ? yearArts(full) : []
+  const artName = (a: ArtId) => w.art[a]?.name ?? a
   const title = tr({ en: 'Year ahead 流年', th: 'ปีข้างหน้า 流年' })
 
   if (!who || !person || !ya) {
@@ -162,6 +189,25 @@ export default function YearAheadPage() {
           </select>
         </label>
       </div>
+
+      <div className="ya-filter" role="group" aria-label={tr({ en: 'Arts to show', th: 'ศาสตร์ที่จะแสดง' })}>
+        <span className="small muted">{tr({ en: 'Show:', th: 'แสดง:' })}</span>
+        {allArts.map((a) => (
+          <button key={a} className={`person-chip${hidden.includes(a) ? '' : ' active'}`} aria-pressed={!hidden.includes(a)} onClick={() => setHide(hidden.includes(a) ? hidden.filter((x) => x !== a) : [...hidden, a])}>
+            {artName(a)}
+          </button>
+        ))}
+        {hidden.some((a) => allArts.includes(a)) ? (
+          <button className="link-btn small" onClick={() => setHide([])}>
+            {tr({ en: 'Show all', th: 'แสดงทั้งหมด' })}
+          </button>
+        ) : (
+          <button className="link-btn small" onClick={() => setHide([...allArts])}>
+            {tr({ en: 'Clear all', th: 'ไม่เลือกเลย' })}
+          </button>
+        )}
+      </div>
+      {allArts.every((a) => hidden.includes(a)) && <p className="card small">{tr({ en: 'No art is chosen. Tap an art above to show it.', th: 'ยังไม่ได้เลือกศาสตร์ แตะชื่อศาสตร์ด้านบนเพื่อแสดง' })}</p>}
 
       <div className="card ya-summary">
         <p>
