@@ -1,5 +1,6 @@
 import { POINT_GLYPH, SIGNS, SIGN_GLYPH } from '../../astro/ephemeris'
 import type { WesternChart } from './western'
+import { tr } from '../../i18n/lang'
 
 const EL_COLOUR: Record<string, string> = { Fire: 'var(--fire)', Earth: 'var(--earth)', Air: 'var(--gold)', Water: 'var(--water)' }
 const SIGN_EL = ['Fire', 'Earth', 'Air', 'Water']
@@ -26,7 +27,7 @@ export default function Wheel({ chart, size = 360 }: { chart: WesternChart; size
     shown.push({ key: p.key, lon: p.lon, at })
   }
   return (
-    <svg viewBox={`0 0 ${size} ${size}`} className="wheel" role="img" aria-label="Natal chart wheel">
+    <svg viewBox={`0 0 ${size} ${size}`} className="wheel" role="img" aria-label={tr({ en: 'Natal chart wheel', th: 'วงดวงกำเนิด' })}>
       <circle cx={c} cy={c} r={rO} fill="none" stroke="var(--border)" />
       <circle cx={c} cy={c} r={rS} fill="none" stroke="var(--border)" />
       <circle cx={c} cy={c} r={rI} fill="none" stroke="var(--border)" />
@@ -81,7 +82,7 @@ export default function Wheel({ chart, size = 360 }: { chart: WesternChart; size
       })}
       {chart.asc && (
         <text x={6} y={c - 6} fontSize="10" fill="var(--accent)">
-          ASC
+          {tr({ en: 'ASC', th: 'ลัคนา' })}
         </text>
       )}
     </svg>
