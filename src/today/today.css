@@ -24,3 +24,10 @@
 h2 .today-term, h3 .today-term, .gd-culture-name .today-term, .gd-art-head .today-term { display: inline; }
 .today-advice { margin: 0; font-size: 1.02rem; }
 .today-details > summary { cursor: pointer; }
+/* The Calendar tab's tapped-day reading (DayReading under the day detail). */
+.cal-day-reading { margin: 1rem 0; }
+.cal-day-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+.cal-day-head h3 { margin: 0; }
+.cal-day-date { display: block; font-size: 0.95rem; font-weight: 400; }
+.cal-day-reading .today-page { max-width: none; }
+.cal-day-reopen { margin: 1rem 0; }

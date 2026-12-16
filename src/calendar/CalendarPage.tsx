@@ -1,15 +1,18 @@
 import { useState } from 'react'
 import { ART_BASE, ART_IDS } from '../arts/registry'
 import { ART_CALENDARS } from '../arts/calendars'
-import type { ArtId } from '../arts/types'
+import type { ArtId, CalendarDayHook } from '../arts/types'
+import { DayReading } from '../today/TodayPage'
+import { MONTHS_TH } from './words.th'
 import { FAMILIES, familyArts, familyOf, groupOfArt } from '../systems/groups'
-import { tr, useLang } from '../i18n/lang'
+import { tr, useLang, type Lang } from '../i18n/lang'
 import { groupThemeStyle, themeStyle } from '../systems/themes'
 import { usePageArt } from '../systems/pageTheme'
 import { KEYS, read, write } from '../core/store'
 import '../arts/thai/thai.css'
 import '../systems/themes.css'
 import '../people/people.css'
+import '../today/today.css'
 
 /** The calendars in the registry's order, each with the Calendar tab's own name for it. */
 const ARTS = ART_IDS.map((id) => ({ id, ...ART_BASE[id].names.calendar }))
@@ -30,6 +33,14 @@ export default function CalendarPage() {
   const family = familyOf(groupOfArt(art))
   // Calendars of the chosen family, culture by culture.
   const inGroup = familyArts(family).map((id) => ARTS.find((a) => a.id === id)!)
+  // A tapped day opens its Today-style reading under the calendar's own day
+  // detail. Closing it leaves a button to open it again; tapping a day opens it.
+  // Page state only: nothing new is saved.
+  const [closed, setClosed] = useState(false)
+  const day: CalendarDayHook = {
+    onPick: () => setClosed(false),
+    panel: (iso) => <DayPanel iso={iso} open={!closed} setOpen={(o) => setClosed(!o)} lang={lang} />,
+  }
   return (
     <>
       <div className="cal-groups">
@@ -50,8 +61,61 @@ export default function CalendarPage() {
         </div>
       )}
       <div className="art-theme cal-theme" style={themeStyle(art)} data-art={art}>
-        <Calendar />
+        <Calendar day={day} />
       </div>
     </>
+  )
+}
+
+const WEEKDAYS: { en: string; th: string }[] = [
+  { en: 'Sunday', th: 'อาทิตย์' },
+  { en: 'Monday', th: 'จันทร์' },
+  { en: 'Tuesday', th: 'อังคาร' },
+  { en: 'Wednesday', th: 'พุธ' },
+  { en: 'Thursday', th: 'พฤหัสบดี' },
+  { en: 'Friday', th: 'ศุกร์' },
+  { en: 'Saturday', th: 'เสาร์' },
+]
+const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+/** A date in full: "Sunday 20 December 2026", or in Thai "วันอาทิตย์ที่ 20 ธันวาคม พ.ศ. 2569". */
+function longDate(iso: string, lang: Lang): string {
+  const [y, m, d] = iso.split('-').map(Number)
+  const wd = WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]
+  return lang === 'th' ? `วัน${wd.th}ที่ ${d} ${MONTHS_TH[m - 1]} พ.ศ. ${y + 543}` : `${wd.en} ${d} ${MONTHS_EN[m - 1]} ${y}`
+}
+
+/** The tapped day's reading, the same one the Today tab gives for today, with a way to close it. */
+function DayPanel({ iso, open, setOpen, lang }: { iso: string; open: boolean; setOpen: (open: boolean) => void; lang: Lang }) {
+  const when = longDate(iso, lang)
+  if (!open)
+    return (
+      <p className="cal-day-reopen">
+        <button className="btn secondary" onClick={() => setOpen(true)}>
+          {tr({ en: `Show your day: ${when}`, th: `ดูดวงประจำวันของคุณ ${when}` }, lang)}
+        </button>
+      </p>
+    )
+  return (
+    <section className="cal-day-reading card" aria-label={tr({ en: `Your day: ${when}`, th: `ดวงประจำวันของคุณ ${when}` }, lang)}>
+      <div className="cal-day-head">
+        <h3>
+          {tr({ en: 'Your day', th: 'ดวงประจำวันของคุณ' }, lang)} <span className="cal-day-date">{when}</span>
+        </h3>
+        <button className="btn secondary" onClick={() => setOpen(false)}>
+          {tr({ en: 'Close', th: 'ปิด' }, lang)}
+        </button>
+      </div>
+      <p className="small muted">
+        {tr(
+          {
+            en: 'The same reading the Today tab gives, worked out for this day: how good the day is, the good and poor hours in every art, and the lucky colours and numbers.',
+            th: 'อ่านแบบเดียวกับแท็บวันนี้ แต่คิดให้วันที่เลือก ว่าวันนั้นดีแค่ไหน ช่วงเวลาไหนดีหรือไม่ดีในแต่ละศาสตร์ และสีกับเลขมงคลของวันนั้น',
+          },
+          lang,
+        )}
+      </p>
+      <DayReading iso={iso} />
+    </section>
   )
 }

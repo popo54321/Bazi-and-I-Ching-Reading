@@ -11,6 +11,7 @@ import { WESTERN_CAL } from './plainCalendar'
 import Tech from '../../calendar/Tech'
 import '../../calendar/calendar.css'
 import './western.css'
+import type { CalendarDayHook } from '../types'
 
 /** Bangkok as this calendar has always placed it, a little finer than core's BANGKOK, so its planetary hours stay where they were. */
 const WESTERN_BANGKOK = { latitude: 13.7563, longitude: 100.5018 }
@@ -39,7 +40,7 @@ function eventText(e: WEvent, w: WesternWords): string {
   return en ? `${e.solar ? 'Solar' : 'Lunar'} eclipse (${e.type})` : `${e.solar ? 'สุริยุปราคา' : 'จันทรุปราคา'} (${ECLIPSE_TH[e.type] ?? e.type})`
 }
 
-export default function WesternCalendar() {
+export default function WesternCalendar({ day: hook }: { day?: CalendarDayHook }) {
   const [ym, setYm] = useMonthState(KEYS.westernCalendar)
   const [selected, setSelected] = useState<string>()
   const me = useMe()
@@ -95,7 +96,7 @@ export default function WesternCalendar() {
         {days.map((d) => {
           const mine = me && (d.moonSign === sunSign || d.moonSign === ascSign)
           return (
-            <button key={d.iso} className={`day ${mine ? 'v-favourable' : ''} ${d.iso === selected ? 'selected' : ''}`} onClick={() => setSelected(d.iso)}>
+            <button key={d.iso} className={`day ${mine ? 'v-favourable' : ''} ${d.iso === selected ? 'selected' : ''}`} onClick={() => { setSelected(d.iso); hook?.onPick(d.iso) }}>
               <span className="date">{d.date.getDate()}</span>
               <span className="plain-word" title={pc.moodLine(pc.mood[d.moonSign].text)}>{pc.mood[d.moonSign].short}</span>
               {d.events
@@ -111,6 +112,7 @@ export default function WesternCalendar() {
         })}
       </div>
       {sel && <WesternDayDetail d={sel} me={me} w={w} />}
+      {sel && hook?.panel(sel.iso)}
       <section>
         <h3>{tr({ en: `Retrograde periods in ${ym.year}`, th: `ช่วงดาวเดินถอยหลังในปี ${ym.year}` })}</h3>
         <p className="small muted">

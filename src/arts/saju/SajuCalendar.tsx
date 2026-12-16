@@ -16,6 +16,8 @@ import Tech from '../../calendar/Tech'
 import { BAZI_WORDS } from '../bazi/words'
 import '../../calendar/calendar.css'
 import './saju.css'
+import type { CalendarDayHook } from '../types'
+import { isoOf } from '../../core/time'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const MONTHS_TH = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม']
@@ -47,7 +49,7 @@ function useMe(): Me | null {
 const clashes = (a: Branch, b: Branch) => SIX_CLASH.has(pairKey(a, b))
 const lunarText = (d: KoreanDay) => `${d.lunar.leap ? '윤' : ''}${d.lunar.month}.${d.lunar.day}`
 
-export default function SajuCalendar() {
+export default function SajuCalendar({ day: hook }: { day?: CalendarDayHook }) {
   const [ym, setYm] = useMonthState(KEYS.sajuCalendar)
   const [selected, setSelected] = useState<number>()
   const [today] = useState(() => {
@@ -122,7 +124,7 @@ export default function SajuCalendar() {
             <button
               key={d.date.day}
               className={`day ${tone}${isToday(d) ? ' today' : ''}${selected === d.date.day ? ' selected' : ''}${pub ? ' holiday' : ''}${d.weekday === 0 ? ' sun' : ''}`}
-              onClick={() => setSelected(d.date.day)}
+              onClick={() => { setSelected(d.date.day); hook?.onPick(isoOf(d.date)) }}
             >
               <span className="date">{d.date.day}</span>
               <span className={`plain-word ${d.officer.tone === 'plain' ? '' : d.officer.tone}`} title={`12직 ${d.officer.ko} ${d.officer.hanja}`}>{officerWord(d.officer.hanja, lang)}</span>
@@ -136,6 +138,7 @@ export default function SajuCalendar() {
         })}
       </div>
       {sel && <DayDetail d={sel} me={me} lang={lang} />}
+      {sel && hook?.panel(isoOf(sel.date))}
       <section className="small">
         {lang === 'th' ? (
           <>

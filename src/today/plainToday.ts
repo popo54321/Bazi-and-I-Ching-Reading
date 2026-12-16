@@ -4,41 +4,49 @@
 import type { Grade, SlotRating, TimeSlot } from '../calendar/gooddays/types'
 import { tr, type Tr } from '../i18n/lang'
 
+/**
+ * Words for "today" in the day lines. `today` is false when the Calendar tab
+ * reads another day: Thai then says วันนั้น ("that day") in place of วันนี้.
+ */
+const dayWord = (today: boolean) => (today ? { en: 'today', th: 'วันนี้' } : { en: 'on that day', th: 'วันนั้น' })
+
 /** The day as a whole, for the chosen purpose: what it means and what to do. */
-export function dayAdvice(grade: Grade, purpose: Tr): Tr {
+export function dayAdvice(grade: Grade, purpose: Tr, today = true): Tr {
   const en = purpose.en
   const th = purpose.th ?? purpose.en
+  const w = dayWord(today)
   switch (grade) {
     case 'Excellent':
-      return { en: `A very good day for “${en}”. If you have something important to do, do it today.`, th: `วันนี้ดีมากสำหรับ “${th}” ถ้ามีเรื่องสำคัญ ทำวันนี้ได้เลย` }
+      return { en: `A very good day for “${en}”. If you have something important to do, do it ${w.en}.`, th: `${w.th}ดีมากสำหรับ “${th}” ถ้ามีเรื่องสำคัญ ทำ${w.th}ได้เลย` }
     case 'Good':
-      return { en: `A good day for “${en}”. Go ahead, and use one of the good times below if you can.`, th: `วันนี้ดีสำหรับ “${th}” ทำได้ ถ้าเลือกเวลาได้ ให้ใช้ช่วงดีด้านล่าง` }
+      return { en: `A good day for “${en}”. Go ahead, and use one of the good times below if you can.`, th: `${w.th}ดีสำหรับ “${th}” ทำได้ ถ้าเลือกเวลาได้ ให้ใช้ช่วงดีด้านล่าง` }
     case 'Fair':
       return {
         en: `An ordinary day for “${en}”. Everyday things are fine. For a big step, use a good time below or find a better day on the Good days tab.`,
-        th: `วันนี้กลาง ๆ สำหรับ “${th}” เรื่องทั่วไปทำได้ ถ้าเป็นเรื่องใหญ่ ให้ใช้ช่วงดีด้านล่าง หรือหาวันที่ดีกว่าในแท็บวันดี`,
+        th: `${w.th}กลาง ๆ สำหรับ “${th}” เรื่องทั่วไปทำได้ ถ้าเป็นเรื่องใหญ่ ให้ใช้ช่วงดีด้านล่าง หรือหาวันที่ดีกว่าในแท็บวันดี`,
       }
     case 'Avoid':
       return {
         en: `Not a good day for “${en}”. Put it off if you can, or find a better day on the Good days tab.`,
-        th: `วันนี้ไม่เหมาะกับ “${th}” ถ้าเลื่อนได้ควรเลื่อน หรือหาวันที่ดีกว่าในแท็บวันดี`,
+        th: `${w.th}ไม่เหมาะกับ “${th}” ถ้าเลื่อนได้ควรเลื่อน หรือหาวันที่ดีกว่าในแท็บวันดี`,
       }
   }
 }
 
 /** One art's view of the day, in a line. */
-export function artDayLine(grade: Grade, purpose: Tr): Tr {
+export function artDayLine(grade: Grade, purpose: Tr, today = true): Tr {
   const en = purpose.en
   const th = purpose.th ?? purpose.en
+  const w = dayWord(today).th
   switch (grade) {
     case 'Excellent':
-      return { en: `A very good day for “${en}”.`, th: `วันนี้ดีมากสำหรับ “${th}”` }
+      return { en: `A very good day for “${en}”.`, th: `${w}ดีมากสำหรับ “${th}”` }
     case 'Good':
-      return { en: `A good day for “${en}”.`, th: `วันนี้ดีสำหรับ “${th}”` }
+      return { en: `A good day for “${en}”.`, th: `${w}ดีสำหรับ “${th}”` }
     case 'Fair':
-      return { en: `An ordinary day for “${en}”: fine for everyday things.`, th: `วันนี้กลาง ๆ สำหรับ “${th}” เรื่องทั่วไปทำได้` }
+      return { en: `An ordinary day for “${en}”: fine for everyday things.`, th: `${w}กลาง ๆ สำหรับ “${th}” เรื่องทั่วไปทำได้` }
     case 'Avoid':
-      return { en: `Not a day for “${en}”. Put it off if you can.`, th: `วันนี้ไม่เหมาะกับ “${th}” ถ้าเลื่อนได้ควรเลื่อน` }
+      return { en: `Not a day for “${en}”. Put it off if you can.`, th: `${w}ไม่เหมาะกับ “${th}” ถ้าเลื่อนได้ควรเลื่อน` }
   }
 }
 

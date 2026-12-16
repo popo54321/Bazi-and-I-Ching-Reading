@@ -12,6 +12,8 @@ import { MARK_SHORT, NS_CAL, ROKUYO_SHORT } from './plainCalendar'
 import Tech from '../../calendar/Tech'
 import '../../calendar/calendar.css'
 import './ninestar.css'
+import type { CalendarDayHook } from '../types'
+import { isoOf } from '../../core/time'
 
 const MONTHS: Record<Lang, string[]> = {
   en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
@@ -52,7 +54,7 @@ const feelOf = (me: NineStarChart, d: DayInfo) => {
   return r === 'supports-you' || r === 'same' ? 'good' : r === 'controls-you' ? 'bad' : 'neutral'
 }
 
-export default function NineStarCalendar() {
+export default function NineStarCalendar({ day: hook }: { day?: CalendarDayHook }) {
   const [lang] = useLang()
   const w = pick(NINESTAR_WORDS, lang)
   const th = lang === 'th'
@@ -114,7 +116,7 @@ export default function NineStarCalendar() {
         {days.map((d) => {
           const feel = me ? feelOf(me.chart, d) : 'neutral'
           return (
-            <button key={d.date.day} className={`day ${ROK_CLASS[d.rokuyo] ?? ''} feel-${feel} ${selected === d.date.day ? 'selected' : ''}`} onClick={() => setSelected(d.date.day)}>
+            <button key={d.date.day} className={`day ${ROK_CLASS[d.rokuyo] ?? ''} feel-${feel} ${selected === d.date.day ? 'selected' : ''}`} onClick={() => { setSelected(d.date.day); hook?.onPick(isoOf(d.date)) }}>
               <span className="date">{d.date.day}</span>
               <span className={`plain-word ${ROKUYO_SHORT[d.rokuyo]?.tone ?? ''}`} title={d.rokuyo}>{tr(ROKUYO_SHORT[d.rokuyo]?.word ?? { en: d.rokuyo }, lang)}</span>
               {d.marks.map((m) => (
@@ -128,6 +130,7 @@ export default function NineStarCalendar() {
         })}
       </div>
       {sel && <DayDetail d={sel} me={me?.chart} w={w} lang={lang} />}
+      {sel && hook?.panel(isoOf(sel.date))}
       {solar.length > 0 && me && (
         <section>
           <h3>{tr({ en: 'Your directions this month', th: 'ทิศของคุณเดือนนี้' }, lang)}</h3>
