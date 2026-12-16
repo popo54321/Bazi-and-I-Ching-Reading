@@ -77,167 +77,169 @@
 </div>
 <button class="day   feel-bad ">
 <span class="date">1</span>
-<span class="vd-tithi">Kri 8 Ashtami</span>
-<span class="vd-nak">Magha</span>
+<span class="plain-word bad">Hard for you</span>
+<span class="vd-tithi" title="Ashtami · Magha">waning 8</span>
 </button>
 <button class="day   feel-neutral v-challenging">
 <span class="date">2</span>
-<span class="vd-tithi">Kri 9 Navami</span>
-<span class="vd-nak">Purva Phalguni</span>
+<span class="plain-word bad">No new starts</span>
+<span class="vd-tithi" title="Navami · Purva Phalguni">waning 9</span>
 </button>
 <button class="day   feel-neutral v-favourable">
 <span class="date">3</span>
-<span class="vd-tithi">Kri 10 Dashami</span>
-<span class="vd-nak">Uttara Phalguni</span>
+<span class="plain-word good">Good to start</span>
+<span class="vd-tithi" title="Dashami · Uttara Phalguni">waning 10</span>
 </button>
 <button class="day   feel-neutral v-favourable">
 <span class="date">4</span>
-<span class="vd-tithi">Kri 11 Ekadash</span>
-<span class="vd-nak">Hasta</span>
+<span class="plain-word good">Good to start</span>
 <span class="vd-mark holy">Ekadashi</span>
+<span class="vd-tithi" title="Ekadashi · Hasta">waning 11</span>
 </button>
 <button class="day   feel-good v-favourable">
 <span class="date">5</span>
-<span class="vd-tithi">Kri 12 Dwadash</span>
-<span class="vd-nak">Chitra</span>
+<span class="plain-word good">Good to start</span>
+<span class="plain-word good">Good for you</span>
+<span class="vd-tithi" title="Dwadashi · Chitra">waning 12</span>
 </button>
 <button class="day   feel-bad ">
 <span class="date">6</span>
-<span class="vd-tithi">Kri 13 Trayoda</span>
-<span class="vd-nak">Swati</span>
+<span class="plain-word bad">Hard for you</span>
 <span class="vd-mark holy">Pradosha</span>
+<span class="vd-tithi" title="Trayodashi · Swati">waning 13</span>
 </button>
 <button class="day   feel-good v-challenging">
 <span class="date">7</span>
-<span class="vd-tithi">Kri 14 Chaturd</span>
-<span class="vd-nak">Vishakha</span>
+<span class="plain-word bad">No new starts</span>
+<span class="plain-word good">Good for you</span>
+<span class="vd-tithi" title="Chaturdashi · Vishakha">waning 14</span>
 </button>
 <button class="day   feel-bad ">
 <span class="date">8</span>
-<span class="vd-tithi">Kri 15 Amavasy</span>
-<span class="vd-nak">Anuradha</span>
+<span class="plain-word bad">Hard for you</span>
 <span class="vd-mark holy">Amavasya</span>
+<span class="vd-tithi" title="Amavasya · Anuradha">waning 15</span>
 </button>
 <button class="day   feel-good ">
 <span class="date">9</span>
-<span class="vd-tithi">Kri 15 Amavasy</span>
-<span class="vd-nak">Jyeshtha</span>
+<span class="plain-word good">Good for you</span>
+<span class="vd-tithi" title="Amavasya · Jyeshtha">waning 15</span>
 </button>
 <button class="day   feel-bad ">
 <span class="date">10</span>
-<span class="vd-tithi">Shu 1 Pratipa</span>
-<span class="vd-nak">Mula</span>
-<span class="vd-mark bad">Moon 8th</span>
+<span class="vd-mark bad" title="Moon 8th (Chandrashtama)">Touchy day</span>
+<span class="vd-tithi" title="Pratipada · Mula">waxing 1</span>
 </button>
 <button class="day   feel-bad ">
 <span class="date">11</span>
-<span class="vd-tithi">Shu 2 Dwitiya</span>
-<span class="vd-nak">Purva Ashadha</span>
-<span class="vd-mark bad">Moon 8th</span>
+<span class="vd-mark bad" title="Moon 8th (Chandrashtama)">Touchy day</span>
+<span class="vd-tithi" title="Dwitiya · Purva Ashadha">waxing 2</span>
 </button>
 <button class="day   feel-bad v-favourable">
 <span class="date">12</span>
-<span class="vd-tithi">Shu 3 Tritiya</span>
-<span class="vd-nak">Uttara Ashadha</span>
-<span class="vd-mark bad">Moon 8th</span>
+<span class="plain-word good">Good to start</span>
+<span class="vd-mark bad" title="Moon 8th (Chandrashtama)">Touchy day</span>
+<span class="vd-tithi" title="Tritiya · Uttara Ashadha">waxing 3</span>
 </button>
 <button class="day   feel-neutral v-challenging">
 <span class="date">13</span>
-<span class="vd-tithi">Shu 4 Chaturt</span>
-<span class="vd-nak">Uttara Ashadha</span>
+<span class="plain-word bad">No new starts</span>
+<span class="vd-tithi" title="Chaturthi · Uttara Ashadha">waxing 4</span>
 </button>
 <button class="day   feel-neutral ">
 <span class="date">14</span>
-<span class="vd-tithi">Shu 5 Pancham</span>
-<span class="vd-nak">Shravana</span>
+<span class="vd-tithi" title="Panchami · Shravana">waxing 5</span>
 </button>
 <button class="day today  feel-good ">
 <span class="date">15</span>
-<span class="vd-tithi">Shu 6 Shashth</span>
-<span class="vd-nak">Dhanishtha</span>
+<span class="plain-word good">Good for you</span>
+<span class="vd-tithi" title="Shashthi · Dhanishtha">waxing 6</span>
 </button>
 <button class="day   feel-bad ">
 <span class="date">16</span>
-<span class="vd-tithi">Shu 7 Saptami</span>
-<span class="vd-nak">Shatabhisha</span>
+<span class="plain-word bad">Hard for you</span>
 <span class="vd-mark holy">Sankranti</span>
+<span class="vd-tithi" title="Saptami · Shatabhisha">waxing 7</span>
 </button>
 <button class="day   feel-good ">
 <span class="date">17</span>
-<span class="vd-tithi">Shu 8 Ashtami</span>
-<span class="vd-nak">Purva Bhadrapada</span>
+<span class="plain-word good">Good for you</span>
+<span class="vd-tithi" title="Ashtami · Purva Bhadrapada">waxing 8</span>
 </button>
 <button class="day   feel-bad v-challenging">
 <span class="date">18</span>
-<span class="vd-tithi">Shu 9 Navami</span>
-<span class="vd-nak">Uttara Bhadrapada</span>
+<span class="plain-word bad">No new starts</span>
+<span class="plain-word bad">Hard for you</span>
+<span class="vd-tithi" title="Navami · Uttara Bhadrapada">waxing 9</span>
 </button>
 <button class="day   feel-good v-favourable">
 <span class="date">19</span>
-<span class="vd-tithi">Shu 10 Dashami</span>
-<span class="vd-nak">Revati</span>
+<span class="plain-word good">Good to start</span>
+<span class="plain-word good">Good for you</span>
+<span class="vd-tithi" title="Dashami · Revati">waxing 10</span>
 </button>
 <button class="day   feel-bad ">
 <span class="date">20</span>
-<span class="vd-tithi">Shu 11 Ekadash</span>
-<span class="vd-nak">Ashwini</span>
+<span class="plain-word bad">Hard for you</span>
 <span class="vd-mark holy">Ekadashi</span>
+<span class="vd-tithi" title="Ekadashi · Ashwini">waxing 11</span>
 </button>
 <button class="day   feel-neutral v-favourable">
 <span class="date">21</span>
-<span class="vd-tithi">Shu 12 Dwadash</span>
-<span class="vd-nak">Bharani</span>
+<span class="plain-word good">Good to start</span>
+<span class="vd-tithi" title="Dwadashi · Bharani">waxing 12</span>
 </button>
 <button class="day   feel-good v-favourable">
 <span class="date">22</span>
-<span class="vd-tithi">Shu 13 Trayoda</span>
-<span class="vd-nak">Krittika</span>
+<span class="plain-word good">Good to start</span>
+<span class="plain-word good">Good for you</span>
+<span class="vd-tithi" title="Trayodashi · Krittika">waxing 13</span>
 </button>
 <button class="day   feel-neutral ">
 <span class="date">23</span>
-<span class="vd-tithi">Shu 14 Chaturd</span>
-<span class="vd-nak">Rohini</span>
+<span class="vd-tithi" title="Chaturdashi · Rohini">waxing 14</span>
 </button>
 <button class="day   feel-bad v-favourable">
 <span class="date">24</span>
-<span class="vd-tithi">Shu 15 Purnima</span>
-<span class="vd-nak">Ardra</span>
+<span class="plain-word good">Good to start</span>
+<span class="plain-word bad">Hard for you</span>
 <span class="vd-mark holy">Purnima</span>
+<span class="vd-tithi" title="Purnima · Ardra">waxing 15</span>
 </button>
 <button class="day   feel-neutral v-favourable">
 <span class="date">25</span>
-<span class="vd-tithi">Kri 2 Dwitiya</span>
-<span class="vd-nak">Punarvasu</span>
+<span class="plain-word good">Good to start</span>
+<span class="vd-tithi" title="Dwitiya · Punarvasu">waning 2</span>
 </button>
 <button class="day   feel-bad ">
 <span class="date">26</span>
-<span class="vd-tithi">Kri 3 Tritiya</span>
-<span class="vd-nak">Pushya</span>
+<span class="plain-word bad">Hard for you</span>
+<span class="vd-tithi" title="Tritiya · Pushya">waning 3</span>
 </button>
 <button class="day   feel-good v-challenging">
 <span class="date">27</span>
-<span class="vd-tithi">Kri 4 Chaturt</span>
-<span class="vd-nak">Ashlesha</span>
+<span class="plain-word bad">No new starts</span>
+<span class="plain-word good">Good for you</span>
+<span class="vd-tithi" title="Chaturthi · Ashlesha">waning 4</span>
 </button>
 <button class="day   feel-bad v-favourable">
 <span class="date">28</span>
-<span class="vd-tithi">Kri 5 Pancham</span>
-<span class="vd-nak">Magha</span>
+<span class="plain-word good">Good to start</span>
+<span class="plain-word bad">Hard for you</span>
+<span class="vd-tithi" title="Panchami · Magha">waning 5</span>
 </button>
 <button class="day   feel-neutral ">
 <span class="date">29</span>
-<span class="vd-tithi">Kri 6 Shashth</span>
-<span class="vd-nak">Purva Phalguni</span>
+<span class="vd-tithi" title="Shashthi · Purva Phalguni">waning 6</span>
 </button>
 <button class="day   feel-neutral v-favourable">
 <span class="date">30</span>
-<span class="vd-tithi">Kri 7 Saptami</span>
-<span class="vd-nak">Uttara Phalguni</span>
+<span class="plain-word good">Good to start</span>
+<span class="vd-tithi" title="Saptami · Uttara Phalguni">waning 7</span>
 </button>
 <button class="day   feel-neutral ">
 <span class="date">31</span>
-<span class="vd-tithi">Kri 8 Ashtami</span>
-<span class="vd-nak">Hasta</span>
+<span class="vd-tithi" title="Ashtami · Hasta">waning 8</span>
 </button>
 </div>
 <section>
@@ -330,167 +332,169 @@
 </div>
 <button class="day   feel-bad ">
 <span class="date">1</span>
-<span class="vd-tithi">Kri 8 Ashtami</span>
-<span class="vd-nak">Magha</span>
+<span class="plain-word bad">Hard for you</span>
+<span class="vd-tithi" title="Ashtami · Magha">waning 8</span>
 </button>
 <button class="day   feel-neutral v-challenging">
 <span class="date">2</span>
-<span class="vd-tithi">Kri 9 Navami</span>
-<span class="vd-nak">Purva Phalguni</span>
+<span class="plain-word bad">No new starts</span>
+<span class="vd-tithi" title="Navami · Purva Phalguni">waning 9</span>
 </button>
 <button class="day   feel-neutral v-favourable">
 <span class="date">3</span>
-<span class="vd-tithi">Kri 10 Dashami</span>
-<span class="vd-nak">Uttara Phalguni</span>
+<span class="plain-word good">Good to start</span>
+<span class="vd-tithi" title="Dashami · Uttara Phalguni">waning 10</span>
 </button>
 <button class="day   feel-neutral v-favourable">
 <span class="date">4</span>
-<span class="vd-tithi">Kri 11 Ekadash</span>
-<span class="vd-nak">Hasta</span>
+<span class="plain-word good">Good to start</span>
 <span class="vd-mark holy">Ekadashi</span>
+<span class="vd-tithi" title="Ekadashi · Hasta">waning 11</span>
 </button>
 <button class="day   feel-good v-favourable">
 <span class="date">5</span>
-<span class="vd-tithi">Kri 12 Dwadash</span>
-<span class="vd-nak">Chitra</span>
+<span class="plain-word good">Good to start</span>
+<span class="plain-word good">Good for you</span>
+<span class="vd-tithi" title="Dwadashi · Chitra">waning 12</span>
 </button>
 <button class="day   feel-bad ">
 <span class="date">6</span>
-<span class="vd-tithi">Kri 13 Trayoda</span>
-<span class="vd-nak">Swati</span>
+<span class="plain-word bad">Hard for you</span>
 <span class="vd-mark holy">Pradosha</span>
+<span class="vd-tithi" title="Trayodashi · Swati">waning 13</span>
 </button>
 <button class="day   feel-good v-challenging">
 <span class="date">7</span>
-<span class="vd-tithi">Kri 14 Chaturd</span>
-<span class="vd-nak">Vishakha</span>
+<span class="plain-word bad">No new starts</span>
+<span class="plain-word good">Good for you</span>
+<span class="vd-tithi" title="Chaturdashi · Vishakha">waning 14</span>
 </button>
 <button class="day   feel-bad ">
 <span class="date">8</span>
-<span class="vd-tithi">Kri 15 Amavasy</span>
-<span class="vd-nak">Anuradha</span>
+<span class="plain-word bad">Hard for you</span>
 <span class="vd-mark holy">Amavasya</span>
+<span class="vd-tithi" title="Amavasya · Anuradha">waning 15</span>
 </button>
 <button class="day   feel-good ">
 <span class="date">9</span>
-<span class="vd-tithi">Kri 15 Amavasy</span>
-<span class="vd-nak">Jyeshtha</span>
+<span class="plain-word good">Good for you</span>
+<span class="vd-tithi" title="Amavasya · Jyeshtha">waning 15</span>
 </button>
 <button class="day   feel-bad ">
 <span class="date">10</span>
-<span class="vd-tithi">Shu 1 Pratipa</span>
-<span class="vd-nak">Mula</span>
-<span class="vd-mark bad">จันทร์ภพ 8</span>
+<span class="vd-mark bad" title="จันทร์ภพ 8 (จันทราษฏมะ)">Touchy day</span>
+<span class="vd-tithi" title="Pratipada · Mula">waxing 1</span>
 </button>
 <button class="day   feel-bad ">
 <span class="date">11</span>
-<span class="vd-tithi">Shu 2 Dwitiya</span>
-<span class="vd-nak">Purva Ashadha</span>
-<span class="vd-mark bad">จันทร์ภพ 8</span>
+<span class="vd-mark bad" title="จันทร์ภพ 8 (จันทราษฏมะ)">Touchy day</span>
+<span class="vd-tithi" title="Dwitiya · Purva Ashadha">waxing 2</span>
 </button>
 <button class="day   feel-bad v-favourable">
 <span class="date">12</span>
-<span class="vd-tithi">Shu 3 Tritiya</span>
-<span class="vd-nak">Uttara Ashadha</span>
-<span class="vd-mark bad">จันทร์ภพ 8</span>
+<span class="plain-word good">Good to start</span>
+<span class="vd-mark bad" title="จันทร์ภพ 8 (จันทราษฏมะ)">Touchy day</span>
+<span class="vd-tithi" title="Tritiya · Uttara Ashadha">waxing 3</span>
 </button>
 <button class="day   feel-neutral v-challenging">
 <span class="date">13</span>
-<span class="vd-tithi">Shu 4 Chaturt</span>
-<span class="vd-nak">Uttara Ashadha</span>
+<span class="plain-word bad">No new starts</span>
+<span class="vd-tithi" title="Chaturthi · Uttara Ashadha">waxing 4</span>
 </button>
 <button class="day   feel-neutral ">
 <span class="date">14</span>
-<span class="vd-tithi">Shu 5 Pancham</span>
-<span class="vd-nak">Shravana</span>
+<span class="vd-tithi" title="Panchami · Shravana">waxing 5</span>
 </button>
 <button class="day today  feel-good ">
 <span class="date">15</span>
-<span class="vd-tithi">Shu 6 Shashth</span>
-<span class="vd-nak">Dhanishtha</span>
+<span class="plain-word good">Good for you</span>
+<span class="vd-tithi" title="Shashthi · Dhanishtha">waxing 6</span>
 </button>
 <button class="day   feel-bad ">
 <span class="date">16</span>
-<span class="vd-tithi">Shu 7 Saptami</span>
-<span class="vd-nak">Shatabhisha</span>
+<span class="plain-word bad">Hard for you</span>
 <span class="vd-mark holy">Sankranti</span>
+<span class="vd-tithi" title="Saptami · Shatabhisha">waxing 7</span>
 </button>
 <button class="day   feel-good ">
 <span class="date">17</span>
-<span class="vd-tithi">Shu 8 Ashtami</span>
-<span class="vd-nak">Purva Bhadrapada</span>
+<span class="plain-word good">Good for you</span>
+<span class="vd-tithi" title="Ashtami · Purva Bhadrapada">waxing 8</span>
 </button>
 <button class="day   feel-bad v-challenging">
 <span class="date">18</span>
-<span class="vd-tithi">Shu 9 Navami</span>
-<span class="vd-nak">Uttara Bhadrapada</span>
+<span class="plain-word bad">No new starts</span>
+<span class="plain-word bad">Hard for you</span>
+<span class="vd-tithi" title="Navami · Uttara Bhadrapada">waxing 9</span>
 </button>
 <button class="day   feel-good v-favourable">
 <span class="date">19</span>
-<span class="vd-tithi">Shu 10 Dashami</span>
-<span class="vd-nak">Revati</span>
+<span class="plain-word good">Good to start</span>
+<span class="plain-word good">Good for you</span>
+<span class="vd-tithi" title="Dashami · Revati">waxing 10</span>
 </button>
 <button class="day   feel-bad ">
 <span class="date">20</span>
-<span class="vd-tithi">Shu 11 Ekadash</span>
-<span class="vd-nak">Ashwini</span>
+<span class="plain-word bad">Hard for you</span>
 <span class="vd-mark holy">Ekadashi</span>
+<span class="vd-tithi" title="Ekadashi · Ashwini">waxing 11</span>
 </button>
 <button class="day   feel-neutral v-favourable">
 <span class="date">21</span>
-<span class="vd-tithi">Shu 12 Dwadash</span>
-<span class="vd-nak">Bharani</span>
+<span class="plain-word good">Good to start</span>
+<span class="vd-tithi" title="Dwadashi · Bharani">waxing 12</span>
 </button>
 <button class="day   feel-good v-favourable">
 <span class="date">22</span>
-<span class="vd-tithi">Shu 13 Trayoda</span>
-<span class="vd-nak">Krittika</span>
+<span class="plain-word good">Good to start</span>
+<span class="plain-word good">Good for you</span>
+<span class="vd-tithi" title="Trayodashi · Krittika">waxing 13</span>
 </button>
 <button class="day   feel-neutral ">
 <span class="date">23</span>
-<span class="vd-tithi">Shu 14 Chaturd</span>
-<span class="vd-nak">Rohini</span>
+<span class="vd-tithi" title="Chaturdashi · Rohini">waxing 14</span>
 </button>
 <button class="day   feel-bad v-favourable">
 <span class="date">24</span>
-<span class="vd-tithi">Shu 15 Purnima</span>
-<span class="vd-nak">Ardra</span>
+<span class="plain-word good">Good to start</span>
+<span class="plain-word bad">Hard for you</span>
 <span class="vd-mark holy">Purnima</span>
+<span class="vd-tithi" title="Purnima · Ardra">waxing 15</span>
 </button>
 <button class="day   feel-neutral v-favourable">
 <span class="date">25</span>
-<span class="vd-tithi">Kri 2 Dwitiya</span>
-<span class="vd-nak">Punarvasu</span>
+<span class="plain-word good">Good to start</span>
+<span class="vd-tithi" title="Dwitiya · Punarvasu">waning 2</span>
 </button>
 <button class="day   feel-bad ">
 <span class="date">26</span>
-<span class="vd-tithi">Kri 3 Tritiya</span>
-<span class="vd-nak">Pushya</span>
+<span class="plain-word bad">Hard for you</span>
+<span class="vd-tithi" title="Tritiya · Pushya">waning 3</span>
 </button>
 <button class="day   feel-good v-challenging">
 <span class="date">27</span>
-<span class="vd-tithi">Kri 4 Chaturt</span>
-<span class="vd-nak">Ashlesha</span>
+<span class="plain-word bad">No new starts</span>
+<span class="plain-word good">Good for you</span>
+<span class="vd-tithi" title="Chaturthi · Ashlesha">waning 4</span>
 </button>
 <button class="day   feel-bad v-favourable">
 <span class="date">28</span>
-<span class="vd-tithi">Kri 5 Pancham</span>
-<span class="vd-nak">Magha</span>
+<span class="plain-word good">Good to start</span>
+<span class="plain-word bad">Hard for you</span>
+<span class="vd-tithi" title="Panchami · Magha">waning 5</span>
 </button>
 <button class="day   feel-neutral ">
 <span class="date">29</span>
-<span class="vd-tithi">Kri 6 Shashth</span>
-<span class="vd-nak">Purva Phalguni</span>
+<span class="vd-tithi" title="Shashthi · Purva Phalguni">waning 6</span>
 </button>
 <button class="day   feel-neutral v-favourable">
 <span class="date">30</span>
-<span class="vd-tithi">Kri 7 Saptami</span>
-<span class="vd-nak">Uttara Phalguni</span>
+<span class="plain-word good">Good to start</span>
+<span class="vd-tithi" title="Saptami · Uttara Phalguni">waning 7</span>
 </button>
 <button class="day   feel-neutral ">
 <span class="date">31</span>
-<span class="vd-tithi">Kri 8 Ashtami</span>
-<span class="vd-nak">Hasta</span>
+<span class="vd-tithi" title="Ashtami · Hasta">waning 8</span>
 </button>
 </div>
 <section>

@@ -59,163 +59,170 @@
 </div>
 <button class="day feel-neutral">
 <span class="date">1</span>
-<span class="zw-day-palace">交友</span>
-<span class="zw-day-gz">己<!-- -->酉</span>
+<span class="zw-day-palace plain-word" title="交友">Friends</span>
+<span class="zw-day-gz cal-term">交友<!-- --> <!-- -->己<!-- -->酉</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">2</span>
-<span class="zw-day-palace">遷移</span>
-<span class="zw-day-gz">庚<!-- -->戌</span>
+<span class="zw-day-palace plain-word" title="遷移">Travel</span>
+<span class="zw-day-gz cal-term">遷移<!-- --> <!-- -->庚<!-- -->戌</span>
 </button>
 <button class="day feel-good">
 <span class="date">3</span>
-<span class="zw-day-palace">疾厄</span>
-<span class="zw-day-gz">辛<!-- -->亥</span>
+<span class="plain-word good">Good day</span>
+<span class="zw-day-palace plain-word" title="疾厄">Health</span>
+<span class="zw-day-gz cal-term">疾厄<!-- --> <!-- -->辛<!-- -->亥</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">4</span>
-<span class="zw-day-palace">財帛</span>
-<span class="zw-day-gz">壬<!-- -->子</span>
+<span class="zw-day-palace plain-word" title="財帛">Wealth</span>
+<span class="zw-day-gz cal-term">財帛<!-- --> <!-- -->壬<!-- -->子</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">5</span>
-<span class="zw-day-palace">子女</span>
-<span class="zw-day-gz">癸<!-- -->丑</span>
+<span class="zw-day-palace plain-word" title="子女">Children</span>
+<span class="zw-day-gz cal-term">子女<!-- --> <!-- -->癸<!-- -->丑</span>
 </button>
 <button class="day feel-good">
 <span class="date">6</span>
-<span class="zw-day-palace">夫妻</span>
-<span class="zw-day-gz">甲<!-- -->寅</span>
+<span class="plain-word good">Good day</span>
+<span class="zw-day-palace plain-word" title="夫妻">Spouse</span>
+<span class="zw-day-gz cal-term">夫妻<!-- --> <!-- -->甲<!-- -->寅</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">7</span>
-<span class="zw-day-palace">兄弟</span>
-<span class="zw-day-gz">乙<!-- -->卯</span>
+<span class="zw-day-palace plain-word" title="兄弟">Siblings</span>
+<span class="zw-day-gz cal-term">兄弟<!-- --> <!-- -->乙<!-- -->卯</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">8</span>
-<span class="zw-day-palace">命宮</span>
-<span class="zw-day-gz">丙<!-- -->辰</span>
+<span class="zw-day-palace plain-word" title="命宮">Life</span>
+<span class="zw-day-gz cal-term">命宮<!-- --> <!-- -->丙<!-- -->辰</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">9</span>
-<span class="zw-day-palace">財帛</span>
-<span class="zw-day-gz">丁<!-- -->巳<span class="zw-newmonth"> 初一</span>
+<span class="zw-day-palace plain-word" title="財帛">Wealth</span>
+<span class="zw-day-gz cal-term" title="new lunar month">財帛<!-- --> <!-- -->丁<!-- -->巳<span class="zw-newmonth"> 初一</span>
 </span>
 </button>
 <button class="day feel-neutral">
 <span class="date">10</span>
-<span class="zw-day-palace">子女</span>
-<span class="zw-day-gz">戊<!-- -->午</span>
+<span class="zw-day-palace plain-word" title="子女">Children</span>
+<span class="zw-day-gz cal-term">子女<!-- --> <!-- -->戊<!-- -->午</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">11</span>
-<span class="zw-day-palace">夫妻</span>
-<span class="zw-day-gz">己<!-- -->未</span>
+<span class="zw-day-palace plain-word" title="夫妻">Spouse</span>
+<span class="zw-day-gz cal-term">夫妻<!-- --> <!-- -->己<!-- -->未</span>
 </button>
 <button class="day feel-good">
 <span class="date">12</span>
-<span class="zw-day-palace">兄弟</span>
-<span class="zw-day-gz">庚<!-- -->申</span>
+<span class="plain-word good">Good day</span>
+<span class="zw-day-palace plain-word" title="兄弟">Siblings</span>
+<span class="zw-day-gz cal-term">兄弟<!-- --> <!-- -->庚<!-- -->申</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">13</span>
-<span class="zw-day-palace">命宮</span>
-<span class="zw-day-gz">辛<!-- -->酉</span>
+<span class="zw-day-palace plain-word" title="命宮">Life</span>
+<span class="zw-day-gz cal-term">命宮<!-- --> <!-- -->辛<!-- -->酉</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">14</span>
-<span class="zw-day-palace">父母</span>
-<span class="zw-day-gz">壬<!-- -->戌</span>
+<span class="zw-day-palace plain-word" title="父母">Parents</span>
+<span class="zw-day-gz cal-term">父母<!-- --> <!-- -->壬<!-- -->戌</span>
 </button>
 <button class="day feel-good today">
 <span class="date">15</span>
-<span class="zw-day-palace">福德</span>
-<span class="zw-day-gz">癸<!-- -->亥</span>
+<span class="plain-word good">Good day</span>
+<span class="zw-day-palace plain-word" title="福德">Wellbeing</span>
+<span class="zw-day-gz cal-term">福德<!-- --> <!-- -->癸<!-- -->亥</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">16</span>
-<span class="zw-day-palace">田宅</span>
-<span class="zw-day-gz">甲<!-- -->子</span>
+<span class="zw-day-palace plain-word" title="田宅">Property</span>
+<span class="zw-day-gz cal-term">田宅<!-- --> <!-- -->甲<!-- -->子</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">17</span>
-<span class="zw-day-palace">官祿</span>
-<span class="zw-day-gz">乙<!-- -->丑</span>
+<span class="zw-day-palace plain-word" title="官祿">Career</span>
+<span class="zw-day-gz cal-term">官祿<!-- --> <!-- -->乙<!-- -->丑</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">18</span>
-<span class="zw-day-palace">交友</span>
-<span class="zw-day-gz">丙<!-- -->寅</span>
+<span class="zw-day-palace plain-word" title="交友">Friends</span>
+<span class="zw-day-gz cal-term">交友<!-- --> <!-- -->丙<!-- -->寅</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">19</span>
-<span class="zw-day-palace">遷移</span>
-<span class="zw-day-gz">丁<!-- -->卯</span>
+<span class="zw-day-palace plain-word" title="遷移">Travel</span>
+<span class="zw-day-gz cal-term">遷移<!-- --> <!-- -->丁<!-- -->卯</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">20</span>
-<span class="zw-day-palace">疾厄</span>
-<span class="zw-day-gz">戊<!-- -->辰</span>
+<span class="zw-day-palace plain-word" title="疾厄">Health</span>
+<span class="zw-day-gz cal-term">疾厄<!-- --> <!-- -->戊<!-- -->辰</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">21</span>
-<span class="zw-day-palace">財帛</span>
-<span class="zw-day-gz">己<!-- -->巳</span>
+<span class="zw-day-palace plain-word" title="財帛">Wealth</span>
+<span class="zw-day-gz cal-term">財帛<!-- --> <!-- -->己<!-- -->巳</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">22</span>
-<span class="zw-day-palace">子女</span>
-<span class="zw-day-gz">庚<!-- -->午</span>
+<span class="zw-day-palace plain-word" title="子女">Children</span>
+<span class="zw-day-gz cal-term">子女<!-- --> <!-- -->庚<!-- -->午</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">23</span>
-<span class="zw-day-palace">夫妻</span>
-<span class="zw-day-gz">辛<!-- -->未</span>
+<span class="zw-day-palace plain-word" title="夫妻">Spouse</span>
+<span class="zw-day-gz cal-term">夫妻<!-- --> <!-- -->辛<!-- -->未</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">24</span>
-<span class="zw-day-palace">兄弟</span>
-<span class="zw-day-gz">壬<!-- -->申</span>
+<span class="zw-day-palace plain-word" title="兄弟">Siblings</span>
+<span class="zw-day-gz cal-term">兄弟<!-- --> <!-- -->壬<!-- -->申</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">25</span>
-<span class="zw-day-palace">命宮</span>
-<span class="zw-day-gz">癸<!-- -->酉</span>
+<span class="zw-day-palace plain-word" title="命宮">Life</span>
+<span class="zw-day-gz cal-term">命宮<!-- --> <!-- -->癸<!-- -->酉</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">26</span>
-<span class="zw-day-palace">父母</span>
-<span class="zw-day-gz">甲<!-- -->戌</span>
+<span class="zw-day-palace plain-word" title="父母">Parents</span>
+<span class="zw-day-gz cal-term">父母<!-- --> <!-- -->甲<!-- -->戌</span>
 </button>
 <button class="day feel-good">
 <span class="date">27</span>
-<span class="zw-day-palace">福德</span>
-<span class="zw-day-gz">乙<!-- -->亥</span>
+<span class="plain-word good">Good day</span>
+<span class="zw-day-palace plain-word" title="福德">Wellbeing</span>
+<span class="zw-day-gz cal-term">福德<!-- --> <!-- -->乙<!-- -->亥</span>
 </button>
 <button class="day feel-good">
 <span class="date">28</span>
-<span class="zw-day-palace">田宅</span>
-<span class="zw-day-gz">丙<!-- -->子</span>
+<span class="plain-word good">Good day</span>
+<span class="zw-day-palace plain-word" title="田宅">Property</span>
+<span class="zw-day-gz cal-term">田宅<!-- --> <!-- -->丙<!-- -->子</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">29</span>
-<span class="zw-day-palace">官祿</span>
-<span class="zw-day-gz">丁<!-- -->丑</span>
+<span class="zw-day-palace plain-word" title="官祿">Career</span>
+<span class="zw-day-gz cal-term">官祿<!-- --> <!-- -->丁<!-- -->丑</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">30</span>
-<span class="zw-day-palace">交友</span>
-<span class="zw-day-gz">戊<!-- -->寅</span>
+<span class="zw-day-palace plain-word" title="交友">Friends</span>
+<span class="zw-day-gz cal-term">交友<!-- --> <!-- -->戊<!-- -->寅</span>
 </button>
 <button class="day feel-good">
 <span class="date">31</span>
-<span class="zw-day-palace">遷移</span>
-<span class="zw-day-gz">己<!-- -->卯</span>
+<span class="plain-word good">Good day</span>
+<span class="zw-day-palace plain-word" title="遷移">Travel</span>
+<span class="zw-day-gz cal-term">遷移<!-- --> <!-- -->己<!-- -->卯</span>
 </button>
 </div>
 <p class="small">
-<span class="zw-key good">good day</span> <span class="zw-key bad">take care</span> ·<!-- --> <!-- -->The palace name in each square is where the day falls in your chart. 初一 marks the first day of a lunar month, when the month palace moves on.</p>
+<span class="zw-key good">good day</span> <span class="zw-key bad">take care</span> ·<!-- --> <!-- -->The word in each square is the part of your life the day touches (its palace in your chart). 初一 marks the first day of a lunar month, when the month palace moves on.</p>
 </div>
 </div>
 
@@ -279,162 +286,169 @@
 </div>
 <button class="day feel-neutral">
 <span class="date">1</span>
-<span class="zw-day-palace">交友</span>
-<span class="zw-day-gz">己<!-- -->酉</span>
+<span class="zw-day-palace plain-word" title="交友">Friends</span>
+<span class="zw-day-gz cal-term">交友<!-- --> <!-- -->己<!-- -->酉</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">2</span>
-<span class="zw-day-palace">遷移</span>
-<span class="zw-day-gz">庚<!-- -->戌</span>
+<span class="zw-day-palace plain-word" title="遷移">Travel</span>
+<span class="zw-day-gz cal-term">遷移<!-- --> <!-- -->庚<!-- -->戌</span>
 </button>
 <button class="day feel-good">
 <span class="date">3</span>
-<span class="zw-day-palace">疾厄</span>
-<span class="zw-day-gz">辛<!-- -->亥</span>
+<span class="plain-word good">Good day</span>
+<span class="zw-day-palace plain-word" title="疾厄">Health</span>
+<span class="zw-day-gz cal-term">疾厄<!-- --> <!-- -->辛<!-- -->亥</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">4</span>
-<span class="zw-day-palace">財帛</span>
-<span class="zw-day-gz">壬<!-- -->子</span>
+<span class="zw-day-palace plain-word" title="財帛">Wealth</span>
+<span class="zw-day-gz cal-term">財帛<!-- --> <!-- -->壬<!-- -->子</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">5</span>
-<span class="zw-day-palace">子女</span>
-<span class="zw-day-gz">癸<!-- -->丑</span>
+<span class="zw-day-palace plain-word" title="子女">Children</span>
+<span class="zw-day-gz cal-term">子女<!-- --> <!-- -->癸<!-- -->丑</span>
 </button>
 <button class="day feel-good">
 <span class="date">6</span>
-<span class="zw-day-palace">夫妻</span>
-<span class="zw-day-gz">甲<!-- -->寅</span>
+<span class="plain-word good">Good day</span>
+<span class="zw-day-palace plain-word" title="夫妻">Spouse</span>
+<span class="zw-day-gz cal-term">夫妻<!-- --> <!-- -->甲<!-- -->寅</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">7</span>
-<span class="zw-day-palace">兄弟</span>
-<span class="zw-day-gz">乙<!-- -->卯</span>
+<span class="zw-day-palace plain-word" title="兄弟">Siblings</span>
+<span class="zw-day-gz cal-term">兄弟<!-- --> <!-- -->乙<!-- -->卯</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">8</span>
-<span class="zw-day-palace">命宮</span>
-<span class="zw-day-gz">丙<!-- -->辰</span>
+<span class="zw-day-palace plain-word" title="命宮">Life</span>
+<span class="zw-day-gz cal-term">命宮<!-- --> <!-- -->丙<!-- -->辰</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">9</span>
-<span class="zw-day-palace">財帛</span>
-<span class="zw-day-gz">丁<!-- -->巳<span class="zw-newmonth"> 初一</span>
+<span class="zw-day-palace plain-word" title="財帛">Wealth</span>
+<span class="zw-day-gz cal-term" title="new lunar month">財帛<!-- --> <!-- -->丁<!-- -->巳<span class="zw-newmonth"> 初一</span>
 </span>
 </button>
 <button class="day feel-neutral">
 <span class="date">10</span>
-<span class="zw-day-palace">子女</span>
-<span class="zw-day-gz">戊<!-- -->午</span>
+<span class="zw-day-palace plain-word" title="子女">Children</span>
+<span class="zw-day-gz cal-term">子女<!-- --> <!-- -->戊<!-- -->午</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">11</span>
-<span class="zw-day-palace">夫妻</span>
-<span class="zw-day-gz">己<!-- -->未</span>
+<span class="zw-day-palace plain-word" title="夫妻">Spouse</span>
+<span class="zw-day-gz cal-term">夫妻<!-- --> <!-- -->己<!-- -->未</span>
 </button>
 <button class="day feel-good">
 <span class="date">12</span>
-<span class="zw-day-palace">兄弟</span>
-<span class="zw-day-gz">庚<!-- -->申</span>
+<span class="plain-word good">Good day</span>
+<span class="zw-day-palace plain-word" title="兄弟">Siblings</span>
+<span class="zw-day-gz cal-term">兄弟<!-- --> <!-- -->庚<!-- -->申</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">13</span>
-<span class="zw-day-palace">命宮</span>
-<span class="zw-day-gz">辛<!-- -->酉</span>
+<span class="zw-day-palace plain-word" title="命宮">Life</span>
+<span class="zw-day-gz cal-term">命宮<!-- --> <!-- -->辛<!-- -->酉</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">14</span>
-<span class="zw-day-palace">父母</span>
-<span class="zw-day-gz">壬<!-- -->戌</span>
+<span class="zw-day-palace plain-word" title="父母">Parents</span>
+<span class="zw-day-gz cal-term">父母<!-- --> <!-- -->壬<!-- -->戌</span>
 </button>
 <button class="day feel-good today">
 <span class="date">15</span>
-<span class="zw-day-palace">福德</span>
-<span class="zw-day-gz">癸<!-- -->亥</span>
+<span class="plain-word good">Good day</span>
+<span class="zw-day-palace plain-word" title="福德">Wellbeing</span>
+<span class="zw-day-gz cal-term">福德<!-- --> <!-- -->癸<!-- -->亥</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">16</span>
-<span class="zw-day-palace">田宅</span>
-<span class="zw-day-gz">甲<!-- -->子</span>
+<span class="zw-day-palace plain-word" title="田宅">Property</span>
+<span class="zw-day-gz cal-term">田宅<!-- --> <!-- -->甲<!-- -->子</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">17</span>
-<span class="zw-day-palace">官祿</span>
-<span class="zw-day-gz">乙<!-- -->丑</span>
+<span class="zw-day-palace plain-word" title="官祿">Career</span>
+<span class="zw-day-gz cal-term">官祿<!-- --> <!-- -->乙<!-- -->丑</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">18</span>
-<span class="zw-day-palace">交友</span>
-<span class="zw-day-gz">丙<!-- -->寅</span>
+<span class="zw-day-palace plain-word" title="交友">Friends</span>
+<span class="zw-day-gz cal-term">交友<!-- --> <!-- -->丙<!-- -->寅</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">19</span>
-<span class="zw-day-palace">遷移</span>
-<span class="zw-day-gz">丁<!-- -->卯</span>
+<span class="zw-day-palace plain-word" title="遷移">Travel</span>
+<span class="zw-day-gz cal-term">遷移<!-- --> <!-- -->丁<!-- -->卯</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">20</span>
-<span class="zw-day-palace">疾厄</span>
-<span class="zw-day-gz">戊<!-- -->辰</span>
+<span class="zw-day-palace plain-word" title="疾厄">Health</span>
+<span class="zw-day-gz cal-term">疾厄<!-- --> <!-- -->戊<!-- -->辰</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">21</span>
-<span class="zw-day-palace">財帛</span>
-<span class="zw-day-gz">己<!-- -->巳</span>
+<span class="zw-day-palace plain-word" title="財帛">Wealth</span>
+<span class="zw-day-gz cal-term">財帛<!-- --> <!-- -->己<!-- -->巳</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">22</span>
-<span class="zw-day-palace">子女</span>
-<span class="zw-day-gz">庚<!-- -->午</span>
+<span class="zw-day-palace plain-word" title="子女">Children</span>
+<span class="zw-day-gz cal-term">子女<!-- --> <!-- -->庚<!-- -->午</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">23</span>
-<span class="zw-day-palace">夫妻</span>
-<span class="zw-day-gz">辛<!-- -->未</span>
+<span class="zw-day-palace plain-word" title="夫妻">Spouse</span>
+<span class="zw-day-gz cal-term">夫妻<!-- --> <!-- -->辛<!-- -->未</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">24</span>
-<span class="zw-day-palace">兄弟</span>
-<span class="zw-day-gz">壬<!-- -->申</span>
+<span class="zw-day-palace plain-word" title="兄弟">Siblings</span>
+<span class="zw-day-gz cal-term">兄弟<!-- --> <!-- -->壬<!-- -->申</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">25</span>
-<span class="zw-day-palace">命宮</span>
-<span class="zw-day-gz">癸<!-- -->酉</span>
+<span class="zw-day-palace plain-word" title="命宮">Life</span>
+<span class="zw-day-gz cal-term">命宮<!-- --> <!-- -->癸<!-- -->酉</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">26</span>
-<span class="zw-day-palace">父母</span>
-<span class="zw-day-gz">甲<!-- -->戌</span>
+<span class="zw-day-palace plain-word" title="父母">Parents</span>
+<span class="zw-day-gz cal-term">父母<!-- --> <!-- -->甲<!-- -->戌</span>
 </button>
 <button class="day feel-good">
 <span class="date">27</span>
-<span class="zw-day-palace">福德</span>
-<span class="zw-day-gz">乙<!-- -->亥</span>
+<span class="plain-word good">Good day</span>
+<span class="zw-day-palace plain-word" title="福德">Wellbeing</span>
+<span class="zw-day-gz cal-term">福德<!-- --> <!-- -->乙<!-- -->亥</span>
 </button>
 <button class="day feel-good">
 <span class="date">28</span>
-<span class="zw-day-palace">田宅</span>
-<span class="zw-day-gz">丙<!-- -->子</span>
+<span class="plain-word good">Good day</span>
+<span class="zw-day-palace plain-word" title="田宅">Property</span>
+<span class="zw-day-gz cal-term">田宅<!-- --> <!-- -->丙<!-- -->子</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">29</span>
-<span class="zw-day-palace">官祿</span>
-<span class="zw-day-gz">丁<!-- -->丑</span>
+<span class="zw-day-palace plain-word" title="官祿">Career</span>
+<span class="zw-day-gz cal-term">官祿<!-- --> <!-- -->丁<!-- -->丑</span>
 </button>
 <button class="day feel-neutral">
 <span class="date">30</span>
-<span class="zw-day-palace">交友</span>
-<span class="zw-day-gz">戊<!-- -->寅</span>
+<span class="zw-day-palace plain-word" title="交友">Friends</span>
+<span class="zw-day-gz cal-term">交友<!-- --> <!-- -->戊<!-- -->寅</span>
 </button>
 <button class="day feel-good">
 <span class="date">31</span>
-<span class="zw-day-palace">遷移</span>
-<span class="zw-day-gz">己<!-- -->卯</span>
+<span class="plain-word good">Good day</span>
+<span class="zw-day-palace plain-word" title="遷移">Travel</span>
+<span class="zw-day-gz cal-term">遷移<!-- --> <!-- -->己<!-- -->卯</span>
 </button>
 </div>
 <p class="small">
-<span class="zw-key good">วันดี</span> <span class="zw-key bad">ต้องระวัง</span> ·<!-- --> <!-- -->ชื่อตำหนักในแต่ละช่องคือตำหนักที่วันนั้นตกในดวงของคุณ 初一 คือวันแรกของเดือนจันทรคติ ซึ่งเป็นวันที่ตำหนักของเดือนขยับไป</p>
+<span class="zw-key good">วันดี</span> <span class="zw-key bad">ต้องระวัง</span> ·<!-- --> <!-- -->คำในแต่ละช่องคือเรื่องในชีวิตที่วันนั้นแตะ (ตำหนักที่วันนั้นตกในดวงของคุณ) 初一 คือวันแรกของเดือนจันทรคติ ซึ่งเป็นวันที่ตำหนักของเดือนขยับไป</p>
 </div>
 </div>

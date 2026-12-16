@@ -37,8 +37,8 @@
 .zw-c-title { font-family: var(--cjk); font-size: 1.05rem; color: var(--accent); font-weight: 700; }
 .zw-c-now { margin-top: 0.3rem; color: var(--wood); }
 .zw-detail { border-left: 4px solid var(--gold); padding: 0.3rem 0.7rem; margin: 0.4rem 0; background: var(--card); }
-.zw-cal .day .zw-day-palace { font-family: var(--cjk); font-size: 0.8rem; color: var(--accent); }
-.zw-cal .day .zw-day-gz { font-size: 0.7rem; color: var(--muted); }
+.zw-cal .day .zw-day-palace { font-size: 0.7rem; color: var(--accent); }
+.zw-cal .day .zw-day-gz { font-size: 0.62rem; color: var(--muted); font-family: var(--cjk); }
 .zw-newmonth { color: var(--gold); }
 .zw-cal .day.feel-good { border-left: 4px solid var(--wood); }
 .zw-cal .day.feel-bad { border-left: 4px solid var(--fire); }

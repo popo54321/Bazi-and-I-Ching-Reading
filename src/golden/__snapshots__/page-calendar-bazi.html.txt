@@ -65,160 +65,191 @@
 </div>
 <button class="day  ">
 <span class="date">1</span>
-<span class="lunar">廿三</span>
-<span class="pillar el-earth">己酉</span>
+<span class="plain-word good" title="建除 开">Open, begin</span>
+<span class="cal-term" title="Lunar day 廿三, day pillar 己酉">廿三<!-- --> <span class="el-earth">己酉</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">2</span>
-<span class="lunar">廿四</span>
-<span class="pillar el-metal">庚戌</span>
+<span class="plain-word bad" title="建除 闭">Rest, save</span>
+<span class="cal-term" title="Lunar day 廿四, day pillar 庚戌">廿四<!-- --> <span class="el-metal">庚戌</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">3</span>
-<span class="lunar">廿五</span>
-<span class="pillar el-metal">辛亥</span>
+<span class="plain-word " title="建除 建">Plan, meet</span>
+<span class="cal-term" title="Lunar day 廿五, day pillar 辛亥">廿五<!-- --> <span class="el-metal">辛亥</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">4</span>
-<span class="lunar">廿六</span>
-<span class="pillar el-water">壬子</span>
+<span class="plain-word good" title="建除 除">Clear out</span>
+<span class="cal-term" title="Lunar day 廿六, day pillar 壬子">廿六<!-- --> <span class="el-water">壬子</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">5</span>
-<span class="lunar">廿七</span>
-<span class="pillar el-water">癸丑</span>
+<span class="plain-word " title="建除 满">Stock up</span>
+<span class="cal-term" title="Lunar day 廿七, day pillar 癸丑">廿七<!-- --> <span class="el-water">癸丑</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">6</span>
-<span class="lunar">廿八</span>
-<span class="pillar el-wood">甲寅</span>
+<span class="plain-word " title="建除 平">Small jobs</span>
+<span class="cal-term" title="Lunar day 廿八, day pillar 甲寅">廿八<!-- --> <span class="el-wood">甲寅</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">7</span>
-<span class="lunar">廿九</span>
-<span class="pillar el-wood">乙卯</span>
-<span class="term jie">大雪</span>
+<span class="plain-word " title="建除 平">Small jobs</span>
+<span class="term jie" title="大雪">Major Snow</span>
+<span class="cal-term" title="Lunar day 廿九, day pillar 乙卯">廿九<!-- --> <span class="el-wood">乙卯</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">8</span>
-<span class="lunar">三十</span>
-<span class="pillar el-fire">丙辰</span>
+<span class="plain-word good" title="建除 定">Sign, settle</span>
+<span class="cal-term" title="Lunar day 三十, day pillar 丙辰">三十<!-- --> <span class="el-fire">丙辰</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">9</span>
-<span class="lunar">冬月</span>
-<span class="pillar el-fire">丁巳</span>
+<span class="plain-word good" title="建除 执">Build, plant</span>
+<span class="cal-term" title="Lunar day 冬月, day pillar 丁巳">冬月<!-- --> <span class="el-fire">丁巳</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">10</span>
-<span class="lunar">初二</span>
-<span class="pillar el-earth">戊午</span>
+<span class="plain-word bad" title="建除 破">No new starts</span>
+<span class="cal-term" title="Lunar day 初二, day pillar 戊午">初二<!-- --> <span class="el-earth">戊午</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">11</span>
-<span class="lunar">初三</span>
-<span class="pillar el-earth">己未</span>
+<span class="plain-word " title="建除 危">Go carefully</span>
+<span class="cal-term" title="Lunar day 初三, day pillar 己未">初三<!-- --> <span class="el-earth">己未</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">12</span>
-<span class="lunar">初四</span>
-<span class="pillar el-metal">庚申</span>
+<span class="plain-word good" title="建除 成">Good to start</span>
+<span class="cal-term" title="Lunar day 初四, day pillar 庚申">初四<!-- --> <span class="el-metal">庚申</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">13</span>
-<span class="lunar">初五</span>
-<span class="pillar el-metal">辛酉</span>
+<span class="plain-word " title="建除 收">Collect, buy</span>
+<span class="cal-term" title="Lunar day 初五, day pillar 辛酉">初五<!-- --> <span class="el-metal">辛酉</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">14</span>
-<span class="lunar">初六</span>
-<span class="pillar el-water">壬戌</span>
+<span class="plain-word good" title="建除 开">Open, begin</span>
+<span class="cal-term" title="Lunar day 初六, day pillar 壬戌">初六<!-- --> <span class="el-water">壬戌</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">15</span>
-<span class="lunar">初七</span>
-<span class="pillar el-water">癸亥</span>
+<span class="plain-word bad" title="建除 闭">Rest, save</span>
+<span class="cal-term" title="Lunar day 初七, day pillar 癸亥">初七<!-- --> <span class="el-water">癸亥</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">16</span>
-<span class="lunar">初八</span>
-<span class="pillar el-wood">甲子</span>
+<span class="plain-word " title="建除 建">Plan, meet</span>
+<span class="cal-term" title="Lunar day 初八, day pillar 甲子">初八<!-- --> <span class="el-wood">甲子</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">17</span>
-<span class="lunar">初九</span>
-<span class="pillar el-wood">乙丑</span>
+<span class="plain-word good" title="建除 除">Clear out</span>
+<span class="cal-term" title="Lunar day 初九, day pillar 乙丑">初九<!-- --> <span class="el-wood">乙丑</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">18</span>
-<span class="lunar">初十</span>
-<span class="pillar el-fire">丙寅</span>
+<span class="plain-word " title="建除 满">Stock up</span>
+<span class="cal-term" title="Lunar day 初十, day pillar 丙寅">初十<!-- --> <span class="el-fire">丙寅</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">19</span>
-<span class="lunar">十一</span>
-<span class="pillar el-fire">丁卯</span>
+<span class="plain-word " title="建除 平">Small jobs</span>
+<span class="cal-term" title="Lunar day 十一, day pillar 丁卯">十一<!-- --> <span class="el-fire">丁卯</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">20</span>
-<span class="lunar">十二</span>
-<span class="pillar el-earth">戊辰</span>
+<span class="plain-word good" title="建除 定">Sign, settle</span>
+<span class="cal-term" title="Lunar day 十二, day pillar 戊辰">十二<!-- --> <span class="el-earth">戊辰</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">21</span>
-<span class="lunar">十三</span>
-<span class="pillar el-earth">己巳</span>
-<span class="term qi">冬至</span>
+<span class="plain-word good" title="建除 执">Build, plant</span>
+<span class="term qi" title="冬至">Winter Solstice</span>
+<span class="cal-term" title="Lunar day 十三, day pillar 己巳">十三<!-- --> <span class="el-earth">己巳</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">22</span>
-<span class="lunar">十四</span>
-<span class="pillar el-metal">庚午</span>
+<span class="plain-word bad" title="建除 破">No new starts</span>
+<span class="cal-term" title="Lunar day 十四, day pillar 庚午">十四<!-- --> <span class="el-metal">庚午</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">23</span>
-<span class="lunar">十五</span>
-<span class="pillar el-metal">辛未</span>
+<span class="plain-word " title="建除 危">Go carefully</span>
+<span class="cal-term" title="Lunar day 十五, day pillar 辛未">十五<!-- --> <span class="el-metal">辛未</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">24</span>
-<span class="lunar">十六</span>
-<span class="pillar el-water">壬申</span>
+<span class="plain-word good" title="建除 成">Good to start</span>
+<span class="cal-term" title="Lunar day 十六, day pillar 壬申">十六<!-- --> <span class="el-water">壬申</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">25</span>
-<span class="lunar">十七</span>
-<span class="pillar el-water">癸酉</span>
+<span class="plain-word " title="建除 收">Collect, buy</span>
+<span class="cal-term" title="Lunar day 十七, day pillar 癸酉">十七<!-- --> <span class="el-water">癸酉</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">26</span>
-<span class="lunar">十八</span>
-<span class="pillar el-wood">甲戌</span>
+<span class="plain-word good" title="建除 开">Open, begin</span>
+<span class="cal-term" title="Lunar day 十八, day pillar 甲戌">十八<!-- --> <span class="el-wood">甲戌</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">27</span>
-<span class="lunar">十九</span>
-<span class="pillar el-wood">乙亥</span>
+<span class="plain-word bad" title="建除 闭">Rest, save</span>
+<span class="cal-term" title="Lunar day 十九, day pillar 乙亥">十九<!-- --> <span class="el-wood">乙亥</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">28</span>
-<span class="lunar">二十</span>
-<span class="pillar el-fire">丙子</span>
+<span class="plain-word " title="建除 建">Plan, meet</span>
+<span class="cal-term" title="Lunar day 二十, day pillar 丙子">二十<!-- --> <span class="el-fire">丙子</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">29</span>
-<span class="lunar">廿一</span>
-<span class="pillar el-fire">丁丑</span>
+<span class="plain-word good" title="建除 除">Clear out</span>
+<span class="cal-term" title="Lunar day 廿一, day pillar 丁丑">廿一<!-- --> <span class="el-fire">丁丑</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">30</span>
-<span class="lunar">廿二</span>
-<span class="pillar el-earth">戊寅</span>
+<span class="plain-word " title="建除 满">Stock up</span>
+<span class="cal-term" title="Lunar day 廿二, day pillar 戊寅">廿二<!-- --> <span class="el-earth">戊寅</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">31</span>
-<span class="lunar">廿三</span>
-<span class="pillar el-earth">己卯</span>
+<span class="plain-word " title="建除 平">Small jobs</span>
+<span class="cal-term" title="Lunar day 廿三, day pillar 己卯">廿三<!-- --> <span class="el-earth">己卯</span>
+</span>
 </button>
 </div>
 <div class="export">
@@ -458,160 +489,191 @@
 </div>
 <button class="day  ">
 <span class="date">1</span>
-<span class="lunar">廿三</span>
-<span class="pillar el-earth">己酉</span>
+<span class="plain-word good" title="建除 开">Open, begin</span>
+<span class="cal-term" title="Lunar day 廿三, day pillar 己酉">廿三<!-- --> <span class="el-earth">己酉</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">2</span>
-<span class="lunar">廿四</span>
-<span class="pillar el-metal">庚戌</span>
+<span class="plain-word bad" title="建除 闭">Rest, save</span>
+<span class="cal-term" title="Lunar day 廿四, day pillar 庚戌">廿四<!-- --> <span class="el-metal">庚戌</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">3</span>
-<span class="lunar">廿五</span>
-<span class="pillar el-metal">辛亥</span>
+<span class="plain-word " title="建除 建">Plan, meet</span>
+<span class="cal-term" title="Lunar day 廿五, day pillar 辛亥">廿五<!-- --> <span class="el-metal">辛亥</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">4</span>
-<span class="lunar">廿六</span>
-<span class="pillar el-water">壬子</span>
+<span class="plain-word good" title="建除 除">Clear out</span>
+<span class="cal-term" title="Lunar day 廿六, day pillar 壬子">廿六<!-- --> <span class="el-water">壬子</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">5</span>
-<span class="lunar">廿七</span>
-<span class="pillar el-water">癸丑</span>
+<span class="plain-word " title="建除 满">Stock up</span>
+<span class="cal-term" title="Lunar day 廿七, day pillar 癸丑">廿七<!-- --> <span class="el-water">癸丑</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">6</span>
-<span class="lunar">廿八</span>
-<span class="pillar el-wood">甲寅</span>
+<span class="plain-word " title="建除 平">Small jobs</span>
+<span class="cal-term" title="Lunar day 廿八, day pillar 甲寅">廿八<!-- --> <span class="el-wood">甲寅</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">7</span>
-<span class="lunar">廿九</span>
-<span class="pillar el-wood">乙卯</span>
-<span class="term jie">大雪</span>
+<span class="plain-word " title="建除 平">Small jobs</span>
+<span class="term jie" title="大雪">Major Snow</span>
+<span class="cal-term" title="Lunar day 廿九, day pillar 乙卯">廿九<!-- --> <span class="el-wood">乙卯</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">8</span>
-<span class="lunar">三十</span>
-<span class="pillar el-fire">丙辰</span>
+<span class="plain-word good" title="建除 定">Sign, settle</span>
+<span class="cal-term" title="Lunar day 三十, day pillar 丙辰">三十<!-- --> <span class="el-fire">丙辰</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">9</span>
-<span class="lunar">冬月</span>
-<span class="pillar el-fire">丁巳</span>
+<span class="plain-word good" title="建除 执">Build, plant</span>
+<span class="cal-term" title="Lunar day 冬月, day pillar 丁巳">冬月<!-- --> <span class="el-fire">丁巳</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">10</span>
-<span class="lunar">初二</span>
-<span class="pillar el-earth">戊午</span>
+<span class="plain-word bad" title="建除 破">No new starts</span>
+<span class="cal-term" title="Lunar day 初二, day pillar 戊午">初二<!-- --> <span class="el-earth">戊午</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">11</span>
-<span class="lunar">初三</span>
-<span class="pillar el-earth">己未</span>
+<span class="plain-word " title="建除 危">Go carefully</span>
+<span class="cal-term" title="Lunar day 初三, day pillar 己未">初三<!-- --> <span class="el-earth">己未</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">12</span>
-<span class="lunar">初四</span>
-<span class="pillar el-metal">庚申</span>
+<span class="plain-word good" title="建除 成">Good to start</span>
+<span class="cal-term" title="Lunar day 初四, day pillar 庚申">初四<!-- --> <span class="el-metal">庚申</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">13</span>
-<span class="lunar">初五</span>
-<span class="pillar el-metal">辛酉</span>
+<span class="plain-word " title="建除 收">Collect, buy</span>
+<span class="cal-term" title="Lunar day 初五, day pillar 辛酉">初五<!-- --> <span class="el-metal">辛酉</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">14</span>
-<span class="lunar">初六</span>
-<span class="pillar el-water">壬戌</span>
+<span class="plain-word good" title="建除 开">Open, begin</span>
+<span class="cal-term" title="Lunar day 初六, day pillar 壬戌">初六<!-- --> <span class="el-water">壬戌</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">15</span>
-<span class="lunar">初七</span>
-<span class="pillar el-water">癸亥</span>
+<span class="plain-word bad" title="建除 闭">Rest, save</span>
+<span class="cal-term" title="Lunar day 初七, day pillar 癸亥">初七<!-- --> <span class="el-water">癸亥</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">16</span>
-<span class="lunar">初八</span>
-<span class="pillar el-wood">甲子</span>
+<span class="plain-word " title="建除 建">Plan, meet</span>
+<span class="cal-term" title="Lunar day 初八, day pillar 甲子">初八<!-- --> <span class="el-wood">甲子</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">17</span>
-<span class="lunar">初九</span>
-<span class="pillar el-wood">乙丑</span>
+<span class="plain-word good" title="建除 除">Clear out</span>
+<span class="cal-term" title="Lunar day 初九, day pillar 乙丑">初九<!-- --> <span class="el-wood">乙丑</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">18</span>
-<span class="lunar">初十</span>
-<span class="pillar el-fire">丙寅</span>
+<span class="plain-word " title="建除 满">Stock up</span>
+<span class="cal-term" title="Lunar day 初十, day pillar 丙寅">初十<!-- --> <span class="el-fire">丙寅</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">19</span>
-<span class="lunar">十一</span>
-<span class="pillar el-fire">丁卯</span>
+<span class="plain-word " title="建除 平">Small jobs</span>
+<span class="cal-term" title="Lunar day 十一, day pillar 丁卯">十一<!-- --> <span class="el-fire">丁卯</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">20</span>
-<span class="lunar">十二</span>
-<span class="pillar el-earth">戊辰</span>
+<span class="plain-word good" title="建除 定">Sign, settle</span>
+<span class="cal-term" title="Lunar day 十二, day pillar 戊辰">十二<!-- --> <span class="el-earth">戊辰</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">21</span>
-<span class="lunar">十三</span>
-<span class="pillar el-earth">己巳</span>
-<span class="term qi">冬至</span>
+<span class="plain-word good" title="建除 执">Build, plant</span>
+<span class="term qi" title="冬至">Winter Solstice</span>
+<span class="cal-term" title="Lunar day 十三, day pillar 己巳">十三<!-- --> <span class="el-earth">己巳</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">22</span>
-<span class="lunar">十四</span>
-<span class="pillar el-metal">庚午</span>
+<span class="plain-word bad" title="建除 破">No new starts</span>
+<span class="cal-term" title="Lunar day 十四, day pillar 庚午">十四<!-- --> <span class="el-metal">庚午</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">23</span>
-<span class="lunar">十五</span>
-<span class="pillar el-metal">辛未</span>
+<span class="plain-word " title="建除 危">Go carefully</span>
+<span class="cal-term" title="Lunar day 十五, day pillar 辛未">十五<!-- --> <span class="el-metal">辛未</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">24</span>
-<span class="lunar">十六</span>
-<span class="pillar el-water">壬申</span>
+<span class="plain-word good" title="建除 成">Good to start</span>
+<span class="cal-term" title="Lunar day 十六, day pillar 壬申">十六<!-- --> <span class="el-water">壬申</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">25</span>
-<span class="lunar">十七</span>
-<span class="pillar el-water">癸酉</span>
+<span class="plain-word " title="建除 收">Collect, buy</span>
+<span class="cal-term" title="Lunar day 十七, day pillar 癸酉">十七<!-- --> <span class="el-water">癸酉</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">26</span>
-<span class="lunar">十八</span>
-<span class="pillar el-wood">甲戌</span>
+<span class="plain-word good" title="建除 开">Open, begin</span>
+<span class="cal-term" title="Lunar day 十八, day pillar 甲戌">十八<!-- --> <span class="el-wood">甲戌</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">27</span>
-<span class="lunar">十九</span>
-<span class="pillar el-wood">乙亥</span>
+<span class="plain-word bad" title="建除 闭">Rest, save</span>
+<span class="cal-term" title="Lunar day 十九, day pillar 乙亥">十九<!-- --> <span class="el-wood">乙亥</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">28</span>
-<span class="lunar">二十</span>
-<span class="pillar el-fire">丙子</span>
+<span class="plain-word " title="建除 建">Plan, meet</span>
+<span class="cal-term" title="Lunar day 二十, day pillar 丙子">二十<!-- --> <span class="el-fire">丙子</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">29</span>
-<span class="lunar">廿一</span>
-<span class="pillar el-fire">丁丑</span>
+<span class="plain-word good" title="建除 除">Clear out</span>
+<span class="cal-term" title="Lunar day 廿一, day pillar 丁丑">廿一<!-- --> <span class="el-fire">丁丑</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">30</span>
-<span class="lunar">廿二</span>
-<span class="pillar el-earth">戊寅</span>
+<span class="plain-word " title="建除 满">Stock up</span>
+<span class="cal-term" title="Lunar day 廿二, day pillar 戊寅">廿二<!-- --> <span class="el-earth">戊寅</span>
+</span>
 </button>
 <button class="day  ">
 <span class="date">31</span>
-<span class="lunar">廿三</span>
-<span class="pillar el-earth">己卯</span>
+<span class="plain-word " title="建除 平">Small jobs</span>
+<span class="cal-term" title="Lunar day 廿三, day pillar 己卯">廿三<!-- --> <span class="el-earth">己卯</span>
+</span>
 </button>
 </div>
 <div class="export">

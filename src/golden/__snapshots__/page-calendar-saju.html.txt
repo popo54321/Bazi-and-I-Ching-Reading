@@ -49,18 +49,23 @@
 <div class="legend">
 <span>
 <span class="sw" style="box-shadow:inset 0 -4px 0 var(--wood)">
-</span> <!-- -->good officer<!-- --> (제 정 집 위 성 개)</span>
+</span> <!-- -->a good day to get things done<!-- --> <span class="cal-term">(제 정 집 위 성 개)</span>
+</span>
 <span>
 <span class="sw" style="box-shadow:inset 0 -4px 0 var(--fire)">
-</span> <!-- -->bad officer<!-- --> (파 폐)</span>
+</span> <!-- -->a day for little but clearing out or closing<!-- --> <span class="cal-term">(파 폐)</span>
+</span>
 <span>
-<span class="tag son">손</span> <!-- -->no-spirit day, good for moving</span>
+<span class="tag son">Moving day</span> <!-- -->the day Koreans choose for moving house<!-- --> <span class="cal-term">(손 없는 날)</span>
+</span>
 <span>
-<span class="tag term">절기</span> <!-- -->solar term</span>
+<span class="tag term">Season marker</span> <!-- -->change of season<!-- --> <span class="cal-term">(절기)</span>
+</span>
 <span>
-<span class="tag hol">명절</span> <!-- -->holiday</span>
+<span class="tag hol">Holiday</span> <!-- -->holiday</span>
 <span>
-<span class="tag clash">충</span> <!-- -->clashes your day branch</span>
+<span class="tag clash">Clashes you</span> <!-- -->clashes with your chart<!-- --> <span class="cal-term">(충)</span>
+</span>
 <span>
 <span class="sw" style="outline:2px solid var(--gold)">
 </span> <!-- -->today</span>
@@ -79,201 +84,170 @@
 </div>
 <button class="day off-good">
 <span class="date">1</span>
-<span class="ko-small">음 <!-- -->10.23</span>
-<span class="iljin">己<!-- -->酉</span>
-<span class="ko-small">기<!-- -->유<!-- -->일 · <!-- -->개</span>
+<span class="plain-word good" title="12직 개 開">Open, begin</span>
+<span class="cal-term" title="음력 10.23 · 일진 기유일">음 <!-- -->10.23<!-- --> <!-- -->己<!-- -->酉</span>
 </button>
 <button class="day off-bad">
 <span class="date">2</span>
-<span class="ko-small">음 <!-- -->10.24</span>
-<span class="iljin">庚<!-- -->戌</span>
-<span class="ko-small">경<!-- -->술<!-- -->일 · <!-- -->폐</span>
+<span class="plain-word bad" title="12직 폐 閉">Rest, save</span>
+<span class="cal-term" title="음력 10.24 · 일진 경술일">음 <!-- -->10.24<!-- --> <!-- -->庚<!-- -->戌</span>
 </button>
 <button class="day ">
 <span class="date">3</span>
-<span class="ko-small">음 <!-- -->10.25</span>
-<span class="iljin">辛<!-- -->亥</span>
-<span class="ko-small">신<!-- -->해<!-- -->일 · <!-- -->건</span>
+<span class="plain-word " title="12직 건 建">Plan, meet</span>
+<span class="cal-term" title="음력 10.25 · 일진 신해일">음 <!-- -->10.25<!-- --> <!-- -->辛<!-- -->亥</span>
 </button>
 <button class="day off-good">
 <span class="date">4</span>
-<span class="ko-small">음 <!-- -->10.26</span>
-<span class="iljin">壬<!-- -->子</span>
-<span class="ko-small">임<!-- -->자<!-- -->일 · <!-- -->제</span>
+<span class="plain-word good" title="12직 제 除">Clear out</span>
+<span class="cal-term" title="음력 10.26 · 일진 임자일">음 <!-- -->10.26<!-- --> <!-- -->壬<!-- -->子</span>
 </button>
 <button class="day ">
 <span class="date">5</span>
-<span class="ko-small">음 <!-- -->10.27</span>
-<span class="iljin">癸<!-- -->丑</span>
-<span class="ko-small">계<!-- -->축<!-- -->일 · <!-- -->만</span>
-<span class="tag clash">충</span>
+<span class="plain-word " title="12직 만 滿">Stock up</span>
+<span class="tag clash" title="충">Clashes you</span>
+<span class="cal-term" title="음력 10.27 · 일진 계축일">음 <!-- -->10.27<!-- --> <!-- -->癸<!-- -->丑</span>
 </button>
 <button class="day  sun">
 <span class="date">6</span>
-<span class="ko-small">음 <!-- -->10.28</span>
-<span class="iljin">甲<!-- -->寅</span>
-<span class="ko-small">갑<!-- -->인<!-- -->일 · <!-- -->평</span>
+<span class="plain-word " title="12직 평 平">Small jobs</span>
+<span class="cal-term" title="음력 10.28 · 일진 갑인일">음 <!-- -->10.28<!-- --> <!-- -->甲<!-- -->寅</span>
 </button>
 <button class="day ">
 <span class="date">7</span>
-<span class="ko-small">음 <!-- -->10.29</span>
-<span class="iljin">乙<!-- -->卯</span>
-<span class="ko-small">을<!-- -->묘<!-- -->일 · <!-- -->평</span>
-<span class="tag term">대설</span>
-<span class="tag son">손없음</span>
+<span class="plain-word " title="12직 평 平">Small jobs</span>
+<span class="tag term" title="대설">Major Snow</span>
+<span class="tag son" title="손 없는 날">Moving day</span>
+<span class="cal-term" title="음력 10.29 · 일진 을묘일">음 <!-- -->10.29<!-- --> <!-- -->乙<!-- -->卯</span>
 </button>
 <button class="day off-good">
 <span class="date">8</span>
-<span class="ko-small">음 <!-- -->10.30</span>
-<span class="iljin">丙<!-- -->辰</span>
-<span class="ko-small">병<!-- -->진<!-- -->일 · <!-- -->정</span>
-<span class="tag son">손없음</span>
+<span class="plain-word good" title="12직 정 定">Sign, settle</span>
+<span class="tag son" title="손 없는 날">Moving day</span>
+<span class="cal-term" title="음력 10.30 · 일진 병진일">음 <!-- -->10.30<!-- --> <!-- -->丙<!-- -->辰</span>
 </button>
 <button class="day off-good">
 <span class="date">9</span>
-<span class="ko-small">음 <!-- -->11.1</span>
-<span class="iljin">丁<!-- -->巳</span>
-<span class="ko-small">정<!-- -->사<!-- -->일 · <!-- -->집</span>
+<span class="plain-word good" title="12직 집 執">Build, plant</span>
+<span class="cal-term" title="음력 11.1 · 일진 정사일">음 <!-- -->11.1<!-- --> <!-- -->丁<!-- -->巳</span>
 </button>
 <button class="day off-bad">
 <span class="date">10</span>
-<span class="ko-small">음 <!-- -->11.2</span>
-<span class="iljin">戊<!-- -->午</span>
-<span class="ko-small">무<!-- -->오<!-- -->일 · <!-- -->파</span>
+<span class="plain-word bad" title="12직 파 破">No new starts</span>
+<span class="cal-term" title="음력 11.2 · 일진 무오일">음 <!-- -->11.2<!-- --> <!-- -->戊<!-- -->午</span>
 </button>
 <button class="day off-good">
 <span class="date">11</span>
-<span class="ko-small">음 <!-- -->11.3</span>
-<span class="iljin">己<!-- -->未</span>
-<span class="ko-small">기<!-- -->미<!-- -->일 · <!-- -->위</span>
+<span class="plain-word good" title="12직 위 危">Go carefully</span>
+<span class="cal-term" title="음력 11.3 · 일진 기미일">음 <!-- -->11.3<!-- --> <!-- -->己<!-- -->未</span>
 </button>
 <button class="day off-good">
 <span class="date">12</span>
-<span class="ko-small">음 <!-- -->11.4</span>
-<span class="iljin">庚<!-- -->申</span>
-<span class="ko-small">경<!-- -->신<!-- -->일 · <!-- -->성</span>
+<span class="plain-word good" title="12직 성 成">Good to start</span>
+<span class="cal-term" title="음력 11.4 · 일진 경신일">음 <!-- -->11.4<!-- --> <!-- -->庚<!-- -->申</span>
 </button>
 <button class="day  sun">
 <span class="date">13</span>
-<span class="ko-small">음 <!-- -->11.5</span>
-<span class="iljin">辛<!-- -->酉</span>
-<span class="ko-small">신<!-- -->유<!-- -->일 · <!-- -->수</span>
+<span class="plain-word " title="12직 수 收">Collect, buy</span>
+<span class="cal-term" title="음력 11.5 · 일진 신유일">음 <!-- -->11.5<!-- --> <!-- -->辛<!-- -->酉</span>
 </button>
 <button class="day off-good">
 <span class="date">14</span>
-<span class="ko-small">음 <!-- -->11.6</span>
-<span class="iljin">壬<!-- -->戌</span>
-<span class="ko-small">임<!-- -->술<!-- -->일 · <!-- -->개</span>
+<span class="plain-word good" title="12직 개 開">Open, begin</span>
+<span class="cal-term" title="음력 11.6 · 일진 임술일">음 <!-- -->11.6<!-- --> <!-- -->壬<!-- -->戌</span>
 </button>
 <button class="day off-bad today">
 <span class="date">15</span>
-<span class="ko-small">음 <!-- -->11.7</span>
-<span class="iljin">癸<!-- -->亥</span>
-<span class="ko-small">계<!-- -->해<!-- -->일 · <!-- -->폐</span>
+<span class="plain-word bad" title="12직 폐 閉">Rest, save</span>
+<span class="cal-term" title="음력 11.7 · 일진 계해일">음 <!-- -->11.7<!-- --> <!-- -->癸<!-- -->亥</span>
 </button>
 <button class="day ">
 <span class="date">16</span>
-<span class="ko-small">음 <!-- -->11.8</span>
-<span class="iljin">甲<!-- -->子</span>
-<span class="ko-small">갑<!-- -->자<!-- -->일 · <!-- -->건</span>
+<span class="plain-word " title="12직 건 建">Plan, meet</span>
+<span class="cal-term" title="음력 11.8 · 일진 갑자일">음 <!-- -->11.8<!-- --> <!-- -->甲<!-- -->子</span>
 </button>
 <button class="day off-good">
 <span class="date">17</span>
-<span class="ko-small">음 <!-- -->11.9</span>
-<span class="iljin">乙<!-- -->丑</span>
-<span class="ko-small">을<!-- -->축<!-- -->일 · <!-- -->제</span>
-<span class="tag son">손없음</span>
-<span class="tag clash">충</span>
+<span class="plain-word good" title="12직 제 除">Clear out</span>
+<span class="tag son" title="손 없는 날">Moving day</span>
+<span class="tag clash" title="충">Clashes you</span>
+<span class="cal-term" title="음력 11.9 · 일진 을축일">음 <!-- -->11.9<!-- --> <!-- -->乙<!-- -->丑</span>
 </button>
 <button class="day ">
 <span class="date">18</span>
-<span class="ko-small">음 <!-- -->11.10</span>
-<span class="iljin">丙<!-- -->寅</span>
-<span class="ko-small">병<!-- -->인<!-- -->일 · <!-- -->만</span>
-<span class="tag son">손없음</span>
+<span class="plain-word " title="12직 만 滿">Stock up</span>
+<span class="tag son" title="손 없는 날">Moving day</span>
+<span class="cal-term" title="음력 11.10 · 일진 병인일">음 <!-- -->11.10<!-- --> <!-- -->丙<!-- -->寅</span>
 </button>
 <button class="day ">
 <span class="date">19</span>
-<span class="ko-small">음 <!-- -->11.11</span>
-<span class="iljin">丁<!-- -->卯</span>
-<span class="ko-small">정<!-- -->묘<!-- -->일 · <!-- -->평</span>
+<span class="plain-word " title="12직 평 平">Small jobs</span>
+<span class="cal-term" title="음력 11.11 · 일진 정묘일">음 <!-- -->11.11<!-- --> <!-- -->丁<!-- -->卯</span>
 </button>
 <button class="day off-good sun">
 <span class="date">20</span>
-<span class="ko-small">음 <!-- -->11.12</span>
-<span class="iljin">戊<!-- -->辰</span>
-<span class="ko-small">무<!-- -->진<!-- -->일 · <!-- -->정</span>
+<span class="plain-word good" title="12직 정 定">Sign, settle</span>
+<span class="cal-term" title="음력 11.12 · 일진 무진일">음 <!-- -->11.12<!-- --> <!-- -->戊<!-- -->辰</span>
 </button>
 <button class="day off-good">
 <span class="date">21</span>
-<span class="ko-small">음 <!-- -->11.13</span>
-<span class="iljin">己<!-- -->巳</span>
-<span class="ko-small">기<!-- -->사<!-- -->일 · <!-- -->집</span>
+<span class="plain-word good" title="12직 집 執">Build, plant</span>
+<span class="cal-term" title="음력 11.13 · 일진 기사일">음 <!-- -->11.13<!-- --> <!-- -->己<!-- -->巳</span>
 </button>
 <button class="day off-bad">
 <span class="date">22</span>
-<span class="ko-small">음 <!-- -->11.14</span>
-<span class="iljin">庚<!-- -->午</span>
-<span class="ko-small">경<!-- -->오<!-- -->일 · <!-- -->파</span>
-<span class="tag term">동지</span>
+<span class="plain-word bad" title="12직 파 破">No new starts</span>
+<span class="tag term" title="동지">Winter Solstice</span>
+<span class="cal-term" title="음력 11.14 · 일진 경오일">음 <!-- -->11.14<!-- --> <!-- -->庚<!-- -->午</span>
 </button>
 <button class="day off-good">
 <span class="date">23</span>
-<span class="ko-small">음 <!-- -->11.15</span>
-<span class="iljin">辛<!-- -->未</span>
-<span class="ko-small">신<!-- -->미<!-- -->일 · <!-- -->위</span>
+<span class="plain-word good" title="12직 위 危">Go carefully</span>
+<span class="cal-term" title="음력 11.15 · 일진 신미일">음 <!-- -->11.15<!-- --> <!-- -->辛<!-- -->未</span>
 </button>
 <button class="day off-good">
 <span class="date">24</span>
-<span class="ko-small">음 <!-- -->11.16</span>
-<span class="iljin">壬<!-- -->申</span>
-<span class="ko-small">임<!-- -->신<!-- -->일 · <!-- -->성</span>
+<span class="plain-word good" title="12직 성 成">Good to start</span>
+<span class="cal-term" title="음력 11.16 · 일진 임신일">음 <!-- -->11.16<!-- --> <!-- -->壬<!-- -->申</span>
 </button>
 <button class="day  holiday">
 <span class="date">25</span>
-<span class="ko-small">음 <!-- -->11.17</span>
-<span class="iljin">癸<!-- -->酉</span>
-<span class="ko-small">계<!-- -->유<!-- -->일 · <!-- -->수</span>
-<span class="tag hol">성탄절</span>
+<span class="plain-word " title="12직 수 收">Collect, buy</span>
+<span class="tag hol" title="성탄절">Christmas Day</span>
+<span class="cal-term" title="음력 11.17 · 일진 계유일">음 <!-- -->11.17<!-- --> <!-- -->癸<!-- -->酉</span>
 </button>
 <button class="day off-good">
 <span class="date">26</span>
-<span class="ko-small">음 <!-- -->11.18</span>
-<span class="iljin">甲<!-- -->戌</span>
-<span class="ko-small">갑<!-- -->술<!-- -->일 · <!-- -->개</span>
+<span class="plain-word good" title="12직 개 開">Open, begin</span>
+<span class="cal-term" title="음력 11.18 · 일진 갑술일">음 <!-- -->11.18<!-- --> <!-- -->甲<!-- -->戌</span>
 </button>
 <button class="day off-bad sun">
 <span class="date">27</span>
-<span class="ko-small">음 <!-- -->11.19</span>
-<span class="iljin">乙<!-- -->亥</span>
-<span class="ko-small">을<!-- -->해<!-- -->일 · <!-- -->폐</span>
-<span class="tag son">손없음</span>
+<span class="plain-word bad" title="12직 폐 閉">Rest, save</span>
+<span class="tag son" title="손 없는 날">Moving day</span>
+<span class="cal-term" title="음력 11.19 · 일진 을해일">음 <!-- -->11.19<!-- --> <!-- -->乙<!-- -->亥</span>
 </button>
 <button class="day ">
 <span class="date">28</span>
-<span class="ko-small">음 <!-- -->11.20</span>
-<span class="iljin">丙<!-- -->子</span>
-<span class="ko-small">병<!-- -->자<!-- -->일 · <!-- -->건</span>
-<span class="tag son">손없음</span>
+<span class="plain-word " title="12직 건 建">Plan, meet</span>
+<span class="tag son" title="손 없는 날">Moving day</span>
+<span class="cal-term" title="음력 11.20 · 일진 병자일">음 <!-- -->11.20<!-- --> <!-- -->丙<!-- -->子</span>
 </button>
 <button class="day off-good">
 <span class="date">29</span>
-<span class="ko-small">음 <!-- -->11.21</span>
-<span class="iljin">丁<!-- -->丑</span>
-<span class="ko-small">정<!-- -->축<!-- -->일 · <!-- -->제</span>
-<span class="tag clash">충</span>
+<span class="plain-word good" title="12직 제 除">Clear out</span>
+<span class="tag clash" title="충">Clashes you</span>
+<span class="cal-term" title="음력 11.21 · 일진 정축일">음 <!-- -->11.21<!-- --> <!-- -->丁<!-- -->丑</span>
 </button>
 <button class="day ">
 <span class="date">30</span>
-<span class="ko-small">음 <!-- -->11.22</span>
-<span class="iljin">戊<!-- -->寅</span>
-<span class="ko-small">무<!-- -->인<!-- -->일 · <!-- -->만</span>
+<span class="plain-word " title="12직 만 滿">Stock up</span>
+<span class="cal-term" title="음력 11.22 · 일진 무인일">음 <!-- -->11.22<!-- --> <!-- -->戊<!-- -->寅</span>
 </button>
 <button class="day ">
 <span class="date">31</span>
-<span class="ko-small">음 <!-- -->11.23</span>
-<span class="iljin">己<!-- -->卯</span>
-<span class="ko-small">기<!-- -->묘<!-- -->일 · <!-- -->평</span>
+<span class="plain-word " title="12직 평 平">Small jobs</span>
+<span class="cal-term" title="음력 11.23 · 일진 기묘일">음 <!-- -->11.23<!-- --> <!-- -->己<!-- -->卯</span>
 </button>
 </div>
 <section class="small">
@@ -336,18 +310,23 @@
 <div class="legend">
 <span>
 <span class="sw" style="box-shadow:inset 0 -4px 0 var(--wood)">
-</span> <!-- -->good officer<!-- --> (제 정 집 위 성 개)</span>
+</span> <!-- -->a good day to get things done<!-- --> <span class="cal-term">(제 정 집 위 성 개)</span>
+</span>
 <span>
 <span class="sw" style="box-shadow:inset 0 -4px 0 var(--fire)">
-</span> <!-- -->bad officer<!-- --> (파 폐)</span>
+</span> <!-- -->a day for little but clearing out or closing<!-- --> <span class="cal-term">(파 폐)</span>
+</span>
 <span>
-<span class="tag son">손</span> <!-- -->no-spirit day, good for moving</span>
+<span class="tag son">Moving day</span> <!-- -->the day Koreans choose for moving house<!-- --> <span class="cal-term">(손 없는 날)</span>
+</span>
 <span>
-<span class="tag term">절기</span> <!-- -->solar term</span>
+<span class="tag term">Season marker</span> <!-- -->change of season<!-- --> <span class="cal-term">(절기)</span>
+</span>
 <span>
-<span class="tag hol">명절</span> <!-- -->holiday</span>
+<span class="tag hol">Holiday</span> <!-- -->holiday</span>
 <span>
-<span class="tag clash">충</span> <!-- -->clashes your day branch</span>
+<span class="tag clash">Clashes you</span> <!-- -->clashes with your chart<!-- --> <span class="cal-term">(충)</span>
+</span>
 <span>
 <span class="sw" style="outline:2px solid var(--gold)">
 </span> <!-- -->today</span>
@@ -366,201 +345,170 @@
 </div>
 <button class="day off-good">
 <span class="date">1</span>
-<span class="ko-small">음 <!-- -->10.23</span>
-<span class="iljin">己<!-- -->酉</span>
-<span class="ko-small">기<!-- -->유<!-- -->일 · <!-- -->개</span>
+<span class="plain-word good" title="12직 개 開">Open, begin</span>
+<span class="cal-term" title="음력 10.23 · 일진 기유일">음 <!-- -->10.23<!-- --> <!-- -->己<!-- -->酉</span>
 </button>
 <button class="day off-bad">
 <span class="date">2</span>
-<span class="ko-small">음 <!-- -->10.24</span>
-<span class="iljin">庚<!-- -->戌</span>
-<span class="ko-small">경<!-- -->술<!-- -->일 · <!-- -->폐</span>
+<span class="plain-word bad" title="12직 폐 閉">Rest, save</span>
+<span class="cal-term" title="음력 10.24 · 일진 경술일">음 <!-- -->10.24<!-- --> <!-- -->庚<!-- -->戌</span>
 </button>
 <button class="day ">
 <span class="date">3</span>
-<span class="ko-small">음 <!-- -->10.25</span>
-<span class="iljin">辛<!-- -->亥</span>
-<span class="ko-small">신<!-- -->해<!-- -->일 · <!-- -->건</span>
+<span class="plain-word " title="12직 건 建">Plan, meet</span>
+<span class="cal-term" title="음력 10.25 · 일진 신해일">음 <!-- -->10.25<!-- --> <!-- -->辛<!-- -->亥</span>
 </button>
 <button class="day off-good">
 <span class="date">4</span>
-<span class="ko-small">음 <!-- -->10.26</span>
-<span class="iljin">壬<!-- -->子</span>
-<span class="ko-small">임<!-- -->자<!-- -->일 · <!-- -->제</span>
+<span class="plain-word good" title="12직 제 除">Clear out</span>
+<span class="cal-term" title="음력 10.26 · 일진 임자일">음 <!-- -->10.26<!-- --> <!-- -->壬<!-- -->子</span>
 </button>
 <button class="day ">
 <span class="date">5</span>
-<span class="ko-small">음 <!-- -->10.27</span>
-<span class="iljin">癸<!-- -->丑</span>
-<span class="ko-small">계<!-- -->축<!-- -->일 · <!-- -->만</span>
-<span class="tag clash">충</span>
+<span class="plain-word " title="12직 만 滿">Stock up</span>
+<span class="tag clash" title="충">Clashes you</span>
+<span class="cal-term" title="음력 10.27 · 일진 계축일">음 <!-- -->10.27<!-- --> <!-- -->癸<!-- -->丑</span>
 </button>
 <button class="day  sun">
 <span class="date">6</span>
-<span class="ko-small">음 <!-- -->10.28</span>
-<span class="iljin">甲<!-- -->寅</span>
-<span class="ko-small">갑<!-- -->인<!-- -->일 · <!-- -->평</span>
+<span class="plain-word " title="12직 평 平">Small jobs</span>
+<span class="cal-term" title="음력 10.28 · 일진 갑인일">음 <!-- -->10.28<!-- --> <!-- -->甲<!-- -->寅</span>
 </button>
 <button class="day ">
 <span class="date">7</span>
-<span class="ko-small">음 <!-- -->10.29</span>
-<span class="iljin">乙<!-- -->卯</span>
-<span class="ko-small">을<!-- -->묘<!-- -->일 · <!-- -->평</span>
-<span class="tag term">대설</span>
-<span class="tag son">손없음</span>
+<span class="plain-word " title="12직 평 平">Small jobs</span>
+<span class="tag term" title="대설">Major Snow</span>
+<span class="tag son" title="손 없는 날">Moving day</span>
+<span class="cal-term" title="음력 10.29 · 일진 을묘일">음 <!-- -->10.29<!-- --> <!-- -->乙<!-- -->卯</span>
 </button>
 <button class="day off-good">
 <span class="date">8</span>
-<span class="ko-small">음 <!-- -->10.30</span>
-<span class="iljin">丙<!-- -->辰</span>
-<span class="ko-small">병<!-- -->진<!-- -->일 · <!-- -->정</span>
-<span class="tag son">손없음</span>
+<span class="plain-word good" title="12직 정 定">Sign, settle</span>
+<span class="tag son" title="손 없는 날">Moving day</span>
+<span class="cal-term" title="음력 10.30 · 일진 병진일">음 <!-- -->10.30<!-- --> <!-- -->丙<!-- -->辰</span>
 </button>
 <button class="day off-good">
 <span class="date">9</span>
-<span class="ko-small">음 <!-- -->11.1</span>
-<span class="iljin">丁<!-- -->巳</span>
-<span class="ko-small">정<!-- -->사<!-- -->일 · <!-- -->집</span>
+<span class="plain-word good" title="12직 집 執">Build, plant</span>
+<span class="cal-term" title="음력 11.1 · 일진 정사일">음 <!-- -->11.1<!-- --> <!-- -->丁<!-- -->巳</span>
 </button>
 <button class="day off-bad">
 <span class="date">10</span>
-<span class="ko-small">음 <!-- -->11.2</span>
-<span class="iljin">戊<!-- -->午</span>
-<span class="ko-small">무<!-- -->오<!-- -->일 · <!-- -->파</span>
+<span class="plain-word bad" title="12직 파 破">No new starts</span>
+<span class="cal-term" title="음력 11.2 · 일진 무오일">음 <!-- -->11.2<!-- --> <!-- -->戊<!-- -->午</span>
 </button>
 <button class="day off-good">
 <span class="date">11</span>
-<span class="ko-small">음 <!-- -->11.3</span>
-<span class="iljin">己<!-- -->未</span>
-<span class="ko-small">기<!-- -->미<!-- -->일 · <!-- -->위</span>
+<span class="plain-word good" title="12직 위 危">Go carefully</span>
+<span class="cal-term" title="음력 11.3 · 일진 기미일">음 <!-- -->11.3<!-- --> <!-- -->己<!-- -->未</span>
 </button>
 <button class="day off-good">
 <span class="date">12</span>
-<span class="ko-small">음 <!-- -->11.4</span>
-<span class="iljin">庚<!-- -->申</span>
-<span class="ko-small">경<!-- -->신<!-- -->일 · <!-- -->성</span>
+<span class="plain-word good" title="12직 성 成">Good to start</span>
+<span class="cal-term" title="음력 11.4 · 일진 경신일">음 <!-- -->11.4<!-- --> <!-- -->庚<!-- -->申</span>
 </button>
 <button class="day  sun">
 <span class="date">13</span>
-<span class="ko-small">음 <!-- -->11.5</span>
-<span class="iljin">辛<!-- -->酉</span>
-<span class="ko-small">신<!-- -->유<!-- -->일 · <!-- -->수</span>
+<span class="plain-word " title="12직 수 收">Collect, buy</span>
+<span class="cal-term" title="음력 11.5 · 일진 신유일">음 <!-- -->11.5<!-- --> <!-- -->辛<!-- -->酉</span>
 </button>
 <button class="day off-good">
 <span class="date">14</span>
-<span class="ko-small">음 <!-- -->11.6</span>
-<span class="iljin">壬<!-- -->戌</span>
-<span class="ko-small">임<!-- -->술<!-- -->일 · <!-- -->개</span>
+<span class="plain-word good" title="12직 개 開">Open, begin</span>
+<span class="cal-term" title="음력 11.6 · 일진 임술일">음 <!-- -->11.6<!-- --> <!-- -->壬<!-- -->戌</span>
 </button>
 <button class="day off-bad today">
 <span class="date">15</span>
-<span class="ko-small">음 <!-- -->11.7</span>
-<span class="iljin">癸<!-- -->亥</span>
-<span class="ko-small">계<!-- -->해<!-- -->일 · <!-- -->폐</span>
+<span class="plain-word bad" title="12직 폐 閉">Rest, save</span>
+<span class="cal-term" title="음력 11.7 · 일진 계해일">음 <!-- -->11.7<!-- --> <!-- -->癸<!-- -->亥</span>
 </button>
 <button class="day ">
 <span class="date">16</span>
-<span class="ko-small">음 <!-- -->11.8</span>
-<span class="iljin">甲<!-- -->子</span>
-<span class="ko-small">갑<!-- -->자<!-- -->일 · <!-- -->건</span>
+<span class="plain-word " title="12직 건 建">Plan, meet</span>
+<span class="cal-term" title="음력 11.8 · 일진 갑자일">음 <!-- -->11.8<!-- --> <!-- -->甲<!-- -->子</span>
 </button>
 <button class="day off-good">
 <span class="date">17</span>
-<span class="ko-small">음 <!-- -->11.9</span>
-<span class="iljin">乙<!-- -->丑</span>
-<span class="ko-small">을<!-- -->축<!-- -->일 · <!-- -->제</span>
-<span class="tag son">손없음</span>
-<span class="tag clash">충</span>
+<span class="plain-word good" title="12직 제 除">Clear out</span>
+<span class="tag son" title="손 없는 날">Moving day</span>
+<span class="tag clash" title="충">Clashes you</span>
+<span class="cal-term" title="음력 11.9 · 일진 을축일">음 <!-- -->11.9<!-- --> <!-- -->乙<!-- -->丑</span>
 </button>
 <button class="day ">
 <span class="date">18</span>
-<span class="ko-small">음 <!-- -->11.10</span>
-<span class="iljin">丙<!-- -->寅</span>
-<span class="ko-small">병<!-- -->인<!-- -->일 · <!-- -->만</span>
-<span class="tag son">손없음</span>
+<span class="plain-word " title="12직 만 滿">Stock up</span>
+<span class="tag son" title="손 없는 날">Moving day</span>
+<span class="cal-term" title="음력 11.10 · 일진 병인일">음 <!-- -->11.10<!-- --> <!-- -->丙<!-- -->寅</span>
 </button>
 <button class="day ">
 <span class="date">19</span>
-<span class="ko-small">음 <!-- -->11.11</span>
-<span class="iljin">丁<!-- -->卯</span>
-<span class="ko-small">정<!-- -->묘<!-- -->일 · <!-- -->평</span>
+<span class="plain-word " title="12직 평 平">Small jobs</span>
+<span class="cal-term" title="음력 11.11 · 일진 정묘일">음 <!-- -->11.11<!-- --> <!-- -->丁<!-- -->卯</span>
 </button>
 <button class="day off-good sun">
 <span class="date">20</span>
-<span class="ko-small">음 <!-- -->11.12</span>
-<span class="iljin">戊<!-- -->辰</span>
-<span class="ko-small">무<!-- -->진<!-- -->일 · <!-- -->정</span>
+<span class="plain-word good" title="12직 정 定">Sign, settle</span>
+<span class="cal-term" title="음력 11.12 · 일진 무진일">음 <!-- -->11.12<!-- --> <!-- -->戊<!-- -->辰</span>
 </button>
 <button class="day off-good">
 <span class="date">21</span>
-<span class="ko-small">음 <!-- -->11.13</span>
-<span class="iljin">己<!-- -->巳</span>
-<span class="ko-small">기<!-- -->사<!-- -->일 · <!-- -->집</span>
+<span class="plain-word good" title="12직 집 執">Build, plant</span>
+<span class="cal-term" title="음력 11.13 · 일진 기사일">음 <!-- -->11.13<!-- --> <!-- -->己<!-- -->巳</span>
 </button>
 <button class="day off-bad">
 <span class="date">22</span>
-<span class="ko-small">음 <!-- -->11.14</span>
-<span class="iljin">庚<!-- -->午</span>
-<span class="ko-small">경<!-- -->오<!-- -->일 · <!-- -->파</span>
-<span class="tag term">동지</span>
+<span class="plain-word bad" title="12직 파 破">No new starts</span>
+<span class="tag term" title="동지">Winter Solstice</span>
+<span class="cal-term" title="음력 11.14 · 일진 경오일">음 <!-- -->11.14<!-- --> <!-- -->庚<!-- -->午</span>
 </button>
 <button class="day off-good">
 <span class="date">23</span>
-<span class="ko-small">음 <!-- -->11.15</span>
-<span class="iljin">辛<!-- -->未</span>
-<span class="ko-small">신<!-- -->미<!-- -->일 · <!-- -->위</span>
+<span class="plain-word good" title="12직 위 危">Go carefully</span>
+<span class="cal-term" title="음력 11.15 · 일진 신미일">음 <!-- -->11.15<!-- --> <!-- -->辛<!-- -->未</span>
 </button>
 <button class="day off-good">
 <span class="date">24</span>
-<span class="ko-small">음 <!-- -->11.16</span>
-<span class="iljin">壬<!-- -->申</span>
-<span class="ko-small">임<!-- -->신<!-- -->일 · <!-- -->성</span>
+<span class="plain-word good" title="12직 성 成">Good to start</span>
+<span class="cal-term" title="음력 11.16 · 일진 임신일">음 <!-- -->11.16<!-- --> <!-- -->壬<!-- -->申</span>
 </button>
 <button class="day  holiday">
 <span class="date">25</span>
-<span class="ko-small">음 <!-- -->11.17</span>
-<span class="iljin">癸<!-- -->酉</span>
-<span class="ko-small">계<!-- -->유<!-- -->일 · <!-- -->수</span>
-<span class="tag hol">성탄절</span>
+<span class="plain-word " title="12직 수 收">Collect, buy</span>
+<span class="tag hol" title="성탄절">Christmas Day</span>
+<span class="cal-term" title="음력 11.17 · 일진 계유일">음 <!-- -->11.17<!-- --> <!-- -->癸<!-- -->酉</span>
 </button>
 <button class="day off-good">
 <span class="date">26</span>
-<span class="ko-small">음 <!-- -->11.18</span>
-<span class="iljin">甲<!-- -->戌</span>
-<span class="ko-small">갑<!-- -->술<!-- -->일 · <!-- -->개</span>
+<span class="plain-word good" title="12직 개 開">Open, begin</span>
+<span class="cal-term" title="음력 11.18 · 일진 갑술일">음 <!-- -->11.18<!-- --> <!-- -->甲<!-- -->戌</span>
 </button>
 <button class="day off-bad sun">
 <span class="date">27</span>
-<span class="ko-small">음 <!-- -->11.19</span>
-<span class="iljin">乙<!-- -->亥</span>
-<span class="ko-small">을<!-- -->해<!-- -->일 · <!-- -->폐</span>
-<span class="tag son">손없음</span>
+<span class="plain-word bad" title="12직 폐 閉">Rest, save</span>
+<span class="tag son" title="손 없는 날">Moving day</span>
+<span class="cal-term" title="음력 11.19 · 일진 을해일">음 <!-- -->11.19<!-- --> <!-- -->乙<!-- -->亥</span>
 </button>
 <button class="day ">
 <span class="date">28</span>
-<span class="ko-small">음 <!-- -->11.20</span>
-<span class="iljin">丙<!-- -->子</span>
-<span class="ko-small">병<!-- -->자<!-- -->일 · <!-- -->건</span>
-<span class="tag son">손없음</span>
+<span class="plain-word " title="12직 건 建">Plan, meet</span>
+<span class="tag son" title="손 없는 날">Moving day</span>
+<span class="cal-term" title="음력 11.20 · 일진 병자일">음 <!-- -->11.20<!-- --> <!-- -->丙<!-- -->子</span>
 </button>
 <button class="day off-good">
 <span class="date">29</span>
-<span class="ko-small">음 <!-- -->11.21</span>
-<span class="iljin">丁<!-- -->丑</span>
-<span class="ko-small">정<!-- -->축<!-- -->일 · <!-- -->제</span>
-<span class="tag clash">충</span>
+<span class="plain-word good" title="12직 제 除">Clear out</span>
+<span class="tag clash" title="충">Clashes you</span>
+<span class="cal-term" title="음력 11.21 · 일진 정축일">음 <!-- -->11.21<!-- --> <!-- -->丁<!-- -->丑</span>
 </button>
 <button class="day ">
 <span class="date">30</span>
-<span class="ko-small">음 <!-- -->11.22</span>
-<span class="iljin">戊<!-- -->寅</span>
-<span class="ko-small">무<!-- -->인<!-- -->일 · <!-- -->만</span>
+<span class="plain-word " title="12직 만 滿">Stock up</span>
+<span class="cal-term" title="음력 11.22 · 일진 무인일">음 <!-- -->11.22<!-- --> <!-- -->戊<!-- -->寅</span>
 </button>
 <button class="day ">
 <span class="date">31</span>
-<span class="ko-small">음 <!-- -->11.23</span>
-<span class="iljin">己<!-- -->卯</span>
-<span class="ko-small">기<!-- -->묘<!-- -->일 · <!-- -->평</span>
+<span class="plain-word " title="12직 평 平">Small jobs</span>
+<span class="cal-term" title="음력 11.23 · 일진 기묘일">음 <!-- -->11.23<!-- --> <!-- -->己<!-- -->卯</span>
 </button>
 </div>
 <section class="small">

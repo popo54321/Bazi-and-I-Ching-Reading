@@ -9,6 +9,10 @@ import { DAY_PLANET_EN, DAY_PLANET_TH, S, SIGN_EN, THAI_DIGIT, lunarEn, thaiChar
 import { dayScore, taksaFeel, thaiMonth, thaiTime, yamAttakan, type ThaiDay } from './thaiDays'
 import { KALA_TEXT, TAKSA_TEXT } from './texts'
 import { THAI_WORDS } from './words'
+import { THAI_CAL } from './plainCalendar'
+import { CAL_WORDS } from '../../calendar/plainDay'
+import Tech from '../../calendar/Tech'
+import { THAI_WATCH_USE } from '../../calendar/gooddays/hourUse'
 import '../../calendar/calendar.css'
 import './thai.css'
 
@@ -70,6 +74,7 @@ export default function ThaiCalendar() {
   const [lang] = useLang()
   const th = lang === 'th'
   const w = pick(THAI_WORDS, lang)
+  const pc = THAI_CAL[lang]
   const { MONTHS, WEEK, day, date } = names(lang)
   const set = (p: Partial<typeof ym>) => {
     setYm(p)
@@ -129,16 +134,17 @@ export default function ThaiCalendar() {
         {days.map((d) => {
           const feel = me ? taksaFeel(me.planet, d.planet).feel : 'neutral'
           const sc = dayScore(d)
+          const cellWord = d.rules.bans.length ? { tone: 'bad', text: pc.cell.noCeremony } : sc >= 1 ? { tone: 'good', text: pc.cell.good } : sc <= -2 ? { tone: 'bad', text: pc.cell.bad } : null
           return (
             <button key={d.iso} className={`day thai-day feel-${feel} ${sc >= 2 ? 'v-favourable' : sc <= -2 ? 'v-challenging' : ''} ${d.iso === selected ? 'selected' : ''}`} onClick={() => setSelected(d.iso)}>
               <span className="date">{d.date.day}</span>
-              <span className="lunar thai">{shortLunar(d)}</span>
-              {d.lunar.holyDay && <span className="term jie">วันพระ</span>}
+              {cellWord && <span className={`plain-word ${cellWord.tone}`}>{cellWord.text}</span>}
+              {feel !== 'neutral' && <span className={`plain-word ${feel}`}>{feel === 'good' ? CAL_WORDS[lang].cellYou.good : CAL_WORDS[lang].cellYou.bad}</span>}
+              {d.lunar.holyDay && <span className="term jie" title="วันพระ">{pc.cell.holy}</span>}
               {d.rules.kala.map((k) => (
-                <span key={k} className={`term ${KALA_TEXT[k].good ? 'good' : 'bad'}`}>{S.KALA_TH[k].replace('วัน', '')}</span>
+                <span key={k} className="cal-term" title={w.kala[k].text}>{th ? S.KALA_TH[k] : w.kala[k].en}</span>
               ))}
-              {d.rules.good.length > 0 && <span className="small good-text">ดิถีดี</span>}
-              {d.rules.bans.length > 0 && <span className="small bad-text">ห้ามมงคล</span>}
+              <span className="lunar thai" title={th ? d.lunar.label : lunarEn(d.lunar)}>{th ? shortLunar(d) : pc.lunarShort(d.lunar.phase === 'waxing' ? 'waxing' : 'waning', d.lunar.day)}</span>
             </button>
           )
         })}
@@ -164,29 +170,35 @@ export default function ThaiCalendar() {
   )
 }
 
-function ThaiDayDetail({ d, mePlanet, lang }: { d: ThaiDay; mePlanet?: DayPlanet; lang: Lang }) {
+export function ThaiDayDetail({ d, mePlanet, lang }: { d: ThaiDay; mePlanet?: DayPlanet; lang: Lang }) {
   const th = lang === 'th'
   const w = pick(THAI_WORDS, lang)
-  const { MONTHS, WEEK, day } = names(lang)
+  const pc = THAI_CAL[lang]
+  const { MONTHS, WEEK } = names(lang)
   const r = d.rules
   const nak = S.moonNakshatras(d.date)
   const changes = S.signChanges(d.date)
   const yams = yamAttakan(d.date)
   const mine = mePlanet ? taksaFeel(mePlanet, d.planet) : null
+  const sc = dayScore(d)
+  const sum = r.bans.length ? pc.sum.noCeremony : sc >= 1 ? pc.sum.good : sc <= -2 ? pc.sum.bad : pc.sum.plain
   return (
     <section className="detail">
       <h3>
         {th ? `${w.weekdayShort(d.planet)}ที่ ${d.date.day} ${MONTHS[d.date.month - 1]} พ.ศ. ${d.date.year + 543}` : `${d.date.day} ${MONTHS[d.date.month - 1]} ${d.date.year}, ${WEEK[d.weekday]} (${w.weekdayShort(d.planet)})`}
       </h3>
+      <p className={r.bans.length || sc <= -2 ? 'bad-text' : sc >= 1 ? 'good-text' : ''}>
+        <b>{CAL_WORDS[lang].inShort}</b> {sum}
+      </p>
       {th ? (
         <p>
-          <b>{d.lunar.label}</b> จ.ศ. {d.lunar.cs} ปี{S.yearAnimal(d.date).th}
+          <b>{d.lunar.label}</b>
           {d.lunar.holyDay && <> · <b>วันพระ</b></>}
         </p>
       ) : (
         <p>
-          <b>{d.lunar.label}</b> ({lunarEn(d.lunar)}), Thai minor era {d.lunar.cs}, ปี{S.yearAnimal(d.date).th}
-          {d.lunar.holyDay && <> · <b>วันพระ</b>, a Buddhist observance day</>}
+          {lunarEn(d.lunar)} <span className="cal-term">{d.lunar.label}</span>
+          {d.lunar.holyDay && <> · <b>a Buddhist holy day</b> <span className="cal-term">วันพระ</span></>}
         </p>
       )}
       {r.kala.map((k) => (
@@ -197,88 +209,77 @@ function ThaiDayDetail({ d, mePlanet, lang }: { d: ThaiDay; mePlanet?: DayPlanet
             </>
           ) : (
             <>
-              <b>{S.KALA_TH[k]} · {w.kala[k].en}:</b> {w.kala[k].text}.
+              <b>{w.kala[k].en}:</b> {w.kala[k].text}. <span className="cal-term">{S.KALA_TH[k]}</span>
             </>
           )}
         </p>
       ))}
       {r.good.length > 0 && (
         <p className="good-text">
-          {th ? (
-            <>
-              <b>ดิถีดี</b> {w.list(r.good.map((g) => S.GOOD_DITHI[g].th))}
-            </>
-          ) : (
-            <>
-              <b>Lucky lunar day:</b> {r.good.map((g) => `${S.GOOD_DITHI[g].th} (${DITHI_EN[g]})`).join(', ')}.
-            </>
-          )}
+          <b>{pc.goodMoon}</b> <span className="cal-term">{th ? w.list(r.good.map((g) => S.GOOD_DITHI[g].th)) : r.good.map((g) => `${S.GOOD_DITHI[g].th} (${DITHI_EN[g]})`).join(', ')}</span>
         </p>
       )}
       {r.bans.length > 0 && (
         <p className="bad-text">
-          <b>{tr({ en: 'Avoid auspicious ceremonies:', th: 'ห้ามประกอบพิธีมงคล' })}</b> {r.bans.map((b) => b.th).join(', ')}{th ? '' : '.'}
+          <b>{pc.noCeremony}</b> <span className="cal-term">{r.bans.map((b) => b.th).join(', ')}</span>
         </p>
       )}
-      {r.bad.length > 0 && <p className="small">{th ? `ดิถีร้ายตามตำรา ${r.bad.join(', ')}` : `Unlucky lunar-day names by the textbook: ${r.bad.join(', ')}.`}</p>}
-      {r.akkhaniroth && <p className="small">{th ? `ดิถีอัคนิโรธ ห้าม${r.akkhaniroth}` : `ดิถีอัคนิโรธ, avoid: ${r.akkhaniroth}.`}</p>}
-      {r.riangmon && <p className="good-text small">{tr({ en: 'ดิถีเรียงหมอน: a traditional wedding day.', th: 'ดิถีเรียงหมอน วันดีสำหรับแต่งงานตามประเพณี' })}</p>}
-      {r.mahasunMonth && <p className="small bad-text">{tr({ en: 'ดิถีมหาสูญ for this lunar month (a mild warning in some books).', th: 'ดิถีมหาสูญของเดือนนี้ (บางตำราถือเป็นข้อระวังเบาๆ)' })}</p>}
+      {r.akkhaniroth && <p className="small">{pc.avoidOnly(r.akkhaniroth)} <span className="cal-term">ดิถีอัคนิโรธ</span></p>}
+      {r.riangmon && <p className="good-text small">{tr({ en: 'A traditional wedding day.', th: 'วันดีสำหรับแต่งงานตามประเพณี' })} <span className="cal-term">ดิถีเรียงหมอน</span></p>}
       {mine && (
         <p className={`personal feel-${mine.feel}`}>
-          {th ? (
-            <>
-              <b>สำหรับคุณ</b> {day(d.weekday)}เป็นวัน{mine.place}ในทักษาของคุณ ว่าด้วย{w.taksa[mine.place].text}
-            </>
-          ) : (
-            <>
-              <b>For you:</b> {WEEK[d.weekday]} is your {w.taksa[mine.place].en} day ({mine.place}) in ทักษา, {w.taksa[mine.place].text}.
-            </>
-          )}
+          <b>{pc.you.label}</b> {mine.feel === 'bad' ? pc.you.bad : mine.feel === 'good' ? pc.you.good(w.taksa[mine.place].text) : pc.you.plain(w.taksa[mine.place].text)}{' '}
+          <span className="cal-term">{th ? `วัน${mine.place}ในทักษา` : `your ${w.taksa[mine.place].en} day (${mine.place}) in ทักษา`}</span>
         </p>
       )}
-      <h4>{tr({ en: "Moon's mansion ฤกษ์ (Thai time)", th: 'ฤกษ์ของดวงจันทร์ (เวลาประเทศไทย)' })}</h4>
-      <ul className="small">
-        {nak.map((n, i) => (
-          <li key={i}>
-            {th
-              ? `ตั้งแต่ ${thaiTime(n.from)} น. ฤกษ์${S.NAKSHATRA_TH[n.nakshatra - 1]} หมู่${S.REUK_TH[n.reuk]} ${w.reuk[n.reuk]}`
-              : `from ${thaiTime(n.from)}: ${S.NAKSHATRA_TH[n.nakshatra - 1]}, ${S.REUK_TH[n.reuk]}, ${w.reuk[n.reuk]}`}
-          </li>
-        ))}
-      </ul>
-      {changes.length > 0 && (
-        <>
-          <h4>{tr({ en: 'Planets changing sign', th: 'ดาวย้ายราศี' })}</h4>
-          <ul className="small">
-            {changes.map((c, i) => (
-              <li key={i}>
-                {th
-                  ? `${thaiTime(c.minute)} น. ${THAI_DIGIT[S.BODY_NUMBER[c.body]]} ${S.BODY_TH[c.body]} ย้ายเข้าราศี${S.SIGN_TH[c.to]}`
-                  : `${thaiTime(c.minute)}: ${THAI_DIGIT[S.BODY_NUMBER[c.body]]} ${S.BODY_TH[c.body]} enters ${SIGN_EN[c.to]} (${S.SIGN_TH[c.to]})`}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-      <h4>{tr({ en: 'ยามอัฐกาล · the eight watches', th: 'ยามอัฐกาล' })}</h4>
+      <h4>{tr({ en: 'Watches of the day (ยามอัฐกาล)', th: 'ยามอัฐกาล' })}</h4>
       <p className="small muted">
         {tr({
           en: 'Each 1½-hour watch is ruled by a planet. Thai custom starts important things in a watch ruled by a planet that is good for you or for the task.',
           th: 'ยามละชั่วโมงครึ่ง แต่ละยามมีดาวครอง คนไทยนิยมเริ่มเรื่องสำคัญในยามที่ดาวครองเป็นคุณกับตัวเองหรือเข้ากับงานนั้น',
-        })}
+        })}{' '}
+        {pc.watchHelp}
       </p>
       <div className="hours">
         {yams.map((y) => {
           const f = mePlanet ? taksaFeel(mePlanet, y.planet) : null
           return (
-            <span key={`${y.night}${y.index}`} className={f ? `feel-${f.feel}` : ''}>
+            <span key={`${y.night}${y.index}`} className={f ? `feel-${f.feel}` : ''} title={tr(THAI_WATCH_USE[y.planet], lang)}>
               {th ? (y.night ? 'กลางคืน' : 'กลางวัน') : y.night ? 'Night' : 'Day'} {y.index} {y.from}–{y.to} <b>{THAI_DIGIT[y.planet]} {DAY_PLANET_TH[y.planet]}</b>
               <small>{th ? (f ? ` ${f.place}ของคุณ` : '') : ` ${DAY_PLANET_EN[y.planet]}${f ? `, your ${TAKSA_TEXT[f.place].en.toLowerCase()}` : ''}`}</small>
             </span>
           )
         })}
       </div>
+      <Tech art={pc.art}>
+        <p>{th ? `จ.ศ. ${d.lunar.cs} ปี${S.yearAnimal(d.date).th}` : `Thai minor era (จ.ศ.) ${d.lunar.cs}, ปี${S.yearAnimal(d.date).th}`}</p>
+        {r.bad.length > 0 && <p>{th ? `ดิถีร้ายตามตำรา ${r.bad.join(', ')}` : `Unlucky lunar-day names by the textbook: ${r.bad.join(', ')}.`}</p>}
+        {r.mahasunMonth && <p>{tr({ en: 'ดิถีมหาสูญ for this lunar month (a mild warning in some books).', th: 'ดิถีมหาสูญของเดือนนี้ (บางตำราถือเป็นข้อระวังเบาๆ)' })}</p>}
+        <p>{tr({ en: "Moon's mansion ฤกษ์ (Thai time)", th: 'ฤกษ์ของดวงจันทร์ (เวลาประเทศไทย)' })}</p>
+        <ul className="small">
+          {nak.map((n, i) => (
+            <li key={i}>
+              {th
+                ? `ตั้งแต่ ${thaiTime(n.from)} น. ฤกษ์${S.NAKSHATRA_TH[n.nakshatra - 1]} หมู่${S.REUK_TH[n.reuk]} ${w.reuk[n.reuk]}`
+                : `from ${thaiTime(n.from)}: ${S.NAKSHATRA_TH[n.nakshatra - 1]}, ${S.REUK_TH[n.reuk]}, ${w.reuk[n.reuk]}`}
+            </li>
+          ))}
+        </ul>
+        {changes.length > 0 && (
+          <>
+            <p>{tr({ en: 'Planets changing sign', th: 'ดาวย้ายราศี' })}</p>
+            <ul className="small">
+              {changes.map((c, i) => (
+                <li key={i}>
+                  {th
+                    ? `${thaiTime(c.minute)} น. ${THAI_DIGIT[S.BODY_NUMBER[c.body]]} ${S.BODY_TH[c.body]} ย้ายเข้าราศี${S.SIGN_TH[c.to]}`
+                    : `${thaiTime(c.minute)}: ${THAI_DIGIT[S.BODY_NUMBER[c.body]]} ${S.BODY_TH[c.body]} enters ${SIGN_EN[c.to]} (${S.SIGN_TH[c.to]})`}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </Tech>
     </section>
   )
 }

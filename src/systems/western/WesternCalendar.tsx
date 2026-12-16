@@ -9,6 +9,8 @@ import { pick, tr, useLang } from '../../i18n/lang'
 import { transits, westernChart } from './western'
 import { planetaryHours, retroPeriods, westernMonth, type WDay, type WEvent } from './westernDays'
 import { WESTERN_WORDS, type Key, type WesternWords } from './words'
+import { WESTERN_CAL } from './plainCalendar'
+import Tech from '../../calendar/Tech'
 import '../../calendar/calendar.css'
 import './western.css'
 
@@ -47,6 +49,7 @@ export default function WesternCalendar() {
   const me = useMe()
   const [lang] = useLang()
   const w = pick(WESTERN_WORDS, lang)
+  const pc = WESTERN_CAL[lang]
   const set = (p: Partial<typeof ym>) => {
     setYm(p)
   }
@@ -98,12 +101,15 @@ export default function WesternCalendar() {
           return (
             <button key={d.iso} className={`day ${mine ? 'v-favourable' : ''} ${d.iso === selected ? 'selected' : ''}`} onClick={() => setSelected(d.iso)}>
               <span className="date">{d.date.getDate()}</span>
-              <span className="lunar">☽ {SIGN_GLYPH[d.moonSign]} {lang === 'th' ? w.sign[d.moonSign].replace('ราศี', '') : d.moonSign.slice(0, 3)}</span>
+              <span className="plain-word" title={pc.moodLine(pc.mood[d.moonSign].text)}>{pc.mood[d.moonSign].short}</span>
               {d.events
                 .filter((e) => e.kind !== 'ingress' || e.body !== 'Moon')
                 .map((e, i) => (
-                  <span key={i} className={`term ${e.kind === 'phase' || e.kind === 'eclipse' ? 'jie' : ''}`}>{lang === 'th' ? eventText(e, w) : eventText(e, w).split(' ').slice(0, e.kind === 'phase' ? 3 : 4).join(' ')}</span>
+                  <span key={i} className={`term ${e.kind === 'phase' || e.kind === 'eclipse' ? 'jie' : ''}`} title={eventText(e, w)}>
+                    {e.kind === 'station' ? `${POINT_GLYPH[e.body]} ${w.label[e.body]} ${e.direct ? pc.forwards : pc.backwards}` : lang === 'th' ? eventText(e, w) : eventText(e, w).split(' ').slice(0, e.kind === 'phase' ? 3 : 4).join(' ')}
+                  </span>
                 ))}
+              <span className="cal-term" title={w.sign[d.moonSign]}>☽ {SIGN_GLYPH[d.moonSign]} {lang === 'th' ? w.sign[d.moonSign].replace('ราศี', '') : d.moonSign.slice(0, 3)}</span>
             </button>
           )
         })}
@@ -129,7 +135,8 @@ export default function WesternCalendar() {
   )
 }
 
-function WesternDayDetail({ d, me, w }: { d: WDay; me: ReturnType<typeof useMe>; w: WesternWords }) {
+export function WesternDayDetail({ d, me, w }: { d: WDay; me: ReturnType<typeof useMe>; w: WesternWords }) {
+  const pc = WESTERN_CAL[w === WESTERN_WORDS.en ? 'en' : 'th']
   const noon = new Date(d.date.getFullYear(), d.date.getMonth(), d.date.getDate(), 12)
   const place = me?.place ?? WESTERN_BANGKOK
   const hours = planetaryHours(d.date, place.latitude, place.longitude)
@@ -145,7 +152,10 @@ function WesternDayDetail({ d, me, w }: { d: WDay; me: ReturnType<typeof useMe>;
       </h3>
       <p>
         {tr({ en: 'Moon in', th: 'ดาวจันทร์อยู่' })} <b>{SIGN_GLYPH[d.moonSign]} {w.sign[d.moonSign]}</b> {tr({ en: 'at noon', th: 'ตอนเที่ยง' })} · {phaseName}, {tr({ en: '', th: 'สว่าง ' })}
-        {Math.round(((1 - Math.cos((phaseAngle * Math.PI) / 180)) / 2) * 100)}%{tr({ en: ' lit', th: '' })}
+        {Math.round(((1 - Math.cos((phaseAngle * Math.PI) / 180)) / 2) * 100)}%{en ? ' lit' : ''}
+      </p>
+      <p>
+        <b>{pc.mood[d.moonSign].short}:</b> {pc.moodLine(pc.mood[d.moonSign].text)}
       </p>
       {d.events.length > 0 && (
         <ul>
@@ -167,18 +177,6 @@ function WesternDayDetail({ d, me, w }: { d: WDay; me: ReturnType<typeof useMe>;
           ))}
         </ul>
       )}
-      <h4>{tr({ en: 'Planets at noon', th: 'ตำแหน่งดาวตอนเที่ยง' })}</h4>
-      <div className="hours">
-        {BODIES.map((b) => {
-          const p = placePoint(b, noon)
-          return (
-            <span key={b}>
-              {POINT_GLYPH[b]} {w.label[b]} <b>{w.deg(p)}</b>
-              {p.retrograde ? ' ℞' : ''}
-            </span>
-          )
-        })}
-      </div>
       {me && (
         <>
           <h4>{en ? `Slow planets touching ${me.name === 'you' ? 'your' : `${me.name}'s`} chart` : `ดาวเคลื่อนช้าที่ทำมุมกับดวงของ${me.name === 'you' ? 'คุณ' : me.name}`}</h4>
@@ -221,6 +219,20 @@ function WesternDayDetail({ d, me, w }: { d: WDay; me: ReturnType<typeof useMe>;
           </ul>
         </>
       )}
+      <Tech art={pc.art}>
+        <p>{tr({ en: 'Planets at noon', th: 'ตำแหน่งดาวตอนเที่ยง' })}</p>
+        <div className="hours">
+          {BODIES.map((b) => {
+            const p = placePoint(b, noon)
+            return (
+              <span key={b}>
+                {POINT_GLYPH[b]} {w.label[b]} <b>{w.deg(p)}</b>
+                {p.retrograde ? ' ℞' : ''}
+              </span>
+            )
+          })}
+        </div>
+      </Tech>
     </section>
   )
 }

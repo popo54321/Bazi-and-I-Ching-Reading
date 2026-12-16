@@ -54,164 +54,195 @@
 </div>
 <button class="day nu-day feel-mine">
 <span class="date">1</span>
-<span class="nu-pd">6</span>
-<span class="nu-ud">U <!-- -->5</span>
+<span class="nu-pd" title="Your day number">6</span>
+<span class="plain-word">Family</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->5</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">2</span>
-<span class="nu-pd">7</span>
-<span class="nu-ud">U <!-- -->6</span>
+<span class="nu-pd" title="Your day number">7</span>
+<span class="plain-word">Think</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->6</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">3</span>
-<span class="nu-pd">8</span>
-<span class="nu-ud">U <!-- -->7</span>
+<span class="nu-pd" title="Your day number">8</span>
+<span class="plain-word">Money, work</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->7</span>
 </button>
 <button class="day nu-day feel-good">
 <span class="date">4</span>
-<span class="nu-pd">9</span>
-<span class="nu-ud">U <!-- -->8</span>
+<span class="nu-pd" title="Your day number">9</span>
+<span class="plain-word">Finish</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->8</span>
 </button>
 <button class="day nu-day feel-test">
 <span class="date">5</span>
-<span class="nu-pd">1</span>
-<span class="nu-ud">U <!-- -->9</span>
+<span class="nu-pd" title="Your day number">1</span>
+<span class="plain-word">Start</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->9</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">6</span>
-<span class="nu-pd">2</span>
-<span class="nu-ud">U <!-- -->1</span>
+<span class="nu-pd" title="Your day number">2</span>
+<span class="plain-word">Team up</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->1</span>
 <span class="nu-badge gold">11</span>
 </button>
 <button class="day nu-day feel-good">
 <span class="date">7</span>
-<span class="nu-pd">3</span>
-<span class="nu-ud">U <!-- -->2</span>
+<span class="nu-pd" title="Your day number">3</span>
+<span class="plain-word">Create</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->2</span>
 <span class="nu-badge gold">11</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">8</span>
-<span class="nu-pd">4</span>
-<span class="nu-ud">U <!-- -->3</span>
+<span class="nu-pd" title="Your day number">4</span>
+<span class="plain-word">Work hard</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->3</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">9</span>
-<span class="nu-pd">5</span>
-<span class="nu-ud">U <!-- -->4</span>
+<span class="nu-pd" title="Your day number">5</span>
+<span class="plain-word">Change</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->4</span>
 </button>
 <button class="day nu-day feel-mine">
 <span class="date">10</span>
-<span class="nu-pd">6</span>
-<span class="nu-ud">U <!-- -->5</span>
+<span class="nu-pd" title="Your day number">6</span>
+<span class="plain-word">Family</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->5</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">11</span>
-<span class="nu-pd">7</span>
-<span class="nu-ud">U <!-- -->6</span>
+<span class="nu-pd" title="Your day number">7</span>
+<span class="plain-word">Think</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->6</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">12</span>
-<span class="nu-pd">8</span>
-<span class="nu-ud">U <!-- -->7</span>
+<span class="nu-pd" title="Your day number">8</span>
+<span class="plain-word">Money, work</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->7</span>
 </button>
 <button class="day nu-day feel-good">
 <span class="date">13</span>
-<span class="nu-pd">9</span>
-<span class="nu-ud">U <!-- -->8</span>
+<span class="nu-pd" title="Your day number">9</span>
+<span class="plain-word">Finish</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->8</span>
 </button>
 <button class="day nu-day feel-test">
 <span class="date">14</span>
-<span class="nu-pd">1</span>
-<span class="nu-ud">U <!-- -->9</span>
+<span class="nu-pd" title="Your day number">1</span>
+<span class="plain-word">Start</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->9</span>
 </button>
 <button class="day nu-day feel-neutral today">
 <span class="date">15</span>
-<span class="nu-pd">2</span>
-<span class="nu-ud">U <!-- -->1</span>
+<span class="nu-pd" title="Your day number">2</span>
+<span class="plain-word">Team up</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->1</span>
 <span class="nu-badge gold">11</span>
 </button>
 <button class="day nu-day feel-good">
 <span class="date">16</span>
-<span class="nu-pd">3</span>
-<span class="nu-ud">U <!-- -->2</span>
+<span class="nu-pd" title="Your day number">3</span>
+<span class="plain-word">Create</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->2</span>
 <span class="nu-badge gold">11</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">17</span>
-<span class="nu-pd">4</span>
-<span class="nu-ud">U <!-- -->3</span>
+<span class="nu-pd" title="Your day number">4</span>
+<span class="plain-word">Work hard</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->3</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">18</span>
-<span class="nu-pd">5</span>
-<span class="nu-ud">U <!-- -->4</span>
+<span class="nu-pd" title="Your day number">5</span>
+<span class="plain-word">Change</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->4</span>
 </button>
 <button class="day nu-day feel-mine">
 <span class="date">19</span>
-<span class="nu-pd">6</span>
-<span class="nu-ud">U <!-- -->5</span>
+<span class="nu-pd" title="Your day number">6</span>
+<span class="plain-word">Family</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->5</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">20</span>
-<span class="nu-pd">7</span>
-<span class="nu-ud">U <!-- -->6</span>
+<span class="nu-pd" title="Your day number">7</span>
+<span class="plain-word">Think</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->6</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">21</span>
-<span class="nu-pd">8</span>
-<span class="nu-ud">U <!-- -->7</span>
+<span class="nu-pd" title="Your day number">8</span>
+<span class="plain-word">Money, work</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->7</span>
 </button>
 <button class="day nu-day feel-good">
 <span class="date">22</span>
-<span class="nu-pd">9</span>
-<span class="nu-ud">U <!-- -->8</span>
+<span class="nu-pd" title="Your day number">9</span>
+<span class="plain-word">Finish</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->8</span>
 </button>
 <button class="day nu-day feel-test">
 <span class="date">23</span>
-<span class="nu-pd">1</span>
-<span class="nu-ud">U <!-- -->9</span>
+<span class="nu-pd" title="Your day number">1</span>
+<span class="plain-word">Start</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->9</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">24</span>
-<span class="nu-pd">2</span>
-<span class="nu-ud">U <!-- -->1</span>
+<span class="nu-pd" title="Your day number">2</span>
+<span class="plain-word">Team up</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->1</span>
 <span class="nu-badge gold">11</span>
 </button>
 <button class="day nu-day feel-good">
 <span class="date">25</span>
-<span class="nu-pd">3</span>
-<span class="nu-ud">U <!-- -->2</span>
+<span class="nu-pd" title="Your day number">3</span>
+<span class="plain-word">Create</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->2</span>
 <span class="nu-badge gold">11</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">26</span>
-<span class="nu-pd">4</span>
-<span class="nu-ud">U <!-- -->3</span>
+<span class="nu-pd" title="Your day number">4</span>
+<span class="plain-word">Work hard</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->3</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">27</span>
-<span class="nu-pd">5</span>
-<span class="nu-ud">U <!-- -->4</span>
+<span class="nu-pd" title="Your day number">5</span>
+<span class="plain-word">Change</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->4</span>
 </button>
 <button class="day nu-day feel-mine">
 <span class="date">28</span>
-<span class="nu-pd">6</span>
-<span class="nu-ud">U <!-- -->5</span>
+<span class="nu-pd" title="Your day number">6</span>
+<span class="plain-word">Family</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->5</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">29</span>
-<span class="nu-pd">7</span>
-<span class="nu-ud">U <!-- -->6</span>
+<span class="nu-pd" title="Your day number">7</span>
+<span class="plain-word">Think</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->6</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">30</span>
-<span class="nu-pd">8</span>
-<span class="nu-ud">U <!-- -->7</span>
+<span class="nu-pd" title="Your day number">8</span>
+<span class="plain-word">Money, work</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->7</span>
 </button>
 <button class="day nu-day feel-good">
 <span class="date">31</span>
-<span class="nu-pd">9</span>
-<span class="nu-ud">U <!-- -->8</span>
+<span class="nu-pd" title="Your day number">9</span>
+<span class="plain-word">Finish</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->8</span>
 </button>
 </div>
 </div>
@@ -272,164 +303,195 @@
 </div>
 <button class="day nu-day feel-mine">
 <span class="date">1</span>
-<span class="nu-pd">6</span>
-<span class="nu-ud">U <!-- -->5</span>
+<span class="nu-pd" title="Your day number">6</span>
+<span class="plain-word">Family</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->5</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">2</span>
-<span class="nu-pd">7</span>
-<span class="nu-ud">U <!-- -->6</span>
+<span class="nu-pd" title="Your day number">7</span>
+<span class="plain-word">Think</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->6</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">3</span>
-<span class="nu-pd">8</span>
-<span class="nu-ud">U <!-- -->7</span>
+<span class="nu-pd" title="Your day number">8</span>
+<span class="plain-word">Money, work</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->7</span>
 </button>
 <button class="day nu-day feel-good">
 <span class="date">4</span>
-<span class="nu-pd">9</span>
-<span class="nu-ud">U <!-- -->8</span>
+<span class="nu-pd" title="Your day number">9</span>
+<span class="plain-word">Finish</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->8</span>
 </button>
 <button class="day nu-day feel-test">
 <span class="date">5</span>
-<span class="nu-pd">1</span>
-<span class="nu-ud">U <!-- -->9</span>
+<span class="nu-pd" title="Your day number">1</span>
+<span class="plain-word">Start</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->9</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">6</span>
-<span class="nu-pd">2</span>
-<span class="nu-ud">U <!-- -->1</span>
+<span class="nu-pd" title="Your day number">2</span>
+<span class="plain-word">Team up</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->1</span>
 <span class="nu-badge gold">11</span>
 </button>
 <button class="day nu-day feel-good">
 <span class="date">7</span>
-<span class="nu-pd">3</span>
-<span class="nu-ud">U <!-- -->2</span>
+<span class="nu-pd" title="Your day number">3</span>
+<span class="plain-word">Create</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->2</span>
 <span class="nu-badge gold">11</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">8</span>
-<span class="nu-pd">4</span>
-<span class="nu-ud">U <!-- -->3</span>
+<span class="nu-pd" title="Your day number">4</span>
+<span class="plain-word">Work hard</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->3</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">9</span>
-<span class="nu-pd">5</span>
-<span class="nu-ud">U <!-- -->4</span>
+<span class="nu-pd" title="Your day number">5</span>
+<span class="plain-word">Change</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->4</span>
 </button>
 <button class="day nu-day feel-mine">
 <span class="date">10</span>
-<span class="nu-pd">6</span>
-<span class="nu-ud">U <!-- -->5</span>
+<span class="nu-pd" title="Your day number">6</span>
+<span class="plain-word">Family</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->5</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">11</span>
-<span class="nu-pd">7</span>
-<span class="nu-ud">U <!-- -->6</span>
+<span class="nu-pd" title="Your day number">7</span>
+<span class="plain-word">Think</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->6</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">12</span>
-<span class="nu-pd">8</span>
-<span class="nu-ud">U <!-- -->7</span>
+<span class="nu-pd" title="Your day number">8</span>
+<span class="plain-word">Money, work</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->7</span>
 </button>
 <button class="day nu-day feel-good">
 <span class="date">13</span>
-<span class="nu-pd">9</span>
-<span class="nu-ud">U <!-- -->8</span>
+<span class="nu-pd" title="Your day number">9</span>
+<span class="plain-word">Finish</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->8</span>
 </button>
 <button class="day nu-day feel-test">
 <span class="date">14</span>
-<span class="nu-pd">1</span>
-<span class="nu-ud">U <!-- -->9</span>
+<span class="nu-pd" title="Your day number">1</span>
+<span class="plain-word">Start</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->9</span>
 </button>
 <button class="day nu-day feel-neutral today">
 <span class="date">15</span>
-<span class="nu-pd">2</span>
-<span class="nu-ud">U <!-- -->1</span>
+<span class="nu-pd" title="Your day number">2</span>
+<span class="plain-word">Team up</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->1</span>
 <span class="nu-badge gold">11</span>
 </button>
 <button class="day nu-day feel-good">
 <span class="date">16</span>
-<span class="nu-pd">3</span>
-<span class="nu-ud">U <!-- -->2</span>
+<span class="nu-pd" title="Your day number">3</span>
+<span class="plain-word">Create</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->2</span>
 <span class="nu-badge gold">11</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">17</span>
-<span class="nu-pd">4</span>
-<span class="nu-ud">U <!-- -->3</span>
+<span class="nu-pd" title="Your day number">4</span>
+<span class="plain-word">Work hard</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->3</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">18</span>
-<span class="nu-pd">5</span>
-<span class="nu-ud">U <!-- -->4</span>
+<span class="nu-pd" title="Your day number">5</span>
+<span class="plain-word">Change</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->4</span>
 </button>
 <button class="day nu-day feel-mine">
 <span class="date">19</span>
-<span class="nu-pd">6</span>
-<span class="nu-ud">U <!-- -->5</span>
+<span class="nu-pd" title="Your day number">6</span>
+<span class="plain-word">Family</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->5</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">20</span>
-<span class="nu-pd">7</span>
-<span class="nu-ud">U <!-- -->6</span>
+<span class="nu-pd" title="Your day number">7</span>
+<span class="plain-word">Think</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->6</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">21</span>
-<span class="nu-pd">8</span>
-<span class="nu-ud">U <!-- -->7</span>
+<span class="nu-pd" title="Your day number">8</span>
+<span class="plain-word">Money, work</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->7</span>
 </button>
 <button class="day nu-day feel-good">
 <span class="date">22</span>
-<span class="nu-pd">9</span>
-<span class="nu-ud">U <!-- -->8</span>
+<span class="nu-pd" title="Your day number">9</span>
+<span class="plain-word">Finish</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->8</span>
 </button>
 <button class="day nu-day feel-test">
 <span class="date">23</span>
-<span class="nu-pd">1</span>
-<span class="nu-ud">U <!-- -->9</span>
+<span class="nu-pd" title="Your day number">1</span>
+<span class="plain-word">Start</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->9</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">24</span>
-<span class="nu-pd">2</span>
-<span class="nu-ud">U <!-- -->1</span>
+<span class="nu-pd" title="Your day number">2</span>
+<span class="plain-word">Team up</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->1</span>
 <span class="nu-badge gold">11</span>
 </button>
 <button class="day nu-day feel-good">
 <span class="date">25</span>
-<span class="nu-pd">3</span>
-<span class="nu-ud">U <!-- -->2</span>
+<span class="nu-pd" title="Your day number">3</span>
+<span class="plain-word">Create</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->2</span>
 <span class="nu-badge gold">11</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">26</span>
-<span class="nu-pd">4</span>
-<span class="nu-ud">U <!-- -->3</span>
+<span class="nu-pd" title="Your day number">4</span>
+<span class="plain-word">Work hard</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->3</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">27</span>
-<span class="nu-pd">5</span>
-<span class="nu-ud">U <!-- -->4</span>
+<span class="nu-pd" title="Your day number">5</span>
+<span class="plain-word">Change</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->4</span>
 </button>
 <button class="day nu-day feel-mine">
 <span class="date">28</span>
-<span class="nu-pd">6</span>
-<span class="nu-ud">U <!-- -->5</span>
+<span class="nu-pd" title="Your day number">6</span>
+<span class="plain-word">Family</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->5</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">29</span>
-<span class="nu-pd">7</span>
-<span class="nu-ud">U <!-- -->6</span>
+<span class="nu-pd" title="Your day number">7</span>
+<span class="plain-word">Think</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->6</span>
 </button>
 <button class="day nu-day feel-neutral">
 <span class="date">30</span>
-<span class="nu-pd">8</span>
-<span class="nu-ud">U <!-- -->7</span>
+<span class="nu-pd" title="Your day number">8</span>
+<span class="plain-word">Money, work</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->7</span>
 </button>
 <button class="day nu-day feel-good">
 <span class="date">31</span>
-<span class="nu-pd">9</span>
-<span class="nu-ud">U <!-- -->8</span>
+<span class="nu-pd" title="Your day number">9</span>
+<span class="plain-word">Finish</span>
+<span class="nu-ud cal-term" title="Day number for everyone">U <!-- -->8</span>
 </button>
 </div>
 </div>

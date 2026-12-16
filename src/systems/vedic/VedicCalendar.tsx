@@ -11,6 +11,9 @@ import { KARANA_GLOSS_TH, KARANA_NAME_TH, LUNAR_MONTH_TH, SPECIAL_NAME_TH, SPECI
 import { NAKSHATRA_TH, SIGN_TH } from 'suriyayatra'
 import { tr, useLang, getLang } from '../../i18n/lang'
 import { thaiList } from '../../i18n/thai'
+import { VD_CAL } from './plainCalendar'
+import { CAL_WORDS } from '../../calendar/plainDay'
+import Tech from '../../calendar/Tech'
 import { NAKSHATRAS, RASHI, SIGN_EN, VARA, YOGAS, fmtTime, karanaName, nakLord, ordinal, tithiName } from './vedic'
 import '../../calendar/calendar.css'
 import './vedic.css'
@@ -69,6 +72,7 @@ export default function VedicCalendar() {
   const first = days[0]?.weekday ?? 0
   const [lang] = useLang()
   const th = lang === 'th'
+  const vc = VD_CAL[lang]
   const months = [...new Set(days.map((d) => (th ? `${d.amanta.adhika ? 'อธิก' : ''}${LUNAR_MONTH_TH[d.amanta.month]}` : `${d.amanta.adhika ? 'Adhika ' : ''}${LUNAR_MONTHS[d.amanta.month]}`)))]
 
   return (
@@ -133,12 +137,13 @@ export default function VedicCalendar() {
               onClick={() => setSelected(d.iso)}
             >
               <span className="date">{d.date.day}</span>
-              <span className="vd-tithi">{th ? tithiDay(t) : `${t <= 15 ? 'Shu' : 'Kri'} ${((t - 1) % 15) + 1} ${tithiName(t).slice(0, 7)}`}</span>
-              <span className="vd-nak">{th ? NAKSHATRA_TH[d.nakshatras[0].index] : NAKSHATRAS[d.nakshatras[0].index]}</span>
+              {d.general !== 'neutral' && <span className={`plain-word ${d.general === 'good' ? 'good' : 'bad'}`}>{d.general === 'good' ? vc.cell.good : vc.cell.avoid}</span>}
+              {pd && pd.feel !== 'neutral' && pd.cb.house !== 8 && <span className={`plain-word ${pd.feel}`}>{pd.feel === 'good' ? CAL_WORDS[lang].cellYou.good : CAL_WORDS[lang].cellYou.bad}</span>}
               {d.special.map((s) => (
                 <span key={s} className="vd-mark holy">{th ? SPECIAL_NAME_TH[s] : s}</span>
               ))}
-              {pd?.cb.house === 8 && <span className="vd-mark bad">{tr({ en: 'Moon 8th', th: 'จันทร์ภพ 8' })}</span>}
+              {pd?.cb.house === 8 && <span className="vd-mark bad" title={tr({ en: 'Moon 8th (Chandrashtama)', th: 'จันทร์ภพ 8 (จันทราษฏมะ)' })}>{vc.cell.moon8}</span>}
+              <span className="vd-tithi" title={th ? `${tithiNameTh(t)} · ${NAKSHATRA_TH[d.nakshatras[0].index]}` : `${tithiName(t)} · ${NAKSHATRAS[d.nakshatras[0].index]}`}>{vc.lunarShort(t <= 15, ((t - 1) % 15) + 1)}</span>
             </button>
           )
         })}
@@ -169,8 +174,11 @@ export default function VedicCalendar() {
   )
 }
 
-function DayDetail({ d, place, me }: { d: PanchangDay; place: Place; me: ReturnType<typeof usePerson> }) {
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
+
+export function DayDetail({ d, place, me }: { d: PanchangDay; place: Place; me: ReturnType<typeof usePerson> }) {
   const tz = place.timeZone
+  const vc = VD_CAL.en
   const t = (ms: number) => `${fmtTime(ms, tz)}${localIso(ms, tz) !== d.iso ? ' (next day)' : ''}`
   const until = (l: Limb) => (l.ends ? ` until ${t(l.ends)}` : '')
   const pd = me ? personalDay(me.nak, me.moonSign, d) : null
@@ -179,67 +187,79 @@ function DayDetail({ d, place, me }: { d: PanchangDay; place: Place; me: ReturnT
   return (
     <section className="detail">
       <h3>
-        {d.date.day} {MONTHS[d.date.month - 1]} {d.date.year}, {VARA[d.weekday]} ({WEEK[d.weekday]})
+        {d.date.day} {MONTHS[d.date.month - 1]} {d.date.year}, {WEEK[d.weekday]}
       </h3>
-      <p className="small">
-        Lunar month <b>{d.amanta.adhika ? 'Adhika ' : ''}{LUNAR_MONTHS[d.amanta.month]}</b> (amanta, the South and West Indian count){purnimanta !== d.amanta.month ? <>; <b>{LUNAR_MONTHS[purnimanta]}</b> in the purnimanta count used in the North</> : null}.
-      </p>
-      <div className="vd-times">
-        <span>Sunrise <b>{t(d.sunrise)}</b></span>
-        <span>Sunset <b>{t(d.sunset)}</b></span>
-        <span className="bad-text">Rahu Kalam <b>{t(d.rahuKalam[0])}–{t(d.rahuKalam[1])}</b></span>
-        <span>Yamaganda {t(d.yamaganda[0])}–{t(d.yamaganda[1])}</span>
-        <span>Gulika {t(d.gulika[0])}–{t(d.gulika[1])}</span>
-        <span className="good-text">Abhijit muhurta {t(d.abhijit[0])}–{t(d.abhijit[1])}</span>
-      </div>
-      <ul>
-        <li>
-          <b>Tithi</b>:{' '}
-          {d.tithis.map((x, i) => (
-            <span key={i}>{i ? ', then ' : ''}{x.index <= 15 ? 'Shukla' : 'Krishna'} {tithiName(x.index)}{until(x)}</span>
-          ))}
-        </li>
-        <li>
-          <b>Nakshatra</b>:{' '}
-          {d.nakshatras.map((x, i) => (
-            <span key={i}>{i ? ', then ' : ''}{NAKSHATRAS[x.index]} (lord {nakLord(x.index)}){until(x)}</span>
-          ))}
-        </li>
-        <li>
-          <b>Yoga</b>:{' '}
-          {d.yogas.map((x, i) => (
-            <span key={i}>{i ? ', then ' : ''}{YOGAS[x.index]} ({YOGA_GLOSS[x.index]}){until(x)}</span>
-          ))}
-        </li>
-        <li>
-          <b>Karana</b>:{' '}
-          {d.karanas.map((x, i) => (
-            <span key={i}>{i ? ', then ' : ''}{karanaName(x.index)}{until(x)}</span>
-          ))}
-          <span className="small muted"> ({KARANA_GLOSS[karanaName(d.karanas[0].index)]})</span>
-        </li>
-        <li>
-          <b>Moon</b> in {RASHI[d.moonSign]} ({SIGN_EN[d.moonSign]}){d.moonSignChange ? `, entering ${RASHI[d.moonSignChange.sign]} at ${t(d.moonSignChange.at)}` : ''} · <b>Sun</b> in {RASHI[d.sunSign]}
-          {d.sankranti ? `, entering ${RASHI[d.sankranti.sign]} at ${t(d.sankranti.at)} (${RASHI[d.sankranti.sign]} Sankranti)` : ''}
-        </li>
-      </ul>
+      {d.general === 'good' && <p className="good-text"><b>{CAL_WORDS.en.inShort}</b> a good day to begin new things: the Moon’s day and the day’s mood are both favourable, with no unlucky stretch at sunrise.</p>}
+      {d.cautions.length > 0 && (
+        <p className="bad-text">
+          <b>{CAL_WORDS.en.inShort}</b> {d.general === 'avoid' ? 'avoid starting important things today.' : 'a mild caution for new starts.'} <span className="cal-term">At sunrise: {d.cautions.join(', ')}</span>
+        </p>
+      )}
+      {d.general !== 'good' && d.cautions.length === 0 && <p><b>{CAL_WORDS.en.inShort}</b> {vc.plain}</p>}
       {d.special.map((s) => (
         <p key={s} className="good-text"><b>{s}</b>: {SPECIAL_TEXT[s]}.</p>
       ))}
-      {d.general === 'good' && <p className="good-text">A generally good day for new beginnings at sunrise: a favourable tithi and yoga, and no Bhadra.</p>}
-      {d.cautions.length > 0 && <p className="bad-text">At sunrise: {d.cautions.join(', ')}. {d.general === 'avoid' ? 'Avoid starting important things.' : 'A mild caution for new starts.'}</p>}
+      <div className="vd-times">
+        <span>Sunrise <b>{t(d.sunrise)}</b></span>
+        <span>Sunset <b>{t(d.sunset)}</b></span>
+        <span className="bad-text">{vc.avoidTime}: <b>{t(d.rahuKalam[0])}–{t(d.rahuKalam[1])}</b> <span className="cal-term">Rahu Kalam</span></span>
+        <span className="good-text">{vc.bestTime}: <b>{t(d.abhijit[0])}–{t(d.abhijit[1])}</b> <span className="cal-term">Abhijit muhurta</span></span>
+      </div>
       {pd && me && (
         <p className={`personal v-${pd.feel === 'good' ? 'favourable' : pd.feel === 'bad' ? 'challenging' : 'mixed'}`}>
-          <b>For {me.name}:</b> the nakshatra at sunrise is your {ordinal(pd.tara + 1)} tara, <b>{TARAS[pd.tara].name}</b> ({TARAS[pd.tara].en}): {TARAS[pd.tara].text}. The Moon is in the {ordinal(pd.cb.house)} sign from your Moon sign: {pd.cb.label}.
+          <b>For {me.name}:</b> {cap(TARAS[pd.tara].text)}. {pd.cb.house === 8 ? vc.moon.eighth : pd.cb.good ? vc.moon.good : pd.cb.good === false ? vc.moon.bad : vc.moon.neutral}{' '}
+          <span className="cal-term">
+            {ordinal(pd.tara + 1)} tara {TARAS[pd.tara].name} ({TARAS[pd.tara].en}); Moon {ordinal(pd.cb.house)} from your Moon sign, {pd.cb.label}
+          </span>
         </p>
       )}
+      <Tech art={vc.art}>
+        <p className="small">
+          {VARA[d.weekday]}. Lunar month <b>{d.amanta.adhika ? 'Adhika ' : ''}{LUNAR_MONTHS[d.amanta.month]}</b> (amanta, the South and West Indian count){purnimanta !== d.amanta.month ? <>; <b>{LUNAR_MONTHS[purnimanta]}</b> in the purnimanta count used in the North</> : null}.
+        </p>
+        <p className="small">
+          Yamaganda {t(d.yamaganda[0])}–{t(d.yamaganda[1])} · Gulika {t(d.gulika[0])}–{t(d.gulika[1])} (two more stretches some people avoid)
+        </p>
+        <ul>
+          <li>
+            <b>Tithi</b> (lunar day):{' '}
+            {d.tithis.map((x, i) => (
+              <span key={i}>{i ? ', then ' : ''}{x.index <= 15 ? 'Shukla' : 'Krishna'} {tithiName(x.index)}{until(x)}</span>
+            ))}
+          </li>
+          <li>
+            <b>Nakshatra</b> (the Moon’s star):{' '}
+            {d.nakshatras.map((x, i) => (
+              <span key={i}>{i ? ', then ' : ''}{NAKSHATRAS[x.index]} (lord {nakLord(x.index)}){until(x)}</span>
+            ))}
+          </li>
+          <li>
+            <b>Yoga</b>:{' '}
+            {d.yogas.map((x, i) => (
+              <span key={i}>{i ? ', then ' : ''}{YOGAS[x.index]} ({YOGA_GLOSS[x.index]}){until(x)}</span>
+            ))}
+          </li>
+          <li>
+            <b>Karana</b> (half a lunar day):{' '}
+            {d.karanas.map((x, i) => (
+              <span key={i}>{i ? ', then ' : ''}{karanaName(x.index)}{until(x)}</span>
+            ))}
+            <span className="small muted"> ({KARANA_GLOSS[karanaName(d.karanas[0].index)]})</span>
+          </li>
+          <li>
+            <b>Moon</b> in {RASHI[d.moonSign]} ({SIGN_EN[d.moonSign]}){d.moonSignChange ? `, entering ${RASHI[d.moonSignChange.sign]} at ${t(d.moonSignChange.at)}` : ''} · <b>Sun</b> in {RASHI[d.sunSign]}
+            {d.sankranti ? `, entering ${RASHI[d.sankranti.sign]} at ${t(d.sankranti.at)} (${RASHI[d.sankranti.sign]} Sankranti)` : ''}
+          </li>
+        </ul>
+      </Tech>
     </section>
   )
 }
 
 /** The day in Thai. Same facts as DayDetail; the English one feeds nothing else. */
-function DayDetailTh({ d, place, me }: { d: PanchangDay; place: Place; me: ReturnType<typeof usePerson> }) {
+export function DayDetailTh({ d, place, me }: { d: PanchangDay; place: Place; me: ReturnType<typeof usePerson> }) {
   const tz = place.timeZone
+  const vc = VD_CAL.th
   const t = (ms: number) => `${fmtTime(ms, tz)} น.${localIso(ms, tz) !== d.iso ? ' (วันถัดไป)' : ''}`
   const until = (l: Limb) => (l.ends ? ` ถึง ${t(l.ends)}` : '')
   const pd = me ? personalDay(me.nak, me.moonSign, d) : null
@@ -249,62 +269,72 @@ function DayDetailTh({ d, place, me }: { d: PanchangDay; place: Place; me: Retur
   return (
     <section className="detail">
       <h3>
-        {WEEKDAY_TH[d.weekday]}ที่ {d.date.day} {MONTHS_TH[d.date.month - 1]} {d.date.year} ({VARA_TH[d.weekday]})
+        {WEEKDAY_TH[d.weekday]}ที่ {d.date.day} {MONTHS_TH[d.date.month - 1]} {d.date.year}
       </h3>
-      <p className="small">
-        เดือนจันทรคติ <b>{d.amanta.adhika ? 'อธิก' : ''}{LUNAR_MONTH_TH[d.amanta.month]}</b> (แบบอมานตะ ที่อินเดียใต้และตะวันตกใช้)
-        {purnimanta !== d.amanta.month ? <> ส่วนแบบปูรณิมานตะที่ทางเหนือใช้คือเดือน<b>{LUNAR_MONTH_TH[purnimanta]}</b></> : null}
-      </p>
-      <div className="vd-times">
-        <span>พระอาทิตย์ขึ้น <b>{t(d.sunrise)}</b></span>
-        <span>พระอาทิตย์ตก <b>{t(d.sunset)}</b></span>
-        <span className="bad-text" title="ช่วงไม่ดีที่ปฏิทินฮินดูทุกฉบับระบุไว้ อย่าเริ่มเรื่องสำคัญตอนนี้">ราหูกาล <b>{t(d.rahuKalam[0])}–{t(d.rahuKalam[1])}</b></span>
-        <span>ยมฆัณฏะ {t(d.yamaganda[0])}–{t(d.yamaganda[1])}</span>
-        <span>คุลิกะ {t(d.gulika[0])}–{t(d.gulika[1])}</span>
-        <span className="good-text" title="ช่วงชนะราวเที่ยงวันท้องถิ่น เริ่มได้แทบทุกเรื่อง">อภิชิตมุหูรตะ {t(d.abhijit[0])}–{t(d.abhijit[1])}</span>
-      </div>
-      <ul>
-        <li>
-          <b>ดิถี</b>:{' '}
-          {d.tithis.map((x, i) => (
-            <span key={i}>{then(i)}{x.index <= 15 ? 'ศุกลปักษ์' : 'กฤษณปักษ์'} {tithiNameTh(x.index)} ({tithiDay(x.index)}){until(x)}</span>
-          ))}
-        </li>
-        <li>
-          <b>ฤกษ์</b>:{' '}
-          {d.nakshatras.map((x, i) => (
-            <span key={i}>{then(i)}{NAKSHATRA_TH[x.index]} (เจ้าฤกษ์คือดาว{GRAHA_TH[nakLord(x.index)]}){until(x)}</span>
-          ))}
-        </li>
-        <li>
-          <b>โยค</b>:{' '}
-          {d.yogas.map((x, i) => (
-            <span key={i}>{then(i)}{YOGA_NAME_TH[x.index]} ({YOGA_GLOSS_TH[x.index]}){until(x)}</span>
-          ))}
-        </li>
-        <li>
-          <b>กรณ</b>:{' '}
-          {d.karanas.map((x, i) => (
-            <span key={i}>{then(i)}{KARANA_NAME_TH[karanaName(x.index)] ?? karanaName(x.index)}{until(x)}</span>
-          ))}
-          <span className="small muted"> ({KARANA_GLOSS_TH[karanaName(d.karanas[0].index)]})</span>
-        </li>
-        <li>
-          <b>ดวงจันทร์</b>อยู่ราศี{SIGN_TH[d.moonSign]}{d.moonSignChange ? ` ย้ายเข้าราศี${SIGN_TH[d.moonSignChange.sign]}เวลา ${t(d.moonSignChange.at)}` : ''} · <b>ดวงอาทิตย์</b>อยู่ราศี{SIGN_TH[d.sunSign]}
-          {d.sankranti ? ` ย้ายเข้าราศี${SIGN_TH[d.sankranti.sign]}เวลา ${t(d.sankranti.at)} (สงกรานต์ราศี${SIGN_TH[d.sankranti.sign]})` : ''}
-        </li>
-      </ul>
+      {d.general === 'good' && <p className="good-text"><b>{CAL_WORDS.th.inShort}</b> วันดีสำหรับเริ่มเรื่องใหม่ ข้างขึ้นแรมและบรรยากาศของวันดีทั้งคู่ และตอนเช้าไม่มีช่วงอัปมงคล</p>}
+      {d.cautions.length > 0 && (
+        <p className="bad-text">
+          <b>{CAL_WORDS.th.inShort}</b> {d.general === 'avoid' ? 'วันนี้ไม่ควรเริ่มเรื่องสำคัญ' : 'ระวังเล็กน้อยถ้าจะเริ่มเรื่องใหม่'} <span className="cal-term">ตอนพระอาทิตย์ขึ้นมี{thaiList(d.cautions.map((c) => CAUTION_TH[c] ?? c))}</span>
+        </p>
+      )}
+      {d.general !== 'good' && d.cautions.length === 0 && <p><b>{CAL_WORDS.th.inShort}</b> {vc.plain}</p>}
       {d.special.map((s) => (
         <p key={s} className="good-text"><b>{SPECIAL_NAME_TH[s]}</b>: {SPECIAL_TH[s]}</p>
       ))}
-      {d.general === 'good' && <p className="good-text">โดยรวมเป็นวันดีสำหรับการเริ่มเรื่องใหม่ตอนพระอาทิตย์ขึ้น ดิถีและโยคดี และไม่มีภัทรา</p>}
-      {d.cautions.length > 0 && <p className="bad-text">ตอนพระอาทิตย์ขึ้นมี{thaiList(d.cautions.map((c) => CAUTION_TH[c] ?? c))} {d.general === 'avoid' ? 'ไม่ควรเริ่มเรื่องสำคัญ' : 'ระวังเล็กน้อยถ้าจะเริ่มเรื่องใหม่'}</p>}
+      <div className="vd-times">
+        <span>พระอาทิตย์ขึ้น <b>{t(d.sunrise)}</b></span>
+        <span>พระอาทิตย์ตก <b>{t(d.sunset)}</b></span>
+        <span className="bad-text">{vc.avoidTime}: <b>{t(d.rahuKalam[0])}–{t(d.rahuKalam[1])}</b> <span className="cal-term">ราหูกาล</span></span>
+        <span className="good-text">{vc.bestTime}: <b>{t(d.abhijit[0])}–{t(d.abhijit[1])}</b> <span className="cal-term">อภิชิตมุหูรตะ</span></span>
+      </div>
       {pd && me && (
         <p className={`personal v-${pd.feel === 'good' ? 'favourable' : pd.feel === 'bad' ? 'challenging' : 'mixed'}`}>
-          <b>สำหรับ{me.name}:</b> ฤกษ์ตอนพระอาทิตย์ขึ้นเป็นตาราที่ {pd.tara + 1} ของคุณ คือ<b>{TARA_TH[pd.tara].name}</b> ({TARA_TH[pd.tara].en}) {TARA_TH[pd.tara].text} ดวงจันทร์อยู่ราศีที่ {pd.cb.house} นับจากราศีดวงจันทร์ตอนเกิด: {chandraTh(pd.cb)}
+          <b>สำหรับ{me.name}:</b> {TARA_TH[pd.tara].text} {pd.cb.house === 8 ? vc.moon.eighth : pd.cb.good ? vc.moon.good : pd.cb.good === false ? vc.moon.bad : vc.moon.neutral}{' '}
+          <span className="cal-term">
+            ตาราที่ {pd.tara + 1} {TARA_TH[pd.tara].name} ({TARA_TH[pd.tara].en}) ดวงจันทร์อยู่ราศีที่ {pd.cb.house} นับจากราศีดวงจันทร์ตอนเกิด: {chandraTh(pd.cb)}
+          </span>
         </p>
       )}
+      <Tech art={vc.art}>
+        <p className="small">
+          {VARA_TH[d.weekday]} เดือนจันทรคติ <b>{d.amanta.adhika ? 'อธิก' : ''}{LUNAR_MONTH_TH[d.amanta.month]}</b> (แบบอมานตะ ที่อินเดียใต้และตะวันตกใช้)
+          {purnimanta !== d.amanta.month ? <> ส่วนแบบปูรณิมานตะที่ทางเหนือใช้คือเดือน<b>{LUNAR_MONTH_TH[purnimanta]}</b></> : null}
+        </p>
+        <p className="small">
+          ยมฆัณฏะ {t(d.yamaganda[0])}–{t(d.yamaganda[1])} · คุลิกะ {t(d.gulika[0])}–{t(d.gulika[1])} (อีกสองช่วงที่บางคนเลี่ยง)
+        </p>
+        <ul>
+          <li>
+            <b>ดิถี</b> (วันทางจันทรคติ):{' '}
+            {d.tithis.map((x, i) => (
+              <span key={i}>{then(i)}{x.index <= 15 ? 'ศุกลปักษ์' : 'กฤษณปักษ์'} {tithiNameTh(x.index)} ({tithiDay(x.index)}){until(x)}</span>
+            ))}
+          </li>
+          <li>
+            <b>ฤกษ์</b> (ดาวที่ดวงจันทร์อยู่):{' '}
+            {d.nakshatras.map((x, i) => (
+              <span key={i}>{then(i)}{NAKSHATRA_TH[x.index]} (เจ้าฤกษ์คือดาว{GRAHA_TH[nakLord(x.index)]}){until(x)}</span>
+            ))}
+          </li>
+          <li>
+            <b>โยค</b>:{' '}
+            {d.yogas.map((x, i) => (
+              <span key={i}>{then(i)}{YOGA_NAME_TH[x.index]} ({YOGA_GLOSS_TH[x.index]}){until(x)}</span>
+            ))}
+          </li>
+          <li>
+            <b>กรณ</b> (ครึ่งดิถี):{' '}
+            {d.karanas.map((x, i) => (
+              <span key={i}>{then(i)}{KARANA_NAME_TH[karanaName(x.index)] ?? karanaName(x.index)}{until(x)}</span>
+            ))}
+            <span className="small muted"> ({KARANA_GLOSS_TH[karanaName(d.karanas[0].index)]})</span>
+          </li>
+          <li>
+            <b>ดวงจันทร์</b>อยู่ราศี{SIGN_TH[d.moonSign]}{d.moonSignChange ? ` ย้ายเข้าราศี${SIGN_TH[d.moonSignChange.sign]}เวลา ${t(d.moonSignChange.at)}` : ''} · <b>ดวงอาทิตย์</b>อยู่ราศี{SIGN_TH[d.sunSign]}
+            {d.sankranti ? ` ย้ายเข้าราศี${SIGN_TH[d.sankranti.sign]}เวลา ${t(d.sankranti.at)} (สงกรานต์ราศี${SIGN_TH[d.sankranti.sign]})` : ''}
+          </li>
+        </ul>
+      </Tech>
     </section>
   )
 }
-
