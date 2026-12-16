@@ -94,8 +94,8 @@ export function thaiPersonLuck(birthPlanet: ThaiPlanet): ArtLuck {
     },
     rows: thaiRows(birthPlanet),
     note: {
-      en: 'These hold every day of your life. For the colour to wear on a given day, see the Today tab, which counts from that day’s planet.',
-      th: 'ชุดนี้ใช้ได้ตลอดชีวิต ส่วนสีเสื้อประจำแต่ละวัน ดูได้ที่แท็บวันนี้ ซึ่งนับจากดาวประจำวันนั้น',
+      en: 'These hold every day of your life. For the colour to wear on a given day, see the Today tab, which sets your own ทักษา against that day’s planet.',
+      th: 'ชุดนี้ใช้ได้ตลอดชีวิต ส่วนสีเสื้อประจำแต่ละวัน ดูได้ที่แท็บวันนี้ ซึ่งเทียบทักษาของคุณกับดาวประจำวันนั้น',
     },
   }
 }
@@ -119,6 +119,56 @@ export function thaiDayLuck(dayPlanet: ThaiPlanet, birthPlanet?: ThaiPlanet): Ar
     basis: {
       en: `Today is ruled by ${THAI_PLANET[dayPlanet].en}. Counting the ทักษา from it gives the colour for each occasion; this is the chart printed in Thai newspapers.`,
       th: `วันนี้ดาว${THAI_PLANET[dayPlanet].th}เป็นเจ้าวัน นับทักษาจากดาวนี้ได้สีสำหรับแต่ละเรื่อง แบบเดียวกับตารางสีเสื้อมงคลที่ลงในหนังสือพิมพ์`,
+    },
+    rows,
+  }
+}
+
+/** What each ทักษา place means when today's planet lands on it in your own ทักษา. */
+const PLACE_TODAY: Record<S.TaksaPlace, Tr> = {
+  บริวาร: { en: 'a day for family, your partner and the people around you', th: 'วันนี้เด่นเรื่องครอบครัว คู่ครอง และคนรอบข้าง' },
+  อายุ: { en: 'a day to look after your health and energy', th: 'วันนี้เด่นเรื่องสุขภาพและกำลังวังชา' },
+  เดช: { en: 'a strong day for work, authority and winning', th: 'วันนี้เด่นเรื่องงาน อำนาจ และการเอาชนะ' },
+  ศรี: { en: 'a lucky day for money and charm', th: 'วันนี้เด่นเรื่องเงิน โชคลาภ และเสน่ห์' },
+  มูละ: { en: 'a day for property, savings and laying foundations', th: 'วันนี้เด่นเรื่องทรัพย์สิน เงินเก็บ และการวางรากฐาน' },
+  อุตสาหะ: { en: 'a day that rewards hard work', th: 'วันนี้ความขยันจะได้ผล' },
+  มนตรี: { en: 'a day when elders and bosses are on your side', th: 'วันนี้ผู้ใหญ่และหัวหน้าเมตตา' },
+  กาลกิณี: { en: 'your กาลกิณี day: go carefully and put off big starts', th: 'วันนี้เป็นวันกาลกิณีของคุณ ควรระวัง และเลื่อนการเริ่มเรื่องใหญ่ออกไป' },
+}
+
+/**
+ * Today's colours for one person. The occasions come from the person's own ทักษา (counted from
+ * their birth planet); today's planet says which place the day falls on for them; any colour that
+ * is today's กาลกิณี (counted from the day's planet) or the person's own กาลกิณี is set aside.
+ */
+export function thaiPersonDayLuck(dayPlanet: ThaiPlanet, birthPlanet: ThaiPlanet): ArtLuck {
+  const mine = S.taksa(birthPlanet) as Record<S.TaksaPlace, ThaiPlanet>
+  const todayBad = (S.taksa(dayPlanet) as Record<S.TaksaPlace, ThaiPlanet>)['กาลกิณี']
+  const myBad = mine['กาลกิณี']
+  const where = (Object.keys(mine) as S.TaksaPlace[]).find((k) => mine[k] === dayPlanet)!
+  const rows: LuckRow[] = thaiRows(birthPlanet)
+    .filter((r) => !r.avoid)
+    .map((r) =>
+      r.numbers![0] === todayBad
+        ? { ...r, avoid: true, why: { en: `not today: ${THAI_PLANET[todayBad].en} is the day's กาลกิณี`, th: `วันนี้งดไว้ก่อน ดาว${THAI_PLANET[todayBad].th}เป็นกาลกิณีของวันนี้` } }
+        : r,
+    )
+  rows.push({
+    occasion: { en: 'Avoid today', th: 'ห้ามใช้วันนี้' },
+    colours: [...new Map([myBad, todayBad].map((p) => [THAI_COLOUR[p].hex, THAI_COLOUR[p]])).values()],
+    numbers: [...new Set([myBad, todayBad])],
+    why: {
+      en: myBad === todayBad ? `${THAI_PLANET[myBad].en} is both your กาลกิณี and the day's` : `${THAI_PLANET[myBad].en} is your own กาลกิณี; ${THAI_PLANET[todayBad].en} is the day's`,
+      th: myBad === todayBad ? `ดาว${THAI_PLANET[myBad].th}เป็นทั้งกาลกิณีของคุณและของวันนี้` : `ดาว${THAI_PLANET[myBad].th}เป็นกาลกิณีของคุณ ส่วนดาว${THAI_PLANET[todayBad].th}เป็นกาลกิณีของวันนี้`,
+    },
+    avoid: true,
+  })
+  return {
+    art: 'thai',
+    title: { en: 'Thai ทักษา for you today', th: 'ทักษาของคุณวันนี้' },
+    basis: {
+      en: `You were born on a ${THAI_PLANET[birthPlanet].en} day. Today's planet, ${THAI_PLANET[dayPlanet].en}, sits in your ${where}: ${PLACE_TODAY[where].en}. The colours below are your own ทักษา, with today's กาลกิณี taken out.`,
+      th: `คุณเกิดวัน${THAI_PLANET[birthPlanet].th} ดาวประจำวันนี้คือดาว${THAI_PLANET[dayPlanet].th} ซึ่งอยู่ตำแหน่ง${where}ในทักษาของคุณ ${PLACE_TODAY[where].th} สีด้านล่างนับจากทักษาของคุณเอง โดยตัดสีกาลกิณีของวันนี้ออกแล้ว`,
     },
     rows,
   }
@@ -290,6 +340,39 @@ export function vedicDayLuck(weekday: number): ArtLuck {
   }
 }
 
+/**
+ * Today's Hindu colour for one person: the weekday's planet judged by the houses it rules in their
+ * chart. Lord of the 1st, 5th or 9th: wear it. Lord only of the 6th, 8th or 12th: leave it and wear
+ * the lagna lord instead. Anything else: the lagna lord's colour, with the day's colour also fine.
+ */
+export function vedicPersonDayLuck(weekday: number, firstSign: number, lagnaKnown: boolean): ArtLuck {
+  const p: Graha = (['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'] as Graha[])[weekday]
+  const lord = (h: number) => SIGN_LORD[(firstSign + h - 1) % 12]
+  const l1 = lord(1)
+  const houses = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter((h) => lord(h) === p)
+  const good = houses.some((h) => h === 1 || h === 5 || h === 9)
+  const bad = !good && houses.length > 0 && houses.every((h) => h === 6 || h === 8 || h === 12)
+  const from = lagnaKnown ? { en: 'your lagna', th: 'ลัคนาของคุณ' } : { en: 'your Moon sign (birth time unknown)', th: 'ราศีจันทร์ของคุณ (ไม่ทราบเวลาเกิด)' }
+  const ruled: Tr = houses.length
+    ? { en: `rules your ${houses.map((h) => `${h}${h === 1 ? 'st' : h === 2 ? 'nd' : h === 3 ? 'rd' : 'th'}`).join(' and ')} house${houses.length > 1 ? 's' : ''}`, th: `เป็นเจ้าเรือนที่ ${houses.join(' และ ')} ของคุณ` }
+    : { en: 'rules none of your houses', th: 'ไม่ได้เป็นเจ้าเรือนใดของคุณ' }
+  const rows: LuckRow[] = [
+    good
+      ? grahaRow({ en: 'Wear today', th: 'ควรใส่วันนี้' }, [p], { en: `${GRAHA_NAME[p].en}, today's planet, ${ruled.en}`, th: `ดาว${GRAHA_NAME[p].th} เจ้าวันนี้ ${ruled.th}` })
+      : grahaRow({ en: 'Wear today', th: 'ควรใส่วันนี้' }, [l1], { en: `${GRAHA_NAME[l1].en}, the lord of ${from.en}`, th: `ดาว${GRAHA_NAME[l1].th} เจ้าเรือนของ${from.th}` }),
+  ]
+  if (bad) rows.push(grahaRow({ en: 'Leave aside today', th: 'วันนี้ไม่ควรใช้' }, [p], { en: `${GRAHA_NAME[p].en}, today's planet, ${ruled.en}`, th: `ดาว${GRAHA_NAME[p].th} เจ้าวันนี้ ${ruled.th}` }, true))
+  return {
+    art: 'vedic',
+    title: { en: 'Hindu colour for you today', th: 'สีตามดาวแบบฮินดูของคุณวันนี้' },
+    basis: {
+      en: `Today is ${GRAHA_NAME[p].en}'s day. Counted from ${from.en}, it ${ruled.en}, so ${good ? 'the day is on your side' : bad ? 'its colour does not suit you today' : 'it is neutral for you'}.`,
+      th: `วันนี้เป็นวันของดาว${GRAHA_NAME[p].th} นับจาก${from.th} ดาวนี้${ruled.th} ${good ? 'วันนี้จึงหนุนคุณ' : bad ? 'สีของดาวนี้จึงไม่เหมาะกับคุณวันนี้' : 'จึงเป็นกลางกับคุณ'}`,
+    },
+    rows,
+  }
+}
+
 // ---------- Western: the ruling planet ----------
 
 type WPlanet = 'Sun' | 'Moon' | 'Mercury' | 'Venus' | 'Mars' | 'Jupiter' | 'Saturn'
@@ -382,6 +465,18 @@ export function numerologyLuck(lifePath: number, birthday: number): ArtLuck {
       { occasion: { en: 'Every day, your Life Path', th: 'ทุกวัน เลขเส้นทางชีวิต' }, colours: [NUM_COLOUR[lp]], numbers: [...new Set([lifePath, lp])], why: { en: 'the number of your whole life', th: 'เลขของทั้งชีวิต' } },
       { occasion: { en: 'Your natural gift, your Birthday number', th: 'พรสวรรค์ เลขวันเกิด' }, colours: [NUM_COLOUR[bd]], numbers: [...new Set([birthday, bd])], why: { en: 'the day of the month you were born', th: 'วันที่ที่คุณเกิด' } },
     ],
+    note: { en: 'Number colours are a modern custom and vary between books.', th: 'สีของเลขเป็นธรรมเนียมสมัยใหม่ และแต่ละตำราให้ไว้ไม่ตรงกัน' },
+  }
+}
+
+/** Today's numerology colour for one person: their personal day number (personal month + the day). */
+export function numerologyDayLuck(personalDayValue: number): ArtLuck {
+  const n = single(personalDayValue)
+  return {
+    art: 'numerology',
+    title: { en: 'Numerology for you today', th: 'เลขศาสตร์ของคุณวันนี้' },
+    basis: { en: `Your personal day number today is ${n}, worked out from your birth date and today's date.`, th: `เลขวันส่วนตัวของคุณวันนี้คือ ${n} คิดจากวันเกิดของคุณกับวันที่วันนี้` },
+    rows: [{ occasion: { en: 'Wear today', th: 'ควรใส่วันนี้' }, colours: [NUM_COLOUR[n]], numbers: [n], why: { en: `the colour of ${n}`, th: `สีของเลข ${n}` } }],
     note: { en: 'Number colours are a modern custom and vary between books.', th: 'สีของเลขเป็นธรรมเนียมสมัยใหม่ และแต่ละตำราให้ไว้ไม่ตรงกัน' },
   }
 }

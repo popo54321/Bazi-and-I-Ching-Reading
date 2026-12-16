@@ -325,6 +325,14 @@ The header has an English | ไทย switch. The choice is stored under `bazi.l
 
 Po asked for colours and numbers only, so no clothing materials.
 
+**Today is fully personal** (Po, 16 December 2026). `dayLuck` with a person:
+- **Thai** (`thaiPersonDayLuck`): the person's own ทักษา, with the place today's planet falls on (for example "today's Moon sits in your ศรี"). Any colour that is today's กาลกิณี (counted from the day's planet) is set aside, and both the person's own กาลกิณี and the day's are listed to avoid.
+- **Chinese** (`chineseDayLuck`): today's stem element against the person's favourable and unfavourable elements.
+- **Hindu** (`vedicPersonDayLuck`): the weekday planet judged by the houses it rules from the person's lagna (or Moon sign). Lord of the 1st, 5th or 9th: wear it. Lord only of the 6th, 8th or 12th: set it aside and wear the lagna lord. Otherwise: the lagna lord.
+- **Numerology** (`numerologyDayLuck`): the personal day number's colour.
+
+With no person, Today falls back to the general Thai newspaper chart and the Hindu weekday colour, and says so.
+
 The Today page also has an art filter (saved in `bazi.today.v1` as `hidden`), which applies to the whole page. Every hour row says what that kind of hour is good for (`TimeSlot.use`, an English and Thai pair). The words live in `src/calendar/gooddays/hourUse.ts`, and each art's slot builder attaches them; `SlotTimeline` shows them above "Why this rating".
 
 ## One person for every page
