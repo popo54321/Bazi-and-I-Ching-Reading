@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { KEYS, useMonthState } from '../../core/store'
 import NumberInput from '../../shared/NumberInput'
 import { activePerson, usePeople } from '../../people/people'
 import { chartFor } from '../../people/personChart'
@@ -16,7 +17,6 @@ const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const MONTHS_TH = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม']
 const WEEK_TH = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.']
 const monthsOf = (lang: Lang) => (lang === 'th' ? MONTHS_TH : MONTHS)
-const KEY = 'bazi.ziweiCalendar'
 
 /** The person this calendar is for: the one marked as "me", or else the active person. */
 function usePerson() {
@@ -33,14 +33,7 @@ function usePerson() {
 }
 
 export default function ZiweiCalendar() {
-  const [ym, setYm] = useState<{ year: number; month: number }>(() => {
-    const now = new Date()
-    try {
-      return { year: now.getFullYear(), month: now.getMonth() + 1, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }
-    } catch {
-      return { year: now.getFullYear(), month: now.getMonth() + 1 }
-    }
-  })
+  const [ym, setYm] = useMonthState(KEYS.ziweiCalendar)
   const [selected, setSelected] = useState<number>()
   const [todayKey] = useState(() => {
     const t = new Date()
@@ -49,10 +42,8 @@ export default function ZiweiCalendar() {
   const who = usePerson()
   const [lang] = useLang()
   const set = (p: Partial<typeof ym>) => {
-    const n = { ...ym, ...p }
-    setYm(n)
+    setYm(p)
     setSelected(undefined)
-    localStorage.setItem(KEY, JSON.stringify(n))
   }
   const ok = ym.year >= 1901 && ym.year <= 2099
   const c = who?.chart ?? null

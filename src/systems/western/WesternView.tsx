@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { KEYS, read, write } from '../../core/store'
 import type { ChartResult } from '../../chart/engine/chart'
 import { POINT_GLYPH, SIGN_GLYPH, type HouseSystem } from '../../astro/ephemeris'
 import { westernText } from './text'
@@ -16,7 +17,7 @@ import { pad2 } from '../../core/time'
 import './western.css'
 
 export default function WesternView({ chart: base, name }: { chart: ChartResult; name?: string }) {
-  const [hs, setHs] = useState<HouseSystem>(() => (localStorage.getItem('bazi.westernHouses') as HouseSystem) || 'placidus')
+  const [hs, setHs] = useState<HouseSystem>(() => (read(KEYS.westernHouses) as HouseSystem) || 'placidus')
   const chart = useMemo(
     () => westernChart(base.utcMillis, { timeKnown: !!base.input.time, latitude: base.input.latitude, longitude: base.input.longitude, houseSystem: hs }),
     [base, hs],
@@ -27,7 +28,7 @@ export default function WesternView({ chart: base, name }: { chart: ChartResult;
   const shown = plainLed(reading)
   const pick = (x: HouseSystem) => {
     setHs(x)
-    localStorage.setItem('bazi.westernHouses', x)
+    write(KEYS.westernHouses, x)
   }
   const v = WESTERN_VIEW[lang]
   const angles =

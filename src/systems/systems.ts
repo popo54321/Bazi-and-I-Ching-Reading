@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import { getLang, type Lang } from '../i18n/lang'
 import { SYSTEMS_TH } from './systems.th'
 
@@ -208,17 +207,3 @@ export const systemText = (id: SystemId, lang: Lang = getLang()): SystemInfo => 
   return lang === 'th' ? { ...s, ...SYSTEMS_TH[id] } : s
 }
 
-const KEY = 'bazi.system.v1'
-
-export function useSystem(): [SystemId | null, (s: SystemId | null) => void] {
-  const [s, set] = useState<SystemId | null>(() => {
-    const v = globalThis.localStorage?.getItem(KEY)
-    const found = SYSTEMS.find((x) => x.id === v && x.ready)
-    return found ? found.id : null
-  })
-  useEffect(() => {
-    if (s) globalThis.localStorage?.setItem(KEY, s)
-    else globalThis.localStorage?.removeItem(KEY)
-  }, [s])
-  return [s, set]
-}

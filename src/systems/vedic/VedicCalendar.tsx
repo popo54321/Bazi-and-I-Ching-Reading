@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { KEYS, read, useMonthState, write } from '../../core/store'
 import NumberInput from '../../shared/NumberInput'
 import { activePerson, personLabel, usePeople } from '../../people/people'
 import { chartFor } from '../../people/personChart'
@@ -32,8 +33,6 @@ const chandraTh = (cb: { house: number; good: boolean | null }) =>
 /** "ขึ้น 4 ค่ำ" or "แรม 15 ค่ำ": the Thai way to name a lunar day. */
 const tithiDay = (t: number) => `${t <= 15 ? 'ขึ้น' : 'แรม'} ${((t - 1) % 15) + 1} ค่ำ`
 const placeTh = (name: string) => (name === BANGKOK.name ? 'กรุงเทพฯ' : name === 'birth place' ? 'สถานที่เกิด' : name)
-const KEY = 'bazi.vedicCalendar'
-const PLACE_KEY = 'bazi.vedicCalendarPlace'
 
 function usePerson() {
   const s = usePeople()
@@ -53,22 +52,13 @@ function usePerson() {
 const localIso = (ms: number, tz: string) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms))
 
 export default function VedicCalendar() {
-  const [ym, setYm] = useState<{ year: number; month: number }>(() => {
-    const now = new Date()
-    try {
-      return { year: now.getFullYear(), month: now.getMonth() + 1, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }
-    } catch {
-      return { year: now.getFullYear(), month: now.getMonth() + 1 }
-    }
-  })
-  const [usePersonPlace, setUsePersonPlace] = useState(() => localStorage.getItem(PLACE_KEY) !== 'bangkok')
+  const [ym, setYm] = useMonthState(KEYS.vedicCalendar)
+  const [usePersonPlace, setUsePersonPlace] = useState(() => read(KEYS.vedicCalendarPlace) !== 'bangkok')
   const [selected, setSelected] = useState<string>()
   const me = usePerson()
   const set = (p: Partial<typeof ym>) => {
-    const n = { ...ym, ...p }
-    setYm(n)
+    setYm(p)
     setSelected(undefined)
-    localStorage.setItem(KEY, JSON.stringify(n))
   }
   const place = usePersonPlace && me?.place ? me.place : BANGKOK
   const ok = ym.year >= 1800 && ym.year <= 2200 && Math.abs(place.latitude) < 64
@@ -102,7 +92,7 @@ export default function VedicCalendar() {
             value={usePersonPlace && me?.place ? 'person' : 'bangkok'}
             onChange={(e) => {
               setUsePersonPlace(e.target.value === 'person')
-              localStorage.setItem(PLACE_KEY, e.target.value)
+              write(KEYS.vedicCalendarPlace, e.target.value)
             }}
           >
             {me?.place && <option value="person">{th ? `${placeTh(me.place.name)} (สถานที่เกิดของ${me.name})` : `${me.place.name} (${me.name}’s birth place)`}</option>}

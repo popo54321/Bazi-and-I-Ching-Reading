@@ -11,6 +11,7 @@ import { PLUM_WORDS } from './words'
 import './plum.css'
 import '../people/people.css'
 import { pad2 } from '../core/time'
+import { KEYS, readJson, remove, writeJson } from '../core/store'
 
 type Method = CastMethod
 interface Saved {
@@ -20,7 +21,6 @@ interface Saved {
   input: CastInput
   when: Moment
 }
-const KEY = 'bazi.plum.history.v1'
 
 function nowMoment(): Moment {
   const d = new Date()
@@ -32,12 +32,8 @@ function fromLocal(s: string): Moment | null {
   return m ? { year: +m[1], month: +m[2], day: +m[3], hour: +m[4], minute: +m[5] } : null
 }
 function loadHistory(): Saved[] {
-  try {
-    const v = JSON.parse(localStorage.getItem(KEY) ?? '[]')
-    return Array.isArray(v) ? v : []
-  } catch {
-    return []
-  }
+  const v = readJson<unknown>(KEYS.plumHistory, [])
+  return Array.isArray(v) ? v : []
 }
 
 export default function PlumPage() {
@@ -85,7 +81,7 @@ export default function PlumPage() {
     setCast(s)
     const h = [s, ...history].slice(0, 20)
     setHistory(h)
-    localStorage.setItem(KEY, JSON.stringify(h))
+    writeJson(KEYS.plumHistory, h)
   }
 
   return (
@@ -270,7 +266,7 @@ export default function PlumPage() {
             className="link"
             onClick={() => {
               setHistory([])
-              localStorage.removeItem(KEY)
+              remove(KEYS.plumHistory)
             }}
           >
             {tr({ en: 'Clear history', th: 'ล้างประวัติ' })}

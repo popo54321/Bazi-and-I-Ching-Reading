@@ -1,6 +1,10 @@
 // Settings shared by every page, kept in localStorage so the chart and the
 // calendar always follow the same rules.
-import { useSyncExternalStore } from 'react'
+// Store imports end in .ts: calendar files on the plain-Node CLI chain import this file's types.
+import { createStore } from '../core/store/createStore.ts'
+import { useStore } from '../core/store/hooks.ts'
+import { KEYS } from '../core/store/keys.ts'
+import { readJson, writeJson } from '../core/store/storage.ts'
 
 /**
  * How to treat 23:00–00:00 (the late Zi hour).
@@ -15,22 +19,17 @@ export interface SharedSettings {
 
 export const DEFAULT_SHARED: SharedSettings = { ziHourRule: 'next-day' }
 
-const KEY = 'bazi.shared.v1'
-const listeners = new Set<() => void>()
 let cache: SharedSettings | null = null
 
 function read(): SharedSettings {
   if (cache) return cache
-  let stored: Partial<SharedSettings> = {}
-  try {
-    stored = JSON.parse(globalThis.localStorage?.getItem(KEY) ?? '{}')
-  } catch {
-    /* ignore broken storage */
-  }
+  const stored = readJson<Partial<SharedSettings>>(KEYS.shared, {}) // broken storage reads as {}
   const zi = stored.ziHourRule === 'same-day' ? 'same-day' : 'next-day'
   cache = { ziHourRule: zi }
   return cache
 }
+
+const store = createStore(read)
 
 export function getSharedSettings(): SharedSettings {
   return read()
@@ -38,22 +37,13 @@ export function getSharedSettings(): SharedSettings {
 
 export function setSharedSettings(patch: Partial<SharedSettings>): void {
   cache = { ...read(), ...patch }
-  try {
-    globalThis.localStorage?.setItem(KEY, JSON.stringify(cache))
-  } catch {
-    /* ignore */
-  }
-  listeners.forEach((l) => l())
-}
-
-function subscribe(l: () => void) {
-  listeners.add(l)
-  return () => listeners.delete(l)
+  writeJson(KEYS.shared, cache)
+  store.notify()
 }
 
 /** The shared 23:00 rule and a setter; every page using it re-renders together. */
 export function useZiHourRule(): [ZiHourRule, (r: ZiHourRule) => void] {
-  const s = useSyncExternalStore(subscribe, read, () => DEFAULT_SHARED)
+  const s = useStore(store, () => DEFAULT_SHARED)
   return [s.ziHourRule, (r) => setSharedSettings({ ziHourRule: r })]
 }
 

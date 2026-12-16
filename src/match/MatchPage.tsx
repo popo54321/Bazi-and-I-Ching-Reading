@@ -16,6 +16,7 @@ import { compare, matchText, type Match } from './match'
 import { adviceText, matchAdvice, type Advice } from './advice'
 import { ADVICE_WORDS } from './advice.words'
 import { bondOf, isPurpose, PURPOSES, type ArtMatch, type MatchPerson, type MatchTone, type Purpose } from './types'
+import { KEYS, readJson, writeJson } from '../core/store'
 
 const PURPOSE_LABEL: Record<Purpose, { en: string; th: string }> = {
   love: { en: 'Partner or marriage', th: 'คู่ครองหรือคู่แต่งงาน' },
@@ -26,18 +27,13 @@ const PURPOSE_LABEL: Record<Purpose, { en: string; th: string }> = {
   siblings: { en: 'Brothers and sisters', th: 'พี่น้อง' },
 }
 
-const KEY = 'bazi.match.v1'
 interface Saved {
   a?: string
   b?: string
   purpose?: Purpose
 }
 const loadSaved = (): Saved => {
-  try {
-    return JSON.parse(globalThis.localStorage?.getItem(KEY) ?? '{}') ?? {}
-  } catch {
-    return {}
-  }
+  return readJson<Saved | null>(KEYS.match, {}) ?? {}
 }
 
 const TONE_WORD: Record<MatchTone, { en: string; th: string }> = { good: { en: 'Good', th: 'ดี' }, mixed: { en: 'Mixed', th: 'กลาง ๆ' }, hard: { en: 'Hard', th: 'ยาก' } }
@@ -214,11 +210,7 @@ export default function MatchPage() {
   const update = (x: Saved) => {
     const next = { ...saved, ...x }
     setSaved(next)
-    try {
-      globalThis.localStorage?.setItem(KEY, JSON.stringify(next))
-    } catch {
-      /* storage full or blocked */
-    }
+    writeJson(KEYS.match, next) // storage full or blocked: skipped
   }
   const people = s.people
   const pa = activePerson(s)

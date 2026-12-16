@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { SYSTEMS, type SystemId } from './systems'
 import { getLang, type Lang, type Tr } from '../i18n/lang'
 import { GROUPS_TH } from './groups.th'
+import { KEYS, readJson, write, writeJson } from '../core/store'
 
 export type GroupId = 'chinese' | 'japanese' | 'korean' | 'thai' | 'indian' | 'western'
 
@@ -140,10 +141,6 @@ export function groupOfArt(id: SystemId): GroupId {
 export const ALL_GROUPED: SystemId[] = GROUPS.flatMap((g) => g.arts)
 export const readyArts = (g: GroupInfo) => g.arts.filter((a) => SYSTEMS.find((s) => s.id === a)?.ready)
 
-const KEY = 'bazi.group.v1'
-/** The older saved choice: a single art id. */
-const OLD_KEY = 'bazi.system.v1'
-
 export interface GroupChoice {
   group: GroupId | null
   /** An art to open and scroll to once (from an old saved choice or the All systems page). */
@@ -154,10 +151,11 @@ const isGroup = (v: string | null | undefined): v is GroupId => GROUPS.some((g) 
 
 /** Reads the saved choice. An old saved art id still works: it opens that art's group at that art. */
 export function loadGroupChoice(store: Pick<Storage, 'getItem'> | undefined = globalThis.localStorage): GroupChoice {
-  const v = store?.getItem(KEY)
+  const v = store?.getItem(KEYS.group)
   if (v === 'all') return { group: null, focus: null }
   if (isGroup(v)) return { group: v, focus: null }
-  const old = store?.getItem(OLD_KEY)
+  // The older saved choice: a single art id.
+  const old = store?.getItem(KEYS.system)
   const art = SYSTEMS.find((s) => s.id === old && s.ready)
   if (art) return { group: groupOfArt(art.id), focus: art.id }
   return { group: null, focus: null }
@@ -166,7 +164,7 @@ export function loadGroupChoice(store: Pick<Storage, 'getItem'> | undefined = gl
 /** Saves a group to open next time the Readings tab opens (used by the atlas map). */
 export function saveGroupChoice(group: GroupId | null, store: Pick<Storage, 'setItem'> | undefined = globalThis.localStorage): void {
   try {
-    store?.setItem(KEY, group ?? 'all')
+    store?.setItem(KEYS.group, group ?? 'all')
   } catch {
     /* storage blocked */
   }
@@ -175,37 +173,23 @@ export function saveGroupChoice(group: GroupId | null, store: Pick<Storage, 'set
 export function useGroupChoice(): [GroupChoice, (g: GroupId | null, focus?: SystemId | null) => void, () => void] {
   const [c, set] = useState<GroupChoice>(() => loadGroupChoice())
   useEffect(() => {
-    try {
-      globalThis.localStorage?.setItem(KEY, c.group ?? 'all')
-    } catch {
-      /* storage blocked */
-    }
+    write(KEYS.group, c.group ?? 'all')
   }, [c.group])
   const choose = (group: GroupId | null, focus: SystemId | null = null) => set({ group, focus })
   const clearFocus = () => set((x) => (x.focus ? { ...x, focus: null } : x))
   return [c, choose, clearFocus]
 }
 
-const OPEN_KEY = 'bazi.groupOpen.v1'
-
 /** Which art sections are open on the group pages (all open unless closed). */
 export function useOpenSections(): [(id: SystemId) => boolean, (id: SystemId, open: boolean) => void] {
   const [closed, setClosed] = useState<SystemId[]>(() => {
-    try {
-      const v = JSON.parse(globalThis.localStorage?.getItem(OPEN_KEY) ?? '[]')
-      return Array.isArray(v) ? v : []
-    } catch {
-      return []
-    }
+    const v = readJson<unknown>(KEYS.groupOpen, [])
+    return Array.isArray(v) ? v : []
   })
   const setOpen = (id: SystemId, open: boolean) => {
     setClosed((prev) => {
       const next = open ? prev.filter((x) => x !== id) : prev.includes(id) ? prev : [...prev, id]
-      try {
-        globalThis.localStorage?.setItem(OPEN_KEY, JSON.stringify(next))
-      } catch {
-        /* storage blocked */
-      }
+      writeJson(KEYS.groupOpen, next)
       return next
     })
   }

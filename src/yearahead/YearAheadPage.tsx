@@ -10,6 +10,7 @@ import type { ArtId } from '../calendar/gooddays/types'
 import { YA_WORDS } from './words'
 import { pick, tr, useLang, type Lang, type Tr } from '../i18n/lang'
 import { dateAtOffset } from '../core/time'
+import { KEYS, readJson, writeJson } from '../core/store'
 
 const TONE: Record<Tone, Tr> = {
   good: { en: 'Good', th: 'ดี' },
@@ -19,22 +20,17 @@ const TONE: Record<Tone, Tr> = {
 }
 const toneWord = (t: Tone) => tr(TONE[t])
 
-const KEY = 'bazi.yearahead.v1'
 /** Arts switched off with the filter, kept between visits. */
 function loadHidden(): ArtId[] {
   try {
-    const v = JSON.parse(globalThis.localStorage?.getItem(KEY) ?? '{}') as { hidden?: unknown }
+    const v = readJson<{ hidden?: unknown }>(KEYS.yearAhead, {})
     return Array.isArray(v.hidden) ? v.hidden.filter((a): a is ArtId => typeof a === 'string') : []
   } catch {
     return []
   }
 }
 function saveHidden(hidden: ArtId[]) {
-  try {
-    globalThis.localStorage?.setItem(KEY, JSON.stringify({ hidden }))
-  } catch {
-    /* storage full or blocked */
-  }
+  writeJson(KEYS.yearAhead, { hidden }) // storage full or blocked: skipped
 }
 /** Short month names for the strip. */
 const STRIP: Record<Lang, string[]> = {

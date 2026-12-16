@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { KEYS, useMonthState } from '../../core/store'
 import NumberInput from '../../shared/NumberInput'
 import { activePerson, usePeople } from '../../people/people'
 import { ageOn, cycleAt, cycleLabel, dateNumbers, label, personalMonth, personalYear, single, universalMonth, universalYear, type DateNumbers, type YMD } from './numerology'
@@ -9,7 +10,6 @@ import '../../calendar/calendar.css'
 import './numerology.css'
 
 const WEEK = { en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], th: ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'] }
-const KEY = 'bazi.numerologyCalendar'
 
 interface Me {
   name: string
@@ -29,24 +29,15 @@ function useMe(): Me | null {
 }
 
 export default function NumerologyCalendar() {
-  const [ym, setYm] = useState<{ year: number; month: number }>(() => {
-    const now = new Date()
-    try {
-      return { year: now.getFullYear(), month: now.getMonth() + 1, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }
-    } catch {
-      return { year: now.getFullYear(), month: now.getMonth() + 1 }
-    }
-  })
+  const [ym, setYm] = useMonthState(KEYS.numerologyCalendar)
   const [selected, setSelected] = useState<number>()
   const me = useMe()
   const [lang] = useLang()
   const w = pick(NUMEROLOGY_WORDS, lang)
   const MONTHS = w.months
   const set = (p: Partial<typeof ym>) => {
-    const n = { ...ym, ...p }
-    setYm(n)
+    setYm(p)
     setSelected(undefined)
-    localStorage.setItem(KEY, JSON.stringify(n))
   }
   const ok = ym.year >= 1 && ym.year <= 9999
   const days = useMemo(() => (ok ? numerologyMonth(ym.year, ym.month, me ?? undefined) : []), [ym, ok, me])

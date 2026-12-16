@@ -2,9 +2,10 @@
 // person sees what went wrong instead of a blank page.
 import { Component, type ReactNode } from 'react'
 import { tr } from '../i18n/lang'
+import { KEYS, remove } from '../core/store'
 
 /** Saved choices for how a page looks. Clearing them never touches saved people. */
-const VIEW_KEYS = ['bazi.group.v1', 'bazi.system.v1', 'bazi.groupOpen.v1', 'bazi.readingMode.v1']
+const VIEW_KEYS = [KEYS.group, KEYS.system, KEYS.groupOpen, KEYS.readingMode]
 
 interface Props {
   page: string
@@ -39,13 +40,7 @@ export default class PageGuard extends Component<Props, State> {
   }
 
   private resetView = () => {
-    for (const k of VIEW_KEYS) {
-      try {
-        globalThis.localStorage?.removeItem(k)
-      } catch {
-        /* storage blocked */
-      }
-    }
+    for (const k of VIEW_KEYS) remove(k)
     this.setState({ error: null, copied: false })
   }
 

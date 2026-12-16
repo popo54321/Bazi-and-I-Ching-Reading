@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { KEYS, useMonthState } from '../../core/store'
 import NumberInput from '../../shared/NumberInput'
 import { lifeStage, naYinOf } from '../../chart/engine/chart'
 import { activePerson, usePeople } from '../../people/people'
@@ -19,7 +20,6 @@ const MONTHS_TH = ['มกราคม', 'กุมภาพันธ์', 'ม�
 const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const WEEK_TH = ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส']
 const WEEK_KO = ['일', '월', '화', '수', '목', '금', '토']
-const KEY = 'bazi.sajuCalendar'
 const MIN = 1900
 const MAX = 2100
 
@@ -49,14 +49,7 @@ const clashes = (a: Branch, b: Branch) => SIX_CLASH.has(pairKey(a, b))
 const lunarText = (d: KoreanDay) => `${d.lunar.leap ? '윤' : ''}${d.lunar.month}.${d.lunar.day}`
 
 export default function SajuCalendar() {
-  const [ym, setYm] = useState<{ year: number; month: number }>(() => {
-    const now = new Date()
-    try {
-      return { year: now.getFullYear(), month: now.getMonth() + 1, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }
-    } catch {
-      return { year: now.getFullYear(), month: now.getMonth() + 1 }
-    }
-  })
+  const [ym, setYm] = useMonthState(KEYS.sajuCalendar)
   const [selected, setSelected] = useState<number>()
   const [today] = useState(() => {
     const n = new Date()
@@ -68,10 +61,8 @@ export default function SajuCalendar() {
   const months = lang === 'th' ? MONTHS_TH : MONTHS
   const whose = me && (me.name === 'you' ? t('your', 'ของคุณ') : lang === 'th' ? `ของ${me.name}` : `${me.name}'s`)
   const set = (p: Partial<typeof ym>) => {
-    const n = { ...ym, ...p }
-    setYm(n)
+    setYm(p)
     setSelected(undefined)
-    localStorage.setItem(KEY, JSON.stringify(n))
   }
   const ok = Number.isInteger(ym.year) && ym.year >= MIN && ym.year <= MAX
   const days = useMemo(() => (ok ? koreanMonth(ym.year, ym.month) : []), [ym, ok])

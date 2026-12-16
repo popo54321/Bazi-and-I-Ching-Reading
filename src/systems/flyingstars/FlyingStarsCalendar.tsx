@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { KEYS, useMonthState } from '../../core/store'
 import NumberInput from '../../shared/NumberInput'
 import { activityWord } from '../../calendar/almanac'
 import { activePerson, usePeople } from '../../people/people'
@@ -16,7 +17,6 @@ import '../../calendar/calendar.css'
 import './flyingstars.css'
 
 const WEEK: Record<Lang, string[]> = { en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], th: ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'] }
-const KEY = 'bazi.flyingstarsCalendar'
 const ACTS: Activity[] = ['move', 'renovate', 'start']
 
 function useMe() {
@@ -48,22 +48,13 @@ export default function FlyingStarsCalendar() {
   const th = lang === 'th'
   const P = w.palace
   const where = (p: Palace) => (p === 'C' ? (th ? 'กลางบ้าน' : 'the centre') : th ? `ทิศ${P[p]}` : `the ${P[p]}`)
-  const [ym, setYm] = useState<{ year: number; month: number }>(() => {
-    const now = new Date()
-    try {
-      return { year: now.getFullYear(), month: now.getMonth() + 1, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }
-    } catch {
-      return { year: now.getFullYear(), month: now.getMonth() + 1 }
-    }
-  })
+  const [ym, setYm] = useMonthState(KEYS.flyingstarsCalendar)
   const [selected, setSelected] = useState<number>()
   const [today] = useState(() => new Date())
   const me = useMe()
   const set = (p: Partial<typeof ym>) => {
-    const n = { ...ym, ...p }
-    setYm(n)
+    setYm(p)
     setSelected(undefined)
-    localStorage.setItem(KEY, JSON.stringify(n))
   }
   const ok = ym.year >= 1901 && ym.year <= 2099
   const days = useMemo(() => (ok ? fsMonth(ym.year, ym.month, lang) : []), [ym, ok, lang])

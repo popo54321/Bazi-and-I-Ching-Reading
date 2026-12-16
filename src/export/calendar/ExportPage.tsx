@@ -18,6 +18,7 @@ import { birthPlace, type ExportPerson, type PlaceChoice } from './context'
 import { DEFAULT_INCLUDE, EXPORT_ARTS, checkRequest, estimateChars, exportTasks, type ExportRequest, type Include } from './document'
 import { MAX_DAYS, PRESETS, parseIso, presetRange, spanDays, type PresetId } from './range'
 import { isoOf, type YMD } from '../../core/time'
+import { KEYS, readJson, writeJson } from '../../core/store'
 import '../../systems/themes.css'
 import './export.css'
 
@@ -56,7 +57,6 @@ const ART_LABEL: Record<SystemId, [string, string]> = {
 }
 
 const ALL_ARTS = EXPORT_ARTS.map((a) => a.id)
-const STORE = 'bazi.calendarExport.v1'
 /** Above this an export may be too long to paste into one chat. */
 const BIG = 300_000
 
@@ -79,7 +79,7 @@ function loadOptions(): Options {
   const week = presetRange('week', t)
   const base: Options = { arts: ALL_ARTS, preset: 'week', from: isoOf(week.from), to: isoOf(week.to), place: 'birth', include: DEFAULT_INCLUDE }
   try {
-    const v = JSON.parse(globalThis.localStorage?.getItem(STORE) ?? 'null') as Partial<Options> | null
+    const v = readJson<Partial<Options> | null>(KEYS.calendarExport, null)
     if (!v) return base
     return {
       arts: Array.isArray(v.arts) ? ALL_ARTS.filter((a) => v.arts!.includes(a)) : base.arts,
@@ -95,11 +95,7 @@ function loadOptions(): Options {
 }
 
 function saveOptions(o: Options): void {
-  try {
-    globalThis.localStorage?.setItem(STORE, JSON.stringify(o))
-  } catch {
-    /* storage full or blocked */
-  }
+  writeJson(KEYS.calendarExport, o) // storage full or blocked: skipped
 }
 
 /** A saved person as the export needs them, or an error when the birth details do not work. */

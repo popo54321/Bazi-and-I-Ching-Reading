@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { KEYS, useMonthState } from '../../core/store'
 import NumberInput from '../../shared/NumberInput'
 import { activePerson, usePeople } from '../../people/people'
 import { chartFor } from '../../people/personChart'
@@ -25,7 +26,6 @@ const names = (lang: Lang) => ({
   /** A calendar date, with the year in พ.ศ. in Thai. */
   date: (d: { year: number; month: number; day: number }) => (lang === 'th' ? `${d.day} ${MONTHS_TH[d.month - 1]} ${d.year + 543}` : `${d.day} ${MONTHS_EN[d.month - 1]} ${d.year}`),
 })
-const KEY = 'bazi.thaiCalendar'
 const DITHI_EN: Record<string, string> = { amrit: 'nectar luck', sitthi: 'success luck', mahasitthi: 'great success luck', chai: 'victory luck', racha: 'royal luck' }
 const HOLY_TH: Record<string, string> = {
   makhaBucha: 'วันมาฆบูชา',
@@ -64,14 +64,7 @@ function shortLunar(d: ThaiDay) {
 }
 
 export default function ThaiCalendar() {
-  const [ym, setYm] = useState<{ year: number; month: number }>(() => {
-    const now = new Date()
-    try {
-      return { year: now.getFullYear(), month: now.getMonth() + 1, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }
-    } catch {
-      return { year: now.getFullYear(), month: now.getMonth() + 1 }
-    }
-  })
+  const [ym, setYm] = useMonthState(KEYS.thaiCalendar)
   const [selected, setSelected] = useState<string>()
   const me = useMe()
   const [lang] = useLang()
@@ -79,9 +72,7 @@ export default function ThaiCalendar() {
   const w = pick(THAI_WORDS, lang)
   const { MONTHS, WEEK, day, date } = names(lang)
   const set = (p: Partial<typeof ym>) => {
-    const n = { ...ym, ...p }
-    setYm(n)
-    localStorage.setItem(KEY, JSON.stringify(n))
+    setYm(p)
   }
   const ok = ym.year >= 1890 && ym.year <= 2235
   const days = useMemo(() => (ok ? thaiMonth(ym.year, ym.month) : []), [ym, ok])

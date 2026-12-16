@@ -21,8 +21,8 @@ import { dayLuck } from '../lucky/forPerson'
 import { LuckList } from '../lucky/LuckView'
 import { tr, useLang, type Lang, type Tr } from '../i18n/lang'
 import { thaiList } from '../i18n/thai'
+import { KEYS, readJson, writeJson } from '../core/store'
 
-const KEY = 'bazi.today.v1'
 const WEEK: Tr[] = [
   { en: 'Sunday', th: 'วันอาทิตย์' },
   { en: 'Monday', th: 'วันจันทร์' },
@@ -47,7 +47,7 @@ interface Saved {
 function load(): Saved {
   const d: Saved = { purpose: 'any', place: 'bangkok', waking: true, hidden: [] }
   try {
-    const v = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Saved>
+    const v = readJson<Partial<Saved>>(KEYS.today, {})
     return {
       purpose: PURPOSES.some((p) => p.id === v.purpose) ? v.purpose! : d.purpose,
       place: v.place === 'birth' ? 'birth' : 'bangkok',
@@ -87,11 +87,7 @@ export default function TodayPage() {
   const set = (patch: Partial<Saved>) => {
     const next = { ...saved, ...patch }
     setSaved(next)
-    try {
-      localStorage.setItem(KEY, JSON.stringify(next))
-    } catch {
-      // storage blocked: the choice still holds for this visit
-    }
+    writeJson(KEYS.today, next) // storage blocked: the choice still holds for this visit
   }
   const place = saved.place === 'birth' && who?.birthPlace ? who.birthPlace : BANGKOK
   const purpose = PURPOSES.find((p) => p.id === saved.purpose) ?? PURPOSES[0]

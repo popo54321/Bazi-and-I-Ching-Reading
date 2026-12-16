@@ -6,11 +6,10 @@ import { usePageArt } from '../systems/pageTheme'
 import { ARTICLES, articlesFor } from './articles'
 import { tr, useLang, type Lang } from '../i18n/lang'
 import type { Article, ArticleId } from './types'
-
-const KEY = 'bazi.learn.v1'
+import { KEYS, read, write } from '../core/store'
 
 function savedChoice(): ArticleId {
-  const v = globalThis.localStorage?.getItem(KEY)
+  const v = read(KEYS.learn)
   return ARTICLES.find((a) => a.id === v)?.id ?? ARTICLES[0].id
 }
 
@@ -104,7 +103,7 @@ export default function LearnPage() {
   const a = list.find((x) => x.id === id) ?? list[0]
   usePageArt(a.id === 'iching' ? null : a.id)
   useEffect(() => {
-    globalThis.localStorage?.setItem(KEY, a.id)
+    write(KEYS.learn, a.id)
   }, [a.id])
   const choose = (next: ArticleId) => {
     setId(next)

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { KEYS, useMonthState } from '../../core/store'
 import NumberInput from '../../shared/NumberInput'
 import { activePerson, usePeople } from '../../people/people'
 import { chartFor } from '../../people/personChart'
@@ -11,7 +12,6 @@ import { WESTERN_WORDS, type Key, type WesternWords } from './words'
 import '../../calendar/calendar.css'
 import './western.css'
 
-const KEY = 'bazi.westernCalendar'
 /** Bangkok as this calendar has always placed it, a little finer than core's BANGKOK, so its planetary hours stay where they were. */
 const WESTERN_BANGKOK = { latitude: 13.7563, longitude: 100.5018 }
 const hm = (d: Date) => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
@@ -42,22 +42,13 @@ function eventText(e: WEvent, w: WesternWords): string {
 }
 
 export default function WesternCalendar() {
-  const [ym, setYm] = useState<{ year: number; month: number }>(() => {
-    const now = new Date()
-    try {
-      return { year: now.getFullYear(), month: now.getMonth() + 1, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }
-    } catch {
-      return { year: now.getFullYear(), month: now.getMonth() + 1 }
-    }
-  })
+  const [ym, setYm] = useMonthState(KEYS.westernCalendar)
   const [selected, setSelected] = useState<string>()
   const me = useMe()
   const [lang] = useLang()
   const w = pick(WESTERN_WORDS, lang)
   const set = (p: Partial<typeof ym>) => {
-    const n = { ...ym, ...p }
-    setYm(n)
-    localStorage.setItem(KEY, JSON.stringify(n))
+    setYm(p)
   }
   const ok = ym.year >= 1700 && ym.year <= 2200
   const days = useMemo(() => (ok ? westernMonth(ym.year, ym.month) : []), [ym, ok])

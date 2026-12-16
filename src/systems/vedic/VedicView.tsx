@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { KEYS, read, write } from '../../core/store'
 import type { ChartResult } from '../../chart/engine/chart'
 import ReadingView from '../../reading/ReadingView'
 import CopyText from '../CopyText'
@@ -31,7 +32,6 @@ import '../western/western.css'
 import './vedic.css'
 
 type Style = 'north' | 'south'
-const STYLE_KEY = 'bazi.vedicStyle'
 
 /** Short planet marks for the Thai chart, as Thai almanacs write the weekdays. */
 const GRAHA_ABBR_TH: Record<(typeof GRAHAS)[number], string> = { Sun: 'อา', Moon: 'จ', Mars: 'อ', Mercury: 'พ', Jupiter: 'พฤ', Venus: 'ศ', Saturn: 'ส', Rahu: 'รา', Ketu: 'เก' }
@@ -64,10 +64,10 @@ export default function VedicView({ chart: base, name }: { chart: ChartResult; n
   const ex = useMemo(() => extrasIn(exEn, chart, lang), [exEn, chart, lang])
   const reading = useMemo(() => vedicReading(chart, { gender: base.input.gender, today, extras: ex }, lang), [chart, base.input.gender, today, ex, lang])
   const shown = useMemo(() => plainLed(reading), [reading])
-  const [style, setStyleState] = useState<Style>(() => (globalThis.localStorage?.getItem(STYLE_KEY) as Style) || 'north')
+  const [style, setStyleState] = useState<Style>(() => (read(KEYS.vedicStyle) as Style) || 'north')
   const setStyle = (s: Style) => {
     setStyleState(s)
-    globalThis.localStorage?.setItem(STYLE_KEY, s)
+    write(KEYS.vedicStyle, s)
   }
   const [openMaha, setOpenMaha] = useState<number | null>(null)
   const tz = chart.place?.timeZone ?? base.input.timeZone

@@ -2,7 +2,7 @@
 // Chrome, Edge and Samsung Internet offer an install prompt (the
 // beforeinstallprompt event); Safari on iPhone and iPad does not, so there the
 // app shows the Share, then Add to Home Screen steps instead.
-import { useSyncExternalStore } from 'react'
+import { createStore, useStore } from '../core/store'
 
 interface InstallPromptEvent extends Event {
   prompt: () => Promise<void>
@@ -11,20 +11,18 @@ interface InstallPromptEvent extends Event {
 
 let deferred: InstallPromptEvent | null = null
 let installed = false
-const listeners = new Set<() => void>()
-const notify = () => listeners.forEach((f) => f())
 
 /** Called once at start-up: keeps the browser's install prompt for the button, and registers the offline worker. */
 export function setUpInstall(win: Window = window): void {
   win.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault()
     deferred = e as InstallPromptEvent
-    notify()
+    store.notify()
   })
   win.addEventListener('appinstalled', () => {
     installed = true
     deferred = null
-    notify()
+    store.notify()
   })
   if (import.meta.env.PROD && 'serviceWorker' in navigator) {
     win.addEventListener('load', () => {
@@ -57,15 +55,10 @@ function current(): InstallState {
   })
 }
 
+const store = createStore(current)
+
 export function useInstallState(): InstallState {
-  return useSyncExternalStore(
-    (f) => {
-      listeners.add(f)
-      return () => listeners.delete(f)
-    },
-    current,
-    () => 'manual' as InstallState,
-  )
+  return useStore(store, () => 'manual')
 }
 
 /** Shows the browser's own install prompt. */
@@ -75,6 +68,6 @@ export async function promptInstall(): Promise<boolean> {
   deferred = null
   await e.prompt()
   const { outcome } = await e.userChoice
-  notify()
+  store.notify()
   return outcome === 'accepted'
 }
