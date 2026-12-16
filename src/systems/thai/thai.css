@@ -17,3 +17,10 @@
 .personal.feel-good b { color: var(--wood); }
 .personal.feel-bad b { color: var(--fire); }
 .art-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 auto 0.8rem; max-width: 1000px; }
+.thai-chapter { margin-top: 1rem; }
+.chapter-bar { display: flex; height: 1.6rem; border-radius: 6px; overflow: hidden; border: 1px solid var(--border); }
+.chapter-seg { flex-basis: 0; min-width: 0; display: flex; align-items: center; justify-content: center; color: #fbf3e4; font-size: 0.8rem; opacity: 0.55; text-shadow: 0 0 2px #000; }
+.chapter-seg.now { opacity: 1; box-shadow: inset 0 0 0 3px var(--ink, #222); font-weight: 700; }
+.chapter-ages { display: flex; }
+.chapter-ages span { flex-basis: 0; min-width: 0; white-space: nowrap; overflow: visible; }
+.chapter-ages span.now { font-weight: 700; color: var(--ink, inherit); }

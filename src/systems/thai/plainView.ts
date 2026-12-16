@@ -31,6 +31,16 @@ export interface ThaiViewWords {
   taksaTitle: Labelled
   taksaIntro: string
   avoid: string
+  /** The ดาวเสวยอายุ card: the life chapter now and the next one. */
+  chapter: {
+    title: Labelled
+    intro: string
+    now: (o: { theme: string; from: string; to: string; ageFrom: number; ageTo: number }) => string
+    next: (o: { theme: string; from: string; age: number }) => string
+    last: string
+    term: (th: string, en: string) => string
+    bar: string
+  }
 }
 
 const EN: ThaiViewWords = {
@@ -85,6 +95,15 @@ const EN: ThaiViewWords = {
   taksaIntro:
     'Thai tradition puts eight parts of life around a wheel, counted from the planet of the day you were born. Each part gets a planet and that planet’s colour. Wear the colour of a part you want more of, and keep away from the colour marked “avoid”.',
   avoid: 'avoid this colour',
+  chapter: {
+    title: ['Your life chapter now', 'ดาวเสวยอายุ, มหาทักษา'],
+    intro: 'Thai astrology splits 108 years of life into eight chapters. Each one belongs to a planet, and the first is the planet of the day you were born.',
+    now: (o) => `Now: ${o.theme}, from ${o.from} to ${o.to} (age ${o.ageFrom} to ${o.ageTo}).`,
+    next: (o) => `Next, from ${o.from}, when you turn ${o.age}: ${o.theme}.`,
+    last: 'This is the last of the eight chapters.',
+    term: (th, en) => `ดาวเสวย: ${th} (${en})`,
+    bar: 'The eight chapters, with your age when each one starts',
+  },
 }
 
 const TH: ThaiViewWords = {
@@ -139,6 +158,15 @@ const TH: ThaiViewWords = {
   taksaIntro:
     'ตำราไทยแบ่งชีวิตเป็นแปดเรื่องวนรอบวง เริ่มนับจากดาวประจำวันเกิดของคุณ แต่ละเรื่องได้ดาวหนึ่งดวงและสีของดาวนั้น อยากให้เรื่องไหนดีขึ้นก็ใช้สีของเรื่องนั้น และเลี่ยงสีในช่องที่เขียนว่าเลี่ยง',
   avoid: 'เลี่ยงสีนี้',
+  chapter: {
+    title: ['ช่วงชีวิตของคุณตอนนี้', 'ดาวเสวยอายุ มหาทักษา'],
+    intro: 'ตำราไทยแบ่งอายุ 108 ปีเป็นแปดช่วง แต่ละช่วงมีดาวเป็นเจ้าของ ช่วงแรกเป็นของดาวประจำวันเกิด',
+    now: (o) => `ตอนนี้ชีวิตเด่นเรื่อง${o.theme} ตั้งแต่ ${o.from} ถึง ${o.to} (อายุ ${o.ageFrom} ถึง ${o.ageTo} ปี)`,
+    next: (o) => `ช่วงต่อไปเริ่ม ${o.from} ตอนอายุ ${o.age} ปี เด่นเรื่อง${o.theme}`,
+    last: 'ช่วงนี้เป็นช่วงสุดท้ายในแปดช่วง',
+    term: (th) => `ดาวเสวย: ${th}`,
+    bar: 'แปดช่วงของชีวิต ตัวเลขคืออายุตอนเริ่มแต่ละช่วง',
+  },
 }
 
 export const THAI_VIEW: Record<Lang, ThaiViewWords> = { en: EN, th: TH }
