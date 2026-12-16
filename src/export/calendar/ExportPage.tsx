@@ -6,7 +6,7 @@ import { chartFor } from '../../people/personChart'
 import { useZiHourRule } from '../../shared/settings'
 import { PurposeOptions } from '../../calendar/PurposeOptions'
 import { FAMILIES, familyArts } from '../../systems/groups'
-import { tr } from '../../i18n/lang'
+import { tr, useLang } from '../../i18n/lang'
 import type { SystemId } from '../../systems/systems'
 import { groupThemeStyle, themeStyle } from '../../systems/themes'
 import { usePageArt } from '../../systems/pageTheme'
@@ -20,6 +20,27 @@ import '../../systems/themes.css'
 import './export.css'
 
 /** Short labels for the art ticks, in the export's order. */
+const ART_TH: Record<SystemId, string> = {
+  bazi: 'ดวงจีน',
+  ziwei: 'จื่อเวย',
+  flyingstars: 'ฮวงจุ้ย',
+  ninestar: 'ดาวเก้าดวง',
+  saju: 'ซาจู',
+  thai: 'ดวงไทย',
+  vedic: 'ดวงฮินดู',
+  western: 'โหราศาสตร์ตะวันตก',
+  numerology: 'เลขศาสตร์',
+}
+const PRESET_TH: Record<PresetId, string> = {
+  today: 'วันนี้',
+  week: 'สัปดาห์นี้',
+  month: 'เดือนนี้',
+  next30: '30 วันข้างหน้า',
+  next3m: '3 เดือนข้างหน้า',
+  year: 'ปีนี้',
+  next12m: '12 เดือนข้างหน้า',
+}
+
 const ART_LABEL: Record<SystemId, [string, string]> = {
   bazi: ['Bazi', '八字'],
   ziwei: ['Zi Wei', '紫微斗數'],
@@ -83,7 +104,7 @@ function saveOptions(o: Options): void {
 function exportPerson(p: Person | undefined, label: string, zi: Parameters<typeof chartFor>[1], names: NameEntry): { person?: ExportPerson; error?: string } {
   if (!p) return {}
   const { chart, error } = chartFor(p.form, zi)
-  if (!chart) return { error: `${label}: ${error ?? 'the birth details are incomplete.'}` }
+  if (!chart) return { error: `${label}: ${error ?? tr({ en: 'the birth details are incomplete.', th: 'ข้อมูลเกิดยังไม่ครบ' })}` }
   return { person: { id: p.id, name: label, chart, names } }
 }
 
@@ -107,6 +128,8 @@ const fileSafe = (s: string) => s.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-
 
 export default function ExportPage() {
   const s = usePeople()
+  const [lang] = useLang()
+  const t = (en: string, th: string) => tr({ en, th }, lang)
   const [zi] = useZiHourRule()
   const [opts, setOpts] = useState<Options>(loadOptions)
   usePageArt(opts.arts.length === 1 ? opts.arts[0] : null)
@@ -143,7 +166,10 @@ export default function ExportPage() {
     return from && to ? { from, to } : null
   }, [opts.preset, opts.from, opts.to])
   const days = range ? spanDays(range.from, range.to) : 0
-  const problem = !range ? 'Enter both dates.' : checkRequest({ ...range, arts: opts.arts }) ?? main.error ?? second.error ?? null
+  const rangeProblem = range ? checkRequest({ ...range, arts: opts.arts }) : null
+  // The page shows the reason in its own language; checkRequest's English stays the export's rule.
+  const rangeProblemTh = !rangeProblem ? null : days < 1 ? 'วันสิ้นสุดอยู่ก่อนวันเริ่มต้น' : days > MAX_DAYS ? `ช่วงนี้ยาว ${days} วัน ทำได้มากที่สุด ${MAX_DAYS} วัน` : 'ติ๊กอย่างน้อยหนึ่งศาสตร์'
+  const problem = !range ? t('Enter both dates.', 'ใส่วันที่ให้ครบทั้งสองช่อง') : (rangeProblem && t(rangeProblem, rangeProblemTh!)) ?? main.error ?? second.error ?? null
   const estimate = range && days > 0 ? estimateChars({ ...range, arts: opts.arts, include: opts.include, second: second.person }) : 0
   const noBirthPlace = main.person && opts.place === 'birth' && !birthPlace(main.person.chart)
   const key = JSON.stringify([mainP.id, mainP.updated, secondP?.id, secondP?.updated, zi, opts.arts, range && isoOf(range.from), range && isoOf(range.to), opts.place, opts.include, mainNames, secondNames])
@@ -192,7 +218,7 @@ export default function ExportPage() {
       await copyText(text)
       setCopied(true)
     } catch {
-      setError('Copying failed. Select the preview text and copy it by hand, or download the file.')
+      setError(t('Copying failed. Select the preview text and copy it by hand, or download the file.', 'คัดลอกไม่สำเร็จ เลือกข้อความในตัวอย่างแล้วคัดลอกเอง หรือดาวน์โหลดเป็นไฟล์'))
     }
   }
   const download = () => {
@@ -211,64 +237,66 @@ export default function ExportPage() {
   return (
     <div className="export-page">
       <div className="card">
-        <h2>Export for Claude</h2>
+        <h2>{t('Export for Claude', 'ส่งออกให้ Claude')}</h2>
         <p className="small muted">
-          One Markdown document with a person's birth details, the charts of the arts you tick and a day-by-day calendar for the time frame. Paste it into Claude, or attach the downloaded file,
-          and ask your question. Everything is worked out in this browser; nothing is sent anywhere.
+          {t(
+            "One Markdown document with a person's birth details, the charts of the arts you tick and a day-by-day calendar for the time frame. Paste it into Claude, or attach the downloaded file, and ask your question. Everything is worked out in this browser; nothing is sent anywhere.",
+            'ได้เอกสาร Markdown หนึ่งไฟล์ มีข้อมูลเกิด ผังดวงของศาสตร์ที่ติ๊กไว้ และปฏิทินรายวันตามช่วงเวลาที่เลือก วางลงใน Claude หรือแนบไฟล์ที่ดาวน์โหลด แล้วถามคำถามได้เลย ทุกอย่างคำนวณในเบราว์เซอร์นี้ ไม่ได้ส่งไปที่ไหน ตัวเอกสารเป็นภาษาอังกฤษ เพราะเขียนให้ AI อ่าน',
+          )}
         </p>
 
         <fieldset className="export-fs">
-          <legend>Person</legend>
+          <legend>{t('Person', 'บุคคล')}</legend>
           <p className="small">
-            Whose calendar: <b>{mainLabel}</b> · {mainP.form.date}
-            {mainP.form.timeUnknown ? '' : ` ${mainP.form.time}`} <span className="muted">(change the person at the top of the page)</span>
+            {t('Whose calendar: ', 'ปฏิทินของ ')}<b>{personLabel(mainP, index(mainP.id), lang)}</b> · {mainP.form.date}
+            {mainP.form.timeUnknown ? '' : ` ${mainP.form.time}`} <span className="muted">{t('(change the person at the top of the page)', '(เปลี่ยนคนได้ที่ด้านบนของหน้า)')}</span>
           </p>
           <label className="small">
-            Second person, for compatibility (optional){' '}
+            {t('Second person, for compatibility (optional)', 'คนที่สอง สำหรับดูดวงสมพงษ์ (ไม่ใส่ก็ได้)')}{' '}
             <select value={secondP?.id ?? ''} onChange={(e) => setSecondId(e.target.value)}>
-              <option value="">None</option>
+              <option value="">{t('None', 'ไม่มี')}</option>
               {s.people.map((p, i) =>
                 p.id === mainP.id ? null : (
                   <option key={p.id} value={p.id}>
-                    {personLabel(p, i)} · {p.form.date}
+                    {personLabel(p, i, lang)} · {p.form.date}
                   </option>
                 ),
               )}
             </select>
           </label>
-          {secondP && <p className="small muted">The second person's birth details, profiles and periods are added. Day-by-day lines are for the first person only.</p>}
+          {secondP && <p className="small muted">{t("The second person's birth details, profiles and periods are added. Day-by-day lines are for the first person only.", 'เพิ่มข้อมูลเกิด ข้อมูลดวง และช่วงดวงของคนที่สองด้วย ส่วนบรรทัดรายวันเป็นของคนแรกเท่านั้น')}</p>}
         </fieldset>
 
         <fieldset className="export-fs">
-          <legend>Arts</legend>
+          <legend>{t('Arts', 'ศาสตร์')}</legend>
           <div className="export-shortcuts">
             {FAMILIES.map((f) => (
-              <button key={f.id} type="button" className="person-chip" style={groupThemeStyle(f.groups[0])} onClick={() => pickOnly(familyArts(f))} title={`Tick only the ${tr(f.name, 'en')} arts`}>
+              <button key={f.id} type="button" className="person-chip" style={groupThemeStyle(f.groups[0])} onClick={() => pickOnly(familyArts(f))} title={t(`Tick only the ${tr(f.name, 'en')} arts`, `ติ๊กเฉพาะศาสตร์กลุ่ม${tr(f.name, 'th')}`)}>
                 {tr(f.name)} <span className="small">{f.native}</span>
               </button>
             ))}
             <button type="button" className="person-chip" onClick={() => pickOnly(ALL_ARTS)}>
-              All
+              {t('All', 'ทั้งหมด')}
             </button>
             <button type="button" className="person-chip" onClick={() => pickOnly([])}>
-              None
+              {t('None', 'ไม่เลือก')}
             </button>
           </div>
           <div className="export-arts">
             {ALL_ARTS.map((id) => (
               <label key={id} className={`export-art${opts.arts.includes(id) ? ' on' : ''}`} style={themeStyle(id)}>
-                <input type="checkbox" checked={opts.arts.includes(id)} onChange={(e) => toggleArt(id, e.target.checked)} /> {ART_LABEL[id][0]} <span className="small">{ART_LABEL[id][1]}</span>
+                <input type="checkbox" checked={opts.arts.includes(id)} onChange={(e) => toggleArt(id, e.target.checked)} /> {lang === 'th' ? ART_TH[id] : ART_LABEL[id][0]} <span className="small">{ART_LABEL[id][1]}</span>
               </label>
             ))}
           </div>
         </fieldset>
 
         <fieldset className="export-fs">
-          <legend>Time frame</legend>
+          <legend>{t('Time frame', 'ช่วงเวลา')}</legend>
           <div className="export-shortcuts">
             {PRESETS.map((p) => (
               <button key={p.id} type="button" className={`person-chip${opts.preset === p.id ? ' active' : ''}`} onClick={() => update({ preset: p.id })}>
-                {p.label}
+                {lang === 'th' ? PRESET_TH[p.id] : p.label}
               </button>
             ))}
             <button
@@ -276,57 +304,57 @@ export default function ExportPage() {
               className={`person-chip${opts.preset === 'custom' ? ' active' : ''}`}
               onClick={() => update({ preset: 'custom', ...(range ? { from: isoOf(range.from), to: isoOf(range.to) } : {}) })}
             >
-              Custom
+              {t('Custom', 'กำหนดเอง')}
             </button>
           </div>
           {opts.preset === 'custom' ? (
             <div className="export-dates">
               <label className="small">
-                From <input type="date" value={opts.from} onChange={(e) => update({ from: e.target.value })} />
+                {t('From', 'ตั้งแต่')} <input type="date" value={opts.from} onChange={(e) => update({ from: e.target.value })} />
               </label>
               <label className="small">
-                To <input type="date" value={opts.to} onChange={(e) => update({ to: e.target.value })} />
+                {t('To', 'ถึง')} <input type="date" value={opts.to} onChange={(e) => update({ to: e.target.value })} />
               </label>
             </div>
           ) : (
             range && (
               <p className="small">
-                {isoOf(range.from)} to {isoOf(range.to)}
+                {isoOf(range.from)} {t('to', 'ถึง')} {isoOf(range.to)}
               </p>
             )
           )}
           <p className="small muted">
-            {days > 0 ? `${days} day${days === 1 ? '' : 's'}. ` : ''}Up to {MAX_DAYS} days at a time.
+            {t(`${days > 0 ? `${days} day${days === 1 ? '' : 's'}. ` : ''}Up to ${MAX_DAYS} days at a time.`, `${days > 0 ? `${days} วัน ` : ''}ทำได้ครั้งละไม่เกิน ${MAX_DAYS} วัน`)}
           </p>
           <div className="small">
-            Times on the calendar for{' '}
+            {t('Times on the calendar for', 'เวลาในปฏิทินคิดตาม')}{' '}
             <label>
-              <input type="radio" name="export-place" checked={opts.place === 'birth'} onChange={() => update({ place: 'birth' })} /> the birth place
+              <input type="radio" name="export-place" checked={opts.place === 'birth'} onChange={() => update({ place: 'birth' })} /> {t('the birth place', 'สถานที่เกิด')}
             </label>{' '}
             <label>
-              <input type="radio" name="export-place" checked={opts.place === 'bangkok'} onChange={() => update({ place: 'bangkok' })} /> Bangkok
+              <input type="radio" name="export-place" checked={opts.place === 'bangkok'} onChange={() => update({ place: 'bangkok' })} /> {t('Bangkok', 'กรุงเทพฯ')}
             </label>
-            {noBirthPlace && <span className="muted"> (this birth place has no coordinates, so Bangkok is used)</span>}
+            {noBirthPlace && <span className="muted"> {t('(this birth place has no coordinates, so Bangkok is used)', '(สถานที่เกิดนี้ไม่มีพิกัด จึงใช้กรุงเทพฯ แทน)')}</span>}
           </div>
         </fieldset>
 
         <fieldset className="export-fs">
-          <legend>Include</legend>
+          <legend>{t('Include', 'สิ่งที่ใส่')}</legend>
           <div className="export-includes small">
             <label>
-              <input type="checkbox" checked={opts.include.profile} onChange={(e) => setInclude({ profile: e.target.checked })} /> Profile chart data for each art
+              <input type="checkbox" checked={opts.include.profile} onChange={(e) => setInclude({ profile: e.target.checked })} /> {t('Profile chart data for each art', 'ข้อมูลผังดวงของแต่ละศาสตร์')}
             </label>
             <label>
-              <input type="checkbox" checked={opts.include.reading} onChange={(e) => setInclude({ reading: e.target.checked })} /> Profile reading for each art (long)
+              <input type="checkbox" checked={opts.include.reading} onChange={(e) => setInclude({ reading: e.target.checked })} /> {t('Profile reading for each art (long)', 'คำทำนายพื้นดวงของแต่ละศาสตร์ (ยาว)')}
             </label>
             <label>
-              <input type="checkbox" checked={opts.include.periods} onChange={(e) => setInclude({ periods: e.target.checked })} /> Periods in the range (luck pillars, years, months, dashas)
+              <input type="checkbox" checked={opts.include.periods} onChange={(e) => setInclude({ periods: e.target.checked })} /> {t('Periods in the range (luck pillars, years, months, dashas)', 'ช่วงดวงในระยะนี้ (วัยจร ปี เดือน และทศา)')}
             </label>
             <label>
-              <input type="checkbox" checked={opts.include.days} onChange={(e) => setInclude({ days: e.target.checked })} /> Day-by-day calendar
+              <input type="checkbox" checked={opts.include.days} onChange={(e) => setInclude({ days: e.target.checked })} /> {t('Day-by-day calendar', 'ปฏิทินรายวัน')}
             </label>
             <label>
-              <input type="checkbox" checked={opts.include.goodDays !== null} onChange={(e) => setInclude({ goodDays: e.target.checked ? 'any' : null })} /> Good days verdicts for{' '}
+              <input type="checkbox" checked={opts.include.goodDays !== null} onChange={(e) => setInclude({ goodDays: e.target.checked ? 'any' : null })} /> {t('Good days verdicts for', 'ผลวันดีสำหรับ')}{' '}
               <select value={opts.include.goodDays ?? 'any'} disabled={opts.include.goodDays === null} onChange={(e) => setInclude({ goodDays: e.target.value })}>
                 <PurposeOptions thai={false} />
               </select>
@@ -336,26 +364,34 @@ export default function ExportPage() {
 
         <div className="export-go">
           <button className="btn" disabled={!!problem || progress !== null} onClick={generate}>
-            {result && !stale ? 'Make it again' : 'Make the export'}
+            {result && !stale ? t('Make it again', 'ทำใหม่อีกครั้ง') : t('Make the export', 'สร้างเอกสาร')}
           </button>
           {progress && (
             <button className="btn secondary" onClick={stop}>
-              Stop
+              {t('Stop', 'หยุด')}
             </button>
           )}
           <span className="small muted">
-            {problem ? <span className="error-text">{problem}</span> : `About ${estimate.toLocaleString('en-GB')} characters.`}
-            {!problem && estimate > BIG && ' That may be too long to paste into one chat: attach the downloaded file, shorten the range or untick some arts.'}
+            {problem ? <span className="error-text">{problem}</span> : t(`About ${estimate.toLocaleString('en-GB')} characters.`, `ประมาณ ${estimate.toLocaleString('en-GB')} ตัวอักษร`)}
+            {!problem && estimate > BIG && t(' That may be too long to paste into one chat: attach the downloaded file, shorten the range or untick some arts.', ' อาจยาวเกินกว่าจะวางในแชตเดียว ให้แนบไฟล์ที่ดาวน์โหลด ย่นช่วงเวลา หรือเอาบางศาสตร์ออก')}
           </span>
         </div>
         {progress && (
           <div className="export-progress small">
-            <progress value={progress.done} max={progress.total} /> {progress.label} ({progress.done + 1} of {progress.total})
+            <progress value={progress.done} max={progress.total} /> {progress.label} ({t(`${progress.done + 1} of ${progress.total}`, `${progress.done + 1} จาก ${progress.total}`)})
           </div>
         )}
         {error && <div className="error small">{error}</div>}
         <p className="small muted">
-          Only need the Bazi chart, with its machine-readable data block (bazi-chart/v1)? Use <b>Copy for Claude</b> in the Bazi section of the <a href="#read">Readings tab</a>.
+          {lang === 'th' ? (
+            <>
+              ต้องการแค่ผังดวงจีนพร้อมบล็อกข้อมูลสำหรับเครื่อง (bazi-chart/v1) ใช่ไหม ใช้ปุ่ม <b>Copy for Claude</b> ในส่วนดวงจีนของ<a href="#read">แท็บอ่านดวง</a>
+            </>
+          ) : (
+            <>
+              Only need the Bazi chart, with its machine-readable data block (bazi-chart/v1)? Use <b>Copy for Claude</b> in the Bazi section of the <a href="#read">Readings tab</a>.
+            </>
+          )}
         </p>
       </div>
 
@@ -363,17 +399,20 @@ export default function ExportPage() {
         <div className="card export-result">
           <div className="export-result-bar">
             <b>
-              {text.length.toLocaleString('en-GB')} characters, {text.split('\n').length.toLocaleString('en-GB')} lines
+              {t(
+                `${text.length.toLocaleString('en-GB')} characters, ${text.split('\n').length.toLocaleString('en-GB')} lines`,
+                `${text.length.toLocaleString('en-GB')} ตัวอักษร ${text.split('\n').length.toLocaleString('en-GB')} บรรทัด`,
+              )}
             </b>
             <button className="btn" onClick={copy}>
-              {copied ? 'Copied' : 'Copy'}
+              {copied ? t('Copied', 'คัดลอกแล้ว') : t('Copy', 'คัดลอก')}
             </button>
             <button className="btn secondary" onClick={download}>
-              Download .md
+              {t('Download .md', 'ดาวน์โหลด .md')}
             </button>
-            {stale && <span className="small muted">The choices have changed since this was made. Make it again to update it.</span>}
+            {stale && <span className="small muted">{t('The choices have changed since this was made. Make it again to update it.', 'ตัวเลือกเปลี่ยนไปหลังจากสร้างเอกสารนี้ กดทำใหม่เพื่ออัปเดต')}</span>}
           </div>
-          <p className="small muted">The suggested prompt at the end is yours to edit: put your own question in before you send it.</p>
+          <p className="small muted">{t('The suggested prompt at the end is yours to edit: put your own question in before you send it.', 'คำสั่งตัวอย่างท้ายเอกสารแก้ได้ ใส่คำถามของคุณเองก่อนส่ง')}</p>
           <div className="export-preview">
             {blocks(result.parts).map((b, i) => (
               <pre key={i} className={b.art ? 'art-theme export-block' : 'export-block'} style={b.art ? themeStyle(b.art) : undefined}>

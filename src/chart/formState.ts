@@ -1,6 +1,7 @@
 import type { ArtTime } from './engine/artTime'
 import type { ChartInput, Gender, ZiHourRule } from './engine/chart'
 import { BUILT_IN_PLACES, type Place } from './engine/places'
+import { tr } from '../i18n/lang'
 
 export interface FormState {
   name: string
@@ -34,11 +35,11 @@ export const DEFAULT_FORM: FormState = {
 
 export function formToInput(f: FormState): ChartInput {
   const [year, month, day] = f.date.split('-').map(Number)
-  if (!year || !month || !day) throw new Error('Enter a birth date.')
+  if (!year || !month || !day) throw new Error(tr({ en: 'Enter a birth date.', th: 'ใส่วันเกิด' }))
   let time: ChartInput['time'] = null
   if (!f.timeUnknown) {
     const [hour, minute] = f.time.split(':').map(Number)
-    if (Number.isNaN(hour) || Number.isNaN(minute)) throw new Error('Enter a birth time, or tick "Time unknown".')
+    if (Number.isNaN(hour) || Number.isNaN(minute)) throw new Error(tr({ en: 'Enter a birth time, or tick "Time unknown".', th: 'ใส่เวลาเกิด หรือติ๊ก "ไม่ทราบเวลาเกิด"' }))
     time = { hour, minute }
   }
   let timeZone: string
@@ -50,19 +51,19 @@ export function formToInput(f: FormState): ChartInput {
     latitude = f.place.latitude
   } else {
     timeZone = f.manualZone.trim()
-    if (!timeZone) throw new Error('Enter a time zone, such as Asia/Bangkok.')
+    if (!timeZone) throw new Error(tr({ en: 'Enter a time zone, such as Asia/Bangkok.', th: 'ใส่เขตเวลา เช่น Asia/Bangkok' }))
     try {
       new Intl.DateTimeFormat('en', { timeZone })
     } catch {
-      throw new Error(`"${timeZone}" is not a time zone name. Try one like Asia/Bangkok.`)
+      throw new Error(tr({ en: `"${timeZone}" is not a time zone name. Try one like Asia/Bangkok.`, th: `"${timeZone}" ไม่ใช่ชื่อเขตเวลา ลองใส่แบบ Asia/Bangkok` }))
     }
     if (f.manualLongitude.trim()) {
       longitude = Number(f.manualLongitude)
-      if (Number.isNaN(longitude) || Math.abs(longitude) > 180) throw new Error('Longitude must be between -180 and 180.')
+      if (Number.isNaN(longitude) || Math.abs(longitude) > 180) throw new Error(tr({ en: 'Longitude must be between -180 and 180.', th: 'ลองจิจูดต้องอยู่ระหว่าง -180 ถึง 180' }))
     }
     if ((f.manualLatitude ?? '').trim()) {
       latitude = Number(f.manualLatitude)
-      if (Number.isNaN(latitude) || Math.abs(latitude) > 90) throw new Error('Latitude must be between -90 and 90.')
+      if (Number.isNaN(latitude) || Math.abs(latitude) > 90) throw new Error(tr({ en: 'Latitude must be between -90 and 90.', th: 'ละติจูดต้องอยู่ระหว่าง -90 ถึง 90' }))
     }
   }
   return {
