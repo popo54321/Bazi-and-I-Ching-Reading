@@ -12,7 +12,7 @@ import PrayPage from '../pray/PrayPage.tsx'
 import PlannedPage from '../planned/PlannedPage.tsx'
 import { filterHerbs, filterRemedies } from '../herbs/filters.ts'
 import { filterStones } from '../charms/filters.ts'
-import { filterPlaces, mapLink, placeCountries } from '../pray/filters.ts'
+import { filterPlaces, mapLink, placeCountries, wishCounts } from '../pray/filters.ts'
 import { suggestStones } from '../charms/bracelet.ts'
 import { EmptyShelf } from './Shelf.tsx'
 import { HERBS, REMEDIES } from '../../sections/herbs/data.ts'
@@ -133,20 +133,31 @@ describe('Charms', () => {
 })
 
 describe('Places to pray', () => {
-  it('lists the places, opens one with how to pray and a map link', () => {
+  it('lists the places by topic first, opens one with how to pray and a map link', () => {
     show(<PrayPage />, 'th')
     expect(box.querySelector('[data-pose="wai"]')).toBeTruthy()
+    expect(box.textContent).toContain('อยากขอเรื่องอะไร')
     const countries = [...box.querySelectorAll('select option')].map((o) => o.textContent)
-    expect(countries).toEqual(['ทั้งหมด', 'ไทย'])
+    expect(countries.slice(0, 3)).toEqual(['ทั้งหมด', 'ไทย', 'เมียนมา'])
+    const topic = [...box.querySelectorAll<HTMLButtonElement>('.pray-topic')].find((b) => b.textContent?.includes('ความรัก'))!
+    act(() => topic.click())
+    expect(topic.getAttribute('aria-pressed')).toBe('true')
+    expect(box.querySelector('.shelf-card strong')?.textContent).toBe('ศาลพระตรีมูรติ เซ็นทรัลเวิลด์')
     click('ศาลท้าวมหาพรหม')
     expect(box.textContent).toContain('ไหว้อย่างไร')
+    expect(box.textContent).toContain('การแต่งกายและมารยาท')
     expect(box.querySelector('a[href^="https://www.google.com/maps/"]')).toBeTruthy()
   })
-  it('filters by country and wish', () => {
-    expect(filterPlaces(PLACES, 'thailand', 'work').length).toBe(1)
-    expect(filterPlaces(PLACES, 'japan', null)).toEqual([])
-    expect(placeCountries(PLACES)).toEqual(['thailand'])
+  it('filters by country and wish, the main reason first', () => {
+    const love = filterPlaces(PLACES, null, 'love')
+    expect(love.length).toBeGreaterThan(5)
+    expect(love[0].askFor[0]).toBe('love')
+    expect(filterPlaces(PLACES, 'japan', 'study').map((p) => p.id)).toEqual(['kitano-tenmangu'])
+    expect(placeCountries(PLACES)[0]).toBe('thailand')
+    expect(placeCountries(PLACES)).not.toContain('india')
+    expect(wishCounts(PLACES, null).court).toBeGreaterThanOrEqual(3)
     expect(mapLink(PLACES[0])).toBe('https://www.google.com/maps/search/?api=1&query=13.7443,100.5404')
+    expect(mapLink(PLACES.find((p) => p.id === 'wat-pho')!)).toBe('https://www.google.com/maps/search/?api=1&query=Wat%20Pho%2C%20Phra%20Nakhon%2C%20Bangkok')
   })
 })
 

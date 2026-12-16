@@ -116,7 +116,7 @@ export function ShelfCard({ title, sub, text, tags, onOpen }: { title: string; s
     <button className="shelf-card card" onClick={onOpen}>
       <strong>{title}</strong>
       {sub && <span className="small muted">{sub}</span>}
-      <span>{text}</span>
+      <span className="shelf-card-text">{text}</span>
       {tags.length > 0 && (
         <span className="shelf-tags">
           {tags.map((t) => (

@@ -1,0 +1,14 @@
+/* Places to pray: the topic buttons and the list's short card text. */
+.pray-topics-box h3 { margin: 0 0 0.5rem; }
+.pray-topics { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr)); }
+.pray-topic { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.45rem; align-items: center; min-width: 0; margin: 0; padding: 0.35rem 0.6rem; text-align: left; font: inherit; color: var(--text); background: var(--card); border: 2px solid var(--moo-pink-mid); border-radius: 14px; cursor: pointer; }
+.pray-topic:hover, .pray-topic:focus-visible { border-color: var(--accent); }
+.pray-topic.active { border-color: var(--accent); background: var(--moo-gold-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.pray-topic:disabled { opacity: 0.55; cursor: default; }
+.pray-topic-icon { grid-row: span 2; font-size: 1.2rem; line-height: 1; }
+.pray-topic-name { font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.pray-topic-count { color: var(--muted); line-height: 1.2; }
+.pray-topic-all { grid-template-columns: minmax(0, 1fr); }
+.pray-chosen { padding: 0.5rem 0.8rem; border-left: 4px solid var(--accent); background: var(--card); border-radius: 8px; }
+.pray-wishes { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.pray-page .shelf-card-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }

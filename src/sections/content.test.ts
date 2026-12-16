@@ -6,6 +6,7 @@ import { HERBS, REMEDIES } from './herbs/data.ts'
 import { CHARM_RECIPES, STONES } from './charms/data.ts'
 import { PLACES } from './pray/data.ts'
 import { HERB_REGIONS, HERB_USES } from './herbs/types.ts'
+import { PRAY_WISHES } from './pray/types.ts'
 import type { Entry } from './content.types.ts'
 
 const THAI = /[฀-๿]/
@@ -91,10 +92,29 @@ describe('list section data', () => {
 
   it('puts every place on the map', () => {
     for (const p of PLACES) {
+      if (!p.at) continue
       expect(Math.abs(p.at.lat), p.id).toBeLessThanOrEqual(90)
       expect(Math.abs(p.at.lng), p.id).toBeLessThanOrEqual(180)
-      expect(p.askFor.length, p.id).toBeGreaterThan(0)
-      expect(p.howToPray.length, p.id).toBeGreaterThan(0)
     }
+  })
+
+  it('fills the places to pray: Thailand first, then the rest of Asia, every topic covered', () => {
+    expect(PLACES.length).toBeGreaterThanOrEqual(55)
+    expect(PLACES.filter((p) => p.country === 'thailand').length).toBeGreaterThanOrEqual(30)
+    expect(PLACES.filter((p) => p.country !== 'thailand').length).toBeGreaterThanOrEqual(20)
+    const firstAbroad = PLACES.findIndex((p) => p.country !== 'thailand')
+    expect(PLACES.slice(firstAbroad).every((p) => p.country !== 'thailand')).toBe(true)
+    for (const p of PLACES) {
+      expect(p.askFor.length, p.id).toBeGreaterThan(0)
+      expect(new Set(p.askFor).size, p.id).toBe(p.askFor.length)
+      expect(p.names.th, p.id).toMatch(THAI)
+      expect(p.names.en, p.id).toMatch(/[A-Za-z]/)
+      expect(p.sources.some((s) => s.url?.startsWith('https://')), p.id).toBe(true)
+      expect(p.howToPray.length, p.id).toBeGreaterThan(0)
+      expect(p.offerings.length, p.id).toBeGreaterThan(0)
+      expect(p.etiquette.length, p.id).toBeGreaterThan(0)
+      expect(p.visitNote.en, p.id).toMatch(/check/i)
+    }
+    for (const w of PRAY_WISHES) expect(PLACES.filter((p) => p.askFor.includes(w)).length, w).toBeGreaterThanOrEqual(3)
   })
 })

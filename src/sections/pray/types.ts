@@ -1,16 +1,20 @@
 // The shape of the Places to pray section's data (data.ts). Types only.
 import type { Both, Entry } from '../content.types.ts'
 
-/** The countries, Thailand first, then the rest of Asia. */
-export const COUNTRIES = ['thailand', 'myanmar', 'laos', 'cambodia', 'vietnam', 'malaysia', 'singapore', 'indonesia', 'china', 'hong-kong', 'taiwan', 'japan', 'korea', 'india', 'nepal', 'sri-lanka'] as const
+/** The countries, Thailand first, then South-East Asia, then East Asia, then South Asia. */
+export const COUNTRIES = ['thailand', 'myanmar', 'laos', 'cambodia', 'vietnam', 'malaysia', 'singapore', 'indonesia', 'philippines', 'china', 'hong-kong', 'taiwan', 'japan', 'korea', 'india', 'nepal', 'sri-lanka'] as const
 export type Country = (typeof COUNTRIES)[number]
 
-/** What people go to ask for. */
-export const PRAY_WISHES = ['love', 'work', 'money', 'health', 'study', 'children', 'safety', 'luck'] as const
+/**
+ * What people go to ask for: the main way to browse the page. In the order of
+ * the topic buttons. `luck` covers lottery and gambling luck, `protection`
+ * warding off bad luck (แก้ชง, สะเดาะเคราะห์), `court` court cases, rivals and disputes.
+ */
+export const PRAY_WISHES = ['love', 'work', 'money', 'luck', 'study', 'health', 'children', 'safety', 'protection', 'court'] as const
 export type PrayWish = (typeof PRAY_WISHES)[number]
 
 /** What kind of place it is. */
-export type PlaceKind = 'buddhist-temple' | 'hindu-shrine' | 'chinese-shrine' | 'shinto-shrine' | 'spirit-shrine' | 'city-pillar'
+export type PlaceKind = 'buddhist-temple' | 'hindu-shrine' | 'chinese-shrine' | 'shinto-shrine' | 'spirit-shrine' | 'city-pillar' | 'royal-shrine' | 'church'
 
 /** One temple or shrine. */
 export interface Place extends Entry {
@@ -18,10 +22,14 @@ export interface Place extends Entry {
   country: Country
   /** The province, state or city, in both languages. */
   region: Both
-  /** Where it is, for the map link. */
-  at: { lat: number; lng: number }
+  /**
+   * Where it is, for the map link, only when the position was checked. Without it
+   * the map link searches for the English name and region.
+   */
+  at?: { lat: number; lng: number }
   /** Who is worshipped there, in plain words. */
-  deity?: Both
+  deity: Both
+  /** What people ask for there, the main reason first. */
   askFor: PrayWish[]
   /** Why people go there for those things. */
   why: Both
@@ -29,6 +37,8 @@ export interface Place extends Entry {
   howToPray: Both[]
   /** What people bring, and what they give back when a wish comes true. */
   offerings: Both[]
+  /** What to wear and how to behave there. */
+  etiquette: Both[]
   /** Opening hours and anything else to check before going. */
   visitNote: Both
 }
