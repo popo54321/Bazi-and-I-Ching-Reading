@@ -3,20 +3,18 @@ import NumberInput from '../../shared/NumberInput'
 import { activePerson, usePeople } from '../../people/people'
 import { chartFor } from '../../people/personChart'
 import { useZiHourRule } from '../../shared/settings'
-import { POINT_GLYPH, SIGN_GLYPH, fmtDeg, placePoint, BODIES, type Point } from '../../astro/ephemeris'
+import { POINT_GLYPH, SIGN_GLYPH, placePoint, BODIES, type Point } from '../../astro/ephemeris'
+import { pick, tr, useLang } from '../../i18n/lang'
 import { transits, westernChart } from './western'
-import { ASPECT_TEXT, POINT_TEXT } from './texts'
-import { HOUR_USE, QUARTER, planetaryHours, retroPeriods, westernMonth, type WDay, type WEvent } from './westernDays'
+import { planetaryHours, retroPeriods, westernMonth, type WDay, type WEvent } from './westernDays'
+import { WESTERN_WORDS, type Key, type WesternWords } from './words'
 import '../../calendar/calendar.css'
 import './western.css'
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const KEY = 'bazi.westernCalendar'
 const BANGKOK = { latitude: 13.7563, longitude: 100.5018 }
 const hm = (d: Date) => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
-const dm = (d: Date) => `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`
-const name = (k: string) => (k === 'Node' ? 'North Node' : k)
+const dm = (d: Date, w: WesternWords) => `${d.getDate()} ${w === WESTERN_WORDS.en ? w.months[d.getMonth()].slice(0, 3) : w.months[d.getMonth()]}`
 
 function useMe() {
   const s = usePeople()
@@ -31,11 +29,15 @@ function useMe() {
   }, [s, zi])
 }
 
-function eventText(e: WEvent): string {
-  if (e.kind === 'ingress') return `${POINT_GLYPH[e.body]} ${e.body} enters ${SIGN_GLYPH[e.to]} ${e.to}`
-  if (e.kind === 'station') return `${POINT_GLYPH[e.body]} ${e.body} turns ${e.direct ? 'direct' : 'retrograde'}`
-  if (e.kind === 'phase') return `${QUARTER[e.quarter].glyph} ${QUARTER[e.quarter].name}`
-  return `${e.solar ? 'Solar' : 'Lunar'} eclipse (${e.type})`
+const GLYPH = ['●', '◐', '○', '◑']
+const ECLIPSE_TH: Record<string, string> = { total: 'เต็มดวง', partial: 'บางส่วน', annular: 'วงแหวน', penumbral: 'เงามัว', hybrid: 'ผสม' }
+
+function eventText(e: WEvent, w: WesternWords): string {
+  const en = w === WESTERN_WORDS.en
+  if (e.kind === 'ingress') return en ? `${POINT_GLYPH[e.body]} ${e.body} enters ${SIGN_GLYPH[e.to]} ${e.to}` : `${POINT_GLYPH[e.body]} ${w.label[e.body]}ย้ายเข้า ${SIGN_GLYPH[e.to]} ${w.sign[e.to]}`
+  if (e.kind === 'station') return en ? `${POINT_GLYPH[e.body]} ${e.body} turns ${e.direct ? 'direct' : 'retrograde'}` : `${POINT_GLYPH[e.body]} ${w.label[e.body]}${e.direct ? 'เดินหน้า' : 'เดินถอยหลัง'}`
+  if (e.kind === 'phase') return `${GLYPH[e.quarter]} ${w.quarter[e.quarter].name}`
+  return en ? `${e.solar ? 'Solar' : 'Lunar'} eclipse (${e.type})` : `${e.solar ? 'สุริยุปราคา' : 'จันทรุปราคา'} (${ECLIPSE_TH[e.type] ?? e.type})`
 }
 
 export default function WesternCalendar() {
@@ -49,6 +51,8 @@ export default function WesternCalendar() {
   })
   const [selected, setSelected] = useState<string>()
   const me = useMe()
+  const [lang] = useLang()
+  const w = pick(WESTERN_WORDS, lang)
   const set = (p: Partial<typeof ym>) => {
     const n = { ...ym, ...p }
     setYm(n)
@@ -63,28 +67,38 @@ export default function WesternCalendar() {
 
   return (
     <div className="calendar">
-      <h2>Western astrology calendar</h2>
+      <h2>{tr({ en: 'Western astrology calendar', th: 'ปฏิทินโหราศาสตร์ตะวันตก' })}</h2>
       <div className="controls">
         <label>
-          Year <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
+          {tr({ en: 'Year', th: 'ปี' })} <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
         </label>
         <label>
-          Month
+          {tr({ en: 'Month', th: 'เดือน' })}
           <select value={ym.month} onChange={(e) => set({ month: Number(e.target.value) })}>
-            {MONTHS.map((m, k) => (
+            {w.months.map((m, k) => (
               <option key={m} value={k + 1}>{m}</option>
             ))}
           </select>
         </label>
       </div>
-      {!ok && <p className="error">This calendar covers 1700 to 2200.</p>}
+      {!ok && <p className="error">{tr({ en: 'This calendar covers 1700 to 2200.', th: 'ปฏิทินนี้ครอบคลุมปี 1700 ถึง 2200' })}</p>}
       <p className="small muted">
-        Times are in this device's time zone. Each day shows the Moon's sign at noon, moon phases, planets changing sign and planets turning backwards (retrograde) or forwards.
-        {me && sunSign && <> Days when the Moon is in your Sun sign ({sunSign}){ascSign ? ` or rising sign (${ascSign})` : ''} are underlined: you tend to feel more yourself and noticed.</>}
+        {tr({
+          en: "Times are in this device's time zone. Each day shows the Moon's sign at noon, moon phases, planets changing sign and planets turning backwards (retrograde) or forwards.",
+          th: 'เวลาทั้งหมดเป็นเวลาตามเขตเวลาของเครื่องนี้ แต่ละวันบอกราศีของดาวจันทร์ตอนเที่ยง ข้างขึ้นข้างแรม ดาวที่ย้ายราศี และดาวที่เริ่มเดินถอยหลังหรือกลับมาเดินหน้า',
+        })}
+        {me && sunSign && (
+          <>
+            {' '}
+            {lang === 'th'
+              ? `วันที่ดาวจันทร์อยู่ราศีอาทิตย์ของคุณ (${w.sign[sunSign]})${ascSign ? ` หรือราศีลัคนา (${w.sign[ascSign]})` : ''} จะขีดเส้นใต้ไว้ วันแบบนี้คุณมักรู้สึกเป็นตัวเองและมีคนสังเกตเห็นมากขึ้น`
+              : `Days when the Moon is in your Sun sign (${sunSign})${ascSign ? ` or rising sign (${ascSign})` : ''} are underlined: you tend to feel more yourself and noticed.`}
+          </>
+        )}
       </p>
       <div className="grid">
-        {WEEK.map((w) => (
-          <div key={w} className="wd">{w}</div>
+        {w.weekdays.map((d) => (
+          <div key={d} className="wd">{d}</div>
         ))}
         {Array.from({ length: days[0]?.date.getDay() ?? 0 }, (_, k) => <div key={`x${k}`} />)}
         {days.map((d) => {
@@ -92,24 +106,29 @@ export default function WesternCalendar() {
           return (
             <button key={d.iso} className={`day ${mine ? 'v-favourable' : ''} ${d.iso === selected ? 'selected' : ''}`} onClick={() => setSelected(d.iso)}>
               <span className="date">{d.date.getDate()}</span>
-              <span className="lunar">☽ {SIGN_GLYPH[d.moonSign]} {d.moonSign.slice(0, 3)}</span>
+              <span className="lunar">☽ {SIGN_GLYPH[d.moonSign]} {lang === 'th' ? w.sign[d.moonSign].replace('ราศี', '') : d.moonSign.slice(0, 3)}</span>
               {d.events
                 .filter((e) => e.kind !== 'ingress' || e.body !== 'Moon')
                 .map((e, i) => (
-                  <span key={i} className={`term ${e.kind === 'phase' || e.kind === 'eclipse' ? 'jie' : ''}`}>{eventText(e).split(' ').slice(0, e.kind === 'phase' ? 3 : 4).join(' ')}</span>
+                  <span key={i} className={`term ${e.kind === 'phase' || e.kind === 'eclipse' ? 'jie' : ''}`}>{lang === 'th' ? eventText(e, w) : eventText(e, w).split(' ').slice(0, e.kind === 'phase' ? 3 : 4).join(' ')}</span>
                 ))}
             </button>
           )
         })}
       </div>
-      {sel && <WesternDayDetail d={sel} me={me} />}
+      {sel && <WesternDayDetail d={sel} me={me} w={w} />}
       <section>
-        <h3>Retrograde periods in {ym.year}</h3>
-        <p className="small muted">When a planet seems to move backwards, its matters slow down and come back for review. Mercury retrograde is the best known: double-check messages, travel and contracts.</p>
+        <h3>{tr({ en: `Retrograde periods in ${ym.year}`, th: `ช่วงดาวเดินถอยหลังในปี ${ym.year}` })}</h3>
+        <p className="small muted">
+          {tr({
+            en: 'When a planet seems to move backwards, its matters slow down and come back for review. Mercury retrograde is the best known: double-check messages, travel and contracts.',
+            th: 'เมื่อดาวดูเหมือนเดินถอยหลัง เรื่องที่ดาวนั้นดูแลจะช้าลงและวนกลับมาให้ทบทวน ที่รู้จักกันมากที่สุดคือดาวพุธเดินถอยหลัง ช่วงนั้นให้ตรวจข้อความ การเดินทาง และสัญญาให้ดีอีกรอบ',
+          })}
+        </p>
         <ul className="small">
           {retro.map((r, i) => (
             <li key={i}>
-              {POINT_GLYPH[r.body]} {r.body}: {dm(r.from)} {r.from.getFullYear()} to {dm(r.to)} {r.to.getFullYear()}
+              {POINT_GLYPH[r.body]} {w.label[r.body]}: {dm(r.from, w)} {r.from.getFullYear()} {tr({ en: 'to', th: 'ถึง' })} {dm(r.to, w)} {r.to.getFullYear()}
             </li>
           ))}
         </ul>
@@ -118,41 +137,51 @@ export default function WesternCalendar() {
   )
 }
 
-function WesternDayDetail({ d, me }: { d: WDay; me: ReturnType<typeof useMe> }) {
+function WesternDayDetail({ d, me, w }: { d: WDay; me: ReturnType<typeof useMe>; w: WesternWords }) {
   const noon = new Date(d.date.getFullYear(), d.date.getMonth(), d.date.getDate(), 12)
   const place = me?.place ?? BANGKOK
   const hours = planetaryHours(d.date, place.latitude, place.longitude)
-  const tr = me ? transits(me.natal, noon) : []
+  const trs = me ? transits(me.natal, noon) : []
+  const en = w === WESTERN_WORDS.en
   const phaseAngle = d.phase
-  const phaseName = ['New Moon', 'Waxing Crescent', 'First Quarter', 'Waxing Gibbous', 'Full Moon', 'Waning Gibbous', 'Last Quarter', 'Waning Crescent'][Math.floor((((phaseAngle + 22.5) % 360) + 360) % 360 / 45) % 8]
+  const phaseName = w.phaseName[['New Moon', 'Waxing Crescent', 'First Quarter', 'Waxing Gibbous', 'Full Moon', 'Waning Gibbous', 'Last Quarter', 'Waning Crescent'][Math.floor((((phaseAngle + 22.5) % 360) + 360) % 360 / 45) % 8]]
   const nowHour = hours?.find((h) => h.from <= new Date() && new Date() < h.to)
   return (
     <section className="detail">
       <h3>
-        {d.date.getDate()} {MONTHS[d.date.getMonth()]} {d.date.getFullYear()} ({WEEK[d.date.getDay()]})
+        {d.date.getDate()} {w.months[d.date.getMonth()]} {d.date.getFullYear()} ({w.weekdays[d.date.getDay()]})
       </h3>
       <p>
-        Moon in <b>{SIGN_GLYPH[d.moonSign]} {d.moonSign}</b> at noon · {phaseName}, {Math.round(((1 - Math.cos((phaseAngle * Math.PI) / 180)) / 2) * 100)}% lit
+        {tr({ en: 'Moon in', th: 'ดาวจันทร์อยู่' })} <b>{SIGN_GLYPH[d.moonSign]} {w.sign[d.moonSign]}</b> {tr({ en: 'at noon', th: 'ตอนเที่ยง' })} · {phaseName}, {tr({ en: '', th: 'สว่าง ' })}
+        {Math.round(((1 - Math.cos((phaseAngle * Math.PI) / 180)) / 2) * 100)}%{tr({ en: ' lit', th: '' })}
       </p>
       {d.events.length > 0 && (
         <ul>
           {d.events.map((e, i) => (
             <li key={i}>
-              {hm(e.at)}: {eventText(e)}
-              {e.kind === 'phase' ? `, ${QUARTER[e.quarter].text}.` : ''}
-              {e.kind === 'ingress' && e.body !== 'Moon' ? `: ${POINT_TEXT[e.body].role} takes on the style of ${e.to}.` : ''}
-              {e.kind === 'station' ? (e.direct ? ': its matters start moving forward again.' : ': its matters slow down and come back for review.') : ''}
+              {hm(e.at)}: {eventText(e, w)}
+              {e.kind === 'phase' ? (en ? `, ${w.quarter[e.quarter].text}.` : ` ${w.quarter[e.quarter].text}`) : ''}
+              {e.kind === 'ingress' && e.body !== 'Moon' ? (en ? `: ${w.pointText[e.body].role} takes on the style of ${e.to}.` : ` เรื่อง${w.pointText[e.body].role}จะออกมาในแบบของ${w.sign[e.to]}`) : ''}
+              {e.kind === 'station'
+                ? en
+                  ? e.direct
+                    ? ': its matters start moving forward again.'
+                    : ': its matters slow down and come back for review.'
+                  : e.direct
+                    ? ' เรื่องที่ดาวนี้ดูแลเริ่มเดินหน้าอีกครั้ง'
+                    : ' เรื่องที่ดาวนี้ดูแลจะช้าลงและวนกลับมาให้ทบทวน'
+                : ''}
             </li>
           ))}
         </ul>
       )}
-      <h4>Planets at noon</h4>
+      <h4>{tr({ en: 'Planets at noon', th: 'ตำแหน่งดาวตอนเที่ยง' })}</h4>
       <div className="hours">
         {BODIES.map((b) => {
           const p = placePoint(b, noon)
           return (
             <span key={b}>
-              {POINT_GLYPH[b]} {b} <b>{fmtDeg(p)}</b>
+              {POINT_GLYPH[b]} {w.label[b]} <b>{w.deg(p)}</b>
               {p.retrograde ? ' ℞' : ''}
             </span>
           )
@@ -160,37 +189,41 @@ function WesternDayDetail({ d, me }: { d: WDay; me: ReturnType<typeof useMe> }) 
       </div>
       {me && (
         <>
-          <h4>Slow planets touching {me.name === 'you' ? 'your' : `${me.name}'s`} chart</h4>
-          {tr.length ? (
+          <h4>{en ? `Slow planets touching ${me.name === 'you' ? 'your' : `${me.name}'s`} chart` : `ดาวเคลื่อนช้าที่ทำมุมกับดวงของ${me.name === 'you' ? 'คุณ' : me.name}`}</h4>
+          {trs.length ? (
             <ul className="small">
-              {tr.map((a, i) => (
+              {trs.map((a, i) => (
                 <li key={i} className={a.nature === 'tension' ? 'tension' : a.nature === 'harmony' ? 'harmony' : ''}>
-                  {name(a.a)} {a.glyph} your {name(a.b)} ({a.name.toLowerCase()}, {a.orb}°): {ASPECT_TEXT[a.name]}.
+                  {en
+                    ? `${w.label[a.a as Key]} ${a.glyph} your ${w.label[a.b as Key]} (${a.name.toLowerCase()}, ${a.orb}°): ${w.aspectText[a.name]}.`
+                    : `${w.label[a.a as Key]}จร ${a.glyph} ${w.label[a.b as Key]}ของคุณ (${w.aspectName[a.name]} ${a.orb}°) ทั้งสองเรื่อง${w.aspectText[a.name]}`}
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="small">No exact slow-planet aspects to your chart on this day.</p>
+            <p className="small">{tr({ en: 'No exact slow-planet aspects to your chart on this day.', th: 'วันนี้ไม่มีดาวเคลื่อนช้าดวงไหนทำมุมตรงกับดวงของคุณ' })}</p>
           )}
         </>
       )}
       {hours && (
         <>
-          <h4>Planetary hours</h4>
+          <h4>{tr({ en: 'Planetary hours', th: 'ชั่วโมงดาว' })}</h4>
           <p className="small muted">
-            An old European and Arabic tradition: each daylight and night-time hour (a twelfth of the time from sunrise to sunset, or sunset to sunrise) is ruled by a planet. Worked out for {me?.place ? 'your birth place' : 'Bangkok'}.
+            {en
+              ? `An old European and Arabic tradition: each daylight and night-time hour (a twelfth of the time from sunrise to sunset, or sunset to sunrise) is ruled by a planet. Worked out for ${me?.place ? 'your birth place' : 'Bangkok'}.`
+              : `ตำราเก่าของยุโรปและอาหรับ แบ่งกลางวัน (พระอาทิตย์ขึ้นถึงตก) และกลางคืน (ตกถึงขึ้น) ออกเป็นช่วงละ 12 ชั่วโมง แต่ละชั่วโมงมีดาวดวงหนึ่งเป็นเจ้า คำนวณตาม${me?.place ? 'สถานที่เกิดของคุณ' : 'กรุงเทพฯ'}`}
           </p>
           <div className="hours">
             {hours.map((h) => (
-              <span key={`${h.night}${h.index}`} className={nowHour === h ? 'now-hour' : ''} title={HOUR_USE[h.ruler]}>
-                {hm(h.from)}–{hm(h.to)} <b>{POINT_GLYPH[h.ruler as Point]} {h.ruler}</b>
+              <span key={`${h.night}${h.index}`} className={nowHour === h ? 'now-hour' : ''} title={w.hourUse[h.ruler]}>
+                {hm(h.from)}–{hm(h.to)} <b>{POINT_GLYPH[h.ruler as Point]} {w.label[h.ruler]}</b>
               </span>
             ))}
           </div>
           <ul className="small">
-            {Object.entries(HOUR_USE).map(([k, v]) => (
+            {Object.entries(w.hourLine).map(([k, v]) => (
               <li key={k}>
-                {POINT_GLYPH[k as Point]} {k} hours suit {v}.
+                {POINT_GLYPH[k as Point]} {v}
               </li>
             ))}
           </ul>
