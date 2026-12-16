@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // The header's tabs come from the sections registry (step 12, PR 19). Their
-// order (Po, 16 December 2026), their words, the atlas page's links and the
+// order (Po, 16 December 2026), their words, the home page's links and the
 // addresses that open them must stay as they were: people keep links such as
 // #chart and #iching.
 import { afterEach, beforeAll, describe, expect, it } from 'vitest'
@@ -13,8 +13,8 @@ import { ORACLE_BASE } from '../arts/oracleBase.ts'
 import { ORDER } from '../arts/base.ts'
 import { ATLAS_LOOK } from '../systems/pageTheme.ts'
 
-const ORDER_EN = ['Atlas', 'Today', 'Readings', 'Year ahead', 'Compatibility', 'Good days', 'Calendar', 'Fortune telling', 'About the arts', 'Birth details', 'Export']
-const ORDER_TH = ['แผนที่', 'วันนี้', 'อ่านดวง', 'ปีข้างหน้า', 'ดวงสมพงษ์', 'หาฤกษ์', 'ปฏิทิน', 'เสี่ยงทาย', 'เกี่ยวกับศาสตร์', 'ข้อมูลเกิด', 'ส่งออก']
+const ORDER_EN = ['Home', 'Today', 'Readings', 'Year ahead', 'Compatibility', 'Good days', 'Calendar', 'Fortune telling', 'About the arts', 'Birth details', 'Export']
+const ORDER_TH = ['หน้าแรก', 'วันนี้', 'อ่านดวง', 'ปีข้างหน้า', 'ดวงสมพงษ์', 'หาฤกษ์', 'ปฏิทิน', 'เสี่ยงทาย', 'เกี่ยวกับศาสตร์', 'ข้อมูลเกิด', 'ส่งออก']
 const IDS = ['home', 'today', 'read', 'year', 'match', 'gooddays', 'calendar', 'fortune', 'learn', 'people', 'export']
 
 describe('tabs from the registry', () => {
@@ -31,8 +31,8 @@ describe('tabs from the registry', () => {
       expect(t.label.en && t.label.th && t.note.en && t.note.th && t.icon).toBeTruthy()
     }
   })
-  it('links every tab but the atlas and Readings from the atlas page', () => {
-    expect(TABS.filter((t) => t.onHome !== false).map((t) => t.id)).toEqual(IDS.filter((id) => id !== 'home' && id !== 'read'))
+  it('links every tab but the home page itself from the home page', () => {
+    expect(TABS.filter((t) => t.onHome !== false).map((t) => t.id)).toEqual(IDS.filter((id) => id !== 'home'))
   })
   it('opens each tab from its own address and the old ones', () => {
     for (const id of IDS) {
@@ -88,7 +88,7 @@ describe('the shell', () => {
     expect(buttons().map((b) => b.textContent)).toEqual(labels)
     expect(active()).toBe(labels[0])
   })
-  it.each([...IDS.map((id, i) => [id, ORDER_EN[i]]), ['chart', 'Readings'], ['iching', 'Fortune telling'], ['', 'Atlas'], ['nonsense', 'Atlas']])(
+  it.each([...IDS.map((id, i) => [id, ORDER_EN[i]]), ['chart', 'Readings'], ['iching', 'Fortune telling'], ['', 'Home'], ['nonsense', 'Home']])(
     '#%s opens %s',
     (hash, label) => {
       show(hash)

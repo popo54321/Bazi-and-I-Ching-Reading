@@ -2,7 +2,8 @@
 import type { ChartsSectionWords } from './words.types.ts'
 
 export const TH: ChartsSectionWords = {
-  birthCharts: 'ดวงชะตา',
+  destiny: 'ดวงชะตา',
+  destinyNote: 'ดวงกำเนิดจากเก้าศาสตร์ ดวงวันนี้ และวันดีที่จะมาถึง',
   today: 'วันนี้',
   goodAndPoorTimes: 'ช่วงเวลาดีและไม่ดีตอนนี้ จากทุกศาสตร์',
   readings: 'อ่านดวง',

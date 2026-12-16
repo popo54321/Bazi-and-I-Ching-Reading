@@ -3,7 +3,8 @@ import type { ChartsSectionWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
 const EN: ChartsSectionWords = {
-  birthCharts: 'Birth charts',
+  destiny: 'Destiny',
+  destinyNote: 'Your birth chart in nine arts, your luck today and the good days ahead',
   today: 'Today',
   goodAndPoorTimes: 'Good and poor times right now, across every art',
   readings: 'Readings',

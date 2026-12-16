@@ -88,7 +88,7 @@ export const thai: Article = {
       ],
     },
     {
-      heading: 'In Destiny Atlas',
+      heading: 'In Holy Moo',
       paras: [
         'The app casts the birth chart with the Thai almanac method (สุริยยาตร), using the open-source suriyayatra library: the ten bodies with their numbers, standings, lunar mansions and navamsa, the rising sign (ลัคนา) and the twelve houses with their lords and directions, aspects and the hidden key planet (ตนุเศษ). Without a birth time it shows the planets but not the rising sign or houses.',
         'From the birth weekday it gives the eight-role wheel (ทักษา) with colours and name letters, the life periods (มหาทักษา) with their dates, and a written reading. Under Birth details you can choose when the Thai day starts: 06:00 (the textbook, and the default), sunrise at the birth place, or midnight. Wednesday after 18:00 counts as Rahu’s day under every rule.',

@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { renderToString } from 'react-dom/server'
 import { computeChart } from '../../chart/engine/chart.ts'
-import AtlasHome from '../home/AtlasHome.tsx'
+import HomePage from '../home/HomePage.tsx'
 import GroupPage from './GroupPage.tsx'
 import { GROUPS, groupText } from '../../systems/groups.ts'
 import { SYSTEMS, systemText } from '../../systems/systems.ts'
@@ -94,7 +94,7 @@ describe('shared pages in Thai', () => {
     expect(en.arts[0].name).toBe('Bazi')
   })
 
-  it('shows the All systems page, the culture pages and the map in Thai', () => {
+  it('shows the All systems page, the culture pages and the home page in Thai', () => {
     mem.set('bazi.lang.v1', 'th')
     const all = renderToString(<SystemsPage onPick={() => {}} onPickGroup={() => {}} />)
     for (const g of GROUPS) expect(all).toContain(groupText(g, 'th').name)
@@ -105,10 +105,10 @@ describe('shared pages in Thai', () => {
     for (const t of ['อ่านรวมกัน', 'แสดง:', 'จุดที่มาบรรจบกัน']) expect(group).toContain(t)
     for (const t of ['Read together', 'Show:', 'Where they meet']) expect(group).not.toContain(t)
 
-    const map = renderToString(<AtlasHome links={[{ id: 'fortune', label: 'x', note: 'x', icon: '☯️' }]} onGo={() => {}} />)
-    for (const t of ['แผนที่แห่งชะตา', 'เกาะเสี่ยงทาย']) expect(map).toContain(t)
-    for (const t of ['Oracle Isle', ' readings']) expect(map).not.toContain(t)
-    expect(map).toContain('Destiny Atlas')
+    const home = renderToString(<HomePage sections={[{ id: 'charts', name: 'ดวงชะตา', note: 'x', links: [] }]} more={[]} onGo={() => {}} />)
+    for (const t of ['สวัสดีจ้า', 'ดวงวันนี้', 'อยากดูเรื่องไหนดี', 'เร็ว ๆ นี้', 'สมุนไพรและตำรับยา', 'เพื่อความบันเทิงเท่านั้น']) expect(home).toContain(t)
+    for (const g of GROUPS) expect(home).toContain(`อ่านดวงแบบ${groupText(g, 'th').name}`)
+    for (const t of ['Coming soon', ' readings', 'Hello']) expect(home).not.toContain(t)
     mem.delete('bazi.lang.v1')
   })
 })

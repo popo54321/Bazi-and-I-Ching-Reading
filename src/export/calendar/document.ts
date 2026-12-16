@@ -120,7 +120,7 @@ export function exportTasks(req: ExportRequest): ExportTask[] {
     return [
       H(1, `Divination calendar for ${req.person.name}: ${first.iso} to ${last.iso}`),
       '',
-      `This document was made by ${req.person.name}'s divination app (Destiny Atlas), which works out each art in the browser by fixed classical rules. It holds ${list(parts as string[])} for ${arts.length} art${arts.length > 1 ? 's' : ''}. Please treat the charts, pillars, dates and times as correct and do not recalculate them; if something looks inconsistent, say so. Each "Day by day" list has one line per day with the fields in the order given above it; "-" means nothing that day. Readings in the app are rule-based summaries: weigh them, do not just repeat them.`,
+      `This document was made by ${req.person.name}'s divination app (Holy Moo), which works out each art in the browser by fixed classical rules. It holds ${list(parts as string[])} for ${arts.length} art${arts.length > 1 ? 's' : ''}. Please treat the charts, pillars, dates and times as correct and do not recalculate them; if something looks inconsistent, say so. Each "Day by day" list has one line per day with the fields in the order given above it; "-" means nothing that day. Readings in the app are rule-based summaries: weigh them, do not just repeat them.`,
       '',
       `- Made: ${isoOf({ year: today.getFullYear(), month: today.getMonth() + 1, day: today.getDate() })}`,
       `- Range: ${first.iso} (${WEEKDAY[first.weekday]}) to ${last.iso} (${WEEKDAY[last.weekday]}), ${n} day${n > 1 ? 's' : ''}`,

@@ -64,7 +64,7 @@ export function fold(line: string): string {
 
 /** A whole calendar file holding the events. `now` is the time stamp written into each event. */
 export function toIcs(events: IcsEvent[], name: string, now: Date = new Date()): string {
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Destiny Atlas//Good days//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', `X-WR-CALNAME:${icsText(name)}`]
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Holy Moo//Good days//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', `X-WR-CALNAME:${icsText(name)}`]
   for (const e of events) {
     lines.push('BEGIN:VEVENT', `UID:${e.uid}`, `DTSTAMP:${utcStamp(now.getTime())}`)
     if (e.from === undefined || e.to === undefined) {

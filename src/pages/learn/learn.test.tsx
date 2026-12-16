@@ -22,7 +22,7 @@ describe('About the arts', () => {
       expect(a.sections.length, a.id).toBeGreaterThanOrEqual(7)
       expect(words(textOf(a)), a.id).toBeGreaterThanOrEqual(1200)
       expect(a.terms.length, a.id).toBeGreaterThanOrEqual(8)
-      expect(a.sections.some((s) => /Destiny Atlas|this app/i.test(s.heading)), a.id).toBe(true)
+      expect(a.sections.some((s) => /Holy Moo|this app/i.test(s.heading)), a.id).toBe(true)
       for (const s of a.sections) expect(s.paras.length, `${a.id}: ${s.heading}`).toBeGreaterThan(0)
     }
   })

@@ -2,7 +2,8 @@
 // need not import each other.
 
 export interface ChartsSectionWords {
-  birthCharts: string
+  destiny: string
+  destinyNote: string
   today: string
   goodAndPoorTimes: string
   readings: string

@@ -1,4 +1,4 @@
-// Installing Destiny Atlas as a phone or computer app.
+// Installing Holy Moo as a phone or computer app.
 // Chrome, Edge and Samsung Internet offer an install prompt (the
 // beforeinstallprompt event); Safari on iPhone and iPad does not, so there the
 // app shows the Share, then Add to Home Screen steps instead.

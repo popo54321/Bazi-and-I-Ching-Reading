@@ -11,6 +11,7 @@ const ORACLE_IDS = ['plum', 'liuyao', 'xiaoliuren', 'daliuren'] as const satisfi
 export const fortune: SectionModule = {
   id: 'fortune',
   name: { en: 'Fortune telling', th: 'เสี่ยงทาย' },
+  note: { en: 'Ask a question and cast for an answer', th: 'ตั้งคำถาม แล้วเสี่ยงทายหาคำตอบ' },
   arts: ORACLE_IDS,
   look: ATLAS_LOOK,
   tabs: [

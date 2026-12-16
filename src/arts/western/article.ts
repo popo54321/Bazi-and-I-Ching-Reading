@@ -96,9 +96,9 @@ export const western: Article = {
       ],
     },
     {
-      heading: 'In Destiny Atlas',
+      heading: 'In Holy Moo',
       paras: [
-        'Destiny Atlas draws a tropical birth chart in the browser, using the astronomy-engine library for the planet positions. It places the Sun, Moon and planets out to Pluto, the mean lunar node and Black Moon Lilith, and with a birth time and place it adds the Ascendant, Midheaven, houses and the Part of Fortune. You can choose Placidus (the default), whole sign or equal houses. Without a birth time, houses and angles are left out.',
+        'Holy Moo draws a tropical birth chart in the browser, using the astronomy-engine library for the planet positions. It places the Sun, Moon and planets out to Pluto, the mean lunar node and Black Moon Lilith, and with a birth time and place it adds the Ascendant, Midheaven, houses and the Part of Fortune. You can choose Placidus (the default), whole sign or equal houses. Without a birth time, houses and angles are left out.',
         'The chart page shows the wheel, a table of planets with their signs, houses and dignities, and the six aspects listed above with their orbs. It counts elements, modes and hemispheres, names the chart ruler and whether it is a day or night chart, and writes a reading from all of this. For timing it gives the progressed Sun and Moon, the dates of Saturn and Jupiter returns, and the slow planets now aspecting the birth chart.',
         'Elsewhere in the app, the Western calendar shows the Moon’s sign and phase each day, sign changes, retrogrades and stations, eclipses and planetary hours. The Good days tab also checks for a void-of-course Moon and for transits to your Sun, Moon and Ascendant. The Year ahead page uses transits of Jupiter to Pluto for each month and marks Saturn and Jupiter returns and the solar return. Match compares two people’s charts by synastry aspects and by the elements of their Sun and Moon.',
       ],

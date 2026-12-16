@@ -1,5 +1,5 @@
 // Every section, and the header's order of the tabs. A new section is one folder
-// here plus one line in SECTIONS; its tabs, its links on the atlas page and its
+// here plus one line in SECTIONS; its tabs, its tile on the home page and its
 // look then come with it, with nothing else rewritten.
 import { charts } from './charts/index.tsx'
 import { fortune } from './fortune/index.ts'

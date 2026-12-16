@@ -91,7 +91,7 @@ export const bazi: Article = {
       ],
     },
     {
-      heading: 'In Destiny Atlas',
+      heading: 'In Holy Moo',
       paras: [
         'The app builds the four pillars from the birth date, time and place, with the year from 立春 and the months from the solar terms. True solar time is off by default and can be turned on. The day changes at 23:00 by default, a setting shared by the chart and the calendar. Dates before 1583 are not accepted. The hour pillar is left out when the birth time is unknown.',
         'For each chart it shows the hidden stems, the Ten Gods, the “sound” element of each pillar (納音) and the element balance on a 10-point scheme (each stem 10 points, each branch 10 shared among its hidden stems, the month branch doubled). It judges Day Master strength from the share of support, names the useful and unhelpful elements, finds the chart’s shape (格局) from the month branch, and lists symbolic stars, the Void, branch and stem interactions, and four extra points worked out from the pillars: conception, breath, life and body (胎元, 胎息, 命宮, 身宮). When a chart is extreme enough that some schools would read a Follow chart, the app says so rather than deciding for you.',

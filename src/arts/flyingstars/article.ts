@@ -11,7 +11,7 @@ export const flyingstars: Article = {
       paras: [
         'Feng shui (風水) means “wind and water”. It is the Chinese practice of choosing and arranging places to live, work and bury the dead so that they sit well with the land and with time. An older name for it is “canopy and carriage” (堪輿), meaning heaven and earth.',
         'The idea behind it is a breath or energy that the tradition says runs through the land, called qi (氣). Wind scatters qi and water holds it. A good site gathers qi and lets it settle; a poor one lets it rush past or go stale. Feng shui is the set of rules for telling the two apart and for improving what you have.',
-        'There are many schools. Destiny Atlas uses two of them. Flying Stars (玄空飛星) reads a building: which way it faces, when it was built, and how the years and months change it. Eight Mansions (八宅) reads a person: a number from the birth year that gives four good and four bad directions.',
+        'There are many schools. Holy Moo uses two of them. Flying Stars (玄空飛星) reads a building: which way it faces, when it was built, and how the years and months change it. Eight Mansions (八宅) reads a person: a number from the birth year that gives four good and four bad directions.',
       ],
     },
     {
@@ -84,7 +84,7 @@ export const flyingstars: Article = {
       ],
     },
     {
-      heading: 'In Destiny Atlas',
+      heading: 'In Holy Moo',
       paras: [
         'The Feng shui art reads your Gua number and your homes. From your birth year and gender it gives your Gua, your East or West group and your eight Eight Mansions directions.',
         'You can save several homes, each with its compass facing in degrees and the period it was built or moved into. For each home the app finds the facing mountain, draws the natal chart (using the replacement chart when the facing is more than 4.5° from the middle of its mountain, and warning when it is within 1.5° of a mountain line), names any formations, and reads each of the nine sectors with what it suits and simple element cures. It overlays this year’s and this month’s stars, shows where the 5 Yellow, the 2 Black, the year god, its opposite and the three killings fall (太歲, 歲破, 三煞), and says whether the house’s group fits yours.',

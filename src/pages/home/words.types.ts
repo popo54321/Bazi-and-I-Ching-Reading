@@ -2,27 +2,29 @@
 // need not import each other.
 
 export interface HomePageWords {
-  theWest: string
-  astrologyNumerology: string
-  india: string
-  jyotish: string
-  siam: string
-  theMiddleKingdom: string
-  korea: string
-  japan: string
-  anAtlasOfFate: string
-  chooseWhereToTravel: (x: string | number, x2: string | number) => string
-  startHint: string
-  entertainmentOnly: string
+  /** The greeting, with the chosen person's name when there is one. */
+  hello: (name: string) => string
+  /** The heading over today's luck, with the person's name when there is one. */
+  luckToday: (name: string) => string
+  generalReading: string
+  seeToday: string
   enterBirthDetails: string
-  mapOfTheTraditions: string
-  oracleIsleFortuneTelling: string
-  oracleIsle: string
-  fortuneTelling: string
-  mareFortunae: string
-  seaOfHeaven: string
-  hereTheStarsAre: string
-  readings: (en: string | number, name: string | number, xt: string | number) => string
-  subtitle: string
-  whereToNext: string
+  entertainmentOnly: string
+  pickTopic: string
+  byCulture: string
+  /** A culture button's spoken label. */
+  cultureReadings: (name: string) => string
+  comingSoon: string
+  soonNote: string
+  herbs: string
+  herbsNote: string
+  charms: string
+  charmsNote: string
+  pray: string
+  prayNote: string
+  more: string
+  cowHello: string
+  cowHerbs: string
+  cowBracelet: string
+  cowWai: string
 }

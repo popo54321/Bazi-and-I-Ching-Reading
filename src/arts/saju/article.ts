@@ -102,7 +102,7 @@ export const saju: Article = {
       ],
     },
     {
-      heading: 'In Destiny Atlas',
+      heading: 'In Holy Moo',
       paras: [
         'The Saju view uses the same pillars as the Bazi chart, so the two never disagree on the characters, unless you set Saju’s own time choices under Birth details: sun time on or off, and the late rat hour (야자시, 23:00 to midnight) counted as the next day or the same day. Every page that reads Saju follows those choices.',
         'On top of the pillars the app adds the Korean layer. It names the role of each sign (십성), the hidden stems shared out by days (지장간, 월률분야) and the stem in charge at birth (사령), and the twelve stages of life (12운성), both on each branch and with each stem on its own branch. It weighs whether you have the season, a root and help (득령, 득지, 득세), says whether you are strong or weak (신강, 신약), and finds the element that helps you (용신) with the ones that help it, work against it and feed the trouble (희신, 기신, 구신). The helping element comes from balancing strength (억부), except in the hottest and coldest months (巳午未 and 亥子丑), when balancing heat and cold (조후) from the 궁통보감 table decides. It also names the chart’s shape (격국) and lists the pulls and pushes between signs (합충형파해) with resentful pairs (원진), the twelve marker stars (신살) from both the year and the day branch, special ones such as the white tiger star and the strong-willed star (백호살, 괴강살), and the empty spots (공망).',

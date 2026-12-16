@@ -1,5 +1,5 @@
 // The page frame (background, header, tabs, buttons) always wears the app's
-// own atlas look. Each art's own sections carry that art's theme and style on
+// own look (Holy Moo; still named ATLAS in themes.ts). Each art's own sections carry that art's theme and style on
 // their wrappers (themeStyle and data-art), so only they change.
 import { createContext, useContext, useEffect } from 'react'
 import { ATLAS, THEMES, type ArtTheme } from './themes.ts'
@@ -24,7 +24,7 @@ function themeVars(t: ArtTheme): Record<string, string> {
   }
 }
 
-/** Root CSS variables for an art's theme, or the atlas look when none is chosen. */
+/** Root CSS variables for an art's theme, or the app's own look when none is chosen. */
 export function rootVars(id: ArtId | null): Record<string, string> {
   return themeVars(id ? THEMES[id] : ATLAS)
 }
@@ -35,7 +35,7 @@ export interface PageLook {
   theme: ArtTheme
 }
 
-/** The app's own look, worn by the shell's tabs and by both sections today. */
+/** The app's own look (Holy Moo), worn by the shell's tabs and by both sections today. */
 export const ATLAS_LOOK: PageLook = { id: 'atlas', theme: ATLAS }
 
 /** Put a look on the whole document. */

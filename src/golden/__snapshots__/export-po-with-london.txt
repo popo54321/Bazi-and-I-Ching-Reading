@@ -1,6 +1,6 @@
 # Divination calendar for Po: 2026-12-15 to 2026-12-21
 
-This document was made by Po's divination app (Destiny Atlas), which works out each art in the browser by fixed classical rules. It holds profile chart data, periods (luck pillars, years, months, dashas) in the range for 9 arts. Please treat the charts, pillars, dates and times as correct and do not recalculate them; if something looks inconsistent, say so. Each "Day by day" list has one line per day with the fields in the order given above it; "-" means nothing that day. Readings in the app are rule-based summaries: weigh them, do not just repeat them.
+This document was made by Po's divination app (Holy Moo), which works out each art in the browser by fixed classical rules. It holds profile chart data, periods (luck pillars, years, months, dashas) in the range for 9 arts. Please treat the charts, pillars, dates and times as correct and do not recalculate them; if something looks inconsistent, say so. Each "Day by day" list has one line per day with the fields in the order given above it; "-" means nothing that day. Readings in the app are rule-based summaries: weigh them, do not just repeat them.
 
 - Made: 2026-12-15
 - Range: 2026-12-15 (Tue) to 2026-12-21 (Mon), 7 days

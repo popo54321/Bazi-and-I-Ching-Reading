@@ -1,31 +1,30 @@
-// The English words of the Atlas home page. The Thai is in words.th.ts.
+// The English words of the home page. The Thai is in words.th.ts.
 import type { HomePageWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
 const EN: HomePageWords = {
-  theWest: 'The West',
-  astrologyNumerology: 'Astrology · Numerology',
-  india: 'India',
-  jyotish: 'भारत · Jyotish',
-  siam: 'Siam',
-  theMiddleKingdom: 'The Middle Kingdom',
-  korea: 'Korea',
-  japan: 'Japan',
-  anAtlasOfFate: 'An atlas of fate',
-  chooseWhereToTravel: (x) => `Choose where to travel${x}. Each land reads your birth the way its own masters do.`,
-  startHint: 'Start by giving your birth details, then choose a land on the map to read your chart its way.',
-  entertainmentOnly: 'For entertainment only: these are the old arts’ own rules, worked out for you. They cannot tell what will happen.',
+  hello: (name) => (name ? `Hello, ${name}!` : 'Hello there!'),
+  luckToday: (name) => (name ? `Today’s luck for ${name}` : 'Today’s luck'),
+  generalReading: 'This is a general reading. Add a birth date and the cow will read your own luck every day.',
+  seeToday: 'See today’s good times',
   enterBirthDetails: 'Enter birth details',
-  mapOfTheTraditions: 'Map of the traditions: the West, India, Siam, the Middle Kingdom, Korea and Japan',
-  oracleIsleFortuneTelling: 'Oracle Isle: fortune telling',
-  oracleIsle: 'Oracle Isle',
-  fortuneTelling: 'Fortune telling 易',
-  mareFortunae: 'Mare Fortunae',
-  seaOfHeaven: 'Sea of Heaven 天海',
-  hereTheStarsAre: 'here the stars are read',
-  readings: (en, name) => `${en}: ${name} readings`,
-  subtitle: 'charts of fate from six traditions',
-  whereToNext: 'Where to next',
+  entertainmentOnly: 'For entertainment only: these are the old arts’ own rules, worked out for you. They cannot tell what will happen.',
+  pickTopic: 'What would you like to look at?',
+  byCulture: 'Read your chart the way one culture does',
+  cultureReadings: (name) => `${name} readings`,
+  comingSoon: 'Coming soon',
+  soonNote: 'New sections we are working on. Each one shows up here when it is ready.',
+  herbs: 'Herbs and remedies',
+  herbsNote: 'Plants from East and West, and what each is good for',
+  charms: 'Charms',
+  charmsNote: 'Lucky stones, and how to make your own bracelet',
+  pray: 'Places to pray',
+  prayNote: 'Which temple or shrine to visit for love, work, money or health, and how to pray there',
+  more: 'More',
+  cowHello: 'The Holy Moo cow, with a gold halo, waving hello',
+  cowHerbs: 'The cow holding a sprig of herbs',
+  cowBracelet: 'The cow showing off a beaded bracelet',
+  cowWai: 'The cow with its hooves joined in a wai',
 }
 
 export const HOME_PAGE_WORDS = { en: EN, th: TH }

@@ -1,4 +1,4 @@
-# Handover: Destiny Atlas
+# Handover: Holy Moo (was Destiny Atlas)
 
 Updated 16 December 2026. This file is the single source of truth for whoever (person or Claude) picks the project up next. Read it before changing anything.
 
@@ -6,9 +6,9 @@ Owner: Po (GitHub `popo54321`), based in Bangkok (UTC+7). Po prefers plain, dire
 
 Live site: https://popo54321.github.io/Destiny-Atlas/ (GitHub Pages, deployed on every push to `main`). Repository: `popo54321/Destiny-Atlas` (renamed from `Bazi-and-I-Ching-Reading` on 15 December 2026; GitHub redirects the old repository address). Saved data lives in the browser under the same `popo54321.github.io` site, so it carried over; the storage keys still start with `bazi.` and must stay that way.
 
-Name: **Destiny Atlas** (Po's choice, 15 December 2026), tagline "Your chart and your good days, from six traditions". The first tab is the atlas: an old adventure map with a compass, where each culture is a place to tap (`src/pages/home/`). Oracle Isle on the map opens the Fortune telling tab.
+Name: **Holy Moo** (Po's choice, 16 December 2026; มู as in มูเตลู), with a round cartoon cow with a gold halo as its mascot. Tagline "Good fortune from every tradition", in Thai "รวมทุกเรื่องมู จากทั่วโลก". The first tab is the home page: the cow says hello with today's luck, then one big tile per section (`src/pages/home/`). Before that the app was **Destiny Atlas** (15 December 2026), whose first tab was an old adventure map.
 
-New name to come: **Holy Moo**, with a cow as its mascot (Po's choice, 16 December 2026; มู as in มูเตลู). It belongs to the wider app (ROADMAP step 13), which is built on the branch `next` and tried out at https://popo54321.github.io/Destiny-Atlas/next/. The live app stays Destiny Atlas until `next` replaces `main`. See "Test version (next)" at the end of this file.
+The rename and the new look are on the branch `next` only (ROADMAP step 13), tried out at https://popo54321.github.io/Destiny-Atlas/next/. The live app on `main` stays Destiny Atlas until `next` replaces `main`. See "Holy Moo look and mascot" and "Test version (next)" at the end of this file.
 
 ## 1. The goal
 
@@ -37,9 +37,9 @@ Other parts:
 - Gender is male or female only (Po's call, December 2026), so luck pillars, 大運/대운, 大限 and the Gua number always compute. Older saved people, the saved "my chart" and imported people files with `'unspecified'` or no gender load as male (`normaliseForm` in `people.ts`, `normaliseGender` in `chart.ts`); the old Flying Stars per-person count choice (`bazi.flyingstars.gender.v1`) is deleted on load.
 - `src/systems/systems.ts` and `src/pages/readings/SystemsPage.tsx`: the picking page with each art's origin, how it works, strengths and limits, laid out by group.
 - `src/systems/groups.ts`, `together.ts`, `themes.ts`, `themes.css`, with `GroupPage.tsx` and `TogetherCard.tsx` in `src/pages/readings/`: the Readings tab by tradition, the "Read together" summary and the per-art themes (see "Groups and themes" below).
-- `src/pages/`: one folder per tab page: `home/` (the atlas), `today/`, `readings/` (`ReadPage`, `SystemsPage`, `FamilyPage`, `GroupPage`, `TogetherCard`), `yearahead/`, `match/`, `gooddays/`, `calendar/`, `fortune/`, `learn/` and `export/`. Each holds the page, its smaller parts, its page-only helpers and its tests. What the arts themselves import (the Good days scorers' types and words, the Year ahead, Compatibility and Export engines, the article types) stays in `src/calendar/`, `src/yearahead/`, `src/match/`, `src/export/calendar/` and `src/learn/`. Birth details stays in `src/people/`.
-- `src/sections/`: the sections, a level above the arts. `types.ts` has `SectionModule` (id, name, the ids of its arts, its tabs and its look) and `TabEntry` (a header tab: id, label, atlas note and icon, its lazy page, old addresses in `aliases`, `onHome: false` to leave it off the atlas links). `charts/index.tsx` holds the nine chart arts and the tabs Today, Readings, Year ahead, Compatibility, Good days, Calendar and Export; `fortune/index.ts` holds the four fortune arts and the Fortune telling tab. `registry.ts` has `SECTIONS` and `TAB_ORDER`, the header's order. See "How to add a section".
-- `src/app/tabs.tsx`: the shell's own tabs (Atlas, About the arts, Birth details), `TABS` (the shell's and every section's tabs in `TAB_ORDER`, each with its look) and `tabOf`, which turns an address such as `#chart` into a tab. `App.tsx` draws the header, the page and the atlas links from `TABS`. `src/core/ui/lazyPage.ts` is `React.lazy` with the reload-once rule for pages left open across a deploy.
+- `src/pages/`: one folder per tab page: `home/` (the home page), `today/`, `readings/` (`ReadPage`, `SystemsPage`, `FamilyPage`, `GroupPage`, `TogetherCard`), `yearahead/`, `match/`, `gooddays/`, `calendar/`, `fortune/`, `learn/` and `export/`. Each holds the page, its smaller parts, its page-only helpers and its tests. What the arts themselves import (the Good days scorers' types and words, the Year ahead, Compatibility and Export engines, the article types) stays in `src/calendar/`, `src/yearahead/`, `src/match/`, `src/export/calendar/` and `src/learn/`. Birth details stays in `src/people/`.
+- `src/sections/`: the sections, a level above the arts. `types.ts` has `SectionModule` (id, name, a one-line note for its home-page tile, the ids of its arts, its tabs and its look) and `TabEntry` (a header tab: id, label, note and icon for its home-page link, its lazy page, old addresses in `aliases`, `onHome: false` for the home tab itself). `charts/index.tsx` holds the nine chart arts and the tabs Today, Readings, Year ahead, Compatibility, Good days, Calendar and Export; `fortune/index.ts` holds the four fortune arts and the Fortune telling tab. `registry.ts` has `SECTIONS` and `TAB_ORDER`, the header's order. See "How to add a section".
+- `src/app/tabs.tsx`: the shell's own tabs (Home, About the arts, Birth details), `TABS` (the shell's and every section's tabs in `TAB_ORDER`, each with its look) and `tabOf`, which turns an address such as `#chart` into a tab. `App.tsx` draws the header and the page from `TABS`; the home tab builds its section tiles from `SECTIONS`. `src/core/ui/lazyPage.ts` is `React.lazy` with the reload-once rule for pages left open across a deploy.
 - `src/shared/settings.ts`: the one 23:00 day rule shared by chart and calendar.
 - `src/arts/bazi/claude/`: the Bazi `bazi-chart/v1` text export (see `docs/claude-export.md`).
 - `src/export/calendar/` (the document) and `src/pages/export/` (the page): the **Export 匯出** tab, one Markdown document for Claude with profiles, periods and a day-by-day calendar across any of the nine arts (see "Export 匯出 for Claude" below).
@@ -239,11 +239,11 @@ The Today tab (`#today`, `src/pages/today/`) reads the current day for the perso
 
 ## Install as an app, offline (added 15 December 2026)
 
-Destiny Atlas is a progressive web app: it can be added to a phone or computer home screen, opens full screen and works with no connection after the first visit.
+Holy Moo is a progressive web app: it can be added to a phone or computer home screen, opens full screen and works with no connection after the first visit.
 
-- `public/manifest.webmanifest`: name, colours, `start_url` and `scope` `./` (so it works under `/Destiny-Atlas/` or any other path), icons and shortcuts to Today and Good days. Icons in `public/icons/` are drawn by `scripts/make-icons.py` from the compass in `favicon.svg` (192 and 512 px, a 512 px maskable one with a paper background, and a 180 px Apple touch icon).
+- `public/manifest.webmanifest`: name, colours, `start_url` and `scope` `./` (so it works under `/Destiny-Atlas/` or any other path), icons and shortcuts to Today and Good days. Icons in `public/icons/` and `favicon.svg` are drawn by `node scripts/make-icons.ts` from the cow's face (`CowFace` in `src/mascot/Cow.tsx`): 192 and 512 px round ones, a 512 px maskable one on a full pink square, and a 180 px Apple touch icon. Run it again after changing the cow.
 - `public/sw.js`: the service worker, registered in production only (`setUpInstall` in `src/install/install.ts`, called from `main.tsx`). On install it fetches the page, stores it and every same-origin file it links to, and drops built files the new page no longer uses. The page is network-first (updates arrive when online), built files and Google Fonts are cache-first. Change `CACHE` in `sw.js` only to throw the whole cache away.
-- `src/install/InstallButton.tsx` (on the atlas page): uses the browser's install prompt where there is one (Chrome, Edge, Samsung Internet), shows Safari's Share, then Add to Home Screen steps on iPhone and iPad, and general steps elsewhere. Hidden text says "Installed" when the app is already running from the home screen.
+- `src/install/InstallButton.tsx` (on the home page): uses the browser's install prompt where there is one (Chrome, Edge, Samsung Internet), shows Safari's Share, then Add to Home Screen steps on iPhone and iPad, and general steps elsewhere. Hidden text says "Installed" when the app is already running from the home screen.
 - Saved people stay in the browser's storage for the site, which the installed app shares with the browser on Android and computers. On iPhone, the home-screen app has its own storage, so people saved in Safari need to be downloaded and loaded into the app once (Birth details, download and load).
 
 ## Android app (added 16 December 2026)
@@ -264,7 +264,7 @@ There is an Android app people can download and install from GitHub, outside the
 - The workflow never prints or uploads the keystore or passwords, and deletes the key file at the end of the job, even when a step fails.
 - **Keep a backup of `destiny-atlas.p12` and its password somewhere safe outside GitHub** (a password manager). GitHub secrets cannot be read back. If the key is lost, no update to the app can install over the old one: everyone would have to uninstall and install again.
 - **Address bar**: Android can only open the site full screen if the domain root serves a `/.well-known/assetlinks.json` naming the app (Digital Asset Links). This site lives under `/Destiny-Atlas/`, not at the root of `popo54321.github.io`, and Po decided on 16 December 2026 against a second repository for it. So the app shows a thin address bar at the top. That is expected. Don't add a `.well-known` folder to this repository: it would be served under `/Destiny-Atlas/`, where Android does not look.
-- The button: `src/install/AndroidDownload.tsx`, inside the install button on the atlas page. It shows only in a browser on Android, and not inside the installed app (opened full screen, or opened by the Android app, which tells the page its address starts with `android-app://` and the package id). Next to it, a note says the phone will ask to let the browser "install unknown apps". Words are in `src/install/words.ts` and `words.th.ts`.
+- The button: `src/install/AndroidDownload.tsx`, inside the install button on the home page. It shows only in a browser on Android, and not inside the installed app (opened full screen, or opened by the Android app, which tells the page its address starts with `android-app://` and the package id). Next to it, a note says the phone will ask to let the browser "install unknown apps". Words are in `src/install/words.ts` and `words.th.ts`.
 - Where it links: `REAL_APK_RELEASED` in `src/install/android.ts`. It is `true` since the first real release (`android-v1`, 16 December 2026), so the button gives `releases/latest/download/destiny-atlas.apk`. Set it back to `false` only if the real releases are ever removed; the button then gives the test build and says so.
 
 ## Year ahead 流年 (added 15 December 2026)
@@ -317,7 +317,7 @@ Po asked for the birth-time choices to work for every art, not only Bazi. Set on
 
 The `learn` tab (`src/learn/`). Each art has one article in its own folder, `src/arts/<id>/article.ts` (the I Ching's is Plum Blossom's), shaped by `Article` in `src/learn/types.ts`: a summary, sections of paragraphs (with an optional list), terms and further reading. `articles/index.ts` sets the order of the buttons from the registry. The page remembers the last art read in `bazi.learn.v1` and takes that art's colours (the I Ching uses the Bazi look).
 
-Every article has an "In Destiny Atlas" section. When a feature changes, update that section in the same pull request so the article never promises something the app does not do. `learn.test.tsx` checks that every art in `SYSTEMS` has an article, that each is long enough, and that the text avoids the usual AI filler words.
+Every article has an "In Holy Moo" section ("ใน Holy Moo" in Thai). When a feature changes, update that section in the same pull request so the article never promises something the app does not do. `learn.test.tsx` checks that every art in `SYSTEMS` has an article, that each is long enough, and that the text avoids the usual AI filler words.
 
 ## Calendar files (.ics) (added 15 December 2026)
 
@@ -397,11 +397,11 @@ The six cultures (`GROUPS` in `src/systems/groups.ts`) sit in three families (`F
 
 ## Looks: one for the shared pages, one per art
 
-The shared pages (header, tabs, Today, Birth details, Good days and the rest) always wear the atlas look: ink blue and brass on map paper (`ATLAS` in `src/systems/themes.ts`, the root variables in `src/index.css`). `usePageArt` no longer re-themes the whole page; it is kept so pages need no change. Each art's own sections (its section on Readings, its calendar, its culture header and summary) carry `data-art` and that art's colours, and `src/systems/artStyles.css` gives each art a style of its own: Bazi a seal and ink frame, Zi Wei a field of stars, Feng shui luopan rings, Nine Star Ki washi hairlines and a red sun, Saju 단청 stripes, Thai a gold frame with ลายกนก corners, Hindu a temple arch with lotus marks, Western an engraved double rule with small capitals, and Numerology graph paper with numbered steps.
+The shared pages (header, tabs, Today, Birth details, Good days and the rest) always wear the app's own look, since step 13 the Holy Moo look (see "Holy Moo look and mascot"; still named `ATLAS` in `src/systems/themes.ts`, with the root variables in `src/index.css`). `usePageArt` no longer re-themes the whole page; it is kept so pages need no change. Each art's own sections (its section on Readings, its calendar, its culture header and summary) carry `data-art` and that art's colours, and `src/systems/artStyles.css` gives each art a style of its own: Bazi a seal and ink frame, Zi Wei a field of stars, Feng shui luopan rings, Nine Star Ki washi hairlines and a red sun, Saju 단청 stripes, Thai a gold frame with ลายกนก corners, Hindu a temple arch with lotus marks, Western an engraved double rule with small capitals, and Numerology graph paper with numbered steps.
 
 ## Entertainment notice
 
-Po asked on 16 December 2026 that the app say plainly it is for entertainment only and cannot predict the future. The footer of every page (`App.tsx`) and the map home (`.atlas-fun` in `AtlasHome.tsx`) say so in both languages. Keep it on any new section.
+Po asked on 16 December 2026 that the app say plainly it is for entertainment only and cannot predict the future. The footer of every page (`App.tsx`) and the home page (`.moo-fun` in `src/pages/home/HomePage.tsx`) say so in both languages. Keep it on any new section.
 
 ## Rebuild plan (step 12)
 
@@ -432,7 +432,7 @@ The full review and plan are in `docs/architecture.md` (16 December 2026, at com
 1. Make a folder `src/sections/<id>/` with an `index.ts` (or `.tsx`) that exports a `SectionModule`: its name in English and Thai, the ids of its arts, its tabs and its look (`ATLAS_LOOK`, or a `{ id, theme }` of its own for the root's `data-look` and colours). Load each tab's page with `lazyPage(() => import(...))`, so its code stays out of the first download.
 2. Add its id to `SectionId` in `src/sections/types.ts` and the section to `SECTIONS` in `src/sections/registry.ts`.
 
-Its tabs then show in the header and as links on the atlas page, and their addresses open them. A tab not named in `TAB_ORDER` goes at the end; add its id there to put it somewhere else. Write every label and note in plain words in both languages, and keep the entertainment notice (the footer does this for every tab). A new tab id must never reuse an old one, and old ids go in `aliases` if a tab is renamed.
+Its tabs then show in the header and as links in its own tile on the home page (give the section a `note` for the tile, and a picture in `src/pages/home/pictures.tsx`, or it gets the cow's face), and their addresses open them. A tab not named in `TAB_ORDER` goes at the end; add its id there to put it somewhere else. Write every label and note in plain words in both languages, and keep the entertainment notice (the footer does this for every tab). A new tab id must never reuse an old one, and old ids go in `aliases` if a tab is renamed.
 
 ## Readings page filters and birth-time choices (16 December 2026)
 
@@ -441,7 +441,7 @@ Its tabs then show in the header and as links on the atlas page, and their addre
 
 ## Tab order (16 December 2026)
 
-- The tabs run by what people come to do: Atlas (the map) and Today first, then about you (Readings, Year ahead, Compatibility), then planning (Good days, Calendar), then asking a question (Fortune telling), then learning (About the arts), and last the setup and tools (Birth details, Export). The order lives in `TAB_ORDER` in `src/sections/registry.ts`; the atlas page's links follow it. Tab ids and links such as `#chart` and `#iching` are unchanged.
+- The tabs run by what people come to do: Home and Today first, then about you (Readings, Year ahead, Compatibility), then planning (Good days, Calendar), then asking a question (Fortune telling), then learning (About the arts), and last the setup and tools (Birth details, Export). The order lives in `TAB_ORDER` in `src/sections/registry.ts`; the home page's links follow it. Tab ids and links such as `#chart` and `#iching` are unchanged.
 
 ## Plain words (ROADMAP 8e)
 
@@ -484,7 +484,7 @@ Po wants to turn the app into Holy Moo (ROADMAP step 13) without touching the ap
 | Address | https://popo54321.github.io/Destiny-Atlas/ | https://popo54321.github.io/Destiny-Atlas/next/ |
 | Built with | `npm run build` | `npm run build:next` (Vite's `next` mode) |
 | Saved data | the 34 keys in `core/store/keys.ts`, unchanged | the same keys with `next:` in front |
-| Home-screen name | Destiny Atlas | Holy Moo (test) |
+| Home-screen name | Destiny Atlas (Holy Moo once `next` is merged) | Holy Moo (test) |
 | Header | as now | a red "Test version" (เวอร์ชันทดลอง) badge after the name |
 | Android download button | shown on Android | hidden: the Android app opens the live site |
 
@@ -500,7 +500,20 @@ Po wants to turn the app into Holy Moo (ROADMAP step 13) without touching the ap
 
 1. On `next`, merge `main` in (`git merge origin/main`), so nothing on the live app is lost, and push. Wait for "Test version (next)" to pass and check the test address once more.
 2. Open a pull request from `next` into `main`. Use a merge commit, not a squash, so `next` can carry on from it. Wait for the "build" check, then merge.
-3. There is no flag to turn off: `main` is built with `npm run build`, which is always the live channel. The push to `main` deploys the new app at the main address, with the live keys and no prefix, no badge and the real manifest name. If the new name should show on home screens, change `name` and `short_name` in `public/manifest.webmanifest` and the iPhone title in `index.html` as part of the rename, and keep the manifest `id` as `./` and the Android package id as it is, so installed apps update in place.
+3. There is no flag to turn off: `main` is built with `npm run build`, which is always the live channel. The push to `main` deploys the new app at the main address, with the live keys and no prefix, no badge and the real manifest name. The manifest `name` and `short_name` and the iPhone title in `index.html` already say Holy Moo on `next`, so home screens show the new name. Keep the manifest `id` as `./` and the Android package id as it is, so installed apps update in place. The Android app's own name in `android/twa-manifest.json` still says Destiny Atlas: changing it needs a new Android build, so ask Po first.
 4. Everyone, Po included, then sees their own live data in the new app: the `next:` copies are not moved back. If Po saved people or changes in the test version that they want to keep, they download them there first (Birth details, download) and load the file in the live app afterwards. The `next:` keys left in their browser do no harm; they are only read by a test version.
 5. After that, either keep `next` going for the next round (it already matches `main`), or delete the branch: the next deploy then leaves `/next/` out. The Android app needs nothing: it opens the live site and gets the new version on its next start. Keep the `next` channel code (`channel.ts`, `.env.next`, the plugin in `vite.config.ts`, `next.yml`) for the next round.
+
+## Holy Moo look and mascot (added 16 December 2026, on `next`)
+
+ROADMAP step 13: the rename and the new look. Po asked for a warm, playful feel rather than a dark, mystical one.
+
+- **Name.** Holy Moo in the title, header, footer, web manifest (`Holy Moo (test)` in the test build, from `vite.config.ts`), iPhone home-screen title, the "In Holy Moo" part of each article, the Export document's opening line and the `.ics` files (`PRODID` and "Picked by Holy Moo"). In Thai the brand stays "Holy Moo", with "รวมทุกเรื่องมู จากทั่วโลก" under it. Left as they were on purpose: the storage keys (`bazi.` and `bazi-calendar-settings`), the people-file kind `bazi-iching-people`, download file names, the `.ics` event UIDs (`@destiny-atlas`, so a calendar updates an event instead of adding a copy), the offline caches (`destiny-atlas-v1`), the repository address, the Android package id and everything in `android/`.
+- **Golden files.** Only the lines that name the app changed: the Export document's first line in the four `export-*.txt` files, and `PRODID` and `DESCRIPTION` in `gooddays-ics.txt` and `today.txt`. The `.ics` lines are folded at 75 bytes, so the shorter name moved the folds in those events; unfolded, the files match the old ones with the name swapped. Nothing else moved.
+- **Mascot.** `src/mascot/Cow.tsx`, hand-drawn SVG, no image files. `Cow` takes a `pose` (`greet`, `herbs`, `bracelet`, `wai`), a `size` and an optional `title` (with no title it is decoration, hidden from screen readers). `CowGreeting`, `CowHerbs`, `CowBracelet` and `CowWai` are the four poses; `CowFace` is the head and halo alone, for the header and the icons. Colours are in `src/mascot/colours.ts`. The cow waves on the home page and while a page loads; the other three poses stand for the sections to come in the home page's "Coming soon" row (herbs and remedies, charms, places to pray). Use them on those sections when they are built.
+- **Home page.** `src/pages/home/HomePage.tsx` and `home.css` replace the atlas map. The cow says hello to the person chosen in the header, with today's luck in one line: `TodayLine.tsx` in `src/pages/today/` gives the Today tab's overall verdict (`combine`) and `artDayLine`, with the purpose, place, hours and arts the Today tab has saved; it loads after the page. Then one tile per section in `SECTIONS` (name, `note`, a picture from `pictures.tsx`, and a link to each of its tabs; the Destiny tile also has the six culture buttons that open Readings at that culture), "Coming soon", and "More" for About the arts and Birth details. The entertainment notice and the install button sit under the hello. The chart section is now called "Destiny" / "ดวงชะตา".
+- **Shell look.** Cream paper (`#fff7ea`) washed with soft pink, light gold and a little green; berry pink (`#a3325f`) for buttons, active tabs and links; plum (`#6b2440`) for headings; gold for anything lucky (the grade tag on the home page); green (`--moo-green`) kept for herbs and nature. The header is a rounded card with the cow's face; tabs and buttons are larger pills; cards have 18 px corners. The extra colours are `--moo-*` variables in `src/index.css`.
+- **Fonts.** Headings outside the arts use Mitr (Google Fonts, with Thai and Latin, loaded in `index.html` like the others) through `--display`. Body text stays Noto Sans Thai. `--serif` is unchanged, because some arts use it for numbers and dates, and each art's headings keep its own `--heading-font`. The IM Fell fonts of the atlas map are no longer loaded.
+- **Arts keep their looks.** Each art's sections still carry `data-art` and the art's theme from `themes.ts` and `artStyles.css`; none of those changed.
+- **Checks.** `npm run contrast` and `npm run contrast -- --next` pass with the new colours, and no tab scrolls sideways at 320, 390 or 820 px wide, in either language. Tests: `src/mascot/cow.test.tsx`, `src/pages/home/home.test.tsx`, and the Thai home page in `src/pages/readings/thai.test.tsx`.
 

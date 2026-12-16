@@ -13,7 +13,7 @@ type SectionId = 'charts' | 'fortune'
 export interface TabProps {
   /** Open another tab by its id (an unknown id does nothing). */
   go: (tab: string) => void
-  /** Every tab in header order, for pages that link to the others (the atlas). */
+  /** Every tab in header order, for pages that link to the others. */
   tabs: readonly TabEntry[]
 }
 
@@ -23,15 +23,15 @@ export interface TabEntry {
   id: string
   /** The tab's button, English and Thai. */
   label: Tr
-  /** The line under the tab's link on the atlas page. */
+  /** The line under the tab's link on the home page. */
   note: Tr
-  /** The icon beside the tab's link on the atlas page. */
+  /** The icon beside the tab's link on the home page. */
   icon: string
   /** The page, loaded when the tab is first opened. */
   Page: LazyExoticComponent<ComponentType<TabProps>>
   /** Old addresses that still open this tab: '#chart' opens Readings, '#iching' Fortune telling. */
   aliases?: readonly string[]
-  /** False to leave the tab off the atlas page's links (the atlas itself, Readings). */
+  /** False for a tab that is not a link of its own (the home page itself). */
   onHome?: boolean
   /** False while the page is still being built: the tab stays hidden. */
   ready?: boolean
@@ -40,12 +40,14 @@ export interface TabEntry {
 /** One section in the registry. */
 export interface SectionModule {
   id: SectionId
-  /** The section's name, English and Thai. */
+  /** The section's name, English and Thai: the title of its tile on the home page. */
   name: Tr
+  /** One line under the name on the home page: what the section holds. */
+  note: Tr
   /** The ids of the arts in the section, in its own order. Ids only, so no art code loads with the shell. */
   arts: readonly string[]
   /** The tabs the section adds to the header. */
   tabs: readonly TabEntry[]
-  /** The look its tabs wear; the arts inside keep their own. Both sections today wear the atlas look. */
+  /** The look its tabs wear; the arts inside keep their own. Both sections today wear the app's own look. */
   look: PageLook
 }
