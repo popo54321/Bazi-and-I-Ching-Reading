@@ -11,6 +11,7 @@ import { YA_WORDS } from './words'
 import { pick, tr, useLang, type Lang, type Tr } from '../i18n/lang'
 import { dateAtOffset } from '../core/time'
 import { KEYS, readJson, writeJson } from '../core/store'
+import { Head } from '../systems/PlainTerm'
 
 const TONE: Record<Tone, Tr> = {
   good: { en: 'Good', th: 'ดี' },
@@ -52,6 +53,20 @@ function startChoices(lang: Lang, now = new Date()) {
   })
 }
 
+/** What an art says: the everyday words first, the art's own term after them in small grey type. */
+function Said({ title, text, term, lang }: { title: string; text: string; term: string; lang: Lang }) {
+  return (
+    <span className="small">
+      <b>
+        {title}
+        {lang === 'th' ? '' : '.'}
+      </b>
+      {text ? ` ${text}` : ''}
+      {term ? <span className="muted ya-term">{term}</span> : null}
+    </span>
+  )
+}
+
 function MonthCard({ m, lang }: { m: YaMonth; lang: Lang }) {
   const w = pick(YA_WORDS, lang)
   const rated = m.arts.filter((a) => a.tone !== 'neutral').length
@@ -74,13 +89,7 @@ function MonthCard({ m, lang }: { m: YaMonth; lang: Lang }) {
           <li key={a.art}>
             <span className="ya-art-name">{w.art[a.art]?.name ?? a.art}</span>
             <span className={`ya-tone ${a.tone}`}>{toneWord(a.tone)}</span>
-            <span className="small">
-              <b>
-                {a.title}
-                {lang === 'th' ? '' : '.'}
-              </b>{' '}
-              {a.text}
-            </span>
+            <Said title={a.title} text={a.text} term={a.term} lang={lang} />
           </li>
         ))}
       </ul>
@@ -147,7 +156,7 @@ export default function YearAheadPage() {
   const ya = useMemo(() => (full ? filterYear(full, hidden) : null), [full, hidden])
   const allArts = full ? yearArts(full) : []
   const artName = (a: ArtId) => w.art[a]?.name ?? a
-  const title = tr({ en: 'Year ahead 流年', th: 'ปีข้างหน้า 流年' })
+  const title = <Head l={[tr({ en: 'Year ahead', th: 'ปีข้างหน้า' }), '流年']} />
 
   if (!who || !person || !ya) {
     return (
@@ -237,13 +246,7 @@ export default function YearAheadPage() {
               <li key={k}>
                 <span className="ya-date">{fmtYmd(e.date, lang)}</span>
                 <span className="ya-art-name">{w.art[e.art]?.name ?? e.art}</span>
-                <span className="small">
-                  <b>
-                    {e.title}
-                    {lang === 'th' ? '' : '.'}
-                  </b>{' '}
-                  {e.text}
-                </span>
+                <Said title={e.title} text={e.text} term={e.term} lang={lang} />
               </li>
             ))}
           </ul>
