@@ -1,7 +1,7 @@
 // Stem and branch relation tables and the one pair finder (docs/architecture.md, PR 3).
 // Tables follow common Bazi teaching; schools differ on a few details.
 // Each art keeps its own labels and output order: it asks for the kinds it wants, in its order,
-// and words the hits itself (interact.ts here, shared/analysis.ts, systems/saju/saju.ts).
+// and words the hits itself (interact.ts here, shared/analysis.ts, arts/saju/relations.ts).
 // Imports end in .ts so the plain-Node calendar script can load this file.
 
 import type { Branch, Pillar } from './tables.ts'

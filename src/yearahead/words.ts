@@ -17,13 +17,12 @@ import { NUMEROLOGY_YA_EN, type NumerologyYaWords } from '../arts/numerology/yea
 import { THAI_YA_EN, type ThaiYaWords } from '../arts/thai/yearAheadWords'
 import { VEDIC_YA_EN, type VedicYaWords } from '../arts/vedic/yearAheadWords'
 import { ZIWEI_YA_EN, type ZiweiYaWords } from '../arts/ziwei/yearAheadWords'
+import { SAJU_YA_EN, type SajuYaWords } from '../arts/saju/yearAheadWords'
 import { TH } from './words.th'
 import { andList as list } from '../core/text'
 import { areasOf } from './areas'
 import type { ArtId } from '../arts/types'
 
-
-export type Samjae = '들삼재' | '눌삼재' | '날삼재'
 
 /**
  * Every month row and date on the page has a title and text in everyday words,
@@ -69,11 +68,7 @@ export interface YaWords {
   ninestar: NineStarYaWords
   ziwei: ZiweiYaWords
   numerology: NumerologyYaWords
-  saju: {
-    title: (kind: Samjae) => string
-    text: string
-    term: (stem: string, branch: string, kind: Samjae) => string
-  }
+  saju: SajuYaWords
   thai: ThaiYaWords
 }
 
@@ -83,12 +78,6 @@ const date = (d: YMD) => `${d.day} ${SHORT[d.month - 1]} ${d.year}`
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 const pointName = (b: string) => (b === 'Ascendant' ? 'rising sign' : b === 'Midheaven' ? 'Midheaven (career point)' : b)
-const SAMJAE_WAY: Record<Samjae, string> = { 들삼재: 'coming in', 눌삼재: 'staying', 날삼재: 'going out' }
-const SAMJAE_TITLE: Record<Samjae, string> = {
-  들삼재: 'The first of three careful years begins',
-  눌삼재: 'The second of three careful years begins',
-  날삼재: 'The last of three careful years begins',
-}
 const VERDICT_WORD: Record<Verdict, string> = { favourable: 'a good year', mixed: 'a mixed year', challenging: 'a demanding year' }
 const hit = (a: Aspect) => `${a.a} ${a.name.toLowerCase()} your ${pointName(a.b)}`
 
@@ -161,11 +150,7 @@ export const EN: YaWords = {
   ninestar: NINESTAR_YA_EN,
   ziwei: ZIWEI_YA_EN,
   numerology: NUMEROLOGY_YA_EN,
-  saju: {
-    title: (kind) => SAMJAE_TITLE[kind],
-    text: 'Korean folk belief gives everyone three careful years in every twelve. Keep big starts modest and well prepared, and take extra care with risky deals, contracts and travel.',
-    term: (stem, branch, kind) => `삼재 (三災), ${kind} (${SAMJAE_WAY[kind]}): the ${stem}${branch} year, from 입춘`,
-  },
+  saju: SAJU_YA_EN,
   thai: THAI_YA_EN,
 }
 

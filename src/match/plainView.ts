@@ -4,7 +4,7 @@
 // The full traditional lines stay in words.ts and words.th.ts: they sit under
 // "Details" on the page, and "Copy for Claude" prints the English ones unchanged.
 // The Thai is in plainView.th.ts.
-import type { Element, TenGod } from '../core/ganzhi'
+import type { TenGod } from '../core/ganzhi'
 import { TEN_GOD_EN } from '../core/ganzhi'
 import { NUMEROLOGY_MATCH_PLAIN_EN, type NumerologyMatchPlainWords } from '../arts/numerology/matchWords'
 import { THAI_MATCH_PLAIN_EN, type ThaiMatchPlainWords } from '../arts/thai/matchWords'
@@ -12,16 +12,14 @@ import { VEDIC_MATCH_PLAIN_EN, type VedicMatchPlainWords } from '../arts/vedic/m
 import { ZIWEI_MATCH_PLAIN_EN, type ZiweiMatchPlainWords } from '../arts/ziwei/matchWords'
 import { NINESTAR_MATCH_PLAIN_EN, type NineStarMatchPlainWords } from '../arts/ninestar/matchWords'
 import { FLYINGSTARS_MATCH_PLAIN_EN, type FlyingStarsMatchPlainWords } from '../arts/flyingstars/matchWords'
-import { elKo } from '../systems/saju/korean'
+import { SAJU_MATCH_PLAIN_EN, type SajuMatchPlainWords } from '../arts/saju/matchWords'
 import type { Aspect } from '../arts/western/western'
 import type { Lang } from '../i18n/lang'
 import type { BranchKind } from './words'
 import { TH } from './plainView.th'
 import type { ArtId } from '../arts/types'
 
-export type SajuNeed = '용신' | '희신' | '기신' | '구신'
-
-export interface MatchPlainWords extends NumerologyMatchPlainWords, ThaiMatchPlainWords, VedicMatchPlainWords, NineStarMatchPlainWords, ZiweiMatchPlainWords, FlyingStarsMatchPlainWords {
+export interface MatchPlainWords extends NumerologyMatchPlainWords, ThaiMatchPlainWords, VedicMatchPlainWords, NineStarMatchPlainWords, ZiweiMatchPlainWords, FlyingStarsMatchPlainWords, SajuMatchPlainWords {
   // The page
   looksAt: (method: string) => string
   details: (art: string) => string
@@ -47,12 +45,6 @@ export interface MatchPlainWords extends NumerologyMatchPlainWords, ThaiMatchPla
   husband: (me: string, other: string) => string
   supply: (good: boolean, other: string, me: string) => string
   supplyTerm: (good: boolean, other: string, me: string, el: string) => string
-  saju: Record<SajuNeed, (other: string, me: string) => string>
-  sajuTerm: (other: string, me: string, e: Element, need: SajuNeed) => string
-  outerTerm: (x: string, y: string, group: string | null) => string
-  innerStem: string
-  innerStemTerm: (x: string, y: string) => string
-  innerBranchTerm: (x: string, y: string, love: boolean, group: string) => string
 
   // Hindu and Western
   noTimes: string
@@ -120,17 +112,7 @@ const EN: MatchPlainWords = {
   husband: (me, o) => `${me} feels a strong pull towards ${o}, with some pressure.`,
   supply: (good, o, me) => (good ? `${o} brings what ${me} lacks, so time together tops ${me} up.` : `${o} brings more of what ${me} already has too much of, so ${me} can feel crowded or drained.`),
   supplyTerm: (good, o, me, el) => `${o}'s strongest element, ${el}, is ${good ? `useful to ${me} (喜用神)` : `too much for ${me} (忌神)`}`,
-  saju: {
-    용신: (o, me) => `${o} brings the very thing ${me} needs most: strong support.`,
-    희신: (o, me) => `${o} brings something that helps ${me}.`,
-    기신: (o, me) => `${o} brings more of what wears ${me} down.`,
-    구신: (o, me) => `${o} feeds what wears ${me} down.`,
-  },
-  sajuTerm: (o, me, e, need) => `${o}'s strongest element ${elKo(e)} is ${me}'s ${need}`,
-  outerTerm: (x, y, g) => `겉궁합 (outer match): ${x} + ${y}${g ? `, ${g}` : ''}`,
-  innerStem: 'Deep down you are naturally close: your core elements fit together.',
-  innerStemTerm: (x, y) => `속궁합 (inner match): day stems ${x} + ${y}, 천간합 (天干合)`,
-  innerBranchTerm: (x, y, love, g) => `속궁합 (inner match): day branches ${x} + ${y}, ${g}${love ? ', 배우자궁' : ''}`,
+  ...SAJU_MATCH_PLAIN_EN,
 
   ...ZIWEI_MATCH_PLAIN_EN,
 

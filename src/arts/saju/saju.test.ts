@@ -4,7 +4,9 @@ import { computeChart, lifeStage } from '../../chart/engine/chart'
 import { STEMS } from '../../core/ganzhi'
 import { dayPillar, koreanMonth, lunarDate, solarOfLunar } from './almanac'
 import { JIJANGGAN } from './korean'
-import { johuStems, sajuChart, samjaeBranches, seun, shinsal12, SHINSAL12 } from './saju'
+import { johuStems, sajuChart } from './chart'
+import { seun } from './daeun'
+import { samjaeBranches, shinsal12, SHINSAL12 } from './sinsal'
 import { nextSamjae, sajuReading, sajuText } from './reading'
 
 const po = computeChart({

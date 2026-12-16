@@ -37,8 +37,8 @@ import { PLAIN_LUCK, plainFacts } from '../chart/plainLuck';
 import { PLAIN_CHART } from '../chart/plainChart';
 import { BAZI_WORDS } from '../reading/baziWords';
 import { godUse } from './gooddays/hourUse';
-import { OFFICERS } from '../systems/saju/almanac';
-import { OFFICER_TH as OFFICER_TH_KO } from '../systems/saju/almanac.th';
+import { OFFICERS } from '../arts/saju/almanac';
+import { OFFICER_TH as OFFICER_TH_KO } from '../arts/saju/almanac.th';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];

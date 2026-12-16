@@ -13,8 +13,9 @@ import { NUMEROLOGY_YA_TH } from '../arts/numerology/yearAheadWords.th'
 import { THAI_YA_TH } from '../arts/thai/yearAheadWords.th'
 import { VEDIC_YA_TH } from '../arts/vedic/yearAheadWords.th'
 import { ZIWEI_YA_TH } from '../arts/ziwei/yearAheadWords.th'
+import { SAJU_YA_TH } from '../arts/saju/yearAheadWords.th'
 import { TH as WESTERN_TH } from '../arts/western/words.th'
-import type { Samjae, YaWords } from './words'
+import type { YaWords } from './words'
 import { areasOf } from './areas'
 
 const MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม']
@@ -24,12 +25,6 @@ const list = thaiList
 
 const VERDICT: Record<Verdict, string> = { favourable: 'ปีที่ดี', mixed: 'ปีกลาง ๆ มีทั้งดีและไม่ดี', challenging: 'ปีที่ต้องระวัง' }
 
-const SAMJAE_TITLE: Record<Samjae, string> = {
-  들삼재: 'เข้าปีแรกในสามปีที่ต้องระวัง',
-  눌삼재: 'เข้าปีที่สองในสามปีที่ต้องระวัง',
-  날삼재: 'เข้าปีสุดท้ายในสามปีที่ต้องระวัง',
-}
-const SAMJAE_WAY: Record<Samjae, string> = { 들삼재: 'ขาเข้า', 눌삼재: 'ขาอยู่', 날삼재: 'ขาออก' }
 
 /** A planet or point in the Western chart, with the career point spelt out. */
 const westernPoint = (b: string) => (b === 'Midheaven' ? 'จุดกลางฟ้า (จุดการงาน)' : WESTERN_TH.point[b as keyof typeof WESTERN_TH.point])
@@ -107,10 +102,6 @@ export const TH: YaWords = {
   ninestar: NINESTAR_YA_TH,
   ziwei: ZIWEI_YA_TH,
   numerology: NUMEROLOGY_YA_TH,
-  saju: {
-    title: (kind) => SAMJAE_TITLE[kind],
-    text: 'ความเชื่อพื้นบ้านเกาหลีถือว่าทุกสิบสองปี ทุกคนมีสามปีที่ต้องระวัง ปีแบบนี้ให้เริ่มเรื่องใหญ่แต่พอดีและเตรียมตัวให้พร้อม ระวังดีลเสี่ยง สัญญา และการเดินทางเป็นพิเศษ',
-    term: (stem, branch, kind) => `ปี 삼재 (三災) ${kind} ${SAMJAE_WAY[kind]} คือปี ${stem}${branch} นับจาก 입춘`,
-  },
+  saju: SAJU_YA_TH,
   thai: THAI_YA_TH,
 }

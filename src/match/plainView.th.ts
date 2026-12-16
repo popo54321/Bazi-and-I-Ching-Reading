@@ -4,7 +4,7 @@
 // นาฑี and กุชโทษ), so a term has the same name on the Readings page.
 import type { Element } from '../core/ganzhi'
 import { ELEMENT as E, TEN_GOD } from '../reading/baziWords.th'
-import { elKo } from '../systems/saju/korean'
+import { SAJU_MATCH_PLAIN_TH } from '../arts/saju/matchWords.th'
 import type { Aspect } from '../arts/western/western'
 import type { MatchPlainWords } from './plainView'
 import type { BranchKind } from './words'
@@ -30,7 +30,6 @@ const BRANCH_FRAG: Record<BranchKind, string> = {
 }
 const BRANCH_TERM: Record<BranchKind, string> = { same: 'กิ่งเดียวกัน', combine: '六合', trine: '三合', clash: '六沖', harm: '六害', punish: '刑', destroy: '破', wonjin: '원진 怨嗔', none: 'ไม่มีความสัมพันธ์พิเศษ' }
 
-const sajuEl = (e: Element) => `ธาตุ${E[e]} ${elKo(e)}`
 
 export const TH: MatchPlainWords = {
   looksAt: (m) => `ดูจาก${m}`,
@@ -70,17 +69,7 @@ export const TH: MatchPlainWords = {
   husband: (me, o) => `${me} รู้สึกถูกดึงดูดเข้าหา ${o} แรง แต่มีแรงกดดันอยู่บ้าง`,
   supply: (good, o, me) => (good ? `${o} มีสิ่งที่ ${me} ขาด อยู่ด้วยกันแล้ว ${me} ได้แรงเติม` : `${o} มีสิ่งที่ ${me} มีเกินอยู่แล้ว ${me} จึงอาจรู้สึกอึดอัดหรือหมดแรง`),
   supplyTerm: (good, o, me, el) => `ธาตุเด่นของ ${o} คือ${el} ${good ? `ธาตุที่ดวงของ ${me} ต้องการ (喜用神)` : `ธาตุที่ดวงของ ${me} มีเกิน (忌神)`}`,
-  saju: {
-    용신: (o, me) => `${o} มีสิ่งที่ ${me} ต้องการมากที่สุด เป็นแรงหนุนที่ดีมาก`,
-    희신: (o, me) => `${o} มีสิ่งที่ช่วยหนุน ${me}`,
-    기신: (o, me) => `${o} เติมสิ่งที่ทำให้ ${me} เหนื่อยล้า`,
-    구신: (o, me) => `${o} ไปเสริมสิ่งที่ทำให้ ${me} เหนื่อยล้า`,
-  },
-  sajuTerm: (o, me, e, need) => `ธาตุเด่นของ ${o} คือ${sajuEl(e)} เป็น ${need} ของ ${me}`,
-  outerTerm: (x, y, g) => `겉궁합 (ดวงคู่ภายนอก) ${x} กับ ${y}${g ? ` เป็น ${g}` : ''}`,
-  innerStem: 'ลึก ๆ แล้วใกล้ชิดกันเองโดยธรรมชาติ ธาตุหลักของทั้งคู่เข้ากันพอดี',
-  innerStemTerm: (x, y) => `속궁합 (ดวงคู่ภายใน) ก้านวัน ${x} กับ ${y} เป็น 천간합 (天干合)`,
-  innerBranchTerm: (x, y, love, g) => `속궁합 (ดวงคู่ภายใน) กิ่งวัน ${x} กับ ${y} เป็น ${g}${love ? ' (배우자궁)' : ''}`,
+  ...SAJU_MATCH_PLAIN_TH,
 
   ...ZIWEI_MATCH_PLAIN_TH,
 

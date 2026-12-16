@@ -1,20 +1,20 @@
-// Calendar export for Korean Saju (Nine Star Ki's is in src/arts/ninestar/export.ts).
-import { lifeStage } from '../../../chart/engine/chart'
-import { pairKey, SIX_CLASH, tenGod, type Branch } from '../../../core/ganzhi'
-import { koreanMonth, type KoreanDay } from '../../../systems/saju/almanac'
-import { BRANCH_KO, BRANCH_TTI, STAGE_KO, TEN_GOD_KO, gzKo } from '../../../systems/saju/korean'
-import { sajuReading, sajuText, sajuYearOf, seunLine } from '../../../systems/saju/reading'
-import { sajuChart, seun, type SajuChart } from '../../../systems/saju/saju'
-import { VERDICT_KO } from '../../../systems/saju/texts'
-import { byMonths, cached, type ExportPerson } from '../context'
-import { dashList as list } from '../../../core/text'
-import { WEEKDAY, type DayRef } from '../range'
-import { isoOf } from '../../../core/time'
-import type { ArtExport } from './types'
+// Korean Saju's section of the calendar export (src/export/calendar): the chart and reading, the
+// 대운 and 세운 in the range, and one line per day from the Korean almanac (만세력).
+import { lifeStage } from '../../chart/engine/chart'
+import { pairKey, SIX_CLASH, tenGod, type Branch } from '../../core/ganzhi'
+import { koreanMonth, type KoreanDay } from './almanac'
+import { BRANCH_KO, BRANCH_TTI, STAGE_KO, TEN_GOD_KO, gzKo } from './korean'
+import { sajuReading, sajuText, sajuYearOf, seunLine } from './reading'
+import { sajuChart, type SajuChart } from './chart'
+import { seun } from './daeun'
+import { VERDICT_KO } from './texts'
+import { byMonths, cached, type ExportPerson } from '../../export/calendar/context'
+import { dashList as list } from '../../core/text'
+import { WEEKDAY, type DayRef } from '../../export/calendar/range'
+import { isoOf } from '../../core/time'
+import type { ArtExport } from '../../export/calendar/arts/types'
 
 const wd = (d: DayRef) => `${d.iso} ${WEEKDAY[d.weekday]}`
-
-// ---------- Korean Saju ----------
 
 const sj = (p: ExportPerson): SajuChart => cached(p.chart, 'saju', () => sajuChart(p.chart))
 const clashes = (a: Branch, b: Branch) => SIX_CLASH.has(pairKey(a, b))

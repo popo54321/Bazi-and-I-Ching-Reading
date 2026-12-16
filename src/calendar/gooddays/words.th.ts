@@ -4,22 +4,22 @@
 // and Western signs and aspects use the Thai names (ราศีเมษ, กุม, ตรีโกณ…).
 // The art's settled Thai comes from its own word set: ทักษา and ฤกษ์ from
 // src/arts/thai, ตำหนัก from Zi Wei, ทิศ from core/luoshu (as Nine Star Ki names them), ก้านฟ้า and
-// กิ่งดิน from Bazi, the 12직 and holidays from src/systems/saju/almanac.th.ts.
+// กิ่งดิน from Bazi, the 12직 and holidays from src/arts/saju/almanac.th.ts.
 import { thActivity } from '../almanac'
 import { thaiList } from '../../i18n/thai'
-import { ANIMAL, hourName } from './hours.th'
+import { GOD_TH, hourName } from './hours.th'
 import type { Element, PillarName } from '../../core/ganzhi'
 import type { Role } from '../purposes'
 import { THAI_GD_TH } from '../../arts/thai/goodDaysWords.th'
 import { PALACE_TH as DIR_TH, type Palace } from '../../core/luoshu'
 import { NINESTAR_GD_TH } from '../../arts/ninestar/goodDaysWords.th'
 import { FLYINGSTARS_GD_TH } from '../../arts/flyingstars/goodDaysWords.th'
-import { HOLIDAY_TH, OFFICER_TH } from '../../systems/saju/almanac.th'
 import { NUMEROLOGY_GD_TH } from '../../arts/numerology/goodDaysWords.th'
 import type { GoodDaysWords } from './words'
 import { WESTERN_GD_TH } from '../../arts/western/goodDaysWords.th'
 import { VEDIC_GD_TH } from '../../arts/vedic/goodDaysWords.th'
 import { ZIWEI_GD_TH } from '../../arts/ziwei/goodDaysWords.th'
+import { SAJU_GD_TH } from '../../arts/saju/goodDaysWords.th'
 
 export const list = thaiList
 export const semi = (xs: string[]) => xs.join(' · ')
@@ -29,13 +29,7 @@ export { ACTIVITY_TH } from '../almanac'
 export const act = thActivity
 export const acts = (terms: string[]) => list(terms.map(act))
 
-/** The twelve hour gods, under every spelling the Chinese and Korean almanacs use. */
-export const GOD_TH: Record<string, string> = {
-  青龍: 'มังกรเขียว', 青龙: 'มังกรเขียว', 靑龍: 'มังกรเขียว', 明堂: 'หอสว่าง', 金匱: 'หีบทอง', 金匮: 'หีบทอง', 天德: 'คุณธรรมสวรรค์', 玉堂: 'หอหยก',
-  司命: 'ผู้คุมชะตา', 天刑: 'โทษสวรรค์', 朱雀: 'หงส์แดง', 白虎: 'เสือขาว', 天牢: 'คุกสวรรค์', 玄武: 'เต่าดำ', 勾陳: 'ตะขอเกี่ยว', 勾陈: 'ตะขอเกี่ยว',
-}
 export const god = (g: string) => (GOD_TH[g] ? `${g} (${GOD_TH[g]})` : g)
-export const ANIMAL_LIST = Object.values(ANIMAL)
 export const EL: Record<Element, string> = { Wood: 'ไม้', Fire: 'ไฟ', Earth: 'ดิน', Metal: 'ทอง', Water: 'น้ำ' }
 export const PILLAR: Record<PillarName, string> = { year: 'ปี', month: 'เดือน', day: 'วัน', hour: 'ยาม' }
 export const ROLE: Record<Role, string> = { Wealth: 'ธาตุทรัพย์', Output: 'ธาตุแสดงออก', Influence: 'ธาตุอำนาจ', Resource: 'ธาตุอุปถัมภ์', Companion: 'ธาตุเพื่อน' }
@@ -44,16 +38,12 @@ export const OFFICER: Record<string, string> = { 建: 'ตั้ง', 除: 'ข�
 export const officer = (zh: string) => (OFFICER[zh] ? `${zh} (${OFFICER[zh]})` : zh)
 
 export { DAY_TH as DAY } from './weekdays'
-export { ANIMAL, hourName } from './hours.th'
+export { ANIMAL, GOD_TH, hourName } from './hours.th'
 
 
 export const dir = (p: Palace) => `ทิศ${DIR_TH[p]}`
 export const dirs = (ps: Palace[]) => list(ps.map(dir))
 
-export const SON_DIR: Record<string, string> = { east: 'ตะวันออก', south: 'ใต้', west: 'ตะวันตก', north: 'เหนือ', none: 'กลาง' }
-export const SI_KO = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해']
-export const ko = (o: { ko: string; hanja: string }) => `12직 ${o.ko} ${o.hanja} (${OFFICER_TH[o.ko]?.name ?? o.hanja})`
-export const holiday = (h: { ko: string }) => (HOLIDAY_TH[h.ko] ? `${h.ko} ${HOLIDAY_TH[h.ko]}` : h.ko)
 
 export const TH: GoodDaysWords = {
   comma: list,
@@ -108,40 +98,7 @@ export const TH: GoodDaysWords = {
 
   japanese: NINESTAR_GD_TH,
 
-  korean: {
-    officer: ko,
-    sonMove: (day) => `손 없는 날 (วันที่ ${day} ทางจันทรคติ) ผีเร่ร่อน 손 ไม่อยู่ คนเกาหลีเลือกวันนี้ย้ายบ้าน (บริษัทขนย้ายจะคิวแน่นและแพงขึ้น)`,
-    sonHouse: (day) => `손 없는 날 (วันที่ ${day} ทางจันทรคติ) ไม่มี 손 อยู่ใกล้ ดีสำหรับงานบ้าน`,
-    sonPlain: (day) => `손 없는 날 (วันที่ ${day} ทางจันทรคติ)`,
-    notSon: (day, d) => `ไม่ใช่ 손 없는 날: วันที่ ${day} ทางจันทรคติ 손 อยู่ทิศ${SON_DIR[d] ?? d} อย่าย้ายหรือทำงานไปทางทิศ${SON_DIR[d] ?? d}`,
-    breakDemolition: (o) => `${ko(o)}: วันแตก เลี่ยงแทบทุกเรื่อง แต่ดีสำหรับรื้อถอน`,
-    breakFuneral: (o) => `${ko(o)}: ดีเฉพาะงานรื้อถอน`,
-    breakBlock: (o) => `${ko(o)}: วันแตกของเดือน เลี่ยงแทบทุกเรื่อง`,
-    officerAvoid: (o) => `${ko(o)}: เลี่ยง${OFFICER_TH[o.ko]?.avoid ?? ''}`,
-    officerGood: (o) => `${ko(o)}: ดีสำหรับ${OFFICER_TH[o.ko]?.goodFor ?? ''}`,
-    goodOfficer: (o) => `${ko(o)} เป็นเทพประจำวันฝ่ายดี (เหมาะกับ${OFFICER_TH[o.ko]?.goodFor ?? ''})`,
-    closingOfficer: (o) => `${ko(o)} เป็นเทพประจำวันฝ่ายปิด (เลี่ยง${OFFICER_TH[o.ko]?.avoid ?? ''})`,
-    clashDayRite: (gz, mine) => `วัน ${gz} ชง (충) กับกิ่งวันของคุณ ${mine}`,
-    clashDayBlock: (gz, mine) => `วัน ${gz} ชง (충) กับกิ่งวันของคุณ ${mine} เลี่ยงการตัดสินใจเรื่องใหญ่ของตัวเอง การเซ็นสัญญา และการย้าย`,
-    clashYear: (b, mine) => `กิ่งของวัน ${b} ชง (충) กับกิ่งปีของคุณ ${mine} (นักษัตรปีเกิด)`,
-    samjae: (name) => `${name}: คุณอยู่ในช่วง 삼재 (สามปีเคราะห์) เริ่มเรื่องใหญ่ให้พอประมาณและเตรียมให้ดี`,
-    leapGood: '윤달 (เดือนแทรก) ธรรมเนียมถือว่าผีสางไม่จับตา ดีสำหรับย้ายบ้าน ซ่อมแซม งานหลุมศพ และเตรียมชุดศพ',
-    leapWedding: '윤달 (เดือนแทรก) ธรรมเนียมเลี่ยงงานแต่งในเดือนแทรก',
-    holidayClosed: (h) => `${holiday(h)}: วันหยุดราชการของเกาหลี หน่วยงานปิด`,
-    holidayFamily: (h) => `${holiday(h)}: วันรวมญาติ ไม่ใช้จัดงานแต่งหรือย้ายบ้าน`,
-    holidayRite: (h) => `${holiday(h)}: วันประกอบพิธีตามประเพณี`,
-    slotsNote: (shift, person) =>
-      `시 (ยามคู่) ทั้งสิบสองของวันตามเวลาสุริยะท้องถิ่น แต่ละยามจึงเริ่ม${shift >= 0 ? 'หลัง' : 'ก่อน'}ชั่วโมงคี่ของนาฬิกาที่นี่ ${Math.abs(shift)} นาที (ปฏิทินเกาหลีเลื่อน 30 นาทีสำหรับโซล) ให้คะแนนจาก 황도시 และ 흑도시 ยาม 귀인시 ของก้านวัน และการชง${person ? 'กับวันและดวงของคุณ' : 'กับวัน'}`,
-    god: (g) => `${g.yellow ? '황도시' : '흑도시'} ${g.ko} ${g.hanja}${GOD_TH[g.hanja] ? ` (${GOD_TH[g.hanja]})` : ''}`,
-    gwiin: '귀인시 (ยามผู้มีพระคุณของก้านวัน)',
-    clashDay: (b) => `ชงกับวัน ${b} (일파)`,
-    clashMyDay: (b) => `ชง (충) กับกิ่งวันของคุณ ${b}`,
-    clashMyYear: (b) => `ชง (충) กับกิ่งปีของคุณ ${b}`,
-    hourLabel: (i, gz, branch, part) => {
-      const name = `${SI_KO[i]}시 ${gz}時 (ยาม${ANIMAL_LIST[i]})`
-      return branch === '子' ? (part === 1 ? `야자시 夜子時 ${name} ช่วงดึก` : `조자시 朝子時 ${name} ช่วงเช้ามืด`) : name
-    },
-  },
+  korean: SAJU_GD_TH,
 
   numerology: NUMEROLOGY_GD_TH,
 
