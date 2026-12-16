@@ -3,6 +3,8 @@
 import { baziMatch, fengShuiMatch, nineStarMatch, sajuMatch, ziweiMatch } from './east'
 import { thaiMatch, vedicMatch } from './south'
 import { numerologyMatch, westernMatch } from './west'
+import { pick, type Lang } from '../i18n/lang'
+import { MATCH_WORDS } from './words'
 import type { ArtMatch, MatchPerson, MatchPoint, MatchTone, Purpose } from './types'
 
 export interface Highlight extends MatchPoint {
@@ -43,17 +45,20 @@ export function overallTone(arts: ArtMatch[]): Pick<Match, 'tone' | 'good' | 'ha
 /** The first point of each art, up to four: the summary shows the strongest from different arts. */
 const onePerArt = (xs: Highlight[]) => xs.filter((p, i) => xs.findIndex((q) => q.art === p.art) === i).slice(0, 4)
 
-export function compare(a: MatchPerson, b: MatchPerson, purpose: Purpose, today = new Date()): Match {
+export function compare(a: MatchPerson, b: MatchPerson, purpose: Purpose, today = new Date(), lang: Lang = 'en'): Match {
+  const w = pick(MATCH_WORDS, lang)
+  const n = w.artName
+  const { unread, needsTime } = w.skip
   const runs: [string, () => ArtMatch | null, string][] = [
-    ['Bazi', () => baziMatch(a, b, purpose), 'could not be read'],
-    ['Zi Wei', () => ziweiMatch(a, b, purpose), 'needs at least one birth time'],
-    ['Feng shui', () => fengShuiMatch(a, b, purpose), 'could not be read'],
-    ['Nine Star Ki', () => nineStarMatch(a, b, purpose), 'could not be read'],
-    ['Korean', () => sajuMatch(a, b, purpose), 'could not be read'],
-    ['Thai', () => thaiMatch(a, b, purpose), 'could not be read'],
-    ['Hindu', () => vedicMatch(a, b, purpose), 'could not be read'],
-    ['Western', () => westernMatch(a, b, purpose), 'could not be read'],
-    ['Numerology', () => numerologyMatch(a, b, purpose, today), 'could not be read'],
+    [n.bazi, () => baziMatch(a, b, purpose, lang), unread],
+    [n.ziwei, () => ziweiMatch(a, b, purpose, lang), needsTime],
+    [n.flyingstars, () => fengShuiMatch(a, b, purpose, lang), unread],
+    [n.ninestar, () => nineStarMatch(a, b, purpose, lang), unread],
+    [n.saju, () => sajuMatch(a, b, purpose, lang), unread],
+    [n.thai, () => thaiMatch(a, b, purpose, lang), unread],
+    [n.vedic, () => vedicMatch(a, b, purpose, lang), unread],
+    [n.western, () => westernMatch(a, b, purpose, lang), unread],
+    [n.numerology, () => numerologyMatch(a, b, purpose, today, lang), unread],
   ]
   const arts: ArtMatch[] = []
   const skipped: Match['skipped'] = []
@@ -76,7 +81,7 @@ export function compare(a: MatchPerson, b: MatchPerson, purpose: Purpose, today 
 
 const TONE_WORD: Record<MatchTone, string> = { good: 'good', mixed: 'mixed', hard: 'hard' }
 
-/** The whole comparison as plain text, to paste into an AI chat. */
+/** The whole comparison as plain text, to paste into an AI chat. Always English: pass a match built with lang 'en'. */
 export function matchText(m: Match, a: MatchPerson, b: MatchPerson): string {
   const born = (p: MatchPerson) => {
     const d = p.birth

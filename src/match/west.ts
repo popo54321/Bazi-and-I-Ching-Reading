@@ -1,8 +1,9 @@
 // Compatibility in the Western arts: synastry (planets of one chart against the other) and numerology.
 import { findAspects, SIGN_ELEMENT, type Aspect, type WesternChart } from '../systems/western/western'
 import { FAMILY, label, nameNumbers, personalYear, single, type Reduced } from '../systems/numerology/numerology'
-import { THEME } from '../systems/numerology/texts'
-import { finish, good, hard, list, note, type ArtMatch, type MatchPerson, type MatchPoint, type Purpose } from './types'
+import { pick, type Lang } from '../i18n/lang'
+import { MATCH_WORDS, type MatchWords } from './words'
+import { finish, good, hard, note, type ArtMatch, type MatchPerson, type MatchPoint, type Purpose } from './types'
 
 // ---------- Western synastry ----------
 
@@ -26,10 +27,6 @@ const PAIR: Record<Purpose, Record<string, number>> = {
 const pairKey = (x: Key, y: Key) => [x, y].sort().join('-')
 const HEAVY = new Set<Key>(['Saturn', 'Pluto'])
 
-const WORD: Record<Aspect['name'], string> = {
-  Conjunction: 'meets', Opposition: 'faces', Trine: 'flows with', Square: 'squares', Sextile: 'helps', Quincunx: 'is awkward with',
-}
-const point = (k: Key) => (k === 'Ascendant' ? 'rising sign' : k === 'Midheaven' ? 'Midheaven (career point)' : k)
 
 /** The value of one contact: harmony helps, tension costs, a meeting depends on who meets. */
 function contactValue(x: Aspect, w: number, purpose: Purpose): number {
@@ -54,8 +51,9 @@ function items(c: WesternChart) {
 
 const COMPLEMENT: Record<string, string> = { Fire: 'Air', Air: 'Fire', Earth: 'Water', Water: 'Earth' }
 
-export function westernMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose): ArtMatch | null {
+export function westernMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, lang: Lang = 'en'): ArtMatch | null {
   if (!a.western || !b.western) return null
+  const w = pick(MATCH_WORDS, lang)
   const contacts = findAspects(items(a.western), items(b.western))
     .filter((x) => x.name !== 'Quincunx')
     .map((x) => ({ x, w: PAIR[purpose][pairKey(x.a, x.b)] ?? 0 }))
@@ -64,21 +62,21 @@ export function westernMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose): 
     .sort((p, q) => Math.abs(q.v) - Math.abs(p.v))
   const points: MatchPoint[] = []
   for (const { x, v } of contacts.slice(0, 8)) {
-    const t = `${a.name}'s ${point(x.a)} ${WORD[x.name]} ${b.name}'s ${point(x.b)} (${x.name.toLowerCase()}, ${x.orb.toFixed(1)}° from exact).`
+    const t = w.contact(a.name, w.point(x.a), w.aspectVerb[x.name], b.name, w.point(x.b), w.aspectName(x.name), x.orb.toFixed(1))
     const r = Math.round(v * 1.2)
     points.push(v >= 0 ? good(t, r) : hard(t, -r))
   }
   const rest = contacts.slice(8).reduce((s, c) => s + c.v, 0)
-  if (contacts.length > 8) points.push({ tone: rest >= 0 ? 'good' : 'hard', text: `${contacts.length - 8} lighter contacts, ${rest >= 0 ? 'mostly easy' : 'mostly tense'} on balance.`, weight: Math.round(rest * 0.6) })
+  if (contacts.length > 8) points.push({ tone: rest >= 0 ? 'good' : 'hard', text: w.lighter(contacts.length - 8, rest >= 0), weight: Math.round(rest * 0.6) })
   for (const body of ['Sun', 'Moon'] as const) {
     const ea = SIGN_ELEMENT[a.western.planets.find((p) => p.key === body)!.sign]
     const eb = SIGN_ELEMENT[b.western.planets.find((p) => p.key === body)!.sign]
-    if (ea === eb) points.push(good(`Both ${body}s are in ${ea} signs: the same ${body === 'Sun' ? 'drive' : 'emotional needs'}.`, 4))
-    else if (COMPLEMENT[ea] === eb) points.push(good(`${body}s in ${ea} and ${eb} signs, elements that feed each other.`, 3))
+    if (ea === eb) points.push(good(w.sameElement(body, ea), 4))
+    else if (COMPLEMENT[ea] === eb) points.push(good(w.complement(body, ea, eb), 3))
   }
-  if (!contacts.length) points.push(note('Few close contacts between the two charts: the bond depends more on shared aims than on chemistry.'))
-  if (!a.timeKnown || !b.timeKnown) points.push(note('Without both birth times the Moon can be a few degrees out and the rising sign is left out.'))
-  return finish({ art: 'western', name: 'Western', native: '☉ ☽', method: purpose === 'love' ? 'synastry: Sun, Moon, Venus, Mars and the rising sign across the two charts' : 'synastry: Sun, Mercury, Jupiter, Saturn and the career point across the two charts', points, purpose })
+  if (!contacts.length) points.push(note(w.fewContacts))
+  if (!a.timeKnown || !b.timeKnown) points.push(note(w.noTimes))
+  return finish({ art: 'western', name: w.artName.western, native: '☉ ☽', method: purpose === 'love' ? w.method.western : w.method.westernWork, points, purpose }, w)
 }
 
 // ---------- Numerology ----------
@@ -86,28 +84,30 @@ export function westernMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose): 
 const num = (r: Reduced) => label(r)
 const sameFamily = (x: number, y: number) => FAMILY[single(x)].includes(single(y))
 
-function numberPoint(what: string, a: MatchPerson, ra: Reduced, b: MatchPerson, rb: Reduced, w: number): MatchPoint {
-  const head = `${what}: ${a.name} ${num(ra)}, ${b.name} ${num(rb)}`
+function numberPoint(what: string, a: MatchPerson, ra: Reduced, b: MatchPerson, rb: Reduced, w: number, words: MatchWords): MatchPoint {
+  const head = words.numberHead(what, a.name, num(ra), b.name, num(rb))
   const x = single(ra.value)
   const y = single(rb.value)
-  if (x === y) return good(`${head}. The same number: you see the world alike, and share the same weak spots.`, Math.round(w * 0.8))
-  if (sameFamily(x, y)) return good(`${head}. The same number family (${FAMILY[x].join('-')}): a natural fit.`, w)
-  return hard(`${head}. Different number families: ${x} is about ${THEME[x]}, ${y} about ${THEME[y]}. You learn from the difference, but it takes give and take.`, Math.round(w * 0.35))
+  if (x === y) return good(words.sameNumber(head), Math.round(w * 0.8))
+  if (sameFamily(x, y)) return good(words.sameFamily(head, FAMILY[x].join('-')), w)
+  return hard(words.diffFamily(head, x, y), Math.round(w * 0.35))
 }
 
-export function numerologyMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, today = new Date()): ArtMatch | null {
+export function numerologyMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, today = new Date(), lang: Lang = 'en'): ArtMatch | null {
   if (!a.numerology || !b.numerology) return null
-  const points: MatchPoint[] = [numberPoint('Life Path', a, a.numerology.lifePath, b, b.numerology.lifePath, 14), numberPoint('Birthday number', a, a.numerology.birthday, b, b.numerology.birthday, 5)]
+  const w = pick(MATCH_WORDS, lang)
+  const L = w.numberLabel
+  const points: MatchPoint[] = [numberPoint(L.lifePath, a, a.numerology.lifePath, b, b.numerology.lifePath, 14, w), numberPoint(L.birthday, a, a.numerology.birthday, b, b.numerology.birthday, 5, w)]
   const na = a.names?.birth ? nameNumbers(a.names.birth, a.names.y) : null
   const nb = b.names?.birth ? nameNumbers(b.names.birth, b.names.y) : null
   if (na && nb) {
-    points.push(numberPoint('Expression (from the full name)', a, na.expression, b, nb.expression, 6))
-    if (purpose === 'love') points.push(numberPoint('Soul Urge (what the heart wants)', a, na.soul, b, nb.soul, 8))
-  } else points.push(note(`To compare name numbers too, add the full birth name of ${list([!na ? a.name : '', !nb ? b.name : ''].filter(Boolean))} on the Numerology page.`))
+    points.push(numberPoint(L.expression, a, na.expression, b, nb.expression, 6, w))
+    if (purpose === 'love') points.push(numberPoint(L.soul, a, na.soul, b, nb.soul, 8, w))
+  } else points.push(note(w.addNames([!na ? a.name : '', !nb ? b.name : ''].filter(Boolean))))
   const y = today.getFullYear()
   const pa = personalYear(a.birth, y)
   const pb = personalYear(b.birth, y)
-  if (pa.value === pb.value) points.push(good(`Both are in Personal Year ${pa.value} in ${y}, a year of ${THEME[pa.value]}: you are in step.`, purpose === 'business' ? 5 : 3))
-  else points.push(note(`In ${y}, ${a.name} is in Personal Year ${pa.value} (${THEME[pa.value]}) and ${b.name} in ${pb.value} (${THEME[pb.value]}).`))
-  return finish({ art: 'numerology', name: 'Numerology', native: '1–9', method: 'Life Path and birthday numbers, name numbers where saved, and this year’s Personal Years', points, purpose })
+  if (pa.value === pb.value) points.push(good(w.sameYear(pa.value, y), purpose === 'business' ? 5 : 3))
+  else points.push(note(w.yearNote(y, a.name, pa.value, b.name, pb.value)))
+  return finish({ art: 'numerology', name: w.artName.numerology, native: '1–9', method: w.method.numerology, points, purpose }, w)
 }

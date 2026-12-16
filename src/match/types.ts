@@ -2,6 +2,7 @@
 import type { GdPerson } from '../calendar/gooddays/person'
 import type { ArtId } from '../calendar/gooddays/types'
 import type { NameEntry } from '../systems/numerology/names'
+import { EN, type MatchWords } from './words'
 
 /** A partner (love, marriage) or a business match. Each art weighs its rules differently for each. */
 export type Purpose = 'love' | 'business'
@@ -45,16 +46,10 @@ export const note = (text: string): MatchPoint => ({ tone: 'note', text, weight:
 /** The usual reading of a score: good from 60, hard at 40 or below. */
 export const toneOf = (score: number): MatchTone => (score >= 60 ? 'good' : score <= 40 ? 'hard' : 'mixed')
 
-const HEADLINE: Record<MatchTone, Record<Purpose, string>> = {
-  good: { love: 'A good match', business: 'A good working match' },
-  mixed: { love: 'Some ease, some effort', business: 'Workable with clear roles' },
-  hard: { love: 'A demanding match', business: 'A hard working match' },
-}
-
-/** Builds an art's result from its points: 50 plus the weights, kept within 0 to 100. */
-export function finish(art: Omit<ArtMatch, 'score' | 'tone' | 'headline'> & { headline?: string; purpose: Purpose; score?: number; tone?: MatchTone }): ArtMatch {
+/** Builds an art's result from its points: 50 plus the weights, kept within 0 to 100. The headline comes from the word set. */
+export function finish(art: Omit<ArtMatch, 'score' | 'tone' | 'headline'> & { headline?: string; purpose: Purpose; score?: number; tone?: MatchTone }, w: MatchWords = EN): ArtMatch {
   const score = art.score ?? clamp(50 + art.points.reduce((s, p) => s + p.weight, 0))
   const tone = art.tone ?? toneOf(score)
   const { purpose, ...rest } = art
-  return { ...rest, score, tone, headline: art.headline ?? HEADLINE[tone][purpose] }
+  return { ...rest, score, tone, headline: art.headline ?? w.headline[tone][purpose] }
 }

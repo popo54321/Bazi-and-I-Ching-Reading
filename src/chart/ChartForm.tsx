@@ -3,6 +3,12 @@ import type { Gender, ZiHourRule } from './engine/chart'
 import { BUILT_IN_PLACES, searchPlaces, type Place } from './engine/places'
 import type { FormState } from './formState'
 import { artTimeOf, type ArtTime } from './engine/artTime'
+import { tr, useLang } from '../i18n/lang'
+
+const useT = () => {
+  const [lang] = useLang()
+  return (en: string, th: string) => tr({ en, th }, lang)
+}
 
 export interface TimeNotes {
   solar?: string
@@ -22,6 +28,7 @@ interface Props {
 }
 
 export default function ChartForm({ value: f, onChange, timeNotes, locked = false }: Props) {
+  const t = useT()
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => onChange({ ...f, [k]: v })
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<Place[]>([])
@@ -30,7 +37,7 @@ export default function ChartForm({ value: f, onChange, timeNotes, locked = fals
 
   useEffect(() => {
     if (query.trim().length < 2) return
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       abort.current?.abort()
       const ac = new AbortController()
       abort.current = ac
@@ -40,7 +47,7 @@ export default function ChartForm({ value: f, onChange, timeNotes, locked = fals
         .catch(() => {})
         .finally(() => setSearching(false))
     }, 300)
-    return () => clearTimeout(t)
+    return () => clearTimeout(timer)
   }, [query])
 
   const manual = f.place === null
@@ -50,26 +57,26 @@ export default function ChartForm({ value: f, onChange, timeNotes, locked = fals
       <fieldset className="lock-fieldset" disabled={locked}>
       <div className="row">
         <label>
-          Name <span className="muted small">(optional)</span>
-          <input value={f.name} onChange={(e) => set('name', e.target.value)} placeholder="e.g. Po" />
+          {t('Name', 'ชื่อ')} <span className="muted small">{t('(optional)', '(ไม่ใส่ก็ได้)')}</span>
+          <input value={f.name} onChange={(e) => set('name', e.target.value)} placeholder={t('e.g. Po', 'เช่น โป')} />
         </label>
         <label>
-          Birth date
+          {t('Birth date', 'วันเกิด')}
           <input type="date" value={f.date} min="1800-01-01" max="2200-12-31" onChange={(e) => set('date', e.target.value)} required />
         </label>
         <label>
-          Birth time <span className="muted small">(as on the clock)</span>
+          {t('Birth time', 'เวลาเกิด')} <span className="muted small">{t('(as on the clock)', '(ตามนาฬิกา)')}</span>
           <input type="time" value={f.time} disabled={f.timeUnknown} onChange={(e) => set('time', e.target.value)} />
           <span className="check small">
-            <input type="checkbox" checked={f.timeUnknown} onChange={(e) => set('timeUnknown', e.target.checked)} /> Time unknown
+            <input type="checkbox" checked={f.timeUnknown} onChange={(e) => set('timeUnknown', e.target.checked)} /> {t('Time unknown', 'ไม่ทราบเวลาเกิด')}
           </span>
         </label>
         <fieldset>
-          <legend>Gender</legend>
+          <legend>{t('Gender', 'เพศ')}</legend>
           {(['male', 'female'] as Gender[]).map((g) => (
             <span key={g} className="check">
               <input type="radio" name="gender" checked={f.gender === g} onChange={() => set('gender', g)} />{' '}
-              {g === 'male' ? 'Male' : 'Female'}
+              {g === 'male' ? t('Male', 'ชาย') : t('Female', 'หญิง')}
             </span>
           ))}
         </fieldset>
@@ -78,17 +85,17 @@ export default function ChartForm({ value: f, onChange, timeNotes, locked = fals
       <div className="row">
         <div className="place">
           <label>
-            Birth place
+            {t('Birth place', 'สถานที่เกิด')}
             <input
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value)
                 if (e.target.value.trim().length < 2) setResults([])
               }}
-              placeholder={f.place ? `${f.place.name}, ${f.place.country}` : 'Search a city'}
+              placeholder={f.place ? `${f.place.name}, ${f.place.country}` : t('Search a city', 'ค้นหาเมือง')}
             />
           </label>
-          {searching && <div className="muted small">Searching…</div>}
+          {searching && <div className="muted small">{t('Searching…', 'กำลังค้นหา…')}</div>}
           {results.length > 0 && (
             <ul className="place-results">
               {results.map((p, i) => (
@@ -110,73 +117,79 @@ export default function ChartForm({ value: f, onChange, timeNotes, locked = fals
           <div className="small muted">
             {f.place ? (
               <>
-                Using <b>{f.place.name}</b> · {f.place.timeZone} · {f.place.longitude.toFixed(2)}° ·{' '}
+                {t('Using', 'ใช้')} <b>{f.place.name}</b> · {f.place.timeZone} · {f.place.longitude.toFixed(2)}° ·{' '}
                 <button type="button" className="link" onClick={() => set('place', null)}>
-                  enter time zone by hand
+                  {t('enter time zone by hand', 'ใส่เขตเวลาเอง')}
                 </button>
               </>
             ) : (
               <button type="button" className="link" onClick={() => set('place', BUILT_IN_PLACES[0])}>
-                back to city search
+                {t('back to city search', 'กลับไปค้นหาเมือง')}
               </button>
             )}
           </div>
           {manual && (
             <div className="row">
               <label>
-                Time zone <span className="muted small">(IANA, e.g. Asia/Bangkok)</span>
+                {t('Time zone', 'เขตเวลา')} <span className="muted small">{t('(IANA, e.g. Asia/Bangkok)', '(ชื่อแบบ IANA เช่น Asia/Bangkok)')}</span>
                 <input value={f.manualZone} onChange={(e) => set('manualZone', e.target.value)} placeholder="Asia/Bangkok" />
               </label>
               <label>
-                Longitude <span className="muted small">(° east, negative for west)</span>
+                {t('Longitude', 'ลองจิจูด')} <span className="muted small">{t('(° east, negative for west)', '(องศาตะวันออก ถ้าเป็นตะวันตกใส่ค่าลบ)')}</span>
                 <input value={f.manualLongitude} onChange={(e) => set('manualLongitude', e.target.value)} placeholder="100.5" />
               </label>
               <label>
-                Latitude <span className="muted small">(° north, negative for south)</span>
+                {t('Latitude', 'ละติจูด')} <span className="muted small">{t('(° north, negative for south)', '(องศาเหนือ ถ้าเป็นใต้ใส่ค่าลบ)')}</span>
                 <input value={f.manualLatitude ?? ''} onChange={(e) => set('manualLatitude', e.target.value)} placeholder="13.75" />
               </label>
             </div>
           )}
         </div>
         <fieldset className="time-options">
-          <legend>How to count the birth time</legend>
+          <legend>{t('How to count the birth time', 'วิธีนับเวลาเกิด')}</legend>
           <div className="option-block">
             <span className="check">
               <input type="checkbox" checked={f.useTrueSolarTime} onChange={(e) => set('useTrueSolarTime', e.target.checked)} />{' '}
-              <b>Use sun time</b> (true solar time)
+              <b>{t('Use sun time', 'ใช้เวลาตามดวงอาทิตย์')}</b> {t('(true solar time)', '(เวลาสุริยะจริง)')}
             </span>
             <details className="explain small">
-              <summary>What is this, and should I tick it?</summary>
+              <summary>{t('What is this, and should I tick it?', 'คืออะไร และควรติ๊กไหม')}</summary>
               <p>
-                Clocks follow a time zone, so everyone in a zone shares one clock time. The sun does not: it reaches its highest point a few minutes
-                earlier in the east of a zone and later in the west, and the Earth's tilted orbit shifts it by up to 16 minutes through the year.
+                {t(
+                  "Clocks follow a time zone, so everyone in a zone shares one clock time. The sun does not: it reaches its highest point a few minutes earlier in the east of a zone and later in the west, and the Earth's tilted orbit shifts it by up to 16 minutes through the year.",
+                  'นาฬิกาเดินตามเขตเวลา คนในเขตเดียวกันจึงใช้เวลานาฬิกาเดียวกัน แต่ดวงอาทิตย์ไม่เป็นแบบนั้น ทางตะวันออกของเขตเวลา ดวงอาทิตย์ขึ้นสูงสุดเร็วกว่าไม่กี่นาที ทางตะวันตกช้ากว่า และวงโคจรที่เอียงของโลกยังทำให้เวลาเลื่อนไปได้ถึง 16 นาทีในรอบปี',
+                )}
               </p>
               <p>
-                Chinese astrology was built on sun time. Ticking this box moves your birth time to where the sun actually was. Most traditional masters
-                tick it; many popular websites do not, which is why two sites can give different hour pillars.
+                {t(
+                  'Chinese astrology was built on sun time. Ticking this box moves your birth time to where the sun actually was. Most traditional masters tick it; many popular websites do not, which is why two sites can give different hour pillars.',
+                  'โหราศาสตร์จีนตั้งอยู่บนเวลาตามดวงอาทิตย์ ติ๊กช่องนี้แล้วเวลาเกิดจะเลื่อนไปตามตำแหน่งจริงของดวงอาทิตย์ ซินแสสายดั้งเดิมส่วนใหญ่ใช้แบบนี้ แต่เว็บดูดวงดัง ๆ หลายเว็บไม่ใช้ สองเว็บจึงอาจให้เสาชั่วโมงไม่ตรงกัน',
+                )}
               </p>
               <p>
-                It only matters when the birth time is close to the start of a two-hour period (an odd hour such as 09:00 or 11:00). The line below
-                tells you whether it changes anything for this birth. Korean Saju and Zi Wei follow this box unless you set them below. Thai,
-                Western, Hindu and Nine Star Ki readings use the real sky, so it does not touch them.
+                {t(
+                  'It only matters when the birth time is close to the start of a two-hour period (an odd hour such as 09:00 or 11:00). The line below tells you whether it changes anything for this birth. Korean Saju and Zi Wei follow this box unless you set them below. Thai, Western, Hindu and Nine Star Ki readings use the real sky, so it does not touch them.',
+                  'จะมีผลก็ต่อเมื่อเวลาเกิดใกล้จุดเริ่มของยาม (ยามละสองชั่วโมง เริ่มที่ชั่วโมงคี่ เช่น 09:00 หรือ 11:00) บรรทัดด้านล่างบอกว่าดวงนี้เปลี่ยนไหม ดวงซาจูเกาหลีและจื่อเวยใช้ตามช่องนี้ เว้นแต่จะตั้งแยกไว้ด้านล่าง ส่วนดวงไทย โหราศาสตร์ตะวันตก ดวงฮินดู และดาวเก้าดวงอ่านจากท้องฟ้าจริง ช่องนี้จึงไม่มีผล',
+                )}
               </p>
             </details>
             {timeNotes?.solar && <div className="time-note small">{timeNotes.solar}</div>}
           </div>
           <div className="option-block">
             <label className="small">
-              <b>Births between 23:00 and midnight</b> count as
+              <b>{t('Births between 23:00 and midnight', 'คนที่เกิดระหว่าง 23:00 ถึงเที่ยงคืน')}</b> {t('count as', 'นับเป็น')}
               <select value={f.ziHourRule} onChange={(e) => set('ziHourRule', e.target.value as ZiHourRule)}>
-                <option value="next-day">the next day (classical rule)</option>
-                <option value="same-day">the same day (modern rule)</option>
+                <option value="next-day">{t('the next day (classical rule)', 'วันถัดไป (ตามตำราดั้งเดิม)')}</option>
+                <option value="same-day">{t('the same day (modern rule)', 'วันเดียวกัน (ตามสำนักสมัยใหม่)')}</option>
               </select>
             </label>
             <details className="explain small">
-              <summary>Why is there a choice?</summary>
+              <summary>{t('Why is there a choice?', 'ทำไมต้องเลือก')}</summary>
               <p>
-                The Chinese day starts with the 子 (Rat) hour, which runs from 23:00 to 01:00. The classical rule therefore starts the new day at
-                23:00. Some modern schools keep the calendar day until midnight. This is shared with the calendar, and Korean Saju and Zi Wei
-                follow it unless you set them below.
+                {t(
+                  'The Chinese day starts with the 子 (Rat) hour, which runs from 23:00 to 01:00. The classical rule therefore starts the new day at 23:00. Some modern schools keep the calendar day until midnight. This is shared with the calendar, and Korean Saju and Zi Wei follow it unless you set them below.',
+                  'วันของจีนเริ่มที่ยาม 子 (ชวด) ซึ่งกินเวลา 23:00 ถึง 01:00 ตำราดั้งเดิมจึงเริ่มวันใหม่ที่ 23:00 แต่บางสำนักสมัยใหม่ยังนับเป็นวันเดิมจนถึงเที่ยงคืน ค่านี้ใช้ร่วมกับปฏิทิน และดวงซาจูเกาหลีกับจื่อเวยจะใช้ตาม เว้นแต่จะตั้งแยกไว้ด้านล่าง',
+                )}
               </p>
             </details>
             {timeNotes?.zi && <div className="time-note small">{timeNotes.zi}</div>}
@@ -190,30 +203,31 @@ export default function ChartForm({ value: f, onChange, timeNotes, locked = fals
 }
 
 /** Korean Saju, Zi Wei and Thai each have their own way of counting the birth time. */
-function ArtTimeChoices({ value: t, onChange, notes }: { value: ArtTime; onChange: <K extends keyof ArtTime>(k: K, v: ArtTime[K]) => void; notes?: TimeNotes }) {
+function ArtTimeChoices({ value: at, onChange, notes }: { value: ArtTime; onChange: <K extends keyof ArtTime>(k: K, v: ArtTime[K]) => void; notes?: TimeNotes }) {
+  const t = useT()
   const sameAs = (art: 'saju' | 'ziwei', label: string, explain: string) => (
     <div className="option-block">
       <b>{label}</b>
       <div className="art-time-row small">
         <label>
-          Sun time
-          <select value={t[`${art}Solar`]} onChange={(e) => onChange(`${art}Solar`, e.target.value as ArtTime['sajuSolar'])}>
-            <option value="bazi">same as Bazi</option>
-            <option value="on">use sun time</option>
-            <option value="off">use clock time</option>
+          {t('Sun time', 'เวลาตามดวงอาทิตย์')}
+          <select value={at[`${art}Solar`]} onChange={(e) => onChange(`${art}Solar`, e.target.value as ArtTime['sajuSolar'])}>
+            <option value="bazi">{t('same as Bazi', 'เหมือนดวงจีน')}</option>
+            <option value="on">{t('use sun time', 'ใช้เวลาตามดวงอาทิตย์')}</option>
+            <option value="off">{t('use clock time', 'ใช้เวลานาฬิกา')}</option>
           </select>
         </label>
         <label>
-          23:00 to midnight
-          <select value={t[`${art}Zi`]} onChange={(e) => onChange(`${art}Zi`, e.target.value as ArtTime['sajuZi'])}>
-            <option value="bazi">same as Bazi</option>
-            <option value="next-day">the next day</option>
-            <option value="same-day">the same day</option>
+          {t('23:00 to midnight', '23:00 ถึงเที่ยงคืน')}
+          <select value={at[`${art}Zi`]} onChange={(e) => onChange(`${art}Zi`, e.target.value as ArtTime['sajuZi'])}>
+            <option value="bazi">{t('same as Bazi', 'เหมือนดวงจีน')}</option>
+            <option value="next-day">{t('the next day', 'นับเป็นวันถัดไป')}</option>
+            <option value="same-day">{t('the same day', 'นับเป็นวันเดียวกัน')}</option>
           </select>
         </label>
       </div>
       <details className="explain small">
-        <summary>Why might this differ from Bazi?</summary>
+        <summary>{t('Why might this differ from Bazi?', 'ทำไมอาจไม่เหมือนดวงจีน')}</summary>
         <p>{explain}</p>
       </details>
       {notes?.[art] && <div className="time-note small">{notes[art]}</div>}
@@ -221,39 +235,48 @@ function ArtTimeChoices({ value: t, onChange, notes }: { value: ArtTime; onChang
   )
   return (
     <fieldset className="art-time">
-      <legend>Each art’s own way</legend>
+      <legend>{t('Each art’s own way', 'วิธีของแต่ละศาสตร์')}</legend>
       {sameAs(
         'saju',
-        'Korean Saju 사주',
-        'Most Korean 만세력 apps use sun time: Korea’s clocks follow 135°E while Seoul lies near 127°E, so the hours start about 30 minutes late (23:30, 01:30 and so on). Korean schools also split on 야자시 (night 子 hour): some keep a birth between 23:00 and midnight on the same day, others move it to the next.',
+        t('Korean Saju 사주', 'ดวงซาจูเกาหลี 사주'),
+        t(
+          'Most Korean 만세력 apps use sun time: Korea’s clocks follow 135°E while Seoul lies near 127°E, so the hours start about 30 minutes late (23:30, 01:30 and so on). Korean schools also split on 야자시 (night 子 hour): some keep a birth between 23:00 and midnight on the same day, others move it to the next.',
+          'แอป 만세력 ของเกาหลีส่วนใหญ่ใช้เวลาตามดวงอาทิตย์ นาฬิกาเกาหลีตั้งตามเส้นแวง 135°E แต่โซลอยู่ราว 127°E ยามจึงเริ่มช้ากว่านาฬิการาว 30 นาที (23:30, 01:30 ไปเรื่อย ๆ) สำนักเกาหลียังเห็นต่างกันเรื่อง 야자시 (ยาม 子 ช่วงกลางคืน) บางสำนักนับคนที่เกิดระหว่าง 23:00 ถึงเที่ยงคืนเป็นวันเดิม บางสำนักนับเป็นวันถัดไป',
+        ),
       )}
       {sameAs(
         'ziwei',
-        'Zi Wei 紫微斗數',
-        'Zi Wei uses only the lunar date and the two-hour period of birth. Some Zi Wei teachers read clock time where Bazi masters use sun time, and books disagree on whether a birth after 23:00 belongs to the next lunar day (早子 and 晚子).',
+        t('Zi Wei 紫微斗數', 'จื่อเวย 紫微斗數'),
+        t(
+          'Zi Wei uses only the lunar date and the two-hour period of birth. Some Zi Wei teachers read clock time where Bazi masters use sun time, and books disagree on whether a birth after 23:00 belongs to the next lunar day (早子 and 晚子).',
+          'จื่อเวยใช้แค่วันตามจันทรคติกับยามเกิด (ช่วงละสองชั่วโมง) อาจารย์จื่อเวยบางท่านอ่านจากเวลานาฬิกา ขณะที่ซินแสดวงจีนใช้เวลาตามดวงอาทิตย์ และตำราก็เห็นไม่ตรงกันว่าคนที่เกิดหลัง 23:00 อยู่ในวันจันทรคติถัดไปหรือไม่ (早子 และ 晚子)',
+        ),
       )}
       <div className="option-block">
         <label className="small">
-          <b>Thai ไทย:</b> the birth day starts at
-          <select value={t.thaiDayStart} onChange={(e) => onChange('thaiDayStart', e.target.value as ArtTime['thaiDayStart'])}>
-            <option value="six">06:00 (the textbook rule)</option>
-            <option value="sunrise">sunrise at the birth place</option>
-            <option value="midnight">midnight (the calendar date)</option>
+          <b>{t('Thai ไทย:', 'ดวงไทย:')}</b> {t('the birth day starts at', 'วันเกิดเริ่มนับที่')}
+          <select value={at.thaiDayStart} onChange={(e) => onChange('thaiDayStart', e.target.value as ArtTime['thaiDayStart'])}>
+            <option value="six">{t('06:00 (the textbook rule)', '06:00 (ตามตำรา)')}</option>
+            <option value="sunrise">{t('sunrise at the birth place', 'เวลาดวงอาทิตย์ขึ้นที่สถานที่เกิด')}</option>
+            <option value="midnight">{t('midnight (the calendar date)', 'เที่ยงคืน (ตามวันที่ในปฏิทิน)')}</option>
           </select>
         </label>
         <details className="explain small">
-          <summary>Why does this matter?</summary>
+          <summary>{t('Why does this matter?', 'ทำไมเรื่องนี้สำคัญ')}</summary>
           <p>
-            Thai astrology reads your birth day for วันเกิด and ทักษา. The textbook starts the day at 06:00, so a birth at 03:00 on a Friday counts as
-            Thursday. Some astrologers start it at the real sunrise, and many apps simply use the calendar date. Wednesday after 18:00 is ราหู
-            under every rule.
+            {t(
+              'Thai astrology reads your birth day for วันเกิด and ทักษา. The textbook starts the day at 06:00, so a birth at 03:00 on a Friday counts as Thursday. Some astrologers start it at the real sunrise, and many apps simply use the calendar date. Wednesday after 18:00 is ราหู under every rule.',
+              'โหราศาสตร์ไทยใช้วันเกิดดูนิสัยตามวันเกิดและทักษา ตำราเริ่มวันใหม่ที่ 06:00 คนที่เกิดตีสามวันศุกร์จึงนับเป็นคนเกิดวันพฤหัสบดี โหรบางท่านเริ่มวันที่เวลาดวงอาทิตย์ขึ้นจริง และแอปจำนวนมากก็ใช้วันที่ในปฏิทินไปเลย ส่วนวันพุธหลัง 18:00 เป็นราหูไม่ว่าจะใช้แบบไหน',
+            )}
           </p>
         </details>
         {notes?.thai && <div className="time-note small">{notes.thai}</div>}
       </div>
       <p className="small muted">
-        Nothing to choose for the others: Western, Hindu and Nine Star Ki read the exact moment of birth, the Hindu day already starts at sunrise
-        as the tradition sets it, and feng shui and numerology use only the date.
+        {t(
+          'Nothing to choose for the others: Western, Hindu and Nine Star Ki read the exact moment of birth, the Hindu day already starts at sunrise as the tradition sets it, and feng shui and numerology use only the date.',
+          'ศาสตร์อื่นไม่ต้องเลือก โหราศาสตร์ตะวันตก ดวงฮินดู และดาวเก้าดวงอ่านจากเวลาเกิดจริง วันของดวงฮินดูเริ่มที่ดวงอาทิตย์ขึ้นตามตำราอยู่แล้ว ส่วนฮวงจุ้ยและเลขศาสตร์ใช้แค่วันที่',
+        )}
       </p>
     </fieldset>
   )

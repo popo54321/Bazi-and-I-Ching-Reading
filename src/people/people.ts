@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from 'react'
 import { normaliseGender } from '../chart/engine/chart'
 import { DEFAULT_FORM, type FormState } from '../chart/formState'
+import { tr, type Lang } from '../i18n/lang'
 
 export interface Person {
   id: string
@@ -99,8 +100,10 @@ export function activePerson(s: PeopleState = load()): Person {
   return s.people.find((p) => p.id === s.activeId) ?? s.people[0]
 }
 
-export function personLabel(p: Person, i?: number): string {
-  return p.form.name.trim() || `Person ${i !== undefined ? i + 1 : ''}`.trim()
+/** The person's name, or "Person 2" when none was given. English by default, so the text for an AI chat stays English. */
+export function personLabel(p: Person, i?: number, lang: Lang = 'en'): string {
+  const n = i !== undefined ? ` ${i + 1}` : ''
+  return p.form.name.trim() || (lang === 'th' ? (n ? `คนที่${n}` : 'ไม่มีชื่อ') : `Person${n}`)
 }
 
 export function updatePerson(id: string, form: FormState): void {
@@ -152,11 +155,11 @@ export function exportPeople(s: PeopleState = load()): string {
 /** Reads a downloaded file. Returns how many people were added or updated. */
 export function importPeople(text: string, mode: 'merge' | 'replace' = 'merge'): number {
   const data = JSON.parse(text)
-  if (!data || data.kind !== FILE_KIND || !Array.isArray(data.people)) throw new Error('This is not a people file from this app.')
+  if (!data || data.kind !== FILE_KIND || !Array.isArray(data.people)) throw new Error(tr({ en: 'This is not a people file from this app.', th: 'ไฟล์นี้ไม่ใช่ไฟล์รายชื่อจากแอปนี้' }))
   const incoming: Person[] = data.people
     .filter((p: Person) => p && p.form && typeof p.form.date === 'string')
     .map((p: Person) => ({ id: typeof p.id === 'string' ? p.id : newId(), form: normaliseForm(p.form), updated: p.updated ?? now(), ...(p.locked ? { locked: true } : {}) }))
-  if (!incoming.length) throw new Error('The file has no people in it.')
+  if (!incoming.length) throw new Error(tr({ en: 'The file has no people in it.', th: 'ในไฟล์ไม่มีรายชื่อใครเลย' }))
   const s = load()
   if (mode === 'replace') {
     save({ people: incoming, activeId: incoming[0].id, meId: incoming.some((p) => p.id === data.meId) ? data.meId : null })
