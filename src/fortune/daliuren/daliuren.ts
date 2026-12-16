@@ -8,7 +8,7 @@
 import { Solar } from 'lunar-typescript'
 import { BRANCHES, BRANCH_INFO, CONTROLS, GENERATES, STEMS, STEM_INFO, type Branch, type Element, type Stem } from '../../core/ganzhi'
 import { pick, type Lang } from '../../i18n/lang'
-import { LIUREN_WORDS } from './words'
+import { LIUREN_WORDS, type LiurenWords } from './words'
 
 const bi = (b: Branch) => BRANCHES.indexOf(b)
 const br = (n: number) => BRANCHES[((n % 12) + 12) % 12]
@@ -269,13 +269,13 @@ export interface LrPoint {
 }
 
 /** A rough leaning from the three transmissions: their generals, the void, and how the last one meets the day stem. */
-export function leaning(c: LiurenChart, lang: Lang = 'en'): { tone: LrTone; points: LrPoint[] } {
-  const p = pick(LIUREN_WORDS, lang).point
+export function leaning(c: LiurenChart, lang: Lang = 'en', words?: LiurenWords): { tone: LrTone; points: LrPoint[] } {
+  const p = (words ?? pick(LIUREN_WORDS, lang)).point
   const points: LrPoint[] = []
   c.transmissions.forEach((t, i) => {
     const stage = i as 0 | 1 | 2
     points.push({ text: p.transmission({ stage, branch: t.branch, general: t.general, kin: t.kin }), weight: GENERAL_EN[t.general].good ? 0.5 : -0.5, stage })
-    if (t.void) points.push({ text: p.void(t.branch), weight: -0.5 })
+    if (t.void) points.push({ text: p.void(t.branch, stage), weight: -0.5 })
   })
   const end = c.transmissions[2]
   const dayEl = STEM_INFO[c.day.stem].element

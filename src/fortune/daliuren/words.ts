@@ -22,7 +22,7 @@ export interface LiurenWords {
   label: (c: LiurenChart) => string
   point: {
     transmission: (o: { stage: 0 | 1 | 2; branch: Branch; general: GeneralName; kin: Kin }) => string
-    void: (branch: Branch) => string
+    void: (branch: Branch, stage?: 0 | 1 | 2) => string
     endFeeds: string
     endControls: string
     youControl: string

@@ -29,14 +29,14 @@
     "小吉"
   ]
 }
-en: lunar 冬月初七, 午 hour | Month 11 stops at 小吉, day 7 at 小吉, hour 7 at 小吉. The small numbers on the hand mark each stop. | Xiǎo Jí Small Luck: Things come together. Talks, deals and meetings go well. | Good
+en: Lunar month 11, day 7, Horse hour (午) | Month 11 stops at Small Luck (小吉), day 7 at Small Luck (小吉), hour 7 at Small Luck (小吉). The small numbers on the hand mark each stop. | Xiǎo Jí Small Luck: Things come together. Talks, deals and meetings go well. | Good
   General question: Yes: things fall into place, often with a woman’s help.
   Money or a deal: Deals go well.
   Something lost: Look to the south-west.
   Someone on the way, or news from them: They arrive soon.
   An illness: Pray and take care; the verse is uneasy here.
   A quarrel or legal matter: It can be talked through.
-th: เดือน 11 วันที่ 7 ตามจันทรคติจีน ยามมะเมีย (午) | เดือน 11 หยุดที่ 小吉 วัน 7 หยุดที่ 小吉 ยาม 7 หยุดที่ 小吉 ตัวเลขเล็กบนมือคือจุดที่หยุดแต่ละครั้ง | เสี่ยวจี๋ โชคเล็ก: เรื่องลงตัว การเจรจา การค้า และการนัดพบไปได้ดี | ดี
+th: เดือน 11 วันที่ 7 ตามจันทรคติจีน ยามมะเมีย (午) | เดือน 11 หยุดที่โชคเล็ก (小吉) วัน 7 หยุดที่โชคเล็ก (小吉) ยาม 7 หยุดที่โชคเล็ก (小吉) ตัวเลขเล็กบนมือคือจุดที่หยุดแต่ละครั้ง | เสี่ยวจี๋ โชคเล็ก: เรื่องลงตัว การเจรจา การค้า และการนัดพบไปได้ดี | ดี
   คำถามทั่วไป: ได้ เรื่องเข้าที่เข้าทาง มักมีผู้หญิงช่วย
   เงินหรือการค้า: การค้าไปได้ดี
   ของหาย: หาทางทิศตะวันตกเฉียงใต้
@@ -74,14 +74,14 @@ th: เดือน 11 วันที่ 7 ตามจันทรคติจ
     "大安"
   ]
 }
-en: lunar 正月初一, 子 hour | Month 1 stops at 大安, day 1 at 大安, hour 1 at 大安. The small numbers on the hand mark each stop. | Dà Ān Great Peace: Things are settled and safe. It favours staying put and steady plans more than bold moves. | Good
+en: Lunar month 1, day 1, Rat hour (子) | Month 1 stops at Great Peace (大安), day 1 at Great Peace (大安), hour 1 at Great Peace (大安). The small numbers on the hand mark each stop. | Dà Ān Great Peace: Things are settled and safe. It favours staying put and steady plans more than bold moves. | Good
   General question: Yes, quietly: things go well if you keep them steady.
   Money or a deal: Money comes, from the south-west in the verse; steady deals do better than risky ones.
   Something lost: It has not gone far; look close to home.
   Someone on the way, or news from them: They have not set off yet.
   An illness: No danger; recovery is likely.
   A quarrel or legal matter: It settles peacefully.
-th: เดือน 1 วันที่ 1 ตามจันทรคติจีน ยามชวด (子) | เดือน 1 หยุดที่ 大安 วัน 1 หยุดที่ 大安 ยาม 1 หยุดที่ 大安 ตัวเลขเล็กบนมือคือจุดที่หยุดแต่ละครั้ง | ต้าอัน สงบใหญ่: เรื่องนิ่งและปลอดภัย เหมาะกับการอยู่กับที่และแผนที่มั่นคง มากกว่าการบุ่มบ่าม | ดี
+th: เดือน 1 วันที่ 1 ตามจันทรคติจีน ยามชวด (子) | เดือน 1 หยุดที่สงบใหญ่ (大安) วัน 1 หยุดที่สงบใหญ่ (大安) ยาม 1 หยุดที่สงบใหญ่ (大安) ตัวเลขเล็กบนมือคือจุดที่หยุดแต่ละครั้ง | ต้าอัน สงบใหญ่: เรื่องนิ่งและปลอดภัย เหมาะกับการอยู่กับที่และแผนที่มั่นคง มากกว่าการบุ่มบ่าม | ดี
   คำถามทั่วไป: ได้ แบบเงียบ ๆ ถ้าประคองเรื่องให้นิ่ง ทุกอย่างจะไปได้ดี
   เงินหรือการค้า: เงินมา บทกลอนว่ามาทางตะวันตกเฉียงใต้ การค้าที่มั่นคงดีกว่าการเสี่ยง
   ของหาย: ยังไปไม่ไกล หาใกล้ ๆ บ้าน
@@ -117,14 +117,14 @@ th: เดือน 1 วันที่ 1 ตามจันทรคติจ�
     "大安"
   ]
 }
-en:  | Month 3 stops at 速喜, day 5 at 大安, hour 7 at 大安. The small numbers on the hand mark each stop. | Dà Ān Great Peace: Things are settled and safe. It favours staying put and steady plans more than bold moves. | Good
+en:  | Month 3 stops at Swift Joy (速喜), day 5 at Great Peace (大安), hour 7 at Great Peace (大安). The small numbers on the hand mark each stop. | Dà Ān Great Peace: Things are settled and safe. It favours staying put and steady plans more than bold moves. | Good
   General question: Yes, quietly: things go well if you keep them steady.
   Money or a deal: Money comes, from the south-west in the verse; steady deals do better than risky ones.
   Something lost: It has not gone far; look close to home.
   Someone on the way, or news from them: They have not set off yet.
   An illness: No danger; recovery is likely.
   A quarrel or legal matter: It settles peacefully.
-th:  | เดือน 3 หยุดที่ 速喜 วัน 5 หยุดที่ 大安 ยาม 7 หยุดที่ 大安 ตัวเลขเล็กบนมือคือจุดที่หยุดแต่ละครั้ง | ต้าอัน สงบใหญ่: เรื่องนิ่งและปลอดภัย เหมาะกับการอยู่กับที่และแผนที่มั่นคง มากกว่าการบุ่มบ่าม | ดี
+th:  | เดือน 3 หยุดที่ข่าวดีมาเร็ว (速喜) วัน 5 หยุดที่สงบใหญ่ (大安) ยาม 7 หยุดที่สงบใหญ่ (大安) ตัวเลขเล็กบนมือคือจุดที่หยุดแต่ละครั้ง | ต้าอัน สงบใหญ่: เรื่องนิ่งและปลอดภัย เหมาะกับการอยู่กับที่และแผนที่มั่นคง มากกว่าการบุ่มบ่าม | ดี
   คำถามทั่วไป: ได้ แบบเงียบ ๆ ถ้าประคองเรื่องให้นิ่ง ทุกอย่างจะไปได้ดี
   เงินหรือการค้า: เงินมา บทกลอนว่ามาทางตะวันตกเฉียงใต้ การค้าที่มั่นคงดีกว่าการเสี่ยง
   ของหาย: ยังไปไม่ไกล หาใกล้ ๆ บ้าน
@@ -160,14 +160,14 @@ th:  | เดือน 3 หยุดที่ 速喜 วัน 5 หยุด�
     "赤口"
   ]
 }
-en:  | Month 12 stops at 空亡, day 30 at 小吉, hour 12 at 赤口. The small numbers on the hand mark each stop. | Chì Kǒu Red Mouth: Quarrels, gossip and legal trouble. Guard your words. | Poor
+en:  | Month 12 stops at Emptiness (空亡), day 30 at Small Luck (小吉), hour 12 at Red Mouth (赤口). The small numbers on the hand mark each stop. | Chì Kǒu Red Mouth: Quarrels, gossip and legal trouble. Guard your words. | Poor
   General question: Trouble through words: arguments or blame.
   Money or a deal: Disputes over money; get things in writing.
   Something lost: Chase it at once or it is gone.
   Someone on the way, or news from them: They meet a scare on the way.
   An illness: Take care; the verse links it to the west and to infection.
   A quarrel or legal matter: Bad for quarrels and lawsuits; avoid them.
-th:  | เดือน 12 หยุดที่ 空亡 วัน 30 หยุดที่ 小吉 ยาม 12 หยุดที่ 赤口 ตัวเลขเล็กบนมือคือจุดที่หยุดแต่ละครั้ง | ชื่อโข่ว ปากแดง: ทะเลาะ นินทา และเรื่องความ ระวังคำพูด | ร้าย
+th:  | เดือน 12 หยุดที่ว่างเปล่า (空亡) วัน 30 หยุดที่โชคเล็ก (小吉) ยาม 12 หยุดที่ปากแดง (赤口) ตัวเลขเล็กบนมือคือจุดที่หยุดแต่ละครั้ง | ชื่อโข่ว ปากแดง: ทะเลาะ นินทา และเรื่องความ ระวังคำพูด | ร้าย
   คำถามทั่วไป: มีเรื่องเพราะคำพูด ทั้งการโต้เถียงและการโทษกัน
   เงินหรือการค้า: มีเรื่องขัดแย้งเรื่องเงิน ทำอะไรให้มีลายลักษณ์อักษร
   ของหาย: ตามหาทันที ไม่อย่างนั้นจะหายไปเลย

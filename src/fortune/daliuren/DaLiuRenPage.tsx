@@ -1,7 +1,10 @@
 // The 大六壬 page: the board for the moment of the question, with its lessons, transmissions and a first reading.
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import CopyText from '../../systems/CopyText'
-import type { Branch } from '../../core/ganzhi'
+import { BRANCH_INFO, type Branch } from '../../core/ganzhi'
+import { Note } from '../../systems/PlainTerm'
+import { ANIMAL_TH } from '../terms.th'
+import { LIUREN_PLAIN, LIUREN_VIEW } from './plainWords'
 import { pick, tr, useLang } from '../../i18n/lang'
 import { castLiuren, GENERAL_NAME, leaning, type LiurenChart, type Moment } from './daliuren'
 import { liurenText } from './text'
@@ -52,14 +55,106 @@ function Plate({ c }: { c: LiurenChart }) {
   )
 }
 
-export default function DaLiuRenPage() {
+/** The answer, the four lessons and the board for one cast. Exported for the plain-words test. */
+export function LiurenResult({ c, question }: { c: LiurenChart; question: string }) {
   const [lang] = useLang()
   const w = pick(LIUREN_WORDS, lang)
+  const v = LIUREN_VIEW[lang]
+  const lean = leaning(c, lang, pick(LIUREN_PLAIN, lang))
+  const animal = (b: Branch) => (lang === 'th' ? ANIMAL_TH[b] : BRANCH_INFO[b].animal)
+  return (
+    <>
+      <section className={`card lr-verdict ${lean.tone}`}>
+        <h3>
+          {v.title}: <span className={`lr-tone ${lean.tone}`}>{w.tone[lean.tone]}</span>
+        </h3>
+        <p>{v.advice[lean.tone]}</p>
+        <h4>{v.storyTitle}</h4>
+        <ol className="lr-trans">
+          {c.transmissions.map((t, i) => (
+            <li key={i}>
+              <b>{v.stage[i]}:</b> {v.step(w.general[t.general].means, w.kin[t.kin])}
+              {t.void && <span className="muted"> {v.empty}</span>}
+              <Note>
+                {['初傳', '中傳', '末傳'][i]} {t.stem ?? ''}
+                {t.branch} {t.general} {w.general[t.general].en} · {t.kin}
+              </Note>
+            </li>
+          ))}
+        </ol>
+        {lean.points.some((p) => p.stage === undefined) && (
+          <>
+            <p className="small muted">{v.pointsLead}</p>
+            <ul className="small">
+              {lean.points
+                .filter((p) => p.stage === undefined)
+                .map((p, k) => (
+                  <li key={k}>
+                    <b>{p.weight > 0 ? '+' : p.weight < 0 ? '−' : '·'}</b> {p.text}
+                  </li>
+                ))}
+            </ul>
+          </>
+        )}
+        <p className="small muted">{v.caution}</p>
+      </section>
+
+      <section className="card">
+        <h3>
+          {v.lessonsTitle}
+          <Note>四課</Note>
+        </h3>
+        <div className="lr-lessons">
+          {c.lessons.map((l) => (
+            <div key={l.n} className="lr-lesson">
+              <span className="small muted">{v.lessonLabel(l.n)}</span>
+              <b>{animal(l.upper)}</b>
+              <span className="small lr-rel">{v.rel[l.rel]}</span>
+              <Note>
+                {l.upper}/{l.lower} {l.rel}
+              </Note>
+            </div>
+          ))}
+        </div>
+        <p className="small muted">{v.lessonsNote}</p>
+        <details className="tech small">
+          <summary>{v.details}</summary>
+          <p>
+            {lang === 'th'
+              ? `${w.label(c)} · ผู้ใหญ่อุปถัมภ์${c.daytime ? 'กลางวัน' : 'กลางคืน'} · ว่างในรอบสิบวันนี้: ${c.voids.join(' ')}`
+              : `${c.label} · ${c.daytime ? 'daytime' : 'night-time'} noble · void this week: ${c.voids.join(' ')}`}
+          </p>
+          <Plate c={c} />
+          <p>
+            {tr({
+              en: 'Each square shows the general on top, the heaven branch in the middle and the earth branch below it. Highlighted squares hold the three transmissions (三傳). The four lessons above run left to right from lesson 1; the manuals write them right to left.',
+              th: 'แต่ละช่องมีเทพอยู่บนสุด กิ่งจานฟ้าอยู่กลาง และกิ่งจานดินอยู่ล่าง ช่องที่ไฮไลต์คือสามทอด (三傳) สี่บทด้านบนเรียงจากบทที่ 1 ทางซ้ายไปขวา ส่วนในตำราเขียนจากขวาไปซ้าย',
+            })}
+          </p>
+          {lang === 'th' ? (
+            <p>
+              <b>วิธีเลือก: {c.method}</b>
+              {c.also.length > 0 && <> (เข้าแบบ {c.also.join(', ')} ด้วย)</>} {w.method[c.method]}
+            </p>
+          ) : (
+            <p>
+              <b>Method: {c.method}</b>
+              {c.also.length > 0 && <> (also {c.also.join(', ')})</>}. {w.method[c.method]}
+            </p>
+          )}
+        </details>
+      </section>
+      <CopyText text={liurenText(c, question || undefined)} label={tr({ en: 'Copy the board', th: 'คัดลอกกระดาน' })} />
+    </>
+  )
+}
+
+export default function DaLiuRenPage() {
+  const [lang] = useLang()
   const [question, setQuestion] = useState('')
   const [when, setWhen] = useState(() => toLocal(nowMoment()))
   const [cast, setCast] = useState<{ c: LiurenChart; question: string } | null>(null)
   const [error, setError] = useState('')
-  const lean = useMemo(() => (cast ? leaning(cast.c, lang) : null), [cast, lang])
 
   const doCast = () => {
     setError('')
@@ -72,11 +167,20 @@ export default function DaLiuRenPage() {
   return (
     <div className="plum-page">
       <section className="card">
-        <h2>{tr({ en: '大六壬 · Great Six Ren', th: '大六壬 · ต้าลิ่วเหริน' })}</h2>
+        <h2>
+          {tr({ en: 'Great Six Ren: how a matter will start, turn and end', th: 'ต้าลิ่วเหริน: เรื่องจะเริ่ม เปลี่ยน และจบอย่างไร' })}
+          <Note>大六壬</Note>
+        </h2>
         <p>
           {tr({
-            en: 'One of the three great Chinese oracles (三式), with 太乙 and 奇門遁甲. The monthly general is placed over the hour, which turns the heaven plate above the earth plate. Four lessons drawn from the day, and three transmissions chosen from them, tell how the matter starts, turns and ends.',
-            th: 'หนึ่งในสามศาสตร์พยากรณ์ใหญ่ของจีน (三式) คู่กับ 太乙 และ 奇門遁甲 วางแม่ทัพเดือนไว้บนยามที่ถาม จานฟ้าจึงหมุนไปบนจานดิน จากนั้นดึงสี่บทออกมาจากวัน แล้วเลือกสามทอดจากสี่บทนั้น เพื่อบอกว่าเรื่องจะเริ่ม เปลี่ยน และจบอย่างไร',
+            en: 'Ask about one matter. From the moment you ask, the app sets up the board and reads three steps: how the matter starts, how it turns and how it ends, with a leaning for the whole.',
+            th: 'ถามเรื่องเดียว แอปจะตั้งกระดานจากเวลาที่คุณถาม แล้วอ่านออกมาสามช่วง คือ เรื่องเริ่มอย่างไร ระหว่างทางเป็นอย่างไร และจบอย่างไร พร้อมบอกว่าโดยรวมเอนไปทางไหน',
+          })}
+        </p>
+        <p className="small muted">
+          {tr({
+            en: 'One of the three great Chinese oracles (三式), with 太乙 and 奇門遁甲.',
+            th: 'หนึ่งในสามศาสตร์พยากรณ์ใหญ่ของจีน (三式) คู่กับ 太乙 และ 奇門遁甲',
           })}
         </p>
         <div className="plum-form">
@@ -96,99 +200,22 @@ export default function DaLiuRenPage() {
           {error && <p className="error">{error}</p>}
           <div>
             <button className="btn" onClick={doCast}>
-              {tr({ en: 'Set the board 起課', th: 'ตั้งกระดาน 起課' })}
+              {tr({ en: 'Set up the board', th: 'ตั้งกระดาน' })}
             </button>
           </div>
         </div>
       </section>
 
-      {c && lean && cast && (
-        <>
-          <section className="card">
-            <p className="small muted">
-              {lang === 'th'
-                ? `${w.label(c)} · ผู้ใหญ่อุปถัมภ์${c.daytime ? 'กลางวัน' : 'กลางคืน'} · ว่างในรอบสิบวันนี้: ${c.voids.join(' ')}`
-                : `${c.label} · ${c.daytime ? 'daytime' : 'night-time'} noble · void this week: ${c.voids.join(' ')}`}
-            </p>
-            <Plate c={c} />
-            <p className="small muted">
-              {tr({
-                en: 'Each square shows the general on top, the heaven branch in the middle and the earth branch below it. Highlighted squares hold the three transmissions.',
-                th: 'แต่ละช่องมีเทพอยู่บนสุด กิ่งจานฟ้าอยู่กลาง และกิ่งจานดินอยู่ล่าง ช่องที่ไฮไลต์คือสามทอด',
-              })}
-            </p>
-          </section>
-
-          <section className="card">
-            <h3>{tr({ en: 'Four lessons 四課', th: 'สี่บท 四課' })}</h3>
-            <div className="lr-lessons">
-              {[...c.lessons].reverse().map((l) => (
-                <div key={l.n} className="lr-lesson">
-                  <span className="small muted">{tr({ en: `Lesson ${l.n}`, th: `บทที่ ${l.n}` })}</span>
-                  <b>{l.upper}</b>
-                  <span>{l.lower}</span>
-                  <span className="small muted">{w.rel[l.rel]}</span>
-                </div>
-              ))}
-            </div>
-            <p className="small muted">
-              {tr({
-                en: 'Written right to left as in the manuals: lessons 1 and 2 come from the day stem (you), 3 and 4 from the day branch (the matter).',
-                th: 'เรียงจากขวาไปซ้ายตามตำรา บทที่ 1 และ 2 มาจากก้านของวัน (ตัวคุณ) บทที่ 3 และ 4 มาจากกิ่งของวัน (ตัวเรื่อง)',
-              })}
-            </p>
-            {lang === 'th' ? (
-              <p className="small">
-                <b>วิธีเลือก: {c.method}</b>
-                {c.also.length > 0 && <> (เข้าแบบ {c.also.join(', ')} ด้วย)</>} {w.method[c.method]}
-              </p>
-            ) : (
-              <p className="small">
-                <b>Method: {c.method}</b>
-                {c.also.length > 0 && <> (also {c.also.join(', ')})</>}. {w.method[c.method]}
-              </p>
-            )}
-          </section>
-
-          <section className={`card lr-verdict ${lean.tone}`}>
-            <h3>
-              {tr({ en: 'Three transmissions 三傳', th: 'สามทอด 三傳' })}: <span className={`lr-tone ${lean.tone}`}>{w.tone[lean.tone]}</span>
-            </h3>
-            <ol className="lr-trans">
-              {c.transmissions.map((t, i) => (
-                <li key={i}>
-                  <b>
-                    {lang === 'th' ? ['ทอดแรก 初傳', 'ทอดกลาง 中傳', 'ทอดท้าย 末傳'][i] : ['Start 初傳', 'Middle 中傳', 'End 末傳'][i]}: {t.stem ?? ''}
-                    {t.branch}
-                  </b>{' '}
-                  {t.general} <span className="small muted">{w.general[t.general].en}</span> · {w.kinName[t.kin]}
-                  {t.void && <span className="muted"> · {tr({ en: 'void', th: 'ว่าง' })}</span>}
-                  <div className="small muted">
-                    {lang === 'th' ? `${w.general[t.general].means} · ${t.kin}: ${w.kin[t.kin]}` : `${w.general[t.general].means}; ${t.kin}: ${w.kin[t.kin]}.`}
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <ul className="small">
-              {lean.points.filter((p) => p.stage === undefined).map((p, k) => (
-                <li key={k}>
-                  <b>{p.weight > 0 ? '+' : p.weight < 0 ? '−' : '·'}</b> {p.text}
-                </li>
-              ))}
-            </ul>
-            <p className="small muted">
-              {tr({
-                en: 'This is a first reading from the generals, the void and how the end meets the day stem. A 六壬 reader weighs far more (the 課體 patterns, the year and month spirits, the person’s birth year), so treat it as a start.',
-                th: 'นี่เป็นการอ่านเบื้องต้นจากเทพประจำทอด ความว่าง และการที่ทอดท้ายพบกับก้านของวัน หมอ六壬ตัวจริงยังชั่งอีกหลายอย่าง (รูปแบบ 課體 เทพประจำปีและเดือน และปีเกิดของผู้ถาม) ให้ถือว่านี่เป็นจุดเริ่มต้น',
-              })}
-            </p>
-          </section>
-          <CopyText text={liurenText(c, cast.question || undefined)} label={tr({ en: 'Copy the board', th: 'คัดลอกกระดาน' })} />
-        </>
-      )}
+      {c && cast && <LiurenResult c={c} question={cast.question} />}
 
       <details className="card small yao-how">
         <summary>{tr({ en: 'How the board is set', th: 'ตั้งกระดานอย่างไร' })}</summary>
+        <p>
+          {tr({
+            en: 'In short: the time you ask turns one ring of the twelve animal signs over another. Four pairs are drawn from the day, and the three steps are picked from them by fixed rules. The rest is for readers who know the art.',
+            th: 'สรุปสั้น ๆ: เวลาที่ถามจะหมุนวงสิบสองนักษัตรวงหนึ่งไปซ้อนบนอีกวง จากนั้นดึงสี่คู่ออกมาจากวัน แล้วเลือกสามช่วงจากสี่คู่นั้นตามกฎที่ตายตัว ส่วนที่เหลือสำหรับคนที่รู้ศาสตร์นี้',
+          })}
+        </p>
         {lang === 'th' ? (
           <ul>
             <li>แม่ทัพเดือน (月將) เปลี่ยนทุกครั้งที่ถึงสารทกลางเดือน (中氣) 亥 หลัง 雨水 戌 หลัง 春分 ไล่ไปจนถึง 子 หลัง 大寒 นำไปวางบนยามที่ถาม แล้วจานฟ้าทั้งจานจะหมุนตาม</li>

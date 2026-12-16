@@ -9,9 +9,9 @@ import { KEYS, read, write } from '../core/store'
 import '../people/people.css'
 
 const ARTS = [
-  { id: 'plum', name: { en: 'Plum Blossom 梅花易數', th: 'เหมยฮัวอี้ชู่ 梅花易數' }, page: PlumPage },
-  { id: 'liuyao', name: { en: 'Three coins 六爻', th: 'ลิ่วเหยา 六爻' }, page: LiuYaoPage },
-  { id: 'xiaoliuren', name: { en: 'Finger reckoning 小六壬', th: 'เสี่ยวลิ่วเหริน 小六壬' }, page: XiaoLiuRenPage },
+  { id: 'plum', name: { en: 'Plum Blossom 梅花易數', th: 'ดอกเหมย 梅花易數' }, page: PlumPage },
+  { id: 'liuyao', name: { en: 'Three coins 六爻', th: 'โยนเหรียญ 六爻' }, page: LiuYaoPage },
+  { id: 'xiaoliuren', name: { en: 'Finger counting 小六壬', th: 'นับนิ้ว 小六壬' }, page: XiaoLiuRenPage },
   { id: 'daliuren', name: { en: 'Great Six Ren 大六壬', th: 'ต้าลิ่วเหริน 大六壬' }, page: DaLiuRenPage },
 ] as const
 type ArtKey = (typeof ARTS)[number]['id']

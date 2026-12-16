@@ -16,3 +16,7 @@
 .xlr-result.mixed { border-left: 4px solid var(--earth); }
 .xlr-result.poor { border-left: 4px solid var(--fire); }
 .xlr-verse { font-family: var(--cjk); }
+.xlr-top > .xlr-handbox { display: grid; justify-items: center; gap: 0.3rem; flex: 0 0 auto; }
+.xlr-legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, auto); gap: 0.1rem 0.8rem; color: var(--muted); }
+.xlr-legend li.on { color: var(--text); font-weight: 600; }
+.xlr-cjk { font-family: var(--cjk); }

@@ -15,3 +15,6 @@
 .hex-arrow { font-size: 1.4rem; color: var(--muted); padding-bottom: 3rem; }
 .plum-history li { margin-bottom: 0.2rem; }
 .fortune-pills { margin: 0 0 0.8rem; }
+details.tech { margin-top: 0.4rem; color: var(--muted); }
+details.tech summary { cursor: pointer; color: var(--accent); font-size: 0.85em; }
+.hex-fig .plain-term { display: block; }
