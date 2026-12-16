@@ -17,6 +17,10 @@ import { BANGKOK } from '../systems/vedic/panchang'
 import { combinedSlots, nextGood, nowIn, slotAt } from './today'
 import { todayEvents } from '../calendar/gooddays/calendarFile'
 import { downloadIcs, toIcs } from '../calendar/ics'
+import { HOUR_GUIDE } from './hourGuide'
+import { dayLuck } from '../lucky/forPerson'
+import { LuckList } from '../lucky/LuckView'
+import { tr } from '../i18n/lang'
 
 const KEY = 'bazi.today.v1'
 const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
@@ -28,15 +32,18 @@ interface Saved {
   purpose: string
   place: 'bangkok' | 'birth'
   waking: boolean
+  /** Arts the person has switched off with the filter. */
+  hidden: ArtId[]
 }
 function load(): Saved {
-  const d: Saved = { purpose: 'any', place: 'bangkok', waking: true }
+  const d: Saved = { purpose: 'any', place: 'bangkok', waking: true, hidden: [] }
   try {
     const v = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Saved>
     return {
       purpose: PURPOSES.some((p) => p.id === v.purpose) ? v.purpose! : d.purpose,
       place: v.place === 'birth' ? 'birth' : 'bangkok',
       waking: typeof v.waking === 'boolean' ? v.waking : d.waking,
+      hidden: Array.isArray(v.hidden) ? v.hidden.filter((a): a is ArtId => ART_ORDER.includes(a as ArtId)) : [],
     }
   } catch {
     return d
@@ -85,7 +92,9 @@ export default function TodayPage() {
   const person = who?.person ?? null
 
   // About 25 ms for all nine arts, so recomputing on each 30-second clock tick is fine.
-  const arts = artsFor(iso, purposeId, placeChoice === 'birth' && birthPlace ? birthPlace : BANGKOK, waking, person)
+  const allArts = artsFor(iso, purposeId, placeChoice === 'birth' && birthPlace ? birthPlace : BANGKOK, waking, person)
+  const arts = allArts.filter((a) => !saved.hidden.includes(a.art))
+  const toggle = (a: ArtId) => set({ hidden: saved.hidden.includes(a) ? saved.hidden.filter((x) => x !== a) : [...saved.hidden, a] })
   const verdict = arts.length ? combine(arts) : null
   const together = combinedSlots(arts)
   const here = slotAt(together, now.minute)
@@ -130,6 +139,25 @@ export default function TodayPage() {
         </label>
       </div>
 
+      <div className="today-filter" role="group" aria-label={tr({ en: 'Arts to show', th: 'ศาสตร์ที่จะแสดง' })}>
+        <span className="small muted">{tr({ en: 'Show:', th: 'แสดง:' })}</span>
+        {allArts.map((a) => (
+          <button key={a.art} className={`person-chip${saved.hidden.includes(a.art) ? '' : ' active'}`} aria-pressed={!saved.hidden.includes(a.art)} onClick={() => toggle(a.art)}>
+            {artName(a.art)}
+          </button>
+        ))}
+        {saved.hidden.length > 0 ? (
+          <button className="link-btn small" onClick={() => set({ hidden: [] })}>
+            {tr({ en: 'Show all', th: 'แสดงทั้งหมด' })}
+          </button>
+        ) : (
+          <button className="link-btn small" onClick={() => set({ hidden: [...ART_ORDER] })}>
+            {tr({ en: 'Clear all', th: 'ไม่เลือกเลย' })}
+          </button>
+        )}
+      </div>
+      {arts.length === 0 && <p className="card small">{tr({ en: 'No art is chosen. Tap an art above to show it.', th: 'ยังไม่ได้เลือกศาสตร์ แตะชื่อศาสตร์ด้านบนเพื่อแสดง' })}</p>}
+
       {verdict && (
         <div className={`today-now card grade-${verdict.grade.toLowerCase()}`}>
           <div className="today-day">
@@ -166,6 +194,19 @@ export default function TodayPage() {
         </div>
       )}
 
+      <details className="today-luck" open>
+        <summary>
+          <h3>{tr({ en: 'Lucky colours and numbers today', th: 'สีมงคลและเลขมงคลวันนี้' })}</h3>
+        </summary>
+        <LuckList list={dayLuck(now.date, now.weekday, person)} />
+        <p className="small muted">
+          {tr({
+            en: 'Your lifelong lucky colours, art by art, are in the Readings tab under “Lucky colours and numbers”.',
+            th: 'สีมงคลประจำตัวตลอดชีวิตของคุณ แยกตามศาสตร์ อยู่ในแท็บอ่านดวง หัวข้อ “สีมงคลและเลขมงคล”',
+          })}
+        </p>
+      </details>
+
       <h3>Right now in each art</h3>
       <ul className="today-arts">
         {arts.map((a) => {
@@ -199,6 +240,12 @@ export default function TodayPage() {
       )}
 
       <h3>Each art through the day</h3>
+      <p className="small muted">
+        {tr({
+          en: `The bars rate each art’s hours for “${purpose.en}”. Change “What for” at the top to rate them for something else. Under each art, “What its hours are good for” gives the general meaning of each kind of hour.`,
+          th: `แถบสีให้คะแนนชั่วโมงของแต่ละศาสตร์สำหรับเรื่อง “${purpose.th}” เปลี่ยน “ทำอะไร” ด้านบนเพื่อดูคะแนนสำหรับเรื่องอื่น ใต้แต่ละศาสตร์มี “ชั่วโมงไหนเหมาะกับอะไร” อธิบายความหมายทั่วไปของแต่ละช่วงเวลา`,
+        })}
+      </p>
       {byGroup.map(({ g, arts: list }) => (
         <div key={g.id} className="gd-culture">
           <h4 className="gd-culture-name">
@@ -220,6 +267,7 @@ export default function TodayPage() {
 
 function TodayArt({ a, waking, now }: { a: ArtDay; waking: boolean; now: number }) {
   const [open, setOpen] = useState(false)
+  const guide = HOUR_GUIDE[a.art]
   return (
     <div className="gd-art">
       <div className="gd-art-head">
@@ -228,6 +276,17 @@ function TodayArt({ a, waking, now }: { a: ArtDay; waking: boolean; now: number 
       </div>
       {a.best && <div className="small">Best time: {a.best}</div>}
       <SlotTimeline slots={a.slots} note={a.slotsNote} waking={waking} now={now} />
+      <details className="small today-guide">
+        <summary>{tr({ en: 'What its hours are good for', th: 'ชั่วโมงไหนเหมาะกับอะไร' })}</summary>
+        <p>{tr(guide.intro)}</p>
+        {guide.items.length > 0 && (
+          <ul>
+            {guide.items.map((it) => (
+              <li key={it.en}>{tr(it)}</li>
+            ))}
+          </ul>
+        )}
+      </details>
       <button className="link-btn small" onClick={() => setOpen(!open)}>
         {open ? 'Hide the reasons' : 'Why this rating?'}
       </button>

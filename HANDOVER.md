@@ -308,3 +308,18 @@ The header has an English | ไทย switch. The choice is stored under `bazi.l
   - the arts' own terms stay in their script in the detailed reading (本命星, 五黄殺), as in English;
   - all Thai goes through the write-like-a-human-thai skill.
 - **Export stays English.** The documents for Claude (`*Text` functions and `src/export/`) are read by an AI, not a person, and stay in English.
+
+## Lucky colours and numbers (added 16 December 2026)
+
+`src/lucky/lucky.ts` holds one rule function per art, each returning an `ArtLuck`: occasion rows with colours (swatch and name in English and Thai), numbers and a short reason. `forPerson.ts` gathers them for a person (`personLuck`, shown in Readings under its own pill) and for a day (`dayLuck`, shown on Today). Only arts with their own tradition appear:
+
+- **Thai:** ทักษา counted from the birth planet (Readings) or the day's planet (Today, the newspaper chart). Each place takes its planet's colour and number (Sun 1 to Rahu 8). The person's own กาลกิณี colour is added on Today.
+- **Chinese:** the favourable elements from the strength reading, and each Ten God's element for its occasion. Wealth is for money, Influence for career, Resource for study, Output for speaking, and the spouse star for love. When an occasion's element works against the chart, the row points back to the best element. Numbers are the 河圖 pairs.
+- **Hindu:** the lords of the lagna (or the Moon's sign without a birth time), of the 5th and 9th, the 10th, the 2nd and 11th, and the 7th plus Venus. Lords of the 6th, 8th and 12th are avoided unless they also rule the 1st, 5th or 9th. Numbers are the planets' numbers in Indian numerology. Today shows the weekday lord's colour.
+- **Western:** the traditional rulers of the Sun and rising signs, plus Venus for love and Jupiter for money. No numbers, because the tradition has none.
+- **Nine Star Ki:** the main star's colour and number, and the stars that feed it.
+- **Numerology:** Life Path and Birthday numbers, with the usual number colours (marked as a modern custom).
+
+Po asked for colours and numbers only, so no clothing materials.
+
+The Today page also has an art filter (saved in `bazi.today.v1` as `hidden`), which applies to the whole page. Under each art, a "What its hours are good for" key comes from `src/today/hourGuide.ts`.

@@ -89,6 +89,12 @@ Po's words: there are many ways to form the trigrams in Plum Blossom, even from 
 - [x] Go over every Thai text the same way with the write-like-a-human-thai skill (Thai labels, purposes, Thai art notes). Do this again for the Thai translation in step 10.
 - Done in seven parts, one per area of the app: about 120 strings changed in 38 files. The existing Thai labels already read naturally, so none changed. One fact was also fixed: 天赦日 comes round several times a year, so it is no longer called "the best day of the year".
 
+### 8c. Lucky colours and numbers, and a clearer Today page (Po asked, 16 December 2026)
+
+- [x] Today: lucky colours and numbers for each occasion today (the Thai day chart from ทักษา, the Chinese day against your chart, the Hindu weekday colour).
+- [x] Readings: a "Lucky colours and numbers" page for the person, art by art (Thai ทักษา, Chinese five elements, Hindu house lords, Western ruling planets, Nine Star Ki, numerology). Arts with no such tradition are left out. Po dropped lucky clothing materials: colours and numbers only.
+- [x] Today: under each art, what its hours are good for; and a filter to show only the arts chosen.
+
 ### 9. Check everything at phone width on the live site
 
 - [x] Every tab, every art, both on a narrow phone width and a tablet width.
