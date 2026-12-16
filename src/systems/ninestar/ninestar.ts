@@ -235,6 +235,41 @@ export function monthPeriod(c: NineStarChart, solarYear: number, solarMonth: num
   return { solarYear, solarMonth, center, board: b, branch, mine: palaceOf(b, c.honmei), dirs: directions(b, c.honmei, c.getsumei, branch, '月破') }
 }
 
+/** How a year feels by where your star sits: good for pushing ahead, a resting year, or a year of change to take carefully. */
+export type CycleKind = 'good' | 'rest' | 'care'
+export const CYCLE_KIND: Record<Palace, CycleKind> = { N: 'rest', SW: 'rest', E: 'good', SE: 'good', C: 'care', NW: 'good', W: 'good', NE: 'care', S: 'care' }
+/** The usual Japanese name for the luck of a year in each square (運気). */
+export const CYCLE_JA: Record<Palace, string> = { N: '停滞運', SW: '準備運', E: '発展運', SE: '成熟運', C: '八方塞がり', NW: '充実運', W: '収穫運', NE: '変化運', S: '頂上運' }
+
+export interface CycleYear {
+  solarYear: number
+  palace: Palace
+  kind: CycleKind
+  now: boolean
+}
+
+/** Where your star sits in a solar year (from 立春). */
+const yearPalace = (c: NineStarChart, solarYear: number): Palace => palaceOf(board(yearStar(solarYear)), c.honmei)
+
+/**
+ * The nine-year round that holds a solar year: it opens with the year your star sits in the north
+ * (the resting year at the bottom of the round) and runs N, SW, E, SE, C, NW, W, NE, S.
+ */
+export function nineYearCycle(c: NineStarChart, solarYear: number): CycleYear[] {
+  let start = solarYear
+  while (yearPalace(c, start) !== 'N') start--
+  return Array.from({ length: 9 }, (_, i) => {
+    const y = start + i
+    const palace = yearPalace(c, y)
+    return { solarYear: y, palace, kind: CYCLE_KIND[palace], now: y === solarYear }
+  })
+}
+
+/** The first year after `solarYear` of a kind. */
+export function nextCycleYear(c: NineStarChart, solarYear: number, kind: CycleKind): number {
+  for (let y = solarYear + 1; ; y++) if (CYCLE_KIND[yearPalace(c, y)] === kind) return y
+}
+
 export function dayDirections(c: NineStarChart, info: DayInfo): DirectionInfo[] {
   return directions(board(info.star), c.honmei, c.getsumei, info.ganzhi[1], '日破')
 }
