@@ -6,23 +6,20 @@
 import { Lunar, Solar } from 'lunar-typescript'
 import type { GdPerson } from '../calendar/gooddays/person'
 import type { ArtId, YMD } from '../calendar/gooddays/types'
-import { assessPillar, type FlowAssessment } from '../shared/flow'
+import { assessPillar } from '../shared/flow'
 import type { Stem, Branch } from '../shared/ganzhi'
-import { ROLE_PLAIN } from '../reading/baziPlain'
 import { currentDasha, type VedicChart } from '../systems/vedic/vedic'
 import { strength as grahaStrength, vedicFromChart } from '../systems/vedic/reading'
 import { returns, transits, type Aspect } from '../systems/western/western'
 import { retroPeriods } from '../systems/western/westernDays'
-import { monthPeriod, solarYearMonth, yearPeriod, PALACE_EN, type Palace } from '../systems/ninestar/ninestar'
+import { monthPeriod, solarYearMonth, yearPeriod, type Palace } from '../systems/ninestar/ninestar'
 import { PALACE_THEME } from '../systems/ninestar/texts'
-import { PERIOD_PLAIN } from '../systems/ninestar/plainTexts'
 import { flowMonth, periodFor, type ZiweiChart } from '../systems/ziwei/ziwei'
-import { PALACE_TEXT } from '../systems/ziwei/texts'
 import { personalMonth, personalYear } from '../systems/numerology/numerology'
-import { PERSONAL_MONTH, PERSONAL_YEAR } from '../systems/numerology/texts'
 import { sajuChart, seun } from '../systems/saju/saju'
-import { BODY_EN, SIGN_EN, thaiChart, upcomingTransits } from '../systems/thai/thai'
-import { HOUSE_TEXT as THAI_HOUSE } from '../systems/thai/texts'
+import { thaiChart, upcomingTransits, type Body } from '../systems/thai/thai'
+import { pick, type Lang } from '../i18n/lang'
+import { EN, YA_WORDS, type ThaiPoint, type YaWords } from './words'
 
 export type Tone = 'good' | 'mixed' | 'hard' | 'neutral'
 
@@ -59,19 +56,9 @@ export interface YearAhead {
 }
 
 /** What each art reads for the year, named for this page rather than for choosing days. */
-export const YA_ART: Partial<Record<ArtId, { name: string; how: string }>> = {
-  bazi: { name: 'Bazi', how: 'each Chinese month pillar against your chart' },
-  vedic: { name: 'Hindu', how: 'your Vimshottari dasha period and sub-period' },
-  western: { name: 'Western', how: 'Jupiter to Pluto touching your Sun, Moon, inner planets and angles' },
-  ninestar: { name: 'Nine Star Ki', how: 'where your main star sits on the month’s board' },
-  ziwei: { name: 'Zi Wei', how: 'the month palace of your chart and its good and careful days' },
-  numerology: { name: 'Numerology', how: 'your Personal Month number' },
-  thai: { name: 'Thai', how: 'moving planets setting off your birth chart (ดาวจร)' },
-  saju: { name: 'Korean', how: '삼재 three-disaster years' },
-}
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-const SHORT = MONTHS.map((m) => m.slice(0, 3))
-export const fmtYmd = (d: YMD) => `${d.day} ${SHORT[d.month - 1]} ${d.year}`
+export const YA_ART: Partial<Record<ArtId, { name: string; how: string }>> = EN.art
+/** A date as the page writes it: "15 Mar 2026", or "15 มี.ค. 2026" in Thai. */
+export const fmtYmd = (d: YMD, lang: Lang = 'en') => pick(YA_WORDS, lang).date(d)
 const ymdOf = (ms: number): YMD => {
   // Dates are given on Bangkok's calendar (UTC+7), where the app's places and the user live.
   const d = new Date(ms + 7 * 3_600_000)
@@ -79,30 +66,19 @@ const ymdOf = (ms: number): YMD => {
 }
 const msOf = (d: YMD, hour = 12) => Date.UTC(d.year, d.month - 1, d.day, hour - 7)
 const addMonths = (y: number, m: number, k: number) => ({ year: y + Math.floor((m - 1 + k) / 12), month: ((m - 1 + k) % 12) + 1 })
-const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 
 const VERDICT_TONE = { favourable: 'good', mixed: 'mixed', challenging: 'hard' } as const
 
 // ---------- Bazi ----------
 
-function baziLine(a: FlowAssessment): string {
-  const stem = ROLE_PLAIN[a.stemTenGod].theme
-  const branch = ROLE_PLAIN[a.branchTenGod].theme
-  const themes = stem === branch ? stem : `${stem}, and underneath it ${branch}`
-  const why = a.notes.slice(0, 2).map((n) => n.replace(/^Stem /, 'the stem ').replace(/^Branch /, 'the branch '))
-  return `${cap(themes)}.${why.length ? ` For you, ${list(why)}.` : ''}`
-}
-
-function baziMonth(p: GdPerson, y: number, m: number): ArtMonth {
+function baziMonth(p: GdPerson, y: number, m: number, w: YaWords): ArtMonth {
   // The Chinese month changes at a solar term between the 4th and 8th, so the 15th sits in the month that starts this calendar month.
   const gz = Solar.fromYmd(y, m, 15).getLunar().getMonthInGanZhiExact()
   const a = assessPillar(gz[0] as Stem, gz[1] as Branch, p.pillars, p.strength)
-  return { art: 'bazi', tone: VERDICT_TONE[a.verdict], title: `${gz} month, from about the 6th`, text: baziLine(a) }
+  return { art: 'bazi', tone: VERDICT_TONE[a.verdict], title: w.bazi.monthTitle(gz), text: w.bazi.line(a, p.strength) }
 }
 
-function baziEvents(p: GdPerson, from: number, to: number): YaEvent[] {
+function baziEvents(p: GdPerson, from: number, to: number, w: YaWords): YaEvent[] {
   const out: YaEvent[] = []
   for (let y = ymdOf(from).year; y <= ymdOf(to).year + 1; y++) {
     const lichun = Lunar.fromYmd(y, 1, 1).getJieQiTable()['立春']
@@ -111,7 +87,7 @@ function baziEvents(p: GdPerson, from: number, to: number): YaEvent[] {
     if (t < from || t >= to) continue
     const gz = Lunar.fromYmd(y, 1, 1).getYearInGanZhiExact()
     const a = assessPillar(gz[0] as Stem, gz[1] as Branch, p.pillars, p.strength)
-    out.push({ art: 'bazi', date: d, tone: VERDICT_TONE[a.verdict], title: `The ${gz} year begins (立春)`, text: `${baziLine(a)} The year counts as ${a.verdict} for you.` })
+    out.push({ art: 'bazi', date: d, tone: VERDICT_TONE[a.verdict], title: w.bazi.yearTitle(gz), text: w.bazi.yearText(w.bazi.line(a, p.strength), a.verdict) })
   }
   const luck = p.chart.luck
   for (const lp of luck.pillars) {
@@ -119,7 +95,7 @@ function baziEvents(p: GdPerson, from: number, to: number): YaEvent[] {
     const t = msOf(d)
     if (t < from || t >= to) continue
     const a = assessPillar(lp.stem, lp.branch, p.pillars, p.strength)
-    out.push({ art: 'bazi', date: d, tone: VERDICT_TONE[a.verdict], title: `A new ten-year luck pillar, ${lp.stem}${lp.branch}`, text: `The next ten years bring ${ROLE_PLAIN[lp.stemTenGod].theme}. ${baziLine(a)}` })
+    out.push({ art: 'bazi', date: d, tone: VERDICT_TONE[a.verdict], title: w.bazi.luckTitle(lp.stem, lp.branch), text: w.bazi.luckText(lp.stemTenGod, w.bazi.line(a, p.strength)) })
   }
   return out
 }
@@ -127,9 +103,8 @@ function baziEvents(p: GdPerson, from: number, to: number): YaEvent[] {
 // ---------- Vedic ----------
 
 const STRENGTH_TONE = { strong: 'good', mixed: 'mixed', weak: 'hard' } as const
-const STRENGTH_WORD = { strong: 'strong', mixed: 'middling', weak: 'weak' } as const
 
-function vedicMonth(c: VedicChart, t: number): ArtMonth | null {
+function vedicMonth(c: VedicChart, t: number, w: YaWords): ArtMonth | null {
   const d = currentDasha(c, t)
   if (!d) return null
   const ms = grahaStrength(c, d.maha.lord)
@@ -138,22 +113,19 @@ function vedicMonth(c: VedicChart, t: number): ArtMonth | null {
   return {
     art: 'vedic',
     tone,
-    title: d.maha.lord === d.antar.lord ? `${d.maha.lord} period` : `${d.maha.lord}–${d.antar.lord} period`,
-    text:
-      d.maha.lord === d.antar.lord
-        ? `The opening sub-period of your ${d.maha.lord} major period, until ${fmtYmd(ymdOf(d.antar.end))}. ${d.maha.lord} is ${STRENGTH_WORD[ms]} in your chart.`
-        : `The ${d.antar.lord} sub-period of your ${d.maha.lord} major period, until ${fmtYmd(ymdOf(d.antar.end))}. ${d.antar.lord} is ${STRENGTH_WORD[as]} in your chart and ${d.maha.lord} is ${STRENGTH_WORD[ms]}.`,
+    title: w.vedic.monthTitle(d.maha.lord, d.antar.lord),
+    text: w.vedic.monthText({ maha: d.maha.lord, antar: d.antar.lord, until: ymdOf(d.antar.end), ms, as }),
   }
 }
 
-function vedicEvents(c: VedicChart, from: number, to: number): YaEvent[] {
+function vedicEvents(c: VedicChart, from: number, to: number, w: YaWords): YaEvent[] {
   const out: YaEvent[] = []
   for (const maha of c.dasha.mahas) {
     if (maha.start >= from && maha.start < to)
-      out.push({ art: 'vedic', date: ymdOf(maha.start), tone: STRENGTH_TONE[grahaStrength(c, maha.lord)], title: `${maha.lord} major period begins (mahadasha)`, text: `${maha.lord} rules the next ${Math.round((maha.end - maha.start) / 31_556_952_000)} years of your life by the Vimshottari count.` })
+      out.push({ art: 'vedic', date: ymdOf(maha.start), tone: STRENGTH_TONE[grahaStrength(c, maha.lord)], title: w.vedic.mahaTitle(maha.lord), text: w.vedic.mahaText(maha.lord, Math.round((maha.end - maha.start) / 31_556_952_000)) })
     for (const a of maha.antars)
       if (a.start >= from && a.start < to && a.start !== maha.start)
-        out.push({ art: 'vedic', date: ymdOf(a.start), tone: STRENGTH_TONE[grahaStrength(c, a.lord)], title: `${maha.lord}–${a.lord} sub-period begins`, text: `${a.lord} colours the next ${Math.max(1, Math.round((a.end - a.start) / 2_629_746_000))} months; it is ${STRENGTH_WORD[grahaStrength(c, a.lord)]} in your chart.` })
+        out.push({ art: 'vedic', date: ymdOf(a.start), tone: STRENGTH_TONE[grahaStrength(c, a.lord)], title: w.vedic.antarTitle(maha.lord, a.lord), text: w.vedic.antarText(a.lord, Math.max(1, Math.round((a.end - a.start) / 2_629_746_000)), grahaStrength(c, a.lord)) })
   }
   return out
 }
@@ -168,9 +140,8 @@ function aspectTone(a: Aspect): 'good' | 'hard' | 'mixed' {
   if (a.nature === 'blend') return a.a === 'Jupiter' ? 'good' : a.a === 'Saturn' || a.a === 'Pluto' ? 'hard' : 'mixed'
   return 'mixed'
 }
-const pointName = (b: string) => (b === 'Ascendant' ? 'rising sign' : b === 'Midheaven' ? 'Midheaven (career point)' : b)
 
-function westernMonth(p: GdPerson, t: number): ArtMonth | null {
+function westernMonth(p: GdPerson, t: number, w: YaWords): ArtMonth | null {
   if (!p.western) return null
   const hits = transits(p.western, new Date(t))
     .filter((a) => SLOW.has(a.a) && PERSONAL.has(a.b))
@@ -178,42 +149,42 @@ function westernMonth(p: GdPerson, t: number): ArtMonth | null {
   const good = hits.filter((a) => aspectTone(a) === 'good').length
   const hard = hits.filter((a) => aspectTone(a) === 'hard').length
   const tone: Tone = !hits.length ? 'neutral' : good > hard ? 'good' : hard > good ? 'hard' : 'mixed'
-  const names = hits.slice(0, 3).map((a) => `${a.a} ${a.name.toLowerCase()} your ${pointName(a.b)}`)
+  const names = hits.slice(0, 3).map(w.western.hit)
   return {
     art: 'western',
     tone,
-    title: hits.length ? cap(names[0]) : 'No major slow transits',
-    text: hits.length ? `${cap(list(names))}.${hits.length > 3 ? ` Also ${plural(hits.length - 3, 'lighter contact')}.` : ''}` : 'The slow planets make no close contact with your personal planets this month, so it runs on your own steam.',
+    title: hits.length ? w.western.title(names[0]) : w.western.noneTitle,
+    text: hits.length ? w.western.text(names, hits.length - 3) : w.western.noneText,
   }
 }
 
-function westernEvents(p: GdPerson, from: number, to: number): YaEvent[] {
+function westernEvents(p: GdPerson, from: number, to: number, w: YaWords): YaEvent[] {
   const out: YaEvent[] = []
-  const w = p.western
-  if (!w) return out
+  const wc = p.western
+  if (!wc) return out
   const y0 = ymdOf(from).year
   const y1 = ymdOf(to).year
   for (const body of ['Saturn', 'Jupiter'] as const)
-    for (const d of returns(w, body, y0, y1)) {
+    for (const d of returns(wc, body, y0, y1)) {
       const t = d.getTime()
       if (t >= from && t < to)
         out.push({
           art: 'western',
           date: ymdOf(t),
           tone: body === 'Jupiter' ? 'good' : 'mixed',
-          title: `${body} return`,
-          text: body === 'Jupiter' ? 'Jupiter comes back to where it was at your birth, about every 12 years: a new round of growth and opportunity.' : 'Saturn comes back to where it was at your birth, about every 29 years: a time of reckoning, when you take on adult responsibility in a new way.',
+          title: w.western.returnTitle(body),
+          text: w.western.returnText(body),
         })
     }
   const bd = p.birth
   for (let y = y0; y <= y1; y++) {
     const t = msOf({ year: y, month: bd.month, day: bd.day })
-    if (t >= from && t < to) out.push({ art: 'western', date: { year: y, month: bd.month, day: bd.day }, tone: 'neutral', title: 'Your birthday (solar return)', text: 'The Sun returns to its birth place and your astrological year starts again.' })
+    if (t >= from && t < to) out.push({ art: 'western', date: { year: y, month: bd.month, day: bd.day }, tone: 'neutral', title: w.western.birthdayTitle, text: w.western.birthdayText })
   }
   for (let y = y0; y <= y1; y++)
     for (const r of retroPeriods(y).filter((x) => x.body === 'Mercury')) {
       const t = r.from.getTime()
-      if (t >= from && t < to) out.push({ art: 'western', date: ymdOf(t), tone: 'mixed', title: 'Mercury retrograde', text: `Until ${fmtYmd(ymdOf(r.to.getTime()))}. Double-check contracts, travel plans and messages; good for reviewing and finishing.` })
+      if (t >= from && t < to) out.push({ art: 'western', date: ymdOf(t), tone: 'mixed', title: w.western.retroTitle, text: w.western.retroText(ymdOf(r.to.getTime())) })
     }
   return out
 }
@@ -222,15 +193,15 @@ function westernEvents(p: GdPerson, from: number, to: number): YaEvent[] {
 
 const PALACE_TONE = { favourable: 'good', mixed: 'mixed', challenging: 'hard' } as const
 
-function nineStarMonth(p: GdPerson, t: number): ArtMonth | null {
+function nineStarMonth(p: GdPerson, t: number, w: YaWords): ArtMonth | null {
   if (!p.nineStar) return null
   const s = solarYearMonth(t)
   const per = monthPeriod(p.nineStar, s.year, s.month)
   const mine = per.mine as Palace
-  return { art: 'ninestar', tone: PALACE_TONE[PALACE_THEME[mine].tone], title: `Your star in the ${PALACE_EN[mine]}: ${PERIOD_PLAIN[mine].short}`, text: PERIOD_PLAIN[mine].text }
+  return { art: 'ninestar', tone: PALACE_TONE[PALACE_THEME[mine].tone], title: w.ninestar.monthTitle(mine), text: w.ninestar.monthText(mine) }
 }
 
-function nineStarEvents(p: GdPerson, from: number, to: number): YaEvent[] {
+function nineStarEvents(p: GdPerson, from: number, to: number, w: YaWords): YaEvent[] {
   if (!p.nineStar) return []
   const out: YaEvent[] = []
   for (let y = ymdOf(from).year; y <= ymdOf(to).year; y++) {
@@ -239,24 +210,24 @@ function nineStarEvents(p: GdPerson, from: number, to: number): YaEvent[] {
     const t = msOf(d)
     if (t < from || t >= to) continue
     const mine = yearPeriod(p.nineStar, y).mine as Palace
-    out.push({ art: 'ninestar', date: d, tone: PALACE_TONE[PALACE_THEME[mine].tone], title: `New Nine Star year: your star moves to the ${PALACE_EN[mine]}`, text: `For the year, ${PERIOD_PLAIN[mine].short}. ${PERIOD_PLAIN[mine].text}` })
+    out.push({ art: 'ninestar', date: d, tone: PALACE_TONE[PALACE_THEME[mine].tone], title: w.ninestar.yearTitle(mine), text: w.ninestar.yearText(mine) })
   }
   return out
 }
 
 // ---------- Zi Wei ----------
 
-function ziweiMonth(c: ZiweiChart, y: number, m: number): ArtMonth {
+function ziweiMonth(c: ZiweiChart, y: number, m: number, w: YaWords): ArtMonth {
   const days = flowMonth(c, y, m)
   const good = days.filter((d) => d.feel === 'good').length
   const caution = days.filter((d) => d.feel === 'caution').length
   const mid = days[Math.min(14, days.length - 1)]
   const name = c.palaces[mid.monthPos].name
   const tone: Tone = good >= caution * 1.5 && good > 0 ? 'good' : caution >= good * 1.5 && caution > 0 ? 'hard' : 'mixed'
-  return { art: 'ziwei', tone, title: `Month palace: ${name} (${PALACE_TEXT[name].en})`, text: `The lunar month ${PALACE_TEXT[name].period}. ${plural(good, 'good day')} and ${plural(caution, 'day')} to take care.` }
+  return { art: 'ziwei', tone, title: w.ziwei.monthTitle(name), text: w.ziwei.monthText(name, good, caution) }
 }
 
-function ziweiEvents(c: ZiweiChart, from: number, to: number): YaEvent[] {
+function ziweiEvents(c: ZiweiChart, from: number, to: number, w: YaWords): YaEvent[] {
   const out: YaEvent[] = []
   for (let ly = ymdOf(from).year - 1; ly <= ymdOf(to).year; ly++) {
     const s = Lunar.fromYmd(ly, 1, 1).getSolar()
@@ -265,39 +236,33 @@ function ziweiEvents(c: ZiweiChart, from: number, to: number): YaEvent[] {
     if (t < from || t >= to) continue
     const per = periodFor(c, ly)
     const name = c.palaces[per.year].name
-    out.push({ art: 'ziwei', date: d, tone: 'neutral', title: `Lunar New Year: the year falls in your ${name} (${PALACE_TEXT[name].en}) palace`, text: `The year ${PALACE_TEXT[name].period}.` })
+    out.push({ art: 'ziwei', date: d, tone: 'neutral', title: w.ziwei.yearTitle(name), text: w.ziwei.yearText(name) })
   }
   return out
 }
 
 // ---------- Numerology ----------
 
-function numerologyMonth(p: GdPerson, y: number, m: number): ArtMonth {
+function numerologyMonth(p: GdPerson, y: number, m: number, w: YaWords): ArtMonth {
   const n = personalMonth(p.birth, y, m)
-  return { art: 'numerology', tone: 'neutral', title: `Personal Month ${n.master ?? n.value}`, text: `A month to ${PERSONAL_MONTH[n.value]}.` }
+  return { art: 'numerology', tone: 'neutral', title: w.numerology.monthTitle(n.master ?? n.value), text: w.numerology.monthText(n.value) }
 }
 
-function numerologyEvents(p: GdPerson, from: number, to: number): YaEvent[] {
+function numerologyEvents(p: GdPerson, from: number, to: number, w: YaWords): YaEvent[] {
   const out: YaEvent[] = []
   for (let y = ymdOf(from).year; y <= ymdOf(to).year; y++) {
     const d: YMD = { year: y, month: 1, day: 1 }
     const t = msOf(d, 0)
     if (t < from || t >= to) continue
     const n = personalYear(p.birth, y)
-    out.push({ art: 'numerology', date: d, tone: 'neutral', title: `Personal Year ${n.master ?? n.value}: ${PERSONAL_YEAR[n.value].theme.toLowerCase()}`, text: PERSONAL_YEAR[n.value].text })
+    out.push({ art: 'numerology', date: d, tone: 'neutral', title: w.numerology.yearTitle(n.master ?? n.value, n.value), text: w.numerology.yearText(n.value) })
   }
   return out
 }
 
 // ---------- Saju and Thai: dated events only ----------
 
-const SAMJAE_TEXT = {
-  들삼재: 'the first of your three hard years (들삼재, coming in)',
-  눌삼재: 'the middle of your three hard years (눌삼재, staying)',
-  날삼재: 'the last of your three hard years (날삼재, going out)',
-} as const
-
-function sajuEvents(p: GdPerson, from: number, to: number): YaEvent[] {
+function sajuEvents(p: GdPerson, from: number, to: number, w: YaWords): YaEvent[] {
   const out: YaEvent[] = []
   const y0 = ymdOf(from).year
   const c = sajuChart(p.chart)
@@ -307,7 +272,7 @@ function sajuEvents(p: GdPerson, from: number, to: number): YaEvent[] {
     const d: YMD = { year: lichun.getYear(), month: lichun.getMonth(), day: lichun.getDay() }
     const t = msOf(d)
     if (t < from || t >= to) continue
-    out.push({ art: 'saju', date: d, tone: 'hard', title: `삼재 year: ${s.samjae}`, text: `From 입춘 the ${s.stem}${s.branch} year is ${SAMJAE_TEXT[s.samjae]}. Korean custom keeps big starts modest and well prepared.` })
+    out.push({ art: 'saju', date: d, tone: 'hard', title: w.saju.title(s.samjae), text: w.saju.text(s.stem, s.branch, s.samjae) })
   }
   return out
 }
@@ -319,26 +284,21 @@ function thaiHighlights(p: GdPerson, from: number, to: number): Highlight[] {
   return upcomingTransits(c, Math.ceil((to - from) / 2_629_746_000) + 1).filter((h) => msOf(h.window.to) >= from && msOf(h.window.from) < to)
 }
 
-/** One Thai trigger in words: a slow planet's sign change (or the Sun's) setting off a birth point. */
-function thaiSentence(h: Highlight): string {
-  const point = (x: Highlight['hits'][number]) => (x.point === 'ascendant' ? 'rising sign' : BODY_EN[x.point as keyof typeof BODY_EN])
-  const hits = (['kum', 'leng'] as const)
-    .map((k) => ({ verb: k === 'kum' ? 'joins' : 'faces', pts: h.hits.filter((x) => (x.aspect === 'kum') === (k === 'kum')).map(point) }))
-    .filter((g) => g.pts.length)
-    .map((g) => `${g.verb} your ${list(g.pts)}`)
+/** One Thai trigger as facts: a slow planet's sign change (or the Sun's) setting off birth points. */
+function thaiSentence(h: Highlight, w: YaWords): string {
+  const pts = (kum: boolean) => h.hits.filter((x) => (x.aspect === 'kum') === kum).map((x) => x.point as ThaiPoint)
   const houses = [...new Set(h.hits.flatMap((x) => x.effectHouses.map((e) => e.house)))]
-  const days = h.window.from.month === h.window.to.month ? `${h.window.from.day} to ${fmtYmd(h.window.to)}` : `${fmtYmd(h.window.from)} to ${fmtYmd(h.window.to)}`
-  return `${BODY_EN[h.body]} in ${SIGN_EN[h.sign]} ${list(hits)} (${days}), touching ${list(houses.map((x) => THAI_HOUSE[x - 1].en.toLowerCase()))}.`
+  return w.thai.trigger({ body: h.body as Body, sign: h.sign, joins: pts(true), faces: pts(false), houses, from: h.window.from, to: h.window.to })
 }
 
-function thaiMonth(all: Highlight[], y: number, m: number): ArtMonth | null {
+function thaiMonth(all: Highlight[], y: number, m: number, w: YaWords): ArtMonth | null {
   const hs = all.filter((h) => h.window.from.year === y && h.window.from.month === m)
   if (!hs.length) return null
   return {
     art: 'thai',
     tone: 'neutral',
-    title: `${plural(hs.length, 'trigger')} from the moving planets (ดาวจร)`,
-    text: hs.map(thaiSentence).join(' '),
+    title: w.thai.title(hs.length),
+    text: w.thai.join(hs.map((h) => thaiSentence(h, w))),
   }
 }
 
@@ -363,7 +323,8 @@ const safe = <T,>(f: () => T, fallback: T): T => {
   }
 }
 
-export function yearAhead(p: GdPerson, start: { year: number; month: number }, count = 12): YearAhead {
+export function yearAhead(p: GdPerson, start: { year: number; month: number }, count = 12, lang: Lang = 'en'): YearAhead {
+  const w = pick(YA_WORDS, lang)
   const from = msOf({ ...start, day: 1 }, 0)
   const endYm = addMonths(start.year, start.month, count)
   const to = msOf({ ...endYm, day: 1 }, 0)
@@ -375,24 +336,24 @@ export function yearAhead(p: GdPerson, start: { year: number; month: number }, c
     const { year, month } = addMonths(start.year, start.month, k)
     const mid = msOf({ year, month, day: 15 })
     const arts = [
-      safe(() => baziMonth(p, year, month), null),
-      vedic ? safe(() => vedicMonth(vedic, mid), null) : null,
-      safe(() => westernMonth(p, mid), null),
-      safe(() => nineStarMonth(p, mid), null),
-      zw ? safe(() => ziweiMonth(zw, year, month), null) : null,
-      safe(() => numerologyMonth(p, year, month), null),
-      thaiMonth(thai, year, month),
+      safe(() => baziMonth(p, year, month, w), null),
+      vedic ? safe(() => vedicMonth(vedic, mid, w), null) : null,
+      safe(() => westernMonth(p, mid, w), null),
+      safe(() => nineStarMonth(p, mid, w), null),
+      zw ? safe(() => ziweiMonth(zw, year, month, w), null) : null,
+      safe(() => numerologyMonth(p, year, month, w), null),
+      thaiMonth(thai, year, month, w),
     ].filter((x): x is ArtMonth => !!x)
-    months.push({ year, month, label: `${MONTHS[month - 1]} ${year}`, arts, ...monthTone(arts) })
+    months.push({ year, month, label: w.monthLabel(year, month), arts, ...monthTone(arts) })
   }
   const events = [
-    ...safe(() => baziEvents(p, from, to), []),
-    ...(vedic ? safe(() => vedicEvents(vedic, from, to), []) : []),
-    ...safe(() => westernEvents(p, from, to), []),
-    ...safe(() => nineStarEvents(p, from, to), []),
-    ...(zw ? safe(() => ziweiEvents(zw, from, to), []) : []),
-    ...safe(() => numerologyEvents(p, from, to), []),
-    ...safe(() => sajuEvents(p, from, to), []),
+    ...safe(() => baziEvents(p, from, to, w), []),
+    ...(vedic ? safe(() => vedicEvents(vedic, from, to, w), []) : []),
+    ...safe(() => westernEvents(p, from, to, w), []),
+    ...safe(() => nineStarEvents(p, from, to, w), []),
+    ...(zw ? safe(() => ziweiEvents(zw, from, to, w), []) : []),
+    ...safe(() => numerologyEvents(p, from, to, w), []),
+    ...safe(() => sajuEvents(p, from, to, w), []),
   ].sort((a, b) => msOf(a.date) - msOf(b.date))
   const score = (m: YaMonth) => m.good - m.hard
   const ranked = [...months].sort((a, b) => score(b) - score(a) || a.year - b.year || a.month - b.month)

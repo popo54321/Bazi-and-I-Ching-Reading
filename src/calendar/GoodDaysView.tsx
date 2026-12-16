@@ -5,14 +5,16 @@ import '../people/people.css'
 import { PURPOSES } from './goodDays'
 import { PurposeOptions } from './PurposeOptions'
 import { forPurpose, purposeById, type Purpose } from './purposes'
-import { enActivity } from './almanac'
+import { activityWord, directionWord, OFFICER_TH } from './almanac'
 import { BANGKOK } from '../systems/vedic/panchang'
 import { findDays, rankDays, type DayResult } from './gooddays/finder'
-import { ART_NAMES, ART_ORDER, type ArtDay, type ArtId } from './gooddays/types'
+import { ART_NAMES, ART_ORDER, artNameIn, type ArtDay, type ArtId } from './gooddays/types'
 import { PURPOSE_PALACE } from './gooddays/ziwei'
 import { usePageArt } from '../systems/pageTheme'
 import { FAMILIES, familyInfo, familyOf, groupOfArt, type FamilyId } from '../systems/groups'
-import { tr } from '../i18n/lang'
+import { tr, useLang, type Lang, type Tr } from '../i18n/lang'
+import { thaiList } from '../i18n/thai'
+import { GRADE_TH, WEEKDAY_TH } from './words.th'
 import { GROUP_THEME } from '../systems/themes'
 import SlotTimeline from './gooddays/SlotTimeline'
 import { useGdPerson } from './gooddays/useGdPerson'
@@ -29,12 +31,15 @@ type Choice = ArtId | 'all' | `group:${FamilyId}`
 /** The good-day arts of one culture, in the order the reading page uses. */
 const groupArts = (f: FamilyId): ArtId[] => ART_ORDER.filter((a) => familyOf(groupOfArt(a)).id === f)
 /** The three families of arts, each with the Good days arts it holds. */
-const GD_GROUPS = FAMILIES.map((f) => ({ id: f.id, name: tr(f.name), native: f.native, gdArts: groupArts(f.id) })).filter((g) => g.gdArts.length)
+const GD_GROUPS = FAMILIES.map((f) => ({ id: f.id, name: f.name, native: f.native, gdArts: groupArts(f.id) })).filter((g) => g.gdArts.length)
 const isChoice = (v: string): v is Choice =>
   v === 'all' || (ART_ORDER as string[]).includes(v) || GD_GROUPS.some((g) => `group:${g.id}` === v)
 const artsOf = (c: Choice): ArtId[] => (c === 'all' ? ART_ORDER : c.startsWith('group:') ? groupArts(c.slice(6) as FamilyId) : [c as ArtId])
 /** The name of an art inside its culture's row (the Chinese almanac row would otherwise just say "Chinese"). */
-const IN_GROUP: Partial<Record<ArtId, string>> = { bazi: 'Almanac and Bazi' }
+const IN_GROUP: Partial<Record<ArtId, Tr>> = { bazi: { en: 'Almanac and Bazi', th: 'ปฏิทินจีนและดวงจีน' } }
+const artName = (a: ArtId, lang: Lang) => artNameIn(a, lang)
+const artInGroup = (a: ArtId, lang: Lang) => (IN_GROUP[a] ? tr(IN_GROUP[a], lang) : artName(a, lang))
+const gradeWord = (g: string, lang: Lang) => (lang === 'th' ? (GRADE_TH[g] ?? g) : g)
 
 const today = () => {
   const d = new Date()
@@ -63,18 +68,34 @@ const ART_METHOD: Record<ArtId, string> = {
   vedic: 'Hindu muhurta: tithi (lunar day), a nakshatra suited to the activity, weekday, yoga and karana (avoiding Vishti, also called Bhadra), Tara Bala and Chandra Bala for your birth Moon, season bars on weddings and house-warming, and a time window clear of Rahu Kalam.',
 }
 
-function ArtBlock({ a, showName, waking }: { a: ArtDay; showName: boolean; waking: boolean }) {
+/** ART_METHOD in Thai. */
+const ART_METHOD_TH: Record<ArtId, string> = {
+  bazi: 'จัดอันดับแต่ละวันตามปฏิทินจีน (สิ่งที่ควรทำและควรเลี่ยง เทพทางเหลืองและทางดำ เจ้าวันสิบสองตัว และดาวฤกษ์ 28 กลุ่ม) ถ้ามีดวง จะดูธาตุที่ให้คุณและการชงกับเสาในดวงของคุณด้วย วันที่ชงกิ่งวันของคุณ หรือวันที่ปฏิทินห้ามไว้ จะขึ้นว่าควรเลี่ยง',
+  thai: 'ใช้วันกาลโยคของปีนี้ (วันธงชัย วันอธิบดี วันอุบาทว์ วันโลกาวินาศ) หลักดิถีตามตำราพื้นฐาน ทักษาประจำวันเกิดของคุณ (ตัดวันกาลกิณีของคุณออก) วันพระและธรรมเนียมอื่น ๆ และฤกษ์ของดวงจันทร์ เวลาดีที่สุดคือยามอัฐกาลที่เหมาะที่สุด',
+  western: 'ใช้หลักเลือกฤกษ์ของโหราศาสตร์ตะวันตก ดูราศีและข้างขึ้นข้างแรมของดวงจันทร์ให้เข้ากับเรื่องที่จะทำ ช่วงดวงจันทร์ว่าง (หลังดวงจันทร์ทำมุมกับดาวครั้งสุดท้ายก่อนย้ายราศี) ดาวพุธ ดาวศุกร์ และดาวอังคารถอยหลัง สุริยุปราคาและจันทรุปราคา และมุมที่ดาววันนั้นทำกับดวงอาทิตย์ ดวงจันทร์ และลัคนาในดวงเกิดของคุณ เวลาดีที่สุดคือชั่วโมงดาวที่เหมาะ ในช่วงที่ดวงจันทร์ไม่ว่าง',
+  ninestar: 'ใช้ปฏิทินญี่ปุ่น: 六曜 (大安 ดีที่สุด 仏滅 ควรเลี่ยง 友引 เหมาะกับงานแต่งแต่ห้ามงานศพ) 天赦日 (วันที่ฟ้าอภัยโทษ) 一粒万倍日 (วันเมล็ดเดียวงอกหมื่นเท่า) 不成就日 (วันทำอะไรไม่สำเร็จ) 三隣亡 (ไม่ดีกับการก่อสร้าง) วันเสือและวันงู และดาวเก้าดวงประจำวันเทียบกับดาวหลักและทิศมงคลของคุณ',
+  saju: 'ใช้ปฏิทินเกาหลี: 손 없는 날 (วันที่ไม่มีวิญญาณเร่ร่อน วันย้ายบ้านตามธรรมเนียม) รายการควรทำและควรเลี่ยงของเจ้าวัน 12직 วันที่ชง (충) กับกิ่งวันและกิ่งปีเกิดของคุณ ธรรมเนียมเดือนอธิกมาส (윤달) ปี 삼재 (ปีเคราะห์สามภัย) ของคุณ และวันหยุดเกาหลี',
+  numerology: 'ดูเลขวันส่วนตัวของคุณเทียบกับเรื่องที่จะทำ (1 เริ่มต้น 2 หุ้นส่วนและคู่ 3 เปิดตัว 4 สัญญาและงานที่ต้องสม่ำเสมอ 5 เดินทางและเปลี่ยนแปลง 6 บ้าน แต่งงาน และย้ายบ้าน 7 เรียนและรักษาตัว 8 เงินและธุรกิจ 9 ปิดฉากเรื่องเก่า) แล้วดูเลขวันสากล โดยมีเลขปีและเลขเดือนส่วนตัวเป็นพื้นหลัง เลขศาสตร์ไม่แบ่งชั่วโมงของวัน',
+  flyingstars: 'เลือกวันแบบฮวงจุ้ย: ดาวเหินประจำวัน เจ้าวัน วันปะทะปีและปะทะเดือน และทิศที่ 五黃 (ห้าเหลือง) 二黑 (สองดำ) 三煞 (สามสังหาร) และทิศปะทะของปีกับเดือนนี้อยู่ ซึ่งสำคัญที่สุดเวลาย้ายบ้านและก่อสร้าง',
+  ziwei: 'จื่อเวยโต้วซู่: ดูตำหนักที่วันนั้นตกอยู่ (流日) และ 四化 ของก้านวัน เทียบกับตำหนักที่ดูแลเรื่องนั้น แล้วหายาม (流時) ที่ส่องตำหนักนั้นได้ดีที่สุด ต้องมีเวลาเกิด',
+  vedic: 'มุหูรตะแบบฮินดู: ดิถี (วันทางจันทรคติ) นักษัตรที่เหมาะกับเรื่องนั้น วันในสัปดาห์ โยคะและกรณะ (เลี่ยงวิษฏิ หรือภัทรา) ตาราพละและจันทรพละเทียบกับดวงจันทร์ตอนเกิดของคุณ ช่วงฤดูที่ห้ามแต่งงานและขึ้นบ้านใหม่ และช่วงเวลาที่พ้นราหูกาล',
+}
+const artMethod = (a: ArtId, lang: Lang) => (lang === 'th' ? ART_METHOD_TH[a] : ART_METHOD[a])
+
+function ArtBlock({ a, showName, waking, lang }: { a: ArtDay; showName: boolean; waking: boolean; lang: Lang }) {
   const [open, setOpen] = useState(false)
   const al = a.almanac
+  const th = lang === 'th'
+  const words = (xs: string[]) => (th ? thaiList(xs.map((y) => `${y} ${activityWord(y, lang)}`)) : xs.map((y) => `${y} ${activityWord(y)}`).join(', '))
   return (
     <div className="gd-art">
       {showName && (
         <div className="gd-art-head">
-          <b>{IN_GROUP[a.art] ?? ART_NAMES[a.art].name}</b> <span className="small muted">{ART_NAMES[a.art].native}</span>{' '}
-          <span className={`grade ${a.grade.toLowerCase()}`}>{a.grade}</span>
+          <b>{artInGroup(a.art, lang)}</b> <span className="small muted">{ART_NAMES[a.art].native}</span>{' '}
+          <span className={`grade ${a.grade.toLowerCase()}`}>{gradeWord(a.grade, lang)}</span>
         </div>
       )}
-      {a.best && <div className="small">Best time: {a.best}</div>}
+      {a.best && <div className="small">{tr({ en: 'Best time: ', th: 'เวลาดีที่สุด: ' }, lang)}{a.best}</div>}
       <SlotTimeline slots={a.slots} note={a.slotsNote} waking={waking} />
       <ul className="small">
         {a.reasons.map((r) => (
@@ -91,15 +112,34 @@ function ArtBlock({ a, showName, waking }: { a: ArtDay; showName: boolean; wakin
       {al && (
         <>
           <button className="link-btn small" onClick={() => setOpen(!open)}>
-            {open ? 'Hide almanac' : 'Full almanac for this day'}
+            {open ? tr({ en: 'Hide almanac', th: 'ซ่อนปฏิทินจีน' }, lang) : tr({ en: 'Full almanac for this day', th: 'ดูปฏิทินจีนเต็มของวันนี้' }, lang)}
           </button>
-          {open && (
+          {open && th && (
             <div className="small almanac">
               <p>
-                <b>Suitable 宜:</b> {al.yi.map((y) => `${y} ${enActivity(y)}`).join(', ')}
+                <b>ควรทำ 宜:</b> {words(al.yi)}
               </p>
               <p>
-                <b>Avoid 忌:</b> {al.ji.map((y) => `${y} ${enActivity(y)}`).join(', ')}
+                <b>ควรเลี่ยง 忌:</b> {words(al.ji)}
+              </p>
+              <p>
+                เจ้าวัน {al.officer} {OFFICER_TH[al.officer] ?? ''} · {al.yellowPath ? 'วันทางเหลือง' : 'วันทางดำ'} เทพประจำวัน {al.god} · ดาวฤกษ์ {al.mansion} ({al.mansionLucky ? 'ดี' : 'ไม่ดี'}) · ชง {al.clashDesc} · ทิศอัปมงคล (煞) {al.shaDirection}
+              </p>
+              <p>
+                เทพมงคลอยู่ทิศ{directionWord(al.directions.joy, lang)} · เทพโชคลาภอยู่ทิศ{directionWord(al.directions.wealth, lang)} · ผู้อุปถัมภ์อยู่ทิศ{directionWord(al.directions.nobleman, lang)}
+              </p>
+              <p>
+                ดาวมงคล: {al.goodSpirits.join(' ')} · ดาวร้าย: {al.badSpirits.join(' ')}
+              </p>
+            </div>
+          )}
+          {open && !th && (
+            <div className="small almanac">
+              <p>
+                <b>Suitable 宜:</b> {words(al.yi)}
+              </p>
+              <p>
+                <b>Avoid 忌:</b> {words(al.ji)}
               </p>
               <p>
                 Officer {al.officer} {al.officerEn} · {al.yellowPath ? 'Yellow' : 'Black'} Path god {al.god} · Mansion {al.mansion} (
@@ -121,25 +161,33 @@ function ArtBlock({ a, showName, waking }: { a: ArtDay; showName: boolean; wakin
 
 const MARK: Record<string, string> = { Excellent: '★', Good: '✓', Fair: '·', Avoid: '✗' }
 
-function DayCard({ d, all, waking, picked, onPick }: { d: DayResult; all: boolean; waking: boolean; picked: boolean; onPick: () => void }) {
+function DayCard({ d, all, waking, picked, onPick, lang }: { d: DayResult; all: boolean; waking: boolean; picked: boolean; onPick: () => void; lang: Lang }) {
   const byGroup = GD_GROUPS.map((g) => ({ g, arts: d.arts.filter((a) => familyOf(groupOfArt(a.art)).id === g.id) })).filter((x) => x.arts.length)
   const [open, setOpen] = useState(false)
   return (
     <div className={`good-day grade-${d.grade.toLowerCase()}`}>
       <div className="gd-head" onClick={() => all && setOpen(!open)}>
-        <label className="gd-pick" title="Tick to add this day to the calendar file" onClick={(e) => e.stopPropagation()}>
-          <input type="checkbox" checked={picked} onChange={onPick} aria-label={`Add ${d.iso} to the calendar file`} />
+        <label className="gd-pick" title={tr({ en: 'Tick to add this day to the calendar file', th: 'ติ๊กเพื่อใส่วันนี้ในไฟล์ปฏิทิน' }, lang)} onClick={(e) => e.stopPropagation()}>
+          <input type="checkbox" checked={picked} onChange={onPick} aria-label={tr({ en: `Add ${d.iso} to the calendar file`, th: `ใส่วันที่ ${d.iso} ในไฟล์ปฏิทิน` }, lang)} />
         </label>
         <span className="gd-date">
-          {d.iso} <span className="muted">{WEEK[d.weekday]}</span>
+          {d.iso} <span className="muted">{lang === 'th' ? WEEKDAY_TH[WEEK[d.weekday]] : WEEK[d.weekday]}</span>
         </span>
-        <span className={`grade ${d.grade.toLowerCase()}`}>{d.grade}</span>
+        <span className={`grade ${d.grade.toLowerCase()}`}>{gradeWord(d.grade, lang)}</span>
         {all ? (
           <span className="small muted">
-            {d.agree} of {d.arts.length} arts say good{d.against ? `, ${d.against} say avoid` : ''}
+            {tr(
+              {
+                en: `${d.agree} of ${d.arts.length} arts say good${d.against ? `, ${d.against} say avoid` : ''}`,
+                th: `${d.agree} จาก ${d.arts.length} ศาสตร์ว่าดี${d.against ? ` อีก ${d.against} ศาสตร์ว่าควรเลี่ยง` : ''}`,
+              },
+              lang,
+            )}
           </span>
         ) : (
-          <span className="small muted">score {d.score > -50 ? d.score : '–'}</span>
+          <span className="small muted">
+            {tr({ en: 'score', th: 'คะแนน' }, lang)} {d.score > -50 ? d.score : '–'}
+          </span>
         )}
       </div>
       {all ? (
@@ -147,34 +195,36 @@ function DayCard({ d, all, waking, picked, onPick }: { d: DayResult; all: boolea
           <div className="gd-chips">
             {byGroup.map(({ g, arts }) => (
               <span key={g.id} className="gd-chip-group">
-                {arts.length > 1 && <span className="gd-chip-culture small muted">{g.name}</span>}
+                {arts.length > 1 && <span className="gd-chip-culture small muted">{tr(g.name, lang)}</span>}
                 {arts.map((a) => (
-                  <span key={a.art} className={`gd-chip ${a.grade.toLowerCase()}`} title={`${ART_NAMES[a.art].name}: ${a.grade}`}>
-                    {arts.length > 1 ? (IN_GROUP[a.art] ?? ART_NAMES[a.art].name) : g.name} <b>{MARK[a.grade]}</b>
+                  <span key={a.art} className={`gd-chip ${a.grade.toLowerCase()}`} title={`${artName(a.art, lang)}: ${gradeWord(a.grade, lang)}`}>
+                    {arts.length > 1 ? artInGroup(a.art, lang) : tr(g.name, lang)} <b>{MARK[a.grade]}</b>
                   </span>
                 ))}
               </span>
             ))}
           </div>
           <button className="link-btn small" onClick={() => setOpen(!open)}>
-            {open ? 'Hide each art’s reasons and times' : 'Show each art’s reasons and good times'}
+            {open
+              ? tr({ en: 'Hide each art’s reasons and times', th: 'ซ่อนเหตุผลและเวลาของแต่ละศาสตร์' }, lang)
+              : tr({ en: 'Show each art’s reasons and good times', th: 'ดูเหตุผลและเวลาดีของแต่ละศาสตร์' }, lang)}
           </button>
           {open &&
             byGroup.map(({ g, arts }) => (
               <div key={g.id} className="gd-culture">
                 {byGroup.length > 1 && (
                   <h4 className="gd-culture-name">
-                    {g.name} {g.native !== g.name && <span className="small muted">{g.native}</span>}
+                    {tr(g.name, lang)} {g.native !== g.name.en && <span className="small muted">{g.native}</span>}
                   </h4>
                 )}
                 {arts.map((a) => (
-                  <ArtBlock key={a.art} a={a} showName waking={waking} />
+                  <ArtBlock key={a.art} a={a} showName waking={waking} lang={lang} />
                 ))}
               </div>
             ))}
         </>
       ) : (
-        <ArtBlock a={d.arts[0]} showName={false} waking={waking} />
+        <ArtBlock a={d.arts[0]} showName={false} waking={waking} lang={lang} />
       )}
     </div>
   )
@@ -182,6 +232,8 @@ function DayCard({ d, all, waking, picked, onPick }: { d: DayResult; all: boolea
 
 export default function GoodDaysView() {
   const who = useGdPerson()
+  const [lang] = useLang()
+  const T = (en: string, th: string) => tr({ en, th }, lang)
   const [art, setArtState] = useState<Choice>(loadArt)
   const chosenGroup = art.startsWith('group:') ? (art.slice(6) as FamilyId) : null
   usePageArt(art === 'all' ? null : chosenGroup ? GROUP_THEME[familyInfo(chosenGroup).groups[0]] : (art as ArtId))
@@ -250,22 +302,22 @@ export default function GoodDaysView() {
 
   return (
     <div className="calendar good-days">
-      <h2>Good day finder 擇日</h2>
+      <h2>{T('Good day finder 擇日', 'หาฤกษ์ 擇日')}</h2>
       <div className="gd-arts">
         <button className={`person-chip${art === 'all' ? ' active' : ''}`} onClick={() => setArt('all')}>
-          All cultures together
+          {T('All cultures together', 'ทุกวัฒนธรรมรวมกัน')}
         </button>
       </div>
       <div className="gd-cultures">
         {GD_GROUPS.filter((g) => g.gdArts.length > 1).map((g) => (
           <div key={g.id} className={`gd-culture-row${chosenGroup === g.id || g.gdArts.includes(art as ArtId) ? ' active' : ''}`}>
             <button className={`person-chip${art === `group:${g.id}` ? ' active' : ''}`} onClick={() => setArt(`group:${g.id}`)}>
-              {g.name}
-              {g.native !== g.name && <span className="small"> {g.native}</span>} · all {g.gdArts.length}
+              {tr(g.name, lang)}
+              {g.native !== g.name.en && <span className="small"> {g.native}</span>} · {T(`all ${g.gdArts.length}`, `ทั้ง ${g.gdArts.length} ศาสตร์`)}
             </button>
             {g.gdArts.map((a) => (
               <button key={a} className={`person-chip sub${art === a ? ' active' : ''}`} onClick={() => setArt(a)}>
-                {IN_GROUP[a] ?? ART_NAMES[a].name} <span className="small">{ART_NAMES[a].native}</span>
+                {artInGroup(a, lang)} <span className="small">{ART_NAMES[a].native}</span>
               </button>
             ))}
           </div>
@@ -273,30 +325,39 @@ export default function GoodDaysView() {
         <div className="gd-culture-row">
           {GD_GROUPS.filter((g) => g.gdArts.length === 1).map((g) => (
             <button key={g.id} className={`person-chip${art === g.gdArts[0] ? ' active' : ''}`} onClick={() => setArt(g.gdArts[0])}>
-              {g.name} <span className="small">{g.native}</span>
+              {tr(g.name, lang)} <span className="small">{g.native}</span>
             </button>
           ))}
         </div>
       </div>
       <p className="small muted">
         {art === 'all'
-          ? 'Each art judges every day by its own classical day-choosing rules, grouped here by the culture it comes from. Days are ranked by how many arts call the day good, less how many say avoid. Open a day to see each art’s reasons and how its hours of the day rate. The arts often disagree; a day most of them accept is the safest choice.'
+          ? T(
+              'Each art judges every day by its own classical day-choosing rules, grouped here by the culture it comes from. Days are ranked by how many arts call the day good, less how many say avoid. Open a day to see each art’s reasons and how its hours of the day rate. The arts often disagree; a day most of them accept is the safest choice.',
+              'แต่ละศาสตร์ตัดสินทุกวันด้วยหลักเลือกวันแบบดั้งเดิมของตัวเอง และจัดกลุ่มตามวัฒนธรรมที่มา วันต่าง ๆ เรียงตามจำนวนศาสตร์ที่ว่าดี หักด้วยจำนวนที่ว่าควรเลี่ยง เปิดดูวันไหนก็ได้เพื่ออ่านเหตุผลของแต่ละศาสตร์และคะแนนของแต่ละช่วงเวลา ศาสตร์ต่าง ๆ มักเห็นไม่ตรงกัน วันที่ศาสตร์ส่วนใหญ่ยอมรับจึงปลอดภัยที่สุด',
+            )
           : all
-            ? `The ${GD_GROUPS.find((g) => g.id === chosenGroup)?.name} arts read together: ${arts.map((a) => ART_METHOD[a]).join(' ')}`
-            : ART_METHOD[art as ArtId]}
+            ? (() => {
+                const g = GD_GROUPS.find((x) => x.id === chosenGroup)
+                return T(
+                  `The ${g?.name.en} arts read together: ${arts.map((a) => ART_METHOD[a]).join(' ')}`,
+                  `ศาสตร์กลุ่ม${g ? tr(g.name, lang) : ''}อ่านรวมกัน: ${arts.map((a) => ART_METHOD_TH[a]).join(' ')}`,
+                )
+              })()
+            : artMethod(art as ArtId, lang)}
       </p>
       <div className="controls">
         <label>
-          What for
+          {T('What for', 'ทำอะไร')}
           <select value={purposeId} onChange={(e) => setPurposeId(e.target.value)}>
             <PurposeOptions />
           </select>
         </label>
         <label>
-          From <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
+          {T('From', 'ตั้งแต่')} <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
         </label>
         <label>
-          Days to search <input
+          {T('Days to search', 'ค้นกี่วัน')} <input
             type="text"
             inputMode="numeric"
             pattern="[0-9]*"
@@ -307,95 +368,156 @@ export default function GoodDaysView() {
           />
         </label>
         <label>
-          Which days
+          {T('Which days', 'วันไหนบ้าง')}
           <select value={when} onChange={(e) => setWhen(e.target.value as typeof when)}>
-            <option value="all">Any day</option>
-            <option value="weekdays">Weekdays only</option>
-            <option value="weekends">Weekends only</option>
+            <option value="all">{T('Any day', 'ทุกวัน')}</option>
+            <option value="weekdays">{T('Weekdays only', 'เฉพาะวันธรรมดา')}</option>
+            <option value="weekends">{T('Weekends only', 'เฉพาะเสาร์อาทิตย์')}</option>
           </select>
         </label>
         <label>
-          Sort by
+          {T('Sort by', 'เรียงตาม')}
           <select value={sortBy} onChange={(e) => setSortBy(e.target.value as typeof sortBy)}>
-            <option value="score">Best score first, then date</option>
-            <option value="date">Date</option>
+            <option value="score">{T('Best score first, then date', 'คะแนนดีสุดก่อน แล้วตามวันที่')}</option>
+            <option value="date">{T('Date', 'วันที่')}</option>
           </select>
         </label>
         <label>
-          Times for
+          {T('Times for', 'ใช้เวลาของ')}
           <select value={placeChoice} onChange={(e) => setPlaceChoice(e.target.value as typeof placeChoice)}>
-            <option value="bangkok">Bangkok</option>
+            <option value="bangkok">{T('Bangkok', 'กรุงเทพฯ')}</option>
             <option value="birth" disabled={!who?.birthPlace}>
-              Birth place{who?.birthPlace ? ` (${who.birthPlace.name})` : ''}
+              {T('Birth place', 'ที่เกิด')}
+              {who?.birthPlace ? ` (${who.birthPlace.name})` : ''}
             </option>
           </select>
         </label>
         <label className="check">
-          <input type="checkbox" checked={daytime} onChange={(e) => setDaytime(e.target.checked)} /> Waking hours only (07:00–21:00): hide night-time slots
+          <input type="checkbox" checked={daytime} onChange={(e) => setDaytime(e.target.checked)} /> {T('Waking hours only (07:00–21:00): hide night-time slots', 'เฉพาะช่วงตื่น (07:00–21:00) ซ่อนช่วงกลางคืน')}
         </label>
         <label className="check">
-          <input type="checkbox" checked={useChart} disabled={!who} onChange={(e) => setUseChart(e.target.checked)} /> Use my chart
-          {who ? ` (${who.name}, born ${who.birth})` : ''}
+          <input type="checkbox" checked={useChart} disabled={!who} onChange={(e) => setUseChart(e.target.checked)} /> {T('Use my chart', 'ใช้ดวงของฉัน')}
+          {who ? T(` (${who.name}, born ${who.birth})`, ` (${who.name} เกิด ${who.birth})`) : ''}
         </label>
       </div>
-      {days > max && <p className="small">{all ? `All arts together searches up to ${MAX_ALL} days at a time.` : `Searches up to ${MAX_ONE} days at a time.`}</p>}
-      {!who && <p className="small">Enter birth details on the Birth details tab, and press "This person is me", to make the picks personal.</p>}
-      {who && useChart && !who.isMe && <p className="small muted">No one is marked as "me", so this reads for the person on the reading page.</p>}
-      {!person && <p className="small muted">Without a chart, the personal rules (your clashes, your weekday, your numbers, your birth Moon) are left out.</p>}
-      {noZiwei && arts.includes('ziwei') && <p className="small muted">Zi Wei needs a birth time, so it is left out for this person.</p>}
-      <PurposeNote purpose={purpose} />
-      {art === 'ziwei' && <p className="small muted">For this purpose Zi Wei reads your {forPurpose(PURPOSE_PALACE, purpose).map((n) => (n.endsWith('宮') ? n : `${n}宮`)).join(' and ')} palace.</p>}
+      {days > max && (
+        <p className="small">
+          {all
+            ? T(`All arts together searches up to ${MAX_ALL} days at a time.`, `ดูทุกศาสตร์รวมกันได้ครั้งละไม่เกิน ${MAX_ALL} วัน`)
+            : T(`Searches up to ${MAX_ONE} days at a time.`, `ค้นได้ครั้งละไม่เกิน ${MAX_ONE} วัน`)}
+        </p>
+      )}
+      {!who && (
+        <p className="small">
+          {T(
+            'Enter birth details on the Birth details tab, and press "This person is me", to make the picks personal.',
+            'กรอกข้อมูลเกิดในแท็บข้อมูลเกิด แล้วเลือกคนนั้นที่ช่อง “ดูดวงของ” ด้านบน ฤกษ์ที่ได้จะเป็นของคนนั้นโดยเฉพาะ',
+          )}
+        </p>
+      )}
+      {who && useChart && !who.isMe && (
+        <p className="small muted">{T('No one is marked as "me", so this reads for the person on the reading page.', 'ยังไม่ได้ตั้งใครเป็น “ฉัน” จึงอ่านให้คนที่อยู่ในหน้าคำทำนาย')}</p>
+      )}
+      {!person && (
+        <p className="small muted">
+          {T(
+            'Without a chart, the personal rules (your clashes, your weekday, your numbers, your birth Moon) are left out.',
+            'ถ้าไม่ใช้ดวง จะข้ามหลักที่ดูเฉพาะตัวไป (การชงกับดวงของคุณ วันเกิดในสัปดาห์ ตัวเลขของคุณ และดวงจันทร์ตอนเกิด)',
+          )}
+        </p>
+      )}
+      {noZiwei && arts.includes('ziwei') && (
+        <p className="small muted">{T('Zi Wei needs a birth time, so it is left out for this person.', 'จื่อเวยต้องใช้เวลาเกิด คนนี้ไม่มีเวลาเกิด จึงไม่ได้ดูจื่อเวยให้')}</p>
+      )}
+      <PurposeNote purpose={purpose} lang={lang} />
+      {art === 'ziwei' && (
+        <p className="small muted">
+          {(() => {
+            const names = forPurpose(PURPOSE_PALACE, purpose).map((n) => (n.endsWith('宮') ? n : `${n}宮`))
+            return T(`For this purpose Zi Wei reads your ${names.join(' and ')} palace.`, `สำหรับเรื่องนี้ จื่อเวยดูตำหนัก ${thaiList(names)} ของคุณ`)
+          })()}
+        </p>
+      )}
       <p>
-        {ranked.length} good or fair days found in {results.length} searched.{' '}
+        {T(`${ranked.length} good or fair days found in ${results.length} searched.`, `พบวันดีหรือพอใช้ ${ranked.length} วัน จากที่ค้น ${results.length} วัน`)}{' '}
         <button className="link-btn" onClick={() => setShowAll(!showAll)}>
-          {showAll ? 'Show the best 10' : sortBy === 'score' ? 'Show every day, best first' : 'Show every day in date order'}
+          {showAll
+            ? T('Show the best 10', 'ดูแค่ 10 วันที่ดีที่สุด')
+            : sortBy === 'score'
+              ? T('Show every day, best first', 'ดูทุกวัน เรียงจากดีที่สุด')
+              : T('Show every day in date order', 'ดูทุกวัน เรียงตามวันที่')}
         </button>
       </p>
       <div className="card gd-ics small">
-        <b>Add to your phone calendar.</b> Tick the days you want below, or take the best 10.
+        <b>{T('Add to your phone calendar.', 'เพิ่มลงปฏิทินในมือถือ')}</b> {T('Tick the days you want below, or take the best 10.', 'ติ๊กวันที่ต้องการด้านล่าง หรือเอา 10 วันที่ดีที่สุดไปเลย')}
         <div className="gd-ics-row">
           <label>
-            Each event covers{' '}
+            {T('Each event covers', 'แต่ละนัดใช้')}{' '}
             <select value={shape} onChange={(e) => setShape(e.target.value as EventShape)}>
-              <option value="best">the day’s best time</option>
-              <option value="day">the whole day</option>
+              <option value="best">{T('the day’s best time', 'เวลาดีที่สุดของวัน')}</option>
+              <option value="day">{T('the whole day', 'ทั้งวัน')}</option>
             </select>
           </label>
           <button className="btn" disabled={!tickedDays.length} onClick={() => save(tickedDays)}>
-            Download {tickedDays.length || ''} ticked day{tickedDays.length === 1 ? '' : 's'}
+            {T(
+              `Download ${tickedDays.length || ''} ticked day${tickedDays.length === 1 ? '' : 's'}`,
+              tickedDays.length ? `ดาวน์โหลด ${tickedDays.length} วันที่ติ๊กไว้` : 'ดาวน์โหลดวันที่ติ๊กไว้',
+            )}
           </button>
           <button className="btn secondary" disabled={!ranked.length} onClick={() => save(ranked.slice(0, 10))}>
-            Download the best {Math.min(10, ranked.length) || 10}
+            {T(`Download the best ${Math.min(10, ranked.length) || 10}`, `ดาวน์โหลด ${Math.min(10, ranked.length) || 10} วันที่ดีที่สุด`)}
           </button>
         </div>
-        <p className="muted">
-          The file (.ics) opens in most calendar apps. On iPhone, tap the downloaded file and press Add All. On Android, Samsung Calendar and most
-          other calendar apps open it directly; Google Calendar takes it on its website, under Settings, Import and export. Each event notes what
-          every art said. The best time is the longest stretch {all ? 'the arts rate good together' : 'the art rates good'}; a day with none becomes an
-          all-day event.
-        </p>
+        {lang === 'th' ? (
+          <p className="muted">
+            ไฟล์ (.ics) เปิดได้ในแอปปฏิทินส่วนใหญ่ บน iPhone แตะไฟล์ที่ดาวน์โหลดแล้วกด Add All บน Android ปฏิทินของ Samsung และแอปปฏิทินส่วนใหญ่เปิดไฟล์ได้เลย
+            ส่วน Google Calendar ต้องนำเข้าทางเว็บไซต์ ที่เมนู Settings แล้วเลือก Import &amp; export แต่ละนัดจะจดไว้ว่าแต่ละศาสตร์ว่าอย่างไร
+            เวลาดีที่สุดคือช่วงยาวที่สุดที่{all ? 'ทุกศาสตร์ให้คะแนนดีตรงกัน' : 'ศาสตร์นี้ให้คะแนนดี'} ถ้าวันไหนไม่มีช่วงแบบนี้ นัดจะเป็นแบบทั้งวัน
+          </p>
+        ) : (
+          <p className="muted">
+            The file (.ics) opens in most calendar apps. On iPhone, tap the downloaded file and press Add All. On Android, Samsung Calendar and most
+            other calendar apps open it directly; Google Calendar takes it on its website, under Settings, Import and export. Each event notes what
+            every art said. The best time is the longest stretch {all ? 'the arts rate good together' : 'the art rates good'}; a day with none becomes an
+            all-day event.
+          </p>
+        )}
       </div>
       <div className="good-list">
         {shown.map((d) => (
-          <DayCard key={`${art}-${d.iso}`} d={d} all={all} waking={daytime} picked={picked.has(d.iso)} onPick={() => pick(d.iso)} />
+          <DayCard key={`${art}-${d.iso}`} d={d} all={all} waking={daytime} picked={picked.has(d.iso)} onPick={() => pick(d.iso)} lang={lang} />
         ))}
       </div>
-      <p className="small muted">
-        Where schools differ, the most widely used rule is taken: Thai rules follow the standard textbook (ตำราพื้นฐาน); the Moon is void of
-        course after its last aspect to any planet from the Sun to Pluto; Hindu season bars (Kharmas, Chaturmas) follow North Indian
-        practice. Choosing a day is a tradition to reflect on, not a promise of how things will go.
-      </p>
+      {lang === 'th' ? (
+        <p className="small muted">
+          ถ้าแต่ละสำนักว่าไว้ไม่ตรงกัน จะใช้หลักที่คนใช้มากที่สุด หลักไทยตามตำราพื้นฐาน ดวงจันทร์ว่างนับจากมุมสุดท้ายที่ดวงจันทร์ทำกับดาวดวงใดก็ได้ตั้งแต่ดวงอาทิตย์ถึงดาวพลูโต
+          ช่วงห้ามตามฤดูของฮินดู (ขรมาส จาตุรมาส) ใช้ตามธรรมเนียมอินเดียเหนือ การเลือกวันเป็นธรรมเนียมไว้ช่วยคิด ไม่ได้รับประกันว่าผลจะออกมาอย่างไร
+        </p>
+      ) : (
+        <p className="small muted">
+          Where schools differ, the most widely used rule is taken: Thai rules follow the standard textbook (ตำราพื้นฐาน); the Moon is void of
+          course after its last aspect to any planet from the Sun to Pluto; Hindu season bars (Kharmas, Chaturmas) follow North Indian
+          practice. Choosing a day is a tradition to reflect on, not a promise of how things will go.
+        </p>
+      )}
     </div>
   )
 }
 
 /** What the chosen purpose is judged by: the almanac's own words for it, and the broader purpose other arts fall back on. */
-function PurposeNote({ purpose }: { purpose: Purpose }) {
+function PurposeNote({ purpose, lang }: { purpose: Purpose; lang: Lang }) {
   const base = purpose.base ? purposeById(purpose.base) : undefined
   if (!purpose.terms.length && !base) return null
+  if (lang === 'th')
+    return (
+      <p className="small muted">
+        {purpose.terms.length > 0 && <>ปฏิทินจีนดูเรื่องนี้จาก {thaiList(purpose.terms.map((t) => `${t} ${activityWord(t, lang)}`))} </>}
+        {base && <>ศาสตร์ที่ไม่มีหลักของตัวเองสำหรับเรื่องนี้ จะใช้หลักของเรื่อง “{base.th}”</>}
+      </p>
+    )
   return (
     <p className="small muted">
-      {purpose.terms.length > 0 && <>The Chinese almanac judges this by {purpose.terms.map((t) => `${t} ${enActivity(t).toLowerCase()}`).join(', ')}. </>}
+      {purpose.terms.length > 0 && <>The Chinese almanac judges this by {purpose.terms.map((t) => `${t} ${activityWord(t).toLowerCase()}`).join(', ')}. </>}
       {base && <>Arts with no rule of their own for it use their rules for {base.en.toLowerCase()}.</>}
     </p>
   )

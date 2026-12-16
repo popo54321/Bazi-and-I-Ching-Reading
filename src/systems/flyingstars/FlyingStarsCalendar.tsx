@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import NumberInput from '../../shared/NumberInput'
-import { enActivity } from '../../calendar/almanac'
+import { activityWord } from '../../calendar/almanac'
 import { activePerson, usePeople } from '../../people/people'
 import { chartFor } from '../../people/personChart'
 import { useZiHourRule } from '../../shared/settings'
@@ -206,8 +206,7 @@ function DayDetail({ d, clash, w, lang }: { d: FsDay; clash: boolean; w: FlyingS
   const off = w.officer[d.officer]
   const th = lang === 'th'
   const verdict = (v: string) => (v === 'good' ? tr({ en: 'suitable', th: 'เหมาะ' }, lang) : v === 'bad' ? tr({ en: 'avoid', th: 'ควรเลี่ยง' }, lang) : tr({ en: 'neither listed nor barred', th: 'ปฏิทินไม่ได้ระบุว่าดีหรือห้าม' }, lang))
-  /** Almanac activity words have no Thai yet, so Thai shows the Chinese words themselves. */
-  const words = (xs: string[]) => (th ? xs.join(' ') : xs.map(enActivity).join(', ')) || tr({ en: 'nothing listed', th: 'ไม่ได้ระบุ' }, lang)
+  const words = (xs: string[]) => xs.map((x) => activityWord(x, lang)).join(', ') || tr({ en: 'nothing listed', th: 'ไม่ได้ระบุ' }, lang)
   const animal = th ? `ปี${w.animal[BRANCHES.indexOf(d.clash)]}` : BRANCH_ANIMAL[BRANCHES.indexOf(d.clash)]
   return (
     <section className="detail">

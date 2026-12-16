@@ -1,4 +1,6 @@
 // North Indian (diamond) and South Indian (grid) chart drawings.
+import { SIGN_TH } from 'suriyayatra'
+import { useLang } from '../../i18n/lang'
 import { RASHI, SIGN_EN } from './vedic'
 
 export interface ChartMark {
@@ -59,9 +61,11 @@ function Labels({ x, y, marks, width }: { x: number; y: number; marks: ChartMark
 }
 
 export function NorthChart({ title, lagnaSign, marks }: ChartProps) {
+  const [lang] = useLang()
+  const th = lang === 'th'
   return (
     <figure className="vd-chart">
-      <svg viewBox={`-2 -2 ${S + 4} ${S + 4}`} role="img" aria-label={`${title}, North Indian style`}>
+      <svg viewBox={`-2 -2 ${S + 4} ${S + 4}`} role="img" aria-label={th ? `${title} แบบอินเดียเหนือ` : `${title}, North Indian style`}>
         <rect x={0} y={0} width={S} height={S} className="vd-frame" />
         <line x1={0} y1={0} x2={S} y2={S} className="vd-line" />
         <line x1={S} y1={0} x2={0} y2={S} className="vd-line" />
@@ -73,7 +77,7 @@ export function NorthChart({ title, lagnaSign, marks }: ChartProps) {
             <g key={i}>
               <text x={h.num[0]} y={h.num[1]} textAnchor="middle" dominantBaseline="middle" className="vd-num">
                 {sign + 1}
-                <title>{`${i + 1}: ${RASHI[sign]} (${SIGN_EN[sign]})`}</title>
+                <title>{th ? `ภพที่ ${i + 1}: ราศี${SIGN_TH[sign]}` : `${i + 1}: ${RASHI[sign]} (${SIGN_EN[sign]})`}</title>
               </text>
               <Labels x={h.at[0]} y={h.at[1]} marks={marks[sign]} width={i % 3 === 0 ? 90 : 60} />
             </g>
@@ -92,18 +96,20 @@ const SOUTH: [number, number][] = [
 
 export function SouthChart({ title, lagnaSign, marks, lagnaKnown }: ChartProps) {
   const c = S / 4
+  const [lang] = useLang()
+  const th = lang === 'th'
   return (
     <figure className="vd-chart">
-      <svg viewBox={`-2 -2 ${S + 4} ${S + 4}`} role="img" aria-label={`${title}, South Indian style`}>
+      <svg viewBox={`-2 -2 ${S + 4} ${S + 4}`} role="img" aria-label={th ? `${title} แบบอินเดียใต้` : `${title}, South Indian style`}>
         {SOUTH.map(([col, row], sign) => (
           <g key={sign}>
             <rect x={col * c} y={row * c} width={c} height={c} className={sign === lagnaSign ? 'vd-cell vd-asc' : 'vd-cell'} />
             {sign === lagnaSign && <line x1={col * c} y1={row * c + 18} x2={col * c + 18} y2={row * c} className="vd-line" />}
             <text x={col * c + c - 4} y={row * c + 11} textAnchor="end" className="vd-num">
-              {SIGN_EN[sign].slice(0, 3)}
-              <title>{`${RASHI[sign]} (${SIGN_EN[sign]})`}</title>
+              {th ? SIGN_TH[sign] : SIGN_EN[sign].slice(0, 3)}
+              <title>{th ? `ราศี${SIGN_TH[sign]}` : `${RASHI[sign]} (${SIGN_EN[sign]})`}</title>
             </text>
-            <Labels x={col * c + c / 2} y={row * c + c / 2 + 6} marks={sign === lagnaSign ? [{ label: lagnaKnown ? 'Asc' : 'Mo-L', tone: 'lagna' }, ...marks[sign]] : marks[sign]} width={c - 6} />
+            <Labels x={col * c + c / 2} y={row * c + c / 2 + 6} marks={sign === lagnaSign ? [{ label: th ? (lagnaKnown ? 'ลัคนา' : 'ล.จันทร์') : lagnaKnown ? 'Asc' : 'Mo-L', tone: 'lagna' }, ...marks[sign]] : marks[sign]} width={c - 6} />
           </g>
         ))}
         <rect x={c} y={c} width={2 * c} height={2 * c} className="vd-centre" />

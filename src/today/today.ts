@@ -1,6 +1,7 @@
 // The maths behind the Today page: what day and minute it is at a place, and
 // how every art's rated time slots add up across the day.
 import type { ArtDay, SlotRating, TimeSlot, YMD } from '../calendar/gooddays/types'
+import { tr, type Lang } from '../i18n/lang'
 
 /** The calendar date, weekday and minute of the day at a time zone, for a moment in time. */
 export function nowIn(timeZone: string, at: Date = new Date()): { date: YMD; iso: string; weekday: number; minute: number } {
@@ -21,7 +22,17 @@ export interface Tally {
   poor: [number, number]
 }
 
-const range = ([lo, hi]: [number, number]) => (lo === hi ? `${lo}` : `${lo} to ${hi}`)
+const range = ([lo, hi]: [number, number], to: string) => (lo === hi ? `${lo}` : `${lo} ${to} ${hi}`)
+
+/** A stretch's count in words: "2 of 8 arts good, 3 poor". */
+export const tallyLabel = (t: Tally, n: number, lang: Lang = 'en'): string =>
+  tr(
+    {
+      en: `${range(t.good, 'to')} of ${n} arts good, ${range(t.poor, 'to')} poor`,
+      th: `ดี ${range(t.good, 'ถึง')} จาก ${n} ศาสตร์ ไม่ดี ${range(t.poor, 'ถึง')}`,
+    },
+    lang,
+  )
 
 /**
  * Every art's slots laid over each other. The day is cut wherever any art's
@@ -30,7 +41,7 @@ const range = ([lo, hi]: [number, number]) => (lo === hi ? `${lo}` : `${lo} to $
  * slots, poor when it is at most minus a third, fair between. Neighbouring
  * pieces with the same rating are joined into one stretch.
  */
-export function combinedSlots(arts: ArtDay[]): (TimeSlot & Tally)[] {
+export function combinedSlots(arts: ArtDay[], lang: Lang = 'en'): (TimeSlot & Tally)[] {
   const withSlots = arts.filter((a) => a.slots?.length)
   const n = withSlots.length
   if (!n) return []
@@ -61,7 +72,7 @@ export function combinedSlots(arts: ArtDay[]): (TimeSlot & Tally)[] {
     out.push({ from, to, rating, good: [good, good], poor: [poor, poor], label: '' })
   }
   for (const s of out) {
-    s.label = `${range(s.good)} of ${n} arts good, ${range(s.poor)} poor`
+    s.label = tallyLabel(s, n, lang)
   }
   return out
 }

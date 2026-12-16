@@ -49,6 +49,10 @@ export interface Relation {
   /** Which natal pillar(s) it touches. */
   with: PillarName[];
   detail: string;
+  /** The characters involved, e.g. '甲–己' or '申子辰', so a view can word the relation in another language. */
+  chars?: string;
+  /** The element formed, or the kind of punishment, as an English key ('Earth', 'bullying'). */
+  note?: string;
   /** Rough tone for display only: not a verdict. */
   tone: 'harmony' | 'tension' | 'mixed';
 }
@@ -68,19 +72,19 @@ export function interact(day: Pillar, chart: NatalChart): DayInteraction {
 
   for (const [name, p] of natal) {
     const sk = pairKey(day.stem, p.stem);
-    if (STEM_COMBINE.has(sk)) relations.push({ type: 'stem-combine', zh: '天干合', with: [name], detail: `${day.stem}–${p.stem} combine (${STEM_COMBINE.get(sk)})`, tone: 'harmony' });
-    if (STEM_CLASH.has(sk)) relations.push({ type: 'stem-clash', zh: '天干冲', with: [name], detail: `${day.stem}–${p.stem} clash`, tone: 'tension' });
+    if (STEM_COMBINE.has(sk)) relations.push({ type: 'stem-combine', zh: '天干合', with: [name], detail: `${day.stem}–${p.stem} combine (${STEM_COMBINE.get(sk)})`, chars: `${day.stem}–${p.stem}`, note: STEM_COMBINE.get(sk), tone: 'harmony' });
+    if (STEM_CLASH.has(sk)) relations.push({ type: 'stem-clash', zh: '天干冲', with: [name], detail: `${day.stem}–${p.stem} clash`, chars: `${day.stem}–${p.stem}`, tone: 'tension' });
 
     const bk = pairKey(day.branch, p.branch);
-    if (SIX_COMBINE.has(bk)) relations.push({ type: 'six-combine', zh: '六合', with: [name], detail: `${day.branch}–${p.branch} combine (${SIX_COMBINE.get(bk)})`, tone: 'harmony' });
-    if (SIX_CLASH.has(bk)) relations.push({ type: 'clash', zh: '六冲', with: [name], detail: `${day.branch}–${p.branch} clash`, tone: 'tension' });
-    if (SIX_HARM.has(bk)) relations.push({ type: 'harm', zh: '六害', with: [name], detail: `${day.branch}–${p.branch} harm`, tone: 'tension' });
-    if (DESTRUCTION.has(bk)) relations.push({ type: 'destruction', zh: '六破', with: [name], detail: `${day.branch}–${p.branch} destruction`, tone: 'tension' });
-    if (PUNISHMENT.has(bk)) relations.push({ type: 'punishment', zh: '刑', with: [name], detail: `${day.branch}–${p.branch} punishment (${PUNISHMENT.get(bk)})`, tone: 'tension' });
-    if (day.branch === p.branch && SELF_PUNISH.has(day.branch)) relations.push({ type: 'self-punishment', zh: '自刑', with: [name], detail: `${day.branch}–${p.branch} self-punishment`, tone: 'tension' });
+    if (SIX_COMBINE.has(bk)) relations.push({ type: 'six-combine', zh: '六合', with: [name], detail: `${day.branch}–${p.branch} combine (${SIX_COMBINE.get(bk)})`, chars: `${day.branch}–${p.branch}`, note: SIX_COMBINE.get(bk), tone: 'harmony' });
+    if (SIX_CLASH.has(bk)) relations.push({ type: 'clash', zh: '六冲', with: [name], detail: `${day.branch}–${p.branch} clash`, chars: `${day.branch}–${p.branch}`, tone: 'tension' });
+    if (SIX_HARM.has(bk)) relations.push({ type: 'harm', zh: '六害', with: [name], detail: `${day.branch}–${p.branch} harm`, chars: `${day.branch}–${p.branch}`, tone: 'tension' });
+    if (DESTRUCTION.has(bk)) relations.push({ type: 'destruction', zh: '六破', with: [name], detail: `${day.branch}–${p.branch} destruction`, chars: `${day.branch}–${p.branch}`, tone: 'tension' });
+    if (PUNISHMENT.has(bk)) relations.push({ type: 'punishment', zh: '刑', with: [name], detail: `${day.branch}–${p.branch} punishment (${PUNISHMENT.get(bk)})`, chars: `${day.branch}–${p.branch}`, note: PUNISHMENT.get(bk), tone: 'tension' });
+    if (day.branch === p.branch && SELF_PUNISH.has(day.branch)) relations.push({ type: 'self-punishment', zh: '自刑', with: [name], detail: `${day.branch}–${p.branch} self-punishment`, chars: `${day.branch}–${p.branch}`, tone: 'tension' });
 
-    if (day.stem === p.stem && day.branch === p.branch) relations.push({ type: 'fu-yin', zh: '伏吟', with: [name], detail: `Same pillar as your ${name} pillar (${p.stem}${p.branch})`, tone: 'mixed' });
-    if (STEM_CLASH.has(sk) && SIX_CLASH.has(bk)) relations.push({ type: 'fan-yin', zh: '反吟/天克地冲', with: [name], detail: `Stem and branch both clash your ${name} pillar`, tone: 'tension' });
+    if (day.stem === p.stem && day.branch === p.branch) relations.push({ type: 'fu-yin', zh: '伏吟', with: [name], detail: `Same pillar as your ${name} pillar (${p.stem}${p.branch})`, chars: `${p.stem}${p.branch}`, tone: 'mixed' });
+    if (STEM_CLASH.has(sk) && SIX_CLASH.has(bk)) relations.push({ type: 'fan-yin', zh: '反吟/天克地冲', with: [name], detail: `Stem and branch both clash your ${name} pillar`, chars: `${p.stem}${p.branch}`, tone: 'tension' });
   }
 
   for (const [groups, type, zh] of [[THREE_HARMONY, 'three-harmony', '三合'], [DIRECTIONAL, 'directional', '三会']] as const) {
@@ -89,13 +93,13 @@ export function interact(day: Pillar, chart: NatalChart): DayInteraction {
       const others = trio.filter((b) => b !== day.branch);
       const hits = others.map((b) => natal.filter(([, p]) => p.branch === b).map(([n]) => n));
       if (hits.every((h) => h.length)) {
-        relations.push({ type, zh, with: [...new Set(hits.flat())], detail: `Completes ${trio.join('')} ${element} frame`, tone: 'harmony' });
+        relations.push({ type, zh, with: [...new Set(hits.flat())], detail: `Completes ${trio.join('')} ${element} frame`, chars: trio.join(''), note: element, tone: 'harmony' });
       } else if (type === 'three-harmony' && hits.some((h) => h.length)) {
         // Half frames count only when the cardinal branch (子午卯酉) is involved, in most schools.
         const present = others.filter((_, i) => hits[i].length);
         const cardinal = trio[1];
         if (day.branch === cardinal || present.includes(cardinal)) {
-          relations.push({ type: 'half-three-harmony', zh: '半合', with: hits.flat(), detail: `${day.branch}${present.join('')} half ${element} frame`, tone: 'harmony' });
+          relations.push({ type: 'half-three-harmony', zh: '半合', with: hits.flat(), detail: `${day.branch}${present.join('')} half ${element} frame`, chars: `${day.branch}${present.join('')}`, note: element, tone: 'harmony' });
         }
       }
     }
