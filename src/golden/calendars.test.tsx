@@ -17,7 +17,7 @@ import { numerologyMonth } from '../arts/numerology/calendarDays'
 import { koreanMonth } from '../systems/saju/almanac'
 import { thaiMonth, yamAttakan } from '../systems/thai/thaiDays'
 import { BANGKOK, panchangMonth, type Place } from '../systems/vedic/panchang'
-import { planetaryHours, retroPeriods, westernMonth } from '../systems/western/westernDays'
+import { planetaryHours, retroPeriods, westernMonth } from '../arts/western/westernDays'
 import { dayReasonText, flowMonth, ziweiChart } from '../systems/ziwei/ziwei'
 import { LANGS, PEOPLE, chartOf, gdOf, head, htmlLines, inLang, savePeople, stable } from './fixtures'
 

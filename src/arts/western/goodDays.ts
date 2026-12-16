@@ -2,15 +2,15 @@
 // astrologers use them): the Moon's sign and phase for the purpose, the Moon void of course,
 // Mercury, Venus and Mars retrograde, eclipses, the Moon's and benefics' aspects to the natal
 // Sun, Moon and Ascendant, and the planetary hour.
-import { PLANET_HOUR_USE, VOC_USE } from './hourUse'
+import { PLANET_HOUR_USE, VOC_USE } from '../../calendar/gooddays/hourUse'
 import { A, norm, placePoint, pointLon, SIGNS, type Body, type Sign } from '../../astro/ephemeris'
 import { fmtTime } from '../../systems/vedic/vedic'
-import { sunDay } from './sun'
+import { sunDay } from '../../calendar/gooddays/sun'
 import { zoneOffsetMinutes } from '../../chart/engine/time'
-import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from './types'
-import { forPurpose, ruleId } from '../purposes'
-import { gdWords } from './wordSet'
-import type { GoodDaysWords } from './words'
+import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from '../../calendar/gooddays/types'
+import { forPurpose, ruleId } from '../../calendar/purposes'
+import { gdWords } from '../../calendar/gooddays/wordSet'
+import type { GoodDaysWords } from '../../calendar/gooddays/words'
 import { WAKING } from '../../core/time'
 
 /** Purposes that involve cutting, which the old Full Moon rule keeps away from. */

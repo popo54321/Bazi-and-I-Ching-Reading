@@ -4,7 +4,7 @@
 // Each row leads with everyday Thai; the art's terms go in the small grey note.
 import type { YMD } from '../calendar/gooddays/types'
 import type { Verdict } from '../shared/flow'
-import type { Aspect } from '../systems/western/western'
+import type { Aspect } from '../arts/western/western'
 import type { Graha } from '../systems/vedic/vedic'
 import { thaiList } from '../i18n/thai'
 import { TH as BAZI_TH } from '../reading/baziWords.th'
@@ -14,7 +14,7 @@ import { TH as NINESTAR_TH } from '../systems/ninestar/words.th'
 import { PALACE_TH } from '../systems/ziwei/texts.th'
 import { NUMEROLOGY_YA_TH } from '../arts/numerology/yearAheadWords.th'
 import { TH as THAI_TH } from '../systems/thai/words.th'
-import { TH as WESTERN_TH } from '../systems/western/words.th'
+import { TH as WESTERN_TH } from '../arts/western/words.th'
 import type { Samjae, Strength, ThaiPoint, YaWords } from './words'
 import { areasOf } from './areas'
 

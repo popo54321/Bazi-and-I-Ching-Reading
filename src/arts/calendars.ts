@@ -2,7 +2,7 @@
 // there) and from views.ts (the Readings page's parts).
 import { CalendarView } from '../calendar/CalendarView'
 import ThaiCalendar from '../systems/thai/ThaiCalendar'
-import WesternCalendar from '../systems/western/WesternCalendar'
+import WesternCalendar from './western/WesternCalendar'
 import NineStarCalendar from '../systems/ninestar/NineStarCalendar'
 import SajuCalendar from '../systems/saju/SajuCalendar'
 import NumerologyCalendar from './numerology/NumerologyCalendar'

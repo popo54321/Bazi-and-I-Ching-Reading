@@ -8,7 +8,7 @@ import type { YMD } from '../core/time'
 import { STARS } from '../systems/ninestar/ninestar'
 import { TH as NINESTAR_TH } from '../systems/ninestar/words.th'
 import { vedicFromChart } from '../systems/vedic/reading'
-import { chineseDayLuck, chineseLuck, nineStarLuck, thaiDayLuck, thaiPersonDayLuck, thaiPersonLuck, vedicDayLuck, vedicLuck, vedicPersonDayLuck, westernLuck, type ArtLuck, type ThaiPlanet } from './lucky'
+import { chineseDayLuck, chineseLuck, nineStarLuck, thaiDayLuck, thaiPersonDayLuck, thaiPersonLuck, vedicDayLuck, vedicLuck, vedicPersonDayLuck, type ArtLuck, type ThaiPlanet } from './lucky'
 import { safe } from '../core/text'
 
 // ---------- For a person ----------
@@ -26,10 +26,6 @@ export function baziPerson(p: GdPerson): ArtLuck {
 export function vedicPerson(p: GdPerson): ArtLuck | null {
   const v = safe(() => vedicFromChart(p.chart))
   return v ? vedicLuck(v.lagnaKnown ? v.lagna.sign : v.grahas[1].sign, v.lagnaKnown) : null
-}
-
-export function westernPerson(p: GdPerson): ArtLuck | null {
-  return p.western ? westernLuck(p.western.planets[0].signIndex, p.western.asc ? p.western.asc.signIndex : null) : null
 }
 
 export function nineStarPerson(p: GdPerson): ArtLuck | null {

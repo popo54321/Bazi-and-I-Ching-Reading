@@ -1,22 +1,19 @@
-// Calendar export for Western astrology (numerology's is in arts/numerology/export.ts).
-import { A, SIGNS, fmtDeg, placePoint, pointLon, type Body } from '../../../astro/ephemeris'
-import { localToUtc } from '../../../chart/engine/time'
-import { vocPeriods } from '../../../calendar/gooddays/western'
-import { transits, westernChart, type WesternChart } from '../../../systems/western/western'
-import { westernReading } from '../../../systems/western/reading'
-import { westernText } from '../../../systems/western/text'
-import { QUARTER, eventsBetween, retroPeriods, type WEvent } from '../../../systems/western/westernDays'
-import type { HouseSystem } from '../../../astro/ephemeris'
-import { cached, dateTimeIn, offsetLabel, timeOn, type ExportCtx, type ExportPerson } from '../context'
-import { dashList as list } from '../../../core/text'
-import { WEEKDAY, type DayRef } from '../range'
-import { isoOf } from '../../../core/time'
-import { KEYS, read } from '../../../core/store'
-import type { ArtExport } from './types'
+// Calendar export for Western astrology: the Export tab's section for the art.
+import { A, SIGNS, fmtDeg, placePoint, pointLon, type Body, type HouseSystem } from '../../astro/ephemeris'
+import { localToUtc } from '../../chart/engine/time'
+import { vocPeriods } from './goodDays'
+import { transits, westernChart, type WesternChart } from './western'
+import { westernReading } from './reading'
+import { westernText } from './text'
+import { QUARTER, eventsBetween, retroPeriods, type WEvent } from './westernDays'
+import { cached, dateTimeIn, offsetLabel, timeOn, type ExportCtx, type ExportPerson } from '../../export/calendar/context'
+import { dashList as list } from '../../core/text'
+import { WEEKDAY, type DayRef } from '../../export/calendar/range'
+import { isoOf } from '../../core/time'
+import { KEYS, read } from '../../core/store'
+import type { ArtExport } from '../../export/calendar/arts/types'
 
 const wd = (d: DayRef) => `${d.iso} ${WEEKDAY[d.weekday]}`
-
-// ---------- Western astrology ----------
 
 const HOUSES: Record<HouseSystem, string> = { placidus: 'Placidus', whole: 'whole-sign', equal: 'equal' }
 const houseSystem = (): HouseSystem => {

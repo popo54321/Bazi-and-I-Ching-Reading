@@ -9,7 +9,7 @@ import NumerologyView from './numerology/NumerologyView'
 import SajuView from '../systems/saju/SajuView'
 import ThaiView from '../systems/thai/ThaiView'
 import VedicView from '../systems/vedic/VedicView'
-import WesternView from '../systems/western/WesternView'
+import WesternView from './western/WesternView'
 import ZiweiView from '../systems/ziwei/ZiweiView'
 import type { ArtId, ArtView } from './types'
 

@@ -4,6 +4,7 @@
 // registry.ts adds each art's code and re-exports everything here.
 import type { ArtBase, ArtId } from './types'
 import { numerologyBase } from './numerology/base'
+import { westernBase } from './western/base'
 
 /**
  * Each page's order of the arts, copied from the code as it was so nothing moves.
@@ -197,29 +198,6 @@ export const ART_BASE: Record<ArtId, ArtBase> = {
       look: 'Saffron and maroon.',
     },
   },
-  western: {
-    id: 'western',
-    culture: 'western',
-    names: {
-      short: { en: 'Western', th: 'ตะวันตก' },
-      native: '☉ ☽',
-      method: 'electional astrology',
-      seal: '☉',
-      calendar: { name: { en: 'Western', th: 'ตะวันตก' }, native: '☉ ☽' },
-      exportLabel: ['Western', '☉ ☽'],
-      exportTh: 'โหราศาสตร์ตะวันตก',
-    },
-    theme: {
-      accent: '#1f2f5c',
-      accent2: '#3a73ad',
-      accent3: '#3a73ad',
-      paper: '#f5efe0',
-      card: '#fdf9ef',
-      border: '#d6caab',
-      heading: '#1f2f5c',
-      font: "Garamond, 'EB Garamond', Baskerville, 'Baskerville Old Face', 'Hoefler Text', Georgia, serif",
-      look: 'Navy and celestial blue on parchment.',
-    },
-  },
+  western: westernBase,
   numerology: numerologyBase,
 }

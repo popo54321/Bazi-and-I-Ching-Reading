@@ -6,7 +6,6 @@ import type { Lang } from '../../i18n/lang'
 import { enActivity } from '../almanac'
 import { BRANCH_INFO, type Branch, type Element, type Stem, type PillarName } from '../../core/ganzhi'
 import type { Role } from '../purposes'
-import type { Body, Sign } from '../../astro/ephemeris'
 import { DAY_PLANET_EN, DAY_PLANET_TH, S, type DayPlanet } from '../../systems/thai/thai'
 import { REUK_TEXT, TAKSA_TEXT } from '../../systems/thai/texts'
 import { PALACE_EN, STARS, type Palace, type Rokuyo, type Star } from '../../systems/ninestar/ninestar'
@@ -17,6 +16,8 @@ import type { Hua, PalaceName } from '../../systems/ziwei/ziwei'
 import { LUNAR_MONTHS, TARAS } from '../../systems/vedic/panchang'
 import { NAKSHATRAS, YOGAS, karanaName, tithiName } from '../../systems/vedic/vedic'
 import { TH } from './words.th'
+import { DAY_NAME } from './weekdays'
+import { WESTERN_GD_EN, type WesternGdWords } from '../../arts/western/goodDaysWords'
 
 type Taksa = S.TaksaPlace
 type Reuk = S.ReukGroup
@@ -126,40 +127,7 @@ export interface GoodDaysWords {
     slotsNote: string
   }
 
-  western: {
-    moonSuits: (s: Sign) => string
-    moonMod: (s: Sign, mod: 'cardinal' | 'fixed' | 'mutable') => string
-    exaltTaurus: string
-    homeCancer: string
-    fallScorpio: string
-    detrCapricorn: string
-    newMoon: string
-    waxing: (pct: number) => string
-    waning: string
-    waningTreat: string
-    fullSurgery: string
-    span: (from: string, to: string | null) => string
-    vocAll: (span: string) => string
-    vocPart: (span: string) => string
-    mercury2: string
-    mercury1: string
-    mercuryStation: string
-    venus2: string
-    venus1: string
-    mars: string
-    eclipse: (o: { solar: boolean; kind: string; time: string; at: number; tz: string }) => string
-    eclipseDay: (name: string) => string
-    eclipseNear: (name: string) => string
-    aspect: (tone: 'help' | 'pressure' | 'friction', body: Body, angle: number, target: 'Sun' | 'Moon' | 'Ascendant') => string
-    best: (from: string, to: string, ruler: Body) => string
-    slotsNote: string
-    hourLabel: (o: { ruler: Body; kind: 'prevNight' | 'day' | 'night'; n: number; weekday: number; before: boolean; past: boolean }) => string
-    hourSuits: (ruler: Body) => string
-    hourMalefic: (ruler: Body) => string
-    hourPlain: (ruler: Body) => string
-    voc: string
-    plusVoc: (note: string) => string
-  }
+  western: WesternGdWords
 
   japanese: {
     taian: (r: Rokuyo) => string
@@ -339,24 +307,13 @@ export const HOUR_GOD_EN: Record<string, string> = {
   青龙: 'Green Dragon', 明堂: 'Bright Hall', 金匮: 'Golden Coffer', 天德: 'Heavenly Virtue', 玉堂: 'Jade Hall', 司命: 'Life Keeper',
   天刑: 'Heavenly Punishment', 朱雀: 'Red Bird', 白虎: 'White Tiger', 天牢: 'Heavenly Prison', 玄武: 'Black Tortoise', 勾陈: 'Hooked Array',
 }
-export const DAY_NAME = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+export { DAY_NAME } from './weekdays'
 export const ROKUYO_EN: Record<Rokuyo, string> = { 大安: 'Great peace', 赤口: 'Red mouth', 先勝: 'Win first', 友引: 'Pull a friend', 先負: 'Lose first', 仏滅: 'Buddha’s death' }
 const rk = (r: Rokuyo) => `${r} ${ROKUYO_EN[r]}`
 /** The twelve 刻 (two-hour periods on the modern clock, 子 from 23:00). */
 export const KOKU = ['子 Rat', '丑 Ox', '寅 Tiger', '卯 Rabbit', '辰 Dragon', '巳 Snake', '午 Horse', '未 Goat', '申 Monkey', '酉 Rooster', '戌 Dog', '亥 Pig']
 export const OFFICER_EN: Record<string, string> = { 建: 'Establish', 除: 'Remove', 满: 'Full', 平: 'Balance', 定: 'Stable', 执: 'Initiate', 破: 'Destruction', 危: 'Danger', 成: 'Success', 收: 'Receive', 开: 'Open', 闭: 'Close' }
 export const MANSION_EN: Record<FsMansion, string> = { shengQi: '生氣 Life energy', tianYi: '天醫 Heavenly doctor', yanNian: '延年 Longevity', fuWei: '伏位 Stability' }
-export const ASPECT_NAME: Record<number, string> = { 0: 'conjunct', 60: 'sextile', 90: 'square', 120: 'trine', 180: 'opposite' }
-/** What each planet's hour brings, in a few words (Lilly, Christian Astrology, on the hours). */
-export const HOUR_GLOSS: Record<string, string> = {
-  Sun: 'honours, standing, dealing with superiors',
-  Moon: 'journeys, the public, home matters',
-  Mercury: 'writing, signing, trade, messages',
-  Venus: 'love, marriage, beauty, pleasure',
-  Mars: 'quarrels, cutting, haste',
-  Jupiter: 'gain, law, good fortune',
-  Saturn: 'delays, burdens, endings',
-}
 export const HUA_EN: Record<Hua, string> = { 祿: 'gain', 權: 'authority', 科: 'recognition', 忌: 'obstacle' }
 export const SI_KO = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해']
 export const ANIMAL = ['Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig']
@@ -427,47 +384,7 @@ export const EN: GoodDaysWords = {
       'The ยามอัฐกาล watches, eight by day from 06:00 and eight by night from 18:00, each 1.5 hours and ruled by a planet, rated by your ทักษา and the Moon\'s ฤกษ์; before 06:00 the watches are the previous Thai day\'s night.',
   },
 
-  western: {
-    moonSuits: (s) => `The Moon is in ${s} at midday, a sign that suits this purpose.`,
-    moonMod: (s, mod) => `The Moon is in ${s}, a ${mod} sign (${mod === 'fixed' ? 'for what should last' : mod === 'cardinal' ? 'for a quick start' : 'for what may change'}).`,
-    exaltTaurus: 'The Moon is exalted in Taurus: steady and fruitful.',
-    homeCancer: 'The Moon is at home in Cancer.',
-    fallScorpio: 'The Moon is in its fall in Scorpio: feelings run deep and things can turn sour.',
-    detrCapricorn: 'The Moon is in its detriment in Capricorn: cool and hard going.',
-    newMoon: 'New Moon day (the dark Moon): wait until the crescent shows before starting.',
-    waxing: (pct) => `The Moon is waxing (${pct}% of the way to full): good for things that should grow.`,
-    waning: 'The Moon is waning: better for finishing than for starting.',
-    waningTreat: 'The Moon is waning, the traditional time for treatment and removing things.',
-    fullSurgery: 'Close to the Full Moon: traditional advice avoids surgery now (more swelling and bleeding).',
-    span: (from, to) => `${from}–${to ?? 'after midnight'}`,
-    vocAll: (span) => `The Moon is void of course all through the hours you can use (${span}): the classic advice is that what starts now comes to nothing.`,
-    vocPart: (span) => `The Moon is void of course ${span}: do not start then.`,
-    mercury2: 'Mercury is retrograde: electional astrologers avoid signing, launching, buying and travel plans now (delays, rework, misunderstandings).',
-    mercury1: 'Mercury is retrograde: expect delays and double-check details.',
-    mercuryStation: 'Mercury is standing still (turning) within a day: a jolt in plans and messages.',
-    venus2: 'Venus is retrograde: the classic time not to marry or commit; old loves and doubts return.',
-    venus1: 'Venus is retrograde: not a time for beauty changes or big purchases.',
-    mars: 'Mars is retrograde: effort stalls or backfires; avoid surgery, fights and heavy building starts.',
-    eclipse: (o) =>
-      `${o.solar ? 'solar' : 'lunar'} eclipse (${o.kind}) at ${o.time} on ${new Intl.DateTimeFormat('en-GB', { timeZone: o.tz, day: 'numeric', month: 'short' }).format(new Date(o.at))}`,
-    eclipseDay: (name) => `Eclipse day: a ${name}. Eclipses are avoided for any new start.`,
-    eclipseNear: (name) => `Within three days of a ${name}: avoid new starts.`,
-    aspect: (tone, body, angle, target) => {
-      const text = `Transiting ${body} ${ASPECT_NAME[angle]} your natal ${target}`
-      return tone === 'help' ? `${text}: a helpful link to you.` : tone === 'pressure' ? `${text}: pressure on you today.` : `${text}: a touch of friction.`
-    },
-    best: (from, to, ruler) => `${from}–${to} (hour of ${ruler})`,
-    slotsNote: 'The planetary hours: daylight and darkness each cut into twelve equal hours from sunrise and sunset, each ruled by a planet, rated by that planet for the purpose and by the Moon void of course.',
-    hourLabel: (o) => {
-      const name = o.kind === 'prevNight' ? `night hour ${o.n} of ${DAY_NAME[o.weekday]}` : o.kind === 'day' ? `day hour ${o.n}` : `night hour ${o.n}`
-      return `Hour of ${o.ruler} (${name}${o.before ? ', from before midnight' : ''}${o.past ? ', on past midnight' : ''})`
-    },
-    hourSuits: (ruler) => `${ruler} suits this: ${HOUR_GLOSS[ruler]}`,
-    hourMalefic: (ruler) => `${ruler} is a malefic: ${HOUR_GLOSS[ruler]}`,
-    hourPlain: (ruler) => `${ruler}: ${HOUR_GLOSS[ruler]}`,
-    voc: 'Moon void of course: what starts now comes to nothing',
-    plusVoc: (note) => `${note}; Moon void of course`,
-  },
+  western: WESTERN_GD_EN,
 
   japanese: {
     taian: (r) => `${rk(r)}: the best of the six days, good for everything.`,
