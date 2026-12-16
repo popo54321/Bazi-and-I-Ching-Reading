@@ -128,6 +128,7 @@ fieldset { min-width: 0; }
 .app-header h1 .brand > span:last-child { font-family: 'IM Fell English SC', var(--serif); font-weight: 400; font-size: 1.5rem; letter-spacing: 0.03em; }
 .app-header h1 .brand small { font-family: var(--sans); letter-spacing: 0; }
 .app-header .culture-marks { font-family: var(--cjk) !important; font-size: 0.78rem !important; color: var(--accent) !important; letter-spacing: 0.08em !important; }
+.app-header .test-badge { display: inline-block; margin-left: 0.5rem; padding: 0.1rem 0.45rem; border-radius: 999px; background: #a8281e; color: #fff; font-family: var(--sans); font-size: 0.75rem; font-weight: 600; letter-spacing: 0; vertical-align: middle; }
 .seal-atlas { font-size: 1.6rem; border-radius: 50%; }
 @media (max-width: 700px) {
   /* One row of tabs that scrolls sideways, instead of four rows of buttons. */

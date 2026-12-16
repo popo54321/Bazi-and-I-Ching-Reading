@@ -6,6 +6,7 @@ import PersonSwitch from './people/PersonSwitch.tsx'
 import { LANGS, tr, useLang, pick } from './i18n/lang.ts'
 import { HOME, TABS, tabOf } from './app/tabs.tsx'
 import { APP_WORDS as UI_WORDS } from './app/words.ts'
+import { IS_NEXT } from './core/channel/channel.ts'
 
 // The tabs, their order, their atlas links, their pages and their looks all come
 // from the registry: the shell's own tabs in src/app/tabs.tsx and each section's
@@ -48,6 +49,7 @@ export default function App() {
             <span className="seal seal-atlas" aria-hidden="true">命</span>
             <span>
               Destiny Atlas
+              {IS_NEXT && <span className="test-badge">{pick(UI_WORDS, lang).testVersion}</span>}
               <small>{pick(UI_WORDS, lang).tagline}</small>
               <small className="culture-marks" aria-hidden="true">
                 中 · 日 · 한 · ไทย · भा · W

@@ -4,6 +4,7 @@ import type { AppWords } from './words.types.ts'
 export const TH: AppWords = {
   backToMap: 'Destiny Atlas: กลับไปที่แผนที่',
   tagline: 'ดวงชะตาและวันดีของคุณ จากหกวัฒนธรรม',
+  testVersion: 'เวอร์ชันทดลอง',
   loading: 'กำลังโหลด…',
   entertainmentOnly: 'เพื่อความบันเทิงเท่านั้น แอปนี้ทำนายอนาคตไม่ได้',
   allInBrowser: 'ทุกอย่างคำนวณในเบราว์เซอร์ของคุณ',

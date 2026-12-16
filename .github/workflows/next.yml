@@ -1,0 +1,39 @@
+# The test version (HANDOVER "Test version (next)"). On every push to the branch
+# `next`: the same checks as main, with the test version's build and colours. If
+# they pass, it starts the deploy on main (deploy.yml), which builds main and next
+# together and puts next at https://popo54321.github.io/Destiny-Atlas/next/.
+name: Test version (next)
+
+on:
+  push:
+    branches: [next]
+
+permissions:
+  contents: read
+  # To start deploy.yml. A run started this way does run, unlike most events made with this token.
+  actions: write
+
+# A newer push to next replaces an older check; the newest one starts the deploy.
+concurrency:
+  group: next-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build:next
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run contrast -- --next
+      - name: Put it on the test address (deploy from main)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main --repo "${{ github.repository }}"
