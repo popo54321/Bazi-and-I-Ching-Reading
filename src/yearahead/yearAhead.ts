@@ -8,8 +8,6 @@ import type { GdPerson } from '../calendar/gooddays/person'
 import type { YMD } from '../calendar/gooddays/types'
 import { assessPillar } from '../shared/flow'
 import type { Stem, Branch } from '../core/ganzhi'
-import { monthPeriod, solarYearMonth, yearPeriod, type Palace } from '../systems/ninestar/ninestar'
-import { PALACE_THEME } from '../systems/ninestar/texts'
 import { flowMonth, periodFor, type ZiweiChart } from '../systems/ziwei/ziwei'
 import { sajuChart, seun } from '../systems/saju/saju'
 import { thaiHighlights, thaiYaMonth, type Highlight } from '../arts/thai/yearAhead'
@@ -101,32 +99,6 @@ function baziEvents(p: GdPerson, from: number, to: number, w: YaWords, lang: Lan
   return out
 }
 
-// ---------- Nine Star Ki ----------
-
-const PALACE_TONE = { favourable: 'good', mixed: 'mixed', challenging: 'hard' } as const
-
-function nineStarMonth(p: GdPerson, t: number, w: YaWords): ArtMonth | null {
-  if (!p.nineStar) return null
-  const s = solarYearMonth(t)
-  const per = monthPeriod(p.nineStar, s.year, s.month)
-  const mine = per.mine as Palace
-  return { art: 'ninestar', tone: PALACE_TONE[PALACE_THEME[mine].tone], title: w.ninestar.monthTitle(mine), text: w.ninestar.monthText(mine), term: w.ninestar.monthTerm(mine) }
-}
-
-function nineStarEvents(p: GdPerson, from: number, to: number, w: YaWords): YaEvent[] {
-  if (!p.nineStar) return []
-  const out: YaEvent[] = []
-  for (let y = ymdOf(from).year; y <= ymdOf(to).year; y++) {
-    const lichun = Lunar.fromYmd(y, 1, 1).getJieQiTable()['立春']
-    const d: YMD = { year: lichun.getYear(), month: lichun.getMonth(), day: lichun.getDay() }
-    const t = msOf(d)
-    if (t < from || t >= to) continue
-    const mine = yearPeriod(p.nineStar, y).mine as Palace
-    out.push({ art: 'ninestar', date: d, tone: PALACE_TONE[PALACE_THEME[mine].tone], title: w.ninestar.yearTitle(mine), text: w.ninestar.yearText(mine), term: w.ninestar.yearTerm(mine) })
-  }
-  return out
-}
-
 // ---------- Zi Wei ----------
 
 function ziweiMonth(c: ZiweiChart, y: number, m: number, w: YaWords): ArtMonth {
@@ -194,7 +166,6 @@ interface YaCtx {
 /** Each art's word on a month, read in the registry's Year ahead order (ORDER.yearAhead). Arts that have moved to src/arts/ give theirs in the registry (yearAhead.month). */
 const MONTH: Partial<Record<ArtId, (c: YaCtx, year: number, month: number, mid: number) => ArtMonth | null>> = {
   bazi: ({ p, w }, year, month) => safeOr(() => baziMonth(p, year, month, w), null),
-  ninestar: ({ p, w }, _y, _m, mid) => safeOr(() => nineStarMonth(p, mid, w), null),
   ziwei: ({ zw, w }, year, month) => (zw ? safeOr(() => ziweiMonth(zw, year, month, w), null) : null),
   thai: ({ thai, w }, year, month) => thaiYaMonth(thai, year, month, w),
 }
@@ -202,7 +173,6 @@ const MONTH: Partial<Record<ArtId, (c: YaCtx, year: number, month: number, mid: 
 /** Each art's turning dates in the window, in the same order before they are sorted by date. Moved arts give theirs in the registry (yearAhead.keyDates). */
 const EVENTS: Partial<Record<ArtId, (c: YaCtx) => YaEvent[]>> = {
   bazi: ({ p, from, to, w, lang }) => safeOr(() => baziEvents(p, from, to, w, lang), []),
-  ninestar: ({ p, from, to, w }) => safeOr(() => nineStarEvents(p, from, to, w), []),
   ziwei: ({ zw, from, to, w }) => (zw ? safeOr(() => ziweiEvents(zw, from, to, w), []) : []),
   saju: ({ p, from, to, w }) => safeOr(() => sajuEvents(p, from, to, w), []),
 }

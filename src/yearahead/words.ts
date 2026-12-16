@@ -9,13 +9,11 @@ import type { YMD } from '../calendar/gooddays/types'
 import type { Verdict } from '../shared/flow'
 import type { Branch, Stem } from '../core/ganzhi'
 import type { Aspect } from '../arts/western/western'
-import type { Palace } from '../systems/ninestar/ninestar'
 import type { PalaceName } from '../systems/ziwei/ziwei'
 import { BAZI_WORDS } from '../reading/baziWords'
 import { PLAIN_LUCK, type PlainFacts } from '../chart/plainLuck'
 import { WESTERN_WORDS } from '../arts/western/words'
-import { PALACE_EN } from '../systems/ninestar/ninestar'
-import { PERIOD_PLAIN } from '../systems/ninestar/plainTexts'
+import { NINESTAR_YA_EN, type NineStarYaWords } from '../arts/ninestar/yearAheadWords'
 import { PALACE_TEXT } from '../systems/ziwei/texts'
 import { NUMEROLOGY_YA_EN, type NumerologyYaWords } from '../arts/numerology/yearAheadWords'
 import { THAI_YA_EN, type ThaiYaWords } from '../arts/thai/yearAheadWords'
@@ -69,14 +67,7 @@ export interface YaWords {
     retroText: (until: YMD) => string
     retroTerm: string
   }
-  ninestar: {
-    monthTitle: (p: Palace) => string
-    monthText: (p: Palace) => string
-    monthTerm: (p: Palace) => string
-    yearTitle: (p: Palace) => string
-    yearText: (p: Palace) => string
-    yearTerm: (p: Palace) => string
-  }
+  ninestar: NineStarYaWords
   ziwei: {
     monthTitle: (name: PalaceName) => string
     monthText: (good: number, caution: number) => string
@@ -175,14 +166,7 @@ export const EN: YaWords = {
     retroText: (until) => `Until ${date(until)}. Mix-ups and delays happen more easily. A good time to review and finish things.`,
     retroTerm: 'Mercury retrograde: Mercury seems to move backwards',
   },
-  ninestar: {
-    monthTitle: (p) => cap(PERIOD_PLAIN[p].short),
-    monthText: (p) => PERIOD_PLAIN[p].text,
-    monthTerm: (p) => `Your star sits in the ${PALACE_EN[p]} square of the month’s board`,
-    yearTitle: (p) => `For the year: ${PERIOD_PLAIN[p].short}`,
-    yearText: (p) => PERIOD_PLAIN[p].text,
-    yearTerm: (p) => `New Nine Star year from 立春: your star moves to the ${PALACE_EN[p]} square`,
-  },
+  ninestar: NINESTAR_YA_EN,
   ziwei: {
     monthTitle: (name) => `The month ${PALACE_TEXT[name].period}`,
     monthText: (good, caution) => `${good ? cap(plural(good, 'good day')) : 'No good days'} and ${caution ? plural(caution, 'day') : 'no days'} to take care.`,

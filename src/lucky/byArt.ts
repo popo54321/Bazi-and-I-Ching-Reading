@@ -4,9 +4,7 @@ import { Solar } from 'lunar-typescript'
 import type { GdPerson } from '../calendar/gooddays/person'
 import { STEM_INFO, splitGanZhi } from '../core/ganzhi'
 import type { YMD } from '../core/time'
-import { STARS } from '../systems/ninestar/ninestar'
-import { TH as NINESTAR_TH } from '../systems/ninestar/words.th'
-import { chineseDayLuck, chineseLuck, nineStarLuck, type ArtLuck } from './lucky'
+import { chineseDayLuck, chineseLuck, type ArtLuck } from './lucky'
 
 // ---------- For a person ----------
 
@@ -14,12 +12,6 @@ export function baziPerson(p: GdPerson): ArtLuck {
   const dm = p.pillars.find((x) => x.key === 'day')!.stem
   const g = p.chart.input.gender === 'female' ? 'female' : 'male'
   return chineseLuck(STEM_INFO[dm].element, p.strength, g)
-}
-
-export function nineStarPerson(p: GdPerson): ArtLuck | null {
-  if (!p.nineStar) return null
-  const s = STARS[p.nineStar.honmei]
-  return nineStarLuck(p.nineStar.honmei, { en: `${s.ja} (${s.en})`, th: `${s.ja} (${NINESTAR_TH.starEn[p.nineStar.honmei]})` })
 }
 
 // ---------- For a day ----------

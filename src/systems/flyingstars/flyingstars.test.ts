@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { computeChart } from '../../chart/engine/chart'
 import { mingGua } from '../../shared/analysis'
-import { solarYearMonth } from '../ninestar/ninestar'
+import { solarYearMonth } from '../../core/luoshu'
 import { avoidDay, clashesPerson, dayGanzhi, fsDay, fsMonth } from './calendarDays'
 import {
   MOUNTAINS,

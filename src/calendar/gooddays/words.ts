@@ -7,7 +7,8 @@ import { enActivity } from '../almanac'
 import { BRANCH_INFO, type Branch, type Element, type Stem, type PillarName } from '../../core/ganzhi'
 import type { Role } from '../purposes'
 import { THAI_GD_EN, type ThaiGdWords } from '../../arts/thai/goodDaysWords'
-import { PALACE_EN, STARS, type Palace, type Rokuyo, type Star } from '../../systems/ninestar/ninestar'
+import { PALACE_EN, STARS, type Palace, type Star } from '../../core/luoshu'
+import { NINESTAR_GD_EN, type NineStarGdWords } from '../../arts/ninestar/goodDaysWords'
 import type { Holiday, Officer } from '../../systems/saju/almanac'
 import { NUMEROLOGY_GD_EN, type NumerologyGdWords } from '../../arts/numerology/goodDaysWords'
 import { PALACE_TEXT } from '../../systems/ziwei/texts'
@@ -50,8 +51,6 @@ export interface ChineseHourWhy {
   el?: Element
 }
 
-export type JapanMark = 'tensha' | 'ichiryuLoan' | 'ichiryu' | 'ichiryuFuneral' | 'fujoju' | 'fujojuPlain' | 'sanrinbo' | 'sanrinboMove' | 'tora' | 'toraWedding' | 'toraFuneral' | 'miWedding'
-export type KokuPart = 'night' | 'on' | 'first' | 'second' | null
 export type FsStarWhy = 'ruling' | 'white' | 'scholarGood' | 'scholar' | 'quarrel' | 'robbery' | 'sickness' | 'five'
 export type FsAffliction = 'y5' | 'y2' | 'ySanSha' | 'yBreak' | 'm5' | 'm2' | 'mBreak'
 export type FsMansion = 'shengQi' | 'tianYi' | 'yanNian' | 'fuWei'
@@ -85,36 +84,7 @@ export interface GoodDaysWords {
 
   western: WesternGdWords
 
-  japanese: {
-    taian: (r: Rokuyo) => string
-    tomobikiFuneral: (r: Rokuyo) => string
-    tomobikiCelebration: (r: Rokuyo) => string
-    tomobiki: (r: Rokuyo) => string
-    sensho: (r: Rokuyo) => string
-    senbu: (r: Rokuyo) => string
-    shakko: (r: Rokuyo) => string
-    butsumetsuCelebration: (r: Rokuyo) => string
-    butsumetsuRites: (r: Rokuyo) => string
-    butsumetsu: (r: Rokuyo) => string
-    mark: Record<JapanMark, string>
-    mi: (strong: boolean) => string
-    starSupports: (star: string, mine: string) => string
-    starSame: (star: string) => string
-    starControls: (star: string, mine: string) => string
-    noDirection: string
-    moveDirections: (ps: Palace[]) => string
-    yearMonthDirections: (ps: Palace[]) => string
-    travelDirections: (ps: Palace[]) => string
-    /** The 六曜's good hours in words; undefined for 仏滅, which has none. */
-    rokuyoTime: Record<Rokuyo, string | undefined>
-    best: (r: Rokuyo, heads: Palace[] | null) => string
-    /** One note per stretch, in the order of ROKUYO_HOURS in japanese.ts. */
-    rokuyoHours: Record<Rokuyo, string[]>
-    tomobikiFuneralHour: string
-    butsumetsuRitesHour: string
-    kokuLabel: (k: number, part: KokuPart) => string
-    slotsNote: (r: Rokuyo) => string
-  }
+  japanese: NineStarGdWords
 
   korean: {
     officer: (o: Officer) => string
@@ -214,16 +184,11 @@ export const HOUR_GOD_EN: Record<string, string> = {
   天刑: 'Heavenly Punishment', 朱雀: 'Red Bird', 白虎: 'White Tiger', 天牢: 'Heavenly Prison', 玄武: 'Black Tortoise', 勾陈: 'Hooked Array',
 }
 export { DAY_NAME } from './weekdays'
-export const ROKUYO_EN: Record<Rokuyo, string> = { 大安: 'Great peace', 赤口: 'Red mouth', 先勝: 'Win first', 友引: 'Pull a friend', 先負: 'Lose first', 仏滅: 'Buddha’s death' }
-const rk = (r: Rokuyo) => `${r} ${ROKUYO_EN[r]}`
-/** The twelve 刻 (two-hour periods on the modern clock, 子 from 23:00). */
-export const KOKU = ['子 Rat', '丑 Ox', '寅 Tiger', '卯 Rabbit', '辰 Dragon', '巳 Snake', '午 Horse', '未 Goat', '申 Monkey', '酉 Rooster', '戌 Dog', '亥 Pig']
 export const OFFICER_EN: Record<string, string> = { 建: 'Establish', 除: 'Remove', 满: 'Full', 平: 'Balance', 定: 'Stable', 执: 'Initiate', 破: 'Destruction', 危: 'Danger', 成: 'Success', 收: 'Receive', 开: 'Open', 闭: 'Close' }
 export const MANSION_EN: Record<FsMansion, string> = { shengQi: '生氣 Life energy', tianYi: '天醫 Heavenly doctor', yanNian: '延年 Longevity', fuWei: '伏位 Stability' }
 export const HUA_EN: Record<Hua, string> = { 祿: 'gain', 權: 'authority', 科: 'recognition', 忌: 'obstacle' }
 export const SI_KO = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해']
 export const ANIMAL = ['Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig']
-const dirs = (ps: Palace[]) => ps.map((p) => PALACE_EN[p]).join(', ')
 const lowerActs = (terms: string[]) => terms.map(enActivity).join(', ').toLowerCase()
 
 export const EN: GoodDaysWords = {
@@ -255,65 +220,7 @@ export const EN: GoodDaysWords = {
 
   western: WESTERN_GD_EN,
 
-  japanese: {
-    taian: (r) => `${rk(r)}: the best of the six days, good for everything.`,
-    tomobikiFuneral: (r) => `${rk(r)}: never a funeral, which would “pull a friend” after the dead.`,
-    tomobikiCelebration: (r) => `${rk(r)}: good for weddings and celebrations, which “bring friends” to share the joy.`,
-    tomobiki: (r) => `${rk(r)}: good in the morning and evening.`,
-    sensho: (r) => `${rk(r)}: good in the morning, poor in the afternoon.`,
-    senbu: (r) => `${rk(r)}: keep things quiet in the morning; the afternoon is better.`,
-    shakko: (r) => `${rk(r)}: unlucky except at noon (11:00–13:00).`,
-    butsumetsuCelebration: (r) => `${rk(r)}: the unluckiest of the six days; weddings and engagements are not held.`,
-    butsumetsuRites: (r) => `${rk(r)}: no bar to rites for the dead.`,
-    butsumetsu: (r) => `${rk(r)}: the unluckiest of the six days; most people avoid starts and moves.`,
-    mark: {
-      tensha: '天赦日 Heaven’s pardon day: the luckiest day in the Japanese calendar, when heaven forgives everything; good for any start.',
-      ichiryuLoan: '一粒万倍日 One grain, ten-thousandfold: a debt taken on today multiplies too, so borrowing is avoided.',
-      ichiryu: '一粒万倍日 One grain, ten-thousandfold: what starts today multiplies (also true of debts, so do not borrow).',
-      ichiryuFuneral: '一粒万倍日: grief may “multiply”; some avoid funerals today.',
-      fujoju: '不成就日 Day of no success: whatever starts today does not come to fruit.',
-      fujojuPlain: '不成就日 Day of no success.',
-      sanrinbo: '三隣亡 Three-neighbour ruin: the day building work is never started (fire spreads to three houses).',
-      sanrinboMove: '三隣亡: a day builders avoid; some extend it to moving in and buying a house.',
-      tora: '寅の日 Tiger day: the tiger goes a thousand ri and comes home, good for travel and money.',
-      toraWedding: '寅の日 Tiger day: avoided for weddings (the bride may “come home”).',
-      toraFuneral: '寅の日 Tiger day: avoided for funerals (death may “return”).',
-      miWedding: '巳の日: some avoid weddings, as Benzaiten is jealous.',
-    },
-    mi: (strong) => `${strong ? '己巳の日' : '巳の日'} Snake day of Benzaiten: good for money and the arts${strong ? ', the strongest of them (every 60 days)' : ''}.`,
-    starSupports: (star, mine) => `The day star ${star} supports your main star ${mine}.`,
-    starSame: (star) => `The day star ${star} is the same element as your main star.`,
-    starControls: (star, mine) => `The day star ${star} controls your main star ${mine}: a day of pressure for you.`,
-    noDirection: 'No direction is lucky for you in both this year and this month: a move now goes against Nine Star Ki.',
-    moveDirections: (ps) => `Lucky directions to move towards (year, month and day all agree): ${dirs(ps)}.`,
-    yearMonthDirections: (ps) => `Lucky directions this year and month: ${dirs(ps)} (not lucky on this day itself).`,
-    travelDirections: (ps) => `Lucky directions to travel towards today: ${dirs(ps)}.`,
-    rokuyoTime: {
-      大安: 'any time of day (大安 is good all day)',
-      先勝: 'the morning, before noon (先勝: “the early one wins”)',
-      友引: 'morning or evening; avoid 11:00–13:00 (友引)',
-      先負: 'the afternoon, from 14:00 (先負: “haste loses”)',
-      赤口: 'only 11:00–13:00 (赤口 is good at noon alone)',
-      仏滅: undefined,
-    },
-    best: (r, heads) => `${EN.japanese.rokuyoTime[r]}${heads ? `; head ${dirs(heads)}` : ''}`,
-    rokuyoHours: {
-      大安: ['大安: good all day'],
-      先勝: ['先勝: before noon is lucky', '先勝: afternoon, before the bad stretch', '先勝: the unlucky afternoon', '先勝: evening, after the bad stretch'],
-      友引: ['友引: night and morning are lucky', '友引: noon is unlucky', '友引: between noon and evening', '友引: evening and night are lucky'],
-      先負: ['先負: before noon is unlucky', '先負: early afternoon, turning lucky', '先負: afternoon and evening are lucky'],
-      仏滅: ['仏滅: unlucky all day'],
-      赤口: ['赤口: unlucky outside noon', '赤口: noon alone is lucky', '赤口: unlucky outside noon'],
-    },
-    tomobikiFuneralHour: '友引: never a funeral, at any hour',
-    butsumetsuRitesHour: '仏滅: no bar to rites for the dead',
-    kokuLabel: (k, part) => {
-      const [zh, animal] = KOKU[k].split(' ')
-      const name = `${zh}の刻 (${animal} hour)`
-      return part === 'night' ? `${name}, from 23:00 the night before` : part === 'on' ? `${name}, on to 01:00` : part ? `${name}, ${part} part` : name
-    },
-    slotsNote: (r) => `The day's twelve 刻 (two-hour periods on the modern clock), rated by the traditional good and bad times of ${r} ${ROKUYO_EN[r]}.`,
-  },
+  japanese: NINESTAR_GD_EN,
 
   korean: {
     officer: (o) => `12직 ${o.ko} ${o.hanja} (${o.en})`,

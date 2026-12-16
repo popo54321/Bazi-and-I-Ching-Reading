@@ -4,12 +4,13 @@
 import type { Aspect } from '../arts/western/western'
 import type { MansionStar } from '../systems/flyingstars/flyingstars'
 import { MANSION_TEXT } from '../systems/flyingstars/texts'
-import { PALACE_EN, STARS, type Palace, type Relation, type Star } from '../systems/ninestar/ninestar'
+import { PALACE_EN, type Palace } from '../core/luoshu'
 import { PALACE_TEXT } from '../systems/ziwei/texts'
 import type { PalaceName } from '../systems/ziwei/ziwei'
 import { NUMEROLOGY_MATCH_EN, type NumerologyMatchWords } from '../arts/numerology/matchWords'
 import { THAI_MATCH_EN, type ThaiMatchWords } from '../arts/thai/matchWords'
 import { VEDIC_MATCH_EN, type VedicMatchWords } from '../arts/vedic/matchWords'
+import { NINESTAR_MATCH_EN, type NineStarMatchWords } from '../arts/ninestar/matchWords'
 import { BRANCH_INFO, ELEMENT_CN, TEN_GOD_EN, type Branch, type Element, type TenGod } from '../core/ganzhi'
 import type { Lang } from '../i18n/lang'
 import { elKo } from '../systems/saju/korean'
@@ -23,7 +24,7 @@ export type BranchKind = 'same' | 'combine' | 'trine' | 'clash' | 'harm' | 'puni
 type GodLines = Record<TenGod, (me: string, other: string) => string>
 
 
-export interface MatchWords extends NumerologyMatchWords, ThaiMatchWords, VedicMatchWords {
+export interface MatchWords extends NumerologyMatchWords, ThaiMatchWords, VedicMatchWords, NineStarMatchWords {
   list: (xs: string[]) => string
   /** The art's name on the page and in "left out". */
   artName: Record<ArtId, string>
@@ -61,13 +62,6 @@ export interface MatchWords extends NumerologyMatchWords, ThaiMatchWords, VedicM
   outer: (x: string, y: string, group: string | null) => string
   innerStem: (x: string, y: string) => string
   innerBranch: (love: boolean, x: string, y: string, group: string) => string
-
-  // Nine Star Ki
-  starName: (s: Star) => string
-  rel: Record<Relation, (a: string, b: string) => string>
-  starLine: (label: string, x: string, y: string, rel: string) => string
-  mainStars: string
-  monthStars: string
 
   // Zi Wei
   palaceGloss: (p: PalaceName) => string
@@ -194,18 +188,6 @@ export const EN: MatchWords = {
   innerStem: (x, y) => `속궁합 (the inner match, by day pillar): the day stems ${x} and ${y} form 천간합 (天干合), a close natural bond.`,
   innerBranch: (love, x, y, g) => `속궁합: the day branches (${love ? 'the spouse seat 배우자궁' : 'the private self'}) ${x} and ${y} are ${g}.`,
 
-  starName: (s) => `${STARS[s].ja} (${STARS[s].en})`,
-  rel: {
-    same: () => 'share an element (比和): easy and familiar, with the same blind spots',
-    'supports-you': (a, b) => `are 相生, the best match in Nine Star Ki: ${b}'s element feeds ${a}'s`,
-    'you-support': (a, b) => `are 相生, the best match in Nine Star Ki: ${a}'s element feeds ${b}'s`,
-    'you-control': (a, b) => `are 相剋: ${a}'s element controls ${b}'s, so ${a} can dominate without meaning to`,
-    'controls-you': (a, b) => `are 相剋: ${b}'s element controls ${a}'s, so ${a} can feel pressed`,
-  },
-  starLine: (label, x, y, rel) => `${label}: ${x} and ${y} ${rel}.`,
-  mainStars: 'Main stars (本命星, how you meet the world)',
-  monthStars: 'Month stars (月命星, your inner nature)',
-
   palaceGloss: (p) => PALACE_TEXT[p].en.toLowerCase(),
   hua: { 祿: 'blessing and money', 權: 'power', 科: 'reputation', 忌: 'trouble and worry' },
   where: (me, p) => `${me}'s ${p} palace (${PALACE_TEXT[p].en.toLowerCase()})`,
@@ -224,6 +206,8 @@ export const EN: MatchWords = {
   ...THAI_MATCH_EN,
 
   ...VEDIC_MATCH_EN,
+
+  ...NINESTAR_MATCH_EN,
 
   point: (k) => (k === 'Ascendant' ? 'rising sign' : k === 'Midheaven' ? 'Midheaven (career point)' : k),
   aspectVerb: { Conjunction: 'meets', Opposition: 'faces', Trine: 'flows with', Square: 'squares', Sextile: 'helps', Quincunx: 'is awkward with' },

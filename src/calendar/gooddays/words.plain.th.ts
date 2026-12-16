@@ -5,17 +5,17 @@
 import type { Branch, PillarName } from '../../core/ganzhi'
 import type { Role } from '../purposes'
 import { THAI_GD_PLAIN_TH } from '../../arts/thai/goodDaysWords.th'
-import type { Rokuyo, Star } from '../../systems/ninestar/ninestar'
+import type { Star } from '../../core/luoshu'
+import { NINESTAR_GD_PLAIN_TH } from '../../arts/ninestar/goodDaysWords.th'
 import { HOLIDAY_TH, OFFICER_TH } from '../../systems/saju/almanac.th'
 import { NUMEROLOGY_GD_PLAIN_TH } from '../../arts/numerology/goodDaysWords.th'
 import type { Hua, PalaceName } from '../../systems/ziwei/ziwei'
 import type { FsMansion, GoodDaysWords } from './words'
-import { ANIMAL, ANIMAL_LIST, EL, FS_NAME, ROKUYO, SON_DIR, TH, act, acts, dirs, god, ja2, ko, list, officer } from './words.th'
+import { ANIMAL, ANIMAL_LIST, EL, FS_NAME, SON_DIR, TH, act, acts, dirs, god, ja2, ko, list, officer } from './words.th'
 import { addTerm, joinTermed, pt, termOf, textOf, withTerm } from './term'
 import { WESTERN_GD_PLAIN_TH } from '../../arts/western/goodDaysWords.plain.th'
 import { VEDIC_GD_PLAIN_TH } from '../../arts/vedic/goodDaysWords.plain.th'
 
-const rk = (r: Rokuyo) => `${r} (${ROKUYO[r]})`
 const godTerm = (lucky: boolean, g: string) => `${lucky ? '黃道 ทางเหลือง' : '黑道 ทางดำ'} ${god(g)}`
 const ziPart = (branch: Branch, part: -1 | 0 | 1, late: string) => (part === 1 ? ` ${late}` : branch === '子' ? ' ช่วงต้น' : '')
 
@@ -39,13 +39,6 @@ const FS_WHY = {
   sickness: 'ระวังเจ็บป่วย',
   five: 'ดาวร้ายที่สุด',
 }
-const ROKUYO_TIME: Record<Rokuyo, string | undefined> = { 大安: 'ได้ทั้งวัน', 先勝: 'ช่วงเช้าก่อนเที่ยง', 友引: 'ช่วงเช้าหรือเย็น เลี่ยง 11:00–13:00', 先負: 'ช่วงบ่ายตั้งแต่ 14:00', 赤口: 'เฉพาะ 11:00–13:00', 仏滅: undefined }
-/** "先勝: ก่อนเที่ยงเป็นช่วงดี" → คำไทยนำ ชื่อ 六曜 เป็นคำศัพท์ */
-const splitHead = (s: string) => {
-  const i = s.indexOf(': ')
-  return i < 0 ? s : withTerm(s.slice(i + 2), s.slice(0, i))
-}
-const mapHours = (r: Record<Rokuyo, string[]>) => Object.fromEntries(Object.entries(r).map(([k, xs]) => [k, xs.map(splitHead)])) as Record<Rokuyo, string[]>
 /** Korean holidays that HOLIDAY_TH does not name. */
 const HOLIDAY_MORE: Record<string, string> = { 섣달그믐: 'วันสิ้นปีตามจันทรคติ (วันหยุด)', 동지: 'วันเหมายัน (กินโจ๊กถั่วแดง)', 한식: 'วันฮันชิก (กินอาหารเย็น ไปไหว้หลุมศพ)' }
 const holidayName = (h: { ko: string; en: string }) => HOLIDAY_TH[h.ko] ?? HOLIDAY_MORE[h.ko] ?? h.en
@@ -104,49 +97,7 @@ export const PLAIN_TH: GoodDaysWords = {
 
   western: WESTERN_GD_PLAIN_TH,
 
-  japanese: {
-    ...TH.japanese,
-    taian: (r) => withTerm('วันดีที่สุดในรอบหกวัน ทำได้ทุกเรื่อง', rk(r)),
-    tomobikiFuneral: (r) => withTerm('ห้ามจัดงานศพวันนี้ เพราะจะ "ดึงเพื่อน" ตามผู้ตายไป', rk(r)),
-    tomobikiCelebration: (r) => withTerm('ดีกับงานแต่งและงานฉลอง ที่ "ดึงเพื่อน" มาร่วมยินดี', rk(r)),
-    tomobiki: (r) => withTerm('ดีช่วงเช้าและช่วงเย็น', rk(r)),
-    sensho: (r) => withTerm('ช่วงเช้าดี ช่วงบ่ายไม่ดี', rk(r)),
-    senbu: (r) => withTerm('ช่วงเช้าอยู่นิ่ง ๆ ไว้ ช่วงบ่ายดีกว่า', rk(r)),
-    shakko: (r) => withTerm('ไม่ดี ยกเว้นช่วงเที่ยง (11:00–13:00)', rk(r)),
-    butsumetsuCelebration: (r) => withTerm('วันที่ร้ายที่สุดในรอบหกวัน ไม่จัดงานแต่งและงานหมั้น', rk(r)),
-    butsumetsuRites: (r) => withTerm('ไม่ห้ามพิธีเกี่ยวกับผู้ล่วงลับ', rk(r)),
-    butsumetsu: (r) => withTerm('วันที่ร้ายที่สุดในรอบหกวัน คนส่วนใหญ่เลี่ยงการเริ่มเรื่องใหม่และการย้าย', rk(r)),
-    mark: {
-      tensha: withTerm('วันที่ดีที่สุดในปฏิทินญี่ปุ่น ฟ้าให้อภัยทุกอย่าง เริ่มอะไรก็ดี', '天赦日 วันฟ้าอภัย'),
-      ichiryuLoan: withTerm('อะไรที่เริ่มวันนี้จะงอกเงยหลายเท่า หนี้ก็เช่นกัน อย่ากู้เงิน', '一粒万倍日 วันเมล็ดเดียวงอกหมื่นเท่า'),
-      ichiryu: withTerm('อะไรที่เริ่มวันนี้จะงอกเงยหลายเท่า (หนี้ก็เช่นกัน อย่ากู้เงิน)', '一粒万倍日 วันเมล็ดเดียวงอกหมื่นเท่า'),
-      ichiryuFuneral: withTerm('ความโศกอาจ "งอกเงย" บางคนจึงเลี่ยงจัดงานศพวันนี้', '一粒万倍日'),
-      fujoju: withTerm('วันที่เริ่มอะไรก็มักไม่ออกดอกออกผล', '不成就日 วันไม่สำเร็จ'),
-      fujojuPlain: withTerm('วันที่เริ่มอะไรมักไม่สำเร็จ', '不成就日 วันไม่สำเร็จ'),
-      sanrinbo: withTerm('ช่างไม่เริ่มงานก่อสร้างวันนี้ (เชื่อว่าไฟจะลามไปสามหลัง)', '三隣亡'),
-      sanrinboMove: withTerm('ช่างก่อสร้างเลี่ยงวันนี้ บางคนเลี่ยงการขึ้นบ้านใหม่และซื้อบ้านด้วย', '三隣亡'),
-      tora: withTerm('วันเสือ เสือไปได้ไกลแล้วกลับบ้าน ดีกับการเดินทางและเรื่องเงิน', '寅の日'),
-      toraWedding: withTerm('วันเสือ เลี่ยงงานแต่ง (เจ้าสาวอาจ "กลับบ้าน")', '寅の日'),
-      toraFuneral: withTerm('วันเสือ เลี่ยงงานศพ (ความตายอาจ "กลับมา")', '寅の日'),
-      miWedding: withTerm('บางคนเลี่ยงงานแต่งวันนี้ เพราะเทพีเบ็นไซเท็นขี้หึง', '巳の日'),
-    },
-    mi: (strong) => withTerm(`วันของเทพีเบ็นไซเท็น ดีกับเรื่องเงินและศิลปะ${strong ? ' และเป็นวันที่แรงที่สุด (มาทุก 60 วัน)' : ''}`, strong ? '己巳の日 วันงู' : '巳の日 วันงู'),
-    starSupports: (star, mine) => withTerm('พลังของวันหนุนคุณ', `ดาวประจำวัน ${star} ดาวประจำตัว ${mine} (九星 เก้าดาว)`),
-    starSame: (star) => withTerm('พลังของวันเข้ากับคุณ', `ดาวประจำวัน ${star} (九星 เก้าดาว)`),
-    starControls: (star, mine) => withTerm('พลังของวันกดคุณ วันนี้จะรู้สึกกดดัน', `ดาวประจำวัน ${star} ดาวประจำตัว ${mine} (九星 เก้าดาว)`),
-    noDirection: withTerm('ปีนี้และเดือนนี้ไม่มีทิศไหนดีกับคุณทั้งสองชั้น ถ้าย้ายตอนนี้จะขัดกับดาวของคุณ', '九星 เก้าดาว'),
-    rokuyoTime: ROKUYO_TIME,
-    best: (r, heads) => withTerm(`${ROKUYO_TIME[r] ?? ''}${heads ? ` มุ่งไป${dirs(heads)}` : ''}`, rk(r)),
-    rokuyoHours: mapHours(TH.japanese.rokuyoHours),
-    tomobikiFuneralHour: splitHead(TH.japanese.tomobikiFuneralHour),
-    butsumetsuRitesHour: splitHead(TH.japanese.butsumetsuRitesHour),
-    kokuLabel: (k, part) => {
-      const name = `ยาม${ANIMAL_LIST[k]}`
-      const text = part === 'night' ? `${name} เริ่ม 23:00 ของคืนก่อน` : part === 'on' ? `${name} ถึง 01:00` : part === 'first' ? `${name} ช่วงแรก` : part === 'second' ? `${name} ช่วงหลัง` : name
-      return withTerm(text, `${'子丑寅卯辰巳午未申酉戌亥'[k]}の刻`)
-    },
-    slotsNote: (r) => withTerm('แบ่งวันเป็นช่วงละสองชั่วโมง ให้คะแนนตามช่วงดีช่วงร้ายของวันนี้ในรอบหกวัน', `刻 六曜 ${rk(r)}`),
-  },
+  japanese: NINESTAR_GD_PLAIN_TH,
 
   korean: {
     ...TH.korean,

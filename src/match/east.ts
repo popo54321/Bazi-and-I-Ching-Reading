@@ -1,10 +1,10 @@
-// Compatibility in the East Asian arts: Bazi 合婚, Korean 궁합, Nine Star Ki 相性, Zi Wei 合盤 and
-// the Eight Mansions Gua match of feng shui.
+// Compatibility in the East Asian arts: Bazi 合婚, Korean 궁합, Zi Wei 合盤 and the Eight Mansions
+// Gua match of feng shui (Nine Star Ki 相性 is in src/arts/ninestar/match.ts).
 import { DESTRUCTION, PUNISHMENT, SELF_PUNISH, SIX_CLASH, SIX_COMBINE, SIX_HARM, STEM_CLASH, STEM_COMBINE, THREE_HARMONY, WONJIN, pairKey, tenGod, type Branch, type Element, type Stem, type TenGod } from '../core/ganzhi'
 import { weightedPoints } from '../shared/analysis'
 import { sajuChart, type SajuChart } from '../systems/saju/saju'
 import { BRANCH_KO, BRANCH_TTI, STEM_KO } from '../systems/saju/korean'
-import { relation, STARS, type Star } from '../systems/ninestar/ninestar'
+import { STARS } from '../core/luoshu'
 import { huaOf, lunarOf, type PalaceName, type ZiweiChart } from '../systems/ziwei/ziwei'
 import { GOOD_MANSIONS, type MansionStar } from '../systems/flyingstars/flyingstars'
 import { pick, type Lang } from '../i18n/lang'
@@ -12,14 +12,9 @@ import { MATCH_WORDS, type BranchKind, type MatchWords } from './words'
 import { MATCH_PLAIN, type MatchPlainWords, type SajuNeed } from './plainView'
 import { ANIMAL } from './words.th'
 import { BRANCH_INFO } from '../core/ganzhi'
-import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, type Purpose, type Topic, bondOf } from './types'
+import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, type Purpose, type Topic, bondOf, byPurpose } from './types'
 
 const dayStem = (p: MatchPerson) => p.pillars.find((x) => x.key === 'day')!.stem as Stem
-/** A weight for a couple, for people who work together, and halfway between for family and friends. */
-const byPurpose = (purpose: Purpose, love: number, business: number) => {
-  const b = bondOf(purpose)
-  return b === 'love' ? love : b === 'work' ? business : (love + business) / 2
-}
 
 // ---------- Branch relations, shared by Bazi and Saju ----------
 
@@ -163,27 +158,6 @@ export function sajuMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, lang
   pts.push(yongsinPoint(a, sa, b, sb, w, pw), yongsinPoint(b, sb, a, sa, w, pw))
   const points = pts.filter((p): p is MatchPoint => !!p)
   return finish({ art: 'saju', name: w.artName.saju, native: '궁합', method: w.method.saju, points, purpose }, w)
-}
-
-// ---------- Nine Star Ki 相性 ----------
-
-function starPoint(label: string, a: MatchPerson, sa: Star, b: MatchPerson, sb: Star, scale: number, words: MatchWords, p: MatchPlainWords, main: boolean): MatchPoint {
-  const r = relation(sa, sb)
-  const text = words.starLine(label, words.starName(sa), words.starName(sb), words.rel[r](a.name, b.name))
-  const w = r === 'same' ? 8 : r === 'supports-you' || r === 'you-support' ? 15 : -12
-  const pt = w > 0 ? good(text, Math.round(w * scale)) : hard(text, Math.round(-w * scale), 'pressure')
-  return say(pt, p.starLine(main ? p.starWhere.main : p.starWhere.month, p.rel[r](a.name, b.name)), p.starTerm(main, words.starName(sa), words.starName(sb), r))
-}
-
-export function nineStarMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, lang: Lang = 'en'): ArtMatch | null {
-  if (!a.nineStar || !b.nineStar) return null
-  const w = pick(MATCH_WORDS, lang)
-  const pw = pick(MATCH_PLAIN, lang)
-  const points = [
-    starPoint(w.mainStars, a, a.nineStar.honmei, b, b.nineStar.honmei, 1, w, pw, true),
-    starPoint(w.monthStars, a, a.nineStar.getsumei, b, b.nineStar.getsumei, byPurpose(purpose, 0.6, 0.4), w, pw, false),
-  ]
-  return finish({ art: 'ninestar', name: w.artName.ninestar, native: '相性', method: w.method.ninestar, points, purpose }, w)
 }
 
 // ---------- Zi Wei 合盤 ----------

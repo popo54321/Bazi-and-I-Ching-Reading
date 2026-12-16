@@ -13,6 +13,7 @@ import type { BranchKind } from './words'
 import { NUMEROLOGY_MATCH_PLAIN_TH } from '../arts/numerology/matchWords.th'
 import { THAI_MATCH_PLAIN_TH } from '../arts/thai/matchWords.th'
 import { VEDIC_MATCH_PLAIN_TH } from '../arts/vedic/matchWords.th'
+import { NINESTAR_MATCH_PLAIN_TH } from '../arts/ninestar/matchWords.th'
 
 const W_ELEMENT: Record<string, string> = { Fire: 'ไฟ', Earth: 'ดิน', Air: 'ลม', Water: 'น้ำ' }
 
@@ -91,17 +92,6 @@ export const TH: MatchPlainWords = {
   innerStemTerm: (x, y) => `속궁합 (ดวงคู่ภายใน) ก้านวัน ${x} กับ ${y} เป็น 천간합 (天干合)`,
   innerBranchTerm: (x, y, love, g) => `속궁합 (ดวงคู่ภายใน) กิ่งวัน ${x} กับ ${y} เป็น ${g}${love ? ' (배우자궁)' : ''}`,
 
-  starWhere: { main: 'ในท่าทีที่มีต่อโลก', month: 'ในนิสัยข้างใน' },
-  rel: {
-    same: () => 'คล้ายกัน เข้ากันง่ายและคุ้นเคย แต่มีจุดบอดเหมือนกัน',
-    'supports-you': (a, b) => `${b} คอยหนุนและเติมแรงให้ ${a}`,
-    'you-support': (a, b) => `${a} คอยหนุนและเติมแรงให้ ${b}`,
-    'you-control': (a, b) => `${a} อาจเผลอข่ม ${b}`,
-    'controls-you': (a, b) => `${b} อาจเผลอข่ม ${a} จน ${a} รู้สึกถูกกดดัน`,
-  },
-  starLine: (where, rel) => `${where} ${rel}`,
-  starTerm: (main, x, y, r) => `${main ? '本命星 (ดาวประจำปีเกิด)' : '月命星 (ดาวประจำเดือนเกิด)'} ${x} กับ ${y} เป็น ${r === 'same' ? '比和' : r === 'supports-you' || r === 'you-support' ? '相生' : '相剋'}`,
-
   area: {
     命宮: 'ชีวิตโดยรวม',
     兄弟: 'เรื่องพี่น้องและเพื่อนสนิท',
@@ -137,6 +127,8 @@ export const TH: MatchPlainWords = {
   ...THAI_MATCH_PLAIN_TH,
 
   ...VEDIC_MATCH_PLAIN_TH,
+
+  ...NINESTAR_MATCH_PLAIN_TH,
   noTimes: 'ไม่รู้เวลาเกิดของคนใดคนหนึ่ง ตำแหน่งดาวจันทร์จึงอาจคลาดไปไม่กี่องศา และไม่ได้ดูบุคลิกที่คนอื่นเห็น (ลัคนา)',
 
   point: {

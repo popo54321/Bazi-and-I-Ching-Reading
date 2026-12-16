@@ -11,26 +11,24 @@
 // without importing every art.
 import { chineseDay } from '../calendar/gooddays/chinese'
 import { flyingStarsDay } from '../calendar/gooddays/flyingstars'
-import { japaneseDay } from '../calendar/gooddays/japanese'
 import { koreanDay } from '../calendar/gooddays/korean'
 import { ziweiDay } from '../calendar/gooddays/ziwei'
 import { baziExport, flyingStarsExport, ziweiExport } from '../export/calendar/arts/chinese'
-import { nineStarExport, sajuExport } from '../export/calendar/arts/eastAsia'
+import { sajuExport } from '../export/calendar/arts/eastAsia'
 import { bazi as baziArticle } from '../learn/articles/bazi'
 import { bazi as baziArticleTh } from '../learn/articles/bazi.th'
 import { flyingstars as flyingstarsArticle } from '../learn/articles/flyingstars'
 import { flyingstars as flyingstarsArticleTh } from '../learn/articles/flyingstars.th'
-import { ninestar as ninestarArticle } from '../learn/articles/ninestar'
-import { ninestar as ninestarArticleTh } from '../learn/articles/ninestar.th'
 import { saju as sajuArticle } from '../learn/articles/saju'
 import { saju as sajuArticleTh } from '../learn/articles/saju.th'
 import { ziwei as ziweiArticle } from '../learn/articles/ziwei'
 import { ziwei as ziweiArticleTh } from '../learn/articles/ziwei.th'
 import * as luck from '../lucky/byArt'
-import { baziMatch, fengShuiMatch, nineStarMatch, sajuMatch, ziweiMatch } from '../match/east'
+import { baziMatch, fengShuiMatch, sajuMatch, ziweiMatch } from '../match/east'
 import { systemInfo } from '../systems/systems'
 import { SYSTEMS_TH } from '../systems/systems.th'
 import { ART_BASE } from './base'
+import { ninestar } from './ninestar'
 import { numerology } from './numerology'
 import { thai } from './thai'
 import type { ArtBase, ArtId, ArtModule } from './types'
@@ -68,14 +66,7 @@ export const ARTS: Record<ArtId, ArtModule> = {
     exportSize: { perDay: 150, profile: 500 },
     article: { en: flyingstarsArticle, th: flyingstarsArticleTh },
   }),
-  ninestar: entry('ninestar', {
-    goodDays: japaneseDay,
-    match: { read: (a, b, purpose, { lang }) => nineStarMatch(a, b, purpose, lang), skip: 'unread' },
-    export: nineStarExport,
-    exportSize: { perDay: 230, profile: 1600 },
-    lucky: { person: luck.nineStarPerson },
-    article: { en: ninestarArticle, th: ninestarArticleTh },
-  }),
+  ninestar,
   saju: entry('saju', {
     goodDays: koreanDay,
     match: { read: (a, b, purpose, { lang }) => sajuMatch(a, b, purpose, lang), skip: 'unread' },

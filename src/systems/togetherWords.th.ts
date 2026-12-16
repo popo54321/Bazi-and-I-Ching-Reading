@@ -10,8 +10,8 @@ import type { Verdict } from '../shared/flow'
 import type { Element } from '../core/ganzhi'
 import type { Palace } from './flyingstars/flyingstars'
 import { TH as FS } from './flyingstars/words.th'
-import { PALACE_JA, STARS } from './ninestar/ninestar'
-import { TH as NS } from './ninestar/words.th'
+import { PALACE_TH as DIR_TH } from '../core/luoshu'
+import { NINESTAR_TOGETHER_TH } from '../arts/ninestar/togetherWords.th'
 import { elKo } from './saju/korean'
 import { TH as SJ } from './saju/words.th'
 import { THAI_TOGETHER_TH } from '../arts/thai/togetherWords.th'
@@ -29,7 +29,7 @@ const els = (xs: Element[]) => list(xs.map((e) => E[e]))
 const STRENGTH: Record<StrengthLabel, string> = { 'Very strong': 'แข็งมาก', Strong: 'แข็ง', Balanced: 'สมดุล', Weak: 'อ่อน', 'Very weak': 'อ่อนมาก' }
 const VERDICT: Record<Verdict, string> = { favourable: 'เป็นคุณ', mixed: 'กลางๆ', challenging: 'ท้าทาย' }
 /** "ทิศเหนือ", or the middle. */
-const dir = (p: Palace) => (p === 'C' ? 'ตรงกลาง' : `ทิศ${NS.palace[p]}`)
+const dir = (p: Palace) => (p === 'C' ? 'ตรงกลาง' : `ทิศ${DIR_TH[p]}`)
 const dirs = (ps: Palace[]) => list(ps.map(dir))
 const describe = (ds: DirEl[]) => list(ds.map((d) => `${dir(d.p)} (ธาตุ${E[d.e]})`))
 const zwStars = (m: ZwMains) => (m.stars.length ? `${m.stars.join(' ')}${m.borrowed ? ' (ยืมจากตำหนักตรงข้าม)' : ''}` : 'ไม่มีดาวหลัก')
@@ -75,15 +75,7 @@ export const TH: TogetherWords = {
     home: 'บ้าน',
     noHome: 'ยังไม่ได้เพิ่มบ้าน เพิ่มได้ในส่วนฮวงจุ้ยเพื่อดูผังดาวเหินของบ้าน',
   },
-  ninestar: {
-    main: '本命星 ดาวประจำปีเกิด',
-    month: '月命星 ดาวประจำเดือนเกิด',
-    star: (s) => `${STARS[s].ja} (${NS.starEn[s]})`,
-    tilt: '傾斜 วังเอียง',
-    tiltValue: (p) => (p ? `${PALACE_JA[p]} (${dir(p)})` : 'ไม่มี (ดาวทั้งสองเป็น 五黄)'),
-    dirs: (y) => `ทิศดีสำหรับย้ายบ้านและเดินทางในปี ${y}`,
-    dirsValue: (ps) => (ps.length ? dirs(ps) : 'ปีนี้ไม่มี ถ้าจะย้ายครั้งใหญ่ให้อยู่ใกล้บ้านไว้ก่อน'),
-  },
+  ninestar: NINESTAR_TOGETHER_TH,
   saju: {
     day: '일주 เสาวัน',
     strength: '신강/신약 กำลังของดวง',

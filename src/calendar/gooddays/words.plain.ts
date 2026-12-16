@@ -7,18 +7,17 @@ import { enActivity } from '../almanac'
 import { BRANCH_INFO, type Branch, type Element, type PillarName } from '../../core/ganzhi'
 import type { Role } from '../purposes'
 import { THAI_GD_PLAIN_EN } from '../../arts/thai/goodDaysWords'
-import { PALACE_EN, STARS, type Rokuyo, type Star } from '../../systems/ninestar/ninestar'
+import { PALACE_EN, STARS, type Star } from '../../core/luoshu'
+import { NINESTAR_GD_PLAIN_EN } from '../../arts/ninestar/goodDaysWords'
 import { NUMEROLOGY_GD_PLAIN_EN } from '../../arts/numerology/goodDaysWords'
 import type { Hua, PalaceName } from '../../systems/ziwei/ziwei'
-import { ANIMAL, EN, HOUR_GOD_EN, KOKU, ROKUYO_EN, SI_KO, type FsMansion, type GoodDaysWords } from './words'
+import { ANIMAL, EN, HOUR_GOD_EN, SI_KO, type FsMansion, type GoodDaysWords } from './words'
 import { addTerm, cap, joinTermed, pt, termOf, textOf, withTerm } from './term'
 import { WESTERN_GD_PLAIN_EN } from '../../arts/western/goodDaysWords.plain'
 import { VEDIC_GD_PLAIN_EN } from '../../arts/vedic/goodDaysWords.plain'
 
-const rk = (r: Rokuyo) => `${r} ${ROKUYO_EN[r]}`
 const animal = (b: Branch) => BRANCH_INFO[b].animal
 const lowerActs = (terms: string[]) => terms.map(enActivity).join(', ').toLowerCase()
-const dirs = (ps: string[]) => ps.map((p) => PALACE_EN[p as keyof typeof PALACE_EN]).join(', ')
 const godTerm = (lucky: boolean, god: string) => `${lucky ? '黃道 Yellow Path' : '黑道 Black Path'}, ${god} ${HOUR_GOD_EN[god] ?? ''}`.trim()
 /** The 子 hour's two halves, in words. */
 const ziPart = (branch: Branch, part: -1 | 0 | 1, late: string) => (part === 1 ? `, ${late}` : branch === '子' ? ', early part' : '')
@@ -46,13 +45,6 @@ const FS_WHY = {
   sickness: 'brings illness',
   five: 'the worst star',
 }
-/** Rokuyo slot notes ("先勝: before noon is lucky") as words with the 六曜 name as the term. */
-const splitHead = (s: string) => {
-  const i = s.indexOf(': ')
-  return i < 0 ? s : withTerm(s.slice(i + 2).replace(/^./, (c) => c.toUpperCase()), s.slice(0, i))
-}
-const mapHours = (r: Record<Rokuyo, string[]>) => Object.fromEntries(Object.entries(r).map(([k, xs]) => [k, xs.map(splitHead)])) as Record<Rokuyo, string[]>
-const ROKUYO_TIME: Record<Rokuyo, string | undefined> = { 大安: 'any time of day', 先勝: 'the morning, before noon', 友引: 'morning or evening; avoid 11:00–13:00', 先負: 'the afternoon, from 14:00', 赤口: 'only 11:00–13:00', 仏滅: undefined }
 const elWord = (el: Element) => el.toLowerCase()
 
 export const PLAIN_EN: GoodDaysWords = {
@@ -112,50 +104,7 @@ export const PLAIN_EN: GoodDaysWords = {
 
   western: WESTERN_GD_PLAIN_EN,
 
-  japanese: {
-    ...EN.japanese,
-    taian: (r) => withTerm('The luckiest day of the six-day cycle: good for everything.', rk(r)),
-    tomobikiFuneral: (r) => withTerm('Never hold a funeral today: it would “pull a friend” after the dead.', rk(r)),
-    tomobikiCelebration: (r) => withTerm('Good for weddings and parties, which “bring friends” to share the joy.', rk(r)),
-    tomobiki: (r) => withTerm('Good in the morning and the evening.', rk(r)),
-    sensho: (r) => withTerm('Good in the morning, poor in the afternoon.', rk(r)),
-    senbu: (r) => withTerm('Keep the morning quiet; the afternoon is better.', rk(r)),
-    shakko: (r) => withTerm('Unlucky except around noon (11:00–13:00).', rk(r)),
-    butsumetsuCelebration: (r) => withTerm('The unluckiest day of the six-day cycle: no weddings or engagements.', rk(r)),
-    butsumetsuRites: (r) => withTerm('No bar to rites for the dead today.', rk(r)),
-    butsumetsu: (r) => withTerm('The unluckiest day of the six-day cycle: most people avoid starting things or moving.', rk(r)),
-    mark: {
-      tensha: withTerm('The luckiest day in the Japanese calendar, when heaven forgives everything: good for any start.', '天赦日 Heaven’s pardon day'),
-      ichiryuLoan: withTerm('Whatever starts today grows many times over, and so would a debt: don’t borrow.', '一粒万倍日 One grain, ten-thousandfold'),
-      ichiryu: withTerm('What starts today grows many times over (debts too, so don’t borrow).', '一粒万倍日 One grain, ten-thousandfold'),
-      ichiryuFuneral: withTerm('Grief may “multiply” today, so some people avoid funerals.', '一粒万倍日'),
-      fujoju: withTerm('A day when whatever starts does not come to fruit.', '不成就日 Day of no success'),
-      fujojuPlain: withTerm('A day when things started tend not to succeed.', '不成就日 Day of no success'),
-      sanrinbo: withTerm('Builders never start work today (they say a fire would spread to three houses).', '三隣亡'),
-      sanrinboMove: withTerm('Builders avoid this day, and some people also avoid moving in or buying a house.', '三隣亡'),
-      tora: withTerm('Tiger day: the tiger travels far and comes home, so it is good for travel and money.', '寅の日'),
-      toraWedding: withTerm('Weddings are avoided on a tiger day (the bride may “come home”).', '寅の日'),
-      toraFuneral: withTerm('Funerals are avoided on a tiger day (death may “come back”).', '寅の日'),
-      miWedding: withTerm('Some people avoid weddings today, as the goddess Benzaiten is jealous.', '巳の日'),
-    },
-    mi: (strong) => withTerm(`A day of the goddess Benzaiten: good for money and the arts${strong ? ', and the strongest of them (every 60 days)' : ''}.`, strong ? '己巳の日 Snake day' : '巳の日 Snake day'),
-    starSupports: (star, mine) => withTerm("The day's energy supports you.", `day star ${star}, your main star ${mine} (九星 Nine Star Ki)`),
-    starSame: (star) => withTerm("The day's energy matches yours.", `day star ${star} (九星 Nine Star Ki)`),
-    starControls: (star, mine) => withTerm("The day's energy presses on you: a day of pressure.", `day star ${star}, your main star ${mine} (九星 Nine Star Ki)`),
-    noDirection: withTerm('No direction is lucky for you both this year and this month, so a move now goes against your Japanese stars.', '九星 Nine Star Ki'),
-    rokuyoTime: ROKUYO_TIME,
-    best: (r, heads) => withTerm(`${cap(ROKUYO_TIME[r] ?? '')}${heads ? `; head ${dirs(heads)}` : ''}`, rk(r)),
-    rokuyoHours: mapHours(EN.japanese.rokuyoHours),
-    tomobikiFuneralHour: splitHead(EN.japanese.tomobikiFuneralHour),
-    butsumetsuRitesHour: splitHead(EN.japanese.butsumetsuRitesHour),
-    kokuLabel: (k, part) => {
-      const [zh, an] = KOKU[k].split(' ')
-      const name = `${an} hour`
-      const text = part === 'night' ? `${name}, from 23:00 the night before` : part === 'on' ? `${name}, on to 01:00` : part ? `${name}, ${part} part` : name
-      return withTerm(text, `${zh}の刻`)
-    },
-    slotsNote: (r) => withTerm('The day in two-hour blocks, rated by the good and bad times of today in the six-day cycle.', `刻, 六曜 ${rk(r)}`),
-  },
+  japanese: NINESTAR_GD_PLAIN_EN,
 
   korean: {
     ...EN.korean,

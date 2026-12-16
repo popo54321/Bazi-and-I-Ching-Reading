@@ -3,16 +3,16 @@
 // English does; Hindu terms are written in Thai script, as in the Hindu reading,
 // and Western signs and aspects use the Thai names (ราศีเมษ, กุม, ตรีโกณ…).
 // The art's settled Thai comes from its own word set: ทักษา and ฤกษ์ from
-// src/arts/thai, ตำหนัก from Zi Wei, ทิศ from Nine Star Ki, ก้านฟ้า and
+// src/arts/thai, ตำหนัก from Zi Wei, ทิศ from core/luoshu (as Nine Star Ki names them), ก้านฟ้า and
 // กิ่งดิน from Bazi, the 12직 and holidays from src/systems/saju/almanac.th.ts.
 import { thActivity } from '../almanac'
 import { thaiList } from '../../i18n/thai'
 import type { Branch, Element, PillarName } from '../../core/ganzhi'
 import type { Role } from '../purposes'
 import { THAI_GD_TH } from '../../arts/thai/goodDaysWords.th'
-import { TH as NS } from '../../systems/ninestar/words.th'
 import { TH as FS } from '../../systems/flyingstars/words.th'
-import { STARS, type Palace, type Rokuyo, type Star } from '../../systems/ninestar/ninestar'
+import { PALACE_TH as DIR_TH, STARS, type Palace, type Star } from '../../core/luoshu'
+import { NINESTAR_GD_TH } from '../../arts/ninestar/goodDaysWords.th'
 import { HOLIDAY_TH, OFFICER_TH } from '../../systems/saju/almanac.th'
 import { NUMEROLOGY_GD_TH } from '../../arts/numerology/goodDaysWords.th'
 import { PALACE_TH } from '../../systems/ziwei/texts.th'
@@ -52,18 +52,8 @@ export const hourName = (gz: string, branch: Branch, part: -1 | 0 | 1, late: str
 export { DAY_TH as DAY } from './weekdays'
 
 
-export const ROKUYO: Record<Rokuyo, string> = { 大安: 'สงบสุขใหญ่', 赤口: 'ปากแดง', 先勝: 'ชนะก่อน', 友引: 'ดึงเพื่อน', 先負: 'แพ้ก่อน', 仏滅: 'วันพระพุทธเจ้าดับ' }
-export const rk = (r: Rokuyo) => `${r} (${ROKUYO[r]})`
-export const dir = (p: Palace) => `ทิศ${NS.palace[p]}`
+export const dir = (p: Palace) => `ทิศ${DIR_TH[p]}`
 export const dirs = (ps: Palace[]) => list(ps.map(dir))
-export const ROKUYO_TIME: Record<Rokuyo, string | undefined> = {
-  大安: 'ได้ทั้งวัน (大安 ดีตลอดวัน)',
-  先勝: 'ช่วงเช้าก่อนเที่ยง (先勝 "ใครเร็วคนนั้นชนะ")',
-  友引: 'ช่วงเช้าหรือเย็น เลี่ยง 11:00–13:00 (友引)',
-  先負: 'ช่วงบ่ายตั้งแต่ 14:00 (先負 "รีบแล้วแพ้")',
-  赤口: 'เฉพาะ 11:00–13:00 (赤口 ดีแค่ช่วงเที่ยง)',
-  仏滅: undefined,
-}
 
 export const SON_DIR: Record<string, string> = { east: 'ตะวันออก', south: 'ใต้', west: 'ตะวันตก', north: 'เหนือ', none: 'กลาง' }
 export const SI_KO = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해']
@@ -137,57 +127,7 @@ export const TH: GoodDaysWords = {
 
   western: WESTERN_GD_TH,
 
-  japanese: {
-    taian: (r) => `${rk(r)}: วันดีที่สุดในหกวัน ทำได้ทุกเรื่อง`,
-    tomobikiFuneral: (r) => `${rk(r)}: ห้ามจัดงานศพเด็ดขาด เพราะจะ "ดึงเพื่อน" ตามผู้ตายไป`,
-    tomobikiCelebration: (r) => `${rk(r)}: ดีสำหรับงานแต่งและงานฉลอง ซึ่ง "ดึงเพื่อน" มาร่วมยินดี`,
-    tomobiki: (r) => `${rk(r)}: ดีช่วงเช้าและช่วงเย็น`,
-    sensho: (r) => `${rk(r)}: ช่วงเช้าดี ช่วงบ่ายไม่ดี`,
-    senbu: (r) => `${rk(r)}: ช่วงเช้าให้อยู่นิ่ง ๆ ช่วงบ่ายดีกว่า`,
-    shakko: (r) => `${rk(r)}: ไม่ดี ยกเว้นช่วงเที่ยง (11:00–13:00)`,
-    butsumetsuCelebration: (r) => `${rk(r)}: วันที่โชคร้ายที่สุดในหกวัน ไม่จัดงานแต่งและงานหมั้น`,
-    butsumetsuRites: (r) => `${rk(r)}: ไม่ห้ามพิธีเกี่ยวกับผู้ล่วงลับ`,
-    butsumetsu: (r) => `${rk(r)}: วันที่โชคร้ายที่สุดในหกวัน คนส่วนใหญ่เลี่ยงการเริ่มเรื่องใหม่และการย้าย`,
-    mark: {
-      tensha: '天赦日 วันฟ้าอภัย วันที่ดีที่สุดในปฏิทินญี่ปุ่น ฟ้าให้อภัยทุกสิ่ง เริ่มอะไรก็ดี',
-      ichiryuLoan: '一粒万倍日 วันเมล็ดเดียวงอกหมื่นเท่า หนี้ที่ก่อวันนี้ก็งอกเงยด้วย จึงเลี่ยงการกู้ยืม',
-      ichiryu: '一粒万倍日 วันเมล็ดเดียวงอกหมื่นเท่า สิ่งที่เริ่มวันนี้จะงอกเงย (หนี้ก็เช่นกัน อย่ากู้ยืม)',
-      ichiryuFuneral: '一粒万倍日: ความโศกอาจ "งอกเงย" บางคนจึงเลี่ยงจัดงานศพวันนี้',
-      fujoju: '不成就日 วันไม่สำเร็จ สิ่งที่เริ่มวันนี้มักไม่ออกดอกออกผล',
-      fujojuPlain: '不成就日 วันไม่สำเร็จ',
-      sanrinbo: '三隣亡 วันพินาศสามบ้าน ช่างไม่เริ่มงานก่อสร้างวันนี้ (เชื่อว่าไฟจะลามไปสามหลัง)',
-      sanrinboMove: '三隣亡: วันที่ช่างก่อสร้างเลี่ยง บางคนรวมการขึ้นบ้านใหม่และการซื้อบ้านด้วย',
-      tora: '寅の日 วันเสือ เสือไปได้พันลี้แล้วกลับบ้าน ดีสำหรับการเดินทางและเรื่องเงิน',
-      toraWedding: '寅の日 วันเสือ เลี่ยงงานแต่ง (เจ้าสาวอาจ "กลับบ้าน")',
-      toraFuneral: '寅の日 วันเสือ เลี่ยงงานศพ (ความตายอาจ "กลับมา")',
-      miWedding: '巳の日: บางคนเลี่ยงงานแต่ง เพราะเทพีเบ็นไซเท็นขี้หึง',
-    },
-    mi: (strong) => `${strong ? '己巳の日' : '巳の日'} วันงูของเทพีเบ็นไซเท็น ดีสำหรับเรื่องเงินและศิลปะ${strong ? ' และเป็นวันที่แรงที่สุด (มาทุก 60 วัน)' : ''}`,
-    starSupports: (star, mine) => `ดาวประจำวัน ${star} หนุนดาวประจำตัว ${mine} ของคุณ`,
-    starSame: (star) => `ดาวประจำวัน ${star} เป็นธาตุเดียวกับดาวประจำตัวของคุณ`,
-    starControls: (star, mine) => `ดาวประจำวัน ${star} ข่มดาวประจำตัว ${mine} ของคุณ วันนี้จะรู้สึกกดดัน`,
-    noDirection: 'ปีนี้และเดือนนี้ไม่มีทิศไหนดีกับคุณทั้งสองชั้น ถ้าย้ายตอนนี้จะขัดกับเก้าดาว',
-    moveDirections: (ps) => `ทิศดีสำหรับย้ายไป (ปี เดือน และวันตรงกันหมด): ${dirs(ps)}`,
-    yearMonthDirections: (ps) => `ทิศดีของปีนี้และเดือนนี้: ${dirs(ps)} (แต่ไม่ดีในวันนี้เอง)`,
-    travelDirections: (ps) => `ทิศดีสำหรับเดินทางไปวันนี้: ${dirs(ps)}`,
-    rokuyoTime: ROKUYO_TIME,
-    best: (r, heads) => `${ROKUYO_TIME[r]}${heads ? ` มุ่งไป${dirs(heads)}` : ''}`,
-    rokuyoHours: {
-      大安: ['大安: ดีตลอดวัน'],
-      先勝: ['先勝: ก่อนเที่ยงเป็นช่วงดี', '先勝: ต้นบ่าย ก่อนถึงช่วงร้าย', '先勝: ช่วงบ่ายที่ไม่ดี', '先勝: ช่วงเย็น พ้นช่วงร้ายแล้ว'],
-      友引: ['友引: กลางคืนและช่วงเช้าเป็นช่วงดี', '友引: ช่วงเที่ยงไม่ดี', '友引: ระหว่างเที่ยงกับเย็น', '友引: ช่วงเย็นและกลางคืนเป็นช่วงดี'],
-      先負: ['先負: ก่อนเที่ยงไม่ดี', '先負: ต้นบ่าย เริ่มกลับมาดี', '先負: ช่วงบ่ายและเย็นเป็นช่วงดี'],
-      仏滅: ['仏滅: ไม่ดีตลอดวัน'],
-      赤口: ['赤口: ไม่ดี นอกจากช่วงเที่ยง', '赤口: ดีเฉพาะช่วงเที่ยง', '赤口: ไม่ดี นอกจากช่วงเที่ยง'],
-    },
-    tomobikiFuneralHour: '友引: ห้ามจัดงานศพไม่ว่ายามไหน',
-    butsumetsuRitesHour: '仏滅: ไม่ห้ามพิธีเกี่ยวกับผู้ล่วงลับ',
-    kokuLabel: (k, part) => {
-      const name = `${'子丑寅卯辰巳午未申酉戌亥'[k]}の刻 (ยาม${ANIMAL_LIST[k]})`
-      return part === 'night' ? `${name} เริ่ม 23:00 ของคืนก่อน` : part === 'on' ? `${name} ถึง 01:00` : part === 'first' ? `${name} ช่วงแรก` : part === 'second' ? `${name} ช่วงหลัง` : name
-    },
-    slotsNote: (r) => `刻 ทั้งสิบสองของวัน (ช่วงละสองชั่วโมงตามนาฬิกา) ให้คะแนนตามช่วงดีร้ายของ ${rk(r)} ตามธรรมเนียม`,
-  },
+  japanese: NINESTAR_GD_TH,
 
   korean: {
     officer: ko,

@@ -4,7 +4,7 @@
 // each page loads only its own parts (and the style sheets keep their order).
 import BaziView from '../systems/bazi/BaziView'
 import FlyingStarsView from '../systems/flyingstars/FlyingStarsView'
-import NineStarView from '../systems/ninestar/NineStarView'
+import NineStarView from './ninestar/NineStarView'
 import NumerologyView from './numerology/NumerologyView'
 import SajuView from '../systems/saju/SajuView'
 import ThaiView from './thai/ThaiView'

@@ -1,13 +1,13 @@
 // Japanese day choosing (日取り): 六曜 (大安 best, 仏滅 avoid, 友引 for weddings but never funerals),
 // the special almanac days (天赦日, 一粒万倍日, 不成就日, 三隣亡, 寅の日, 巳の日), and Nine Star Ki
 // for the person: the day star against their main star, and lucky directions for travel and moving.
-import { ROKUYO_USE } from './hourUse'
-import { STARS, dayDirections, dayInfo, monthPeriod, relation, solarYearMonth, yearPeriod, type Palace, type Rokuyo } from '../../systems/ninestar/ninestar'
+import { ROKUYO_USE } from '../../calendar/gooddays/hourUse'
+import { STARS, dayDirections, dayInfo, monthPeriod, relation, solarYearMonth, yearPeriod, type Palace, type Rokuyo } from './ninestar'
 import type { Lang } from '../../i18n/lang'
-import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from './types'
-import { gdWords } from './wordSet'
-import type { JapanMark, KokuPart } from './words'
-import { ruleId } from '../purposes'
+import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from '../../calendar/gooddays/types'
+import { gdWords } from '../../calendar/gooddays/wordSet'
+import type { JapanMark, KokuPart } from './goodDaysWords'
+import { ruleId } from '../../calendar/purposes'
 
 const STARTS = new Set(['any', 'wedding', 'engagement', 'business', 'contract', 'money', 'move', 'property', 'renovation', 'travel', 'job', 'launch', 'study', 'planting', 'pets'])
 const CELEBRATION = new Set(['wedding', 'engagement'])

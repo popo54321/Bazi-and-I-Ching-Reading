@@ -3,8 +3,8 @@
 // 五黃, 二黑, 三煞 and the breakers sit this year and month, which matters most for moving and
 // renovation. With a Ming Gua, it also names the person's good directions that are clear this month.
 import { CLASH_USE, STAR_USE } from './hourUse'
-import type { Star } from '../../systems/ninestar/ninestar'
-import { solarYearMonth } from '../../systems/ninestar/ninestar'
+import type { Star } from '../../core/luoshu'
+import { solarYearMonth } from '../../core/luoshu'
 import { fsDay, type Activity } from '../../systems/flyingstars/calendarDays'
 import { BRANCHES, monthOverlay, yearOverlay, type Palace } from '../../systems/flyingstars/flyingstars'
 import { A } from '../../astro/ephemeris'

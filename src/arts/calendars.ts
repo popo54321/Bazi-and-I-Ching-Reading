@@ -3,7 +3,7 @@
 import { CalendarView } from '../calendar/CalendarView'
 import ThaiCalendar from './thai/ThaiCalendar'
 import WesternCalendar from './western/WesternCalendar'
-import NineStarCalendar from '../systems/ninestar/NineStarCalendar'
+import NineStarCalendar from './ninestar/NineStarCalendar'
 import SajuCalendar from '../systems/saju/SajuCalendar'
 import NumerologyCalendar from './numerology/NumerologyCalendar'
 import FlyingStarsCalendar from '../systems/flyingstars/FlyingStarsCalendar'

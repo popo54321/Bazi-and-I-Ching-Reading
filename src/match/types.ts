@@ -15,6 +15,11 @@ export const PURPOSES: Purpose[] = ['love', 'business', 'coworker', 'friend', 'p
 /** The broad kind of bond: a couple, people who work together, or family and friends. */
 export type Bond = 'love' | 'work' | 'kin'
 export const bondOf = (p: Purpose): Bond => (p === 'love' ? 'love' : p === 'business' || p === 'coworker' ? 'work' : 'kin')
+/** A weight for a couple, for people who work together, and halfway between for family and friends. */
+export const byPurpose = (purpose: Purpose, love: number, business: number) => {
+  const b = bondOf(purpose)
+  return b === 'love' ? love : b === 'work' ? business : (love + business) / 2
+}
 export const isPurpose = (x: unknown): x is Purpose => PURPOSES.includes(x as Purpose)
 export type { MatchTone } from '../core/tone'
 /** What a hard point is about, so the advice can group the arts' warnings and say what to do. */

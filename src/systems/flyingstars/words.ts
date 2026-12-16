@@ -2,7 +2,7 @@
 // reading.ts and home.ts. English is here; Thai is in words.th.ts with the
 // same shape. The reading code picks one set with pick(FLYINGSTARS_WORDS, lang).
 import type { Lang } from '../../i18n/lang'
-import type { Element } from '../ninestar/ninestar'
+import type { Element } from '../../core/luoshu'
 import { mountainLabel, type FormationId, type MansionStar, type Mountain, type NatalChart, type Palace, type Star, type Timeliness } from './flyingstars'
 import { PLAIN_FORMATION, PLAIN_KUA, PLAIN_NOTES } from './plainTexts'
 import {

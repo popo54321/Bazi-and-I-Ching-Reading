@@ -1,5 +1,5 @@
 // Reading a home's chart sector by sector, and the saved homes.
-import type { Star } from '../ninestar/ninestar'
+import type { Star } from '../../core/luoshu'
 import {
   CTRL,
   FLIGHT,

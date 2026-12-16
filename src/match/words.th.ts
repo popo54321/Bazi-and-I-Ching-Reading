@@ -7,8 +7,7 @@ import { thaiList } from '../i18n/thai'
 import { ELEMENT_CN, type Branch, type Element } from '../core/ganzhi'
 import { ELEMENT as E, TEN_GOD } from '../reading/baziWords.th'
 import { elKo } from '../systems/saju/korean'
-import { STARS, type Relation } from '../systems/ninestar/ninestar'
-import { TH as NS } from '../systems/ninestar/words.th'
+import { PALACE_TH as DIR_TH } from '../core/luoshu'
 import { TH as FS } from '../systems/flyingstars/words.th'
 import type { MansionStar } from '../systems/flyingstars/flyingstars'
 import { HUA_TH, PALACE_TH } from '../systems/ziwei/texts.th'
@@ -17,6 +16,7 @@ import type { MatchWords } from './words'
 import { NUMEROLOGY_MATCH_TH } from '../arts/numerology/matchWords.th'
 import { THAI_MATCH_TH } from '../arts/thai/matchWords.th'
 import { VEDIC_MATCH_TH } from '../arts/vedic/matchWords.th'
+import { NINESTAR_MATCH_TH } from '../arts/ninestar/matchWords.th'
 
 const list = thaiList
 
@@ -44,14 +44,6 @@ const POINT: Record<Aspect['a'], string> = {
 const W_ELEMENT: Record<string, string> = { Fire: 'ไฟ', Earth: 'ดิน', Air: 'ลม', Water: 'น้ำ' }
 const BODY = { Sun: 'ดาวอาทิตย์', Moon: 'ดาวจันทร์' } as const
 
-
-const REL: Record<Relation, (a: string, b: string) => string> = {
-  same: () => 'ธาตุเดียวกัน (比和) เข้ากันง่ายและคุ้นเคย แต่มีจุดบอดเหมือนกัน',
-  'supports-you': (a, b) => `เป็น 相生 คู่ที่ดีที่สุดในดาวเก้าดวง ธาตุของ ${b} หนุนธาตุของ ${a}`,
-  'you-support': (a, b) => `เป็น 相生 คู่ที่ดีที่สุดในดาวเก้าดวง ธาตุของ ${a} หนุนธาตุของ ${b}`,
-  'you-control': (a, b) => `เป็น 相剋 ธาตุของ ${a} ข่มธาตุของ ${b} ${a} จึงอาจเผลอเป็นฝ่ายคุม`,
-  'controls-you': (a, b) => `เป็น 相剋 ธาตุของ ${b} ข่มธาตุของ ${a} ${a} จึงอาจรู้สึกถูกกดดัน`,
-}
 
 const sajuEl = (e: Element) => `ธาตุ${E[e]} ${elKo(e)}`
 
@@ -151,12 +143,6 @@ export const TH: MatchWords = {
   innerStem: (x, y) => `속궁합 (ดวงคู่ภายใน ดูจากเสาวัน) ก้านวัน ${x} กับ ${y} เป็น 천간합 (天干合) ผูกพันกันใกล้ชิดโดยธรรมชาติ`,
   innerBranch: (love, x, y, g) => `속궁합 กิ่งวัน (${love ? 'ตำแหน่งคู่ครอง 배우자궁' : 'ตัวตนส่วนตัว'}) ${x} กับ ${y} เป็น ${g}`,
 
-  starName: (s) => `${STARS[s].ja} (${NS.starEn[s]})`,
-  rel: REL,
-  starLine: (label, x, y, rel) => `${label} ${x} กับ ${y} ${rel}`,
-  mainStars: 'ดาวประจำปีเกิด (本命星 ท่าทีที่มีต่อโลก)',
-  monthStars: 'ดาวประจำเดือนเกิด (月命星 นิสัยข้างใน)',
-
   palaceGloss: (p) => PALACE_TH[p].en,
   hua: { 祿: `${HUA_TH.祿.short}และเงินทอง`, 權: HUA_TH.權.short, 科: HUA_TH.科.short, 忌: `${HUA_TH.忌.short}และความกังวล` },
   where: (me, p) => `ตำหนัก${p} (${PALACE_TH[p].en}) ของ ${me}`,
@@ -169,12 +155,14 @@ export const TH: MatchWords = {
   mansionMeet: (a, ka, b, kb, m) => `${a} เป็นกัว ${ka} และ ${b} เป็นกัว ${kb} เจอกันเป็น ${FS.mansion[m].zh} (${FS.mansion[m].en}) ดาวแห่ง${MANSION_ABOUT[m]}`,
   sameGroup: (g) => `ทั้งคู่อยู่กลุ่ม${FS.group[g]} ทิศที่เหมาะจึงเป็นชุดเดียวกัน`,
   diffGroup: (a, ga, b, gb) => `${a} อยู่กลุ่ม${FS.group[ga]} ส่วน ${b} อยู่กลุ่ม${FS.group[gb]} ทิศที่ดีกับคนหนึ่งจึงไม่ค่อยดีกับอีกคน`,
-  sharedDirs: (bond, dirs) => `ทิศที่ดีกับทั้งคู่ (สำหรับ${{ love: 'หัวเตียงหรือโซฟาที่ใช้ร่วมกัน', work: 'โต๊ะทำงานหรือที่นั่งประชุมร่วมกัน', kin: 'โต๊ะกินข้าวหรือโซฟาที่ใช้ร่วมกัน' }[bond]}) ${list(dirs.map((d) => `ทิศ${NS.palace[d]}`))}`,
+  sharedDirs: (bond, dirs) => `ทิศที่ดีกับทั้งคู่ (สำหรับ${{ love: 'หัวเตียงหรือโซฟาที่ใช้ร่วมกัน', work: 'โต๊ะทำงานหรือที่นั่งประชุมร่วมกัน', kin: 'โต๊ะกินข้าวหรือโซฟาที่ใช้ร่วมกัน' }[bond]}) ${list(dirs.map((d) => `ทิศ${DIR_TH[d]}`))}`,
   noShared: 'ไม่มีทิศไหนดีกับทั้งคู่ ให้แต่ละคนหันไปทางทิศที่ดีที่สุดของตัวเอง',
 
   ...THAI_MATCH_TH,
 
   ...VEDIC_MATCH_TH,
+
+  ...NINESTAR_MATCH_TH,
 
   point: (k) => POINT[k],
   aspectVerb: { Conjunction: 'อยู่ตรงกับ', Opposition: 'อยู่ตรงข้ามกับ', Trine: 'ส่งเสริม', Square: 'ขัดกับ', Sextile: 'ช่วย', Quincunx: 'ไม่ค่อยลงรอยกับ' },

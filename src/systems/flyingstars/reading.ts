@@ -1,6 +1,6 @@
 import type { Reading, ReadingSection } from '../../reading/types'
 import { pick, type Lang } from '../../i18n/lang'
-import { solarYearMonth } from '../ninestar/ninestar'
+import { solarYearMonth } from '../../core/luoshu'
 import {
   BAD_MANSIONS,
   BRANCHES,
