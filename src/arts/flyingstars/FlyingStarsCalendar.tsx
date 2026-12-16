@@ -105,7 +105,7 @@ export default function FlyingStarsCalendar({ day: hook }: { day?: CalendarDayHo
         {days.map((d) => {
           const clash = me ? clashesPerson(d, me.yearBranch) : false
           return (
-            <button key={d.date.day} className={`day fs-day${isToday(d) ? ' fs-today' : ''}${clash ? ' fs-clash' : ''}${selected === d.date.day ? ' selected' : ''}${d.officer === '破' ? ' fs-po' : ''}`} onClick={() => { setSelected(d.date.day); hook?.onPick(isoOf(d.date)) }}>
+            <button key={d.date.day} className={`day fs-day${isToday(d) ? ' fs-today' : ''}${clash ? ' fs-clash' : ''}${selected === d.date.day ? ' selected' : ''}${d.officer === '破' ? ' fs-po' : ''}${hook?.mark?.(isoOf(d.date)) ? ` ${hook.mark(isoOf(d.date))}` : ''}`} onClick={() => { setSelected(d.date.day); hook?.onPick(isoOf(d.date)) }}>
               <span className="date">{d.date.day}</span>
               <span className={`plain-word ${officerTone(d.officer) ?? ''}`} title={w.officer[d.officer]?.text}>{officerWord(d.officer, lang)}</span>
               <span className="fs-acts">

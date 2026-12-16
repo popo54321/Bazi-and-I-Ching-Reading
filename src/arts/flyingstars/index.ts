@@ -10,6 +10,7 @@ import { flyingstarsBase } from './base.ts'
 import { flyingStarsExport } from './export.ts'
 import { flyingStarsDay } from './goodDays.ts'
 import { fengShuiMatch } from './match.ts'
+import { flyingstarsTopics } from './topics.ts'
 
 export const flyingstars: ArtModule = {
   ...flyingstarsBase,
@@ -18,5 +19,6 @@ export const flyingstars: ArtModule = {
   match: { read: (a, b, purpose, { lang }) => fengShuiMatch(a, b, purpose, lang), skip: 'unread' },
   export: flyingStarsExport,
   exportSize: { perDay: 150, profile: 500 },
+  topics: flyingstarsTopics,
   article: { en: articleEn, th: articleTh },
 }

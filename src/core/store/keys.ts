@@ -41,6 +41,8 @@ export const KEYS = {
   yearAhead: 'bazi.yearahead.v1',
   match: 'bazi.match.v1',
   calendarExport: 'bazi.calendarExport.v1',
+  /** The tradition the user follows most, when the arts are combined (core/agree); missing means none. Added 16 December 2026. */
+  tradition: 'bazi.tradition.v1',
   /**
    * Fortune telling's last art and its cast histories. Fortune telling was taken
    * out on Po's request (16 December 2026), so nothing reads or writes these now.

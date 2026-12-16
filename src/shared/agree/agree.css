@@ -1,0 +1,63 @@
+/* How the arts combine: the headline, the topic rows and the split marks (AgreeBlock.tsx). */
+.agree-badge { display: inline-block; font-weight: 700; font-size: 0.85rem; padding: 0.05rem 0.45rem; border-radius: 0.6rem; border: 2px solid currentColor; white-space: nowrap; }
+.agree-badge.veryGood, .agree-badge.good { color: var(--wood); }
+.agree-badge.mixed, .agree-badge.none { color: var(--muted); }
+.agree-badge.avoid { color: var(--fire); }
+/* Split: dark text, a border green on the left and top, red on the right and bottom (no gradient
+   behind the text, so it reads on the card's own colour). */
+.agree-badge.split { color: var(--ink); border-color: var(--wood) var(--fire) var(--fire) var(--wood); }
+
+.agree-head { margin: 0.4rem 0; }
+.agree-head-line { margin: 0.2rem 0; line-height: 1.6; }
+.agree-sentence { font-weight: 600; }
+.agree-term { color: var(--muted); font-size: 0.8rem; }
+.agree-why { color: var(--muted); }
+
+.agree-firm { margin: 0.4rem 0; padding: 0.4rem 0.6rem; border-left: 4px solid var(--fire); background: color-mix(in srgb, var(--fire) 7%, var(--card)); border-radius: 0.3rem; font-size: 0.9rem; }
+.agree-firm ul { margin: 0.2rem 0; padding-left: 1.2rem; }
+.agree-firm b { color: var(--fire); }
+
+.agree-split-note { margin: 0.3rem 0; padding: 0.4rem 0.6rem; border-left: 4px solid; border-image: linear-gradient(var(--wood) 50%, var(--fire) 50%) 1; background: color-mix(in srgb, var(--gold) 6%, var(--card)); }
+.agree-split-note p { margin: 0.2rem 0; }
+.agree-sides { margin: 0.2rem 0; padding-left: 1.2rem; }
+.agree-sides li.yes::marker { color: var(--wood); }
+.agree-sides li.no::marker { color: var(--fire); }
+.agree-nearest { font-weight: 600; }
+.agree-follow { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.agree-rows { margin: 0.8rem 0; }
+.agree-rows h4 { margin: 0.2rem 0; }
+.agree-rows > ul { list-style: none; margin: 0.3rem 0; padding: 0; }
+.agree-row { border: 1px solid var(--line, #d9cfbf); border-left-width: 5px; border-radius: 0.4rem; margin: 0.3rem 0; background: var(--card); min-width: 0; }
+.agree-row.v-veryGood, .agree-row.v-good { border-left-color: var(--wood); }
+.agree-row.v-avoid { border-left-color: var(--fire); }
+.agree-row.v-mixed, .agree-row.v-none { border-left-color: color-mix(in srgb, var(--gold) 45%, var(--card)); }
+/* A split row in two colours: green on top, red below. */
+.agree-row.v-split, .agree-row.was-split { border-left-color: transparent; border-image: linear-gradient(var(--wood) 50%, var(--fire) 50%) 1 0 1 1; border-image-width: 0 0 0 5px; }
+.agree-row-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; width: 100%; padding: 0.4rem 0.5rem; background: none; border: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.agree-row-label { font-weight: 600; flex: 1 1 8rem; min-width: 0; overflow-wrap: anywhere; }
+.agree-marks { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; flex: 1 1 100%; color: var(--muted); }
+.agree-mark { white-space: nowrap; }
+.agree-row-firm { display: block; padding: 0 0.5rem 0.4rem; color: var(--fire); }
+.agree-detail { padding: 0 0.6rem 0.5rem; overflow-wrap: anywhere; }
+.agree-trad p { margin: 0.3rem 0 0.1rem; }
+.agree-trad ul { margin: 0 0 0.3rem; padding-left: 1.2rem; }
+
+.agree-picker { margin: 0.5rem 0; }
+.agree-picker label { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; }
+.agree-picker select { max-width: 100%; }
+.agree-picker.compact { font-size: 0.85rem; color: var(--muted); }
+
+/* Hours: a split stretch is drawn half green, half red. */
+.gd-seg.split { background: linear-gradient(var(--wood) 50%, color-mix(in srgb, var(--fire) 70%, var(--card)) 50%); }
+.gd-slot-list li.split { border-left: 4px solid; border-image: linear-gradient(var(--wood) 50%, var(--fire) 50%) 1; padding-left: 0.3rem; }
+.agree-split-tag { font-weight: 600; color: var(--ink); }
+
+/* Good days: the split badge and the "split on love" line. */
+.gd-split-on { color: var(--muted); }
+
+/* Calendar: a two-colour corner on a day the traditions disagree on. */
+.day.agree-split { position: relative; }
+.day.agree-split::after { content: ''; position: absolute; top: 0; right: 0; width: 0.9rem; height: 0.9rem; background: linear-gradient(135deg, transparent 50%, var(--wood) 50%, var(--wood) 75%, var(--fire) 75%); border-top-right-radius: inherit; pointer-events: none; }
+.agree-card-line { margin: 0.2rem 0; }
+.agree-row-firm-inline { color: var(--fire); font-weight: 600; }

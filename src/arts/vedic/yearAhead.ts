@@ -9,7 +9,35 @@ import { ymdOf } from '../../yearahead/dates.ts'
 import type { ArtMonth, YaEvent } from '../../yearahead/types.ts'
 import type { YaWords } from '../../yearahead/words.types.ts'
 import { strength as grahaStrength, vedicFromChart } from './reading.ts'
-import { currentDasha, type VedicChart } from './vedic.ts'
+import { currentDasha, type Graha, type VedicChart } from './vedic.ts'
+import type { DayTopic } from '../../core/agree/types.ts'
+
+/**
+ * What each planet rules in a dasha (its karakatva, as the classical texts give it), as topics:
+ * the Sun work and health, the Moon home and health, Mars work and home (land), Mercury study and
+ * work (trade), Jupiter money, study and home (children), Venus love, money and home (comforts),
+ * Saturn work and health, Rahu travel and work, Ketu health and study.
+ */
+const KARAKA: Record<Graha, DayTopic[]> = {
+  Sun: ['work', 'health'],
+  Moon: ['home', 'health'],
+  Mars: ['work', 'home'],
+  Mercury: ['study', 'work'],
+  Jupiter: ['money', 'study', 'home'],
+  Venus: ['love', 'money', 'home'],
+  Saturn: ['work', 'health'],
+  Rahu: ['travel', 'work'],
+  Ketu: ['health', 'study'],
+}
+const LEVEL = { strong: 1, mixed: 0, weak: -1 } as const
+
+/** The month's topics: the sub-period lord's topics count ±2 by its strength, the dasha lord's ±1; other topics have no view. */
+export function vedicMonthTopics(maha: Graha, ms: keyof typeof LEVEL, antar: Graha, as: keyof typeof LEVEL): Partial<Record<DayTopic, number>> {
+  const out: Partial<Record<DayTopic, number>> = {}
+  for (const t of KARAKA[antar]) out[t] = 2 * LEVEL[as]
+  for (const t of KARAKA[maha]) out[t] = Math.max(-2, Math.min(2, (out[t] ?? 0) + LEVEL[ms]))
+  return out
+}
 
 const STRENGTH_TONE = { strong: 'good', mixed: 'mixed', weak: 'hard' } as const
 
@@ -25,6 +53,7 @@ function vedicMonth(c: VedicChart, t: number, w: YaWords): ArtMonth | null {
     title: w.vedic.monthTitle(d.maha.lord, d.antar.lord),
     text: w.vedic.monthText({ antar: d.antar.lord, until: ymdOf(d.antar.end), as }),
     term: w.vedic.monthTerm(d.maha.lord, d.antar.lord),
+    topics: vedicMonthTopics(d.maha.lord, ms, d.antar.lord, as),
   }
 }
 

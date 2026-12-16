@@ -296,6 +296,27 @@ async function main() {
             await go(tab)
             await audit(tab)
           }
+          // How the traditions agree (core/agree): an opened topic row, and the split states. A split
+          // depends on the day, so a copy of the first row is drawn split (two-colour badge and border).
+          await go('today')
+          await page.evaluate(() => {
+            const row = document.querySelector('.agree-rows li.agree-row')
+            if (!row) return
+            const copy = row.cloneNode(true) as HTMLElement
+            copy.className = 'agree-row v-split was-split'
+            const badge = copy.querySelector('.agree-badge')
+            if (badge) badge.className = 'agree-badge split'
+            row.parentElement!.append(copy)
+            document.querySelector('.agree-head-line .agree-badge')?.classList.replace(document.querySelector('.agree-head-line .agree-badge')!.classList[1], 'split')
+            document.querySelector('.gd-slot-list li')?.classList.add('split')
+          })
+          const head = page.locator('.agree-rows .agree-row-head').first()
+          if (await head.count()) {
+            await head.click()
+            await settle(page)
+          }
+          found.push(...(await page.evaluate(measure, `${lang}/${mode} today, an opened topic row and a split badge`)))
+          pages++
           // An art switched off in the Today and Year ahead filters.
           for (const [tab, chips] of [['today', '.today-filter'], ['year', '.ya-filter']]) {
             await go(tab)

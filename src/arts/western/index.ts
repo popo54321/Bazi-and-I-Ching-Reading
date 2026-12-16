@@ -12,6 +12,7 @@ import { westernDay } from './goodDays.ts'
 import { westernPerson } from './lucky.ts'
 import { westernMatch } from './match.ts'
 import { yearEvents, yearMonth } from './yearAhead.ts'
+import { westernTopics } from './topics.ts'
 
 export const western: ArtModule = {
   ...westernBase,
@@ -22,5 +23,6 @@ export const western: ArtModule = {
   exportSize: { perDay: 230, profile: 1700 },
   lucky: { person: westernPerson },
   yearAhead: { month: yearMonth, keyDates: yearEvents },
+  topics: westernTopics,
   article: { en: articleEn, th: articleTh },
 }

@@ -1,7 +1,10 @@
 // The maths behind the Today page: what day and minute it is at a place, and
 // how every art's rated time slots add up across the day.
 import type { ArtDay, TimeSlot } from '../../calendar/gooddays/types.ts'
-import { slotNetRating } from '../../core/tone/index.ts'
+import type { GdPerson } from '../../calendar/gooddays/person.ts'
+import { artWeight } from '../../calendar/gooddays/agree.ts'
+import { combineRow, purposeBoost, slotRatingOf, SLOT_SCORE, type ArtScore, type PurposeLike, type TraditionId } from '../../core/agree/index.ts'
+import { ART_BASE } from '../../arts/registry.ts'
 import { tr, type Lang } from '../../i18n/lang.ts'
 
 export { nowIn } from '../../core/time/index.ts'
@@ -13,6 +16,15 @@ export const slotAt = (slots: TimeSlot[] | undefined, minute: number): TimeSlot 
 export interface Tally {
   good: [number, number]
   poor: [number, number]
+  /** The traditions split on this stretch (strong views both ways that cancel out): drawn half and half. */
+  split?: boolean
+}
+
+/** Who the hours are combined for: the person (for the half weights), the purpose and the user's tradition. */
+export interface HourOptions {
+  person?: GdPerson | null
+  purpose?: PurposeLike | null
+  own?: TraditionId | null
 }
 
 const range = ([lo, hi]: [number, number], to: string) => (lo === hi ? `${lo}` : `${lo} ${to} ${hi}`)
@@ -29,12 +41,14 @@ export const tallyLabel = (t: Tally, n: number, lang: Lang = 'en'): string =>
 
 /**
  * Every art's slots laid over each other. The day is cut wherever any art's
- * slot changes, and each piece is rated by how many arts call it good less how
- * many call it poor: good when that is at least a third of the arts with
- * slots, poor when it is at most minus a third, fair between. Neighbouring
- * pieces with the same rating are joined into one stretch.
+ * slot changes, and each piece is combined by the same rule as the day
+ * (core/agree): each art's hour counts +2 good, 0 fair, −2 poor, averaged
+ * within its tradition, then across traditions (the purpose's traditions and the
+ * user's own counting double). Good and Very good make a good stretch, Avoid a
+ * poor one, Mixed a fair one; Split is fair, marked split. Neighbouring pieces
+ * with the same rating are joined into one stretch.
  */
-export function combinedSlots(arts: ArtDay[], lang: Lang = 'en'): (TimeSlot & Tally)[] {
+export function combinedSlots(arts: ArtDay[], lang: Lang = 'en', opts: HourOptions = {}): (TimeSlot & Tally)[] {
   const withSlots = arts.filter((a) => a.slots?.length)
   const n = withSlots.length
   if (!n) return []
@@ -48,20 +62,24 @@ export function combinedSlots(arts: ArtDay[], lang: Lang = 'en'): (TimeSlot & Ta
     if (to <= from) continue
     let good = 0
     let poor = 0
+    const scores: ArtScore[] = []
     for (const a of withSlots) {
       const r = slotAt(a.slots, from)?.rating
       if (r === 'good') good++
       else if (r === 'poor') poor++
+      if (r) scores.push({ art: a.art, tradition: ART_BASE[a.art].tradition, score: SLOT_SCORE[r], ...artWeight(a.art, opts.person ?? null) })
     }
-    const rating = slotNetRating(good, poor, n)
+    const row = combineRow(scores, { own: opts.own, boost: purposeBoost(opts.purpose) })
+    const rating = slotRatingOf(row.verdict)
+    const split = row.verdict === 'split'
     const last = out[out.length - 1]
-    if (last && last.rating === rating) {
+    if (last && last.rating === rating && !!last.split === split) {
       last.to = to
       last.good = [Math.min(last.good[0], good), Math.max(last.good[1], good)]
       last.poor = [Math.min(last.poor[0], poor), Math.max(last.poor[1], poor)]
       continue
     }
-    out.push({ from, to, rating, good: [good, good], poor: [poor, poor], label: '' })
+    out.push({ from, to, rating, good: [good, good], poor: [poor, poor], label: '', ...(split ? { split } : {}) })
   }
   for (const s of out) {
     s.label = tallyLabel(s, n, lang)

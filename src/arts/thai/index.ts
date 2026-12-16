@@ -11,6 +11,7 @@ import { thaiExport } from './export.ts'
 import { thaiDay } from './goodDays.ts'
 import { thaiLucky } from './lucky.ts'
 import { thaiMatch } from './match.ts'
+import { thaiTopics } from './topics.ts'
 
 export const thai: ArtModule = {
   ...thaiBase,
@@ -20,5 +21,6 @@ export const thai: ArtModule = {
   export: thaiExport,
   exportSize: { perDay: 420, profile: 1300 },
   lucky: thaiLucky,
+  topics: thaiTopics,
   article: { en: articleEn, th: articleTh },
 }

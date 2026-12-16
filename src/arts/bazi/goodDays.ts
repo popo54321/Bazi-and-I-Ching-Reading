@@ -138,7 +138,12 @@ export function chineseDay(ctx: DayCtx): ArtDay {
     return w.bestWhy({ lucky: h.lucky, god: h.god, fits: ctx.purpose.terms.filter((t) => h.yi.includes(t)), el: chart?.strength.favourable.includes(el) ? el : undefined })
   }
   const best = r.hours.length ? words.semi(r.hours.map((h) => w.best(h.hour.range, `${h.hour.stem}${h.hour.branch}`, why(h.hour)))) : undefined
-  const own = w.day(dayFacts(a, stem, branch, ctx.purpose, chart))
+  const facts = dayFacts(a, stem, branch, ctx.purpose, chart)
+  const own = w.day(facts)
+  // The bans among the warnings (the day is then Avoid): "nothing is suitable", the almanac's 忌 for
+  // this purpose, and the person's own 破日. Worded by the same words, from those facts alone.
+  const banFacts: ChineseDayFacts = { ...facts, suits: [], yellow: true, officerGood: null, mansion: null, person: facts.person ? { ...facts.person, clashYear: false, verdict: 'mixed', harmony: [], helps: [] } : undefined }
+  const bans = r.score > -99 ? [] : (w.day(banFacts)?.warnings ?? r.warnings.filter((x) => /nothing is suitable|Almanac says avoid|your own 破日/.test(x)))
   // The finder leaves out days scoring under 1; here only a day it rules out, or a clearly poor one, is Avoid.
   const grade = r.grade === 'Avoid' && r.score > -2 ? 'Fair' : r.grade
   return {
@@ -148,6 +153,7 @@ export function chineseDay(ctx: DayCtx): ArtDay {
     // The plain screen words leave the day pillar out (it shows under the almanac details instead).
     reasons: [w.dayPillar(`${r.stem}${r.branch}`), ...(own ? own.reasons : r.reasons)].filter(Boolean),
     warnings: own ? own.warnings : r.warnings,
+    ...(bans.length ? { bans } : {}),
     best,
     slots: chineseSlots(a, l, ctx, chart, words),
     slotsNote: w.slotsNote(!!chart),

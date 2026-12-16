@@ -94,7 +94,7 @@ export default function WesternCalendar({ day: hook }: { day?: CalendarDayHook }
         {days.map((d) => {
           const mine = me && (d.moonSign === sunSign || d.moonSign === ascSign)
           return (
-            <button key={d.iso} className={`day ${mine ? 'v-favourable' : ''} ${d.iso === selected ? 'selected' : ''}`} onClick={() => { setSelected(d.iso); hook?.onPick(d.iso) }}>
+            <button key={d.iso} className={`day ${mine ? 'v-favourable' : ''} ${d.iso === selected ? 'selected' : ''}${hook?.mark?.(d.iso) ? ` ${hook.mark(d.iso)}` : ''}`} onClick={() => { setSelected(d.iso); hook?.onPick(d.iso) }}>
               <span className="date">{d.date.getDate()}</span>
               <span className="plain-word" title={pc.moodLine(pc.mood[d.moonSign].text)}>{pc.mood[d.moonSign].short}</span>
               {d.events

@@ -191,13 +191,27 @@ describe('Vedic', () => {
 
 describe('combining the arts', () => {
   const a = (art: ArtId, grade: ArtDay['grade']): ArtDay => ({ art, grade, score: 0, reasons: [], warnings: [] })
-  it('ranks by how many agree, less how many say avoid', () => {
-    const nine = (g: ArtDay['grade'][]) => combine(ART_ORDER.map((id, i) => a(id, g[i])))
-    expect(nine(['Good', 'Good', 'Excellent', 'Good', 'Good', 'Good', 'Fair', 'Fair', 'Avoid']).grade).toBe('Excellent')
-    expect(nine(['Good', 'Good', 'Good', 'Fair', 'Fair', 'Fair', 'Fair', 'Fair', 'Fair'])).toMatchObject({ grade: 'Good', agree: 3, against: 0 })
-    expect(nine(['Good', 'Fair', 'Fair', 'Fair', 'Fair', 'Fair', 'Fair', 'Fair', 'Avoid']).grade).toBe('Fair')
-    expect(nine(['Good', 'Fair', 'Fair', 'Fair', 'Fair', 'Fair', 'Fair', 'Avoid', 'Avoid']).grade).toBe('Avoid')
+  it('combines the arts by tradition: four traditions, each an average of its arts', () => {
+    const by = (g: Partial<Record<ArtId, ArtDay['grade']>>, rest: ArtDay['grade'] = 'Fair') => combine(ART_ORDER.map((id) => a(id, g[id] ?? rest)))
+    // Every art Good: 1 on average, Very good (0.5 or more).
+    expect(by({}, 'Good')).toMatchObject({ grade: 'Excellent', agree: 9, against: 0 })
+    // One Chinese art Good, the rest Fair: Chinese 0.25; the other traditions say "neither" and are left out.
+    expect(by({ bazi: 'Good' }).grade).toBe('Good')
+    // Every art Fair: no tradition has a view either way, Mixed.
+    expect(by({}).grade).toBe('Fair')
+    // Chinese say yes (+1), Western say no (−1), the rest neither: a split, ranked as Fair but above Mixed.
+    const split = by({ bazi: 'Good', ziwei: 'Good', flyingstars: 'Good', ninestar: 'Good', western: 'Avoid', numerology: 'Avoid' })
+    expect(split).toMatchObject({ grade: 'Fair', agree: 4, against: 2 })
+    expect(split.score).toBeGreaterThan(by({}).score)
+    expect(by({}, 'Avoid').grade).toBe('Avoid')
     expect(combine([a('thai', 'Avoid')]).grade).toBe('Avoid')
+  })
+  it('lets firm rules from two traditions cap the day at Mixed, and shows a lone one without the cap', () => {
+    const ban = (id: ArtId): ArtDay => ({ ...a(id, 'Avoid'), score: -99, bans: ['The almanac says avoid this.'] })
+    const two = ART_ORDER.map((id) => (id === 'bazi' || id === 'thai' ? ban(id) : a(id, 'Excellent')))
+    expect(combine(two).grade).toBe('Fair')
+    const one = ART_ORDER.map((id) => (id === 'thai' ? ban(id) : a(id, 'Excellent')))
+    expect(combine(one).grade).toBe('Excellent')
   })
   it('runs every art over a month, keeps the filters, and ranks without Avoid days', () => {
     const purpose = PURPOSES.find((p) => p.id === 'move')!

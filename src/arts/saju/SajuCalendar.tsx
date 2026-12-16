@@ -118,7 +118,7 @@ export default function SajuCalendar({ day: hook }: { day?: CalendarDayHook }) {
           return (
             <button
               key={d.date.day}
-              className={`day ${tone}${isToday(d) ? ' today' : ''}${selected === d.date.day ? ' selected' : ''}${pub ? ' holiday' : ''}${d.weekday === 0 ? ' sun' : ''}`}
+              className={`day ${tone}${isToday(d) ? ' today' : ''}${selected === d.date.day ? ' selected' : ''}${pub ? ' holiday' : ''}${d.weekday === 0 ? ' sun' : ''}${hook?.mark?.(isoOf(d.date)) ? ` ${hook.mark(isoOf(d.date))}` : ''}`}
               onClick={() => { setSelected(d.date.day); hook?.onPick(isoOf(d.date)) }}
             >
               <span className="date">{d.date.day}</span>

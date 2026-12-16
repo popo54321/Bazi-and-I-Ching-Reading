@@ -5,6 +5,7 @@ import type { ArtBase } from '../base.types.ts'
 export const numerologyBase: ArtBase = {
   id: 'numerology',
   culture: 'western',
+  tradition: 'western',
   names: {
     short: { en: 'Numerology', th: 'เลขศาสตร์' },
     native: '1–9',

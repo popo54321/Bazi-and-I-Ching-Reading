@@ -4,8 +4,10 @@ import { pick, type Lang } from '../i18n/lang.ts'
 import { MATCH_WORDS } from './words.ts'
 import type { ArtMatch, MatchPerson, MatchPoint, MatchTone, Purpose } from './types.ts'
 import { safeOr } from '../core/text/index.ts'
-import { MATCH_TONE_WORD, matchNetTone } from '../core/tone/index.ts'
-import { ARTS, ORDER } from '../arts/registry.ts'
+import { MATCH_TONE_WORD } from '../core/tone/index.ts'
+import { combineRow, MATCH_TOPICS, type ArtScore, type MatchTopic, type RowResult, type TraditionId, type Verdict } from '../core/agree/index.ts'
+import { ARTS, ART_BASE, ORDER } from '../arts/registry.ts'
+import { overallScore } from './types.ts'
 
 interface Highlight extends MatchPoint {
   art: string
@@ -23,19 +25,46 @@ export interface Match {
   cautions: Highlight[]
   /** Arts left out, with the reason. */
   skipped: { name: string; why: string }[]
+  /** Overall and each topic, combined by tradition (core/agree). A split is shown, never settled. */
+  together: Record<MatchTopic | 'overall', RowResult>
 }
 
-/** Good or hard overall when the net of the arts reaches a third of them, as Year ahead marks a month. */
-export function overallTone(arts: ArtMatch[]): Pick<Match, 'tone' | 'good' | 'hard'> {
-  const good = arts.filter((a) => a.tone === 'good').length
-  const hard = arts.filter((a) => a.tone === 'hard').length
-  return { tone: matchNetTone(good, hard, arts.length), good, hard }
+/** Rows on the Compatibility page, overall first. */
+export const MATCH_ROWS: readonly (MatchTopic | 'overall')[] = ['overall', ...MATCH_TOPICS]
+
+const TONE_OF: Record<Verdict, MatchTone> = { veryGood: 'good', good: 'good', split: 'mixed', mixed: 'mixed', avoid: 'hard' }
+
+/**
+ * Overall and each topic combined by tradition. Overall reads each art's score (50 is 0, every 10
+ * points one step); a topic reads the art's topic score, or its overall score at half weight for a
+ * one-mood art. An art that leans on the birth hour counts half when either hour is unknown.
+ * The user's own tradition counts double but does not settle a split.
+ */
+export function matchTogether(arts: ArtMatch[], timesKnown = true, own: TraditionId | null = null): Match['together'] {
+  const out = {} as Match['together']
+  for (const row of MATCH_ROWS) {
+    const scores: ArtScore[] = arts.map((m) => {
+      const hour = ARTS[m.art].topics.hour && !timesKnown
+      const mood = row !== 'overall' && m.mood
+      const score = row === 'overall' || m.mood ? overallScore(m.score) : (m.topics?.[row] ?? null)
+      return { art: m.art, tradition: ART_BASE[m.art].tradition, score, weight: mood || hour ? 0.5 : 1, ...(mood ? { half: 'mood' as const } : hour ? { half: 'hour' as const } : {}), why: m.headline }
+    })
+    out[row] = combineRow(scores, { own, settle: false })
+  }
+  return out
+}
+
+/** The overall mark from the combined overall row (Split and Mixed are mixed), and how many arts say good and hard. */
+export function overallTone(arts: ArtMatch[], timesKnown = true, own: TraditionId | null = null): Pick<Match, 'tone' | 'good' | 'hard' | 'together'> {
+  const together = matchTogether(arts, timesKnown, own)
+  const v = together.overall.verdict
+  return { tone: v ? TONE_OF[v] : 'mixed', good: arts.filter((a) => a.tone === 'good').length, hard: arts.filter((a) => a.tone === 'hard').length, together }
 }
 
 /** The first point of each art, up to four: the summary shows the strongest from different arts. */
 const onePerArt = (xs: Highlight[]) => xs.filter((p, i) => xs.findIndex((q) => q.art === p.art) === i).slice(0, 4)
 
-export function compare(a: MatchPerson, b: MatchPerson, purpose: Purpose, today = new Date(), lang: Lang = 'en'): Match {
+export function compare(a: MatchPerson, b: MatchPerson, purpose: Purpose, today = new Date(), lang: Lang = 'en', own: TraditionId | null = null): Match {
   const w = pick(MATCH_WORDS, lang)
   const arts: ArtMatch[] = []
   const skipped: Match['skipped'] = []
@@ -50,7 +79,7 @@ export function compare(a: MatchPerson, b: MatchPerson, purpose: Purpose, today 
   return {
     purpose,
     arts,
-    ...overallTone(arts),
+    ...overallTone(arts, a.timeKnown && b.timeKnown, own),
     score: arts.length ? Math.round(arts.reduce((s, m) => s + m.score, 0) / arts.length) : 50,
     strengths: onePerArt(all.filter((p) => p.tone === 'good' && p.weight >= 8).sort((x, y) => y.weight - x.weight)),
     cautions: onePerArt(all.filter((p) => p.tone === 'hard' && p.weight <= -6).sort((x, y) => x.weight - y.weight)),

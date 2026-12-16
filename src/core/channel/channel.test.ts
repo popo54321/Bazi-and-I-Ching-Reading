@@ -1,5 +1,5 @@
 // The test version's separate storage (HANDOVER "Test version (next)"). The live
-// app must keep its 34 keys exactly as they are; the test version works on
+// app must keep its 35 keys exactly as they are; the test version works on
 // `next:` copies, made once from the live data on its first run.
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { channelOf } from './channel.ts'
@@ -53,10 +53,10 @@ describe('copying the live data once', () => {
       expect(mem.get(NEXT_PREFIX + k)).toBe(live[k])
       expect(mem.get(k)).toBe(live[k])
     }
-    expect(ALL_KEYS).toHaveLength(34)
+    expect(ALL_KEYS).toHaveLength(35)
     expect(mem.has(NEXT_COPIED)).toBe(true)
-    // 34 live keys, 34 copies and the marker.
-    expect(mem.size).toBe(69)
+    // 35 live keys, 35 copies and the marker.
+    expect(mem.size).toBe(71)
   })
 
   it('skips keys with nothing saved', () => {

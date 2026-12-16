@@ -7,6 +7,7 @@ const CHINESE_SERIF = "'Noto Serif SC', 'Noto Serif TC', 'Songti SC', 'SimSun', 
 export const baziBase: ArtBase = {
   id: 'bazi',
   culture: 'chinese',
+  tradition: 'chinese',
   names: {
     short: { en: 'Chinese', th: 'จีน' },
     native: '擇日',

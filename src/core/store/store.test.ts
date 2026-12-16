@@ -31,6 +31,7 @@ const TODAY = [
   'bazi.system.v1',
   'bazi.thaiCalendar',
   'bazi.today.v1',
+  'bazi.tradition.v1',
   'bazi.vedicCalendar',
   'bazi.vedicCalendarPlace',
   'bazi.vedicStyle',
