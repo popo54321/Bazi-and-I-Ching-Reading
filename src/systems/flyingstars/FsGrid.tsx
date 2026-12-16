@@ -1,30 +1,34 @@
 import { STARS, type Board, type Palace, type Star } from '../ninestar/ninestar'
 import { MOUNTAINS, ROWS, mountainLabel, norm, type NatalChart } from './flyingstars'
 import type { Sector } from './home'
-import { PALACE_EN } from './texts'
+import { pick, tr, useLang } from '../../i18n/lang'
+import { FLYINGSTARS_WORDS } from './words'
 
 
 const col = (s: Star) => ({ color: STARS[s].hex })
 
 /** A natal chart: mountain star top left, facing star top right, base star below; yearly and monthly stars in the corners. */
 export function NatalGrid({ chart, sectors, year, month, selected, onPick }: { chart: NatalChart; sectors?: Sector[]; year?: Board; month?: Board; selected?: Palace; onPick?: (p: Palace) => void }) {
+  const [lang] = useLang()
+  const P = pick(FLYINGSTARS_WORDS, lang).palace
+  const th = lang === 'th'
   return (
-    <div className="fs-grid" role="grid" aria-label="Flying star chart, south at the top">
+    <div className="fs-grid" role="grid" aria-label={tr({ en: 'Flying star chart, south at the top', th: 'ผังดาวเหิน ทิศใต้อยู่ด้านบน' }, lang)}>
       {ROWS.flat().map((p) => {
         const s = sectors?.find((x) => x.palace === p)
         const side = p === chart.facing.palace ? 'facing' : p === chart.sitting.palace ? 'sitting' : ''
         return (
-          <button key={p} type="button" className={`fs-cell ${s ? `v-${s.tone}` : ''} ${side} ${selected === p ? 'selected' : ''}`} onClick={() => onPick?.(p)} title={PALACE_EN[p]}>
-            <span className="fs-dir">{p === 'C' ? 'centre' : PALACE_EN[p]}{side === 'facing' ? ' · front' : side === 'sitting' ? ' · back' : ''}</span>
+          <button key={p} type="button" className={`fs-cell ${s ? `v-${s.tone}` : ''} ${side} ${selected === p ? 'selected' : ''}`} onClick={() => onPick?.(p)} title={P[p]}>
+            <span className="fs-dir">{p === 'C' ? tr({ en: 'centre', th: 'กลาง' }, lang) : P[p]}{side === 'facing' ? tr({ en: ' · front', th: ' · หน้า' }, lang) : side === 'sitting' ? tr({ en: ' · back', th: ' · หลัง' }, lang) : ''}</span>
             <span className="fs-top">
-              <b className="fs-m" style={col(chart.mountainStars[p])} title="mountain star 山星">{chart.mountainStars[p]}</b>
-              <b className="fs-f" style={col(chart.facingStars[p])} title="facing star 向星">{chart.facingStars[p]}</b>
+              <b className="fs-m" style={col(chart.mountainStars[p])} title={tr({ en: 'mountain star 山星', th: 'ดาวภูเขา 山星' }, lang)}>{chart.mountainStars[p]}</b>
+              <b className="fs-f" style={col(chart.facingStars[p])} title={tr({ en: 'facing star 向星', th: 'ดาวหน้าบ้าน 向星' }, lang)}>{chart.facingStars[p]}</b>
             </span>
-            <span className="fs-base" title="base star 運星">{chart.base[p]}</span>
+            <span className="fs-base" title={tr({ en: 'base star 運星', th: 'ดาวยุค 運星' }, lang)}>{chart.base[p]}</span>
             {(year || month) && (
               <span className="fs-visit">
-                {year && <span title="year star 年星">Y{year[p]}</span>}
-                {month && <span title="month star 月星">M{month[p]}</span>}
+                {year && <span title={tr({ en: 'year star 年星', th: 'ดาวประจำปี 年星' }, lang)}>{th ? 'ป' : 'Y'}{year[p]}</span>}
+                {month && <span title={tr({ en: 'month star 月星', th: 'ดาวประจำเดือน 月星' }, lang)}>{th ? 'ด' : 'M'}{month[p]}</span>}
               </span>
             )}
           </button>
@@ -36,6 +40,7 @@ export function NatalGrid({ chart, sectors, year, month, selected, onPick }: { c
 
 /** A plain nine-star board with 5 and 2 marked. */
 export function SimpleGrid({ board, title, marks }: { board: Board; title: string; marks?: Partial<Record<Palace, string[]>> }) {
+  const P = pick(FLYINGSTARS_WORDS, useLang()[0]).palace
   return (
     <figure className="fs-board">
       <figcaption>{title}</figcaption>
@@ -44,7 +49,7 @@ export function SimpleGrid({ board, title, marks }: { board: Board; title: strin
           const s = board[p]
           return (
             <div key={p} className={`fs-scell${s === 5 ? ' five' : s === 2 ? ' two' : ''}`}>
-              <span className="fs-dir">{p === 'C' ? '' : PALACE_EN[p]}</span>
+              <span className="fs-dir">{p === 'C' ? '' : P[p]}</span>
               <b style={col(s)}>{s}</b>
               {marks?.[p]?.map((m) => <span key={m} className="fs-tag">{m}</span>)}
             </div>
@@ -63,7 +68,7 @@ export function MountainRing({ facing, size = 230 }: { facing: number; size?: nu
   const [fx, fy] = pt(f, 92)
   const [sx, sy] = pt(f + 180, 92)
   return (
-    <svg className="fs-ring" viewBox="-115 -115 230 230" width={size} height={size} role="img" aria-label={`Compass of the 24 mountains, facing ${Math.round(f)} degrees`}>
+    <svg className="fs-ring" viewBox="-115 -115 230 230" width={size} height={size} role="img" aria-label={tr({ en: `Compass of the 24 mountains, facing ${Math.round(f)} degrees`, th: `เข็มทิศ 24 ทิศย่อย หน้าบ้านหัน ${Math.round(f)} องศา` })}>
       <circle r={r} className="ring-out" />
       <circle r={62} className="ring-in" />
       {MOUNTAINS.map((m) => {

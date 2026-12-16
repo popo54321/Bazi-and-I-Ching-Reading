@@ -18,7 +18,8 @@ import {
   type Palace,
   type Timeliness,
 } from './flyingstars'
-import { ELEMENT_CURE, ROOM_TEXT, pairText } from './texts'
+import { pick, type Lang } from '../../i18n/lang'
+import { FLYINGSTARS_WORDS } from './words'
 
 export interface Home {
   id: string
@@ -49,7 +50,9 @@ export interface Sector {
 const hard = (s: Star, state: Timeliness) => s === 5 || (s === 2 && state !== 'prosperous') || state === 'killing'
 
 /** One sector of the natal chart, read the classical way: the mountain star rules people and health, the facing star money and action. */
-export function readSector(c: NatalChart, palace: Palace): Sector {
+export function readSector(c: NatalChart, palace: Palace, lang: Lang = 'en'): Sector {
+  const w = pick(FLYINGSTARS_WORDS, lang)
+  const room = w.room
   const m = c.mountainStars[palace]
   const f = c.facingStars[palace]
   const ms = timeliness(m, c.period)
@@ -70,22 +73,22 @@ export function readSector(c: NatalChart, palace: Palace): Sector {
 
   const suits: string[] = []
   if (palace !== 'C') {
-    if (timely(fs)) suits.push(ROOM_TEXT.door, ROOM_TEXT.work)
-    if (timely(ms)) suits.push(ROOM_TEXT.bed)
-    if (!timely(fs) && !timely(ms) && (hard(m, ms) || hard(f, fs))) suits.push(ROOM_TEXT.quiet)
+    if (timely(fs)) suits.push(room.door, room.work)
+    if (timely(ms)) suits.push(room.bed)
+    if (!timely(fs) && !timely(ms) && (hard(m, ms) || hard(f, fs))) suits.push(room.quiet)
   }
 
   const cures: string[] = []
   if (m === 5 || f === 5 || (m === 2 && ms !== 'prosperous' && ms !== 'growing') || (f === 2 && fs !== 'prosperous' && fs !== 'growing')) {
-    cures.push(`Calm the earth stars with ${ELEMENT_CURE.metal}. Avoid red, candles and heavy noise or drilling here.`)
+    cures.push(w.sector.metal)
   } else if (!timely(ms) && !timely(fs)) {
     const a = elementOf(m)
     const b = elementOf(f)
     const ctrl = CTRL[a] === b ? a : CTRL[b] === a ? b : null
-    if (ctrl) cures.push(`The stars clash (${ctrl} controls ${CTRL[ctrl]}). The classic bridge (通關) is ${ELEMENT_CURE[GEN[ctrl]]}.`)
-    else if (m === 3 || f === 3) cures.push(`Quarrel energy: soften it with ${ELEMENT_CURE.fire}.`)
+    if (ctrl) cures.push(w.sector.clash(ctrl, CTRL[ctrl], GEN[ctrl]))
+    else if (m === 3 || f === 3) cures.push(w.sector.quarrel)
   }
-  if (palace === 'C') cures.push('Keep the centre of the home open, tidy and uncluttered.')
+  if (palace === 'C') cures.push(w.sector.centre)
 
   return {
     palace,
@@ -97,30 +100,31 @@ export function readSector(c: NatalChart, palace: Palace): Sector {
     score,
     tone: score >= 1.5 ? 'favourable' : score <= -0.5 ? 'challenging' : 'mixed',
     suits,
-    pair: pairText(m, f),
+    pair: w.pairText[`${Math.min(m, f)}-${Math.max(m, f)}`],
     cures,
   }
 }
 
 export const homeChart = (h: Home) => natalChart(h.period, h.facing)
 
-export const readSectors = (c: NatalChart) => FLIGHT.map((p) => readSector(c, p))
+export const readSectors = (c: NatalChart, lang: Lang = 'en') => FLIGHT.map((p) => readSector(c, p, lang))
 
 /** What the annual (or monthly) star adds to a sector. */
-export function visitNote(c: NatalChart, palace: Palace, visitor: Star, a?: Afflictions, kind: 'year' | 'month' = 'year'): string[] {
+export function visitNote(c: NatalChart, palace: Palace, visitor: Star, a?: Afflictions, kind: 'year' | 'month' = 'year', lang: Lang = 'en'): string[] {
+  const v = pick(FLYINGSTARS_WORDS, lang).visit
   const out: string[] = []
   const m = c.mountainStars[palace]
   const f = c.facingStars[palace]
-  if (visitor === 5) out.push(m === 5 || f === 5 || m === 2 || f === 2 ? 'the visiting Five Yellow meets a 5 or 2 already here: the heaviest spot of the period, keep it still and use metal' : 'the visiting Five Yellow arrives: no renovation or drilling here, keep it quiet and use metal')
-  else if (visitor === 2) out.push(m === 5 || f === 5 ? 'the visiting Sickness Star meets the natal 5: look after health, keep the area calm and use metal' : 'the visiting Sickness Star arrives: keep the area bright, airy and calm, and use metal')
-  else if (visitor === c.period) out.push('the period star visits: a good time to use this area more')
-  else if (visitor === 3 && (m === 2 || f === 2)) out.push('the visiting 3 meets a 2: quarrels; calm it with fire colours')
-  else if (visitor === 7 && (m === 3 || f === 3)) out.push('the visiting 7 meets a 3: watch for theft')
-  else if (visitor === 9 && (m === 5 || f === 5 || m === 2 || f === 2)) out.push('the visiting 9 feeds the earth stars here: avoid red and heat')
+  if (visitor === 5) out.push(m === 5 || f === 5 || m === 2 || f === 2 ? v.fiveOnHeavy : v.five)
+  else if (visitor === 2) out.push(m === 5 || f === 5 ? v.twoOnFive : v.two)
+  else if (visitor === c.period) out.push(v.period)
+  else if (visitor === 3 && (m === 2 || f === 2)) out.push(v.threeOnTwo)
+  else if (visitor === 7 && (m === 3 || f === 3)) out.push(v.sevenOnThree)
+  else if (visitor === 9 && (m === 5 || f === 5 || m === 2 || f === 2)) out.push(v.nineOnEarth)
   if (a) {
-    if (kind === 'year' && a.taiSui.palace === palace) out.push(`the Grand Duke (太歲) sits at ${a.taiSui.zh}: do not dig there, and do not face it at work; having it behind you is fine (太歲可坐不可向)`)
-    if (a.breaker.palace === palace) out.push(`the ${kind === 'year' ? 'Year Breaker (歲破)' : 'Month Breaker (月破)'} sits at ${a.breaker.zh}: no renovation there`)
-    if (a.sanSha.palace === palace) out.push('the Three Killings (三煞) sit here: avoid starting building work here, and do not sit with your back to it; facing it is fine (三煞可向不可坐)')
+    if (kind === 'year' && a.taiSui.palace === palace) out.push(v.taiSui(a.taiSui.zh))
+    if (a.breaker.palace === palace) out.push(v.breaker(kind, a.breaker.zh))
+    if (a.sanSha.palace === palace) out.push(v.sanSha)
   }
   return out
 }

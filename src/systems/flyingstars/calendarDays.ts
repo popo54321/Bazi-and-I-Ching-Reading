@@ -2,13 +2,15 @@
 // for moving, renovating and starting work.
 import { almanacFor } from '../../calendar/almanac'
 import { dayStar, type Star, type YMD } from '../ninestar/ninestar'
+import { pick, type Lang } from '../../i18n/lang'
 import { BRANCHES } from './flyingstars'
+import { EN, FLYINGSTARS_WORDS, type Activity, type FlyingStarsWords } from './words'
 
-export type Activity = 'move' | 'renovate' | 'start'
+export type { Activity }
 export type Verdict = 'good' | 'neutral' | 'bad'
 
-export const ACTIVITY_EN: Record<Activity, string> = { move: 'Moving house', renovate: 'Renovating or breaking ground', start: 'Starting work or opening' }
-export const ACTIVITY_SHORT: Record<Activity, string> = { move: 'Move', renovate: 'Build', start: 'Start' }
+export const ACTIVITY_EN: Record<Activity, string> = EN.calendar.activity
+export const ACTIVITY_SHORT: Record<Activity, string> = EN.calendar.activityShort
 
 /** Almanac words (simplified, as lunar-typescript gives them) that count for each activity. */
 const WORDS: Record<Activity, string[]> = {
@@ -32,27 +34,28 @@ export interface FsDay {
   verdicts: Record<Activity, { verdict: Verdict; reasons: string[] }>
 }
 
-function judge(a: Activity, officer: string, yi: string[], ji: string[]): { verdict: Verdict; reasons: string[] } {
-  const inYi = WORDS[a].filter((w) => yi.includes(w))
-  const inJi = WORDS[a].filter((w) => ji.includes(w))
-  if (officer === '破') return { verdict: 'bad', reasons: ['破 Destruction day (月破): avoid important starts'] }
-  if (ji.includes('诸事不宜')) return { verdict: 'bad', reasons: ['the almanac says nothing is suitable today'] }
-  if (inJi.length) return { verdict: 'bad', reasons: [`the almanac says avoid ${inJi.join(', ')}`] }
-  if (inYi.length) return { verdict: 'good', reasons: [`the almanac lists ${inYi.join(', ')} as suitable${officer === '闭' ? ', though it is a 閉 Close day, so keep it simple' : ''}`] }
-  if (officer === '闭') return { verdict: 'neutral', reasons: ['閉 Close day: poor for new starts'] }
-  if (officer === '成' || officer === '开' || (a === 'move' && officer === '定')) return { verdict: 'neutral', reasons: ['a good officer, but the almanac does not list it'] }
+function judge(a: Activity, officer: string, yi: string[], ji: string[], w: FlyingStarsWords['calendar']): { verdict: Verdict; reasons: string[] } {
+  const inYi = WORDS[a].filter((x) => yi.includes(x))
+  const inJi = WORDS[a].filter((x) => ji.includes(x))
+  if (officer === '破') return { verdict: 'bad', reasons: [w.reasonBreaker] }
+  if (ji.includes('诸事不宜')) return { verdict: 'bad', reasons: [w.reasonNothing] }
+  if (inJi.length) return { verdict: 'bad', reasons: [w.reasonAvoid(inJi)] }
+  if (inYi.length) return { verdict: 'good', reasons: [w.reasonSuits(inYi, officer === '闭')] }
+  if (officer === '闭') return { verdict: 'neutral', reasons: [w.reasonClose] }
+  if (officer === '成' || officer === '开' || (a === 'move' && officer === '定')) return { verdict: 'neutral', reasons: [w.reasonOfficer] }
   return { verdict: 'neutral', reasons: [] }
 }
 
 /** A day to leave all three alone: the month breaker or a day the almanac closes to everything. */
 export const avoidDay = (d: Pick<FsDay, 'officer' | 'ji'>) => d.officer === '破' || d.ji.includes('诸事不宜')
 
-export function fsDay(d: YMD): FsDay {
+export function fsDay(d: YMD, lang: Lang = 'en'): FsDay {
   const a = almanacFor(d.year, d.month, d.day)
+  const w = pick(FLYINGSTARS_WORDS, lang).calendar
   const verdicts = {
-    move: judge('move', a.officer, a.yi, a.ji),
-    renovate: judge('renovate', a.officer, a.yi, a.ji),
-    start: judge('start', a.officer, a.yi, a.ji),
+    move: judge('move', a.officer, a.yi, a.ji, w),
+    renovate: judge('renovate', a.officer, a.yi, a.ji, w),
+    start: judge('start', a.officer, a.yi, a.ji, w),
   }
   const ganzhi = dayGanzhi(d)
   return {
@@ -77,9 +80,9 @@ export function dayGanzhi(d: YMD): string {
   return STEMS[i % 10] + BRANCHES[i % 12]
 }
 
-export function fsMonth(year: number, month: number): FsDay[] {
+export function fsMonth(year: number, month: number, lang: Lang = 'en'): FsDay[] {
   const n = new Date(Date.UTC(year, month, 0)).getUTCDate()
-  return Array.from({ length: n }, (_, i) => fsDay({ year, month, day: i + 1 }))
+  return Array.from({ length: n }, (_, i) => fsDay({ year, month, day: i + 1 }, lang))
 }
 
 /** A day clashes a person when its branch is opposite their year branch. */

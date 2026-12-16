@@ -1,76 +1,142 @@
 // Rule-based Bazi reading built from a computed chart. No network, no AI.
-import type { ChartResult, Gender } from '../chart/engine/chart'
-import { LIFE_STAGE_EN } from '../chart/engine/chart'
-import { BRANCH_INFO, CONTROLS, ELEMENT_CN, STEM_INFO, TEN_GOD_EN, type Element, type TenGod } from '../shared/ganzhi'
-import { STRUCTURE_OF, type PillarKey, type SimplePillar } from '../shared/analysis'
+// The rules live here; every word comes from a word set in baziWords.ts.
+import type { ChartResult } from '../chart/engine/chart'
+import { BRANCH_INFO, CONTROLS, ELEMENTS, ELEMENT_CN, GENERATES, STEM_INFO, tenGod, type Element, type TenGod } from '../shared/ganzhi'
+import { STRUCTURE_OF, type ChartAnalysis, type PillarKey, type SimplePillar, type StrengthResult } from '../shared/analysis'
 import { assessPillar, yearGanZhi, type FlowAssessment } from '../shared/flow'
-import { DAY_MASTER, ELEMENT_LIFE, PATTERN_TEXT, TEN_GOD_THEME, VERDICT_TEXT } from './texts'
 import type { Reading, ReadingSection } from './types'
-import {
-  AREA_PLAIN, AREA_SHORT, ELEMENT_PLAIN, MISSING_ROLE_PLAIN, PALACE_PLAIN, PATTERN_PLAIN, POLARITY_PLAIN, ROLE_PLAIN, STAR_PLAIN, STEM_TIP, VERDICT_PLAIN, WORK_PLAIN,
-  alsoList, cap, colours, elx, firstItems, flatList, list as plainList, plural, selfNature,
-} from './baziPlain'
+import { BAZI_WORDS, type BaziWords, type FlowNoteFacts, type PatternFacts, type RelFacts, type StrengthFacts } from './baziWords'
+import { pick, type Lang } from '../i18n/lang'
 
-const PILLAR_EN: Record<PillarKey, string> = { year: 'year', month: 'month', day: 'day', hour: 'hour' }
-const PILLAR_LIFE: Record<PillarKey, string> = {
-  year: 'ancestors, early childhood and how the wider world sees you',
-  month: 'parents, siblings, career setting and your twenties to thirties',
-  day: 'yourself and your spouse',
-  hour: 'children, students, your ideas and later life',
-}
-const god = (g: TenGod) => `${TEN_GOD_EN[g]} (${g})`
-const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
-
-const semi = (xs: string[]) => xs.join('; ')
-
-function forGender(text: string, gender: Gender): string {
-  return gender === 'female' ? text.replace(/ For men,[^.]*\./g, '') : text.replace(/ For women,[^.]*\./g, '')
+// Natal interactions are named in Chinese; map them to the calendar's kinds.
+const NATAL_KIND: Record<string, string> = {
+  天干合: 'stem-combine', 天干沖: 'stem-clash', 六合: 'six-combine', 六沖: 'clash', 六害: 'harm', 六破: 'destruction', 刑: 'punishment',
+  自刑: 'self-punishment', 三合: 'three-harmony', 三會: 'directional', 半合: 'half-three-harmony', 三刑: 'full-punishment',
 }
 
-function flowLine(label: string, a: FlowAssessment, gender: Gender): string {
-  const themes = [...new Set([a.stemTenGod, a.branchTenGod])].map((g) => `${god(g)}: ${forGender(TEN_GOD_THEME[g].period, gender)}`)
-  const rel = a.relations.length ? ` Interactions: ${semi(a.relations.map((r) => `${r.detail} (your ${r.with.join(' and ')} pillar)`))}.` : ''
-  return `${label} ${a.stem}${a.branch} (${STEM_INFO[a.stem].element} over ${BRANCH_INFO[a.branch].element}) ${VERDICT_TEXT[a.verdict]}${rel} Themes: ${themes.join(' ')}`
+/** Takes an interaction's English detail apart into facts, so each language can say it its own way. */
+export function relFacts(r: { type?: string; zh: string; detail: string; with?: PillarKey[] }): RelFacts {
+  const kind = r.type ?? NATAL_KIND[r.zh] ?? r.zh
+  const el = r.detail.match(/\b(Wood|Fire|Earth|Metal|Water)(\/(Wood|Fire|Earth|Metal|Water))?\b/)
+  const sub = r.detail.match(/\b(ungrateful|bullying|rude)\b/)
+  return {
+    kind,
+    chars: r.detail.replace(/[^\p{Script=Han}]/gu, ''),
+    element: el?.[0],
+    sub: sub?.[1],
+    outside: !!r.type,
+    detail: r.detail,
+  }
+}
+
+const generatorOf = (e: Element) => ELEMENTS.find((x) => GENERATES[x] === e)!
+const controllerOf = (e: Element) => ELEMENTS.find((x) => CONTROLS[x] === e)!
+
+/** The facts behind the strength call, read back from the analysis's result. */
+export function strengthFacts(s: StrengthResult, dmEl: Element): StrengthFacts {
+  const strongSide = s.label === 'Strong' || s.label === 'Very strong'
+  const resource = generatorOf(dmEl)
+  const output = GENERATES[dmEl]
+  const wealth = CONTROLS[dmEl]
+  const influence = controllerOf(dmEl)
+  const why: StrengthFacts['why'] = strongSide
+    ? s.favourable.length === 2
+      ? { kind: 'resource', resource, wealth, output, influence }
+      : { kind: 'companion', dmEl, influence, output, wealth }
+    : s.favourable[0] === dmEl
+      ? { kind: 'wealthDrain', wealth, dmEl, resource }
+      : { kind: 'drain', drain: s.unfavourable[0], resource, dmEl }
+  return {
+    supportPercent: s.supportPercent,
+    branch: s.season.branch,
+    seasonEl: s.season.element,
+    state: s.season.state,
+    supports: s.season.supports,
+    close: s.supportPercent > 45 && s.supportPercent < 55,
+    why,
+    extreme: s.label === 'Very strong' || s.label === 'Very weak',
+  }
+}
+
+/** The facts behind the chart pattern. */
+export function patternFacts(a: ChartAnalysis, pillars: SimplePillar[]): PatternFacts | null {
+  const g = a.pattern.tenGod
+  if (!g) return null
+  const month = pillars.find((p) => p.key === 'month')!
+  const dm = pillars.find((p) => p.key === 'day')!.stem
+  if (g === '比肩' || g === '劫财') return { kind: 'own', branch: month.branch, zh: a.pattern.zh, god: g }
+  const hidden = BRANCH_INFO[month.branch].hidden
+  if (!a.pattern.revealed) return { kind: 'main', stem: hidden[0], zh: a.pattern.zh, god: g }
+  const others = pillars.filter((p) => p.key !== 'day').map((p) => p.stem)
+  const stem = hidden.find((h) => others.includes(h) && !['比肩', '劫财'].includes(tenGod(dm, h)))!
+  return { kind: 'revealed', stem, branch: month.branch, zh: a.pattern.zh, god: g }
+}
+
+/** The facts behind an outside pillar's outlook, for the yearly table. */
+export function flowNoteFacts(f: FlowAssessment, s: StrengthResult): FlowNoteFacts {
+  const tone = (el: Element) => (s.favourable.includes(el) ? { el, tone: 'good' as const } : s.unfavourable.includes(el) ? { el, tone: 'bad' as const } : null)
+  return {
+    stem: tone(f.stemElement),
+    branch: tone(f.branchElement),
+    clashes: f.relations.filter((r) => r.type === 'clash').map((r) => ({ with: r.with, rel: relFacts(r) })),
+  }
+}
+
+function flowLine(w: BaziWords, label: string, a: FlowAssessment, female: boolean): string {
+  return w.luck.flow({
+    label,
+    stem: a.stem,
+    branch: a.branch,
+    sEl: STEM_INFO[a.stem].element,
+    bEl: BRANCH_INFO[a.branch].element,
+    verdict: a.verdict,
+    rels: a.relations.map((r) => ({ rel: relFacts(r), with: r.with })),
+    themes: [...new Set([a.stemTenGod, a.branchTenGod])].map((g) => w.luck.theme(g, female)),
+  })
 }
 
 /** The themes of an outside period in everyday words, with a romance note where the detail gives one. */
-function plainThemes(a: FlowAssessment, gender: Gender): { themes: string; tip: string } {
+function plainThemes(w: BaziWords, a: FlowAssessment, female: boolean): { themes: string; tip: string } {
   const gods = [...new Set([a.stemTenGod, a.branchTenGod])]
-  const romance = gods.some((g) => (gender === 'female' ? g === '七杀' || g === '正官' : g === '正财'))
-  const themes = alsoList(gods.map((g) => ROLE_PLAIN[g].theme))
-  return { themes: romance ? `${themes}, and perhaps romance` : themes, tip: ROLE_PLAIN[gods[0]].tip }
+  const romance = gods.some((g) => (female ? g === '七杀' || g === '正官' : g === '正财'))
+  return { themes: w.luck.plainThemes(gods, romance), tip: w.rolePlain[gods[0]].tip }
 }
 
-export function baziReading(chart: ChartResult, today = new Date()): Reading {
+export function baziReading(chart: ChartResult, today = new Date(), lang: Lang = 'en'): Reading {
+  const w = pick(BAZI_WORDS, lang)
   const a = chart.analysis
   const dm = chart.dayMaster
-  const info = DAY_MASTER[dm.stem]
+  const info = w.dayMaster[dm.stem]
   const s = a.strength
   const simple: SimplePillar[] = chart.pillars.map((p) => ({ key: p.key, stem: p.stem, branch: p.branch }))
-  const gender = chart.input.gender
+  const female = chart.input.gender === 'female'
   const sections: ReadingSection[] = []
   const year = today.getFullYear()
-  const nature = selfNature(dm.stem)
+  const nature = w.nature(dm.stem)
   const strongSide = s.label === 'Strong' || s.label === 'Very strong'
   const weakSide = s.label === 'Weak' || s.label === 'Very weak'
+  const side = strongSide ? 'strong' : weakSide ? 'weak' : 'even'
+  const elCn = (e: Element) => `${w.element[e]} ${ELEMENT_CN[e]}`
 
   // 1. Day Master
   const dayP = chart.pillars.find((p) => p.key === 'day')!
   sections.push({
     id: 'self',
-    title: 'Who you are',
+    title: w.self.title,
     native: '日主',
     paragraphs: [
-      `Your Day Master is ${dm.stem} ${STEM_INFO[dm.stem].pinyin}, ${dm.polarity} ${dm.element} (${ELEMENT_CN[dm.element]}), the image of ${info.image}. ${info.nature}`,
-      `Strengths: ${info.strengths} Watch for: ${info.cautions}`,
-      `You sit on ${dayP.branch} (${BRANCH_INFO[dayP.branch].animal}), in the "${LIFE_STAGE_EN[dayP.lifeStage] ?? dayP.lifeStage}" stage (${dayP.lifeStage}). The day branch is your spouse palace and your inner self; its hidden stems, ${list(dayP.hidden.map((h) => `${h.stem} ${god(h.tenGod)}`))}, show what you keep close.`,
+      w.self.p1({ stem: dm.stem, pinyin: STEM_INFO[dm.stem].pinyin, polarity: w.polarity[dm.polarity], element: w.element[dm.element], cn: ELEMENT_CN[dm.element], image: info.image, nature: info.nature }),
+      w.self.p2(info.strengths, info.cautions),
+      w.self.p3({
+        branch: dayP.branch,
+        animal: w.animal[dayP.branch],
+        stageName: w.lifeStage[dayP.lifeStage] ?? dayP.lifeStage,
+        stage: dayP.lifeStage,
+        hidden: dayP.hidden.map((h) => `${h.stem} ${w.god(h.tenGod)}`),
+      }),
     ],
-    plainTitle: 'Your core nature',
-    plain: [
-      `At heart you are like ${nature.image}: ${nature.trait}.${nature.rest ? ` ${nature.rest}` : ''}`,
-      `${POLARITY_PLAIN[dm.polarity]} Your gifts are ${nature.gifts}.`,
-      STEM_TIP[dm.stem],
-    ],
+    plainTitle: w.self.plainTitle,
+    plain: [w.self.plain1(nature), w.self.plain2(w.polarityPlain[dm.polarity], nature.gifts), w.stemTip[dm.stem]],
   })
 
   // 2. Strength and useful elements
@@ -78,39 +144,27 @@ export function baziReading(chart: ChartResult, today = new Date()): Reading {
   const missing = a.elements.filter((e) => e.points === 0).map((e) => e.key)
   sections.push({
     id: 'balance',
-    title: 'Balance and useful elements',
+    title: w.balance.title,
     native: '旺衰 · 用神',
     paragraphs: [
-      `Your Day Master is ${s.label.toLowerCase()}: ${s.supportPercent}% of the chart supports it. Born in ${s.season.branch} month, ${dm.element} is ${({ 旺: 'in command', 相: 'being fed', 休: 'resting', 囚: 'held back', 死: 'at its weakest' } as const)[s.season.state]} (${s.season.state}).`,
-      ...s.reasoning,
-      `Useful elements: ${list(s.favourable.map((e) => `${e} ${ELEMENT_CN[e]}`))}. Elements to go easy on: ${list(s.unfavourable.map((e) => `${e} ${ELEMENT_CN[e]}`))}.`,
-      `Element mix: ${a.elements.map((e) => `${e.key} ${e.percent}%`).join(', ')}.${excess.length ? ` ${list(excess)} dominates.` : ''}${missing.length ? ` ${list(missing)} is absent, so it arrives only through luck pillars and years, and those times bring its themes in strongly.` : ''}`,
+      w.balance.p1({ label: s.label, pct: s.supportPercent, branch: s.season.branch, element: w.element[dm.element], state: s.season.state }),
+      ...w.reasoning(strengthFacts(s, dm.element)),
+      w.balance.useful(s.favourable.map(elCn), s.unfavourable.map(elCn)),
+      w.balance.mix({ mix: a.elements.map((e) => ({ e: e.key, pct: e.percent })), excess, missing }),
     ],
-    plainTitle: 'What gives you energy',
-    plain: [
-      `${strongSide ? 'You have plenty of your own energy and drive.' : weakSide ? 'Your own energy runs on the lighter side.' : 'Your energy is fairly even.'} ${s.season.supports ? 'You were also born at a time of year that backs you up.' : 'You were also born at a time of year that asks more of you.'}`,
-      `What helps you most: ${plainList(s.favourable.slice(0, 2).map(elx))}. Go lighter on ${elx(s.unfavourable[0])}.`,
-      [
-        strongSide
-          ? 'So give that energy somewhere to go: work, challenges and people to help.'
-          : weakSide
-            ? 'So lean on backup: good people, rest, and learning before big pushes.'
-            : 'So keep a steady rhythm and avoid extremes.',
-        missing.length ? `You have no ${plainList(missing.map(elx))} at all, so years that bring it can feel like big new chapters.` : '',
-      ].filter(Boolean).join(' '),
-    ],
+    plainTitle: w.balance.plainTitle,
+    plain: [w.balance.plain1(side, s.season.supports), w.balance.plain2(s.favourable.slice(0, 2), s.unfavourable[0]), w.balance.plain3(side, missing)],
   })
 
   // 3. Pattern
+  const pf = patternFacts(a, simple)
   sections.push({
     id: 'pattern',
-    title: 'Chart structure',
+    title: w.pattern.title,
     native: a.pattern.zh,
-    paragraphs: [`${a.pattern.en}. ${a.pattern.detail}`, a.pattern.tenGod ? PATTERN_TEXT[a.pattern.tenGod] : ''].filter(Boolean),
-    plainTitle: 'How your life tends to work',
-    plain: a.pattern.tenGod
-      ? [PATTERN_PLAIN[a.pattern.tenGod].join(' ')]
-      : ['Your life does not follow one fixed shape, so you can adapt to many kinds of path.'],
+    paragraphs: [w.pattern.p1(w.patternName(a.pattern.tenGod, a.pattern.en), pf ? w.patternDetail(pf) : a.pattern.detail), a.pattern.tenGod ? w.patternText[a.pattern.tenGod] : ''].filter(Boolean),
+    plainTitle: w.pattern.plainTitle,
+    plain: a.pattern.tenGod ? [w.patternPlain[a.pattern.tenGod].join(' ')] : [w.pattern.plainNone],
   })
 
   // 4. Ten Gods profile
@@ -119,87 +173,56 @@ export function baziReading(chart: ChartResult, today = new Date()): Reading {
   const absentStructures = a.structures.filter((x) => x.points === 0).map((x) => x.key)
   sections.push({
     id: 'tengods',
-    title: 'Your Ten Gods profile',
+    title: w.tenGods.title,
     native: '十神',
-    paragraphs: [
-      'The Ten Gods describe the roles in your life: friends, output, money, authority and support. The strongest ones shape your character most.',
-      ...(absentStructures.length
-        ? [`Absent in your chart: ${list(absentStructures)}. ${absentStructures.includes('Wealth') ? 'Wealth that is not in the chart is earned through effort and timing rather than coming easily. ' : ''}${absentStructures.includes('Influence') ? 'Without Influence, you prefer freedom to hierarchy and must build your own discipline. ' : ''}${absentStructures.includes('Output') ? 'Without Output, put ideas into concrete form on purpose. ' : ''}${absentStructures.includes('Resource') ? 'Without Resource, you learn by doing and rely on yourself more than on mentors. ' : ''}${absentStructures.includes('Companion') ? 'Without Companions, you work best with a few trusted partners. ' : ''}`.trim()]
-        : []),
-    ],
-    bullets: top.map((g) => `${god(g.key)}, ${g.percent}%: ${TEN_GOD_THEME[g.key].natal}`),
-    plainTitle: 'What drives you',
+    paragraphs: [w.tenGods.intro, ...(absentStructures.length ? [w.tenGods.absent(absentStructures)] : [])],
+    bullets: top.map((g) => w.tenGods.bullet(g.key, g.percent)),
+    plainTitle: w.tenGods.plainTitle,
     plain: [
-      ...(top.length ? top : ranked).slice(0, 2).map((g) => ROLE_PLAIN[g.key].trait),
-      ...(absentStructures.length ? [absentStructures.slice(0, 2).map((k) => MISSING_ROLE_PLAIN[k]).join(' ')] : []),
+      ...(top.length ? top : ranked).slice(0, 2).map((g) => w.rolePlain[g.key].trait),
+      ...(absentStructures.length ? [absentStructures.slice(0, 2).map((k) => w.missingRole[k]).join(' ')] : []),
     ],
   })
 
   // 5. Career and wealth
   const struct = (k: string) => a.structures.find((x) => x.key === k)?.percent ?? 0
   const workEls = s.favourable.slice(0, 2)
-  const careerLines: string[] = []
-  if (struct('Influence') >= 20) careerLines.push('Strong Influence: structured organisations, management, public service and roles with clear rank suit you.')
-  if (struct('Output') >= 20) careerLines.push('Strong Output: creative, technical, teaching or performing work where your skills are visible.')
-  if (struct('Wealth') >= 20) careerLines.push('Strong Wealth: business, sales, finance and anything with clear targets and rewards.')
-  if (struct('Resource') >= 25) careerLines.push('Strong Resource: education, advisory, research, health care and work backed by credentials.')
-  if (struct('Companion') >= 30) careerLines.push('Strong Companion: partnerships, self-employment and peer networks, though shared money needs clear rules.')
   const strongWork = (['Influence', 'Output', 'Wealth', 'Resource', 'Companion'] as const).filter((k) => struct(k) >= ({ Influence: 20, Output: 20, Wealth: 20, Resource: 25, Companion: 30 } as const)[k])
   const wealthUseful = s.favourable.includes(CONTROLS[dm.element])
   sections.push({
     id: 'career',
-    title: 'Career and wealth',
+    title: w.career.title,
     native: '事業 · 財運',
-    paragraphs: [
-      ...careerLines,
-      `Industries that carry your useful elements: ${workEls.map((e) => `${e}: ${ELEMENT_LIFE[e].work}`).join('. ')}.`,
-      `Money is ${dm.element} controlling ${CONTROLS[dm.element]}. ${wealthUseful ? 'Wealth is a useful element for you, so chasing money and responsibility tends to go well.' : 'Wealth is not your useful element, so build skills and support first and let money follow; do not over-reach.'}`,
-    ].filter(Boolean),
-    plainTitle: 'Work and money',
-    plain: [
-      strongWork.length
-        ? `Work that suits you: ${alsoList(strongWork.slice(0, 2).map((k) => WORK_PLAIN[k]), ', or ')}.`
-        : 'No single kind of work dominates your chart, so you can choose by interest.',
-      `Fields that carry the energy you need include ${firstItems(ELEMENT_LIFE[workEls[0]].work, 3)}${workEls[1] ? `, or ${firstItems(ELEMENT_LIFE[workEls[1]].work, 2)}` : ''}.`,
-      wealthUseful
-        ? 'Chasing money and responsibility tends to go well for you, so aim for the bigger role when it comes.'
-        : 'Money comes best as a result of skill, so build your skills and support first and let the pay follow.',
-    ],
+    paragraphs: [...strongWork.map((k) => w.career.line[k]), w.career.industries(workEls), w.career.money(dm.element, CONTROLS[dm.element], wealthUseful)].filter(Boolean),
+    plainTitle: w.career.plainTitle,
+    plain: [strongWork.length ? w.career.plainWork(strongWork.slice(0, 2)) : w.career.plainNone, w.career.plainFields(workEls[0], workEls[1]), w.career.plainMoney(wealthUseful)],
   })
 
   // 6. Relationships
-  const spouseGods: TenGod[] = gender === 'female' ? ['正官', '七杀'] : ['正财', '偏财']
+  const spouseGods: TenGod[] = female ? ['正官', '七杀'] : ['正财', '偏财']
   const spousePct = a.tenGods.filter((g) => spouseGods.includes(g.key)).reduce((t, g) => t + g.percent, 0)
   const loveStars = a.stars.filter((x) => ['桃花', '紅艷', '紅鸞', '天喜', '孤鸞', '孤辰', '寡宿', '陰差陽錯', '金輿'].includes(x.zh))
   const dayRels = a.interactions.filter((r) => r.pillars.includes('day'))
+  const palaceEl = BRANCH_INFO[dayP.branch].element
+  const palaceTone = s.favourable.includes(palaceEl) ? 'good' : s.unfavourable.includes(palaceEl) ? 'bad' : 'none'
+  const dayTension = dayRels.some((r) => r.tone === 'tension')
   sections.push({
     id: 'love',
-    title: 'Love and relationships',
+    title: w.love.title,
     native: '婚姻 · 感情',
     paragraphs: [
-      `Your spouse star is ${list(spouseGods.map(god))}, which makes up ${Math.round(spousePct)}% of the chart. ${spousePct === 0 ? 'It is hidden from view, so relationships often come through timing: watch the years and luck pillars that bring it.' : spousePct >= 20 ? 'It is prominent, so partners play a big part in your life and you may meet several strong candidates.' : 'It is present in moderate amounts, which suits a steady partnership.'}`,
-      `Your spouse palace is ${dayP.branch} ${BRANCH_INFO[dayP.branch].animal}, ${BRANCH_INFO[dayP.branch].element}. ${s.favourable.includes(BRANCH_INFO[dayP.branch].element) ? 'Its element is useful to you, a sign of a supportive partner.' : s.unfavourable.includes(BRANCH_INFO[dayP.branch].element) ? 'Its element is not one of your useful elements, so give and take in the relationship matters.' : ''}`,
-      dayRels.length ? `Your day branch is involved in: ${list(dayRels.map((r) => `${r.en} ${r.zh} (${r.detail})`))}. ${dayRels.some((r) => r.tone === 'tension') ? 'Tension on the spouse palace asks for patience and clear communication at home.' : 'Harmony on the spouse palace is a good sign for partnership.'}` : '',
+      w.love.spouse(spouseGods, spousePct),
+      w.love.palace({ branch: dayP.branch, animal: w.animal[dayP.branch], element: w.element[palaceEl], tone: palaceTone }),
+      dayRels.length ? w.love.dayRels(dayRels.map((r) => `${w.relName(r.zh, r.en)} ${r.zh} (${w.relDetail(relFacts(r))})`), dayTension) : '',
     ].filter(Boolean),
-    bullets: loveStars.map((x) => `${x.en} ${x.zh} in the ${PILLAR_EN[x.pillar]} pillar: ${x.meaning}`),
-    plainTitle: 'Love and partners',
+    bullets: loveStars.map((x) => w.love.star({ zh: x.zh, pillar: x.pillar })),
+    plainTitle: w.love.plainTitle,
     plain: [
-      spousePct === 0
-        ? 'Love often comes with the right timing, so stay open in the years that bring it.'
-        : spousePct >= 20
-          ? 'Partners play a big part in your life, and you may meet several strong matches.'
-          : 'Your chart suits a steady, settled partnership.',
+      w.love.plainSpouse(spousePct),
+      [w.love.plainPalace(palaceTone), dayRels.length ? w.love.plainHome(dayTension) : ''].filter(Boolean).join(' '),
       [
-        s.favourable.includes(BRANCH_INFO[dayP.branch].element)
-          ? 'Your closest relationship tends to back you up.'
-          : s.unfavourable.includes(BRANCH_INFO[dayP.branch].element)
-            ? 'Your closest relationship works best with real give and take.'
-            : '',
-        dayRels.length ? (dayRels.some((r) => r.tone === 'tension') ? 'Home life asks for patience and clear, calm talk.' : 'There is natural harmony at home.') : '',
-      ].filter(Boolean).join(' '),
-      [
-        loveStars.some((x) => ['桃花', '紅艷', '紅鸞', '天喜', '金輿'].includes(x.zh)) ? 'You also have natural charm, which draws people to you.' : '',
-        loveStars.some((x) => ['孤辰', '寡宿', '孤鸞', '陰差陽錯'].includes(x.zh)) ? 'You value your own space, so closeness takes some conscious effort.' : '',
+        loveStars.some((x) => ['桃花', '紅艷', '紅鸞', '天喜', '金輿'].includes(x.zh)) ? w.love.plainCharm : '',
+        loveStars.some((x) => ['孤辰', '寡宿', '孤鸞', '陰差陽錯'].includes(x.zh)) ? w.love.plainSpace : '',
       ].filter(Boolean).join(' '),
     ].filter(Boolean),
   })
@@ -207,26 +230,17 @@ export function baziReading(chart: ChartResult, today = new Date()): Reading {
   // 7. Health
   const weakEl = a.elements.filter((e) => e.percent < 8).map((e) => e.key)
   const strongEl = a.elements.filter((e) => e.percent >= 30).map((e) => e.key)
-  const elShort = (es: Element[]) => (e: Element) => (es.length > 1 ? `${e} (${ELEMENT_PLAIN[e].short})` : elx(e))
   sections.push({
     id: 'health',
-    title: 'Health tendencies',
+    title: w.health.title,
     native: '健康',
-    paragraphs: [
-      'Traditional Chinese medicine links each element to organs. Elements that are very strong or very weak in the chart point to systems to look after. This is tradition, not medical advice.',
-      ...strongEl.map((e) => `${e} is very strong: look after the ${ELEMENT_LIFE[e].organs}, and also the organs of ${CONTROLS[e]}, which ${e} presses on (${ELEMENT_LIFE[CONTROLS[e]].organs}).`),
-      ...weakEl.map((e) => `${e} is weak: support the ${ELEMENT_LIFE[e].organs}.`),
-    ],
-    plainTitle: 'Looking after yourself',
+    paragraphs: [w.health.intro, ...strongEl.map((e) => w.health.strong(e, CONTROLS[e])), ...weakEl.map((e) => w.health.weak(e))],
+    plainTitle: w.health.plainTitle,
     plain: [
-      ...(strongEl.length
-        ? [`Your chart leans heavily on ${plainList(strongEl.map(elShort(strongEl)))}. Tradition links this to your ${plainList(strongEl.map((e) => firstItems(ELEMENT_LIFE[e].organs, strongEl.length > 1 ? 1 : 2)))}, so give them some care.`]
-        : []),
-      ...(weakEl.length
-        ? [`${cap(plainList(weakEl.map(elShort(weakEl))))} ${weakEl.length > 1 ? 'are' : 'is'} thin in your chart, so tradition suggests extra care for your ${plainList(weakEl.map((e) => firstItems(ELEMENT_LIFE[e].organs, weakEl.length > 1 ? 1 : 2)))}.`]
-        : []),
-      ...(strongEl.length || weakEl.length ? [] : ['Your chart is fairly even, so no part of the body stands out.']),
-      'This is tradition, not medical advice. Steady habits and regular check-ups matter most.',
+      ...(strongEl.length ? [w.health.plainStrong(strongEl)] : []),
+      ...(weakEl.length ? [w.health.plainWeak(weakEl)] : []),
+      ...(strongEl.length || weakEl.length ? [] : [w.health.plainEven]),
+      w.health.plainNote,
     ],
   })
 
@@ -235,114 +249,98 @@ export function baziReading(chart: ChartResult, today = new Date()): Reading {
   const demanding = chart.pillars.filter((p) => s.unfavourable.includes(p.stemElement)).map((p) => p.key)
   sections.push({
     id: 'family',
-    title: 'Family and the stages of life',
+    title: w.family.title,
     native: '六親 · 宮位',
-    paragraphs: ['Each pillar stands for a part of life. The Ten God on each pillar colours that area.'],
-    bullets: chart.pillars.map((p) => {
-      const g = p.stemTenGod ?? p.hidden[0].tenGod
-      const tone = s.favourable.includes(p.stemElement) ? 'supportive' : s.unfavourable.includes(p.stemElement) ? 'demanding' : 'neutral'
-      return `${p.key[0].toUpperCase() + p.key.slice(1)} pillar ${p.stem}${p.branch}, ${PILLAR_LIFE[p.key]}: ${god(g)}${p.stemTenGod ? '' : ' (from the branch)'}, ${tone}. ${TEN_GOD_THEME[g].short[0].toUpperCase() + TEN_GOD_THEME[g].short.slice(1)} mark this area.`
-    }),
-    plainTitle: 'Family and the stages of life',
-    plain: [
-      `Your reading splits life into ${chart.pillars.length} parts: ${plainList(chart.pillars.map((p) => AREA_PLAIN[p.key]))}.`,
-      supportive.length ? `The most supportive: ${plainList(supportive.map((k) => AREA_PLAIN[k]))}.` : 'None of these parts is a free ride, but steady effort pays off in each.',
-      demanding.length
-        ? `${cap(plainList(demanding.map((k) => AREA_PLAIN[k])))} ${demanding.length > 1 ? 'ask' : 'asks'} more of you, and that is where you grow most.`
-        : 'None of them is especially hard going.',
-    ],
+    paragraphs: [w.family.intro],
+    bullets: chart.pillars.map((p) =>
+      w.family.bullet({
+        key: p.key,
+        stem: p.stem,
+        branch: p.branch,
+        god: p.stemTenGod ?? p.hidden[0].tenGod,
+        fromBranch: !p.stemTenGod,
+        tone: s.favourable.includes(p.stemElement) ? 'supportive' : s.unfavourable.includes(p.stemElement) ? 'demanding' : 'neutral',
+      }),
+    ),
+    plainTitle: w.family.plainTitle,
+    plain: [w.family.plainSplit(chart.pillars.map((p) => p.key)), w.family.plainSupportive(supportive), w.family.plainDemanding(demanding)],
   })
 
   // 9. Stars
   const caution = new Set(['羊刃', '劫煞', '亡神', '災煞', '天羅地網', '十惡大敗', '孤辰', '寡宿', '孤鸞', '陰差陽錯'])
   const good = a.stars.filter((x) => !caution.has(x.zh))
   const bad = a.stars.filter((x) => caution.has(x.zh))
-  const starPhrase = (x: { zh: string; meaning: string }) => STAR_PLAIN[x.zh] ?? x.meaning.replace(/[.\s]+$/, '').toLowerCase()
+  const starPhrase = (x: { zh: string; meaning: string }) => w.starPhrase(x.zh, x.meaning)
   const goodPhrases = [...new Set(good.map(starPhrase))].slice(0, 2)
   const badPhrases = [...new Set(bad.map(starPhrase))].slice(0, 2)
-  const voidAreas = [...new Set(a.kongWang.hits.map((h) => AREA_SHORT[h.pillar]))]
+  const voidAreas = [...new Set(a.kongWang.hits.map((h) => w.areaShort[h.pillar]))]
   sections.push({
     id: 'stars',
-    title: 'Symbolic stars',
+    title: w.stars.title,
     native: '神煞',
-    paragraphs: [
-      `You have ${good.length} helpful stars and ${bad.length} to handle with care. Stars add detail; they never outweigh the balance of elements.`,
-      a.kongWang.hits.length
-        ? `Void (空亡) falls on your ${list(a.kongWang.hits.map((h) => `${h.pillar} pillar (${h.branch})`))}. What that pillar stands for can feel empty or delayed until a year or luck pillar fills it.`
-        : `No natal pillar falls in the Void (空亡 ${a.kongWang.byDay.join('')}).`,
-    ],
-    bullets: [...good, ...bad].map((x) => `${x.en} ${x.zh}, ${x.pillar} pillar (${x.branch}): ${x.meaning}`),
-    plainTitle: 'Lucky signs and things to watch',
+    paragraphs: [w.stars.count(good.length, bad.length), a.kongWang.hits.length ? w.stars.void(a.kongWang.hits) : w.stars.noVoid(a.kongWang.byDay.join(''))],
+    bullets: [...good, ...bad].map((x) => w.stars.bullet({ zh: x.zh, pillar: x.pillar, branch: x.branch })),
+    plainTitle: w.stars.plainTitle,
     plain: [
-      `You have ${plural(good.length, 'helpful sign', 'helpful signs')} and ${bad.length} to handle with care.${goodPhrases.length ? ` The helpful ones point to ${alsoList(goodPhrases, ', plus ')}.` : ''} These add detail, but they never outweigh the big picture.`,
-      ...(badPhrases.length ? [`To watch: ${alsoList(badPhrases, ', plus ')}.`] : []),
-      ...(voidAreas.length ? [`${cap(plainList(voidAreas))} may feel slow or empty for a while, until the right year fills the gap.`] : []),
+      w.stars.plainCount(good.length, bad.length, goodPhrases),
+      ...(badPhrases.length ? [w.stars.plainWatch(badPhrases)] : []),
+      ...(voidAreas.length ? [w.stars.plainVoid(voidAreas)] : []),
     ],
   })
 
   // 10. Interactions
   const areasOf = (r: (typeof a.interactions)[number]) => {
     const order: PillarKey[] = ['year', 'month', 'day', 'hour']
-    const ks = order.filter((k) => r.pillars.includes(k))
-    return plainList(ks.map((k) => AREA_SHORT[k]))
+    return w.interactions.areas(order.filter((k) => r.pillars.includes(k)))
   }
   const harmonyAreas = [...new Set(a.interactions.filter((r) => r.tone === 'harmony').map(areasOf))].slice(0, 2)
   const tensionAreas = [...new Set(a.interactions.filter((r) => r.tone === 'tension').map(areasOf))].slice(0, 2)
   if (a.interactions.length)
     sections.push({
       id: 'interactions',
-      title: 'Combinations and clashes in your chart',
+      title: w.interactions.title,
       native: '刑沖合害',
-      paragraphs: ['These show built-in harmony and friction between areas of life.'],
-      bullets: a.interactions.map((r) => `${r.en} ${r.zh}, ${list(r.pillars.map((k) => `${k}`))} pillars: ${r.detail}. ${r.tone === 'harmony' ? 'Cooperation between these areas.' : r.tone === 'tension' ? 'Friction or change between these areas.' : 'Mixed effects.'}`),
-      plainTitle: 'Where life flows and where it rubs',
+      paragraphs: [w.interactions.intro],
+      bullets: a.interactions.map((r) => w.interactions.bullet({ zh: r.zh, en: w.relName(r.zh, r.en), pillars: r.pillars, rel: relFacts(r), tone: r.tone })),
+      plainTitle: w.interactions.plainTitle,
       plain: [
-        ...(harmonyAreas.length ? [`${cap(harmonyAreas[0])} pull together nicely.${harmonyAreas[1] ? ` So do ${harmonyAreas[1]}.` : ''}`] : []),
-        ...(tensionAreas.length ? [`There is some friction between ${tensionAreas[0]}, so expect change there and stay flexible.${tensionAreas[1] ? ` The same goes for ${tensionAreas[1]}.` : ''}`] : []),
-        harmonyAreas.length && tensionAreas.length
-          ? 'Lean on the easy parts when the rough ones flare up.'
-          : tensionAreas.length
-            ? 'Friction is not bad luck. It is where things move and grow.'
-            : 'Make the most of the parts of your life that work well together.',
+        ...(harmonyAreas.length ? [w.interactions.plainHarmony(harmonyAreas[0], harmonyAreas[1])] : []),
+        ...(tensionAreas.length ? [w.interactions.plainTension(tensionAreas[0], tensionAreas[1])] : []),
+        harmonyAreas.length && tensionAreas.length ? w.interactions.plainBoth : tensionAreas.length ? w.interactions.plainTensionOnly : w.interactions.plainHarmonyOnly,
       ],
     })
 
   // 11. Luck pillars
   const cur = chart.luck.pillars.find((l) => year >= l.startYear && year <= l.endYear)
   const next = cur ? chart.luck.pillars.find((l) => l.index === cur.index + 1) : chart.luck.pillars[0]
-  const lines: string[] = [
-    `Your luck pillars run ${chart.luck.forward ? 'forwards' : 'backwards'} in ten-year steps from ${chart.luck.startDate.year}.`,
-  ]
-  if (cur) lines.push(flowLine(`Now, ${cur.startYear} to ${cur.endYear}, the luck pillar`, assessPillar(cur.stem, cur.branch, simple, s), gender))
-  if (next) lines.push(flowLine(`Next, ${next.startYear} to ${next.endYear},`, assessPillar(next.stem, next.branch, simple, s), gender))
+  const lines: string[] = [w.luck.run(chart.luck.forward, chart.luck.startDate.year)]
+  if (cur) lines.push(flowLine(w, w.luck.now(cur.startYear, cur.endYear), assessPillar(cur.stem, cur.branch, simple, s), female))
+  if (next) lines.push(flowLine(w, w.luck.next(next.startYear, next.endYear), assessPillar(next.stem, next.branch, simple, s), female))
   const all = chart.luck.pillars.map((l) => ({ l, f: assessPillar(l.stem, l.branch, simple, s) }))
-  const best = all.filter((x) => x.f.verdict === 'favourable').map((x) => `${x.l.startYear} to ${x.l.endYear} (${x.l.stem}${x.l.branch})`)
-  const bestPlain = all.filter((x) => x.f.verdict === 'favourable').slice(0, 4).map((x) => `${x.l.startYear} to ${x.l.endYear}`)
+  const best = all.filter((x) => x.f.verdict === 'favourable').map((x) => w.luck.range(x.l.startYear, x.l.endYear, `${x.l.stem}${x.l.branch}`))
+  const bestPlain = all.filter((x) => x.f.verdict === 'favourable').slice(0, 4).map((x) => w.luck.range(x.l.startYear, x.l.endYear))
   sections.push({
     id: 'luck',
-    title: 'Ten-year luck',
+    title: w.luck.title,
     native: '大運',
     tone: cur ? assessPillar(cur.stem, cur.branch, simple, s).verdict : undefined,
     paragraphs: lines,
-    bullets: best.length ? [`Your strongest decades: ${list(best)}.`] : undefined,
-    plainTitle: 'Your current ten-year chapter',
+    bullets: best.length ? [w.luck.best(best)] : undefined,
+    plainTitle: w.luck.plainTitle,
     plain: [
       ...(cur
         ? (() => {
             const f = assessPillar(cur.stem, cur.branch, simple, s)
-            const t = plainThemes(f, gender)
-            return [`From ${cur.startYear} to ${cur.endYear} you are in a ${VERDICT_PLAIN[f.verdict].stretch} ten-year stretch. It brings ${t.themes}. ${VERDICT_PLAIN[f.verdict].tip}`]
+            return [w.luck.plainNow({ start: cur.startYear, end: cur.endYear, verdict: f.verdict, themes: plainThemes(w, f, female).themes })]
           })()
         : []),
       ...(next
         ? (() => {
             const f = assessPillar(next.stem, next.branch, simple, s)
-            return [`${cur ? 'The next stretch' : 'Your first ten-year stretch'}, from ${next.startYear}, looks ${VERDICT_PLAIN[f.verdict].stretch}, with ${plainThemes(f, gender).themes}.`]
+            return [w.luck.plainNext({ first: !cur, start: next.startYear, verdict: f.verdict, themes: plainThemes(w, f, female).themes })]
           })()
         : []),
-      bestPlain.length
-        ? `Your strongest stretches: ${plainList(bestPlain)}.`
-        : 'No single decade stands out as easy, so steady effort counts most.',
+      bestPlain.length ? w.luck.plainBest(bestPlain) : w.luck.plainNone,
     ],
   })
 
@@ -350,62 +348,59 @@ export function baziReading(chart: ChartResult, today = new Date()): Reading {
   const yrs = [year, year + 1, year + 2].map((y) => ({ y, ...yearGanZhi(y) }))
   sections.push({
     id: 'years',
-    title: 'The years ahead',
+    title: w.years.title,
     native: '流年',
-    paragraphs: yrs.map((x) => flowLine(`${x.y}, the year`, assessPillar(x.stem, x.branch, simple, s), gender)),
-    plainTitle: 'The next three years',
+    paragraphs: yrs.map((x) => flowLine(w, w.years.label(x.y), assessPillar(x.stem, x.branch, simple, s), female)),
+    plainTitle: w.years.plainTitle,
     plain: yrs.map((x) => {
       const f = assessPillar(x.stem, x.branch, simple, s)
-      const t = plainThemes(f, gender)
-      return `${x.y} looks like ${VERDICT_PLAIN[f.verdict].year}. Expect ${t.themes}. ${t.tip}`
+      const t = plainThemes(w, f, female)
+      return w.years.plain({ y: x.y, verdict: f.verdict, themes: t.themes, tip: t.tip })
     }),
   })
 
   // 13. Practical advice
   const fav = s.favourable
+  const g = a.mingGua
   sections.push({
     id: 'advice',
-    title: 'Practical advice',
+    title: w.advice.title,
     native: '開運',
-    paragraphs: ['Bring more of your useful elements into daily life, and less of the others.'],
+    paragraphs: [w.advice.intro],
     bullets: [
-      `Colours: ${semi(fav.map((e) => ELEMENT_LIFE[e].colours))}.`,
-      `Directions to face or travel: ${list(fav.map((e) => ELEMENT_LIFE[e].direction))}${a.mingGua ? `. Your Ming Gua is ${a.mingGua.number} ${a.mingGua.trigram} (${a.mingGua.group} group): your best direction is ${a.mingGua.bestDirection}` : ''}.`,
-      `Numbers: ${semi(fav.map((e) => ELEMENT_LIFE[e].numbers))}.`,
-      `Habits: ${semi(fav.map((e) => ELEMENT_LIFE[e].habits))}.`,
-      `Go easy on these as main colours: ${semi(s.unfavourable.map((e) => ELEMENT_LIFE[e].colours))}.`,
-      `Helpful people: those whose Day Master or birth year element is ${list(fav)}.`,
+      w.advice.colours(fav),
+      w.advice.directions(fav, g ? { number: g.number, trigram: g.trigram, group: g.group, best: g.bestDirection } : undefined),
+      w.advice.numbers(fav),
+      w.advice.habits(fav),
+      w.advice.avoid(s.unfavourable),
+      w.advice.people(fav),
     ],
-    plainTitle: 'Small things that help',
-    plain: [
-      `Colours that suit you: ${colours(fav.slice(0, 2))}. Go easy on ${ELEMENT_LIFE[s.unfavourable[0]].colours} as your main colours.`,
-      `Habits that help: ${ELEMENT_LIFE[fav[0]].habits}${fav[1] ? `, plus ${ELEMENT_LIFE[fav[1]].habits}` : ''}.`,
-      `Lucky directions: ${flatList(fav.slice(0, 2).map((e) => ELEMENT_LIFE[e].direction))}. Lucky numbers: ${flatList(fav.slice(0, 2).map((e) => ELEMENT_LIFE[e].numbers))}.`,
-    ],
+    plainTitle: w.advice.plainTitle,
+    plain: [w.advice.plainColours(fav.slice(0, 2), s.unfavourable[0]), w.advice.plainHabits(fav), w.advice.plainLucky(fav.slice(0, 2))],
   })
 
   if (chart.palaces.length)
     sections.push({
       id: 'palaces',
-      title: 'Hidden palaces',
+      title: w.palaces.title,
       native: '胎元 · 命宮',
-      paragraphs: ['These secondary pillars add detail to the main chart.'],
-      bullets: chart.palaces.map((p) => `${p.en} ${p.zh} ${p.pillar} (${p.naYin}): ${p.meaning}`),
-      plainTitle: 'Deeper layers',
+      paragraphs: [w.palaces.intro],
+      bullets: chart.palaces.map((p) => w.palaces.bullet({ zh: p.zh, en: w.palaceName(p.zh, p.en), pillar: p.pillar, naYin: p.naYin, meaning: w.palaceMeaning(p.zh, p.meaning) })),
+      plainTitle: w.palaces.plainTitle,
       plain: (() => {
         const elOf = (p: (typeof chart.palaces)[number]) => STEM_INFO[p.pillar[0] as keyof typeof STEM_INFO]?.element
-        const good = chart.palaces.filter((p) => s.favourable.includes(elOf(p))).map((p) => PALACE_PLAIN[p.zh] ?? p.meaning.toLowerCase())
-        const care = chart.palaces.filter((p) => s.unfavourable.includes(elOf(p))).map((p) => PALACE_PLAIN[p.zh] ?? p.meaning.toLowerCase())
+        const good = chart.palaces.filter((p) => s.favourable.includes(elOf(p))).map((p) => w.palacePhrase(p.zh, p.meaning))
+        const care = chart.palaces.filter((p) => s.unfavourable.includes(elOf(p))).map((p) => w.palacePhrase(p.zh, p.meaning))
         return [
-          `A few extra layers add detail to the main reading, such as ${plainList(chart.palaces.slice(0, 2).map((p) => PALACE_PLAIN[p.zh] ?? p.en.toLowerCase()))}.`,
-          ...(good.length ? [`Sources of strength: ${plainList(good)}.`] : []),
-          ...(care.length ? [`Treat gently: ${plainList(care)}.`] : []),
+          w.palaces.plainIntro(chart.palaces.slice(0, 2).map((p) => w.palacePhrase(p.zh, p.en))),
+          ...(good.length ? [w.palaces.plainGood(good)] : []),
+          ...(care.length ? [w.palaces.plainCare(care)] : []),
         ]
       })(),
     })
 
-  const headline = `${dm.stem} ${dm.element} Day Master, ${s.label.toLowerCase()}, ${a.pattern.en}. Useful elements: ${list(fav)}.`
-  const plainHeadline = `Like ${nature.image}, you are ${nature.trait}, and life goes best with more ${plainList(fav.slice(0, 2).map((e) => ELEMENT_PLAIN[e].short))} in it.`
+  const headline = w.headline({ stem: dm.stem, element: dm.element, label: s.label, pattern: w.patternName(a.pattern.tenGod, a.pattern.en), fav })
+  const plainHeadline = w.plainHeadline(nature, fav.slice(0, 2))
   return { system: 'bazi', headline, plainHeadline, sections }
 }
 

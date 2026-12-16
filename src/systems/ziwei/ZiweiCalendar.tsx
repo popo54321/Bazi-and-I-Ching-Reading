@@ -1,16 +1,21 @@
 import { useMemo, useState } from 'react'
 import NumberInput from '../../shared/NumberInput'
-import { usePeople } from '../../people/people'
+import { activePerson, usePeople } from '../../people/people'
 import { chartFor } from '../../people/personChart'
 import { useZiHourRule } from '../../shared/settings'
 import Board from './Board'
-import { HUA_TEXT, PALACE_TEXT } from './texts'
 import { flowMonth, periodFor, ziweiChart, type FlowDay, type ZiweiChart } from './ziwei'
+import { pick, tr, useLang, type Lang } from '../../i18n/lang'
+import { thaiList } from '../../i18n/thai'
+import { ZIWEI_WORDS } from './words'
 import '../../calendar/calendar.css'
 import './ziwei.css'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+const MONTHS_TH = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม']
+const WEEK_TH = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.']
+const monthsOf = (lang: Lang) => (lang === 'th' ? MONTHS_TH : MONTHS)
 const KEY = 'bazi.ziweiCalendar'
 
 /** The person this calendar is for: the one marked as "me", or else the active person. */
@@ -18,12 +23,12 @@ function usePerson() {
   const s = usePeople()
   const [zi] = useZiHourRule()
   return useMemo(() => {
-    const p = s.people.find((x) => x.id === s.meId) ?? s.people.find((x) => x.id === s.activeId) ?? s.people[0]
+    const p = activePerson(s)
     if (!p) return null
     const { chart } = chartFor(p.form, zi)
     if (!chart) return null
     const z = ziweiChart(chart)
-    return { name: p.form.name.trim() || 'this person', isMe: p.id === s.meId, chart: z }
+    return { name: p.form.name.trim() || tr({ en: 'this person', th: 'คนนี้' }), isMe: p.id === s.meId, chart: z }
   }, [s, zi])
 }
 
@@ -42,6 +47,7 @@ export default function ZiweiCalendar() {
     return `${t.getFullYear()}-${t.getMonth() + 1}-${t.getDate()}`
   })
   const who = usePerson()
+  const [lang] = useLang()
   const set = (p: Partial<typeof ym>) => {
     const n = { ...ym, ...p }
     setYm(n)
@@ -56,29 +62,38 @@ export default function ZiweiCalendar() {
 
   return (
     <div className="calendar zw-cal">
-      <h2>Zi Wei calendar 紫微 · 流月 and 流日</h2>
+      <h2>{tr({ en: 'Zi Wei calendar 紫微 · 流月 and 流日', th: 'ปฏิทินจื่อเวย 紫微 · 流月 และ 流日' })}</h2>
       <div className="controls">
         <label>
-          Year <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
+          {tr({ en: 'Year', th: 'ปี' })} <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
         </label>
         <label>
-          Month
+          {tr({ en: 'Month', th: 'เดือน' })}
           <select value={ym.month} onChange={(e) => set({ month: Number(e.target.value) })}>
-            {MONTHS.map((m, k) => (
+            {monthsOf(lang).map((m, k) => (
               <option key={m} value={k + 1}>{m}</option>
             ))}
           </select>
         </label>
       </div>
-      {!ok && <p className="error">This calendar covers 1901 to 2099.</p>}
-      {!c && <p className="error">This calendar reads a personal Zi Wei chart, which needs a birth date and time. Add a birth time for the person on the first tab.</p>}
+      {!ok && <p className="error">{tr({ en: 'This calendar covers 1901 to 2099.', th: 'ปฏิทินนี้ครอบคลุมปี 1901 ถึง 2099' })}</p>}
+      {!c && (
+        <p className="error">
+          {tr({
+            en: 'This calendar reads a personal Zi Wei chart, which needs a birth date and time. Add a birth time for the person on the first tab.',
+            th: 'ปฏิทินนี้อ่านจากดวงจื่อเวยของแต่ละคน ซึ่งต้องมีทั้งวันและเวลาเกิด ใส่เวลาเกิดของคนนั้นในแท็บแรกก่อน',
+          })}
+        </p>
+      )}
       {c && who && (
         <p className="small muted">
-          For {who.name}{who.isMe ? '' : ' (the person on the reading page; mark someone as "me" to fix the calendar to them)'}. Each day falls in one palace of the chart (流日), counted from the month's palace (流月). The day's heavenly stem turns four stars into 化祿 (gain), 化權 (authority), 化科 (recognition) and 化忌 (obstacle). A green edge marks a good day, where gain reaches the day's palace and no obstacle sits on it; a red edge marks a day to take care, mainly where the obstacle lands on the day's palace. This is a simple guide built on the classical method.
+          {lang === 'th'
+            ? `ของ${who.name}${who.isMe ? '' : ' (คนที่เปิดอยู่ในหน้าคำทำนาย ถ้าตั้งใครเป็น "ฉัน" ไว้ ปฏิทินจะยึดคนนั้น)'} แต่ละวันตกอยู่ในตำหนักหนึ่งของดวง (流日) นับจากตำหนักของเดือน (流月) ก้านฟ้าของวันเปลี่ยนดาวสี่ดวงให้เป็นดาวแปร คือ 化祿 (ลาภ) 化權 (อำนาจ) 化科 (ชื่อเสียง) และ 化忌 (อุปสรรค) ขอบสีเขียวคือวันดี ที่ลาภมาถึงตำหนักของวันและไม่มีอุปสรรคทับ ขอบสีแดงคือวันที่ต้องระวัง ส่วนใหญ่เพราะอุปสรรคตกที่ตำหนักของวัน ปฏิทินนี้เป็นแนวทางง่าย ๆ ที่ใช้วิธีตามตำรา`
+            : `For ${who.name}${who.isMe ? '' : ' (the person on the reading page; mark someone as "me" to fix the calendar to them)'}. Each day falls in one palace of the chart (流日), counted from the month's palace (流月). The day's heavenly stem turns four stars into 化祿 (gain), 化權 (authority), 化科 (recognition) and 化忌 (obstacle). A green edge marks a good day, where gain reaches the day's palace and no obstacle sits on it; a red edge marks a day to take care, mainly where the obstacle lands on the day's palace. This is a simple guide built on the classical method.`}
         </p>
       )}
       <div className="grid">
-        {WEEK.map((w) => (
+        {(lang === 'th' ? WEEK_TH : WEEK).map((w) => (
           <div key={w} className="wd">{w}</div>
         ))}
         {Array.from({ length: first }, (_, k) => <div key={`x${k}`} />)}
@@ -101,52 +116,87 @@ export default function ZiweiCalendar() {
       </div>
       {c && (
         <p className="small">
-          <span className="zw-key good">good day</span> <span className="zw-key bad">take care</span> · The palace name in each square is where the day falls in your chart. 初一 marks the first day of a lunar month, when the month palace moves on.
+          <span className="zw-key good">{tr({ en: 'good day', th: 'วันดี' })}</span> <span className="zw-key bad">{tr({ en: 'take care', th: 'ต้องระวัง' })}</span> ·{' '}
+          {tr({
+            en: 'The palace name in each square is where the day falls in your chart. 初一 marks the first day of a lunar month, when the month palace moves on.',
+            th: 'ชื่อตำหนักในแต่ละช่องคือตำหนักที่วันนั้นตกในดวงของคุณ 初一 คือวันแรกของเดือนจันทรคติ ซึ่งเป็นวันที่ตำหนักของเดือนขยับไป',
+          })}
         </p>
       )}
-      {sel && c && <DayDetail d={sel} c={c} />}
+      {sel && c && <DayDetail d={sel} c={c} lang={lang} />}
     </div>
   )
 }
 
-function DayDetail({ d, c }: { d: FlowDay; c: ZiweiChart }) {
+function DayDetail({ d, c, lang }: { d: FlowDay; c: ZiweiChart; lang: Lang }) {
   const per = periodFor(c, d.lunar.year)
-  const name = (pos: number) => `${c.palaces[pos].name} ${PALACE_TEXT[c.palaces[pos].name].en} palace (${c.palaces[pos].branch})`
+  const w = pick(ZIWEI_WORDS, lang)
+  const months = monthsOf(lang)
+  const dayPalace = c.palaces[d.dayPos].name
+  if (lang === 'th') {
+    const name = (pos: number) => `${c.palaces[pos].name} ตำหนัก${w.palace[c.palaces[pos].name].en} (${c.palaces[pos].branch})`
+    return (
+      <section className="detail">
+        <h3>
+          {d.date.day} {months[d.date.month - 1]} {d.date.year} · {d.dayStem}
+          {d.dayBranch}日 · จันทรคติ{d.lunar.isLeap ? 'เดือนแทรก' : ''} {d.lunar.month}/{d.lunar.day} ปี {d.lunar.yearStem}
+          {d.lunar.yearBranch}
+        </h3>
+        <p className={d.feel === 'good' ? 'good-text' : d.feel === 'caution' ? 'bad-text' : ''}>
+          <b>{d.feel === 'good' ? 'วันดี' : d.feel === 'caution' ? 'วันนี้ต้องระวัง' : 'วันธรรมดา'}</b> {d.why.length ? `เพราะ${thaiList(d.why.map(w.dayReason))}` : 'ทั้งลาภและอุปสรรคไม่ได้แตะตำหนักของวัน'}
+        </p>
+        <p>
+          ปี (流年): {name(d.yearPos)} เดือน (流月): {name(d.monthPos)} วัน (流日): {name(d.dayPos)} {w.palace[dayPalace].period}
+        </p>
+        <p>
+          ก้านฟ้าของวัน {d.dayStem} เปลี่ยนดาวดังนี้: {d.hua.map((h) => `${h.star} 化${h.hua} (${w.hua[h.hua].short}) ในตำหนัก${w.palace[c.palaces[h.pos].name].en}`).join(' ')}
+        </p>
+        <DayBoard d={d} c={c} decade={per.decade?.pos} title={`${d.date.day} ${months[d.date.month - 1]}`} />
+      </section>
+    )
+  }
+  const name = (pos: number) => `${c.palaces[pos].name} ${w.palace[c.palaces[pos].name].en} palace (${c.palaces[pos].branch})`
   return (
     <section className="detail">
       <h3>
-        {d.date.day} {MONTHS[d.date.month - 1]} {d.date.year} · {d.dayStem}
+        {d.date.day} {months[d.date.month - 1]} {d.date.year} · {d.dayStem}
         {d.dayBranch}日 · lunar {d.lunar.isLeap ? 'leap ' : ''}
         {d.lunar.month}/{d.lunar.day}, {d.lunar.yearStem}
         {d.lunar.yearBranch} year
       </h3>
       <p className={d.feel === 'good' ? 'good-text' : d.feel === 'caution' ? 'bad-text' : ''}>
-        <b>{d.feel === 'good' ? 'Good day.' : d.feel === 'caution' ? 'Take care today.' : 'An ordinary day.'}</b> {d.reasons.length ? `Because ${d.reasons.join('; ')}.` : 'Neither gain nor obstacle touches the day\'s palace.'}
+        <b>{d.feel === 'good' ? 'Good day.' : d.feel === 'caution' ? 'Take care today.' : 'An ordinary day.'}</b> {d.why.length ? `Because ${d.why.map(w.dayReason).join('; ')}.` : 'Neither gain nor obstacle touches the day\'s palace.'}
       </p>
       <p>
-        Year (流年): {name(d.yearPos)}. Month (流月): {name(d.monthPos)}. Day (流日): {name(d.dayPos)}, which {PALACE_TEXT[c.palaces[d.dayPos].name].period}.
+        Year (流年): {name(d.yearPos)}. Month (流月): {name(d.monthPos)}. Day (流日): {name(d.dayPos)}, which {w.palace[dayPalace].period}.
       </p>
       <p>
         The day stem {d.dayStem} transforms:{' '}
         {d.hua.map((h, i) => (
           <span key={h.hua}>
             {i > 0 && '; '}
-            {h.star} 化{h.hua} ({HUA_TEXT[h.hua].short}) in your {c.palaces[h.pos].name} palace
+            {h.star} 化{h.hua} ({w.hua[h.hua].short}) in your {c.palaces[h.pos].name} palace
           </span>
         ))}
         .
       </p>
-      <Board
-        chart={c}
-        marks={{ decade: per.decade?.pos, year: d.yearPos, month: d.monthPos, day: d.dayPos }}
-        centre={
-          <>
-            <div className="zw-c-title">{d.date.day} {MONTHS[d.date.month - 1]}</div>
-            <div>流月 {c.palaces[d.monthPos].name}</div>
-            <div>流日 {c.palaces[d.dayPos].name}</div>
-          </>
-        }
-      />
+      <DayBoard d={d} c={c} decade={per.decade?.pos} title={`${d.date.day} ${months[d.date.month - 1]}`} />
     </section>
+  )
+}
+
+function DayBoard({ d, c, decade, title }: { d: FlowDay; c: ZiweiChart; decade?: number; title: string }) {
+  return (
+    <Board
+      chart={c}
+      marks={{ decade, year: d.yearPos, month: d.monthPos, day: d.dayPos }}
+      centre={
+        <>
+          <div className="zw-c-title">{title}</div>
+          <div>流月 {c.palaces[d.monthPos].name}</div>
+          <div>流日 {c.palaces[d.dayPos].name}</div>
+        </>
+      }
+    />
   )
 }

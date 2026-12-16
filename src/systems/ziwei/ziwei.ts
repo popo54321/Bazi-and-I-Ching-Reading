@@ -84,9 +84,22 @@ export interface ZiweiChart {
   mingZhu: string
   shenZhu: string
   /** The birth moment details shown in the centre box. */
-  birth?: { solar: string; clock: string; lunarText: string }
+  birth?: { solar: string; clock: string; lunarText: string; time: string; sunTime?: string }
   notes: string[]
+  /** The same notes as facts, so each language can word them. */
+  noteFacts: ZiweiNote[]
 }
+
+/** A note on how a birth near a boundary was counted. */
+export type ZiweiNote = { kind: 'leap'; month: number; first: boolean } | { kind: 'zi'; nextDay: boolean }
+
+/** The English wording of a note (kept here because the chart stores it). */
+export const noteText = (n: ZiweiNote): string =>
+  n.kind === 'leap'
+    ? `Born in a leap month (閏${n.month}月): ${n.first ? 'days 1 to 15 count as that month' : 'days 16 onward count as the next month'}.`
+    : n.nextDay
+      ? 'Born after 23:00: counted as the 子 hour of the next lunar day (the app setting).'
+      : 'Born after 23:00: counted as the 子 hour of the same lunar day (the app setting).'
 
 export const mod = (n: number, m = 12) => ((n % m) + m) % m
 const B = (b: Branch) => BRANCHES.indexOf(b)
@@ -191,9 +204,10 @@ export const sanFang = (p: number) => [p, mod(p + 4), mod(p - 4), mod(p + 6)]
 // ---------------------------------------------------------------- the chart
 
 export function buildZiwei(input: ZiweiInput): ZiweiChart {
-  const notes: string[] = []
+  const noteFacts: ZiweiNote[] = []
   const m = fixedMonth(input.lunarMonth, input.isLeap, input.lunarDay)
-  if (input.isLeap) notes.push(`Born in a leap month (閏${input.lunarMonth}月): ${m === input.lunarMonth ? 'days 1 to 15 count as that month' : 'days 16 onward count as the next month'}.`)
+  if (input.isLeap) noteFacts.push({ kind: 'leap', month: input.lunarMonth, first: m === input.lunarMonth })
+  const notes = noteFacts.map(noteText)
   const mi = m - 1
   const h = B(input.hourBranch)
   const d = input.lunarDay
@@ -330,6 +344,7 @@ export function buildZiwei(input: ZiweiInput): ZiweiChart {
     mingZhu: MING_ZHU[BRANCHES[ming]],
     shenZhu: SHEN_ZHU[input.yearBranch],
     notes,
+    noteFacts,
   }
 }
 
@@ -389,8 +404,14 @@ export function ziweiChart(bazi: ChartResult): ZiweiChart | null {
     solar: `${chart.input.date.year}-${pad(chart.input.date.month)}-${pad(chart.input.date.day)}`,
     clock: `${pad(t.hour)}:${pad(t.minute)}${chart.solarCorrectionMinutes ? ` (sun time ${pad(u.hour)}:${pad(u.minute)})` : ''}`,
     lunarText: lunarText(l),
+    time: `${pad(t.hour)}:${pad(t.minute)}`,
+    sunTime: chart.solarCorrectionMinutes ? `${pad(u.hour)}:${pad(u.minute)}` : undefined,
   }
-  if (u.hour === 23) c.notes.push(chart.input.ziHourRule === 'next-day' ? 'Born after 23:00: counted as the 子 hour of the next lunar day (the app setting).' : 'Born after 23:00: counted as the 子 hour of the same lunar day (the app setting).')
+  if (u.hour === 23) {
+    const n: ZiweiNote = { kind: 'zi', nextDay: chart.input.ziHourRule === 'next-day' }
+    c.noteFacts.push(n)
+    c.notes.push(noteText(n))
+  }
   return c
 }
 
@@ -461,6 +482,37 @@ export interface FlowDay {
   score: number
   feel: 'good' | 'caution' | 'neutral'
   reasons: string[]
+  /** The same reasons as facts, so each language can word them. */
+  why: DayReason[]
+}
+
+/** Why a day is marked good or difficult. */
+export type DayReason =
+  | { kind: 'lu-in' | 'lu-near' | 'ji-in' | 'ji-near'; star: string }
+  | { kind: 'hua-in'; hua: '權' | '科'; star: string }
+  | { kind: 'ji-ming' }
+  | { kind: 'lucky' | 'harsh'; stars: string[] }
+
+/** The English wording of a day reason. */
+export function dayReasonText(r: DayReason): string {
+  switch (r.kind) {
+    case 'lu-in':
+      return `the day's 化祿 (gain) lands on ${r.star} in the day's own palace`
+    case 'lu-near':
+      return `the day's 化祿 (gain) on ${r.star} supports the day's palace`
+    case 'hua-in':
+      return `化${r.hua} (${r.hua === '權' ? 'authority' : 'recognition'}) on ${r.star} sits in the day's palace`
+    case 'ji-in':
+      return `the day's 化忌 (obstacle) lands on ${r.star} in the day's own palace`
+    case 'ji-near':
+      return `the day's 化忌 (obstacle) on ${r.star} presses on the day's palace`
+    case 'ji-ming':
+      return `化忌 also touches your natal 命宮 (Life palace)`
+    case 'lucky':
+      return `helpful stars (${r.stars.join(' ')}) sit in the day's palace`
+    case 'harsh':
+      return `harsh stars (${r.stars.join(' ')}) sit in the day's palace`
+  }
 }
 
 const LUCKY_SET = new Set<string>(['左輔', '右弼', '文昌', '文曲', '天魁', '天鉞', '祿存'])
@@ -477,44 +529,44 @@ export function flowDay(c: ZiweiChart, y: number, m: number, d: number): FlowDay
   const hua = huaOf(c, dayStem)
   const tri = sanFang(dayPos)
   let score = 0
-  const reasons: string[] = []
+  const why: DayReason[] = []
   const at = (h: Hua) => hua.find((x) => x.hua === h)!
   const lu = at('祿')
   const ji = at('忌')
   if (lu.pos === dayPos) {
     score += 2
-    reasons.push(`the day's 化祿 (gain) lands on ${lu.star} in the day's own palace`)
+    why.push({ kind: 'lu-in', star: lu.star })
   } else if (tri.includes(lu.pos)) {
     score += 1
-    reasons.push(`the day's 化祿 (gain) on ${lu.star} supports the day's palace`)
+    why.push({ kind: 'lu-near', star: lu.star })
   }
   for (const h of ['權', '科'] as Hua[]) {
     const x = at(h)
     if (x.pos === dayPos) {
       score += 1
-      reasons.push(`化${h} (${h === '權' ? 'authority' : 'recognition'}) on ${x.star} sits in the day's palace`)
+      why.push({ kind: 'hua-in', hua: h as '權' | '科', star: x.star })
     }
   }
   if (ji.pos === dayPos) {
     score -= 2
-    reasons.push(`the day's 化忌 (obstacle) lands on ${ji.star} in the day's own palace`)
+    why.push({ kind: 'ji-in', star: ji.star })
   } else if (tri.includes(ji.pos)) {
     score -= 1
-    reasons.push(`the day's 化忌 (obstacle) on ${ji.star} presses on the day's palace`)
+    why.push({ kind: 'ji-near', star: ji.star })
   }
   if (ji.pos === c.ming) {
     score -= 1
-    reasons.push(`化忌 also touches your natal 命宮 (Life palace)`)
+    why.push({ kind: 'ji-ming' })
   }
   const here = c.palaces[dayPos].stars
   if (here.some((s) => LUCKY_SET.has(s.name))) {
     score += 1
-    reasons.push(`helpful stars (${here.filter((s) => LUCKY_SET.has(s.name)).map((s) => s.name).join(' ')}) sit in the day's palace`)
+    why.push({ kind: 'lucky', stars: here.filter((s) => LUCKY_SET.has(s.name)).map((s) => s.name) })
   }
   const harsh = here.filter((s) => HARSH_SET.has(s.name))
   if (harsh.length >= 2 || (harsh.length === 1 && !here.some((s) => s.kind === 'main'))) {
     score -= 1
-    reasons.push(`harsh stars (${harsh.map((s) => s.name).join(' ')}) sit in the day's palace`)
+    why.push({ kind: 'harsh', stars: harsh.map((s) => s.name) })
   }
   return {
     date: { year: y, month: m, day: d },
@@ -527,7 +579,8 @@ export function flowDay(c: ZiweiChart, y: number, m: number, d: number): FlowDay
     hua,
     score,
     feel: score >= 2 ? 'good' : score <= -2 ? 'caution' : 'neutral',
-    reasons,
+    reasons: why.map(dayReasonText),
+    why,
   }
 }
 
