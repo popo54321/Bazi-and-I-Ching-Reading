@@ -1,6 +1,6 @@
 // The words of the Compatibility page, kept apart from the matching rules (ROADMAP step 10).
 // EN is the English; words.th.ts holds the Thai in the same shape. Weights and tones stay in
-// east.ts, south.ts and west.ts: only the text lives here.
+// east.ts and each art's match.ts: only the text lives here.
 import type { Aspect } from '../arts/western/western'
 import type { MansionStar } from '../systems/flyingstars/flyingstars'
 import { MANSION_TEXT } from '../systems/flyingstars/texts'
@@ -9,9 +9,8 @@ import { PALACE_TEXT } from '../systems/ziwei/texts'
 import type { PalaceName } from '../systems/ziwei/ziwei'
 import { NUMEROLOGY_MATCH_EN, type NumerologyMatchWords } from '../arts/numerology/matchWords'
 import { THAI_MATCH_EN, type ThaiMatchWords } from '../arts/thai/matchWords'
+import { VEDIC_MATCH_EN, type VedicMatchWords } from '../arts/vedic/matchWords'
 import { BRANCH_INFO, ELEMENT_CN, TEN_GOD_EN, type Branch, type Element, type TenGod } from '../core/ganzhi'
-import { NAKSHATRAS, RASHI, SIGN_EN as V_SIGN_EN, type Graha } from '../systems/vedic/vedic'
-import { TARAS } from '../systems/vedic/panchang'
 import type { Lang } from '../i18n/lang'
 import { elKo } from '../systems/saju/korean'
 import { TH } from './words.th'
@@ -20,19 +19,11 @@ import { andList as list } from '../core/text'
 import type { ArtId } from '../arts/types'
 
 export type BranchKind = 'same' | 'combine' | 'trine' | 'clash' | 'harm' | 'punish' | 'destroy' | 'wonjin' | 'none'
-export type KootaId = 'Varna' | 'Vashya' | 'Tara' | 'Yoni' | 'Graha Maitri' | 'Gana' | 'Bhakoot' | 'Nadi'
 /** What one day master is to the other, after the head: a tail in plain words, without a full stop. */
 type GodLines = Record<TenGod, (me: string, other: string) => string>
 
-export const VARNA = ['Kshatriya', 'Vaishya', 'Shudra', 'Brahmin'] as const
-export const VASHYA = ['Chatushpada', 'Manava', 'Jalachara', 'Vanachara', 'Keeta'] as const
-const VASHYA_EN = ['four-footed', 'human', 'water', 'wild', 'insect'] as const
-export const YONI = ['Horse', 'Elephant', 'Sheep', 'Serpent', 'Dog', 'Cat', 'Rat', 'Cow', 'Buffalo', 'Tiger', 'Deer', 'Monkey', 'Mongoose', 'Lion'] as const
-export const GANA = ['Deva', 'Manushya', 'Rakshasa'] as const
-const GANA_EN = ['divine', 'human', 'fierce'] as const
-export const NADI = ['Adi', 'Madhya', 'Antya'] as const
 
-export interface MatchWords extends NumerologyMatchWords, ThaiMatchWords {
+export interface MatchWords extends NumerologyMatchWords, ThaiMatchWords, VedicMatchWords {
   list: (xs: string[]) => string
   /** The art's name on the page and in "left out". */
   artName: Record<ArtId, string>
@@ -94,29 +85,6 @@ export interface MatchWords extends NumerologyMatchWords, ThaiMatchWords {
   diffGroup: (a: string, ga: 'East' | 'West', b: string, gb: 'East' | 'West') => string
   sharedDirs: (bond: Bond, dirs: Palace[]) => string
   noShared: string
-
-  // Hindu
-  kootaName: (k: KootaId) => string
-  varna: (b: number, g: number) => string
-  vashya: (b: number, g: number) => string
-  tara: (b: number, g: number) => string
-  yoni: (b: number, g: number) => string
-  maitri: (b: Graha, g: Graha) => string
-  gana: (b: number, g: number) => string
-  bhakoot: (n: number) => string
-  nadi: (b: number, g: number) => string
-  moonStars: (boy: string, nb: number, sb: number, girl: string, ng: number, sg: number) => string
-  groomSide: (boy: string) => string
-  kootaLine: (name: string, got: string, max: number, text: string) => string
-  nadiDosha: string
-  bhakootDosha: string
-  gunaHead: (total: string, level: 'excellent' | MatchTone) => string
-  workHead: (got: string) => string
-  workNote: string
-  kinHead: (got: string) => string
-  kinNote: string
-  mangalBoth: string
-  mangalOne: (has: string, not: string) => string
 
   // Western
   point: (k: Aspect['a']) => string
@@ -255,27 +223,7 @@ export const EN: MatchWords = {
 
   ...THAI_MATCH_EN,
 
-  kootaName: (k) => k,
-  varna: (b, g) => `${VARNA[b]} and ${VARNA[g]}: spiritual outlook`,
-  vashya: (b, g) => `${VASHYA[b]} (${VASHYA_EN[b]}) and ${VASHYA[g]} (${VASHYA_EN[g]}): who draws whom`,
-  tara: (b, g) => `${TARAS[b].name} and ${TARAS[g].name}: the luck each star brings the other`,
-  yoni: (b, g) => `${YONI[b]} and ${YONI[g]}: physical and instinctive match`,
-  maitri: (b, g) => `${b} and ${g}, the Moon-sign lords: how your minds get on`,
-  gana: (b, g) => `${GANA[b]} (${GANA_EN[b]}) and ${GANA[g]} (${GANA_EN[g]}): temperament`,
-  bhakoot: (n) => `Moon signs ${n === 1 ? 'the same' : n === 7 ? 'opposite' : `${Math.min(n, 14 - n)} and ${Math.max(n, 14 - n)} from each other`}: family welfare and money`,
-  nadi: (b, g) => `${NADI[b]} and ${NADI[g]}: health and children`,
-  moonStars: (boy, nb, sb, girl, ng, sg) => `Moon stars: ${boy} ${NAKSHATRAS[nb]} in ${RASHI[sb]} (${V_SIGN_EN[sb]}), ${girl} ${NAKSHATRAS[ng]} in ${RASHI[sg]} (${V_SIGN_EN[sg]}).`,
-  groomSide: (boy) => `The kootas are written for a bride and groom; ${boy} is read on the groom's side here.`,
-  kootaLine: (name, got, max, text) => `${name} ${got} of ${max}: ${text}.`,
-  nadiDosha: 'Nadi dosha: both Moons share one nadi. Tradition treats this seriously, though an astrologer may find it cancelled (for example when both share the same Moon sign and lord).',
-  bhakootDosha: 'Bhakoot dosha: the Moon signs sit at a hard distance. It is often cancelled when the two Moon-sign lords are the same or friends.',
-  gunaHead: (total, level) => `${total} of 36 gunas: ${{ excellent: 'excellent', good: 'very good', mixed: 'middling', hard: 'below the usual mark' }[level]}`,
-  workHead: (got) => `${got} of 21 on the working kootas`,
-  workNote: 'Ashtakoota is made for marriage. For a working match, astrologers look mainly at Tara (luck), Graha Maitri (how minds get on), Gana (temperament) and Bhakoot (money together).',
-  kinHead: (got) => `${got} of 21 on the kootas for goodwill and temperament`,
-  kinNote: 'Ashtakoota is made for marriage. For family and friends, astrologers look mainly at Tara (luck), Graha Maitri (how minds get on), Gana (temperament) and Bhakoot (how you prosper together).',
-  mangalBoth: 'Both have Mangal (Mars) dosha, so tradition says it cancels out between you.',
-  mangalOne: (has, not) => `${has} has Mangal (Mars) dosha and ${not} does not: the usual warning before marriage. Many astrologers ask for remedies or look for cancellations.`,
+  ...VEDIC_MATCH_EN,
 
   point: (k) => (k === 'Ascendant' ? 'rising sign' : k === 'Midheaven' ? 'Midheaven (career point)' : k),
   aspectVerb: { Conjunction: 'meets', Opposition: 'faces', Trine: 'flows with', Square: 'squares', Sextile: 'helps', Quincunx: 'is awkward with' },

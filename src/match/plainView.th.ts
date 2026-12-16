@@ -7,16 +7,13 @@ import { ELEMENT as E, TEN_GOD } from '../reading/baziWords.th'
 import { TH as FS } from '../systems/flyingstars/words.th'
 import type { MansionStar } from '../systems/flyingstars/flyingstars'
 import { elKo } from '../systems/saju/korean'
-import type { Graha } from '../systems/vedic/vedic'
 import type { Aspect } from '../arts/western/western'
 import type { MatchPlainWords } from './plainView'
 import type { BranchKind } from './words'
-import { GANA, KOOTA, NADI, TARA, VARNA, VASHYA, YONI } from './words.th'
 import { NUMEROLOGY_MATCH_PLAIN_TH } from '../arts/numerology/matchWords.th'
 import { THAI_MATCH_PLAIN_TH } from '../arts/thai/matchWords.th'
+import { VEDIC_MATCH_PLAIN_TH } from '../arts/vedic/matchWords.th'
 
-const GRAHA: Record<string, string> = { Sun: 'ดาวอาทิตย์', Moon: 'ดาวจันทร์', Mars: 'ดาวอังคาร', Mercury: 'ดาวพุธ', Jupiter: 'ดาวพฤหัสบดี', Venus: 'ดาวศุกร์', Saturn: 'ดาวเสาร์' }
-const grahaTh = (g: Graha) => GRAHA[g] ?? g
 const W_ELEMENT: Record<string, string> = { Fire: 'ไฟ', Earth: 'ดิน', Air: 'ลม', Water: 'น้ำ' }
 
 const BRANCH_FRAG: Record<BranchKind, string> = {
@@ -139,41 +136,8 @@ export const TH: MatchPlainWords = {
 
   ...THAI_MATCH_PLAIN_TH,
 
-  groomSide: (boy) => `ตำราเขียนไว้สำหรับเจ้าบ่าวกับเจ้าสาว ในที่นี้อ่าน ${boy} เป็นฝ่ายเจ้าบ่าว`,
+  ...VEDIC_MATCH_PLAIN_TH,
   noTimes: 'ไม่รู้เวลาเกิดของคนใดคนหนึ่ง ตำแหน่งดาวจันทร์จึงอาจคลาดไปไม่กี่องศา และไม่ได้ดูบุคลิกที่คนอื่นเห็น (ลัคนา)',
-  moonStars: 'การดูคู่แบบฮินดูเทียบดาวจันทร์ตอนเกิดของทั้งคู่ ว่าอยู่ฤกษ์ไหนและราศีไหน',
-  koota: {
-    Varna: 'มุมมองชีวิต',
-    Vashya: 'แรงดึงดูดระหว่างกัน',
-    Tara: 'โชคที่ให้กัน',
-    Yoni: 'ความเข้ากันทางกาย',
-    'Graha Maitri': 'ความคิด',
-    Gana: 'อุปนิสัย',
-    Bhakoot: 'ครอบครัวและเงินทอง',
-    Nadi: 'สุขภาพและลูก',
-  },
-  kootaLine: (area, got, max, gotText) => `เรื่อง${area} ${got >= max * 0.75 ? 'ดี' : got <= max * 0.25 ? 'ไม่ค่อยดี' : 'พอใช้'} (${gotText} จาก ${max} คะแนน)`,
-  kootaTerm: (name, gotText, max, detail) => `${name} ${gotText}/${max} ${detail}`,
-  kootaDetail: {
-    varna: (b, g) => `วรรณะ${VARNA[b]}กับ${VARNA[g]}`,
-    vashya: (b, g) => `${VASHYA[b]}กับ${VASHYA[g]}`,
-    tara: (b, g) => `${TARA[b]}กับ${TARA[g]}`,
-    yoni: (b, g) => `${YONI[b]}กับ${YONI[g]}`,
-    maitri: (b, g) => `${grahaTh(b)}กับ${grahaTh(g)} เจ้าราศีของดาวจันทร์`,
-    gana: (b, g) => `${GANA[b]} กับ${GANA[g]}`,
-    bhakoot: (n) => `ราศีของดาวจันทร์${n === 1 ? 'เดียวกัน' : n === 7 ? 'ตรงข้ามกัน' : `ห่างกัน ${Math.min(n, 14 - n)} และ ${Math.max(n, 14 - n)} ราศี`}`,
-    nadi: (b, g) => `นาฑี${NADI[b]}กับ${NADI[g]}`,
-  },
-  fourChecks: (work) =>
-    work
-      ? 'การดูคู่แบบฮินดูทำไว้ดูคู่แต่งงาน ถ้าดูคนที่ทำงานด้วยกัน จะนับแค่สี่ข้อจากแปดข้อ คือโชค ความคิด อุปนิสัย และเงินที่หาร่วมกัน'
-      : 'การดูคู่แบบฮินดูทำไว้ดูคู่แต่งงาน ถ้าดูครอบครัวหรือเพื่อน จะนับแค่สี่ข้อจากแปดข้อ คือโชค ความคิด อุปนิสัย และความเจริญที่มีร่วมกัน',
-  fourChecksTerm: `อัษฏกูฏ: ${KOOTA.Tara} ${KOOTA['Graha Maitri']} ${KOOTA.Gana} ${KOOTA.Bhakoot}`,
-  nadiDosha: 'ดาวจันทร์ของทั้งคู่อยู่กลุ่มเดียวกัน ซึ่งตำราโยงกับสุขภาพและลูก แต่โหรอาจเห็นว่าหักล้างไปแล้ว',
-  bhakootDosha: 'ราศีของดาวจันทร์ทั้งสองห่างกันในระยะที่ไม่ดี ซึ่งตำราโยงกับเรื่องครอบครัวและเงินที่ตึง แต่มักหักล้างได้',
-  mangalBoth: 'ทั้งคู่มีโทษดาวอังคารที่ตำราดูก่อนแต่งงาน จึงหักล้างกันไป',
-  mangalOne: (has, not) => `${has} มีโทษดาวอังคารที่ตำราดูก่อนแต่งงาน แต่ ${not} ไม่มี ตำราเตือนเรื่องนี้ไว้ โหรหลายคนจะให้แก้เคล็ดหรือหาสิ่งที่หักล้าง`,
-  doshaTerm: { nadi: 'นาฑีโทษ', bhakoot: 'ภกูฏโทษ', mangal: 'กุชโทษ (มังคลิกโทษ)' },
 
   point: {
     Sun: 'ตัวตน',

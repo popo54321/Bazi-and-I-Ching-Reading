@@ -3,15 +3,15 @@
 // Tara Bala and Chandra Bala for the person, the season bars on weddings and house-warming
 // (Kharmas, Chaturmas, Adhika masa, Venus or Jupiter combust), Panchaka, and the best window of
 // the day in good choghadiya (or Abhijit), clear of Rahu Kalam, Yamaganda, Gulika and Vishti (Bhadra).
-import { ABHIJIT_USE, CHOG_USE, RAHU_KALAM_USE } from './hourUse'
-import { TARAS, panchangMonth, personalDay, type Limb, type PanchangDay } from '../../systems/vedic/panchang'
-import { fmtTime, siderealLon, sunMoon } from '../../systems/vedic/vedic'
-import { sunDay } from './sun'
-import { Tally, type ArtDay, type DayCtx, type Place, type SlotRating, type TimeSlot } from './types'
-import { forPurpose, ruleId } from '../purposes'
-import { gdWords } from './wordSet'
-import { appendText } from './term'
-import type { ChogNote, GoodDaysWords, NakClass, VedicBar } from './words'
+import { ABHIJIT_USE, CHOG_USE, RAHU_KALAM_USE } from '../../calendar/gooddays/hourUse'
+import { TARAS, panchangMonth, personalDay, type Limb, type PanchangDay } from './panchang'
+import { fmtTime, siderealLon, sunMoon } from './vedic'
+import { sunDay } from '../../calendar/gooddays/sun'
+import { Tally, type ArtDay, type DayCtx, type Place, type SlotRating, type TimeSlot } from '../../calendar/gooddays/types'
+import { forPurpose, ruleId } from '../../calendar/purposes'
+import { gdWords } from '../../calendar/gooddays/wordSet'
+import { appendText } from '../../calendar/gooddays/term'
+import type { ChogNote, NakClass, VedicBar, VedicGdWords } from './goodDaysWords'
 import { WAKING, addDays } from '../../core/time'
 
 const cache = new Map<string, PanchangDay[]>()
@@ -260,7 +260,7 @@ function eight(a: number, b: number, first: number, seq: number[], night: boolea
  * until sunrise, the eight day choghadiya, then the night ones until midnight. Rahu Kalam, Yamaganda,
  * Gulika and Vishti karana override to poor; Abhijit muhurta (not on Wednesday) to good.
  */
-function muhurtaSlots(ctx: DayCtx, d: PanchangDay, prev: PanchangDay, mid: number, ks: ReturnType<typeof spans>, w: GoodDaysWords['vedic']): TimeSlot[] {
+function muhurtaSlots(ctx: DayCtx, d: PanchangDay, prev: PanchangDay, mid: number, ks: ReturnType<typeof spans>, w: VedicGdWords): TimeSlot[] {
   const pid = ruleId(ctx.purpose)
   const wd = ctx.weekday
   const pw = (wd + 6) % 7

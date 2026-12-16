@@ -2,7 +2,7 @@
 // art's own terms come from that art's Thai word set, so the summary names a
 // palace, star or sign exactly as the art's own section does. Chinese, Korean
 // and Japanese terms stay in their script, as in English.
-import { NAKSHATRA_TH, SIGN_TH } from 'suriyayatra'
+import { SIGN_TH } from 'suriyayatra'
 import type { Point, Sign } from '../astro/ephemeris'
 import { thaiList } from '../i18n/thai'
 import type { StrengthLabel } from '../shared/analysis'
@@ -15,7 +15,7 @@ import { TH as NS } from './ninestar/words.th'
 import { elKo } from './saju/korean'
 import { TH as SJ } from './saju/words.th'
 import { THAI_TOGETHER_TH } from '../arts/thai/togetherWords.th'
-import type { Graha } from './vedic/vedic'
+import { VEDIC_TOGETHER_TH } from '../arts/vedic/togetherWords.th'
 import { TH as WT } from '../arts/western/words.th'
 import { MAIN_STAR_TH, PALACE_TH } from './ziwei/texts.th'
 import { TH as ZW } from './ziwei/words.th'
@@ -28,17 +28,6 @@ const E: Record<Element, string> = { Wood: 'ไม้', Fire: 'ไฟ', Earth: '
 const els = (xs: Element[]) => list(xs.map((e) => E[e]))
 const STRENGTH: Record<StrengthLabel, string> = { 'Very strong': 'แข็งมาก', Strong: 'แข็ง', Balanced: 'สมดุล', Weak: 'อ่อน', 'Very weak': 'อ่อนมาก' }
 const VERDICT: Record<Verdict, string> = { favourable: 'เป็นคุณ', mixed: 'กลางๆ', challenging: 'ท้าทาย' }
-const GRAHA: Record<Graha, string> = { Sun: 'อาทิตย์', Moon: 'จันทร์', Mars: 'อังคาร', Mercury: 'พุธ', Jupiter: 'พฤหัสบดี', Venus: 'ศุกร์', Saturn: 'เสาร์', Rahu: 'ราหู', Ketu: 'เกตุ' }
-const MONTH_SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']
-/** "15 ธ.ค. 2026" (Western years, as everywhere outside the Thai art). */
-const date = (ms: number) => {
-  const d = new Date(ms)
-  return `${d.getUTCDate()} ${MONTH_SHORT[d.getUTCMonth()]} ${d.getUTCFullYear()}`
-}
-const monthYear = (ms: number) => {
-  const d = new Date(ms)
-  return `${MONTH_SHORT[d.getUTCMonth()]} ${d.getUTCFullYear()}`
-}
 /** "ทิศเหนือ", or the middle. */
 const dir = (p: Palace) => (p === 'C' ? 'ตรงกลาง' : `ทิศ${NS.palace[p]}`)
 const dirs = (ps: Palace[]) => list(ps.map(dir))
@@ -106,17 +95,7 @@ export const TH: TogetherWords = {
     samjaeValue: (a, b) => `ปี ${a} ถึง ${b}`,
   },
   thai: THAI_TOGETHER_TH,
-  vedic: {
-    lagna: (known) => (known ? 'ลัคนา' : 'จันทรลัคนา (ใช้ดาวจันทร์เป็นภพแรก)'),
-    sign: thSign,
-    nak: 'ฤกษ์ของดาวจันทร์',
-    nakValue: (n, s) => `ฤกษ์${NAKSHATRA_TH[n]} ใน${thSign(s)}`,
-    dasha: 'ทศาตอนนี้',
-    dashaValue: (maha, antar, end) => `${GRAHA[maha]}–${GRAHA[antar]} ถึง ${date(end)}`,
-    sadeSati: 'สาเฑสาตี (เสาร์เจ็ดปีครึ่ง)',
-    sadeSatiNow: (end) => `กำลังเกิดอยู่ ถึง ${date(end)}`,
-    sadeSatiNext: (start, end) => `รอบหน้า ${monthYear(start)} ถึง ${monthYear(end)}`,
-  },
+  vedic: VEDIC_TOGETHER_TH,
   western: {
     sun: 'ดาวอาทิตย์',
     moon: 'ดาวจันทร์',

@@ -8,8 +8,6 @@ import type { GdPerson } from '../calendar/gooddays/person'
 import type { YMD } from '../calendar/gooddays/types'
 import { assessPillar } from '../shared/flow'
 import type { Stem, Branch } from '../core/ganzhi'
-import { currentDasha, type VedicChart } from '../systems/vedic/vedic'
-import { strength as grahaStrength, vedicFromChart } from '../systems/vedic/reading'
 import { monthPeriod, solarYearMonth, yearPeriod, type Palace } from '../systems/ninestar/ninestar'
 import { PALACE_THEME } from '../systems/ninestar/texts'
 import { flowMonth, periodFor, type ZiweiChart } from '../systems/ziwei/ziwei'
@@ -103,37 +101,6 @@ function baziEvents(p: GdPerson, from: number, to: number, w: YaWords, lang: Lan
   return out
 }
 
-// ---------- Vedic ----------
-
-const STRENGTH_TONE = { strong: 'good', mixed: 'mixed', weak: 'hard' } as const
-
-function vedicMonth(c: VedicChart, t: number, w: YaWords): ArtMonth | null {
-  const d = currentDasha(c, t)
-  if (!d) return null
-  const ms = grahaStrength(c, d.maha.lord)
-  const as = grahaStrength(c, d.antar.lord)
-  const tone: Tone = as === ms ? STRENGTH_TONE[as] : as === 'weak' || ms === 'weak' ? (as === 'strong' || ms === 'strong' ? 'mixed' : 'hard') : 'good'
-  return {
-    art: 'vedic',
-    tone,
-    title: w.vedic.monthTitle(d.maha.lord, d.antar.lord),
-    text: w.vedic.monthText({ antar: d.antar.lord, until: ymdOf(d.antar.end), as }),
-    term: w.vedic.monthTerm(d.maha.lord, d.antar.lord),
-  }
-}
-
-function vedicEvents(c: VedicChart, from: number, to: number, w: YaWords): YaEvent[] {
-  const out: YaEvent[] = []
-  for (const maha of c.dasha.mahas) {
-    if (maha.start >= from && maha.start < to)
-      out.push({ art: 'vedic', date: ymdOf(maha.start), tone: STRENGTH_TONE[grahaStrength(c, maha.lord)], title: w.vedic.mahaTitle(maha.lord), text: w.vedic.mahaText(maha.lord, Math.round((maha.end - maha.start) / 31_556_952_000)), term: w.vedic.mahaTerm(maha.lord) })
-    for (const a of maha.antars)
-      if (a.start >= from && a.start < to && a.start !== maha.start)
-        out.push({ art: 'vedic', date: ymdOf(a.start), tone: STRENGTH_TONE[grahaStrength(c, a.lord)], title: w.vedic.antarTitle(a.lord), text: w.vedic.antarText(a.lord, Math.max(1, Math.round((a.end - a.start) / 2_629_746_000)), grahaStrength(c, a.lord)), term: w.vedic.antarTerm(maha.lord, a.lord) })
-  }
-  return out
-}
-
 // ---------- Nine Star Ki ----------
 
 const PALACE_TONE = { favourable: 'good', mixed: 'mixed', challenging: 'hard' } as const
@@ -220,7 +187,6 @@ interface YaCtx {
   lang: Lang
   from: number
   to: number
-  vedic: VedicChart | null
   thai: Highlight[]
   zw: ZiweiChart | null | undefined
 }
@@ -228,7 +194,6 @@ interface YaCtx {
 /** Each art's word on a month, read in the registry's Year ahead order (ORDER.yearAhead). Arts that have moved to src/arts/ give theirs in the registry (yearAhead.month). */
 const MONTH: Partial<Record<ArtId, (c: YaCtx, year: number, month: number, mid: number) => ArtMonth | null>> = {
   bazi: ({ p, w }, year, month) => safeOr(() => baziMonth(p, year, month, w), null),
-  vedic: ({ vedic, w }, _y, _m, mid) => (vedic ? safeOr(() => vedicMonth(vedic, mid, w), null) : null),
   ninestar: ({ p, w }, _y, _m, mid) => safeOr(() => nineStarMonth(p, mid, w), null),
   ziwei: ({ zw, w }, year, month) => (zw ? safeOr(() => ziweiMonth(zw, year, month, w), null) : null),
   thai: ({ thai, w }, year, month) => thaiYaMonth(thai, year, month, w),
@@ -237,7 +202,6 @@ const MONTH: Partial<Record<ArtId, (c: YaCtx, year: number, month: number, mid: 
 /** Each art's turning dates in the window, in the same order before they are sorted by date. Moved arts give theirs in the registry (yearAhead.keyDates). */
 const EVENTS: Partial<Record<ArtId, (c: YaCtx) => YaEvent[]>> = {
   bazi: ({ p, from, to, w, lang }) => safeOr(() => baziEvents(p, from, to, w, lang), []),
-  vedic: ({ vedic, from, to, w }) => (vedic ? safeOr(() => vedicEvents(vedic, from, to, w), []) : []),
   ninestar: ({ p, from, to, w }) => safeOr(() => nineStarEvents(p, from, to, w), []),
   ziwei: ({ zw, from, to, w }) => (zw ? safeOr(() => ziweiEvents(zw, from, to, w), []) : []),
   saju: ({ p, from, to, w }) => safeOr(() => sajuEvents(p, from, to, w), []),
@@ -260,10 +224,9 @@ export function yearAhead(p: GdPerson, start: { year: number; month: number }, c
   const from = msOf({ ...start, day: 1 }, 0)
   const endYm = addMonths(start.year, start.month, count)
   const to = msOf({ ...endYm, day: 1 }, 0)
-  const vedic = safeOr(() => vedicFromChart(p.chart), null)
   const thai = safeOr(() => thaiHighlights(p, from, to), [])
   const zw = p.timeKnown ? p.ziwei : null
-  const c: YaCtx = { p, w, lang, from, to, vedic, thai, zw }
+  const c: YaCtx = { p, w, lang, from, to, thai, zw }
   const months: YaMonth[] = []
   for (let k = 0; k < count; k++) {
     const { year, month } = addMonths(start.year, start.month, k)

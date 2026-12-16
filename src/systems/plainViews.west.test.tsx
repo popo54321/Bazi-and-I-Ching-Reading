@@ -5,7 +5,7 @@ import { beforeAll, describe, expect, it } from 'vitest'
 import { renderToString } from 'react-dom/server'
 import { computeChart, type ChartInput } from '../chart/engine/chart'
 import ThaiView from '../arts/thai/ThaiView'
-import VedicView from './vedic/VedicView'
+import VedicView from '../arts/vedic/VedicView'
 import WesternView from '../arts/western/WesternView'
 import { TERMS_EN, jargonCells } from './plainViews.check'
 

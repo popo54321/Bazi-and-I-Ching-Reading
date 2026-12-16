@@ -6,7 +6,7 @@ import { _resetPeopleCache } from '../people/people'
 import MatchPage from './MatchPage'
 import { branchRelation } from './east'
 import { compare, matchText, overallTone } from './match'
-import { ashtakoota, vashyaOf, vedicMatch } from './south'
+import { ashtakoota, vashyaOf, vedicMatch } from '../arts/vedic/match'
 import type { ArtMatch } from './types'
 
 const mem = new Map<string, string>()

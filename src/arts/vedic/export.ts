@@ -1,16 +1,15 @@
-// Calendar export for Vedic astrology (the Hindu panchang). Thai astrology's section is in arts/thai/export.ts.
-import { LUNAR_MONTHS, TARAS, panchangMonth, personalDay, type PanchangDay } from '../../../systems/vedic/panchang'
-import { vedicExtras, vedicFromChart, vedicReading, vedicText } from '../../../systems/vedic/reading'
-import { NAKSHATRAS, RASHI, SIGN_EN, VARA, YOGAS, karanaName, subPeriods, tithiName, type VedicChart } from '../../../systems/vedic/vedic'
-import { byMonths, cached, dateTimeIn, isoIn, offsetLabel, timeOn, type ExportCtx, type ExportPerson } from '../context'
-import { dashList as list } from '../../../core/text'
-import { WEEKDAY, type DayRef } from '../range'
-import { isoOf } from '../../../core/time'
-import type { ArtExport } from './types'
+// Vedic astrology's section of the calendar export (src/export/calendar): the Hindu panchang day by
+// day, the dasha periods and Saturn's phases in the range, and the reading.
+import { LUNAR_MONTHS, TARAS, panchangMonth, personalDay, type PanchangDay } from './panchang'
+import { vedicExtras, vedicFromChart, vedicReading, vedicText } from './reading'
+import { NAKSHATRAS, RASHI, SIGN_EN, VARA, YOGAS, karanaName, subPeriods, tithiName, type VedicChart } from './vedic'
+import { byMonths, cached, dateTimeIn, isoIn, offsetLabel, timeOn, type ExportCtx, type ExportPerson } from '../../export/calendar/context'
+import { dashList as list } from '../../core/text'
+import { WEEKDAY, type DayRef } from '../../export/calendar/range'
+import { isoOf } from '../../core/time'
+import type { ArtExport } from '../../export/calendar/arts/types'
 
 const wd = (d: DayRef) => `${d.iso} ${WEEKDAY[d.weekday]}`
-
-// ---------- Vedic astrology and the panchang ----------
 
 const vc = (p: ExportPerson): VedicChart => cached(p.chart, 'vedic', () => vedicFromChart(p.chart))
 const range = (ctx: ExportCtx): [number, number] => {

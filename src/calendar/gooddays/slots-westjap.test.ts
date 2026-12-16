@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import { computeChart } from '../../chart/engine/chart'
 import { PURPOSES } from '../goodDays'
-import { BANGKOK } from '../../systems/vedic/panchang'
+import { BANGKOK } from '../../arts/vedic/panchang'
 import { artDay, findDays } from './finder'
 import { gdPerson, type GdPerson } from './person'
 import { pad2 } from '../../core/time'

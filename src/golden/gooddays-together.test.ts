@@ -15,7 +15,7 @@ import { TERM } from '../calendar/gooddays/term'
 import { ART_ORDER } from '../calendar/gooddays/types'
 import { toIcs } from '../calendar/ics'
 import { purposeById } from '../calendar/purposes'
-import { BANGKOK } from '../systems/vedic/panchang'
+import { BANGKOK } from '../arts/vedic/panchang'
 import { LANGS, TODAY, head } from './fixtures'
 import { PURPOSE_IDS, dayText, rankedText, run } from './gooddaysText'
 

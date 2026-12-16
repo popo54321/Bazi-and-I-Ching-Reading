@@ -18,7 +18,7 @@ import { purposeById } from '../calendar/purposes'
 import { dayLuck } from '../lucky/forPerson'
 import TodayPage from '../today/TodayPage'
 import { combinedSlots, nextGood, nowIn, slotAt } from '../today/today'
-import { BANGKOK } from '../systems/vedic/panchang'
+import { BANGKOK } from '../arts/vedic/panchang'
 import { LANGS, PEOPLE, TODAY, gdOf, head, htmlLines, inLang, savePeople, stable } from './fixtures'
 
 const LONDON: Place = { name: 'London', latitude: 51.5, longitude: -0.13, timeZone: 'Europe/London' }

@@ -5,17 +5,16 @@
 import type { YMD } from '../calendar/gooddays/types'
 import type { Verdict } from '../shared/flow'
 import type { Aspect } from '../arts/western/western'
-import type { Graha } from '../systems/vedic/vedic'
 import { thaiList } from '../i18n/thai'
 import { TH as BAZI_TH } from '../reading/baziWords.th'
 import { PLAIN_LUCK, type PlainFacts } from '../chart/plainLuck'
-import { TH as VEDIC_TH } from '../systems/vedic/words.th'
 import { TH as NINESTAR_TH } from '../systems/ninestar/words.th'
 import { PALACE_TH } from '../systems/ziwei/texts.th'
 import { NUMEROLOGY_YA_TH } from '../arts/numerology/yearAheadWords.th'
 import { THAI_YA_TH } from '../arts/thai/yearAheadWords.th'
+import { VEDIC_YA_TH } from '../arts/vedic/yearAheadWords.th'
 import { TH as WESTERN_TH } from '../arts/western/words.th'
-import type { Samjae, Strength, YaWords } from './words'
+import type { Samjae, YaWords } from './words'
 import { areasOf } from './areas'
 
 const MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม']
@@ -23,15 +22,6 @@ const SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.',
 const date = (d: YMD) => `${d.day} ${SHORT[d.month - 1]} ${d.year}`
 const list = thaiList
 
-/** The Vimshottari lords as Thai astrologers name them. */
-const GRAHA: Record<string, string> = {
-  Sun: 'ดาวอาทิตย์', Moon: 'ดาวจันทร์', Mars: 'ดาวอังคาร', Mercury: 'ดาวพุธ', Jupiter: 'ดาวพฤหัสบดี',
-  Venus: 'ดาวศุกร์', Saturn: 'ดาวเสาร์', Rahu: 'ราหู', Ketu: 'เกตุ',
-}
-const graha = (g: string) => GRAHA[g] ?? g
-const planet = (g: string) => VEDIC_TH.planetPlain[g as Graha]
-/** What a Vedic planet brings, by how strong it is in the chart. */
-const brings = (g: string, s: Strength) => (s === 'strong' ? `จะได้${planet(g).strong}` : s === 'weak' ? `ระวัง${planet(g).weak}` : `เรื่องเด่นคือ${planet(g).period}`)
 const VERDICT: Record<Verdict, string> = { favourable: 'ปีที่ดี', mixed: 'ปีกลาง ๆ มีทั้งดีและไม่ดี', challenging: 'ปีที่ต้องระวัง' }
 
 const SAMJAE_TITLE: Record<Samjae, string> = {
@@ -93,17 +83,7 @@ export const TH: YaWords = {
     luckTitle: 'ช่วงสิบปีใหม่ของชีวิตเริ่มขึ้น',
     luckTerm: (stem, branch) => `วัยจรสิบปี ${stem}${branch} (大運)`,
   },
-  vedic: {
-    monthTitle: (maha, antar) => (maha === antar ? `ช่วง${planet(maha).short}` : `ช่วง${planet(maha).short} มีเรื่อง${planet(antar).short}แทรกเข้ามา`),
-    monthText: (o) => `ไปจนถึง ${date(o.until)} ${brings(o.antar, o.as)} ${planet(o.antar).tip}`,
-    monthTerm: (maha, antar) => `มหาทศา${graha(maha)} ${maha === antar ? `อันตรทศาแรก (${graha(antar)})` : `อันตรทศา${graha(antar)}`} (วิมโศตรี)`,
-    mahaTitle: (lord) => `ชีวิตเข้าช่วงใหม่: ${planet(lord).short}`,
-    mahaText: (lord, years) => `อีก ${years} ปีข้างหน้า เรื่องเด่นคือ${planet(lord).period} ${planet(lord).tip}`,
-    mahaTerm: (lord) => `มหาทศา${graha(lord)} (วิมโศตรี)`,
-    antarTitle: (lord) => `ช่วงย่อยใหม่: ${planet(lord).short}`,
-    antarText: (lord, months, s) => `ราว ${months} เดือนข้างหน้า ${brings(lord, s)}`,
-    antarTerm: (maha, antar) => `อันตรทศา${graha(maha)}–${graha(antar)}`,
-  },
+  vedic: VEDIC_YA_TH,
   western: {
     title: (hits) => `เรื่องที่เด่น: ${list([...new Set(hits.map((a) => WESTERN_TH.plainPoint[a.b]))])}`,
     text: (hits, more) => `${hits.map((a) => WESTERN_TH.now.plainTransit(a)).join(' ')}${more > 0 ? ` และยังมีเรื่องเล็กกว่านี้อีก ${more} เรื่อง` : ''}`,

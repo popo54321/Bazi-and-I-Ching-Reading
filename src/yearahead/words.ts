@@ -13,21 +13,19 @@ import type { Palace } from '../systems/ninestar/ninestar'
 import type { PalaceName } from '../systems/ziwei/ziwei'
 import { BAZI_WORDS } from '../reading/baziWords'
 import { PLAIN_LUCK, type PlainFacts } from '../chart/plainLuck'
-import { VEDIC_WORDS } from '../systems/vedic/words'
-import type { Graha } from '../systems/vedic/vedic'
 import { WESTERN_WORDS } from '../arts/western/words'
 import { PALACE_EN } from '../systems/ninestar/ninestar'
 import { PERIOD_PLAIN } from '../systems/ninestar/plainTexts'
 import { PALACE_TEXT } from '../systems/ziwei/texts'
 import { NUMEROLOGY_YA_EN, type NumerologyYaWords } from '../arts/numerology/yearAheadWords'
 import { THAI_YA_EN, type ThaiYaWords } from '../arts/thai/yearAheadWords'
+import { VEDIC_YA_EN, type VedicYaWords } from '../arts/vedic/yearAheadWords'
 import { TH } from './words.th'
 import { andList as list } from '../core/text'
 import { areasOf } from './areas'
 import type { ArtId } from '../arts/types'
 
 
-export type Strength = 'strong' | 'mixed' | 'weak'
 export type Samjae = '들삼재' | '눌삼재' | '날삼재'
 
 /**
@@ -53,17 +51,7 @@ export interface YaWords {
     luckTitle: string
     luckTerm: (stem: Stem, branch: Branch) => string
   }
-  vedic: {
-    monthTitle: (maha: string, antar: string) => string
-    monthText: (o: { antar: string; until: YMD; as: Strength }) => string
-    monthTerm: (maha: string, antar: string) => string
-    mahaTitle: (lord: string) => string
-    mahaText: (lord: string, years: number) => string
-    mahaTerm: (lord: string) => string
-    antarTitle: (lord: string) => string
-    antarText: (lord: string, months: number, s: Strength) => string
-    antarTerm: (maha: string, antar: string) => string
-  }
+  vedic: VedicYaWords
   western: {
     title: (hits: Aspect[]) => string
     text: (hits: Aspect[], more: number) => string
@@ -119,9 +107,6 @@ const SAMJAE_TITLE: Record<Samjae, string> = {
   날삼재: 'The last of three careful years begins',
 }
 const VERDICT_WORD: Record<Verdict, string> = { favourable: 'a good year', mixed: 'a mixed year', challenging: 'a demanding year' }
-const planet = (g: string) => VEDIC_WORDS.en.planetPlain[g as Graha]
-/** What a Vedic planet brings, by how strong it is in the chart. */
-const brings = (g: string, s: Strength) => (s === 'strong' ? `expect ${planet(g).strong}` : s === 'weak' ? `watch for ${planet(g).weak}` : `the focus is ${planet(g).period}`)
 const hit = (a: Aspect) => `${a.a} ${a.name.toLowerCase()} your ${pointName(a.b)}`
 
 /** A Bazi month in plain words: what each half brings, whether it helps, and where to take care. */
@@ -169,17 +154,7 @@ export const EN: YaWords = {
     luckTitle: 'A new ten-year stretch of your life begins',
     luckTerm: (stem, branch) => `Ten-year luck pillar ${stem}${branch} (大運)`,
   },
-  vedic: {
-    monthTitle: (maha, antar) => (maha === antar ? cap(planet(maha).short) : `${cap(planet(maha).short)}, with a turn of ${planet(antar).short}`),
-    monthText: (o) => `Until ${date(o.until)}, ${brings(o.antar, o.as)}. ${planet(o.antar).tip}`,
-    monthTerm: (maha, antar) => `${maha} mahadasha, ${maha === antar ? `opening ${antar}` : antar} antardasha (Vimshottari)`,
-    mahaTitle: (lord) => `A new chapter of your life begins: ${planet(lord).short}`,
-    mahaText: (lord, years) => `For the next ${years} years the focus is ${planet(lord).period}. ${planet(lord).tip}`,
-    mahaTerm: (lord) => `${lord} mahadasha (Vimshottari)`,
-    antarTitle: (lord) => `A new stretch inside your chapter: ${planet(lord).short}`,
-    antarText: (lord, months, s) => `For about ${plural(months, 'month')}, ${brings(lord, s)}.`,
-    antarTerm: (maha, antar) => `${maha}–${antar} antardasha`,
-  },
+  vedic: VEDIC_YA_EN,
   western: {
     title: (hits) => `Focus on your ${list([...new Set(hits.map((a) => WESTERN_WORDS.en.plainPoint[a.b]))])}`,
     text: (hits, more) => `${hits.map((a) => WESTERN_WORDS.en.now.plainTransit(a)).join(' ')}${more > 0 ? ` Plus ${more} smaller ${more === 1 ? 'one' : 'ones'}.` : ''}`,
