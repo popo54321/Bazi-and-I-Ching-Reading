@@ -1,7 +1,7 @@
 // Thai words for the Zi Wei Dou Shu reading. Same shape as EN in words.ts.
 // Chinese terms stay in Chinese in the detailed reading; plain mode has none.
 // Palaces are ตำหนัก and the four transformations are ดาวแปร throughout,
-// as on the Today page (src/today/hourGuide.ts).
+// as on the Today page (src/pages/today/).
 import { thaiList } from '../../i18n/thai'
 import { PATTERN_TH, PLAIN_AREA_TH, PLAIN_BODY_TH, PLAIN_STAR_TH, plainCareTh, plainGoodTh, plainInTh, plainPatternTh, plainPeriodTh } from './plainTexts.th'
 import { AUX_TH, BRIGHT_TH, HUA_TH, MAIN_STAR_TH, MINOR_TH, PAIR_TH, PALACE_TH, STRENGTH_BRIEF_TH } from './texts.th'

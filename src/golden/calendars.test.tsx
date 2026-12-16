@@ -10,7 +10,7 @@ vi.hoisted(() => {
 })
 import { renderToString } from 'react-dom/server'
 import { getCalendar, getSolarTerms, parseChart, toCsv, toMarkdown } from '../core/almanac'
-import CalendarPage from '../calendar/CalendarPage'
+import CalendarPage from '../pages/calendar/CalendarPage'
 import { fsMonth } from '../arts/flyingstars/calendarDays'
 import { nineStarMonth } from '../arts/ninestar/ninestar'
 import { numerologyMonth } from '../arts/numerology/calendarDays'

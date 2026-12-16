@@ -10,10 +10,10 @@ vi.hoisted(() => {
 })
 import { renderToString } from 'react-dom/server'
 import { compare, matchText } from '../match/match'
-import MatchPage from '../match/MatchPage'
+import MatchPage from '../pages/match/MatchPage'
 import type { MatchPerson, Purpose } from '../match/types'
 import { yearAhead } from '../yearahead/yearAhead'
-import YearAheadPage from '../yearahead/YearAheadPage'
+import YearAheadPage from '../pages/yearahead/YearAheadPage'
 import { LANGS, PEOPLE, TODAY, gdOf, head, htmlLines, inLang, savePeople, stableLite } from './fixtures'
 
 const matchPerson = (i: number): MatchPerson => ({ ...gdOf(PEOPLE[i]), names: { birth: PEOPLE[i].birthName } })

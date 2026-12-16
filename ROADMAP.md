@@ -23,7 +23,7 @@ Po has given full authority to decide details and keep going until everything is
 Done in #35 (15 December 2026). It held:
 
 - the rename to **Destiny Atlas** (title, header, favicon, README, HANDOVER), tagline "Your chart and your good days, from six traditions";
-- the first tab as an old pulp-adventure map with a compass, each culture a place to tap (`src/home/AtlasHome.tsx`, `atlas.css`); "Oracle Isle" opens the Fortune telling tab;
+- the first tab as an old pulp-adventure map with a compass, each culture a place to tap (`src/pages/home/AtlasHome.tsx`, `atlas.css`); "Oracle Isle" opens the Fortune telling tab;
 - Good days: the "Days to search" box can now be emptied and retyped (it used to stick at 0, which Po reported with a screenshot);
 - Good days: sorted by best score first, then by date, with a "Sort by" choice;
 - Thai and Chinese translation added to the future plan in HANDOVER section 6;

@@ -1,0 +1,32 @@
+import { tr } from '../../i18n/lang'
+import type { numerologyChart } from './reading'
+import type { NumerologyWords } from './words'
+import type { PlainNumerologyView } from './plainView'
+
+type NumerologyChart = ReturnType<typeof numerologyChart>
+
+/** The Chaldean numbers from the birth day, the date and the name. */
+export default function ChaldeanCard({ c, w, pv }: { c: NumerologyChart; w: NumerologyWords; pv: PlainNumerologyView }) {
+  return (
+    <section className="card nu-chart">
+      <h3>
+        {pv.chaldeanTitle[0]} <span className="nu-term">{pv.chaldeanTitle[1]}</span>
+      </h3>
+      <p>
+        {pv.fromDay} <b>{c.chaldean.birth.birthNumber}</b> ({w.theme[c.chaldean.birth.birthNumber]}) · {pv.fromDate} <b>{c.chaldean.birth.destinyCompound}/{c.chaldean.birth.destiny}</b> ({w.theme[c.chaldean.birth.destiny]})
+        {c.chaldean.name && (
+          <>
+            {' '}· {pv.fromName} {c.chaldean.name.name.toLowerCase().replace(/\b[a-z]/g, (x) => x.toUpperCase())} <b>{c.chaldean.name.compound}/{c.chaldean.name.single}</b> ({w.theme[c.chaldean.name.single]})
+            {c.chaldean.name.compound !== c.chaldean.name.total && <span className="muted">
+                {' '}
+                ({tr({ en: 'total', th: 'รวม' })} {c.chaldean.name.total})
+              </span>}
+          </>
+        )}
+      </p>
+      <p className="small muted">
+        {tr({ en: 'Chaldean values', th: 'ค่าแบบแคลเดียน' })}: 1 A I J Q Y · 2 B K R · 3 C G L S · 4 D M T · 5 E H N X · 6 U V W · 7 O Z · 8 F P. {pv.chaldeanNote}
+      </p>
+    </section>
+  )
+}
