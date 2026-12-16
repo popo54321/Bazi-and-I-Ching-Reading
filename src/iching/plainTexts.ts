@@ -1,6 +1,6 @@
 // Everyday-English pieces for the I Ching reading's plain mode.
 // No art terms and no Chinese script: written for someone who has never cast a reading.
-import type { Element } from '../shared/ganzhi'
+import type { Element } from '../core/ganzhi'
 import type { CastInput, Relation, Strength, Tone } from './cast'
 import type { Topic } from './texts'
 

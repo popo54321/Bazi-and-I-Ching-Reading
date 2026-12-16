@@ -5,7 +5,7 @@
 // from the day stem; the line that stands for the question (用神) is then judged
 // by the month, the day, the void (旬空) and the moving lines.
 import { Solar } from 'lunar-typescript'
-import { BRANCHES, BRANCH_INFO, CONTROLS, GENERATES, STEMS, type Branch, type Element, type Stem } from '../../shared/ganzhi'
+import { BRANCHES, BRANCH_INFO, CONTROLS, GENERATES, SIX_COMBINE, STEMS, pairKey, type Branch, type Element, type Stem } from '../../core/ganzhi'
 import { hexagramByLines, trigramByLines, type Hexagram, type Line, type Trigram } from '../../iching/data'
 import { pick, type Lang } from '../../i18n/lang'
 import { LIUYAO_WORDS, type Season } from './words'
@@ -109,8 +109,8 @@ const FIRST_SPIRIT: Record<Stem, number> = { 甲: 0, 乙: 0, 丙: 1, 丁: 1, 戊
 
 const bi = (b: Branch) => BRANCHES.indexOf(b)
 export const clashes = (a: Branch, b: Branch) => Math.abs(bi(a) - bi(b)) === 6
-const COMBINE = new Set(['子丑', '寅亥', '卯戌', '辰酉', '巳申', '午未'])
-export const combines = (a: Branch, b: Branch) => COMBINE.has(a + b) || COMBINE.has(b + a)
+/** 六合, from the shared table. */
+export const combines = (a: Branch, b: Branch) => SIX_COMBINE.has(pairKey(a, b))
 /** The two void branches (旬空) of the ten-day week a day pillar is in. */
 export function voidOf(stem: Stem, branch: Branch): [Branch, Branch] {
   const start = (bi(branch) - STEMS.indexOf(stem) + 12) % 12

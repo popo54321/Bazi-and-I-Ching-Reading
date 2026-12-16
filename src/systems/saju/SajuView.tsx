@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import type { ChartResult } from '../../chart/engine/chart'
 import ReadingView from '../../reading/ReadingView'
-import { BRANCH_INFO, STEM_INFO, type Element } from '../../shared/ganzhi'
+import { BRANCH_INFO, STEM_INFO, type Element } from '../../core/ganzhi'
 import CopyText from '../CopyText'
 import { BRANCH_KO, ELEMENT_HANJA, ELEMENT_KO, STAGE_KO, STEM_KO, TEN_GOD_KO, elKo, gzKo } from './korean'
 import { sajuReading, sajuText, sajuYearOf } from './reading'

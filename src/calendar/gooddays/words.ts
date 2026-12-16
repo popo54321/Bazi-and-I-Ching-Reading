@@ -4,8 +4,7 @@
 // word; the Thai is in words.th.ts. Sentences are functions that take the facts.
 import type { Lang } from '../../i18n/lang'
 import { enActivity } from '../almanac'
-import { BRANCH_INFO, type Branch, type Element, type Stem } from '../../shared/ganzhi'
-import type { PillarName } from '../interactions'
+import { BRANCH_INFO, type Branch, type Element, type Stem, type PillarName } from '../../core/ganzhi'
 import type { Role } from '../purposes'
 import type { Body, Sign } from '../../astro/ephemeris'
 import { DAY_PLANET_EN, DAY_PLANET_TH, S, type DayPlanet } from '../../systems/thai/thai'

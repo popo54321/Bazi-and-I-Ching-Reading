@@ -6,7 +6,7 @@ import type { Lang } from '../../i18n/lang'
 import { DAY_MASTER } from '../../reading/texts'
 import type { Pattern, PillarKey, Structure } from '../../shared/analysis'
 import type { Verdict } from '../../shared/flow'
-import { BRANCH_INFO, type Branch, type Element, type Stem, type TenGod } from '../../shared/ganzhi'
+import { BRANCH_INFO, type Branch, type Element, type Stem, type TenGod } from '../../core/ganzhi'
 import { BRANCH_TTI, GROUP_KO, STAGE_KO, elKo, godKo, gzKo, stageKo } from './korean'
 import {
   AREA_PLAIN,

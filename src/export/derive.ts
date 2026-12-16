@@ -1,6 +1,6 @@
 // Standard Bazi lookup tables and derived facts.
 import type { Element, Stem, Branch, PillarInput, BaziChartInput, LuckPillarInput } from "./types";
-import { STEM_INFO, BRANCH_INFO, splitGanZhi } from "../shared/ganzhi";
+import { STEM_INFO, BRANCH_INFO, splitGanZhi, tenGod as sharedTenGod, type TenGod as SharedTenGod } from "../core/ganzhi";
 import { LunarUtil, Solar } from "lunar-typescript";
 import { analyseChart, palaces } from "../shared/analysis";
 import { assessPillar } from "../shared/flow";
@@ -12,9 +12,6 @@ export const BRANCHES = BRANCH_INFO;
 
 const STEM_ORDER = Object.keys(STEMS) as Stem[];
 const BRANCH_ORDER = Object.keys(BRANCHES) as Branch[];
-const ELEMENTS: Element[] = ["Wood", "Fire", "Earth", "Metal", "Water"];
-const produces = (e: Element): Element => ELEMENTS[(ELEMENTS.indexOf(e) + 1) % 5];
-const controls = (e: Element): Element => ELEMENTS[(ELEMENTS.indexOf(e) + 2) % 5];
 
 export type TenGod =
   | "Friend 比肩" | "Rob Wealth 劫財"
@@ -23,16 +20,17 @@ export type TenGod =
   | "Seven Killings 七殺" | "Direct Officer 正官"
   | "Indirect Resource 偏印" | "Direct Resource 正印";
 
+/** The export's labels for the shared Ten Gods: English with traditional characters. */
+const TEN_GOD_LABEL: Record<SharedTenGod, TenGod> = {
+  比肩: "Friend 比肩", 劫财: "Rob Wealth 劫財",
+  食神: "Eating God 食神", 伤官: "Hurting Officer 傷官",
+  偏财: "Indirect Wealth 偏財", 正财: "Direct Wealth 正財",
+  七杀: "Seven Killings 七殺", 正官: "Direct Officer 正官",
+  偏印: "Indirect Resource 偏印", 正印: "Direct Resource 正印",
+};
+
 /** Ten God of `other` relative to the Day Master `dm`. */
-export function tenGod(dm: Stem, other: Stem): TenGod {
-  const a = STEMS[dm], b = STEMS[other];
-  const same = a.polarity === b.polarity;
-  if (b.element === a.element) return same ? "Friend 比肩" : "Rob Wealth 劫財";
-  if (b.element === produces(a.element)) return same ? "Eating God 食神" : "Hurting Officer 傷官";
-  if (b.element === controls(a.element)) return same ? "Indirect Wealth 偏財" : "Direct Wealth 正財";
-  if (a.element === controls(b.element)) return same ? "Seven Killings 七殺" : "Direct Officer 正官";
-  return same ? "Indirect Resource 偏印" : "Direct Resource 正印";
-}
+export const tenGod = (dm: Stem, other: Stem): TenGod => TEN_GOD_LABEL[sharedTenGod(dm, other)];
 
 export interface DerivedPillar {
   stem: Stem;

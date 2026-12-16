@@ -3,7 +3,7 @@
 // art's own Thai word set, so the page reads the same as the art's reading.
 import type { YMD } from '../calendar/gooddays/types'
 import type { Verdict } from '../shared/flow'
-import type { Element, TenGod } from '../shared/ganzhi'
+import type { Element, TenGod } from '../core/ganzhi'
 import { thaiList } from '../i18n/thai'
 import { ELEMENT, TH as BAZI_TH } from '../reading/baziWords.th'
 import { TH as NINESTAR_TH } from '../systems/ninestar/words.th'

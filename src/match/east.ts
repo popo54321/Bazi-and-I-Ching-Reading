@@ -1,9 +1,8 @@
 // Compatibility in the East Asian arts: Bazi 合婚, Korean 궁합, Nine Star Ki 相性, Zi Wei 合盤 and
 // the Eight Mansions Gua match of feng shui.
-import { DESTRUCTION, PUNISHMENT, SELF_PUNISH, SIX_CLASH, SIX_COMBINE, SIX_HARM, STEM_CLASH, STEM_COMBINE, THREE_HARMONY, pairKey } from '../calendar/interactions'
+import { DESTRUCTION, PUNISHMENT, SELF_PUNISH, SIX_CLASH, SIX_COMBINE, SIX_HARM, STEM_CLASH, STEM_COMBINE, THREE_HARMONY, WONJIN, pairKey, tenGod, type Branch, type Element, type Stem, type TenGod } from '../core/ganzhi'
 import { weightedPoints } from '../shared/analysis'
-import { tenGod, type Branch, type Element, type Stem, type TenGod } from '../shared/ganzhi'
-import { sajuChart, WONJIN, type SajuChart } from '../systems/saju/saju'
+import { sajuChart, type SajuChart } from '../systems/saju/saju'
 import { BRANCH_KO, BRANCH_TTI, STEM_KO } from '../systems/saju/korean'
 import { relation, STARS, type Star } from '../systems/ninestar/ninestar'
 import { huaOf, lunarOf, type PalaceName, type ZiweiChart } from '../systems/ziwei/ziwei'

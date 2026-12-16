@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BRANCHES, STEMS, type Branch, type Stem } from '../shared/ganzhi'
+import { BRANCHES, STEMS, type Branch, type Stem } from '../core/ganzhi'
 import { castYao, judge, YAO_TOPICS } from './liuyao/liuyao'
 import { EN as YAO_EN } from './liuyao/words'
 import { TH as YAO_TH } from './liuyao/words.th'

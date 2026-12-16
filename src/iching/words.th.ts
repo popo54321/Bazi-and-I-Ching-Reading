@@ -4,7 +4,7 @@
 // 卦 กว้า, trigram ลักษณ์ (as in the Flying Stars and Nine Star Ki words),
 // 動爻 เส้นเคลื่อน, 體 ตัว, 用 เรื่อง, 本卦 กว้าหลัก, 互卦 กว้าซ้อน, 變卦 กว้าแปร.
 import { thaiList } from '../i18n/thai'
-import { ELEMENT_CN, type Element } from '../shared/ganzhi'
+import { ELEMENT_CN, type Element } from '../core/ganzhi'
 import { RELATION_INFO, branchNumber, mod, type CastInput, type CastSteps, type Relation, type Strength, type Tone } from './cast'
 import type { Hexagram, Trigram } from './data'
 import { DIRECTIONS, splitWords, SIGN_GROUPS } from './signs'

@@ -8,7 +8,7 @@ import { PALACE_EN, STARS, type Palace, type Relation, type Star } from '../syst
 import { PALACE_TEXT } from '../systems/ziwei/texts'
 import type { PalaceName } from '../systems/ziwei/ziwei'
 import { THEME } from '../systems/numerology/texts'
-import { BRANCH_INFO, ELEMENT_CN, TEN_GOD_EN, type Branch, type Element, type TenGod } from '../shared/ganzhi'
+import { BRANCH_INFO, ELEMENT_CN, TEN_GOD_EN, type Branch, type Element, type TenGod } from '../core/ganzhi'
 import { DAY_PLANET_EN, DAY_PLANET_TH, SIGN_EN as THAI_SIGN_EN, S } from '../systems/thai/thai'
 import { NAKSHATRAS, RASHI, SIGN_EN as V_SIGN_EN, type Graha } from '../systems/vedic/vedic'
 import { TARAS } from '../systems/vedic/panchang'

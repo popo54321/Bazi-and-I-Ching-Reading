@@ -3,7 +3,7 @@
 // reasons stay available under "Details".
 import type { FlowAssessment } from '../shared/flow'
 import type { PillarKey, StrengthResult } from '../shared/analysis'
-import type { Element, TenGod } from '../shared/ganzhi'
+import type { Element, TenGod } from '../core/ganzhi'
 import type { Lang } from '../i18n/lang'
 import { BAZI_WORDS } from '../reading/baziWords'
 

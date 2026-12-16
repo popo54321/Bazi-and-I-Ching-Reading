@@ -11,7 +11,7 @@ import {
   type Element,
   type Stem,
   type TenGod,
-} from '../../shared/ganzhi'
+} from '../../core/ganzhi'
 import {
   localToUtc,
   trueSolarOffsetMinutes,

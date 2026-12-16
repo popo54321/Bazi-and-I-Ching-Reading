@@ -1,7 +1,7 @@
 // "My chart": the chart the user marks as their own, shared with the calendar,
 // the good-day finder and the reading. Kept in localStorage.
 import { useSyncExternalStore } from 'react'
-import { isBranch, isStem, type Branch, type Stem } from './ganzhi'
+import { isBranch, isStem, type Branch, type Stem } from '../core/ganzhi'
 import { analyseChart, type ChartAnalysis, type PillarKey, type SimplePillar } from './analysis'
 
 export interface MyChart {

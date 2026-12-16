@@ -26,7 +26,7 @@ import { activityWord, almanacFor, directionWord, OFFICER_TH } from './almanac';
 import { tr, useLang, type Lang } from '../i18n/lang';
 import { thaiList } from '../i18n/thai';
 import { TEN_GOD as TEN_GOD_TH, TH as BAZI_TH } from '../reading/baziWords.th';
-import type { Relation } from './interactions';
+import type { Relation } from '../core/ganzhi';
 import { MONTHS_SHORT_TH, MONTHS_TH, SOLAR_TERM_TH, WEEKDAY_TH } from './words.th';
 import { download } from '../core/text';
 

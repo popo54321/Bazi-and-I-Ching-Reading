@@ -4,7 +4,7 @@
 // Terms: Day Master = ธาตุประจำตัว, Ten Gods = สิบเทพ, luck pillars = วัยจร,
 // 財 = ธาตุทรัพย์, 官 = ธาตุอำนาจ, 印 = ธาตุอุปถัมภ์, 食傷 = ธาตุแสดงออก,
 // 比劫 = ธาตุเพื่อน (the same words as src/lucky/lucky.ts).
-import type { Branch, Element, Stem, TenGod } from '../shared/ganzhi'
+import type { Branch, Element, Stem, TenGod } from '../core/ganzhi'
 import type { PillarKey, StrengthLabel, Structure } from '../shared/analysis'
 import type { Verdict } from '../shared/flow'
 import { thaiList } from '../i18n/thai'

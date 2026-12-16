@@ -3,7 +3,7 @@
 // for work…), then the hour (流時) whose stem brings 化祿 to that palace.
 import { ZIWEI_USE } from './hourUse'
 import { HOUR_RANGES } from '../almanac'
-import { BRANCHES, STEMS, type Branch, type Stem } from '../../shared/ganzhi'
+import { BRANCHES, STEMS, type Branch, type Stem } from '../../core/ganzhi'
 import { flowDay, huaOf, mod, palaceOf, sanFang, type PalaceName, type ZiweiChart } from '../../systems/ziwei/ziwei'
 import { ZIWEI_WORDS } from '../../systems/ziwei/words'
 import { doubleHours } from './chinese'

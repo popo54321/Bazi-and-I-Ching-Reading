@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { Solar } from 'lunar-typescript'
 import { analyseChart, kongWang, mingGua, palaces, type SimplePillar } from './analysis'
-import { splitGanZhi } from './ganzhi'
+import { splitGanZhi } from '../core/ganzhi'
 import { flowYears, yearGanZhi } from './flow'
 
 // Reference chart: 15 April 1994, 09:31, Bangkok, male. 甲戌 戊辰 辛未 癸巳.

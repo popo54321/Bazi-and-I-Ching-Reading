@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { Solar } from 'lunar-typescript'
 import { computeChart, lifeStage } from '../../chart/engine/chart'
-import { STEMS } from '../../shared/ganzhi'
+import { STEMS } from '../../core/ganzhi'
 import { dayPillar, koreanMonth, lunarDate, solarOfLunar } from './almanac'
 import { JIJANGGAN } from './korean'
 import { johuStems, sajuChart, samjaeBranches, seun, shinsal12, SHINSAL12 } from './saju'

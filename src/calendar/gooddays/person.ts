@@ -1,7 +1,7 @@
 // The person the Good days finder reads for: every art's own view of one birth chart.
 import type { ChartResult } from '../../chart/engine/chart'
 import type { SimplePillar, StrengthResult } from '../../shared/analysis'
-import type { Branch } from '../../shared/ganzhi'
+import type { Branch } from '../../core/ganzhi'
 import { thaiChart, type DayPlanet } from '../../systems/thai/thai'
 import { westernChart, type WesternChart } from '../../systems/western/western'
 import { nineStarChart, solarYearMonth, type NineStarChart } from '../../systems/ninestar/ninestar'

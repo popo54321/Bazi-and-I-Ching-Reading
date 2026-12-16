@@ -1,10 +1,9 @@
 // Good-day finder (擇日): ranks days for a purpose using the almanac, then the
 // person's own chart (useful elements and clashes), and picks the best hours.
 import { Solar } from 'lunar-typescript'
-import { BRANCH_INFO, STEM_INFO, type Branch, type Stem } from '../shared/ganzhi'
+import { BRANCH_INFO, STEM_INFO, type Branch, type Stem, SIX_CLASH, pairKey } from '../core/ganzhi'
 import type { SimplePillar, StrengthResult } from '../shared/analysis'
 import { assessPillar, type Verdict } from '../shared/flow'
-import { SIX_CLASH, pairKey } from './interactions'
 import { almanacFor, enActivity, type Almanac, type AlmanacHour } from './almanac'
 import type { Purpose } from './purposes'
 export { PURPOSES, PURPOSE_GROUPS, ruleId, forPurpose, purposeById, type Purpose, type PurposeGroup } from './purposes'

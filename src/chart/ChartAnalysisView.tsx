@@ -1,4 +1,4 @@
-import { ELEMENT_CN, type Element } from '../shared/ganzhi'
+import { ELEMENT_CN, type Element } from '../core/ganzhi'
 import { STRUCTURE_ZH, type ChartAnalysis, type PillarKey } from '../shared/analysis'
 import type { ChartResult } from './engine/chart'
 import { pick, useLang } from '../i18n/lang'

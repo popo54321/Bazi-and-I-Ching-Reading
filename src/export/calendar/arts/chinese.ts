@@ -1,12 +1,11 @@
 // Calendar export for the Chinese arts: Bazi with the Chinese almanac, Zi Wei Dou Shu and Flying Stars.
 import { almanacFor, enActivity, OFFICER_EN } from '../../../calendar/almanac'
 import { getCalendar, type CalendarDay } from '../../../calendar/days'
-import { pillarText } from '../../../calendar/ganzhi'
 import { zoneOffsetMinutes, localToUtc } from '../../../chart/engine/time'
 import { toExportChart } from '../../../chart/engine/toExport'
 import { baziReading } from '../../../reading/baziReading'
 import { assessPillar, type FlowAssessment } from '../../../shared/flow'
-import { TEN_GOD_EN } from '../../../shared/ganzhi'
+import { TEN_GOD_EN, pillarText } from '../../../core/ganzhi'
 import { formatChartForClaude } from '../../formatForClaude'
 import { ACTIVITY_EN as FS_ACTIVITY, fsMonth, type Activity, type FsDay } from '../../../systems/flyingstars/calendarDays'
 import { BAD_MANSIONS, BRANCH_ANIMAL, BRANCHES, GOOD_MANSIONS, kuaProfile, monthOverlay, yearOverlay, type Overlay, type Palace } from '../../../systems/flyingstars/flyingstars'

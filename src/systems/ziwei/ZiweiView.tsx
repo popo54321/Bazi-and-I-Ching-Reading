@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { ChartResult } from '../../chart/engine/chart'
-import { BRANCHES } from '../../shared/ganzhi'
+import { BRANCHES } from '../../core/ganzhi'
 import ReadingView from '../../reading/ReadingView'
 import CopyText from '../CopyText'
 import Board from './Board'

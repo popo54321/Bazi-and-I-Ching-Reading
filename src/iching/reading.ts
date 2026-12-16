@@ -1,5 +1,5 @@
 import type { Reading, ReadingSection } from '../reading/types'
-import { ELEMENT_CN, STEM_INFO, BRANCH_INFO, STEMS, BRANCHES, type Element } from '../shared/ganzhi'
+import { ELEMENT_CN, STEM_INFO, BRANCH_INFO, STEMS, BRANCHES, type Element } from '../core/ganzhi'
 import { pick, type Lang } from '../i18n/lang'
 import { RELATION_INFO, type PlumReading, type Relation } from './cast'
 import type { Hexagram, Trigram } from './data'
