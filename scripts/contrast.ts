@@ -322,7 +322,16 @@ async function main() {
           await go('calendar')
           await each('.cal-groups button.person-chip', async (g) => {
             await audit(`calendar ${g}`)
-            await each('.cal-arts button.person-chip', (a) => audit(`calendar ${g} / ${a}`))
+            await each('.cal-arts button.person-chip', async (a) => {
+              await audit(`calendar ${g} / ${a}`)
+              // Tap the 20th so the day's own notes and the "Your day" reading are measured too.
+              const day = page.locator('.grid button.day').nth(19)
+              if (await day.count()) {
+                await day.click()
+                await settle(page)
+                await audit(`calendar ${g} / ${a}, day 20`)
+              }
+            })
           })
         }
         await go('read')
