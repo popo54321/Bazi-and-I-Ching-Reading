@@ -100,10 +100,10 @@ Po's words: there are many ways to form the trigrams in Plum Blossom, even from 
 - [x] Every tab, every art, both on a narrow phone width and a tablet width.
 - Done on 15 December 2026 with a script that opened every tab, every art pill and every calendar art on the live site at 390 px and 820 px (and 320 px for small phones), looking for anything wider than the screen and for page errors. There were no page errors. Six things ran off the right edge on a phone: the Bazi four-pillars table, the Thai, Indian and Western month grids, a long select on Export, a select on the finger-reckoning page, and the two-column cards on Readings at 320 px. All are fixed: grid columns can now shrink below their content, long words hyphenate, and selects never grow wider than their box. Installing on a real phone still needs Po's own phone.
 
-### 10. Thai translation (future plan, Po asked)
+### 10. Thai translation (Po asked): merged
 
-- [ ] Move every reading text into per-language text files, so rules and words are kept apart. This is the biggest job.
-- [ ] Thai ภาษาไทย for the whole app, plain-English mode included, with a language switch. Thai terms the Thai art already uses stay as they are.
+- [x] Move every reading text into per-language text files, so rules and words are kept apart. This is the biggest job. Done in #56 to #65: each art and shared page has `words.ts` (English) and `words.th.ts` (Thai).
+- [x] Thai ภาษาไทย for the whole app, plain-English mode included, with a language switch. Thai terms the Thai art already uses stay as they are. Done in #56 to #65. Export documents, calendar files and "Copy for Claude" text stay English, because an AI or another app reads them.
 - [x] ~~Chinese 中文 beside it.~~ Po scrapped the Chinese translation on 15 December 2026.
 
 ### 11. Self-updating Android app (Po asked, 15 December 2026; after step 12, with step 7's APK)
@@ -126,14 +126,17 @@ Po's words: the app should "look the same, work the same", but the inside should
 - [ ] Do it in small pull requests, one area at a time, never one huge change.
 - [ ] Leave room for step 13 (Po asked, 16 December 2026). Arts sit under a top level of sections, so a new section such as spellcraft can be added later as one more folder plus one registry entry, with nothing else rewritten. The home page, the header tabs, the language words and the looks read their lists from that registry. Build only the structure here, not the new sections.
 
-### 13. Magic is Real: a wider app (Po asked, 16 December 2026; later, after every step above)
+### 13. A wider app, working name "Magic is Real" (Po asked, 16 December 2026; later, after every step above)
 
 Po wants the app to grow past birth charts and day charts into practice and belief. Finish the steps above first: this is not the priority.
 
-- [ ] Rename the app to "Magic is Real" or a similar name Po picks. The storage keys keep their `bazi.` start.
+- [ ] Give the app a new name. "Magic is Real" is only a working name: Po and Claude choose the real one together once every step above is finished. The storage keys keep their `bazi.` start.
 - [ ] The first page splits into sections by type: spellcraft, herbs and plants, witchcraft, pagan traditions, local beliefs about magic, fortune telling, and the day charts and readings that exist now. Each section then breaks down into its arts, the way the chart arts do now.
 - [ ] The new sections cover rituals and how to practise and perform them, with each tradition's own sources, in the same plain words as the rest of the app.
 - [ ] Ask Po which sections and traditions come first before writing any of them.
+- [ ] A feng shui compass, like the 羅盤 (luopan) a ซินแส uses (Po asked, 16 December 2026). The phone's own compass reads which way the door or the house faces, and the app turns that into a house reading with the Flying Stars it already works out: the facing and sitting directions, the 24 mountains, and the house's star chart for its period. Point out that metal and magnets near the phone throw the reading off, and let the user type a direction in by hand when the phone has no compass. iPhone browsers ask permission before giving the direction.
+- [ ] Aim: the most complete app for spiritual beliefs and superstitions, built one section at a time.
+- [x] A notice that the app is for entertainment only and cannot predict the future: in the footer of every page and on the map home (Po asked, 16 December 2026, #65). Keep it on every new section.
 
 ## Working rules (from HANDOVER section 4)
 

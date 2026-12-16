@@ -64,3 +64,4 @@
 .atlas-link .small { display: block; }
 .atlas-link-icon { font-size: 1.6rem; line-height: 1; }
 .atlas-link:hover { border-color: var(--gold); }
+.atlas-fun { color: var(--muted); font-style: italic; margin-top: 0.4rem; }

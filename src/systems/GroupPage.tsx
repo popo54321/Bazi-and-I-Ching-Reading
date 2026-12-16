@@ -2,12 +2,13 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { ChartResult } from '../chart/engine/chart'
 import BaziView from './bazi/BaziView'
 import FlyingStarsView from './flyingstars/FlyingStarsView'
-import { readyArts, useOpenSections, type GroupInfo } from './groups'
+import { groupText, readyArts, useOpenSections, type GroupInfo } from './groups'
+import { tr, useLang } from '../i18n/lang'
 import NineStarView from './ninestar/NineStarView'
 import { useNameEntry } from './numerology/names'
 import NumerologyView from './numerology/NumerologyView'
 import SajuView from './saju/SajuView'
-import { systemInfo, type SystemId } from './systems'
+import { systemText, type SystemId } from './systems'
 import ThaiView from './thai/ThaiView'
 import { GROUP_THEME, groupThemeStyle, themeStyle } from './themes'
 import TogetherCard from './TogetherCard'
@@ -62,6 +63,8 @@ export default function GroupPage({
   focus?: SystemId | null
   onFocused?: () => void
 }) {
+  const [lang] = useLang()
+  const g = groupText(group, lang)
   const arts = useMemo(() => readyArts(group), [group])
   const [isOpen, setOpen] = useOpenSections()
   const [today] = useState(() => new Date())
@@ -70,8 +73,8 @@ export default function GroupPage({
   const birthName = entry.birth ?? name
   const { current, thai, y } = entry
   const together = useMemo(
-    () => readTogether(group.id, arts, chart, { today, personId, names: { birth: birthName, current, thai, y } }),
-    [group.id, arts, chart, today, personId, birthName, current, thai, y],
+    () => readTogether(group.id, arts, chart, { today, personId, names: { birth: birthName, current, thai, y } }, lang),
+    [group.id, arts, chart, today, personId, birthName, current, thai, y, lang],
   )
 
   const jump = (id: SystemId) => {
@@ -93,24 +96,24 @@ export default function GroupPage({
     <div className="group-page">
       <header className="card group-head art-theme" style={groupThemeStyle(group.id)} data-art={GROUP_THEME[group.id]}>
         <h2>
-          {group.name} tradition {group.native !== group.name && <span className="native">{group.native}</span>}
+          {tr({ en: `${g.name} tradition`, th: `ศาสตร์${g.name}` })} {group.native !== group.name && <span className="native">{group.native}</span>}
         </h2>
-        <p>{group.origin}</p>
-        {group.extra && (
+        <p>{g.origin}</p>
+        {g.extra && (
           <p className="small">
-            {group.extra} <a href="#iching">Open the I Ching tab</a>
+            {g.extra} <a href="#iching">{tr({ en: 'Open the I Ching tab', th: 'เปิดแท็บอี้จิง' })}</a>
           </p>
         )}
       </header>
 
       {arts.length > 1 && (
-        <nav className="jump-bar" aria-label={`${group.name} arts`}>
-          <span className="small muted">Jump to:</span>
+        <nav className="jump-bar" aria-label={tr({ en: `${g.name} arts`, th: `ศาสตร์${g.name}` })}>
+          <span className="small muted">{tr({ en: 'Jump to:', th: 'ไปที่:' })}</span>
           <button className="person-chip" onClick={() => scrollTo(`together-${group.id}`)}>
-            Read together
+            {tr({ en: 'Read together', th: 'อ่านรวมกัน' })}
           </button>
           {arts.map((id) => {
-            const s = systemInfo(id)
+            const s = systemText(id, lang)
             return (
               <button key={id} className="person-chip jump-chip" style={themeStyle(id)} onClick={() => jump(id)}>
                 {s.name} <span className="small">{s.native.split(' · ')[0]}</span>
@@ -120,10 +123,10 @@ export default function GroupPage({
         </nav>
       )}
 
-      <TogetherCard group={group} together={together} onJump={(id) => jump(id as SystemId)} />
+      <TogetherCard group={g} together={together} onJump={(id) => jump(id as SystemId)} />
 
       {arts.map((id) => {
-        const s = systemInfo(id)
+        const s = systemText(id, lang)
         const open = isOpen(id)
         return (
           <section key={id} id={`art-${id}`} className={`art-section art-theme${open ? '' : ' closed'}`} style={themeStyle(id)} data-art={id}>
@@ -132,7 +135,7 @@ export default function GroupPage({
                 {s.name} <span className="native">{s.native.split(' · ')[0]}</span>
               </h2>
               <button className="btn secondary art-toggle" aria-expanded={open} aria-controls={`art-body-${id}`} onClick={() => setOpen(id, !open)}>
-                {open ? 'Hide' : 'Show'}
+                {open ? tr({ en: 'Hide', th: 'ซ่อน' }) : tr({ en: 'Show', th: 'แสดง' })}
               </button>
             </div>
             {open && (

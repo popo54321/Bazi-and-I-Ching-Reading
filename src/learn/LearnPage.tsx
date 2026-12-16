@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react'
 import '../people/people.css'
 import './learn.css'
 import { usePageArt } from '../systems/pageTheme'
-import { ARTICLES } from './articles'
+import { ARTICLES, articlesFor } from './articles'
+import { tr, useLang, type Lang } from '../i18n/lang'
 import type { Article, ArticleId } from './types'
 
 const KEY = 'bazi.learn.v1'
@@ -15,7 +16,7 @@ function savedChoice(): ArticleId {
 
 const anchor = (a: Article, k: number) => `learn-${a.id}-${k}`
 
-function ArticleView({ a }: { a: Article }) {
+function ArticleView({ a, lang }: { a: Article; lang: Lang }) {
   const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   return (
     <article className="learn-article">
@@ -24,8 +25,8 @@ function ArticleView({ a }: { a: Article }) {
           {a.name} <span className="learn-native">{a.native}</span>
         </h2>
         <p>{a.summary}</p>
-        <nav aria-label="Sections" className="learn-toc">
-          <b className="small">On this page</b>
+        <nav aria-label={tr({ en: 'Sections', th: 'หัวข้อ' }, lang)} className="learn-toc">
+          <b className="small">{tr({ en: 'On this page', th: 'ในหน้านี้' }, lang)}</b>
           <ol>
             {a.sections.map((s, k) => (
               <li key={k}>
@@ -37,14 +38,14 @@ function ArticleView({ a }: { a: Article }) {
             {a.terms.length > 0 && (
               <li>
                 <button className="link" onClick={() => jump(anchor(a, -1))}>
-                  Words to know
+                  {tr({ en: 'Words to know', th: 'ศัพท์ที่ควรรู้' }, lang)}
                 </button>
               </li>
             )}
             {a.sources.length > 0 && (
               <li>
                 <button className="link" onClick={() => jump(anchor(a, -2))}>
-                  Further reading
+                  {tr({ en: 'Further reading', th: 'อ่านเพิ่มเติม' }, lang)}
                 </button>
               </li>
             )}
@@ -70,7 +71,7 @@ function ArticleView({ a }: { a: Article }) {
 
       {a.terms.length > 0 && (
         <section id={anchor(a, -1)} className="card learn-section">
-          <h3>Words to know</h3>
+          <h3>{tr({ en: 'Words to know', th: 'ศัพท์ที่ควรรู้' }, lang)}</h3>
           <dl className="learn-terms">
             {a.terms.map((t) => (
               <div key={t.term}>
@@ -84,7 +85,7 @@ function ArticleView({ a }: { a: Article }) {
 
       {a.sources.length > 0 && (
         <section id={anchor(a, -2)} className="card learn-section">
-          <h3>Further reading</h3>
+          <h3>{tr({ en: 'Further reading', th: 'อ่านเพิ่มเติม' }, lang)}</h3>
           <ul>
             {a.sources.map((s) => (
               <li key={s}>{s}</li>
@@ -97,8 +98,10 @@ function ArticleView({ a }: { a: Article }) {
 }
 
 export default function LearnPage() {
+  const [lang] = useLang()
+  const list = articlesFor(lang)
   const [id, setId] = useState<ArticleId>(savedChoice)
-  const a = ARTICLES.find((x) => x.id === id) ?? ARTICLES[0]
+  const a = list.find((x) => x.id === id) ?? list[0]
   usePageArt(a.id === 'iching' ? null : a.id)
   useEffect(() => {
     globalThis.localStorage?.setItem(KEY, a.id)
@@ -109,23 +112,28 @@ export default function LearnPage() {
   }
   return (
     <div className="learn-page">
-      <h2 className="learn-title">About the arts</h2>
-      <p className="muted">Where each art comes from, what people use it for and how it works. Pick an art to read about it.</p>
-      <div className="system-pills learn-pills" role="tablist" aria-label="Arts">
-        {ARTICLES.map((x) => (
+      <h2 className="learn-title">{tr({ en: 'About the arts', th: 'เกี่ยวกับศาสตร์' }, lang)}</h2>
+      <p className="muted">
+        {tr({
+          en: 'Where each art comes from, what people use it for and how it works. Pick an art to read about it.',
+          th: 'แต่ละศาสตร์มาจากไหน คนใช้ดูเรื่องอะไร และทำงานอย่างไร เลือกศาสตร์ที่อยากอ่านได้เลย',
+        }, lang)}
+      </p>
+      <div className="system-pills learn-pills" role="tablist" aria-label={tr({ en: 'Arts', th: 'ศาสตร์' }, lang)}>
+        {list.map((x) => (
           <button key={x.id} role="tab" aria-selected={x.id === a.id} className={`person-chip${x.id === a.id ? ' active' : ''}`} onClick={() => choose(x.id)}>
             {x.name}
           </button>
         ))}
       </div>
-      <ArticleView key={a.id} a={a} />
+      <ArticleView key={a.id} a={a} lang={lang} />
       <div className="learn-next">
         {(() => {
-          const k = ARTICLES.indexOf(a)
-          const next = ARTICLES[(k + 1) % ARTICLES.length]
+          const k = list.indexOf(a)
+          const next = list[(k + 1) % list.length]
           return (
             <button className="person-chip" onClick={() => choose(next.id)}>
-              Next: {next.name} →
+              {tr({ en: 'Next:', th: 'ถัดไป:' }, lang)} {next.name} →
             </button>
           )
         })()}
