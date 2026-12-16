@@ -9,12 +9,12 @@ import type { Star } from '../../core/luoshu'
 import { NINESTAR_GD_PLAIN_TH } from '../../arts/ninestar/goodDaysWords.th'
 import { HOLIDAY_TH, OFFICER_TH } from '../../systems/saju/almanac.th'
 import { NUMEROLOGY_GD_PLAIN_TH } from '../../arts/numerology/goodDaysWords.th'
-import type { Hua, PalaceName } from '../../systems/ziwei/ziwei'
 import type { FsMansion, GoodDaysWords } from './words'
 import { ANIMAL, ANIMAL_LIST, EL, FS_NAME, SON_DIR, TH, act, acts, dirs, god, ja2, ko, list, officer } from './words.th'
 import { addTerm, joinTermed, pt, termOf, textOf, withTerm } from './term'
 import { WESTERN_GD_PLAIN_TH } from '../../arts/western/goodDaysWords.plain.th'
 import { VEDIC_GD_PLAIN_TH } from '../../arts/vedic/goodDaysWords.plain.th'
+import { ZIWEI_GD_PLAIN_TH } from '../../arts/ziwei/goodDaysWords.plain.th'
 
 const godTerm = (lucky: boolean, g: string) => `${lucky ? '黃道 ทางเหลือง' : '黑道 ทางดำ'} ${god(g)}`
 const ziPart = (branch: Branch, part: -1 | 0 | 1, late: string) => (part === 1 ? ` ${late}` : branch === '子' ? ' ช่วงต้น' : '')
@@ -23,12 +23,6 @@ const ROLE: Record<Role, string> = { Wealth: 'เรื่องเงิน', O
 const PILLAR: Record<PillarName, string> = { year: 'ปีเกิด', month: 'เดือนเกิด', day: 'วันเกิด', hour: 'เวลาเกิด' }
 const MANSION: Record<FsMansion, string> = { shengQi: 'ความสำเร็จ', tianYi: 'สุขภาพ', yanNian: 'ความสัมพันธ์', fuWei: 'ความสงบ' }
 const MANSION_ZH: Record<FsMansion, string> = { shengQi: '生氣', tianYi: '天醫', yanNian: '延年', fuWei: '伏位' }
-/** ตำหนักจื่อเวยในชื่อเรื่องที่ดูแล */
-export const PALACE_PLAIN_TH: Record<PalaceName, string> = {
-  命宮: 'ตัวคุณเอง', 兄弟: 'พี่น้องและเพื่อนร่วมงาน', 夫妻: 'ความรักและคู่ครอง', 子女: 'ลูก', 財帛: 'เงิน', 疾厄: 'สุขภาพ',
-  遷移: 'การเดินทางและชีวิตนอกบ้าน', 交友: 'เพื่อนและคนช่วยงาน', 官祿: 'การงาน', 田宅: 'บ้านและที่ดิน', 福德: 'ความสบายใจ', 父母: 'พ่อแม่',
-}
-const HUA_PLAIN: Record<Hua, string> = { 祿: 'โชคลาภ', 權: 'อำนาจ', 科: 'ชื่อเสียง', 忌: 'อุปสรรค' }
 const FS_WHY = {
   ruling: 'ดาวที่ดีที่สุดของยุคนี้',
   white: 'ดาวขาวที่ให้โชค',
@@ -169,32 +163,7 @@ export const PLAIN_TH: GoodDaysWords = {
     hourLabel: (o) => withTerm(`ยาม${ANIMAL[o.branch]}${ziPart(o.branch, o.late ? 1 : 0, 'ช่วงดึก นับเป็นของวันถัดไป')}`, `${o.branch} ดาว ${o.star} ${ja2(o.star)}`),
   },
 
-  ziwei: {
-    ...TH.ziwei,
-    palace: (n) => withTerm(PALACE_PLAIN_TH[n], `${n}宮`.replace('宮宮', '宮')),
-    dayIn: (p) => addTerm(pt`วันนี้ตกที่เรื่อง${p}ในดวงของคุณ ตรงกับเรื่องที่จะทำ`, '流日'),
-    dayNear: (p, main) => addTerm(pt`วันนี้ตกที่เรื่อง${p}ในดวงของคุณ ซึ่งหนุนเรื่อง${main}`, '流日'),
-    hua: (stem, star, h) => withTerm(`วันนี้นำ${HUA_PLAIN[h]}มา`, `ก้านวัน ${stem}: ${star} 化${h}`),
-    jiMain: (label, main) => pt`${label}ที่เรื่อง${main}ในดวงของคุณ อุปสรรคตกตรงเรื่องนี้พอดี`,
-    jiIn: (label, p) => pt`${label}ที่เรื่อง${p}ในดวงของคุณ`,
-    jiNear: (label, main, from) => pt`${label}ที่เรื่อง${from}ในดวงของคุณ ซึ่งกดดันเรื่อง${main}`,
-    huaIn: (label, p) => pt`${label}ที่เรื่อง${p}ในดวงของคุณ`,
-    luNear: (label, main) => pt`${label} หนุนเรื่อง${main}ในดวงของคุณ`,
-    generalGood: (reasons) => withTerm('โดยรวมเป็นวันดีของคุณ', reasons.join(' · ')),
-    generalCaution: (reasons) => withTerm('โดยรวมเป็นวันที่ต้องระวัง', reasons.join(' · ')),
-    hourJi: (star, palace) => withTerm(`มีอุปสรรคกับเรื่อง${PALACE_PLAIN_TH[palace]}`, `${star} 化忌`),
-    hourHua: (star, h) => withTerm(`นำ${HUA_PLAIN[h]}มา`, `${star} 化${h}`),
-    hourPalace: (palace) => withTerm(`ยามนี้ตกที่เรื่อง${PALACE_PLAIN_TH[palace]}`, palace),
-    best: (range, gz, why) => withTerm(`${range}: ${list(why.map(textOf))}`, `ยาม ${gz}`, ...why.map(termOf)),
-    noTouch: withTerm('ยามนี้ไม่มีอะไรแตะเรื่องนี้', '四化'),
-    hourLabel: (gz, branch, palace, part) => addTerm(pt`ยาม${ANIMAL[branch]}${ziPart(branch, part, 'ช่วงดึก เป็นยามแรกของวันถัดไป')} ตกที่เรื่อง${palace}`, gz),
-    slotsNote: (palaces) =>
-      withTerm(
-        `แบ่งวันเป็นช่วงละสองชั่วโมง ให้คะแนนจากว่ายามนั้นนำโชคลาภ อำนาจ หรือชื่อเสียงมาที่เรื่อง${list(palaces.map(textOf))}ในดวงของคุณ หรือนำอุปสรรคมาทับ และยามนั้นตกที่เรื่องนั้นหรือไม่`,
-        '流時 化祿 化權 化科 化忌',
-        ...palaces.map(termOf),
-      ),
-  },
+  ziwei: ZIWEI_GD_PLAIN_TH,
 
   vedic: VEDIC_GD_PLAIN_TH,
 }

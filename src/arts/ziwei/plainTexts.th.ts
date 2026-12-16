@@ -4,7 +4,8 @@
 import type { Pattern } from './patterns'
 import type { PlainStar } from './plainTexts'
 import { MAIN_STAR_TH, PALACE_TH } from './texts.th'
-import type { MainStar, PalaceName } from './ziwei'
+import type { PalaceName } from './chart'
+import type { MainStar } from './stars'
 
 export const PLAIN_STAR_TH: Record<MainStar, PlainStar> = {
   紫微: {

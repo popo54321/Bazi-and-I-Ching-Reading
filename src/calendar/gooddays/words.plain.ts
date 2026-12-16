@@ -10,11 +10,11 @@ import { THAI_GD_PLAIN_EN } from '../../arts/thai/goodDaysWords'
 import { PALACE_EN, STARS, type Star } from '../../core/luoshu'
 import { NINESTAR_GD_PLAIN_EN } from '../../arts/ninestar/goodDaysWords'
 import { NUMEROLOGY_GD_PLAIN_EN } from '../../arts/numerology/goodDaysWords'
-import type { Hua, PalaceName } from '../../systems/ziwei/ziwei'
 import { ANIMAL, EN, HOUR_GOD_EN, SI_KO, type FsMansion, type GoodDaysWords } from './words'
 import { addTerm, cap, joinTermed, pt, termOf, textOf, withTerm } from './term'
 import { WESTERN_GD_PLAIN_EN } from '../../arts/western/goodDaysWords.plain'
 import { VEDIC_GD_PLAIN_EN } from '../../arts/vedic/goodDaysWords.plain'
+import { ZIWEI_GD_PLAIN_EN } from '../../arts/ziwei/goodDaysWords.plain'
 
 const animal = (b: Branch) => BRANCH_INFO[b].animal
 const lowerActs = (terms: string[]) => terms.map(enActivity).join(', ').toLowerCase()
@@ -28,12 +28,6 @@ const PILLAR: Record<PillarName, string> = { year: 'birth year', month: 'birth m
 /** Each Ming Gua direction's gift, in everyday words. */
 const MANSION: Record<FsMansion, string> = { shengQi: 'success', tianYi: 'health', yanNian: 'relationships', fuWei: 'calm' }
 const MANSION_ZH: Record<FsMansion, string> = { shengQi: '生氣', tianYi: '天醫', yanNian: '延年', fuWei: '伏位' }
-/** The Zi Wei palaces as the parts of life they cover. */
-export const PALACE_PLAIN: Record<PalaceName, string> = {
-  命宮: 'self', 兄弟: 'brothers, sisters and peers', 夫妻: 'love and marriage', 子女: 'children', 財帛: 'money', 疾厄: 'health',
-  遷移: 'travel and life away from home', 交友: 'friends and helpers', 官祿: 'work and career', 田宅: 'home and property', 福德: 'peace of mind', 父母: 'parents',
-}
-const HUA_PLAIN: Record<Hua, string> = { 祿: 'gain', 權: 'power', 科: 'recognition', 忌: 'an obstacle' }
 const FS_STAR_SHORT = (s: Star) => `${STARS[s].ja.slice(0, 2)} ${STARS[s].en.replace(/ (Water|Earth|Wood|Metal|Fire)$/, '')}`
 const FS_WHY = {
   ruling: 'the brightest star of this era',
@@ -179,32 +173,7 @@ export const PLAIN_EN: GoodDaysWords = {
     hourLabel: (o) => withTerm(`${animal(o.branch)} hour${ziPart(o.branch, o.late ? 1 : 0, "late part, the next day's")}`, `${o.branch}, star ${o.star} ${STARS[o.star].ja.slice(0, 2)}`),
   },
 
-  ziwei: {
-    ...EN.ziwei,
-    palace: (n) => withTerm(PALACE_PLAIN[n], `${n}宮`.replace('宮宮', '宮')),
-    dayIn: (p) => addTerm(pt`The day falls on the ${p} part of your chart, the part that rules this matter.`, '流日'),
-    dayNear: (p, main) => addTerm(pt`The day falls on the ${p} part of your chart, which backs up the ${main} part.`, '流日'),
-    hua: (stem, star, h) => withTerm(`the day brings ${HUA_PLAIN[h]}`, `day stem ${stem}: ${star} 化${h}`),
-    jiMain: (label, main) => cap(pt`${label} to the ${main} part of your chart: trouble lands right on this matter.`),
-    jiIn: (label, p) => cap(pt`${label} to the ${p} part of your chart.`),
-    jiNear: (label, main, from) => cap(pt`${label} to the ${from} part of your chart, which presses on the ${main} part.`),
-    huaIn: (label, p) => cap(pt`${label} to the ${p} part of your chart.`),
-    luNear: (label, main) => cap(pt`${label} that backs up the ${main} part of your chart.`),
-    generalGood: (reasons) => withTerm('A good day for you in general.', reasons.join('; ')),
-    generalCaution: (reasons) => withTerm('A day to take care in general.', reasons.join('; ')),
-    hourJi: (star, palace) => withTerm(`an obstacle for ${PALACE_PLAIN[palace]}`, `${star} 化忌`),
-    hourHua: (star, h) => withTerm(`brings ${HUA_PLAIN[h]}`, `${star} 化${h}`),
-    hourPalace: (palace) => withTerm(`the hour falls on ${PALACE_PLAIN[palace]}`, `${palace}`),
-    best: (range, gz, why) => withTerm(`${range}: ${why.map(textOf).join(', ')}`, `${gz} hour`, ...why.map(termOf)),
-    noTouch: withTerm('nothing in this hour touches this matter', '四化'),
-    hourLabel: (gz, branch, palace, part) => addTerm(pt`${animal(branch)} hour${ziPart(branch, part, "late part, the next day's first hour")}, on ${palace}`, gz),
-    slotsNote: (palaces) =>
-      withTerm(
-        `The day in two-hour blocks. Each block is rated by whether the hour brings gain, power or recognition to the ${palaces.map(textOf).join(' and ')} part of your chart, or an obstacle onto it, and whether the hour falls there.`,
-        '流時, 化祿 化權 化科 化忌',
-        ...palaces.map(termOf),
-      ),
-  },
+  ziwei: ZIWEI_GD_PLAIN_EN,
 
   vedic: VEDIC_GD_PLAIN_EN,
 }

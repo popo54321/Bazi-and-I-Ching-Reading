@@ -18,8 +18,10 @@ import { THAI_TOGETHER_EN, type ThaiTogetherWords } from '../arts/thai/togetherW
 import { SIGN_EN as VEDIC_SIGN_EN } from '../arts/vedic/vedic'
 import { VEDIC_TOGETHER_EN, type VedicTogetherWords } from '../arts/vedic/togetherWords'
 import type { Dignity, ElementW } from '../arts/western/western'
-import { MAIN_STAR_TEXT, PALACE_TEXT } from './ziwei/texts'
-import type { MainStar, PalaceName } from './ziwei/ziwei'
+import { ZIWEI_TOGETHER_EN, zwPalace, zwStars, type ZiweiTogetherWords, type ZwMains } from '../arts/ziwei/togetherWords'
+import { MAIN_STAR_TEXT, PALACE_TEXT } from '../arts/ziwei/texts'
+import type { PalaceName } from '../arts/ziwei/chart'
+import type { MainStar } from '../arts/ziwei/stars'
 import { TH } from './togetherWords.th'
 import { andList as list } from '../core/text'
 
@@ -27,11 +29,6 @@ import { andList as list } from '../core/text'
 export interface DirEl {
   p: Palace
   e: Element
-}
-/** A palace's main stars, or the opposite palace's when it has none. */
-export interface ZwMains {
-  stars: MainStar[]
-  borrowed: boolean
 }
 export type WesternLink = { kind: 'sun'; sign: Sign } | { kind: 'ruler' } | { kind: 'strong'; sign: Sign; own: boolean }
 
@@ -49,20 +46,7 @@ export interface TogetherWords {
     luck: string
     luckValue: (o: { gz: string; start: number; end: number; verdict: Verdict }) => string
   }
-  ziwei: {
-    noTime: string
-    stars: (m: ZwMains) => string
-    life: string
-    lifeValue: (gz: string, m: ZwMains) => string
-    body: string
-    palace: (p: PalaceName) => string
-    bureau: string
-    bureauValue: (b: { n: 2 | 3 | 4 | 5 | 6; name: string; en: string }) => string
-    decade: string
-    decadeValue: (o: { palace: PalaceName; start?: number; end?: number; m: ZwMains }) => string
-    year: string
-    yearValue: (gz: string, palace: PalaceName) => string
-  }
+  ziwei: ZiweiTogetherWords
   flyingstars: {
     gua: string
     guaValue: (kua: Star, group: 'East' | 'West') => string
@@ -128,8 +112,6 @@ export interface TogetherWords {
 
 const dirName = (p: Palace) => PALACE_EN[p]
 const describe = (ds: DirEl[]) => list(ds.map((d) => `${dirName(d.p)} (${d.e})`))
-const zwStars = (m: ZwMains) => (m.stars.length ? `${m.stars.join(' ')}${m.borrowed ? ' (borrowed from the opposite palace)' : ''}` : 'no main star')
-const zwPalace = (p: PalaceName) => `${p} ${PALACE_TEXT[p].en}`
 /** Cheiro's planets for the single numbers. */
 const CHEIRO_PLANET: Record<number, string> = { 1: 'Sun', 2: 'Moon', 3: 'Jupiter', 4: 'Uranus', 5: 'Mercury', 6: 'Venus', 7: 'Neptune', 8: 'Saturn', 9: 'Mars' }
 
@@ -147,20 +129,7 @@ export const EN: TogetherWords = {
     luck: 'Luck pillar now 大運',
     luckValue: (o) => `${o.gz}, ${o.start} to ${o.end}: ${o.verdict}`,
   },
-  ziwei: {
-    noTime: 'Zi Wei Dou Shu needs the birth time.',
-    stars: zwStars,
-    life: '命宮 Life palace',
-    lifeValue: (gz, m) => `${gz}: ${zwStars(m)}`,
-    body: '身宮 Body palace',
-    palace: zwPalace,
-    bureau: '五行局 Bureau',
-    bureauValue: (b) => `${b.name} (${b.en})`,
-    decade: '大限 Decade now',
-    decadeValue: (o) => `${zwPalace(o.palace)} palace${o.start ? `, ages ${o.start} to ${o.end}` : ' (childhood rule)'}: ${zwStars(o.m)}`,
-    year: '流年 This year',
-    yearValue: (gz, p) => `${gz} year in the ${zwPalace(p)} palace`,
-  },
+  ziwei: ZIWEI_TOGETHER_EN,
   flyingstars: {
     gua: '命卦 Gua number',
     guaValue: (kua, group) => `${kua}, ${KUA_TEXT[kua].trigram}, ${group} group`,

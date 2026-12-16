@@ -13,6 +13,7 @@ import type { BranchKind } from './words'
 import { NUMEROLOGY_MATCH_PLAIN_TH } from '../arts/numerology/matchWords.th'
 import { THAI_MATCH_PLAIN_TH } from '../arts/thai/matchWords.th'
 import { VEDIC_MATCH_PLAIN_TH } from '../arts/vedic/matchWords.th'
+import { ZIWEI_MATCH_PLAIN_TH } from '../arts/ziwei/matchWords.th'
 import { NINESTAR_MATCH_PLAIN_TH } from '../arts/ninestar/matchWords.th'
 
 const W_ELEMENT: Record<string, string> = { Fire: 'ไฟ', Earth: 'ดิน', Air: 'ลม', Water: 'น้ำ' }
@@ -92,31 +93,7 @@ export const TH: MatchPlainWords = {
   innerStemTerm: (x, y) => `속궁합 (ดวงคู่ภายใน) ก้านวัน ${x} กับ ${y} เป็น 천간합 (天干合)`,
   innerBranchTerm: (x, y, love, g) => `속궁합 (ดวงคู่ภายใน) กิ่งวัน ${x} กับ ${y} เป็น ${g}${love ? ' (배우자궁)' : ''}`,
 
-  area: {
-    命宮: 'ชีวิตโดยรวม',
-    兄弟: 'เรื่องพี่น้องและเพื่อนสนิท',
-    夫妻: 'เรื่องความรัก',
-    子女: 'เรื่องลูก',
-    財帛: 'เรื่องเงิน',
-    疾厄: 'เรื่องสุขภาพ',
-    遷移: 'เรื่องเดินทางและชีวิตนอกบ้าน',
-    交友: 'เรื่องเพื่อน',
-    官祿: 'เรื่องงาน',
-    田宅: 'เรื่องบ้านและทรัพย์สิน',
-    福德: 'เรื่องความสบายใจ',
-    父母: 'เรื่องพ่อแม่',
-  },
-  hua: {
-    祿: (o, me, area) => `${o} นำโชคและเงินทองมาให้ ${me} ใน${area}`,
-    權: (o, me, area) => `${o} ทำให้ ${me} มีแรงและมีเสียงมากขึ้นใน${area}`,
-    科: (o, me, area) => `${o} ช่วยให้ ${me} มีชื่อเสียงดีใน${area}`,
-    忌: (o, me, area) => `${o} อาจทำให้ ${me} กังวลใน${area}`,
-  },
-  jiMing: (o, me) => `${o} อาจเป็นภาระทางใจของ ${me} โดยตรง`,
-  luKey: 'และเป็นเรื่องที่สำคัญกับความสัมพันธ์แบบนี้',
-  huaTerm: (stem, star, hua, me, p) => `ก้าน ${stem} ทำให้ ${star} เป็น 化${hua} ในตำหนัก${p}ของ ${me}`,
-  mingOn: (o, me, love, area) => (love ? `${o} เป็นคู่แบบที่ดวงของ ${me} มองหา` : `${o} เป็นคนแบบที่ดวงของ ${me} มองหาใน${area}`),
-  mingTerm: (o, me, p) => `命宮 ของ ${o} ตกตำหนัก${p}ของ ${me}`,
+  ...ZIWEI_MATCH_PLAIN_TH,
 
   mansion: (m, good) => (good ? `เลขฮวงจุ้ยประจำตัวของทั้งคู่เป็นคู่ที่ดี หนุนเรื่อง${MANSION_PLAIN[m]}` : `เลขฮวงจุ้ยประจำตัวของทั้งคู่เป็นคู่ที่ไม่ดี อาจนำ${MANSION_PLAIN[m]}มาให้`),
   mansionTerm: (ka, kb, m) => `กัว ${ka} กับ ${kb} เป็น ${FS.mansion[m].zh} (${FS.mansion[m].en}) 八宅`,

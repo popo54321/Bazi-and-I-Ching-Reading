@@ -8,7 +8,6 @@ import type { GdPerson } from '../calendar/gooddays/person'
 import type { YMD } from '../calendar/gooddays/types'
 import { assessPillar } from '../shared/flow'
 import type { Stem, Branch } from '../core/ganzhi'
-import { flowMonth, periodFor, type ZiweiChart } from '../systems/ziwei/ziwei'
 import { sajuChart, seun } from '../systems/saju/saju'
 import { thaiHighlights, thaiYaMonth, type Highlight } from '../arts/thai/yearAhead'
 import { pick, type Lang } from '../i18n/lang'
@@ -99,32 +98,6 @@ function baziEvents(p: GdPerson, from: number, to: number, w: YaWords, lang: Lan
   return out
 }
 
-// ---------- Zi Wei ----------
-
-function ziweiMonth(c: ZiweiChart, y: number, m: number, w: YaWords): ArtMonth {
-  const days = flowMonth(c, y, m)
-  const good = days.filter((d) => d.feel === 'good').length
-  const caution = days.filter((d) => d.feel === 'caution').length
-  const mid = days[Math.min(14, days.length - 1)]
-  const name = c.palaces[mid.monthPos].name
-  const tone: Tone = good >= caution * 1.5 && good > 0 ? 'good' : caution >= good * 1.5 && caution > 0 ? 'hard' : 'mixed'
-  return { art: 'ziwei', tone, title: w.ziwei.monthTitle(name), text: w.ziwei.monthText(good, caution), term: w.ziwei.monthTerm(name) }
-}
-
-function ziweiEvents(c: ZiweiChart, from: number, to: number, w: YaWords): YaEvent[] {
-  const out: YaEvent[] = []
-  for (let ly = ymdOf(from).year - 1; ly <= ymdOf(to).year; ly++) {
-    const s = Lunar.fromYmd(ly, 1, 1).getSolar()
-    const d: YMD = { year: s.getYear(), month: s.getMonth(), day: s.getDay() }
-    const t = msOf(d)
-    if (t < from || t >= to) continue
-    const per = periodFor(c, ly)
-    const name = c.palaces[per.year].name
-    out.push({ art: 'ziwei', date: d, tone: 'neutral', title: w.ziwei.yearTitle(name), text: w.ziwei.yearText(name), term: w.ziwei.yearTerm(name) })
-  }
-  return out
-}
-
 // ---------- Saju: dated events only ----------
 
 function sajuEvents(p: GdPerson, from: number, to: number, w: YaWords): YaEvent[] {
@@ -160,20 +133,17 @@ interface YaCtx {
   from: number
   to: number
   thai: Highlight[]
-  zw: ZiweiChart | null | undefined
 }
 
 /** Each art's word on a month, read in the registry's Year ahead order (ORDER.yearAhead). Arts that have moved to src/arts/ give theirs in the registry (yearAhead.month). */
 const MONTH: Partial<Record<ArtId, (c: YaCtx, year: number, month: number, mid: number) => ArtMonth | null>> = {
   bazi: ({ p, w }, year, month) => safeOr(() => baziMonth(p, year, month, w), null),
-  ziwei: ({ zw, w }, year, month) => (zw ? safeOr(() => ziweiMonth(zw, year, month, w), null) : null),
   thai: ({ thai, w }, year, month) => thaiYaMonth(thai, year, month, w),
 }
 
 /** Each art's turning dates in the window, in the same order before they are sorted by date. Moved arts give theirs in the registry (yearAhead.keyDates). */
 const EVENTS: Partial<Record<ArtId, (c: YaCtx) => YaEvent[]>> = {
   bazi: ({ p, from, to, w, lang }) => safeOr(() => baziEvents(p, from, to, w, lang), []),
-  ziwei: ({ zw, from, to, w }) => (zw ? safeOr(() => ziweiEvents(zw, from, to, w), []) : []),
   saju: ({ p, from, to, w }) => safeOr(() => sajuEvents(p, from, to, w), []),
 }
 
@@ -195,8 +165,7 @@ export function yearAhead(p: GdPerson, start: { year: number; month: number }, c
   const endYm = addMonths(start.year, start.month, count)
   const to = msOf({ ...endYm, day: 1 }, 0)
   const thai = safeOr(() => thaiHighlights(p, from, to), [])
-  const zw = p.timeKnown ? p.ziwei : null
-  const c: YaCtx = { p, w, lang, from, to, thai, zw }
+  const c: YaCtx = { p, w, lang, from, to, thai }
   const months: YaMonth[] = []
   for (let k = 0; k < count; k++) {
     const { year, month } = addMonths(start.year, start.month, k)

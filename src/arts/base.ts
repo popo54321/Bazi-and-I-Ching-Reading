@@ -8,6 +8,7 @@ import { numerologyBase } from './numerology/base'
 import { thaiBase } from './thai/base'
 import { vedicBase } from './vedic/base'
 import { westernBase } from './western/base'
+import { ziweiBase } from './ziwei/base'
 
 /**
  * Each page's order of the arts, copied from the code as it was so nothing moves.
@@ -57,30 +58,7 @@ export const ART_BASE: Record<ArtId, ArtBase> = {
       look: 'Cinnabar seal red and gold leaf on rice paper (the app’s own look).',
     },
   },
-  ziwei: {
-    id: 'ziwei',
-    culture: 'chinese',
-    names: {
-      short: { en: 'Zi Wei', th: 'จื่อเวย' },
-      native: '紫微',
-      method: 'day palace and day-stem 四化 in your chart',
-      seal: '紫微',
-      calendar: { name: { en: 'Zi Wei', th: 'จื่อเวย' }, native: '紫微' },
-      exportLabel: ['Zi Wei', '紫微斗數'],
-      exportTh: 'จื่อเวย',
-    },
-    theme: {
-      accent: '#5b2a86',
-      accent2: '#9a7419',
-      accent3: '#9a7419',
-      paper: '#f4eff6',
-      card: '#fcfafd',
-      border: '#d6c8df',
-      heading: '#4a1f70',
-      font: "'Palatino Linotype', Palatino, 'Book Antiqua', 'Noto Serif TC', 'Songti TC', 'PMingLiU', 'MingLiU', serif",
-      look: 'Imperial purple (紫, the colour of the Pole Star’s palace) and gold.',
-    },
-  },
+  ziwei: ziweiBase,
   flyingstars: {
     id: 'flyingstars',
     culture: 'chinese',

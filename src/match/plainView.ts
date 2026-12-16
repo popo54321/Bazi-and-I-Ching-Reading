@@ -11,19 +11,18 @@ import { MANSION_TEXT } from '../systems/flyingstars/texts'
 import { NUMEROLOGY_MATCH_PLAIN_EN, type NumerologyMatchPlainWords } from '../arts/numerology/matchWords'
 import { THAI_MATCH_PLAIN_EN, type ThaiMatchPlainWords } from '../arts/thai/matchWords'
 import { VEDIC_MATCH_PLAIN_EN, type VedicMatchPlainWords } from '../arts/vedic/matchWords'
+import { ZIWEI_MATCH_PLAIN_EN, type ZiweiMatchPlainWords } from '../arts/ziwei/matchWords'
 import { NINESTAR_MATCH_PLAIN_EN, type NineStarMatchPlainWords } from '../arts/ninestar/matchWords'
 import { elKo } from '../systems/saju/korean'
 import type { Aspect } from '../arts/western/western'
-import type { PalaceName } from '../systems/ziwei/ziwei'
 import type { Lang } from '../i18n/lang'
 import type { BranchKind } from './words'
 import { TH } from './plainView.th'
 import type { ArtId } from '../arts/types'
 
-type Hua = '祿' | '權' | '科' | '忌'
 export type SajuNeed = '용신' | '희신' | '기신' | '구신'
 
-export interface MatchPlainWords extends NumerologyMatchPlainWords, ThaiMatchPlainWords, VedicMatchPlainWords, NineStarMatchPlainWords {
+export interface MatchPlainWords extends NumerologyMatchPlainWords, ThaiMatchPlainWords, VedicMatchPlainWords, NineStarMatchPlainWords, ZiweiMatchPlainWords {
   // The page
   looksAt: (method: string) => string
   details: (art: string) => string
@@ -55,15 +54,6 @@ export interface MatchPlainWords extends NumerologyMatchPlainWords, ThaiMatchPla
   innerStem: string
   innerStemTerm: (x: string, y: string) => string
   innerBranchTerm: (x: string, y: string, love: boolean, group: string) => string
-
-  // Zi Wei
-  area: Record<PalaceName, string>
-  hua: Record<Hua, (other: string, me: string, area: string) => string>
-  jiMing: (other: string, me: string) => string
-  luKey: string
-  huaTerm: (stem: string, star: string, hua: Hua, me: string, p: PalaceName) => string
-  mingOn: (other: string, me: string, love: boolean, area: string) => string
-  mingTerm: (other: string, me: string, p: PalaceName) => string
 
   // Feng shui
   mansion: (m: MansionStar, good: boolean) => string
@@ -150,31 +140,7 @@ const EN: MatchPlainWords = {
   innerStemTerm: (x, y) => `속궁합 (inner match): day stems ${x} + ${y}, 천간합 (天干合)`,
   innerBranchTerm: (x, y, love, g) => `속궁합 (inner match): day branches ${x} + ${y}, ${g}${love ? ', 배우자궁' : ''}`,
 
-  area: {
-    命宮: 'life as a whole',
-    兄弟: 'siblings and peers',
-    夫妻: 'love',
-    子女: 'children',
-    財帛: 'money',
-    疾厄: 'health',
-    遷移: 'travel and life away from home',
-    交友: 'friendships',
-    官祿: 'work',
-    田宅: 'home and property',
-    福德: 'peace of mind',
-    父母: 'parents',
-  },
-  hua: {
-    祿: (o, me, area) => `${o} brings ${me} luck and money when it comes to ${area}.`,
-    權: (o, me, area) => `${o} gives ${me} more drive and more say when it comes to ${area}.`,
-    科: (o, me, area) => `${o} helps ${me}'s good name when it comes to ${area}.`,
-    忌: (o, me, area) => `${o} can be a source of worry for ${me} when it comes to ${area}.`,
-  },
-  jiMing: (o, me) => `${o} can weigh on ${me} personally.`,
-  luKey: 'This is where it counts for this bond.',
-  huaTerm: (stem, star, hua, me, p) => `${stem} turns ${star} into 化${hua}, in ${me}'s ${p} palace`,
-  mingOn: (o, me, love, area) => (love ? `${o} is the kind of partner ${me}'s chart looks for.` : `${o} is the kind of person ${me}'s chart looks for when it comes to ${area}.`),
-  mingTerm: (o, me, p) => `${o}'s 命宮 on ${me}'s ${p} palace`,
+  ...ZIWEI_MATCH_PLAIN_EN,
 
   mansion: (m, good) =>
     good ? `Your personal feng shui numbers make a good pair for ${MANSION_PLAIN[m]}.` : `Your personal feng shui numbers make a poor pair: they can stir up ${MANSION_PLAIN[m]}.`,

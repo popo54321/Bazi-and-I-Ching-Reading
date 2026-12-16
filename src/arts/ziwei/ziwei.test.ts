@@ -3,7 +3,9 @@ import { computeChart, type ChartInput } from '../../chart/engine/chart'
 import { BRANCHES } from '../../core/ganzhi'
 import { findPatterns } from './patterns'
 import { ziweiReading, ziweiText } from './reading'
-import { buildZiwei, flowDay, flowMonth, monthPalace, periodFor, starPos, ziweiChart, ziweiPos, type ZiweiChart } from './ziwei'
+import { buildZiwei, starPos, ziweiChart, type ZiweiChart } from './chart'
+import { ziweiPos } from './stars'
+import { flowDay, flowMonth, monthPalace, periodFor } from './flow'
 
 const at = (c: ZiweiChart, star: string) => BRANCHES[starPos(c, star)]
 const MAIN = ['紫微', '天機', '太陽', '武曲', '天同', '廉貞', '天府', '太陰', '貪狼', '巨門', '天相', '天梁', '七殺', '破軍']

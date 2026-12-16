@@ -18,7 +18,8 @@ import { koreanMonth } from '../systems/saju/almanac'
 import { thaiMonth, yamAttakan } from '../arts/thai/thaiDays'
 import { BANGKOK, panchangMonth, type Place } from '../arts/vedic/panchang'
 import { planetaryHours, retroPeriods, westernMonth } from '../arts/western/westernDays'
-import { dayReasonText, flowMonth, ziweiChart } from '../systems/ziwei/ziwei'
+import { ziweiChart } from '../arts/ziwei/chart'
+import { dayReasonText, flowMonth } from '../arts/ziwei/flow'
 import { LANGS, PEOPLE, chartOf, gdOf, head, htmlLines, inLang, savePeople, stable } from './fixtures'
 
 const MONTHS = [

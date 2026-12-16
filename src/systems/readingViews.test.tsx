@@ -7,7 +7,7 @@ import { computeChart, type ChartInput } from '../chart/engine/chart'
 import type { Lang } from '../i18n/lang'
 import BaziView from './bazi/BaziView'
 import SajuView from './saju/SajuView'
-import ZiweiView from './ziwei/ZiweiView'
+import ZiweiView from '../arts/ziwei/ZiweiView'
 
 const state = vi.hoisted(() => ({ lang: 'en' as 'en' | 'th' }))
 vi.mock('../i18n/lang', async (orig) => {

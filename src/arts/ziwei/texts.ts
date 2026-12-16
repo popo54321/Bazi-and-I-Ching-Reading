@@ -1,5 +1,6 @@
 // Interpretation texts for Zi Wei Dou Shu. Plain British English; native terms glossed.
-import type { Brightness, Hua, MainStar, PalaceName } from './ziwei'
+import type { PalaceName } from './chart'
+import type { Brightness, Hua, MainStar } from './stars'
 
 export interface MainStarText {
   en: string
