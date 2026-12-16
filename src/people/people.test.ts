@@ -69,6 +69,22 @@ describe('gender migration', () => {
     expect(p.form.gender).toBe('male')
     expect(p.form.place).toEqual(DEFAULT_FORM.place)
   })
+  it('imports an older file that also holds fortune telling data, ignoring that part', () => {
+    // Fortune telling was removed on 16 December 2026; the file kind stays the same.
+    const file = JSON.stringify({
+      kind: 'bazi-iching-people',
+      version: 1,
+      people: [{ id: 'f', form: { ...DEFAULT_FORM, name: 'Fortune fan', date: '1991-03-03' } }],
+      activeId: 'f',
+      meId: null,
+      'bazi.fortune.art.v1': 'liuyao',
+      plumHistory: [{ question: 'New job?', hexagram: 33 }],
+      liuyaoHistory: [{ values: [7, 8, 9, 7, 6, 8] }],
+    })
+    expect(importPeople(file, 'replace')).toBe(1)
+    expect(getPeople().people.map((p) => p.form.name)).toEqual(['Fortune fan'])
+    expect(store['bazi.plum.history.v1']).toBeUndefined()
+  })
   it("reads a saved 'my chart' with 'unspecified' as male", () => {
     store['bazi.myChart.v1'] = JSON.stringify({ gender: 'unspecified', birthYear: 1994, birth: '1994-04-15 09:31', pillars: { year: '甲戌', month: '戊辰', day: '辛未', hour: '癸巳' } })
     _resetMyChartCache()

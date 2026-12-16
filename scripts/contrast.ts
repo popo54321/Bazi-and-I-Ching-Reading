@@ -292,9 +292,30 @@ async function main() {
         }
         if (mode === 'plain') {
           // Readings is the only page that changes with the reading mode; the rest are checked once.
-          for (const tab of ['home', 'today', 'year', 'match', 'people', 'export']) {
+          for (const tab of ['home', 'today', 'year', 'match', 'people', 'export', 'dreams']) {
             await go(tab)
             await audit(tab)
+          }
+          // The list sections: the list, each switch (Remedies, Make a bracelet), and the first entry opened.
+          for (const tab of ['herbs', 'charms', 'pray']) {
+            await go(tab)
+            await audit(tab)
+            await each('.shelf-switch button.secondary', async (l) => {
+              await audit(`${tab} ${l}`)
+              const pill = page.locator('.shelf-filter .system-pills button:not(.active)').first()
+              if (await pill.count()) {
+                await pill.click()
+                await settle(page)
+                await audit(`${tab} ${l}, one choice`)
+              }
+            })
+            await go(tab)
+            const card = page.locator('.shelf-card').first()
+            if (await card.count()) {
+              await card.click()
+              await settle(page)
+              await audit(`${tab}, first entry`)
+            }
           }
           // An art switched off in the Today and Year ahead filters.
           for (const [tab, chips] of [['today', '.today-filter'], ['year', '.ya-filter']]) {
@@ -307,19 +328,12 @@ async function main() {
               await chip.click()
             }
           }
-          for (const tab of ['gooddays', 'learn', 'fortune']) {
+          for (const tab of ['gooddays', 'learn']) {
             await go(tab)
             await audit(tab)
-            const pills = { gooddays: '.good-days .gd-arts button.person-chip, .good-days .gd-cultures button.person-chip', learn: '.learn-pills > button', fortune: '.fortune-pills > button' }[tab]!
+            const pills = { gooddays: '.good-days .gd-arts button.person-chip, .good-days .gd-cultures button.person-chip', learn: '.learn-pills > button' }[tab]!
             await each(pills, async (l) => {
               await audit(`${tab} ${l}`)
-              // Fortune telling: cast once, so the answer is checked too.
-              const cast = page.locator('.fortune-page button.btn:not(.secondary):not(:disabled)').first()
-              if (tab === 'fortune' && (await cast.count())) {
-                await cast.click()
-                await settle(page)
-                await audit(`${tab} ${l}, cast`)
-              }
             })
           }
           await go('calendar')

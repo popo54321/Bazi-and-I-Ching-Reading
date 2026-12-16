@@ -59,7 +59,6 @@ describe('shared pages in Thai', () => {
     for (const g of GROUPS) {
       const th = groupText(g, 'th')
       expect(hasThai(th.name) && hasThai(th.origin), g.id).toBe(true)
-      if (g.extra) expect(hasThai(th.extra ?? ''), g.id).toBe(true)
       expect(groupText(g, 'en')).toEqual(g)
     }
     expect(systemText('bazi', 'th').name).toBe('ดวงจีน')
@@ -105,10 +104,12 @@ describe('shared pages in Thai', () => {
     for (const t of ['อ่านรวมกัน', 'แสดง:', 'จุดที่มาบรรจบกัน']) expect(group).toContain(t)
     for (const t of ['Read together', 'Show:', 'Where they meet']) expect(group).not.toContain(t)
 
-    const home = renderToString(<HomePage sections={[{ id: 'charts', name: 'ดวงชะตา', note: 'x', links: [] }]} more={[]} onGo={() => {}} />)
-    for (const t of ['สวัสดีจ้า', 'ดวงวันนี้', 'อยากดูเรื่องไหนดี', 'เร็ว ๆ นี้', 'สมุนไพรและตำรับยา', 'เพื่อความบันเทิงเท่านั้น']) expect(home).toContain(t)
+    const home = renderToString(
+      <HomePage sections={[{ id: 'charts', name: 'ดวงชะตา', note: 'x', links: [] }, { id: 'dreams', name: 'ทำนายฝัน', note: 'x', placeholder: true, links: [] }]} more={[]} onGo={() => {}} />,
+    )
+    for (const t of ['สวัสดีจ้า', 'ดวงวันนี้', 'อยากดูเรื่องไหนดี', 'จะมีตามมา', 'ที่ว่างไว้ ยังไม่เริ่มทำ', 'เพื่อความบันเทิงเท่านั้น']) expect(home).toContain(t)
     for (const g of GROUPS) expect(home).toContain(`อ่านดวงแบบ${groupText(g, 'th').name}`)
-    for (const t of ['Coming soon', ' readings', 'Hello']) expect(home).not.toContain(t)
+    for (const t of ['Coming later', 'Placeholder', ' readings', 'Hello']) expect(home).not.toContain(t)
     mem.delete('bazi.lang.v1')
   })
 })

@@ -1,7 +1,8 @@
 // A small picture for each section's tile on the home page, drawn as inline SVG
-// in the Holy Moo colours. A section with no picture of its own gets the cow.
+// in the Holy Moo colours, or the cow in the section's own pose. A section with
+// no picture of its own gets the cow's face.
 import type { JSX } from 'react'
-import { CowFace } from '../../mascot/Cow.tsx'
+import { Cow, CowFace } from '../../mascot/Cow.tsx'
 
 const LINE = '#4a3838'
 
@@ -21,28 +22,12 @@ function DestinyPicture() {
   )
 }
 
-/** Fortune telling: a yin-yang and three old coins on a light gold round. */
-function FortunePicture() {
-  return (
-    <svg viewBox="0 0 100 100" aria-hidden="true">
-      <circle cx="50" cy="50" r="46" fill="#fff1c7" />
-      <g transform="translate(42 42)">
-        <circle r="22" fill="#fffdf8" stroke={LINE} strokeWidth="2.5" />
-        <path d="M0 -22 A22 22 0 0 1 0 22 A11 11 0 0 1 0 0 A11 11 0 0 0 0 -22 Z" fill="#2e2626" />
-        <circle cy="-11" r="3.5" fill="#2e2626" />
-        <circle cy="11" r="3.5" fill="#fffdf8" />
-      </g>
-      {[[72, 70], [56, 80], [80, 50]].map(([x, y]) => (
-        <g key={`${x}-${y}`} transform={`translate(${x} ${y})`}>
-          <circle r="10" fill="#f6d77a" stroke={LINE} strokeWidth="2" />
-          <rect x="-3" y="-3" width="6" height="6" fill="#fff1c7" stroke={LINE} strokeWidth="1.5" />
-        </g>
-      ))}
-    </svg>
-  )
+const PICTURES: Record<string, () => JSX.Element> = {
+  charts: DestinyPicture,
+  herbs: () => <Cow pose="herbs" size={88} />,
+  charms: () => <Cow pose="bracelet" size={88} />,
+  pray: () => <Cow pose="wai" size={88} />,
 }
-
-const PICTURES: Record<string, () => JSX.Element> = { charts: DestinyPicture, fortune: FortunePicture }
 
 export function SectionPicture({ id }: { id: string }) {
   const Picture = PICTURES[id]

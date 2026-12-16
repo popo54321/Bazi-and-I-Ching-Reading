@@ -74,11 +74,6 @@ export default function GroupPage({
           {pick(W).tradition(g.name)} {group.native !== group.name && <span className="native">{group.native}</span>}
         </h2>
         <p>{g.origin}</p>
-        {g.extra && (
-          <p className="small">
-            {g.extra} <a href="#iching">{pick(W).openTheIChing}</a>
-          </p>
-        )}
       </header>
 
       {arts.length > 1 && (

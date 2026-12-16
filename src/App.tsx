@@ -26,7 +26,7 @@ export default function App() {
   // arts' own sections inside a page are themed.
   const current = tabOf(tab)
   useEffect(() => applyLook(current.look), [current.look])
-  // Links such as <a href="#iching"> switch tabs too.
+  // Links such as <a href="#today"> switch tabs too.
   useEffect(() => {
     const onHash = () => {
       setTab(fromHash())
@@ -66,7 +66,7 @@ export default function App() {
         </div>
         </div>
         <nav className="app-tabs">
-          {TABS.map((t) => (
+          {TABS.filter((t) => t.header !== false).map((t) => (
             <button key={t.id} className={tab === t.id ? 'active' : ''} onClick={() => choose(t.id)}>
               {tr(t.label, lang)}
             </button>

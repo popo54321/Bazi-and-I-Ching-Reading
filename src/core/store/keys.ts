@@ -41,6 +41,9 @@ export const KEYS = {
   yearAhead: 'bazi.yearahead.v1',
   match: 'bazi.match.v1',
   calendarExport: 'bazi.calendarExport.v1',
+  // Fortune telling was removed on the test version (16 December 2026), so nothing
+  // reads these three now. They stay in the list so the list, the test version's
+  // one-time copy of the live data and the live app's own keys do not change.
   fortuneArt: 'bazi.fortune.art.v1',
   plumHistory: 'bazi.plum.history.v1',
   liuyaoHistory: 'bazi.liuyao.history.v1',

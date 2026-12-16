@@ -3,7 +3,6 @@ import { chartPairs, findFrames, fullPunishments, interact, PAIR_KINDS, pairRela
 import { natalInteractions } from '../../arts/bazi/natal.ts'
 import type { PillarKey, SimplePillar } from '../../arts/bazi/pillars.ts'
 import { relationsOf } from '../../arts/saju/relations.ts'
-import { combines } from '../../arts/liuyao/liuyao.ts'
 import { tenGod as exportTenGod } from '../../arts/bazi/claude/derive.ts'
 
 const P = (gz: string): Pillar => parsePillar(gz)
@@ -110,11 +109,7 @@ describe('each caller keeps its own words', () => {
     expect(r[0]).toMatchObject({ detail: '寅巳 punishment: 무은지형 (無恩之刑, ungrateful)', punish: 'ungrateful', chars: '寅巳' })
     expect(relationsOf(chart('甲巳', '甲午', '甲未', '甲寅')).find((x) => x.ko === '방합')).toMatchObject({ hanja: '方合', toward: 'Fire' })
   })
-  it('liuyao 六合 and the export Ten God labels use the shared tables', () => {
-    expect(combines('子', '丑')).toBe(true)
-    expect(combines('丑', '子')).toBe(true)
-    expect(combines('子', '子')).toBe(false)
-    expect(combines('子', '午')).toBe(false)
+  it('the export Ten God labels use the shared tables', () => {
     expect(tenGod('甲', '乙')).toBe('劫财')
     expect(exportTenGod('甲', '乙')).toBe('Rob Wealth 劫財')
     expect(exportTenGod('甲', '庚')).toBe('Seven Killings 七殺')

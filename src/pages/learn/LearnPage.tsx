@@ -117,7 +117,7 @@ export default function LearnPage() {
   const list = articlesFor(lang)
   const [id, setId] = useState<ArticleId>(savedChoice)
   const a = list.find((x) => x.id === id) ?? list[0]
-  usePageArt(a.id === 'iching' ? null : a.id)
+  usePageArt(a.id)
   useEffect(() => {
     write(KEYS.learn, a.id)
   }, [a.id])

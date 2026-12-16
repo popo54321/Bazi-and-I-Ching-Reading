@@ -21,7 +21,7 @@ export const SHELL_TABS: readonly TabEntry[] = [
         default: function HomeTab({ go }: TabProps) {
           const [lang] = useLang()
           const link = ({ id, label, note, icon }: TabEntry) => ({ id, label: tr(label, lang), note: tr(note, lang), icon })
-          const sections = SECTIONS.map((s) => ({ id: s.id, name: tr(s.name, lang), note: tr(s.note, lang), links: s.tabs.filter((t) => t.ready !== false).map(link) }))
+          const sections = SECTIONS.map((s) => ({ id: s.id, name: tr(s.name, lang), note: tr(s.note, lang), placeholder: s.placeholder, links: s.tabs.filter((t) => t.ready !== false).map(link) }))
           const more = SHELL_TABS.filter((t) => t.id !== HOME).map(link)
           return <HomePage sections={sections} more={more} onGo={go} />
         },
@@ -65,7 +65,7 @@ export function buildTabs(sections: readonly SectionModule[] = SECTIONS): Tab[] 
 
 export const TABS: readonly Tab[] = buildTabs()
 
-/** The tab an address opens: a tab's own id or one of its old aliases, else the home page. */
+/** The tab an address opens: a tab's own id or one of its old aliases, else the home page (so the old #fortune and #iching, from the fortune telling that was removed, open the home page). */
 export function tabOf(hash: string, tabs: readonly Tab[] = TABS): Tab {
   const h = hash.replace(/^#/, '')
   return tabs.find((t) => t.id === h) ?? tabs.find((t) => t.aliases?.includes(h)) ?? tabs.find((t) => t.id === HOME)!

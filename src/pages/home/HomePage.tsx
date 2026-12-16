@@ -1,6 +1,6 @@
 // The home page: the Holy Moo cow says hello with today's luck in one line,
 // then one big tile per section (from the sections registry) with its tabs, a
-// peek at the sections still to come, and the shell's other tabs.
+// smaller tile for each planned section, and the shell's other tabs.
 import { Suspense, lazy } from 'react'
 import InstallButton from '../../install/InstallButton.tsx'
 import '../../install/install.css'
@@ -9,7 +9,7 @@ import { pick, useLang } from '../../i18n/lang.ts'
 import { usePageArt } from '../../systems/pageTheme.ts'
 import { useActivePerson } from '../../people/usePerson.ts'
 import { DEFAULT_FORM } from '../../chart/formState.ts'
-import { Cow, type CowPose } from '../../mascot/Cow.tsx'
+import { Cow } from '../../mascot/Cow.tsx'
 import { SectionPicture } from './pictures.tsx'
 import './home.css'
 import { HOME_PAGE_WORDS as W } from './words.ts'
@@ -31,6 +31,8 @@ export interface HomeSection {
   name: string
   note: string
   links: HomeLink[]
+  /** A planned section, not started yet: a small tile under "Coming later". */
+  placeholder?: boolean
 }
 
 interface Props {
@@ -39,13 +41,6 @@ interface Props {
   more: HomeLink[]
   onGo: (tab: string) => void
 }
-
-/** The sections still to come (ROADMAP step 13), each with its cow. */
-const SOON: { pose: CowPose; title: 'herbs' | 'charms' | 'pray'; note: 'herbsNote' | 'charmsNote' | 'prayNote'; alt: 'cowHerbs' | 'cowBracelet' | 'cowWai' }[] = [
-  { pose: 'herbs', title: 'herbs', note: 'herbsNote', alt: 'cowHerbs' },
-  { pose: 'bracelet', title: 'charms', note: 'charmsNote', alt: 'cowBracelet' },
-  { pose: 'wai', title: 'pray', note: 'prayNote', alt: 'cowWai' },
-]
 
 function Links({ links, onGo }: { links: HomeLink[]; onGo: (tab: string) => void }) {
   return (
@@ -72,6 +67,8 @@ export default function HomePage({ sections, more, onGo }: Props) {
   const { person } = useActivePerson()
   const hasPerson = JSON.stringify(person.form) !== JSON.stringify(DEFAULT_FORM)
   const name = hasPerson ? person.form.name.trim() : ''
+  const ready = sections.filter((s) => !s.placeholder)
+  const planned = sections.filter((s) => s.placeholder)
   const openGroup = (g: GroupId) => {
     saveGroupChoice(g)
     onGo('read')
@@ -105,7 +102,7 @@ export default function HomePage({ sections, more, onGo }: Props) {
 
       <h2 className="moo-h">{w.pickTopic}</h2>
       <div className="moo-sections">
-        {sections.map((s) => (
+        {ready.map((s) => (
           <section key={s.id} className={`moo-tile moo-tile-${s.id} card`}>
             <div className="moo-tile-head">
               <SectionPicture id={s.id} />
@@ -134,19 +131,26 @@ export default function HomePage({ sections, more, onGo }: Props) {
         ))}
       </div>
 
-      <h2 className="moo-h">{w.comingSoon}</h2>
-      <p className="small muted">{w.soonNote}</p>
-      <div className="moo-soon">
-        {SOON.map((s) => (
-          <div key={s.pose} className="moo-soon-card">
-            <Cow pose={s.pose} size={88} title={w[s.alt]} />
-            <div>
-              <strong>{w[s.title]}</strong>
-              <span className="small muted">{w[s.note]}</span>
-            </div>
+      {planned.length > 0 && (
+        <>
+          <h2 className="moo-h">{w.comingLater}</h2>
+          <p className="small muted">{w.laterNote}</p>
+          <div className="moo-soon">
+            {planned.map((s) => (
+              <button key={s.id} className={`moo-soon-card moo-planned-${s.id}`} onClick={() => onGo(s.links[0]?.id ?? s.id)}>
+                <span className="moo-link-icon" aria-hidden="true">
+                  {s.links[0]?.icon}
+                </span>
+                <span>
+                  <strong>{s.name}</strong>
+                  <span className="small muted">{s.note}</span>
+                  <span className="moo-soon-tag small">{w.placeholder}</span>
+                </span>
+              </button>
+            ))}
           </div>
-        ))}
-      </div>
+        </>
+      )}
 
       {more.length > 0 && (
         <>

@@ -14,17 +14,10 @@ export interface HomePageWords {
   byCulture: string
   /** A culture button's spoken label. */
   cultureReadings: (name: string) => string
-  comingSoon: string
-  soonNote: string
-  herbs: string
-  herbsNote: string
-  charms: string
-  charmsNote: string
-  pray: string
-  prayNote: string
+  comingLater: string
+  laterNote: string
+  /** The tag on a planned section's tile. */
+  placeholder: string
   more: string
   cowHello: string
-  cowHerbs: string
-  cowBracelet: string
-  cowWai: string
 }

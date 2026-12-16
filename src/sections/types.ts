@@ -1,13 +1,14 @@
 // The shape of a section: a top level above the arts (docs/architecture.md,
-// section 8). Today there are two, the chart arts and the fortune arts; step 13
-// adds more (spellcraft and the rest), each as one folder plus one line in
-// registry.ts. Types only, so any file may import this.
+// section 8). Destiny (the chart arts), Herbs and remedies, Charms and Places to
+// pray, then five planned sections that are placeholders for now (ROADMAP step
+// 13). Each is one folder plus one line in registry.ts. Types only, so any file
+// may import this.
 import type { ComponentType, LazyExoticComponent } from 'react'
 import type { Tr } from '../i18n/lang.ts'
 import type { PageLook } from '../systems/pageTheme.ts'
 
-/** The sections. Step 13 adds its own ids here. */
-type SectionId = 'charts' | 'fortune'
+/** The sections. 'fortune' (fortune telling) was removed on 16 December 2026; never reuse it. */
+type SectionId = 'charts' | 'herbs' | 'charms' | 'pray' | 'dreams' | 'signs' | 'names' | 'house' | 'festivals'
 
 /** What the shell gives every tab's page. */
 export interface TabProps {
@@ -29,12 +30,14 @@ export interface TabEntry {
   icon: string
   /** The page, loaded when the tab is first opened. */
   Page: LazyExoticComponent<ComponentType<TabProps>>
-  /** Old addresses that still open this tab: '#chart' opens Readings, '#iching' Fortune telling. */
+  /** Old addresses that still open this tab: '#chart' opens Readings. */
   aliases?: readonly string[]
   /** False for a tab that is not a link of its own (the home page itself). */
   onHome?: boolean
   /** False while the page is still being built: the tab stays hidden. */
   ready?: boolean
+  /** False for a page that has no button in the header but still opens from its address and its home tile (the planned sections). */
+  header?: boolean
 }
 
 /** One section in the registry. */
@@ -48,6 +51,8 @@ export interface SectionModule {
   arts: readonly string[]
   /** The tabs the section adds to the header. */
   tabs: readonly TabEntry[]
-  /** The look its tabs wear; the arts inside keep their own. Both sections today wear the app's own look. */
+  /** The look its tabs wear; the arts inside keep their own. Every section today wears the app's own look. */
   look: PageLook
+  /** True for a planned section with no content yet: its home tile is drawn as a placeholder. */
+  placeholder?: boolean
 }

@@ -1,11 +1,10 @@
-// Thai text for each culture: its name, where it came from and the extra note,
+// Thai text for each culture: its name and where it came from,
 // in the same shape as GROUPS. The native names stay as they are.
 import type { CultureId as GroupId } from '../arts/ids.ts'
 
 export interface GroupText {
   name: string
   origin: string
-  extra?: string
 }
 
 export const GROUPS_TH: Record<GroupId, GroupText> = {
@@ -13,7 +12,6 @@ export const GROUPS_TH: Record<GroupId, GroupText> = {
     name: 'จีน',
     origin:
       'ดวงจีน จื่อเวยโต้วซู่ และฮวงจุ้ยโตมาจากรากเดียวกัน คือหยินหยาง ห้าธาตุ ก้านฟ้ากิ่งดินของปฏิทินจีน และแปดลักษณ์ของคัมภีร์อี้จิง ดวงจีนชั่งธาตุของวินาทีที่เกิด จื่อเวยวางดาวลงในสิบสองตำหนักชีวิต ฮวงจุ้ยดูทิศของตัวคุณและบ้าน ซินแสใช้สามวิชานี้คู่กันมานานแล้ว',
-    extra: 'คัมภีร์อี้จิง (易經) เป็นรากที่เก่าที่สุดของสายนี้ ถามคำถามด้วยอี้จิงดอกเหมยได้ที่แท็บอี้จิง',
   },
   japanese: {
     name: 'ญี่ปุ่น',

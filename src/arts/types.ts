@@ -13,12 +13,11 @@ import type { ArtMatch, MatchPerson } from '../match/types.ts'
 import type { Purpose } from '../match/kinds.ts'
 import type { SystemInfo } from '../systems/systems.types.ts'
 import type { SystemText } from '../systems/systems.th.ts'
-import type { ArtBase, OracleBase } from './base.types.ts'
+import type { ArtBase } from './base.types.ts'
 import type { ArtMonth, YaEvent } from '../yearahead/types.ts'
 import type { YaWords } from '../yearahead/words.types.ts'
 
-export type { ArtId, OracleId } from './ids.ts'
-export type { OracleBase } from './base.types.ts'
+export type { ArtId } from './ids.ts'
 
 /** One art in the registry: its light part plus the art's own code for each page. */
 export interface ArtModule extends ArtBase {
@@ -73,11 +72,3 @@ export interface CalendarDayHook {
 /** An art's calendar on the Calendar tab (calendars.ts). */
 export type ArtCalendar = ComponentType<{ day?: CalendarDayHook }>
 
-/** A fortune art's page on the Fortune telling tab (React, so kept out of the light part). */
-type OracleView = ComponentType
-
-/** One fortune art in the registry: its light part plus its page. */
-export interface OracleModule extends OracleBase {
-  /** The page, imported straight (not lazily), so the app stays one file and the style sheet keeps its order. */
-  View: OracleView
-}

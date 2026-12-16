@@ -1,5 +1,5 @@
 /* The home page: the cow's hello with today's luck, then big round tiles for
-   the sections, the sections to come and the other tabs. */
+   the sections, small dashed tiles for the planned sections and the other tabs. */
 .moo-home { display: grid; gap: 1rem; }
 .moo-home > * { min-width: 0; margin: 0; }
 
@@ -29,7 +29,9 @@
 .moo-sections { display: grid; gap: 1rem; align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
 .moo-tile { display: grid; gap: 0.9rem; align-content: start; margin: 0; padding: 1.1rem; border-width: 2px; border-radius: 24px; }
 .moo-tile-charts { border-color: var(--moo-pink-mid); }
-.moo-tile-fortune { border-color: #ecd38a; }
+.moo-tile-herbs { border-color: #9fd3ad; }
+.moo-tile-charms { border-color: #ecd38a; }
+.moo-tile-pray { border-color: var(--moo-pink-mid); }
 .moo-tile-head { display: flex; align-items: center; gap: 0.9rem; }
 .moo-tile-head h3 { margin: 0; font-size: 1.5rem; color: var(--heading); }
 .moo-tile-head p { margin: 0.15rem 0 0; }
@@ -50,7 +52,8 @@
 .moo-culture:hover, .moo-culture:focus-visible { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 .moo-soon { display: grid; gap: 0.7rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
-.moo-soon-card { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.9rem 0.6rem 0.5rem; border: 2px dashed var(--moo-pink-mid); border-radius: 20px; background: color-mix(in srgb, var(--card) 70%, var(--moo-green-soft)); }
-.moo-soon-card .moo-cow { flex: 0 0 auto; }
+.moo-soon-card { display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 0.9rem; font: inherit; color: var(--text); text-align: left; cursor: pointer; border: 2px dashed var(--moo-pink-mid); border-radius: 20px; background: color-mix(in srgb, var(--card) 70%, var(--moo-green-soft)); }
+.moo-soon-card:hover, .moo-soon-card:focus-visible { border-color: var(--accent); }
+.moo-soon-card .moo-soon-tag { width: fit-content; margin-top: 0.25rem; padding: 0.05rem 0.55rem; border-radius: 999px; background: var(--moo-gold-soft); color: #5a4100; font-weight: 600; }
 .moo-soon-card strong { display: block; font-family: var(--display); font-weight: 500; font-size: 1.05rem; color: var(--heading); }
 .moo-soon-card .small { display: block; }

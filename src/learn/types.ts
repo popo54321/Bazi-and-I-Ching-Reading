@@ -5,7 +5,7 @@ import type { ArtId } from '../arts/ids.ts'
 // follows in small grey type. So a heading, a list item and an entry in
 // "Words to know" each carry their plain words and the term apart.
 
-export type ArticleId = ArtId | 'iching'
+export type ArticleId = ArtId
 
 /** One item in a list of the art's parts: what it means first, the term after, then more. */
 export interface ListItem {
