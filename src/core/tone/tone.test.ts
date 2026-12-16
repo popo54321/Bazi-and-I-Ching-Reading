@@ -3,9 +3,7 @@ import {
   GOOD_DAYS_IN_GROUP,
   GRADE_WORD,
   MATCH_TONE_WORD,
-  ORACLE_TONE_WORD,
   TODAY_IN_GROUP,
-  XLR_TONE_WORD,
   YEAR_TONE_WORD,
   dayNetGrade,
   matchNetTone,
@@ -16,7 +14,7 @@ import {
 
 describe('tone words', () => {
   it('has English and Thai for every tone', () => {
-    for (const table of [GRADE_WORD, YEAR_TONE_WORD, MATCH_TONE_WORD, ORACLE_TONE_WORD, XLR_TONE_WORD]) {
+    for (const table of [GRADE_WORD, YEAR_TONE_WORD, MATCH_TONE_WORD]) {
       for (const w of Object.values(table)) {
         expect(w.en).toBeTruthy()
         expect(w.th).toBeTruthy()
@@ -33,8 +31,8 @@ describe('tone words', () => {
   })
 
   it('gives one language of a table', () => {
-    expect(wordsIn(ORACLE_TONE_WORD, 'en')).toEqual({ good: 'Leans good', mixed: 'Mixed', poor: 'Leans poor' })
-    expect(wordsIn(XLR_TONE_WORD, 'th')).toEqual({ good: 'ดี', mixed: 'ช้า', poor: 'ร้าย' })
+    expect(wordsIn(MATCH_TONE_WORD, 'en')).toEqual({ good: 'Good', mixed: 'Mixed', hard: 'Hard' })
+    expect(wordsIn(YEAR_TONE_WORD, 'th')).toEqual({ good: 'ดี', mixed: 'กลาง ๆ', hard: 'หนัก', neutral: 'ไม่ให้คะแนน' })
     expect(wordsIn({ a: { en: 'A' } }, 'th')).toEqual({ a: 'A' })
   })
 })

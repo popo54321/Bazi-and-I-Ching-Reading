@@ -23,7 +23,6 @@ export interface ReadingsPageWords {
   acrossTraditions: string
   whereTheyMeet: string
   tradition: (name: string | number) => string
-  openTheIChing: string
   arts: (name: string | number) => string
   filterLabel: string
   filterAll: string

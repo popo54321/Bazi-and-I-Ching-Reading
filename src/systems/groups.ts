@@ -21,8 +21,6 @@ export interface GroupInfo {
   arts: ArtId[]
   /** Where the group came from, in plain English. */
   origin: string
-  /** Extra plain note shown on the group page (e.g. the I Ching tab). */
-  extra?: string
 }
 
 export const GROUPS: GroupInfo[] = [
@@ -33,7 +31,6 @@ export const GROUPS: GroupInfo[] = [
     arts: artsOf('chinese'),
     origin:
       'Bazi, Zi Wei Dou Shu and Feng shui all grew from the same Chinese roots: yin and yang, the five elements, the stems and branches of the Chinese calendar and the eight trigrams of the I Ching. Bazi weighs the elements of your birth moment, Zi Wei places stars in twelve life palaces, and Feng shui reads the directions of you and your home. Masters have long used them side by side.',
-    extra: 'The I Ching (易經) is the oldest root of this tradition. Cast a question with Plum Blossom I Ching on the I Ching tab.',
   },
   {
     id: 'japanese',
@@ -130,11 +127,11 @@ export const familyArts = (f: FamilyInfo): ArtId[] => f.groups.flatMap((g) => GR
 
 export const groupInfo = (id: GroupId): GroupInfo => GROUPS.find((g) => g.id === id)!
 
-/** A culture's name, origin and note in the reader's language (the id, native name and arts stay the same). */
+/** A culture's name and origin in the reader's language (the id, native name and arts stay the same). */
 export const groupText = (g: GroupInfo, lang: Lang = getLang()): GroupInfo => {
   if (lang !== 'th') return g
   const t = GROUPS_TH[g.id]
-  return { ...g, name: t.name, origin: t.origin, extra: g.extra && t.extra }
+  return { ...g, name: t.name, origin: t.origin }
 }
 
 /** The group an art belongs to. */

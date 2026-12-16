@@ -25,7 +25,7 @@ export default function App() {
   // arts' own sections inside a page are themed.
   const current = tabOf(tab)
   useEffect(() => applyLook(current.look), [current.look])
-  // Links such as <a href="#iching"> switch tabs too.
+  // Links such as <a href="#today"> switch tabs too.
   useEffect(() => {
     const onHash = () => {
       setTab(fromHash())

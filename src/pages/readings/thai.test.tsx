@@ -59,7 +59,6 @@ describe('shared pages in Thai', () => {
     for (const g of GROUPS) {
       const th = groupText(g, 'th')
       expect(hasThai(th.name) && hasThai(th.origin), g.id).toBe(true)
-      if (g.extra) expect(hasThai(th.extra ?? ''), g.id).toBe(true)
       expect(groupText(g, 'en')).toEqual(g)
     }
     expect(systemText('bazi', 'th').name).toBe('ดวงจีน')
@@ -105,9 +104,9 @@ describe('shared pages in Thai', () => {
     for (const t of ['อ่านรวมกัน', 'แสดง:', 'จุดที่มาบรรจบกัน']) expect(group).toContain(t)
     for (const t of ['Read together', 'Show:', 'Where they meet']) expect(group).not.toContain(t)
 
-    const map = renderToString(<AtlasHome links={[{ id: 'fortune', label: 'x', note: 'x', icon: '☯️' }]} onGo={() => {}} />)
-    for (const t of ['แผนที่แห่งชะตา', 'เกาะเสี่ยงทาย']) expect(map).toContain(t)
-    for (const t of ['Oracle Isle', ' readings']) expect(map).not.toContain(t)
+    const map = renderToString(<AtlasHome links={[{ id: 'today', label: 'x', note: 'x', icon: '☀️' }]} onGo={() => {}} />)
+    expect(map).toContain('แผนที่แห่งชะตา')
+    for (const t of ['Oracle Isle', 'เกาะเสี่ยงทาย', ' readings']) expect(map).not.toContain(t)
     expect(map).toContain('Destiny Atlas')
     mem.delete('bazi.lang.v1')
   })

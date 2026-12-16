@@ -24,7 +24,6 @@ const EN: ReadingsPageWords = {
   acrossTraditions: 'Across traditions',
   whereTheyMeet: 'Where they meet',
   tradition: (name) => `${name} tradition`,
-  openTheIChing: 'Open the I Ching tab',
   arts: (name) => `${name} arts`,
   filterLabel: 'Show:',
   filterAll: 'All',
@@ -36,7 +35,7 @@ const EN: ReadingsPageWords = {
   luckyTitle: 'Lucky colours and numbers',
   lifePeriods: 'Life periods',
   fixTheBirthDetails: 'Fix the birth details',
-  luckyNote: 'Lucky colours and numbers for this person, art by art. Each art uses its own tradition, so they can differ; arts with no such tradition (Zi Wei, Flying Stars and the fortune-telling arts) are left out.',
+  luckyNote: 'Lucky colours and numbers for this person, art by art. Each art uses its own tradition, so they can differ; arts with no such tradition (Zi Wei and Flying Stars) are left out.',
   familyFilterLabel: 'Show:',
   familyFilterAll: 'All',
 }

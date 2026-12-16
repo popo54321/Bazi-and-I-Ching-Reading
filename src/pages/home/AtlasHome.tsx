@@ -80,7 +80,6 @@ export default function AtlasHome({ links, onGo }: { links: AtlasLink[]; onGo: (
     saveGroupChoice(g)
     onGo('read')
   }
-  const oracle = links.find((l) => l.id === 'fortune')
 
   return (
     <div className="atlas">
@@ -156,20 +155,8 @@ export default function AtlasHome({ links, onGo }: { links: AtlasLink[]; onGo: (
             ))}
           </g>
 
-          {/* Oracle Isle: the fortune-telling arts */}
-          <g
-            className={`atlas-place atlas-isle${oracle ? '' : ' disabled'}`}
-            role={oracle ? 'button' : undefined}
-            tabIndex={oracle ? 0 : undefined}
-            aria-label={oracle ? t({ en: UI_WORDS.en.oracleIsleFortuneTelling, th: UI_WORDS.th.oracleIsleFortuneTelling }) : undefined}
-            onClick={oracle ? () => onGo('fortune') : undefined}
-            onKeyDown={oracle ? go(() => onGo('fortune')) : undefined}
-          >
-            <path d={ISLE} className="atlas-island" filter="url(#rough)" />
-            <text x="346" y="536" className="atlas-isle-mark">☯</text>
-            <text x="346" y="596" className="atlas-label-title">{t({ en: UI_WORDS.en.oracleIsle, th: UI_WORDS.th.oracleIsle })}</text>
-            <text x="346" y="618" className="atlas-label-native">{t({ en: UI_WORDS.en.fortuneTelling, th: UI_WORDS.th.fortuneTelling })}</text>
-          </g>
+          {/* An island in the southern sea (it led to Fortune telling until Po had that taken out, 16 December 2026) */}
+          <path d={ISLE} className="atlas-island" filter="url(#rough)" />
 
           {/* Sea legends */}
           <text x="250" y="470" className="atlas-sea">{t({ en: UI_WORDS.en.mareFortunae, th: UI_WORDS.th.mareFortunae })}</text>

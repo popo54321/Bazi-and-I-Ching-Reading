@@ -307,19 +307,12 @@ async function main() {
               await chip.click()
             }
           }
-          for (const tab of ['gooddays', 'learn', 'fortune']) {
+          for (const tab of ['gooddays', 'learn']) {
             await go(tab)
             await audit(tab)
-            const pills = { gooddays: '.good-days .gd-arts button.person-chip, .good-days .gd-cultures button.person-chip', learn: '.learn-pills > button', fortune: '.fortune-pills > button' }[tab]!
+            const pills = { gooddays: '.good-days .gd-arts button.person-chip, .good-days .gd-cultures button.person-chip', learn: '.learn-pills > button' }[tab]!
             await each(pills, async (l) => {
               await audit(`${tab} ${l}`)
-              // Fortune telling: cast once, so the answer is checked too.
-              const cast = page.locator('.fortune-page button.btn:not(.secondary):not(:disabled)').first()
-              if (tab === 'fortune' && (await cast.count())) {
-                await cast.click()
-                await settle(page)
-                await audit(`${tab} ${l}, cast`)
-              }
             })
           }
           await go('calendar')

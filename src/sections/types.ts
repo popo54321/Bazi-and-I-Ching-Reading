@@ -1,13 +1,13 @@
 // The shape of a section: a top level above the arts (docs/architecture.md,
-// section 8). Today there are two, the chart arts and the fortune arts; step 13
-// adds more (spellcraft and the rest), each as one folder plus one line in
+// section 8). Today there is one, the chart arts (the fortune arts were taken
+// out on Po's request, 16 December 2026); step 13 adds more (spellcraft and the rest), each as one folder plus one line in
 // registry.ts. Types only, so any file may import this.
 import type { ComponentType, LazyExoticComponent } from 'react'
 import type { Tr } from '../i18n/lang.ts'
 import type { PageLook } from '../systems/pageTheme.ts'
 
 /** The sections. Step 13 adds its own ids here. */
-type SectionId = 'charts' | 'fortune'
+type SectionId = 'charts'
 
 /** What the shell gives every tab's page. */
 export interface TabProps {
@@ -29,7 +29,7 @@ export interface TabEntry {
   icon: string
   /** The page, loaded when the tab is first opened. */
   Page: LazyExoticComponent<ComponentType<TabProps>>
-  /** Old addresses that still open this tab: '#chart' opens Readings, '#iching' Fortune telling. */
+  /** Old addresses that still open this tab: '#chart' opens Readings. */
   aliases?: readonly string[]
   /** False to leave the tab off the atlas page's links (the atlas itself, Readings). */
   onHome?: boolean
@@ -46,6 +46,6 @@ export interface SectionModule {
   arts: readonly string[]
   /** The tabs the section adds to the header. */
   tabs: readonly TabEntry[]
-  /** The look its tabs wear; the arts inside keep their own. Both sections today wear the atlas look. */
+  /** The look its tabs wear; the arts inside keep their own. The charts section wears the atlas look. */
   look: PageLook
 }
