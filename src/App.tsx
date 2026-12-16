@@ -18,17 +18,20 @@ import { LANGS, tr, useLang } from './i18n/lang'
 
 // Every tab of the app. A tab whose page is still being built has ready: false
 // and stays hidden. `note` and `icon` are for the links on the atlas page.
+// Order (16 December 2026, Po): the map first, then today, then you (readings,
+// year ahead, compatibility), then planning (good days, calendar), then asking a
+// question, then learning, and last the setup and tools (birth details, export).
 const ALL_TABS = [
   { id: 'home', label: { en: 'Atlas', th: 'แผนที่' }, icon: '🧭', note: { en: 'The map of every tradition', th: 'แผนที่ของทุกศาสตร์' }, ready: true },
   { id: 'today', label: { en: 'Today', th: 'วันนี้' }, icon: '☀️', note: { en: 'Good and poor times right now, across every art', th: 'ช่วงเวลาดีและไม่ดีตอนนี้ จากทุกศาสตร์' }, ready: true },
-  { id: 'people', label: { en: 'Birth details', th: 'ข้อมูลเกิด' }, icon: '✍️', note: { en: 'Enter and save the people you read for', th: 'กรอกและบันทึกข้อมูลของคนที่จะดูดวงให้' }, ready: true },
   { id: 'read', label: { en: 'Readings', th: 'อ่านดวง' }, icon: '📜', note: { en: 'Your chart in each tradition, in plain English', th: 'ดวงของคุณในแต่ละศาสตร์ เป็นภาษาที่อ่านง่าย' }, ready: true },
   { id: 'year', label: { en: 'Year ahead', th: 'ปีข้างหน้า' }, icon: '🗓️', note: { en: 'The next twelve months, art by art', th: 'สิบสองเดือนข้างหน้า แยกตามศาสตร์' }, ready: true },
   { id: 'match', label: { en: 'Compatibility', th: 'ดวงสมพงษ์' }, icon: '🤝', note: { en: 'Compare two saved people in each art', th: 'เทียบดวงของสองคนที่บันทึกไว้ ในแต่ละศาสตร์' }, ready: true },
-  { id: 'calendar', label: { en: 'Calendar', th: 'ปฏิทิน' }, icon: '📅', note: { en: 'Each tradition’s almanac, day by day', th: 'ปฏิทินของแต่ละศาสตร์ ดูทีละวัน' }, ready: true },
   { id: 'gooddays', label: { en: 'Good days', th: 'หาฤกษ์' }, icon: '⭐', note: { en: 'Find the best days and times for a plan', th: 'หาวันและเวลาที่ดีที่สุดสำหรับเรื่องที่วางไว้' }, ready: true },
+  { id: 'calendar', label: { en: 'Calendar', th: 'ปฏิทิน' }, icon: '📅', note: { en: 'Each tradition’s almanac, day by day', th: 'ปฏิทินของแต่ละศาสตร์ ดูทีละวัน' }, ready: true },
   { id: 'fortune', label: { en: 'Fortune telling', th: 'เสี่ยงทาย' }, icon: '☯️', note: { en: 'Ask a question: Plum Blossom I Ching and more', th: 'ตั้งคำถามแล้วเสี่ยงทาย: เหมยฮัวอี้ชู่ และศาสตร์อื่น' }, ready: true },
   { id: 'learn', label: { en: 'About the arts', th: 'เกี่ยวกับศาสตร์' }, icon: '📚', note: { en: 'Where each art comes from and how it works', th: 'แต่ละศาสตร์มาจากไหนและทำงานอย่างไร' }, ready: true },
+  { id: 'people', label: { en: 'Birth details', th: 'ข้อมูลเกิด' }, icon: '✍️', note: { en: 'Enter and save the people you read for', th: 'กรอกและบันทึกข้อมูลของคนที่จะดูดวงให้' }, ready: true },
   { id: 'export', label: { en: 'Export', th: 'ส่งออก' }, icon: '📤', note: { en: 'One document of your charts for an AI chat', th: 'รวมดวงทั้งหมดเป็นเอกสารเดียว ไว้คุยกับ AI' }, ready: true },
 ] as const
 type TabId = (typeof ALL_TABS)[number]['id']
