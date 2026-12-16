@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { BRANCHES, STEMS, type Branch, type Stem } from '../core/ganzhi'
-import { castYao, judge, YAO_TOPICS } from './liuyao/liuyao'
-import { EN as YAO_EN } from './liuyao/words'
-import { TH as YAO_TH } from './liuyao/words.th'
-import { buildChart, castLiuren, leaning } from './daliuren/daliuren'
-import { EN as LR_EN } from './daliuren/words'
-import { TH as LR_TH } from './daliuren/words.th'
-import { castByTime, countPalaces, PALACES, XLR_TOPICS } from './xiaoliuren/xiaoliuren'
-import { TH as XLR_TH } from './xiaoliuren/words.th'
+import { castYao, judge, YAO_TOPICS } from '../arts/liuyao/liuyao'
+import { EN as YAO_EN } from '../arts/liuyao/words'
+import { TH as YAO_TH } from '../arts/liuyao/words.th'
+import { buildChart, castLiuren, leaning } from '../arts/daliuren/daliuren'
+import { EN as LR_EN } from '../arts/daliuren/words'
+import { TH as LR_TH } from '../arts/daliuren/words.th'
+import { castByTime, countPalaces, PALACES, XLR_TOPICS } from '../arts/xiaoliuren/xiaoliuren'
+import { TH as XLR_TH } from '../arts/xiaoliuren/words.th'
 
 const ENGLISH = /\b(the|and|your|you|line|day|month|week|it|is|of|to|with|void|start|end|middle|general|hour|stops|wood|fire|earth|metal|water)\b/i
 const clean = (t: string) => {

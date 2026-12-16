@@ -85,3 +85,24 @@ export type ArtView = ComponentType<{ chart: ChartResult; name?: string; personI
 
 /** An art's calendar on the Calendar tab (calendars.ts). */
 export type ArtCalendar = ComponentType
+
+/** The four fortune-telling arts (oracles) on the Fortune telling tab, apart from the chart arts' ArtId. */
+export type OracleId = 'plum' | 'liuyao' | 'xiaoliuren' | 'daliuren'
+
+/** The light part of a fortune art: its button name and article, with no art code or React. */
+export interface OracleBase {
+  id: OracleId
+  /** The art's button on the Fortune telling tab, English and Thai. */
+  name: Tr
+  /** About the arts: the article in English and Thai, for an art that has one. */
+  article?: { en: Article; th: Article }
+}
+
+/** A fortune art's page on the Fortune telling tab (React, so kept out of the light part). */
+export type OracleView = ComponentType
+
+/** One fortune art in the registry: its light part plus its page. */
+export interface OracleModule extends OracleBase {
+  /** The page, imported straight (not lazily), so the app stays one file and the style sheet keeps its order. */
+  View: OracleView
+}

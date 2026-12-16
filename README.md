@@ -26,7 +26,7 @@ npm run build    # production build
 - `src/astro/` – Western planet positions and houses
 - `src/home/` – the atlas: the map on the first page
 - `src/today/` – the Today tab; `src/yearahead/` – the Year ahead tab; `src/match/` – the Compatibility tab
-- `src/iching/` – Plum Blossom I Ching; `src/fortune/` – the Fortune telling tab (three coins, finger reckoning, Great Six Ren)
+- `src/arts/plum/` – Plum Blossom I Ching; `src/arts/liuyao/`, `src/arts/xiaoliuren/`, `src/arts/daliuren/` – three coins, finger reckoning, Great Six Ren; `src/fortune/` – the Fortune telling tab
 - `src/learn/` – the About the arts tab
 - `src/install/` – the Install the app button
 - `src/shared/settings.ts` – settings shared by every page (the 23:00 day rule)
