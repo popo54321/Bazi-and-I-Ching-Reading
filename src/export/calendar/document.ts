@@ -12,7 +12,8 @@ import { nineStarExport, sajuExport } from './arts/eastAsia'
 import { thaiExport, vedicExport } from './arts/south'
 import type { ArtExport, ArtState } from './arts/types'
 import { numerologyExport, westernExport } from './arts/west'
-import { demote, list, offsetLabel, pickPlace, readingText, type ExportCtx, type ExportPerson, type PlaceChoice } from './context'
+import { demote, offsetLabel, pickPlace, readingText, type ExportCtx, type ExportPerson, type PlaceChoice } from './context'
+import { dashList as list } from '../../core/text'
 import { MAX_DAYS, WEEKDAY, daysBetween, isoOf, monthsOf, pad2, spanDays, type YMD } from './range'
 
 const BY_ID: Record<SystemId, ArtExport> = {

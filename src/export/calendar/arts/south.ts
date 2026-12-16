@@ -6,7 +6,8 @@ import { taksaFeel, thaiMonth, thaiTime, yamAttakan, type ThaiDay } from '../../
 import { LUNAR_MONTHS, TARAS, panchangMonth, personalDay, type PanchangDay } from '../../../systems/vedic/panchang'
 import { vedicExtras, vedicFromChart, vedicReading, vedicText } from '../../../systems/vedic/reading'
 import { NAKSHATRAS, RASHI, SIGN_EN, VARA, YOGAS, karanaName, subPeriods, tithiName, type VedicChart } from '../../../systems/vedic/vedic'
-import { byMonths, cached, dateTimeIn, isoIn, list, offsetLabel, timeOn, type ExportCtx, type ExportPerson } from '../context'
+import { byMonths, cached, dateTimeIn, isoIn, offsetLabel, timeOn, type ExportCtx, type ExportPerson } from '../context'
+import { dashList as list } from '../../../core/text'
 import { WEEKDAY, isoOf, type DayRef } from '../range'
 import type { ArtExport } from './types'
 

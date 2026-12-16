@@ -18,6 +18,7 @@ import { PERSONAL_MONTH, PERSONAL_YEAR } from '../systems/numerology/texts'
 import { BODY_EN, SIGN_EN } from '../systems/thai/thai'
 import { HOUSE_TEXT as THAI_HOUSE } from '../systems/thai/texts'
 import { TH } from './words.th'
+import { andList as list } from '../core/text'
 
 export type Strength = 'strong' | 'mixed' | 'weak'
 export type Samjae = '들삼재' | '눌삼재' | '날삼재'
@@ -98,7 +99,6 @@ export interface YaWords {
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const SHORT = MONTHS.map((m) => m.slice(0, 3))
 const date = (d: YMD) => `${d.day} ${SHORT[d.month - 1]} ${d.year}`
-const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 const STRENGTH_WORD: Record<Strength, string> = { strong: 'strong', mixed: 'middling', weak: 'weak' }

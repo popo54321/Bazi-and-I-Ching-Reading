@@ -16,6 +16,7 @@ import type { Lang } from '../i18n/lang'
 import { elKo } from '../systems/saju/korean'
 import { TH } from './words.th'
 import type { MatchTone, Purpose } from './types'
+import { andList as list } from '../core/text'
 
 export type BranchKind = 'same' | 'combine' | 'trine' | 'clash' | 'harm' | 'punish' | 'destroy' | 'wonjin' | 'none'
 export type TaksaPlace = (typeof S.TAKSA_PLACES)[number]
@@ -147,8 +148,6 @@ export interface MatchWords {
   sameYear: (n: number, y: number) => string
   yearNote: (y: number, a: string, pa: number, b: string, pb: number) => string
 }
-
-const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
 
 export const EN: MatchWords = {
   list,

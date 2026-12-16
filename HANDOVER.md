@@ -361,6 +361,7 @@ The full review and plan are in `docs/architecture.md` (16 December 2026, at com
   - `src/sections/`: a section list above the arts, so step 13's sections are one folder each.
 - **Order:** PR 0 adds golden-output files for every page in both languages. PRs 1 to 6 bring in the shared building blocks, PR 7 adds the registry, PRs 8 to 16 move one art each (Bazi last), and PRs 17 to 21 cover the fortune arts, pages, sections, words and a final tidy.
 - **Golden files (PR 0):** `src/golden/*.test.ts(x)` write 57 files to `src/golden/__snapshots__/` (about 12 MB). They cover all nine calendars and their pages, Good days (all arts together and each art alone), Today, Year ahead, Compatibility, Export, lucky colours, Read together, every reading in Thai, fixed fortune casts and the CLI text, in English and Thai. The clock is fixed at 2026-12-15 05:00 UTC with `TZ=UTC`. Never run them with `-u` during the rebuild: a difference means behaviour changed. `node scripts/calendar.ts 2027 --month 1 --chart "庚午 戊寅 甲子 丙寅" | diff - src/golden/__snapshots__/cli.txt` checks the CLI itself.
+- **Progress:** PR 0 golden files (#67). PR 1 text helpers in `src/core/text/` (`andList`, `dashList`, `safe`, `safeOr`, `tFor`/`useT`, `download`) (#68).
 - **Rules while moving:**
   - Behaviour must not change: the reading snapshot, the golden files and the CLI output stay byte for byte.
   - Storage keys never change: 33 keys, 32 starting with `bazi.` and one called `bazi-calendar-settings`.

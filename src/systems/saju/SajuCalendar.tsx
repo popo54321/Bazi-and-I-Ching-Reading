@@ -8,7 +8,8 @@ import { useZiHourRule } from '../../shared/settings'
 import { tenGod, type Branch, type Stem } from '../../shared/ganzhi'
 import { koreanMonth, type KoreanDay } from './almanac'
 import { BRANCH_KO, BRANCH_TTI, STAGE_KO, STEM_KO, TEN_GOD_KO, gzKo } from './korean'
-import { pick, tr, useLang, type Lang } from '../../i18n/lang'
+import { pick, useLang, type Lang } from '../../i18n/lang'
+import { tFor } from '../../core/text'
 import { HOLIDAY_TH, OFFICER_TH, TERM_TH } from './almanac.th'
 import { SAJU_WORDS } from './words'
 import '../../calendar/calendar.css'
@@ -64,7 +65,7 @@ export default function SajuCalendar() {
   })
   const me = useMe()
   const [lang] = useLang()
-  const t = (en: string, th: string) => tr({ en, th }, lang)
+  const t = tFor(lang)
   const months = lang === 'th' ? MONTHS_TH : MONTHS
   const whose = me && (me.name === 'you' ? t('your', 'ของคุณ') : lang === 'th' ? `ของ${me.name}` : `${me.name}'s`)
   const set = (p: Partial<typeof ym>) => {

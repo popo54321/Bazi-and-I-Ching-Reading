@@ -11,7 +11,8 @@ import { BRANCH_KO, BRANCH_TTI, STAGE_KO, TEN_GOD_KO, gzKo } from '../../../syst
 import { sajuReading, sajuText, sajuYearOf, seunLine } from '../../../systems/saju/reading'
 import { sajuChart, seun, type SajuChart } from '../../../systems/saju/saju'
 import { VERDICT_KO } from '../../../systems/saju/texts'
-import { byMonths, cached, list, type ExportPerson } from '../context'
+import { byMonths, cached, type ExportPerson } from '../context'
+import { dashList as list } from '../../../core/text'
 import { WEEKDAY, isoOf, type DayRef } from '../range'
 import type { ArtExport } from './types'
 

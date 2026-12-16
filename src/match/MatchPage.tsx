@@ -10,6 +10,7 @@ import { useNameEntry } from '../systems/numerology/names'
 import { usePageArt } from '../systems/pageTheme'
 import CopyText from '../systems/CopyText'
 import { tr, useLang, type Lang } from '../i18n/lang'
+import { tFor } from '../core/text'
 import { thaiList } from '../i18n/thai'
 import { compare, matchText, type Match } from './match'
 import type { ArtMatch, MatchPerson, MatchTone, Purpose } from './types'
@@ -51,7 +52,7 @@ function toMatchPerson(p: Person | undefined, label: string, zi: ZiHourRule, nam
 }
 
 function ArtCard({ m, lang }: { m: ArtMatch; lang: Lang }) {
-  const t = (en: string, th: string) => tr({ en, th }, lang)
+  const t = tFor(lang)
   return (
     <div className={`card mt-art mt-${m.tone}`}>
       <h3>
@@ -84,7 +85,7 @@ function ArtCard({ m, lang }: { m: ArtMatch; lang: Lang }) {
 }
 
 function Summary({ m, a, b, lang }: { m: Match; a: string; b: string; lang: Lang }) {
-  const t = (en: string, th: string) => tr({ en, th }, lang)
+  const t = tFor(lang)
   return (
     <div className={`card mt-summary mt-${m.tone}`}>
       <h3>
@@ -144,7 +145,7 @@ function Summary({ m, a, b, lang }: { m: Match; a: string; b: string; lang: Lang
 export default function MatchPage() {
   usePageArt(null)
   const [lang] = useLang()
-  const t = (en: string, th: string) => tr({ en, th }, lang)
+  const t = tFor(lang)
   const s = usePeople()
   const [zi] = useZiHourRule()
   const [saved, setSaved] = useState<Saved>(loadSaved)

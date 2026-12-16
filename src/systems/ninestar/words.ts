@@ -7,6 +7,7 @@ import { PALACE_EN, STARS } from './ninestar'
 import { MONTH_FULL, NUMBER_WORD, PERIOD_PLAIN, homeSpot } from './plainTexts'
 import { ELEMENT_EN, KEISHA_TEXT, PALACE_THEME, RELATION_TEXT, STAR_TEXT, type StarText } from './texts'
 import { TH } from './words.th'
+import { andList as list } from '../../core/text'
 
 export interface PeriodDirs {
   best: string[]
@@ -118,7 +119,6 @@ export interface NineStarWords {
   plainHeadline: (nature: string, short: string) => string
 }
 
-const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
 const byStar = <T,>(f: (s: Star) => T) => Object.fromEntries(([1, 2, 3, 4, 5, 6, 7, 8, 9] as Star[]).map((s) => [s, f(s)])) as Record<Star, T>
 

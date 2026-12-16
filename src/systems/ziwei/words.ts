@@ -7,6 +7,7 @@ import { PLAIN_AREA, PLAIN_BODY, PLAIN_STAR, plainCare, plainGood, plainIn, plai
 import { AUX_TEXT, BRIGHT_TEXT, HUA_TEXT, MAIN_STAR_TEXT, MINOR_TEXT, PAIR_TEXT, PALACE_TEXT, type AuxText, type MainStarText, type PalaceText } from './texts'
 import { dayReasonText, lunarText, noteText, type Bureau, type Brightness, type DayReason, type Hua, type LunarDate, type MainStar, type PalaceName, type ZiweiNote } from './ziwei'
 import { TH } from './words.th'
+import { andList as list } from '../../core/text'
 
 /** A lunar date, as the chart input holds it. */
 export interface LunarFacts {
@@ -182,7 +183,6 @@ export interface ZiweiWords {
   plainHeadline: (o: { borrowed: boolean; who: string; body: PalaceName }) => string
 }
 
-const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
 const lc = (x: string) => x.charAt(0).toLowerCase() + x.slice(1)
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']

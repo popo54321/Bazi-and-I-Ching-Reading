@@ -20,6 +20,7 @@ import { sajuChart, seun } from '../systems/saju/saju'
 import { thaiChart, upcomingTransits, type Body } from '../systems/thai/thai'
 import { pick, type Lang } from '../i18n/lang'
 import { EN, YA_WORDS, type ThaiPoint, type YaWords } from './words'
+import { safeOr } from '../core/text'
 
 export type Tone = 'good' | 'mixed' | 'hard' | 'neutral'
 
@@ -315,45 +316,37 @@ export function monthTone(arts: ArtMonth[]): Pick<YaMonth, 'tone' | 'good' | 'ha
   return { tone: net >= bar ? 'good' : net <= -bar ? 'hard' : 'mixed', good, hard }
 }
 
-const safe = <T,>(f: () => T, fallback: T): T => {
-  try {
-    return f()
-  } catch {
-    return fallback
-  }
-}
-
 export function yearAhead(p: GdPerson, start: { year: number; month: number }, count = 12, lang: Lang = 'en'): YearAhead {
   const w = pick(YA_WORDS, lang)
   const from = msOf({ ...start, day: 1 }, 0)
   const endYm = addMonths(start.year, start.month, count)
   const to = msOf({ ...endYm, day: 1 }, 0)
-  const vedic = safe(() => vedicFromChart(p.chart), null)
-  const thai = safe(() => thaiHighlights(p, from, to), [])
+  const vedic = safeOr(() => vedicFromChart(p.chart), null)
+  const thai = safeOr(() => thaiHighlights(p, from, to), [])
   const zw = p.timeKnown ? p.ziwei : null
   const months: YaMonth[] = []
   for (let k = 0; k < count; k++) {
     const { year, month } = addMonths(start.year, start.month, k)
     const mid = msOf({ year, month, day: 15 })
     const arts = [
-      safe(() => baziMonth(p, year, month, w), null),
-      vedic ? safe(() => vedicMonth(vedic, mid, w), null) : null,
-      safe(() => westernMonth(p, mid, w), null),
-      safe(() => nineStarMonth(p, mid, w), null),
-      zw ? safe(() => ziweiMonth(zw, year, month, w), null) : null,
-      safe(() => numerologyMonth(p, year, month, w), null),
+      safeOr(() => baziMonth(p, year, month, w), null),
+      vedic ? safeOr(() => vedicMonth(vedic, mid, w), null) : null,
+      safeOr(() => westernMonth(p, mid, w), null),
+      safeOr(() => nineStarMonth(p, mid, w), null),
+      zw ? safeOr(() => ziweiMonth(zw, year, month, w), null) : null,
+      safeOr(() => numerologyMonth(p, year, month, w), null),
       thaiMonth(thai, year, month, w),
     ].filter((x): x is ArtMonth => !!x)
     months.push({ year, month, label: w.monthLabel(year, month), arts, ...monthTone(arts) })
   }
   const events = [
-    ...safe(() => baziEvents(p, from, to, w), []),
-    ...(vedic ? safe(() => vedicEvents(vedic, from, to, w), []) : []),
-    ...safe(() => westernEvents(p, from, to, w), []),
-    ...safe(() => nineStarEvents(p, from, to, w), []),
-    ...(zw ? safe(() => ziweiEvents(zw, from, to, w), []) : []),
-    ...safe(() => numerologyEvents(p, from, to, w), []),
-    ...safe(() => sajuEvents(p, from, to, w), []),
+    ...safeOr(() => baziEvents(p, from, to, w), []),
+    ...(vedic ? safeOr(() => vedicEvents(vedic, from, to, w), []) : []),
+    ...safeOr(() => westernEvents(p, from, to, w), []),
+    ...safeOr(() => nineStarEvents(p, from, to, w), []),
+    ...(zw ? safeOr(() => ziweiEvents(zw, from, to, w), []) : []),
+    ...safeOr(() => numerologyEvents(p, from, to, w), []),
+    ...safeOr(() => sajuEvents(p, from, to, w), []),
   ].sort((a, b) => msOf(a.date) - msOf(b.date))
   const score = (m: YaMonth) => m.good - m.hard
   const ranked = [...months].sort((a, b) => score(b) - score(a) || a.year - b.year || a.month - b.month)

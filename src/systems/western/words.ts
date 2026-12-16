@@ -8,6 +8,7 @@ import { PLAIN_ELEMENT, PLAIN_FORCE, PLAIN_LINK, PLAIN_MODE, PLAIN_MOON_NEED, PL
 import { ASPECT_TEXT, DIGNITY_TEXT, ELEMENT_TEXT, HOUSE_TEXT, MODALITY_TEXT, POINT_TEXT, SIGN_TEXT } from './texts'
 import { HOUR_USE, QUARTER } from './westernDays'
 import { TH } from './words.th'
+import { andList as list } from '../../core/text'
 
 export type Key = Point | 'Ascendant' | 'Midheaven'
 export type Deg = { degree: number; minute: number; sign: Sign }
@@ -157,7 +158,6 @@ const kwOf = (x: string) => x.replace(/, ([^,]+)$/, ' and $1')
 const kw = (s: Sign) => kwOf(SIGN_TEXT[s].keywords)
 const art = (x: string) => (/^[aeiou]/i.test(x) ? 'an ' : 'a ') + x
 const ordinal = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`
-const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
 const capFirst = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
 const SIGNS_EN = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'] as const
 const POINT_NAMES: Key[] = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto', 'Node', 'Lilith', 'Ascendant', 'Midheaven']

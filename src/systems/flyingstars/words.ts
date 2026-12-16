@@ -22,6 +22,7 @@ import {
   type FlyingStarText,
 } from './texts'
 import { TH } from './words.th'
+import { andList as list } from '../../core/text'
 
 export type Group = 'East' | 'West'
 /** What a part of the home is good for, decided by the rules in reading.ts. */
@@ -195,7 +196,6 @@ export interface FlyingStarsWords {
   }
 }
 
-const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
 /** A bearing to one decimal place, "182.5°". */
 export const deg = (n: number) => `${Math.round(n * 10) / 10}°`

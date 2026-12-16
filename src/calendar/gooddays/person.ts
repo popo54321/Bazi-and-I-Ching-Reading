@@ -11,6 +11,7 @@ import { ziweiChart, type ZiweiChart } from '../../systems/ziwei/ziwei'
 import { kuaProfile, yearBranchOf, type KuaProfile } from '../../systems/flyingstars/flyingstars'
 import { chartForArt } from '../../chart/engine/artTime'
 import type { YMD } from './types'
+import { safe } from '../../core/text'
 
 export interface GdPerson {
   name: string
@@ -32,14 +33,6 @@ export interface GdPerson {
   vedic?: { nak: number; moonSign: number }
   ziwei?: ZiweiChart | null
   kua?: KuaProfile
-}
-
-const safe = <T,>(f: () => T): T | undefined => {
-  try {
-    return f()
-  } catch {
-    return undefined
-  }
 }
 
 export function gdPerson(chart: ChartResult, name = 'you'): GdPerson {

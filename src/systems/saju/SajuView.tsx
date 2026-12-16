@@ -7,6 +7,7 @@ import { BRANCH_KO, ELEMENT_HANJA, ELEMENT_KO, STAGE_KO, STEM_KO, TEN_GOD_KO, el
 import { sajuReading, sajuText, sajuYearOf } from './reading'
 import { PILLAR_KO, sajuChart, seun } from './saju'
 import { pick, tr, useLang } from '../../i18n/lang'
+import { tFor } from '../../core/text'
 import { SAJU_WORDS } from './words'
 import './saju.css'
 
@@ -17,7 +18,7 @@ export default function SajuView({ chart: base, name }: { chart: ChartResult; na
   const [now] = useState(() => new Date())
   const [lang] = useLang()
   const w = pick(SAJU_WORDS, lang)
-  const t = (en: string, th: string) => tr({ en, th }, lang)
+  const t = tFor(lang)
   const reading = useMemo(() => sajuReading(c, now, lang), [c, now, lang])
   const yNow = sajuYearOf(now)
   const years = useMemo(() => seun(c, yNow, 5), [c, yNow])

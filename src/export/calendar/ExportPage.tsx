@@ -7,6 +7,7 @@ import { useZiHourRule } from '../../shared/settings'
 import { PurposeOptions } from '../../calendar/PurposeOptions'
 import { FAMILIES, familyArts } from '../../systems/groups'
 import { tr, useLang } from '../../i18n/lang'
+import { download, tFor } from '../../core/text'
 import type { SystemId } from '../../systems/systems'
 import { groupThemeStyle, themeStyle } from '../../systems/themes'
 import { usePageArt } from '../../systems/pageTheme'
@@ -129,7 +130,7 @@ const fileSafe = (s: string) => s.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-
 export default function ExportPage() {
   const s = usePeople()
   const [lang] = useLang()
-  const t = (en: string, th: string) => tr({ en, th }, lang)
+  const t = tFor(lang)
   const [zi] = useZiHourRule()
   const [opts, setOpts] = useState<Options>(loadOptions)
   usePageArt(opts.arts.length === 1 ? opts.arts[0] : null)
@@ -221,14 +222,9 @@ export default function ExportPage() {
       setError(t('Copying failed. Select the preview text and copy it by hand, or download the file.', 'คัดลอกไม่สำเร็จ เลือกข้อความในตัวอย่างแล้วคัดลอกเอง หรือดาวน์โหลดเป็นไฟล์'))
     }
   }
-  const download = () => {
+  const saveFile = () => {
     if (!result) return
-    const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' })
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(blob)
-    a.download = `calendar-${fileSafe(result.name)}-${result.from}-to-${result.to}.md`
-    a.click()
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+    download(`calendar-${fileSafe(result.name)}-${result.from}-to-${result.to}.md`, text, 'text/markdown;charset=utf-8')
   }
 
   const toggleArt = (id: SystemId, on: boolean) => update({ arts: ALL_ARTS.filter((a) => (a === id ? on : opts.arts.includes(a))) })
@@ -407,7 +403,7 @@ export default function ExportPage() {
             <button className="btn" onClick={copy}>
               {copied ? t('Copied', 'คัดลอกแล้ว') : t('Copy', 'คัดลอก')}
             </button>
-            <button className="btn secondary" onClick={download}>
+            <button className="btn secondary" onClick={saveFile}>
               {t('Download .md', 'ดาวน์โหลด .md')}
             </button>
             {stale && <span className="small muted">{t('The choices have changed since this was made. Make it again to update it.', 'ตัวเลือกเปลี่ยนไปหลังจากสร้างเอกสารนี้ กดทำใหม่เพื่ออัปเดต')}</span>}

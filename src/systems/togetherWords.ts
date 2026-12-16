@@ -23,6 +23,7 @@ import type { Dignity, ElementW } from './western/western'
 import { MAIN_STAR_TEXT, PALACE_TEXT } from './ziwei/texts'
 import type { MainStar, PalaceName } from './ziwei/ziwei'
 import { TH } from './togetherWords.th'
+import { andList as list } from '../core/text'
 
 /** A direction with the element that lives there. */
 export interface DirEl {
@@ -162,7 +163,6 @@ export interface TogetherWords {
   }
 }
 
-const list = (xs: string[]): string => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
 const fmtDate = (ms: number) => new Date(ms).toISOString().slice(0, 10)
 const dirName = (p: Palace) => PALACE_EN[p]
 const describe = (ds: DirEl[]) => list(ds.map((d) => `${dirName(d.p)} (${d.e})`))
