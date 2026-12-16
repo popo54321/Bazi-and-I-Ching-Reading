@@ -1,23 +1,23 @@
 // "Install the app" button with the steps each kind of phone needs.
 import { useState } from 'react'
-import { useLang } from '../i18n/lang'
-import { tFor } from '../core/text'
+import { useLang, pick } from '../i18n/lang'
 import { promptInstall, useInstallState } from './install'
+import { INSTALL_WORDS as W } from './words'
 
 export default function InstallButton({ compact = false }: { compact?: boolean }) {
   const state = useInstallState()
   const [help, setHelp] = useState(false)
   const [lang] = useLang()
-  const t = tFor(lang)
+  const w = pick(W, lang)
   const th = lang === 'th'
   if (state === 'installed')
-    return compact ? null : <p className="small muted install-note">{t('Installed as an app on this device. It works with no connection.', 'ติดตั้งเป็นแอปในเครื่องนี้แล้ว ใช้ได้แม้ไม่มีอินเทอร์เน็ต')}</p>
+    return compact ? null : <p className="small muted install-note">{w.installedAsAnApp}</p>
   return (
     <div className="install">
       <button className="btn install-btn" onClick={() => (state === 'prompt' ? void promptInstall() : setHelp(!help))}>
-        📲 {t('Install the app', 'ติดตั้งแอป')}
+        📲 {w.installTheApp}
       </button>
-      {!compact && <span className="small muted"> {t('It opens full screen from your home screen and works with no connection.', 'เปิดจากหน้าจอหลักได้แบบเต็มจอ และใช้ได้แม้ไม่มีอินเทอร์เน็ต')}</span>}
+      {!compact && <span className="small muted"> {w.itOpensFullScreen}</span>}
       {help && state === 'ios' && (
         <ol className="small install-steps">
           {th ? (

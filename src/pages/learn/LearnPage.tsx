@@ -4,9 +4,10 @@ import '../../people/people.css'
 import './learn.css'
 import { usePageArt } from '../../systems/pageTheme'
 import { ARTICLES, articlesFor } from '../../learn/articles'
-import { tr, useLang, type Lang } from '../../i18n/lang'
+import { useLang, type Lang, pick } from '../../i18n/lang'
 import type { Article, ArticleId } from '../../learn/types'
 import { KEYS, read, write } from '../../core/store'
+import { LEARN_PAGE_WORDS as W } from './words'
 
 function savedChoice(): ArticleId {
   const v = read(KEYS.learn)
@@ -24,8 +25,8 @@ function ArticleView({ a, lang }: { a: Article; lang: Lang }) {
           {a.name} <span className="learn-native">{a.native}</span>
         </h2>
         <p>{a.summary}</p>
-        <nav aria-label={tr({ en: 'Sections', th: 'หัวข้อ' }, lang)} className="learn-toc">
-          <b className="small">{tr({ en: 'On this page', th: 'ในหน้านี้' }, lang)}</b>
+        <nav aria-label={pick(W, lang).sections} className="learn-toc">
+          <b className="small">{pick(W, lang).onThisPage}</b>
           <ol>
             {a.sections.map((s, k) => (
               <li key={k}>
@@ -37,14 +38,14 @@ function ArticleView({ a, lang }: { a: Article; lang: Lang }) {
             {a.terms.length > 0 && (
               <li>
                 <button className="link" onClick={() => jump(anchor(a, -1))}>
-                  {tr({ en: 'Words to know', th: 'ศัพท์ที่ควรรู้' }, lang)}
+                  {pick(W, lang).wordsToKnow}
                 </button>
               </li>
             )}
             {a.sources.length > 0 && (
               <li>
                 <button className="link" onClick={() => jump(anchor(a, -2))}>
-                  {tr({ en: 'Further reading', th: 'อ่านเพิ่มเติม' }, lang)}
+                  {pick(W, lang).furtherReading}
                 </button>
               </li>
             )}
@@ -83,7 +84,7 @@ function ArticleView({ a, lang }: { a: Article; lang: Lang }) {
 
       {a.terms.length > 0 && (
         <section id={anchor(a, -1)} className="card learn-section">
-          <h3>{tr({ en: 'Words to know', th: 'ศัพท์ที่ควรรู้' }, lang)}</h3>
+          <h3>{pick(W, lang).wordsToKnow}</h3>
           <dl className="learn-terms">
             {a.terms.map((t) => (
               <div key={t.term}>
@@ -99,7 +100,7 @@ function ArticleView({ a, lang }: { a: Article; lang: Lang }) {
 
       {a.sources.length > 0 && (
         <section id={anchor(a, -2)} className="card learn-section">
-          <h3>{tr({ en: 'Further reading', th: 'อ่านเพิ่มเติม' }, lang)}</h3>
+          <h3>{pick(W, lang).furtherReading}</h3>
           <ul>
             {a.sources.map((s) => (
               <li key={s}>{s}</li>
@@ -126,14 +127,11 @@ export default function LearnPage() {
   }
   return (
     <div className="learn-page">
-      <h2 className="learn-title">{tr({ en: 'About the arts', th: 'เกี่ยวกับศาสตร์' }, lang)}</h2>
+      <h2 className="learn-title">{pick(W, lang).aboutTheArts}</h2>
       <p className="muted">
-        {tr({
-          en: 'Where each art comes from, what people use it for and how it works. Pick an art to read about it.',
-          th: 'แต่ละศาสตร์มาจากไหน คนใช้ดูเรื่องอะไร และทำงานอย่างไร เลือกศาสตร์ที่อยากอ่านได้เลย',
-        }, lang)}
+        {pick(W, lang).whereEachArtComes}
       </p>
-      <div className="system-pills learn-pills" role="tablist" aria-label={tr({ en: 'Arts', th: 'ศาสตร์' }, lang)}>
+      <div className="system-pills learn-pills" role="tablist" aria-label={pick(W, lang).arts}>
         {list.map((x) => (
           <button key={x.id} role="tab" aria-selected={x.id === a.id} className={`person-chip${x.id === a.id ? ' active' : ''}`} onClick={() => choose(x.id)}>
             {x.name}
@@ -147,7 +145,7 @@ export default function LearnPage() {
           const next = list[(k + 1) % list.length]
           return (
             <button className="person-chip" onClick={() => choose(next.id)}>
-              {tr({ en: 'Next:', th: 'ถัดไป:' }, lang)} {next.name} →
+              {pick(W, lang).next} {next.name} →
             </button>
           )
         })()}

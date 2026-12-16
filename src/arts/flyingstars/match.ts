@@ -5,7 +5,8 @@ import { STARS } from '../../core/luoshu'
 import { pick, type Lang } from '../../i18n/lang'
 import { MATCH_WORDS } from '../../match/words'
 import { MATCH_PLAIN } from '../../match/plainView'
-import { bondOf, finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, type Purpose } from '../../match/types'
+import { bondOf, finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint } from '../../match/types'
+import type { Purpose } from '../../match/kinds'
 import { GOOD_MANSIONS, type MansionStar } from './flyingstars'
 
 const MANSION_WEIGHT: Record<Purpose, Record<MansionStar, number>> = {

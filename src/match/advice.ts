@@ -6,21 +6,12 @@ import { relation, type Relation } from '../arts/ninestar/ninestar'
 import { thaiChart, S } from '../arts/thai/thai'
 import { pick, type Lang } from '../i18n/lang'
 import type { Match } from './match'
-import { bondOf, type Bond, type MatchPerson, type Purpose, type Topic } from './types'
+import { bondOf, type MatchPerson } from './types'
+import type { Bond, Purpose, Topic } from './kinds'
 import { ADVICE_WORDS, type AdviceWords } from './advice.words'
+import type { Role, Advice } from './advice.types'
 
-export type Role = 'lead' | 'care' | 'manage' | 'ideas' | 'advise'
-
-export interface Advice {
-  /** The strongest good points, one per art, up to three. */
-  works: { art: string; text: string; plain?: string }[]
-  /** What the arts warn about, grouped by topic, the most pressing first, up to four. */
-  watch: { topic: Topic; title: string; arts: string[]; tip: string }[]
-  /** Each person's likely roles, with the arts that point to them. */
-  roles: { name: string; roles: { role: Role; text: string; arts: string[] }[] }[]
-  /** Lines about the pair as a whole: equals, both wanting to lead, or no clear roles. */
-  roleNotes: string[]
-}
+export type { Role, Advice } from './advice.types'
 
 type Vote = { who: 0 | 1; role: Role }
 

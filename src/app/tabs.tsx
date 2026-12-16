@@ -6,14 +6,15 @@ import { SECTIONS, TAB_ORDER } from '../sections/registry'
 import type { SectionModule, TabEntry, TabProps } from '../sections/types'
 import type { PageLook } from '../systems/pageTheme'
 import { ATLAS_LOOK } from '../systems/pageTheme'
+import { APP_WORDS as W } from './words'
 
 /** The shell's own tabs, which belong to no section. They wear the atlas look. */
 export const SHELL_TABS: readonly TabEntry[] = [
   {
     id: 'home',
-    label: { en: 'Atlas', th: 'แผนที่' },
+    label: { en: W.en.atlas, th: W.th.atlas },
     icon: '🧭',
-    note: { en: 'The map of every tradition', th: 'แผนที่ของทุกศาสตร์' },
+    note: { en: W.en.theMapOfEvery, th: W.th.theMapOfEvery },
     onHome: false,
     Page: lazyPage(() =>
       import('../pages/home/AtlasHome').then(({ default: AtlasHome }) => ({
@@ -25,12 +26,12 @@ export const SHELL_TABS: readonly TabEntry[] = [
       })),
     ),
   },
-  { id: 'learn', label: { en: 'About the arts', th: 'เกี่ยวกับศาสตร์' }, icon: '📚', note: { en: 'Where each art comes from and how it works', th: 'แต่ละศาสตร์มาจากไหนและทำงานอย่างไร' }, Page: lazyPage(() => import('../pages/learn/LearnPage')) },
+  { id: 'learn', label: { en: W.en.aboutTheArts, th: W.th.aboutTheArts }, icon: '📚', note: { en: W.en.whereEachArtComes, th: W.th.whereEachArtComes }, Page: lazyPage(() => import('../pages/learn/LearnPage')) },
   {
     id: 'people',
-    label: { en: 'Birth details', th: 'ข้อมูลเกิด' },
+    label: { en: W.en.birthDetails, th: W.th.birthDetails },
     icon: '✍️',
-    note: { en: 'Enter and save the people you read for', th: 'กรอกและบันทึกข้อมูลของคนที่จะดูดวงให้' },
+    note: { en: W.en.enterAndSaveThe, th: W.th.enterAndSaveThe },
     Page: lazyPage(() =>
       import('../people/ProfilePage').then(({ default: ProfilePage }) => ({
         default: ({ go }: TabProps) => <ProfilePage onRead={() => go('read')} />,

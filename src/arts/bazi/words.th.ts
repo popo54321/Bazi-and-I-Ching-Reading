@@ -9,7 +9,7 @@ import type { PillarKey } from './pillars'
 import type { StrengthLabel, Structure } from './strength'
 import type { Verdict } from './flow'
 import { thaiList } from '../../i18n/thai'
-import type { BaziWords, Nature, Polarity, RelFacts, SeasonState } from './words'
+import type { BaziWords, Nature, Polarity, RelFacts, SeasonState } from './words.types'
 
 const list = thaiList
 

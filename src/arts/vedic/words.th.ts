@@ -48,7 +48,7 @@ import {
   SIGN_PLAIN_TH,
   TITHI_PLAIN_TH,
 } from './plainTexts.th'
-import type { FromPoint, Strength, VedicWords } from './words'
+import type { FromPoint, Strength, VedicWords } from './words.types'
 
 const list = thaiList
 const MONTH_SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']

@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { ART_NAMES, type ArtDay } from '../../calendar/gooddays/types'
-import { tr, type Lang } from '../../i18n/lang'
+import { type Lang, pick } from '../../i18n/lang'
 import AlmanacDetails from './AlmanacDetails'
 import { artInGroup, gradeWord } from './choices'
 import SlotTimeline from './SlotTimeline'
 import TermText from './TermText'
+import { GOODDAYS_PAGE_WORDS as W } from './words'
 
 /** One art's verdict on a day: best time, the hours, its reasons and, for the almanac, its full details. */
 export default function ArtBlock({ a, iso, showName, waking, lang }: { a: ArtDay; iso: string; showName: boolean; waking: boolean; lang: Lang }) {
@@ -20,7 +21,7 @@ export default function ArtBlock({ a, iso, showName, waking, lang }: { a: ArtDay
       )}
       {a.best && (
         <div className="small">
-          {tr({ en: 'Best time: ', th: 'เวลาดีที่สุด: ' }, lang)}
+          {pick(W, lang).bestTime}
           <TermText s={a.best} />
         </div>
       )}
@@ -41,8 +42,8 @@ export default function ArtBlock({ a, iso, showName, waking, lang }: { a: ArtDay
         <>
           <button className="link-btn small" onClick={() => setOpen(!open)}>
             {open
-              ? tr({ en: 'Hide the almanac details', th: 'ซ่อนรายละเอียดปฏิทินจีน' }, lang)
-              : tr({ en: 'Details: the full Chinese almanac for this day', th: 'รายละเอียด: ปฏิทินจีนเต็มของวันนี้' }, lang)}
+              ? pick(W, lang).hideTheAlmanacDetails
+              : pick(W, lang).detailsTheFullChinese}
           </button>
           {open && <AlmanacDetails al={al} iso={iso} lang={lang} />}
         </>

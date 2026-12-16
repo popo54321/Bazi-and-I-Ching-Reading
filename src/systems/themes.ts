@@ -5,28 +5,10 @@
 import type { CSSProperties } from 'react'
 import type { GroupId } from './groups'
 import { ART_BASE, ORDER } from '../arts/base'
-import type { ArtId } from '../arts/types'
+import type { ArtId } from '../arts/ids'
+import type { ArtTheme } from '../arts/base.types'
 
-export interface ArtTheme {
-  /** Main accent: buttons, links, active chips, rules. Text on it is near-white. */
-  accent: string
-  /** Second accent: borders, highlights, today rings (decorative, 3:1 or better). */
-  accent2: string
-  /** Third accent for the section's top band (Korean 오방색 uses three). */
-  accent3: string
-  /** Section background. */
-  paper: string
-  /** Card background inside the section. */
-  card: string
-  /** Card and table borders. */
-  border: string
-  /** Heading colour. */
-  heading: string
-  /** Heading font stack, from fonts already on most systems (nothing downloaded). */
-  font: string
-  /** The palette in one plain line, for whoever edits the themes. */
-  look: string
-}
+export type { ArtTheme }
 
 /** Each art's theme, from the registry, culture by culture. */
 export const THEMES = Object.fromEntries(ORDER.culture.map((id) => [id, ART_BASE[id].theme])) as Record<ArtId, ArtTheme>

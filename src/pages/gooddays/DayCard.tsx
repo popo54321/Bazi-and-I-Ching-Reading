@@ -5,6 +5,8 @@ import { tr, type Lang } from '../../i18n/lang'
 import { WEEKDAY_TH } from '../../calendar/words.th'
 import ArtBlock from './ArtBlock'
 import { GD_GROUPS, WEEK, artInGroup, artName, gradeWord } from './choices'
+import { GOODDAYS_PAGE_WORDS as W } from './words'
+import { pick as pickWords } from '../../i18n/lang'
 
 const MARK: Record<string, string> = { Excellent: '★', Good: '✓', Fair: '·', Avoid: '✗' }
 
@@ -15,8 +17,8 @@ export default function DayCard({ d, all, waking, picked, onPick, lang }: { d: D
   return (
     <div className={`good-day grade-${d.grade.toLowerCase()}`}>
       <div className="gd-head" onClick={() => all && setOpen(!open)}>
-        <label className="gd-pick" title={tr({ en: 'Tick to add this day to the calendar file', th: 'ติ๊กเพื่อใส่วันนี้ในไฟล์ปฏิทิน' }, lang)} onClick={(e) => e.stopPropagation()}>
-          <input type="checkbox" checked={picked} onChange={onPick} aria-label={tr({ en: `Add ${d.iso} to the calendar file`, th: `ใส่วันที่ ${d.iso} ในไฟล์ปฏิทิน` }, lang)} />
+        <label className="gd-pick" title={pickWords(W, lang).tickToAddThis} onClick={(e) => e.stopPropagation()}>
+          <input type="checkbox" checked={picked} onChange={onPick} aria-label={pickWords(W, lang).addToTheCalendar(d.iso)} />
         </label>
         <span className="gd-date">
           {d.iso} <span className="muted">{lang === 'th' ? WEEKDAY_TH[WEEK[d.weekday]] : WEEK[d.weekday]}</span>
@@ -34,7 +36,7 @@ export default function DayCard({ d, all, waking, picked, onPick, lang }: { d: D
           </span>
         ) : (
           <span className="small muted">
-            {tr({ en: 'score', th: 'คะแนน' }, lang)} {d.score > -50 ? d.score : '–'}
+            {pickWords(W, lang).score} {d.score > -50 ? d.score : '–'}
           </span>
         )}
       </div>
@@ -54,8 +56,8 @@ export default function DayCard({ d, all, waking, picked, onPick, lang }: { d: D
           </div>
           <button className="link-btn small" onClick={() => setOpen(!open)}>
             {open
-              ? tr({ en: 'Hide each art’s reasons and times', th: 'ซ่อนเหตุผลและเวลาของแต่ละศาสตร์' }, lang)
-              : tr({ en: 'Show each art’s reasons and good times', th: 'ดูเหตุผลและเวลาดีของแต่ละศาสตร์' }, lang)}
+              ? pickWords(W, lang).hideEachArtS
+              : pickWords(W, lang).showEachArtS}
           </button>
           {open &&
             byGroup.map(({ g, arts }) => (

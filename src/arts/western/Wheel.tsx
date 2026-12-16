@@ -1,6 +1,7 @@
 import { POINT_GLYPH, SIGNS, SIGN_GLYPH } from '../../astro/ephemeris'
 import type { WesternChart } from './western'
-import { tr } from '../../i18n/lang'
+import { pick } from '../../i18n/lang'
+import { WESTERN_VIEW_WORDS as W } from './viewWords'
 
 const EL_COLOUR: Record<string, string> = { Fire: 'var(--fire)', Earth: 'var(--earth)', Air: 'var(--gold)', Water: 'var(--water)' }
 const SIGN_EL = ['Fire', 'Earth', 'Air', 'Water']
@@ -27,7 +28,7 @@ export default function Wheel({ chart, size = 360 }: { chart: WesternChart; size
     shown.push({ key: p.key, lon: p.lon, at })
   }
   return (
-    <svg viewBox={`0 0 ${size} ${size}`} className="wheel" role="img" aria-label={tr({ en: 'Birth chart wheel', th: 'วงดวงกำเนิด' })}>
+    <svg viewBox={`0 0 ${size} ${size}`} className="wheel" role="img" aria-label={pick(W).birthChartWheel}>
       <circle cx={c} cy={c} r={rO} fill="none" stroke="var(--border)" />
       <circle cx={c} cy={c} r={rS} fill="none" stroke="var(--border)" />
       <circle cx={c} cy={c} r={rI} fill="none" stroke="var(--border)" />
@@ -82,8 +83,8 @@ export default function Wheel({ chart, size = 360 }: { chart: WesternChart; size
       })}
       {chart.asc && (
         <text x={6} y={c - 6} fontSize="10" fill="var(--accent)">
-          {tr({ en: 'Rising', th: 'ลัคนา' })}
-          <title>{tr({ en: 'Rising sign (Ascendant): how you come across', th: 'ลัคนา บุคลิกที่คนอื่นเห็น' })}</title>
+          {pick(W).rising}
+          <title>{pick(W).risingSignAscendantHow}</title>
         </text>
       )}
     </svg>

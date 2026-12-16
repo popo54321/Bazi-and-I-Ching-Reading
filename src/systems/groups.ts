@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { SYSTEMS } from './systems'
 import { ART_BASE, ORDER } from '../arts/base'
-import type { ArtId, CultureId } from '../arts/types'
+import type { ArtId, CultureId } from '../arts/ids'
 import { getLang, type Lang, type Tr } from '../i18n/lang'
 import { GROUPS_TH } from './groups.th'
 import { KEYS, readJson, write, writeJson } from '../core/store'

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { ChartResult } from '../../chart/engine/chart'
 import { ART_VIEWS } from '../../arts/views'
 import { groupText, readyArts, useOpenSections, type GroupInfo } from '../../systems/groups'
-import { tr, useLang } from '../../i18n/lang'
+import { useLang, pick } from '../../i18n/lang'
 import { useNameEntry } from '../../arts/numerology/names'
 import { systemText } from '../../systems/systems'
 import { GROUP_THEME, groupThemeStyle, themeStyle } from '../../systems/themes'
@@ -10,6 +10,7 @@ import TogetherCard from './TogetherCard'
 import { readTogether } from '../../systems/together'
 import type { ArtId } from '../../arts/types'
 import '../../systems/themes.css'
+import { READINGS_PAGE_WORDS as W } from './words'
 
 /** One art's full existing view. */
 function ArtView({ id, chart, name, personId }: { id: ArtId; chart: ChartResult; name?: string; personId: string }): ReactNode {
@@ -70,24 +71,24 @@ export default function GroupPage({
     <div className="group-page">
       <header className="card group-head art-theme" style={groupThemeStyle(group.id)} data-art={GROUP_THEME[group.id]}>
         <h2>
-          {tr({ en: `${g.name} tradition`, th: `ศาสตร์${g.name}` })} {group.native !== group.name && <span className="native">{group.native}</span>}
+          {pick(W).tradition(g.name)} {group.native !== group.name && <span className="native">{group.native}</span>}
         </h2>
         <p>{g.origin}</p>
         {g.extra && (
           <p className="small">
-            {g.extra} <a href="#iching">{tr({ en: 'Open the I Ching tab', th: 'เปิดแท็บอี้จิง' })}</a>
+            {g.extra} <a href="#iching">{pick(W).openTheIChing}</a>
           </p>
         )}
       </header>
 
       {arts.length > 1 && (
-        <nav className="jump-bar" aria-label={tr({ en: `${g.name} arts`, th: `ศาสตร์${g.name}` })}>
-          <span className="small muted">{tr({ en: 'Show:', th: 'แสดง:' })}</span>
+        <nav className="jump-bar" aria-label={pick(W).arts(g.name)}>
+          <span className="small muted">{pick(W).show}</span>
           <button className={chip(show === 'all')} aria-pressed={show === 'all'} onClick={() => setShow('all')}>
-            {tr({ en: 'All', th: 'ทั้งหมด' })}
+            {pick(W).all}
           </button>
           <button className={chip(show === 'together')} aria-pressed={show === 'together'} onClick={() => setShow('together')}>
-            {tr({ en: 'Read together', th: 'อ่านรวมกัน' })}
+            {pick(W).readTogether2}
           </button>
           {arts.map((id) => {
             const s = systemText(id, lang)
@@ -112,7 +113,7 @@ export default function GroupPage({
                 {s.name} <span className="native">{s.native.split(' · ')[0]}</span>
               </h2>
               <button className="btn secondary art-toggle" aria-expanded={open} aria-controls={`art-body-${id}`} onClick={() => setOpen(id, !open)}>
-                {open ? tr({ en: 'Hide', th: 'ซ่อน' }) : tr({ en: 'Show', th: 'แสดง' })}
+                {open ? pick(W).hide : pick(W).show2}
               </button>
             </div>
             {open && (

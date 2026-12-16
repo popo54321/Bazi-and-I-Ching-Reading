@@ -2,7 +2,7 @@
 // Japanese terms stay in Japanese in the detailed reading; plain mode has none.
 import type { Palace, Relation, Star } from './ninestar'
 import type { StarText } from './texts'
-import type { NineStarWords } from './words'
+import type { NineStarWords } from './words.types'
 import { thaiList } from '../../i18n/thai'
 import { PALACE_TH } from '../../core/luoshu'
 

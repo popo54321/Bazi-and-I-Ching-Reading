@@ -2,7 +2,8 @@
 // gives it, and its look. No React and no art code, so low-level files (the Good days
 // types, the themes, the groups) can read it without pulling in the arts.
 // registry.ts adds each art's code and re-exports everything here.
-import type { ArtBase, ArtId } from './types'
+import type { ArtBase } from './base.types'
+import type { ArtId } from './ids'
 import { baziBase } from './bazi/base'
 import { flyingstarsBase } from './flyingstars/base'
 import { ninestarBase } from './ninestar/base'

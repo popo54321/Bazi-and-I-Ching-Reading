@@ -10,7 +10,7 @@ import { BRANCH_TTI, GROUP_KO, STAGE_KO, elKo, godKo, gzKo, stageKo } from './ko
 import type { FlowLink, SajuRelation } from './relations'
 import type { Shinsal12, ShinsalBasis, ShinsalNote } from './sinsal'
 import { PILLAR_KO } from './chart'
-import type { LuckLine, SajuWords, Season } from './words'
+import type { LuckLine, SajuWords, Season } from './words.types'
 
 const list = thaiList
 

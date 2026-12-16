@@ -1,7 +1,8 @@
 import type { Reading, ReadingSection } from './types'
 import { useReadingMode } from './readingMode'
-import { tr } from '../i18n/lang'
+import { pick } from '../i18n/lang'
 import './reading.css'
+import { READING_VIEW_WORDS as W } from './viewWords'
 
 function Detail({ s }: { s: ReadingSection }) {
   return (
@@ -23,12 +24,12 @@ function Detail({ s }: { s: ReadingSection }) {
 export function ModeSwitch() {
   const [mode, setMode] = useReadingMode()
   return (
-    <div className="mode-switch small" role="group" aria-label={tr({ en: 'How to show the reading', th: 'รูปแบบการแสดงคำทำนาย' })}>
+    <div className="mode-switch small" role="group" aria-label={pick(W).howToShowThe}>
       <button type="button" className={mode === 'plain' ? 'on' : ''} aria-pressed={mode === 'plain'} onClick={() => setMode('plain')}>
-        {tr({ en: 'Plain English', th: 'ภาษาง่าย' })}
+        {pick(W).plainEnglish}
       </button>
       <button type="button" className={mode === 'detail' ? 'on' : ''} aria-pressed={mode === 'detail'} onClick={() => setMode('detail')}>
-        {tr({ en: 'Full detail', th: 'ละเอียดเต็ม' })}
+        {pick(W).fullDetail}
       </button>
     </div>
   )
@@ -42,14 +43,14 @@ export default function ReadingView({ reading, title }: { reading: Reading; titl
     <section className={`reading${plain ? ' plain' : ''}`}>
       <div className="card reading-head">
         <div className="reading-head-top">
-          <h2>{title ?? tr({ en: 'Your reading', th: 'คำทำนายของคุณ' })}</h2>
+          <h2>{title ?? pick(W).yourReading}</h2>
           <ModeSwitch />
         </div>
         <p className="reading-headline">{reading.plainHeadline || reading.headline}</p>
         {!plain && reading.plainHeadline && reading.headline !== reading.plainHeadline && <p className="small muted">{reading.headline}</p>}
         {plain && (
           <p className="small muted">
-            {tr({ en: 'Everyday words first. Tap “Show the detail” under any part for the full traditional reading.', th: 'ภาษาง่ายมาก่อน แตะ “ดูรายละเอียด” ใต้หัวข้อไหนก็ได้ เพื่ออ่านคำทำนายแบบดั้งเดิมฉบับเต็ม' })}
+            {pick(W).everydayWordsFirstTap}
           </p>
         )}
         <nav className="reading-toc small">
@@ -78,7 +79,7 @@ export default function ReadingView({ reading, title }: { reading: Reading; titl
               </div>
               <details className="plain-detail">
                 <summary>
-                  {tr({ en: 'Show the detail', th: 'ดูรายละเอียด' })}
+                  {pick(W).showTheDetail}
                   {s.native ? ` · ${s.native}` : ''}
                 </summary>
                 <Detail s={s} />
@@ -90,10 +91,7 @@ export default function ReadingView({ reading, title }: { reading: Reading; titl
         </article>
       ))}
       <p className="muted small reading-note">
-        {tr({
-          en: 'This reading is generated in your browser from classical rules. It is for reflection, not a prediction of fate.',
-          th: 'คำทำนายนี้สร้างขึ้นในเบราว์เซอร์ของคุณจากหลักในตำราโบราณ ใช้เพื่อทบทวนตัวเอง ไม่ใช่การบอกชะตาที่ตายตัว',
-        })}
+        {pick(W).thisReadingIsGenerated}
       </p>
     </section>
   )

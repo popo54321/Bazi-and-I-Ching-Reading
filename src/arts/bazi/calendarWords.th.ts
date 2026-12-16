@@ -1,0 +1,30 @@
+// The Thai words of the Bazi calendar. The English is in calendarWords.ts.
+import type { BaziCalendarWords } from './calendarWords.types'
+
+export const TH: BaziCalendarWords = {
+  enterAtLeastYear: 'ใส่อย่างน้อยเสาปี เสาเดือน และเสาวัน เช่น 庚午 戊寅 甲子 丙寅',
+  forYou: (_v, x) => `สำหรับคุณ: ${x}`,
+  harmony: 'เข้ากัน',
+  tension: 'ขัดกัน',
+  lunarDayDayPillar: (lunar, pillarText) => `วันจันทรคติ ${lunar} เสาวัน ${pillarText}`,
+  backToTheDefaults: (x) => `กลับเป็นค่าเริ่มต้นแล้ว ลบดวงที่พิมพ์ไว้ (${x}) แล้ว`,
+  backToTheDefaults2: 'กลับเป็นค่าเริ่มต้นแล้ว',
+  copiedAsMarkdownPaste: (_x, x2) => `คัดลอก${x2}เป็น Markdown แล้ว วางลงใน Claude ได้เลย`,
+  baziCalendar: 'ปฏิทินดวงจีน 萬年曆',
+  year: 'ปี',
+  month: 'เดือน',
+  timeZoneUtcHours: 'เขตเวลา (UTC ± ชั่วโมง)',
+  hour230000: 'ช่วง 23:00–00:00 นับเป็น',
+  theNextDay: 'วันถัดไป',
+  theSameDay: 'วันเดิม',
+  chartToCompareYear: 'ดวงที่ใช้เทียบ (ปี เดือน วัน ยาม)',
+  useMyChart: 'ใช้ดวงของฉัน',
+  resetToDefaults: 'กลับไปค่าเริ่มต้น',
+  undo: 'ย้อนกลับ',
+  yearMustBeFrom: (MIN_YEAR, MAX_YEAR) => `ปีต้องอยู่ระหว่าง ${MIN_YEAR} ถึง ${MAX_YEAR}`,
+  copyMonthForClaude: 'คัดลอกเดือนนี้ไปให้ Claude',
+  copyYearForClaude: 'คัดลอกทั้งปีไปให้ Claude',
+  downloadYearAsCsv: 'ดาวน์โหลดทั้งปีเป็น CSV',
+  solarTerms: (year) => `ยี่สิบสี่สารท ปี ${year}`,
+  startsMonth: (monthBranch) => `เริ่มเดือน ${monthBranch}`,
+}

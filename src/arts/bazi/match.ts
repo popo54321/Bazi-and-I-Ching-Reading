@@ -4,10 +4,14 @@
 import { STEM_CLASH, STEM_COMBINE, pairKey, tenGod, type Element, type Stem, type TenGod } from '../../core/ganzhi'
 import { weightedPoints } from './strength'
 import { pick, type Lang } from '../../i18n/lang'
-import { MATCH_WORDS, type BranchKind, type MatchWords } from '../../match/words'
-import { MATCH_PLAIN, type MatchPlainWords } from '../../match/plainView'
+import { MATCH_WORDS } from '../../match/words'
+import type { BranchKind } from '../../match/kinds'
+import type { MatchWords } from '../../match/words.types'
+import { MATCH_PLAIN } from '../../match/plainView'
+import type { MatchPlainWords } from '../../match/plainView.types'
 import { animalOf, branchRelation, BRANCH_TOPIC } from '../../match/branches'
-import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, type Purpose, type Topic, bondOf, byPurpose } from '../../match/types'
+import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, bondOf, byPurpose } from '../../match/types'
+import type { Purpose, Topic } from '../../match/kinds'
 
 const dayStem = (p: MatchPerson) => p.pillars.find((x) => x.key === 'day')!.stem as Stem
 

@@ -1,9 +1,10 @@
 import { STARS, type Board, type Palace, type Star } from '../../core/luoshu'
 import { MOUNTAINS, ROWS, mountainLabel, norm, type NatalChart } from './flyingstars'
 import type { Sector } from './home'
-import { pick, tr, useLang } from '../../i18n/lang'
+import { pick, useLang } from '../../i18n/lang'
 import { FLYINGSTARS_WORDS } from './words'
 import { PLAIN_FS_VIEW, cellKind } from './plainView'
+import { FLYINGSTARS_VIEW_WORDS as W } from './viewWords'
 
 
 const col = (s: Star) => ({ color: STARS[s].hex })
@@ -15,16 +16,16 @@ export function NatalGrid({ chart, sectors, year, month, selected, onPick }: { c
   const pv = PLAIN_FS_VIEW[lang]
   const th = lang === 'th'
   return (
-    <div className="fs-grid" role="grid" aria-label={tr({ en: 'Flying star chart, south at the top', th: 'ผังดาวเหิน ทิศใต้อยู่ด้านบน' }, lang)}>
+    <div className="fs-grid" role="grid" aria-label={pick(W, lang).flyingStarChartSouth}>
       {ROWS.flat().map((p) => {
         const s = sectors?.find((x) => x.palace === p)
         const side = p === chart.facing.palace ? 'facing' : p === chart.sitting.palace ? 'sitting' : ''
         return (
           <button key={p} type="button" className={`fs-cell ${s ? `v-${s.tone}` : ''} ${side} ${selected === p ? 'selected' : ''}`} onClick={() => onPick?.(p)} title={s ? `${P[p]}: ${pv.cellSentence[cellKind(s, p)]}` : P[p]}>
-            <span className="fs-dir">{p === 'C' ? tr({ en: 'centre', th: 'กลาง' }, lang) : P[p]}{side === 'facing' ? ` · ${pv.front}` : side === 'sitting' ? ` · ${pv.back}` : ''}</span>
+            <span className="fs-dir">{p === 'C' ? pick(W, lang).centre : P[p]}{side === 'facing' ? ` · ${pv.front}` : side === 'sitting' ? ` · ${pv.back}` : ''}</span>
             <span className="fs-top">
-              <b className="fs-m" style={col(chart.mountainStars[p])} title={tr({ en: 'mountain star 山星', th: 'ดาวภูเขา 山星' }, lang)}>{chart.mountainStars[p]}</b>
-              <b className="fs-f" style={col(chart.facingStars[p])} title={tr({ en: 'facing star 向星', th: 'ดาวหน้าบ้าน 向星' }, lang)}>{chart.facingStars[p]}</b>
+              <b className="fs-m" style={col(chart.mountainStars[p])} title={pick(W, lang).mountainStar}>{chart.mountainStars[p]}</b>
+              <b className="fs-f" style={col(chart.facingStars[p])} title={pick(W, lang).facingStar}>{chart.facingStars[p]}</b>
             </span>
             {s && (
               <span className="fs-word">
@@ -33,11 +34,11 @@ export function NatalGrid({ chart, sectors, year, month, selected, onPick }: { c
                 {pv.cell[cellKind(s, p)][1]}
               </span>
             )}
-            <span className="fs-base" title={tr({ en: 'base star 運星', th: 'ดาวยุค 運星' }, lang)}>{chart.base[p]}</span>
+            <span className="fs-base" title={pick(W, lang).baseStar}>{chart.base[p]}</span>
             {(year || month) && (
               <span className="fs-visit">
-                {year && <span title={tr({ en: 'year star 年星', th: 'ดาวประจำปี 年星' }, lang)}>{th ? 'ป' : 'Y'}{year[p]}</span>}
-                {month && <span title={tr({ en: 'month star 月星', th: 'ดาวประจำเดือน 月星' }, lang)}>{th ? 'ด' : 'M'}{month[p]}</span>}
+                {year && <span title={pick(W, lang).yearStar}>{th ? 'ป' : 'Y'}{year[p]}</span>}
+                {month && <span title={pick(W, lang).monthStar}>{th ? 'ด' : 'M'}{month[p]}</span>}
               </span>
             )}
           </button>
@@ -77,7 +78,7 @@ export function MountainRing({ facing, size = 230 }: { facing: number; size?: nu
   const [fx, fy] = pt(f, 92)
   const [sx, sy] = pt(f + 180, 92)
   return (
-    <svg className="fs-ring" viewBox="-115 -115 230 230" width={size} height={size} role="img" aria-label={tr({ en: `Compass of the 24 mountains, facing ${Math.round(f)} degrees`, th: `เข็มทิศ 24 ทิศย่อย หน้าบ้านหัน ${Math.round(f)} องศา` })}>
+    <svg className="fs-ring" viewBox="-115 -115 230 230" width={size} height={size} role="img" aria-label={pick(W).compassOfThe24(Math.round(f))}>
       <circle r={r} className="ring-out" />
       <circle r={62} className="ring-in" />
       {MOUNTAINS.map((m) => {

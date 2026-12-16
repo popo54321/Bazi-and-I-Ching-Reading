@@ -1,7 +1,8 @@
 import type { ArtId } from '../../arts/types'
-import { tr, type Lang } from '../../i18n/lang'
+import { tr, type Lang, pick } from '../../i18n/lang'
 import { ART_PLAIN, artMethod } from './artWords'
 import { artInGroup } from './choices'
+import { GOODDAYS_PAGE_WORDS as W } from './words'
 
 /** The plain words for the chosen arts, with each art's own terms under a Details toggle. */
 export default function ArtMethods({ arts, lang }: { arts: ArtId[]; lang: Lang }) {
@@ -15,7 +16,7 @@ export default function ArtMethods({ arts, lang }: { arts: ArtId[]; lang: Lang }
         </p>
       ))}
       <details className="tech">
-        <summary>{tr({ en: 'Details: how each art decides, in its own terms', th: 'รายละเอียด: หลักของแต่ละศาสตร์ในศัพท์ของศาสตร์นั้น' }, lang)}</summary>
+        <summary>{pick(W, lang).detailsHowEachArt}</summary>
         {arts.map((a) => (
           <p key={a}>
             {named && <b>{artInGroup(a, lang)}: </b>}

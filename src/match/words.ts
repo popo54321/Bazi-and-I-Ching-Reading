@@ -1,43 +1,22 @@
 // The words of the Compatibility page, kept apart from the matching rules (ROADMAP step 10).
 // EN is the English; words.th.ts holds the Thai in the same shape. Weights and tones stay in
 // east.ts and each art's match.ts: only the text lives here.
-import type { Aspect } from '../arts/western/western'
-import { NUMEROLOGY_MATCH_EN, type NumerologyMatchWords } from '../arts/numerology/matchWords'
-import { THAI_MATCH_EN, type ThaiMatchWords } from '../arts/thai/matchWords'
-import { VEDIC_MATCH_EN, type VedicMatchWords } from '../arts/vedic/matchWords'
-import { ZIWEI_MATCH_EN, type ZiweiMatchWords } from '../arts/ziwei/matchWords'
-import { NINESTAR_MATCH_EN, type NineStarMatchWords } from '../arts/ninestar/matchWords'
-import { FLYINGSTARS_MATCH_EN, type FlyingStarsMatchWords } from '../arts/flyingstars/matchWords'
+import { NUMEROLOGY_MATCH_EN } from '../arts/numerology/matchWords'
+import { THAI_MATCH_EN } from '../arts/thai/matchWords'
+import { VEDIC_MATCH_EN } from '../arts/vedic/matchWords'
+import { ZIWEI_MATCH_EN } from '../arts/ziwei/matchWords'
+import { NINESTAR_MATCH_EN } from '../arts/ninestar/matchWords'
+import { FLYINGSTARS_MATCH_EN } from '../arts/flyingstars/matchWords'
 import type { Lang } from '../i18n/lang'
-import { SAJU_MATCH_EN, type SajuMatchWords } from '../arts/saju/matchWords'
-import { BAZI_MATCH_EN, type BaziMatchWords } from '../arts/bazi/matchWords'
+import { SAJU_MATCH_EN } from '../arts/saju/matchWords'
+import { BAZI_MATCH_EN } from '../arts/bazi/matchWords'
 import { TH } from './words.th'
-import type { MatchTone, Purpose } from './types'
 import { andList as list } from '../core/text'
-import type { ArtId } from '../arts/types'
+import type { MatchWords } from './words.types'
 
-export type BranchKind = 'same' | 'combine' | 'trine' | 'clash' | 'harm' | 'punish' | 'destroy' | 'wonjin' | 'none'
+export type { MatchWords } from './words.types'
 
-
-export interface MatchWords extends BaziMatchWords, NumerologyMatchWords, ThaiMatchWords, VedicMatchWords, NineStarMatchWords, ZiweiMatchWords, FlyingStarsMatchWords, SajuMatchWords {
-  list: (xs: string[]) => string
-  /** The art's name on the page and in "left out". */
-  artName: Record<ArtId, string>
-  method: Record<ArtId, string> & { vedicWork: string; westernWork: string; vedicKin: string; westernKin: string }
-  headline: Record<MatchTone, Record<Purpose, string>>
-  skip: { unread: string; needsTime: string }
-
-  // Western
-  point: (k: Aspect['a']) => string
-  aspectVerb: Record<Aspect['name'], string>
-  aspectName: (n: Aspect['name']) => string
-  contact: (a: string, pa: string, verb: string, b: string, pb: string, name: string, orb: string) => string
-  lighter: (n: number, easy: boolean) => string
-  sameElement: (body: 'Sun' | 'Moon', el: string) => string
-  complement: (body: 'Sun' | 'Moon', x: string, y: string) => string
-  fewContacts: string
-  noTimes: string
-}
+export type { BranchKind } from './kinds'
 
 export const EN: MatchWords = {
   list,

@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react'
 import CopyText from '../../systems/CopyText'
 import { HEX_TEXT } from '../plum/texts'
-import { pick, tr, useLang } from '../../i18n/lang'
+import { pick, useLang } from '../../i18n/lang'
 import { Note } from '../../systems/PlainTerm'
 import { PLUM_WORDS } from '../plum/words'
 import { castYao, judge, throwValue, tossCoins, YAO_TOPICS, type Moment, type Throw, type YaoCast, type YaoJudgement, type YaoTopic } from './liuyao'
@@ -14,6 +14,7 @@ import '../../people/people.css'
 import './liuyao.css'
 import { pad2 } from '../../core/time'
 import { KEYS, readJson, remove, writeJson } from '../../core/store'
+import { LIUYAO_PAGE_WORDS as W } from './pageWords'
 
 interface Saved {
   at: string
@@ -23,10 +24,10 @@ interface Saved {
   when: Moment
 }
 const HEADS = [
-  { en: 'no heads', th: 'ไม่มีหัว' },
-  { en: '1 head', th: 'หัว 1 เหรียญ' },
-  { en: '2 heads', th: 'หัว 2 เหรียญ' },
-  { en: '3 heads', th: 'หัว 3 เหรียญ' },
+  { en: W.en.noHeads, th: W.th.noHeads },
+  { en: W.en.n1Head, th: W.th.n1Head },
+  { en: W.en.n2Heads, th: W.th.n2Heads },
+  { en: W.en.n3Heads, th: W.th.n3Heads },
 ]
 
 function nowMoment(): Moment {
@@ -46,7 +47,7 @@ function loadHistory(): Saved[] {
 function Chart({ c, j, v, sw }: { c: YaoCast; j: YaoJudgement; v: YaoView; sw: LiuyaoWords }) {
   const usePos = j.use && !j.use.hidden ? j.use.line.pos : 0
   return (
-    <div className="yao-chart" role="table" aria-label={tr({ en: 'The six lines, top first', th: 'หกเส้น เรียงจากบนลงล่าง' })}>
+    <div className="yao-chart" role="table" aria-label={pick(W).theSixLinesTop}>
       <div className="yao-row yao-headrow" role="row">
         <span role="columnheader">{v.head.line}</span>
         <span role="columnheader">{v.head.stands}</span>
@@ -54,7 +55,7 @@ function Chart({ c, j, v, sw }: { c: YaoCast; j: YaoJudgement; v: YaoView; sw: L
       </div>
       {[...c.lines].reverse().map((l) => (
         <div key={l.pos} className={`yao-row${l.pos === usePos ? ' yao-use' : ''}`} role="row">
-          <span className={`yao-line ${l.yang ? 'yang' : 'yin'}`} role="cell" aria-label={l.yang ? tr({ en: 'solid line', th: 'เส้นเต็ม' }) : tr({ en: 'broken line', th: 'เส้นขาด' })}>
+          <span className={`yao-line ${l.yang ? 'yang' : 'yin'}`} role="cell" aria-label={l.yang ? pick(W).solidLine : pick(W).brokenLine}>
             <i />
             {!l.yang && <i />}
           </span>
@@ -171,7 +172,7 @@ export function YaoResult({ chart, topic, question }: { chart: YaoCast; topic: Y
           </ul>
         </details>
       </section>
-      <CopyText text={copy} label={tr({ en: 'Copy the cast', th: 'คัดลอกผลเสี่ยงทาย' })} />
+      <CopyText text={copy} label={pick(W).copyTheCast} />
     </>
   )
 }
@@ -192,8 +193,8 @@ export default function LiuYaoPage() {
   const doCast = (t: (Throw | null)[]) => {
     setError('')
     const m = fromLocal(when)
-    if (!m) return setError(tr({ en: 'Pick a date and time.', th: 'เลือกวันและเวลาก่อน' }))
-    if (t.some((x) => x === null)) return setError(tr({ en: 'Enter all six throws, or let the app throw.', th: 'ใส่ผลให้ครบทั้งหกครั้ง หรือให้แอปโยนให้' }))
+    if (!m) return setError(pick(W).pickADateAnd)
+    if (t.some((x) => x === null)) return setError(pick(W).enterAllSixThrows)
     const s: Saved = { at: new Date().toISOString(), question: question.trim(), topic, throws: t as Throw[], when: m }
     setCast(s)
     const h = [s, ...history].slice(0, 20)
@@ -213,29 +214,23 @@ export default function LiuYaoPage() {
     <div className="plum-page">
       <section className="card">
         <h2>
-          {tr({ en: 'Three coins: a yes-or-no leaning for one question', th: 'โยนเหรียญ: ถามหนึ่งข้อ ดูว่าเอนไปทางดีหรือร้าย' })}
+          {pick(W).threeCoinsAYes}
           <Note>六爻</Note>
         </h2>
         <p>
-          {tr({
-            en: 'Ask one question, then throw three coins six times, or let the app throw them. The six throws make six lines, and the app reads the line that stands for your question to see whether things lean your way.',
-            th: 'ตั้งคำถามหนึ่งข้อ แล้วโยนเหรียญสามเหรียญหกครั้ง หรือให้แอปโยนให้ ผลทั้งหกครั้งกลายเป็นหกเส้น แอปจะดูเส้นที่หมายถึงคำถามของคุณ ว่าเรื่องเอนไปทางดีหรือร้าย',
-          })}
+          {pick(W).askOneQuestionThen}
         </p>
         <p className="small muted">
-          {tr({
-            en: 'This is the I Ching read by the 納甲 method, the way Chinese diviners have read it since the Han dynasty.',
-            th: 'เป็นการอ่านอี้จิงแบบ 納甲 ที่หมอดูจีนใช้กันมาตั้งแต่ราชวงศ์ฮั่น',
-          })}
+          {pick(W).thisIsTheI}
         </p>
         <div className="plum-form">
           <label>
-            {tr({ en: 'Your question (optional, kept only in this browser)', th: 'คำถามของคุณ (ไม่ใส่ก็ได้ เก็บไว้ในเบราว์เซอร์นี้เท่านั้น)' })}
-            <input type="text" className="question" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={tr({ en: 'Will I get this job?', th: 'จะได้งานนี้ไหม' })} />
+            {pick(W).yourQuestionOptionalKept}
+            <input type="text" className="question" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={pick(W).willIGetThis} />
           </label>
           <div className="row">
             <label>
-              {tr({ en: 'Kind of question', th: 'เรื่องที่ถาม' })}
+              {pick(W).kindOfQuestion}
               <select value={topic} onChange={(e) => setTopic(e.target.value as YaoTopic)}>
                 {YAO_TOPICS.map((t) => (
                   <option key={t.id} value={t.id}>
@@ -245,11 +240,11 @@ export default function LiuYaoPage() {
               </select>
             </label>
             <label>
-              {tr({ en: 'Time you ask', th: 'เวลาที่ถาม' })}
+              {pick(W).timeYouAsk}
               <span>
                 <input type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} />{' '}
                 <button className="link" onClick={() => setWhen(toLocal(nowMoment()))}>
-                  {tr({ en: 'now', th: 'ตอนนี้' })}
+                  {pick(W).now}
                 </button>
               </span>
             </label>
@@ -259,30 +254,27 @@ export default function LiuYaoPage() {
           </p>
           <div>
             <button className="btn" onClick={tossForMe}>
-              {tr({ en: 'Throw the coins for me', th: 'โยนเหรียญให้หน่อย' })}
+              {pick(W).throwTheCoinsFor}
             </button>
           </div>
           <details className="yao-own">
-            <summary>{tr({ en: 'I threw real coins', th: 'ฉันโยนเหรียญจริงเอง' })}</summary>
+            <summary>{pick(W).iThrewRealCoins}</summary>
             <p className="small muted">
-              {tr({
-                en: 'Hold three coins, think of the question and throw them six times. The first throw is the bottom line. Heads count 3 and tails 2 (some teachers count the other way; pick one way and keep to it). Tap how many came up heads each time.',
-                th: 'ถือเหรียญสามเหรียญ ตั้งจิตถึงคำถาม แล้วโยนหกครั้ง ครั้งแรกคือเส้นล่างสุด หัวนับ 3 ก้อยนับ 2 (บางสำนักนับกลับกัน เลือกแบบเดียวแล้วใช้แบบนั้นตลอด) แตะว่าแต่ละครั้งออกหัวกี่เหรียญ',
-              })}
+              {pick(W).holdThreeCoinsThink}
             </p>
             <div className="yao-throws">
               {[5, 4, 3, 2, 1, 0].map((i) => (
                 <div key={i} className="yao-throw">
                   <span className="small">
-                    {tr({ en: `Throw ${i + 1}`, th: `ครั้งที่ ${i + 1}` })}
-                    {i === 0 ? tr({ en: ' (bottom)', th: ' (ล่างสุด)' }) : i === 5 ? tr({ en: ' (top)', th: ' (บนสุด)' }) : ''}
+                    {pick(W).throw(i + 1)}
+                    {i === 0 ? pick(W).bottom : i === 5 ? pick(W).top : ''}
                   </span>
                   {[0, 1, 2, 3].map((h) => (
                     <button
                       key={h}
                       className={`person-chip${throws[i] === h ? ' active' : ''}`}
                       onClick={() => setThrows(throws.map((x, k) => (k === i ? (h as Throw) : x)))}
-                      aria-label={tr({ en: `Throw ${i + 1}: ${HEADS[h].en}`, th: `ครั้งที่ ${i + 1}: ${HEADS[h].th}` })}
+                      aria-label={pick(W).throw2(i + 1, HEADS[h].en, HEADS[h].th)}
                     >
                       {h}
                     </button>
@@ -291,13 +283,10 @@ export default function LiuYaoPage() {
               ))}
             </div>
             <p className="small muted">
-              {tr({
-                en: 'No heads: a broken line that is changing (×) · 1 head: a solid line · 2 heads: a broken line · 3 heads: a solid line that is changing (○)',
-                th: 'ไม่มีหัว: เส้นขาดที่กำลังเปลี่ยน (×) · หัว 1: เส้นเต็ม · หัว 2: เส้นขาด · หัว 3: เส้นเต็มที่กำลังเปลี่ยน (○)',
-              })}
+              {pick(W).noHeadsABroken}
             </p>
             <button className="btn secondary" onClick={() => doCast(throws)}>
-              {tr({ en: 'Read my throws', th: 'อ่านผลที่โยน' })}
+              {pick(W).readMyThrows}
             </button>
           </details>
           {error && <p className="error">{error}</p>}
@@ -307,7 +296,7 @@ export default function LiuYaoPage() {
       {chart && cast && <YaoResult chart={chart} topic={cast.topic} question={cast.question} />}
 
       <details className="card small yao-how">
-        <summary>{tr({ en: 'How the reading works', th: 'อ่านผลอย่างไร' })}</summary>
+        <summary>{pick(W).howTheReadingWorks}</summary>
         {lang === 'th' ? (
           <ul>
             <li>โยนแต่ละครั้งได้หนึ่งเส้น เรียงจากล่างขึ้นบน เส้นที่ “กำลังเปลี่ยน” จะพลิกเป็นตรงข้าม จึงได้ภาพที่สองซึ่งบอกว่าเรื่องจะไปทางไหน</li>
@@ -329,7 +318,7 @@ export default function LiuYaoPage() {
 
       {history.length > 0 && (
         <section className="card plum-history">
-          <h3>{tr({ en: 'Past casts in this browser', th: 'ผลเสี่ยงทายครั้งก่อนในเบราว์เซอร์นี้' })}</h3>
+          <h3>{pick(W).pastCastsInThis}</h3>
           <ul className="small">
             {history.map((h) => {
               const c = castYao(h.throws.map(throwValue), h.when)
@@ -350,7 +339,7 @@ export default function LiuYaoPage() {
               remove(KEYS.liuyaoHistory)
             }}
           >
-            {tr({ en: 'Clear history', th: 'ล้างประวัติ' })}
+            {pick(W).clearHistory}
           </button>
         </section>
       )}

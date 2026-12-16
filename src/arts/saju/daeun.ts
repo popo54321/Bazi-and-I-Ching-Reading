@@ -5,53 +5,14 @@ import type { ChartResult } from '../../chart/engine/chart'
 import { lifeStage } from '../../chart/engine/chart'
 import type { SimplePillar } from '../bazi/pillars'
 import { assessPillar, yearGanZhi, type Verdict } from '../bazi/flow'
-import { STEM_INFO, tenGod, type Branch, type Stem, type TenGod } from '../../core/ganzhi'
-import type { SajuChart, Yongsin } from './chart'
+import { STEM_INFO, tenGod, type Branch, type Stem } from '../../core/ganzhi'
+import type { SajuChart, Yongsin } from './chart.types'
 import { JIJANGGAN, mainQi } from './korean'
-import { flowLinks, flowRelations, type FlowLink } from './relations'
-import { samjaeOf, shinsal12, type Samjae, type Shinsal12 } from './sinsal'
+import { flowLinks, flowRelations } from './relations'
+import { samjaeOf, shinsal12 } from './sinsal'
+import type { Daeun, SeunYear } from './daeun.types'
 
-export interface DaeunPillar {
-  index: number
-  stem: Stem
-  branch: Branch
-  stemGod: TenGod
-  branchGod: TenGod
-  stage: string
-  byYear: Shinsal12
-  startYear: number
-  endYear: number
-  /** 만 나이 at the start (대운수 + 10 per step). */
-  ageMan: number
-  /** 세는나이 in the start year. */
-  ageKorean: number
-  verdict: Verdict
-  relations: string[]
-  links: FlowLink[]
-}
-
-export interface Daeun {
-  forward: boolean
-  daeunsu: number
-  startDate: { year: number; month: number; day: number }
-  pillars: DaeunPillar[]
-}
-
-export interface SeunYear {
-  year: number
-  stem: Stem
-  branch: Branch
-  stemGod: TenGod
-  branchGod: TenGod
-  stage: string
-  byYear: Shinsal12
-  byDay: Shinsal12
-  samjae: Samjae | null
-  verdict: Verdict
-  relations: string[]
-  links: FlowLink[]
-  ageKorean: number
-}
+export type { DaeunPillar, Daeun, SeunYear } from './daeun.types'
 
 /** A period is only called helpful when it brings the 용신 or 희신 itself, not just combinations. */
 function capVerdict(v: Verdict, stem: Stem, branch: Branch, y: Yongsin): Verdict {

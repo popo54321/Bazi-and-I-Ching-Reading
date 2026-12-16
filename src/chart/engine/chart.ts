@@ -1,4 +1,4 @@
-import type { ArtTime } from './artTime'
+import type { ArtTime } from './artTime.types'
 import { LunarUtil, Solar } from 'lunar-typescript'
 import { analyseChart, type ChartAnalysis } from '../../arts/bazi/analysis'
 import { palaces as palacesOf, type Palace } from '../../arts/bazi/palaces'

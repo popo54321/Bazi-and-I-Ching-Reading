@@ -5,13 +5,14 @@ import { BRANCH_INFO, type Branch } from '../../core/ganzhi'
 import { Note } from '../../systems/PlainTerm'
 import { ANIMAL_TH } from '../../fortune/terms.th'
 import { LIUREN_PLAIN, LIUREN_VIEW } from './plainWords'
-import { pick, tr, useLang } from '../../i18n/lang'
+import { pick, useLang } from '../../i18n/lang'
 import { castLiuren, GENERAL_NAME, leaning, type LiurenChart, type Moment } from './daliuren'
 import { liurenText } from './text'
 import { LIUREN_WORDS } from './words'
 import '../plum/plum.css'
 import './daliuren.css'
 import { pad2 } from '../../core/time'
+import { DALIUREN_PAGE_WORDS as W } from './pageWords'
 
 function nowMoment(): Moment {
   const d = new Date()
@@ -34,7 +35,7 @@ const RING: [Branch, number, number][] = [
 function Plate({ c }: { c: LiurenChart }) {
   const used = new Set(c.transmissions.map((t) => t.branch))
   return (
-    <div className="lr-plate" role="table" aria-label={tr({ en: 'Heaven plate over earth plate', th: 'จานฟ้าซ้อนบนจานดิน' })}>
+    <div className="lr-plate" role="table" aria-label={pick(W).heavenPlateOverEarth}>
       {RING.map(([earth, row, col]) => {
         const h = c.plate[earth]
         return (
@@ -126,10 +127,7 @@ export function LiurenResult({ c, question }: { c: LiurenChart; question: string
           </p>
           <Plate c={c} />
           <p>
-            {tr({
-              en: 'Each square shows the general on top, the heaven branch in the middle and the earth branch below it. Highlighted squares hold the three transmissions (三傳). The four lessons above run left to right from lesson 1; the manuals write them right to left.',
-              th: 'แต่ละช่องมีเทพอยู่บนสุด กิ่งจานฟ้าอยู่กลาง และกิ่งจานดินอยู่ล่าง ช่องที่ไฮไลต์คือสามทอด (三傳) สี่บทด้านบนเรียงจากบทที่ 1 ทางซ้ายไปขวา ส่วนในตำราเขียนจากขวาไปซ้าย',
-            })}
+            {pick(W).eachSquareShowsThe}
           </p>
           {lang === 'th' ? (
             <p>
@@ -144,7 +142,7 @@ export function LiurenResult({ c, question }: { c: LiurenChart; question: string
           )}
         </details>
       </section>
-      <CopyText text={liurenText(c, question || undefined)} label={tr({ en: 'Copy the board', th: 'คัดลอกกระดาน' })} />
+      <CopyText text={liurenText(c, question || undefined)} label={pick(W).copyTheBoard} />
     </>
   )
 }
@@ -159,7 +157,7 @@ export default function DaLiuRenPage() {
   const doCast = () => {
     setError('')
     const m = fromLocal(when)
-    if (!m) return setError(tr({ en: 'Pick a date and time.', th: 'เลือกวันและเวลาก่อน' }))
+    if (!m) return setError(pick(W).pickADateAnd)
     setCast({ c: castLiuren(m), question: question.trim() })
   }
   const c = cast?.c
@@ -168,39 +166,33 @@ export default function DaLiuRenPage() {
     <div className="plum-page">
       <section className="card">
         <h2>
-          {tr({ en: 'Great Six Ren: how a matter will start, turn and end', th: 'ต้าลิ่วเหริน: เรื่องจะเริ่ม เปลี่ยน และจบอย่างไร' })}
+          {pick(W).greatSixRenHow}
           <Note>大六壬</Note>
         </h2>
         <p>
-          {tr({
-            en: 'Ask about one matter. From the moment you ask, the app sets up the board and reads three steps: how the matter starts, how it turns and how it ends, with a leaning for the whole.',
-            th: 'ถามเรื่องเดียว แอปจะตั้งกระดานจากเวลาที่คุณถาม แล้วอ่านออกมาสามช่วง คือ เรื่องเริ่มอย่างไร ระหว่างทางเป็นอย่างไร และจบอย่างไร พร้อมบอกว่าโดยรวมเอนไปทางไหน',
-          })}
+          {pick(W).askAboutOneMatter}
         </p>
         <p className="small muted">
-          {tr({
-            en: 'One of the three great Chinese oracles (三式), with 太乙 and 奇門遁甲.',
-            th: 'หนึ่งในสามศาสตร์พยากรณ์ใหญ่ของจีน (三式) คู่กับ 太乙 และ 奇門遁甲',
-          })}
+          {pick(W).oneOfTheThree}
         </p>
         <div className="plum-form">
           <label>
-            {tr({ en: 'Your question (optional, not saved)', th: 'คำถามของคุณ (ไม่ใส่ก็ได้ ไม่มีการบันทึก)' })}
-            <input type="text" className="question" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={tr({ en: 'How will the meeting go?', th: 'การประชุมจะออกมาเป็นอย่างไร' })} />
+            {pick(W).yourQuestionOptionalNot}
+            <input type="text" className="question" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={pick(W).howWillTheMeeting} />
           </label>
           <label>
-            {tr({ en: 'Time you ask', th: 'เวลาที่ถาม' })}
+            {pick(W).timeYouAsk}
             <span>
               <input type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} />{' '}
               <button className="link" onClick={() => setWhen(toLocal(nowMoment()))}>
-                {tr({ en: 'now', th: 'ตอนนี้' })}
+                {pick(W).now}
               </button>
             </span>
           </label>
           {error && <p className="error">{error}</p>}
           <div>
             <button className="btn" onClick={doCast}>
-              {tr({ en: 'Set up the board', th: 'ตั้งกระดาน' })}
+              {pick(W).setUpTheBoard}
             </button>
           </div>
         </div>
@@ -209,12 +201,9 @@ export default function DaLiuRenPage() {
       {c && cast && <LiurenResult c={c} question={cast.question} />}
 
       <details className="card small yao-how">
-        <summary>{tr({ en: 'How the board is set', th: 'ตั้งกระดานอย่างไร' })}</summary>
+        <summary>{pick(W).howTheBoardIs}</summary>
         <p>
-          {tr({
-            en: 'In short: the time you ask turns one ring of the twelve animal signs over another. Four pairs are drawn from the day, and the three steps are picked from them by fixed rules. The rest is for readers who know the art.',
-            th: 'สรุปสั้น ๆ: เวลาที่ถามจะหมุนวงสิบสองนักษัตรวงหนึ่งไปซ้อนบนอีกวง จากนั้นดึงสี่คู่ออกมาจากวัน แล้วเลือกสามช่วงจากสี่คู่นั้นตามกฎที่ตายตัว ส่วนที่เหลือสำหรับคนที่รู้ศาสตร์นี้',
-          })}
+          {pick(W).inShortTheTime}
         </p>
         {lang === 'th' ? (
           <ul>

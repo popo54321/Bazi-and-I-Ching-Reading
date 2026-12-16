@@ -4,8 +4,8 @@
 import type { GdPerson } from '../../calendar/gooddays/person'
 import type { Tone } from '../../core/tone'
 import { msOf, ymdOf } from '../../yearahead/dates'
-import type { ArtMonth, YaEvent } from '../../yearahead/yearAhead'
-import type { YaWords } from '../../yearahead/words'
+import type { ArtMonth, YaEvent } from '../../yearahead/types'
+import type { YaWords } from '../../yearahead/words.types'
 import { returns, transits, type Aspect } from './western'
 import { retroPeriods } from './westernDays'
 

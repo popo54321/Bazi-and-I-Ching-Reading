@@ -3,41 +3,19 @@
 // only the wording lives here. EN is the English the scorers have always written, word for
 // word; the Thai is in words.th.ts. Sentences are functions that take the facts.
 import type { Lang } from '../../i18n/lang'
-import { THAI_GD_EN, type ThaiGdWords } from '../../arts/thai/goodDaysWords'
-import { NINESTAR_GD_EN, type NineStarGdWords } from '../../arts/ninestar/goodDaysWords'
-import { FLYINGSTARS_GD_EN, type FlyingStarsGdWords } from '../../arts/flyingstars/goodDaysWords'
-import { NUMEROLOGY_GD_EN, type NumerologyGdWords } from '../../arts/numerology/goodDaysWords'
+import { THAI_GD_EN } from '../../arts/thai/goodDaysWords'
+import { NINESTAR_GD_EN } from '../../arts/ninestar/goodDaysWords'
+import { FLYINGSTARS_GD_EN } from '../../arts/flyingstars/goodDaysWords'
+import { NUMEROLOGY_GD_EN } from '../../arts/numerology/goodDaysWords'
 import { TH } from './words.th'
-import { WESTERN_GD_EN, type WesternGdWords } from '../../arts/western/goodDaysWords'
-import { VEDIC_GD_EN, type VedicGdWords } from '../../arts/vedic/goodDaysWords'
-import { ZIWEI_GD_EN, type ZiweiGdWords } from '../../arts/ziwei/goodDaysWords'
-import { SAJU_GD_EN, type SajuGdWords } from '../../arts/saju/goodDaysWords'
-import { BAZI_GD_EN, type BaziGdWords } from '../../arts/bazi/goodDaysWords'
+import { WESTERN_GD_EN } from '../../arts/western/goodDaysWords'
+import { VEDIC_GD_EN } from '../../arts/vedic/goodDaysWords'
+import { ZIWEI_GD_EN } from '../../arts/ziwei/goodDaysWords'
+import { SAJU_GD_EN } from '../../arts/saju/goodDaysWords'
+import { BAZI_GD_EN } from '../../arts/bazi/goodDaysWords'
+import type { GoodDaysWords } from './words.types'
 
-export interface GoodDaysWords {
-  /** "a, b, c": items inside a sentence. */
-  comma: (xs: string[]) => string
-  /** "a; b": separate clauses, as in a slot's note. */
-  semi: (xs: string[]) => string
-
-  chinese: BaziGdWords
-
-  thai: ThaiGdWords
-
-  western: WesternGdWords
-
-  japanese: NineStarGdWords
-
-  korean: SajuGdWords
-
-  numerology: NumerologyGdWords
-
-  flyingstars: FlyingStarsGdWords
-
-  ziwei: ZiweiGdWords
-
-  vedic: VedicGdWords
-}
+export type { GoodDaysWords } from './words.types'
 
 // ---------- English ----------
 

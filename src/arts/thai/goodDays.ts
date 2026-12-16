@@ -7,7 +7,7 @@ import { dayPlanetOf, taksaFeel, yamAttakan, THAI_CLOCK_SHIFT } from './thaiDays
 import { Tally, hm, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from '../../calendar/gooddays/types'
 import { forPurpose, ruleId } from '../../calendar/purposes'
 import { gdWords } from '../../calendar/gooddays/wordSet'
-import type { GoodDaysWords } from '../../calendar/gooddays/words'
+import type { GoodDaysWords } from '../../calendar/gooddays/words.types'
 import { WAKING } from '../../core/time'
 
 type Place = S.TaksaPlace

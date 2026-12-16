@@ -11,11 +11,14 @@ import { chartForArt } from '../../chart/engine/artTime'
 import { STRUCTURE_OF, type Structure } from '../bazi/strength'
 import { kongWang } from '../bazi/stars'
 import type { PillarKey, SimplePillar } from '../bazi/pillars'
-import { CONTROLS, ELEMENTS, GENERATES, STEM_INFO, tenGod, type Branch, type Element, type Stem, type TenGod } from '../../core/ganzhi'
-import { daeunOf, type Daeun } from './daeun'
-import { JIJANGGAN, mainQi, type HiddenKo } from './korean'
-import { relationsOf, type SajuRelation } from './relations'
-import { samjaeBranches, shinsal12, specialShinsal, type ShinsalHit, type Shinsal12 } from './sinsal'
+import { CONTROLS, ELEMENTS, GENERATES, STEM_INFO, tenGod, type Branch, type Element, type Stem } from '../../core/ganzhi'
+import { daeunOf } from './daeun'
+import { JIJANGGAN, mainQi } from './korean'
+import { relationsOf } from './relations'
+import { samjaeBranches, shinsal12, specialShinsal } from './sinsal'
+import type { SajuPillar, Saryeong, StrengthKo, Yongsin, SajuChart } from './chart.types'
+
+export type { SajuPillar, Saryeong, StrengthKo, Yongsin, SajuChart } from './chart.types'
 
 export const PILLAR_KO: Record<PillarKey, { ko: string; hanja: string; en: string; palace: string }> = {
   hour: { ko: '시주', hanja: '時柱', en: 'Hour', palace: 'children, ideas and later life' },
@@ -44,75 +47,6 @@ export function johuStems(dm: Stem, month: Branch): Stem[] {
 }
 
 // ---------- Types ----------
-
-export interface SajuPillar {
-  key: PillarKey
-  stem: Stem
-  branch: Branch
-  /** null for the day stem (일간 itself). */
-  stemGod: TenGod | null
-  /** Ten god of the branch's 정기. */
-  branchGod: TenGod
-  hidden: (HiddenKo & { god: TenGod })[]
-  /** 12운성 of the day stem in this branch (봉법). */
-  stage: string
-  /** 12운성 of the pillar's own stem in its branch (거법, 자좌). */
-  selfStage: string
-  naYin: string
-  byYear: Shinsal12
-  byDay: Shinsal12
-}
-
-export interface Saryeong {
-  stem: Stem
-  role: HiddenKo['role']
-  /** Days since the month's opening solar term. */
-  day: number
-  term: string
-}
-
-export type StrengthKo = '극신강' | '신강' | '중화' | '신약' | '극신약'
-
-export interface Yongsin {
-  eokbu: Element
-  eokbuWhy: string
-  johu: Stem[]
-  johuWhy: string
-  /** Which method decides the final 용신. */
-  method: '억부' | '조후'
-  yongsin: Element
-  huisin: Element
-  gisin: Element
-  gusin: Element
-  hansin: Element
-  reasoning: string[]
-}
-
-export interface SajuChart {
-  base: ChartResult
-  gender: ChartResult['input']['gender']
-  pillars: SajuPillar[]
-  dm: Stem
-  saryeong: Saryeong | null
-  elements: { element: Element; count: number; percent: number }[]
-  groups: { key: Structure; percent: number }[]
-  strength: {
-    ko: StrengthKo
-    hanja: string
-    supportPercent: number
-    deukryeong: boolean
-    deukji: boolean
-    deuksi: boolean | null
-    deukse: { support: number; of: number; yes: boolean }
-    reasoning: string[]
-  }
-  yongsin: Yongsin
-  relations: SajuRelation[]
-  shinsal: ShinsalHit[]
-  gongmang: { byDay: [Branch, Branch]; byYear: [Branch, Branch]; hits: { pillar: PillarKey; branch: Branch; by: 'day' | 'year' }[] }
-  daeun: Daeun
-  samjaeBranches: [Branch, Branch, Branch]
-}
 
 // ---------- Building blocks ----------
 

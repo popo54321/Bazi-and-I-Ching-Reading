@@ -2,58 +2,12 @@
 // liuyao.ts. English is here; Thai is in words.th.ts with the same shape.
 // The rules pick one set with pick(LIUYAO_WORDS, lang).
 import type { Lang } from '../../i18n/lang'
-import type { Element } from '../../core/ganzhi'
-import type { YaoTone } from './liuyao'
-import { RELATIVE_EN, SPIRIT_EN, YAO_TOPICS, type Relative, type Spirit, type YaoTopic } from './terms'
+import { RELATIVE_EN, SPIRIT_EN, YAO_TOPICS } from './terms'
 import { ORACLE_TONE_WORD, wordsIn } from '../../core/tone'
 import { TH } from './words.th'
+import type { LiuyaoWords } from './words.types'
 
-/** How the month treats the key line's element. */
-export type Season = '旺' | '相' | '休' | '囚' | '死'
-
-/** The key line as the judgement names it. */
-export interface KeyName {
-  /** True when the key line is the world line 世 itself. */
-  world: boolean
-  relative: Relative | '世'
-  stem: string
-  branch: string
-  element: Element
-  pos: number
-}
-
-export interface LiuyaoWords {
-  element: Record<Element, string>
-  relative: Record<Relative, { en: string; means: string }>
-  spirit: Record<Spirit, string>
-  topic: Record<YaoTopic, { label: string; why: string }>
-  tone: Record<YaoTone, string>
-  season: Record<Season, string>
-  point: {
-    name: (k: KeyName) => string
-    hidden: (rel: Relative | '世', pos: number) => string
-    month: (name: string, season: string, month: string) => string
-    monthBreak: (month: string, branch: string) => string
-    daySame: (day: string) => string
-    dayFeeds: (day: string) => string
-    dayControls: (day: string) => string
-    dayStirs: string
-    dayBreaks: string
-    void: (voids: string) => string
-    turnFeeds: (to: string) => string
-    turnControls: (to: string) => string
-    turnClashes: (to: string) => string
-    turnMoves: (to: string) => string
-    lineFeeds: (pos: number, rel: Relative, branch: string) => string
-    lineAttacks: (pos: number, rel: Relative, branch: string) => string
-    responseFeeds: string
-    responseControls: string
-    combine: string
-    clash: string
-    illness: (pos: number) => string
-    cure: (pos: number) => string
-  }
-}
+export type { Season, KeyName, LiuyaoWords } from './words.types'
 
 export const EN: LiuyaoWords = {
   element: { Wood: 'Wood', Fire: 'Fire', Earth: 'Earth', Metal: 'Metal', Water: 'Water' },

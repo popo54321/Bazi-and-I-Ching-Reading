@@ -6,12 +6,13 @@ import FamilyPage from './FamilyPage'
 import { FAMILIES, familyOf, groupOfArt, useGroupChoice } from '../../systems/groups'
 import { GROUP_THEME, groupThemeStyle } from '../../systems/themes'
 import { usePageArt } from '../../systems/pageTheme'
-import { tr, getLang } from '../../i18n/lang'
+import { tr, getLang, pick } from '../../i18n/lang'
 import { personLuck } from '../../lucky/forPerson'
 import { LuckList } from '../../lucky/LuckView'
 import LifePeriodsView from '../../lifeperiods/LifePeriodsView'
 import '../../chart/chart.css'
 import '../../people/people.css'
+import { READINGS_PAGE_WORDS as W } from './words'
 
 export default function ReadPage({ onEdit }: { onEdit: () => void }) {
   const result = usePersonChart()
@@ -33,7 +34,7 @@ export default function ReadPage({ onEdit }: { onEdit: () => void }) {
           <b>{personLabel(person, index, getLang())}</b> · {person.form.date}
           {person.form.timeUnknown ? '' : ` ${person.form.time}`}{' '}
           <button className="link" onClick={onEdit}>
-            {tr({ en: 'edit details', th: 'แก้ไขข้อมูล' })}
+            {pick(W).editDetails}
           </button>
         </p>
         <div className="system-pills">
@@ -49,24 +50,21 @@ export default function ReadPage({ onEdit }: { onEdit: () => void }) {
             setView('arts')
             choose(null)
           }}>
-            {tr({ en: 'All systems', th: 'ทุกศาสตร์' })}
+            {pick(W).allSystems}
           </button>
           <button className={`person-chip${luck ? ' active' : ''}`} onClick={() => setView('luck')}>
-            {tr({ en: 'Lucky colours and numbers', th: 'สีมงคลและเลขมงคล' })}
+            {pick(W).luckyColoursAndNumbers}
           </button>
           <button className={`person-chip${view === 'periods' ? ' active' : ''}`} onClick={() => setView('periods')}>
-            {tr({ en: 'Life periods', th: 'ช่วงชีวิต' })}
+            {pick(W).lifePeriods}
           </button>
         </div>
       </div>
-      {result.error && <div className="card error">{result.error} <button className="link" onClick={onEdit}>{tr({ en: 'Fix the birth details', th: 'แก้ข้อมูลวันเกิด' })}</button></div>}
+      {result.error && <div className="card error">{result.error} <button className="link" onClick={onEdit}>{pick(W).fixTheBirthDetails}</button></div>}
       {luck && result.chart && (
         <div className="lucky-page">
           <p className="small muted">
-            {tr({
-              en: 'Lucky colours and numbers for this person, art by art. Each art uses its own tradition, so they can differ; arts with no such tradition (Zi Wei, Flying Stars and the fortune-telling arts) are left out.',
-              th: 'สีมงคลและเลขมงคลของคนนี้ แยกตามศาสตร์ แต่ละศาสตร์ใช้ตำราของตัวเองจึงอาจไม่ตรงกัน ศาสตร์ที่ไม่มีเรื่องนี้ในตำรา (จื่อเวย ฮวงจุ้ยดาวเหิน และศาสตร์เสี่ยงทาย) ไม่ได้ใส่ไว้',
-            })}
+            {pick(W).luckyColoursAndNumbers2}
           </p>
           <LuckList list={lucky} />
         </div>

@@ -17,6 +17,7 @@ import '../../calendar/calendar.css'
 import './flyingstars.css'
 import type { CalendarDayHook } from '../types'
 import { isoOf } from '../../core/time'
+import { FLYINGSTARS_CALENDAR_WORDS as W } from './calendarWords'
 
 const WEEK: Record<Lang, string[]> = { en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], th: ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'] }
 const ACTS: Activity[] = ['move', 'renovate', 'start']
@@ -70,13 +71,13 @@ export default function FlyingStarsCalendar({ day: hook }: { day?: CalendarDayHo
 
   return (
     <div className="calendar fs-cal">
-      <h2>{tr({ en: 'Flying Star calendar', th: 'ปฏิทินดาวเหิน' }, lang)} 玄空擇日 · 通勝</h2>
+      <h2>{pick(W, lang).flyingStarCalendar} 玄空擇日 · 通勝</h2>
       <div className="controls">
         <label>
-          {tr({ en: 'Year', th: 'ปี' }, lang)} <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
+          {pick(W, lang).year} <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
         </label>
         <label>
-          {tr({ en: 'Month', th: 'เดือน' }, lang)}
+          {pick(W, lang).month}
           <select value={ym.month} onChange={(e) => set({ month: Number(e.target.value) })}>
             {w.monthName.map((m, k) => (
               <option key={m} value={k + 1}>{m}</option>
@@ -84,7 +85,7 @@ export default function FlyingStarsCalendar({ day: hook }: { day?: CalendarDayHo
           </select>
         </label>
       </div>
-      {!ok && <p className="error">{tr({ en: 'This calendar covers 1901 to 2099.', th: 'ปฏิทินนี้ครอบคลุมปี 1901 ถึง 2099' }, lang)}</p>}
+      {!ok && <p className="error">{pick(W, lang).thisCalendarCovers1901}</p>}
       {th ? (
         <p className="small muted">
           แต่ละวันบอกดาวเหินประจำวันที่อยู่กลางผัง (日家紫白) เทพประจำวันในตงซู (建除十二神) และบอกว่าปฏิทินหนุนการย้ายบ้าน งานก่อสร้าง หรือการเริ่มงานหรือไม่ ป้ายสีเขียวคือสิ่งที่ปฏิทินหนุนในวันนั้น: <span className="fs-leg good">ย้าย</span> ย้ายบ้าน <span className="fs-leg good">สร้าง</span> รีโนเวตหรือขุดดิน <span className="fs-leg good">เริ่ม</span> เปิดกิจการหรือเริ่มงาน ส่วน <span className="fs-leg bad">เลี่ยง</span> คือวันปะทะเดือน (破) และวันที่ปฏิทินปิดทุกเรื่อง กดที่วันเพื่อดูว่าควรเลี่ยงอะไร วันนี้มีกรอบสีเข้ม
@@ -92,7 +93,7 @@ export default function FlyingStarsCalendar({ day: hook }: { day?: CalendarDayHo
         </p>
       ) : (
         <p className="small muted">
-          Each day shows the daily flying star in the centre (日家紫白), the Tong Shu day officer (建除十二神) and whether the almanac favours moving house, building work or starting work. Green tags show what the almanac favours that day: <span className="fs-leg good">Move</span> moving house, <span className="fs-leg good">Build</span> renovation or breaking ground, <span className="fs-leg good">Start</span> opening a business or starting work. <span className="fs-leg bad">{tr({ en: 'Avoid', th: 'เลี่ยง' }, lang)}</span> marks the month breaker (破) and days the almanac closes to everything. Click a day for what to avoid. Today has a dark border.
+          Each day shows the daily flying star in the centre (日家紫白), the Tong Shu day officer (建除十二神) and whether the almanac favours moving house, building work or starting work. Green tags show what the almanac favours that day: <span className="fs-leg good">Move</span> moving house, <span className="fs-leg good">Build</span> renovation or breaking ground, <span className="fs-leg good">Start</span> opening a business or starting work. <span className="fs-leg bad">{pick(W, lang).avoid}</span> marks the month breaker (破) and days the almanac closes to everything. Click a day for what to avoid. Today has a dark border.
           {me && <> A red corner marks days that clash {me.name ? `${me.name}'s` : 'your'} birth animal ({BRANCH_ANIMAL[BRANCHES.indexOf(me.yearBranch)]}): avoid big steps on those.</>}
         </p>
       )}
@@ -109,7 +110,7 @@ export default function FlyingStarsCalendar({ day: hook }: { day?: CalendarDayHo
               <span className={`plain-word ${officerTone(d.officer) ?? ''}`} title={w.officer[d.officer]?.text}>{officerWord(d.officer, lang)}</span>
               <span className="fs-acts">
                 {avoidDay(d) ? (
-                  <span className="fs-leg bad">{tr({ en: 'Avoid', th: 'เลี่ยง' }, lang)}</span>
+                  <span className="fs-leg bad">{pick(W, lang).avoid}</span>
                 ) : (
                   ACTS.filter((a) => d.verdicts[a].verdict === 'good').map((a) => (
                     <span key={a} className="fs-leg good">{w.calendar.activityShort[a]}</span>
@@ -127,7 +128,7 @@ export default function FlyingStarsCalendar({ day: hook }: { day?: CalendarDayHo
       {sel && hook?.panel(isoOf(sel.date))}
       {periods.length > 0 && (
         <section>
-          <h3>{tr({ en: 'Where the bad stars sit this month', th: 'ดาวร้ายเดือนนี้อยู่ตรงไหน' }, lang)}</h3>
+          <h3>{pick(W, lang).whereTheBadStars}</h3>
           <p className="small muted">
             {tr(
               {
@@ -198,8 +199,8 @@ function HomeNote({ h, y, m, w, lang }: { h: Home; y: Overlay; m: Overlay; w: Fl
 export function DayDetail({ d, clash, w, lang }: { d: FsDay; clash: boolean; w: FlyingStarsWords; lang: Lang }) {
   const off = w.officer[d.officer]
   const th = lang === 'th'
-  const verdict = (v: string) => (v === 'good' ? tr({ en: 'suitable', th: 'เหมาะ' }, lang) : v === 'bad' ? tr({ en: 'avoid', th: 'ควรเลี่ยง' }, lang) : tr({ en: 'neither listed nor barred', th: 'ปฏิทินไม่ได้ระบุว่าดีหรือห้าม' }, lang))
-  const words = (xs: string[]) => xs.map((x) => activityWord(x, lang)).join(', ') || tr({ en: 'nothing listed', th: 'ไม่ได้ระบุ' }, lang)
+  const verdict = (v: string) => (v === 'good' ? pick(W, lang).suitable : v === 'bad' ? pick(W, lang).avoid2 : pick(W, lang).neitherListedNorBarred)
+  const words = (xs: string[]) => xs.map((x) => activityWord(x, lang)).join(', ') || pick(W, lang).nothingListed
   const animal = th ? `ปี${w.animal[BRANCHES.indexOf(d.clash)]}` : BRANCH_ANIMAL[BRANCHES.indexOf(d.clash)]
   return (
     <section className="detail">
@@ -221,12 +222,12 @@ export function DayDetail({ d, clash, w, lang }: { d: FsDay; clash: boolean; w: 
           )
         })}
       </ul>
-      {clash && <p className="bad-text">{tr({ en: 'This day clashes your birth animal, so even a suitable day is better left for others.', th: 'วันนี้ชงกับปีนักษัตรของคุณ ถึงจะเป็นวันที่เหมาะ ก็ควรปล่อยให้คนอื่นใช้' }, lang)}</p>}
+      {clash && <p className="bad-text">{pick(W, lang).thisDayClashesYour}</p>}
       <p className="small">
         {th ? `ชงกับคนเกิด${animal} (${d.clash})` : `Clashes people born in the year of the ${animal} (${d.clash}).`}
       </p>
       <p className="small">
-        <b>{tr({ en: 'Almanac suits:', th: 'ปฏิทินบอกว่าเหมาะ:' }, lang)}</b> {words(d.yi)}{th ? '' : '.'} <b>{tr({ en: 'Avoid:', th: 'ควรเลี่ยง:' }, lang)}</b> {words(d.ji)}{th ? '' : '.'}
+        <b>{pick(W, lang).almanacSuits}</b> {words(d.yi)}{th ? '' : '.'} <b>{pick(W, lang).avoid3}</b> {words(d.ji)}{th ? '' : '.'}
       </p>
       <p className="small">
         {th ? (
@@ -239,8 +240,8 @@ export function DayDetail({ d, clash, w, lang }: { d: FsDay; clash: boolean; w: 
           </>
         )}
       </p>
-      <SimpleGrid board={board(d.star)} title={tr({ en: 'Day board', th: 'ผังประจำวัน' }, lang)} />
-      <Tech art={tr({ en: 'feng shui', th: 'ฮวงจุ้ย' }, lang)}>
+      <SimpleGrid board={board(d.star)} title={pick(W, lang).dayBoard} />
+      <Tech art={pick(W, lang).fengShui}>
         <p>
           {d.ganzhi}日 · {STAR_FS[d.star].zh} {th ? '' : `(${STAR_FS[d.star].name})`} · 日家紫白
         </p>

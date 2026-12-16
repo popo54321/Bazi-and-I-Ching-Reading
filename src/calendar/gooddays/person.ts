@@ -11,7 +11,7 @@ import { vedicFromChart } from '../../arts/vedic/reading'
 import { ziweiChart, type ZiweiChart } from '../../arts/ziwei/chart'
 import { kuaProfile, yearBranchOf, type KuaProfile } from '../../arts/flyingstars/flyingstars'
 import { chartForArt } from '../../chart/engine/artTime'
-import type { YMD } from './types'
+import type { YMD } from '../../core/time'
 import { safe } from '../../core/text'
 
 export interface GdPerson {

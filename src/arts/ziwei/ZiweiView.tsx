@@ -12,6 +12,7 @@ import { pick, tr, useLang } from '../../i18n/lang'
 import { ZIWEI_WORDS } from './words'
 import { starFull, starPlain, stagePlain, ZIWEI_VIEW } from './plainView'
 import './ziwei.css'
+import { ZIWEI_VIEW_WORDS as W } from './viewWords'
 
 export default function ZiweiView({ chart: base, name }: { chart: ChartResult; name?: string }) {
   const chart = useMemo(() => ziweiChart(base), [base])
@@ -30,12 +31,9 @@ export default function ZiweiView({ chart: base, name }: { chart: ChartResult; n
   if (!chart || !reading || !per) {
     return (
       <section className="card">
-        <h2>紫微斗數 · {tr({ en: 'Zi Wei Dou Shu', th: 'จื่อเวยโต้วซู่' })}</h2>
+        <h2>紫微斗數 · {pick(W).ziWeiDouShu}</h2>
         <p>
-          {tr({
-            en: 'Zi Wei Dou Shu needs the birth time: the two-hour period of birth decides the Life palace and where most stars fall. Add a birth time to see the chart.',
-            th: 'จื่อเวยโต้วซู่ต้องใช้เวลาเกิด เพราะยามเกิด (ช่วงละสองชั่วโมง) เป็นตัวกำหนดตำหนักชีวิตและตำแหน่งของดาวส่วนใหญ่ ใส่เวลาเกิดแล้วจะเห็นผังดวง',
-          })}
+          {pick(W).ziWeiDouShu2}
         </p>
       </section>
     )
@@ -60,7 +58,7 @@ export default function ZiweiView({ chart: base, name }: { chart: ChartResult; n
           : `Lunar ${chart.birth?.lunarText}, ${chart.input.hourBranch} hour`}
       </div>
       <div>
-        {tr(chart.input.gender === 'male' ? { en: 'Male', th: 'ชาย' } : { en: 'Female', th: 'หญิง' })}
+        {tr(chart.input.gender === 'male' ? { en: W.en.male, th: W.th.male } : { en: W.en.female, th: W.th.female })}
         {' · '}
         {v.direction(chart.forward)} <span className="small muted">({v.yinYang(yang)})</span>
       </div>
@@ -75,7 +73,7 @@ export default function ZiweiView({ chart: base, name }: { chart: ChartResult; n
         </span>
       </div>
       <div>
-        {v.guides}: {starFull(chart.mingZhu, w)}{lang === 'th' ? ' และ' : ' and '}{starFull(chart.shenZhu, w)}{' '}
+        {v.guides}: {starFull(chart.mingZhu, w)}{pick(W, lang).and}{starFull(chart.shenZhu, w)}{' '}
         <span className="zw-cn">
           命主 {chart.mingZhu} · 身主 {chart.shenZhu}
         </span>
@@ -137,7 +135,7 @@ export default function ZiweiView({ chart: base, name }: { chart: ChartResult; n
           <p className="small muted">{w.schoolNote}</p>
         </details>
       </section>
-      <ReadingView reading={reading} title={tr({ en: 'Profile reading', th: 'คำทำนายดวงกำเนิด' })} />
+      <ReadingView reading={reading} title={pick(W).profileReading} />
       <CopyText text={ziweiText(chart, name, today)} />
     </>
   )

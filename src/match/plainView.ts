@@ -4,49 +4,21 @@
 // The full traditional lines stay in words.ts and words.th.ts: they sit under
 // "Details" on the page, and "Copy for Claude" prints the English ones unchanged.
 // The Thai is in plainView.th.ts.
-import { NUMEROLOGY_MATCH_PLAIN_EN, type NumerologyMatchPlainWords } from '../arts/numerology/matchWords'
-import { THAI_MATCH_PLAIN_EN, type ThaiMatchPlainWords } from '../arts/thai/matchWords'
-import { VEDIC_MATCH_PLAIN_EN, type VedicMatchPlainWords } from '../arts/vedic/matchWords'
-import { ZIWEI_MATCH_PLAIN_EN, type ZiweiMatchPlainWords } from '../arts/ziwei/matchWords'
-import { NINESTAR_MATCH_PLAIN_EN, type NineStarMatchPlainWords } from '../arts/ninestar/matchWords'
-import { FLYINGSTARS_MATCH_PLAIN_EN, type FlyingStarsMatchPlainWords } from '../arts/flyingstars/matchWords'
-import { SAJU_MATCH_PLAIN_EN, type SajuMatchPlainWords } from '../arts/saju/matchWords'
-import { BAZI_MATCH_PLAIN_EN, type BaziMatchPlainWords } from '../arts/bazi/matchWords'
+import { NUMEROLOGY_MATCH_PLAIN_EN } from '../arts/numerology/matchWords'
+import { THAI_MATCH_PLAIN_EN } from '../arts/thai/matchWords'
+import { VEDIC_MATCH_PLAIN_EN } from '../arts/vedic/matchWords'
+import { ZIWEI_MATCH_PLAIN_EN } from '../arts/ziwei/matchWords'
+import { NINESTAR_MATCH_PLAIN_EN } from '../arts/ninestar/matchWords'
+import { FLYINGSTARS_MATCH_PLAIN_EN } from '../arts/flyingstars/matchWords'
+import { SAJU_MATCH_PLAIN_EN } from '../arts/saju/matchWords'
+import { BAZI_MATCH_PLAIN_EN } from '../arts/bazi/matchWords'
 import type { Aspect } from '../arts/western/western'
 import type { Lang } from '../i18n/lang'
-import type { BranchKind } from './words'
+import type { BranchKind } from './kinds'
 import { TH } from './plainView.th'
-import type { ArtId } from '../arts/types'
+import type { MatchPlainWords } from './plainView.types'
 
-export interface MatchPlainWords extends BaziMatchPlainWords, NumerologyMatchPlainWords, ThaiMatchPlainWords, VedicMatchPlainWords, NineStarMatchPlainWords, ZiweiMatchPlainWords, FlyingStarsMatchPlainWords, SajuMatchPlainWords {
-  // The page
-  looksAt: (method: string) => string
-  details: (art: string) => string
-  compared: (method: string) => string
-  method: Record<ArtId, string> & { vedicWork: string; westernWork: string; vedicKin: string; westernKin: string }
-
-  // Bazi and Saju: branches, stems and elements
-  branch: Record<BranchKind, string>
-  branchTerm: Record<BranchKind, string>
-  dayBranch: (love: boolean, kind: BranchKind) => string
-  dayTerm: (x: string, y: string, love: boolean, kind: BranchKind) => string
-  yearAnimals: (x: string, y: string, kind: BranchKind) => string
-  yearTerm: (x: string, y: string, kind: BranchKind) => string
-
-  // Hindu and Western
-  noTimes: string
-
-  // Western
-  point: Record<Aspect['a'], string>
-  verb: Record<Aspect['name'], string>
-  contact: (a: string, pa: string, verb: string, b: string, pb: string) => string
-  contactTerm: (pa: string, name: string, pb: string, orb: string) => string
-  lighter: (n: number, easy: boolean) => string
-  lighterTerm: string
-  sameElement: Record<'Sun' | 'Moon', string>
-  complement: Record<'Sun' | 'Moon', string>
-  elementTerm: (body: 'Sun' | 'Moon', x: string, y?: string) => string
-}
+export type { MatchPlainWords } from './plainView.types'
 
 const BRANCH_FRAG: Record<BranchKind, string> = {
   same: 'you share the same rhythm and habits',

@@ -1,8 +1,9 @@
 // Catches a crash inside one tab, so the rest of the app stays on screen and the
 // person sees what went wrong instead of a blank page.
 import { Component, type ReactNode } from 'react'
-import { tr } from '../i18n/lang'
+import { pick } from '../i18n/lang'
 import { KEYS, remove } from '../core/store'
+import { PAGE_GUARD_WORDS as W } from './pageGuardWords'
 
 /** Saved choices for how a page looks. Clearing them never touches saved people. */
 const VIEW_KEYS = [KEYS.group, KEYS.system, KEYS.groupOpen, KEYS.readingMode]
@@ -48,18 +49,15 @@ export default class PageGuard extends Component<Props, State> {
     if (!this.state.error) return this.props.children
     return (
       <div className="card error page-guard" role="alert">
-        <h2>{tr({ en: 'This page hit an error', th: 'หน้านี้มีข้อผิดพลาด' })}</h2>
+        <h2>{pick(W).thisPageHitAn}</h2>
         <p>
-          {tr({
-            en: 'The other tabs still work, and your saved people are safe. Try again first. If the page stays broken, copy the error and send it to whoever looks after the app.',
-            th: 'แท็บอื่นยังใช้ได้ และข้อมูลคนที่บันทึกไว้ไม่หาย ลองใหม่ก่อน ถ้ายังเสียอยู่ ให้คัดลอกข้อผิดพลาดแล้วส่งให้คนที่ดูแลแอป',
-          })}
+          {pick(W).theOtherTabsStill}
         </p>
         <p className="small muted">{this.state.error.message}</p>
         <div className="page-guard-actions">
-          <button onClick={() => this.setState({ error: null, copied: false })}>{tr({ en: 'Try again', th: 'ลองใหม่' })}</button>
-          <button onClick={this.resetView}>{tr({ en: 'Reset this page’s view and try again', th: 'ล้างการตั้งค่าการแสดงผลแล้วลองใหม่' })}</button>
-          <button onClick={this.copy}>{this.state.copied ? tr({ en: 'Copied', th: 'คัดลอกแล้ว' }) : tr({ en: 'Copy the error', th: 'คัดลอกข้อผิดพลาด' })}</button>
+          <button onClick={() => this.setState({ error: null, copied: false })}>{pick(W).tryAgain}</button>
+          <button onClick={this.resetView}>{pick(W).resetThisPageS}</button>
+          <button onClick={this.copy}>{this.state.copied ? pick(W).copied : pick(W).copyTheError}</button>
         </div>
       </div>
     )

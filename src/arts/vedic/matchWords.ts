@@ -1,6 +1,6 @@
 // Hindu astrology's words on the Compatibility page. match/words.ts and match/plainView.ts
 // take these fields into their word sets (MatchWords, MatchPlainWords).
-import type { MatchTone } from '../../match/types'
+import type { MatchTone } from '../../core/tone/index'
 import { TARAS } from './panchang'
 import { NAKSHATRAS, RASHI, SIGN_EN as V_SIGN_EN, type Graha } from './vedic'
 

@@ -2,11 +2,12 @@
 // cultures with that culture's own look, summary and arts.
 import { useState } from 'react'
 import type { ChartResult } from '../../chart/engine/chart'
-import { tr } from '../../i18n/lang'
+import { tr, pick } from '../../i18n/lang'
 import GroupPage from './GroupPage'
 import { groupInfo, groupText, type FamilyInfo, type GroupId } from '../../systems/groups'
 import { groupThemeStyle } from '../../systems/themes'
 import type { ArtId } from '../../arts/types'
+import { READINGS_PAGE_WORDS as W } from './words'
 
 export default function FamilyPage({
   family,
@@ -40,9 +41,9 @@ export default function FamilyPage({
         <p>{tr(family.origin)}</p>
         {cultures.length > 1 && (
           <nav className="jump-bar" aria-label={tr(family.name)}>
-            <span className="small muted">{tr({ en: 'Show:', th: 'แสดง:' })}</span>
+            <span className="small muted">{pick(W).show3}</span>
             <button className={`person-chip${only === 'all' ? ' active' : ''}`} aria-pressed={only === 'all'} onClick={() => setOnly('all')}>
-              {tr({ en: 'All', th: 'ทั้งหมด' })}
+              {pick(W).all2}
             </button>
             {cultures.map((g) => (
               <button

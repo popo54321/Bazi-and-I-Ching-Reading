@@ -20,45 +20,23 @@ import {
   reduce,
   single,
   universalYear,
-  type ChaldeanName,
   type CycleNumber,
-  type DateNumbers,
   type Essence,
-  type NameNumbers,
   type Reduced,
   type YMD,
-  type YRule,
 } from './numerology'
 import { pick, type Lang } from '../../i18n/lang'
 import { numerologyPlain } from './plainTexts'
-import { kalakini, thaiName, type Kalakini, type ThaiName } from './thaiNumbers'
-import { EN, NUMEROLOGY_WORDS, type NumerologyWords, type Pos } from './words'
+import { kalakini, thaiName } from './thaiNumbers'
+import { EN, NUMEROLOGY_WORDS } from './words'
+import type { NumerologyWords, Pos } from './words.types'
+import type { NumerologyChart } from './reading.types'
+
+export type { NumerologyChart } from './reading.types'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const fmtDate = (d: YMD) => `${d.day} ${MONTHS[d.month - 1]} ${d.year}`
 const ageRange = (from: number, to: number | null) => (to === null ? `from age ${from}` : from === 0 ? `birth to age ${to}` : `age ${from} to ${to}`)
-
-export interface NumerologyChart {
-  birth: YMD
-  time: { hour: number; minute: number } | null
-  today: YMD
-  age: number
-  date: DateNumbers
-  birthName?: string
-  currentName?: string
-  y: YRule
-  full: NameNumbers | null
-  /** Numbers of the name in use now (the "minor" numbers). */
-  minor: NameNumbers | null
-  maturity: Reduced | null
-  years: { year: number; py: CycleNumber }[]
-  pm: CycleNumber
-  uy: CycleNumber
-  pinnacle: number
-  essence: Essence[]
-  chaldean: { birth: ReturnType<typeof chaldeanBirth>; name: ChaldeanName | null; nameUsed?: string }
-  thai: { name: ThaiName; text: string; kalakini: Kalakini } | null
-}
 
 export function numerologyChart(base: ChartResult, names: NameEntry, today: Date = new Date()): NumerologyChart {
   const birth = base.input.date

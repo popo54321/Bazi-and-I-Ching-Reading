@@ -4,12 +4,12 @@ import { assessPillar, flowYears } from './flow'
 import { lifeStage, type ChartResult } from '../../chart/engine/chart'
 import ChartAnalysisView from './ChartAnalysisView'
 import { pick, useLang } from '../../i18n/lang'
-import { tFor } from '../../core/text'
 import { BAZI_WORDS, type BaziWords } from './words'
 import { flowNoteFacts, relFacts } from './reading'
 import { pad2 } from '../../core/time'
 import { PLAIN_LUCK, plainFacts } from './plainLuck'
 import { PLAIN_CHART } from './plainChart'
+import { BAZI_VIEW_WORDS as W } from './viewWords'
 
 
 function God({ g, w, plain }: { g: TenGod; w: BaziWords; plain: string }) {
@@ -47,28 +47,26 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
   const [picked, setPicked] = useState<number | null>(null)
   const [lang] = useLang()
   const w = pick(BAZI_WORDS, lang)
-  const t = tFor(lang)
+  const ui = pick(W, lang)
   const pl = PLAIN_LUCK[lang]
   const pc = PLAIN_CHART[lang]
 
   return (
     <>
       <section className="card">
-        <h2>{t('Four pillars', 'สี่เสา')}</h2>
+        <h2>{ui.fourPillars}</h2>
         <p className="small muted">
-          {t('Day Master', 'ธาตุประจำตัว')}{' '}
+          {ui.dayMaster}{' '}
           <b className={`cn el-${dm.element}`}>
             {dm.stem} {STEM_INFO[dm.stem].pinyin}
           </b>{' '}
           · {w.polEl(dm.polarity, dm.element)}
-          {t('. Day and hour pillars use ', ' เสาวันและเสายามใช้')}
-          {chart.input.useTrueSolarTime ? t('true solar time', 'เวลาสุริยะจริง') : t('clock time', 'เวลานาฬิกา')}{' '}
+          {ui.dayAndHourPillars}
+          {chart.input.useTrueSolarTime ? ui.trueSolarTime : ui.clockTime}{' '}
           {u.year}-{pad2(u.month)}-{pad2(u.day)}
           {chart.input.time && ` ${pad2(u.hour)}:${pad2(u.minute)}`}
           {chart.solarCorrectionMinutes !== 0 &&
-            (lang === 'th'
-              ? ` (ห่างจากเวลานาฬิกา ${chart.solarCorrectionMinutes > 0 ? '+' : ''}${chart.solarCorrectionMinutes} นาที)`
-              : ` (${chart.solarCorrectionMinutes > 0 ? '+' : ''}${chart.solarCorrectionMinutes} min from clock)`)}
+            (pick(W, lang).minFromClock(chart.solarCorrectionMinutes > 0 ? '+' : '', chart.solarCorrectionMinutes))}
           {lang === 'th' ? '' : '.'}
         </p>
         <p className="small">{pc.intro}</p>
@@ -91,7 +89,7 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
                 <God g={p.stemTenGod} w={w} plain={pl.godShort[p.stemTenGod]} />
               ) : (
                 <span className="dm-tag">
-                  <b>{pc.you}</b> <span className="small muted">{t('Day Master', 'ธาตุประจำตัว')}</span>
+                  <b>{pc.you}</b> <span className="small muted">{ui.dayMaster}</span>
                 </span>
               )}
             </div>
@@ -171,10 +169,10 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
                 ))}
                 {voids.length > 0 && (
                   <div className="void">
-                    {t('empty spot', 'จุดว่าง')} <span className="cn">空亡</span>
+                    {ui.emptySpot} <span className="cn">空亡</span>
                   </div>
                 )}
-                {here.length === 0 && voids.length === 0 && <span className="muted">{t('none', 'ไม่มี')}</span>}
+                {here.length === 0 && voids.length === 0 && <span className="muted">{ui.none}</span>}
               </div>
             )
           })}
@@ -184,7 +182,7 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
       <ChartAnalysisView chart={chart} />
 
       <section className="card">
-        <h2>{t('Five-element balance 五行', 'สมดุลห้าธาตุ 五行')}</h2>
+        <h2>{ui.fiveElementBalance}</h2>
         <div className="elements">
           {chart.elements.map((e) => (
             <div key={e.element} className="el-row">
@@ -195,22 +193,19 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
                 <div className={`fill bg-${e.element}`} style={{ width: `${e.percent}%` }} />
               </div>
               <span className="small">
-                {e.percent}% <span className="muted">({lang === 'th' ? `เห็นได้ ${e.count}` : `${e.count} visible`})</span>
+                {e.percent}% <span className="muted">({pick(W, lang).visible(e.count)})</span>
               </span>
             </div>
           ))}
         </div>
         <p className="small muted">
-          {t(
-            'Visible = stems and branches you can see. Percent uses the 10-point scheme: each stem 10 points, each branch 10 points shared by its hidden stems (6/3/1, 7/3 or 10), and the month branch counted twice because it sets the season.',
-            'เห็นได้ คือก้านฟ้าและกิ่งดินที่มองเห็นในดวง ส่วนเปอร์เซ็นต์คิดแบบ 10 แต้ม ก้านฟ้าแต่ละตัวได้ 10 แต้ม กิ่งดินแต่ละตัวได้ 10 แต้มแบ่งให้ก้านแฝงในนั้น (6/3/1, 7/3 หรือ 10) และนับกิ่งเดือนสองเท่าเพราะเป็นตัวกำหนดฤดู',
-          )}
+          {ui.visibleStemsAndBranches}
         </p>
       </section>
 
       {(
         <section className="card">
-          <h2>{t('Your life in ten-year periods (luck pillars 大運)', 'ชีวิตคุณทีละสิบปี (วัยจร 大運)')}</h2>
+          <h2>{ui.yourLifeInTen}</h2>
           {lang === 'th' ? (
             <p className="small muted">
               ช่วงสิบปีแรกของคุณเริ่มหลังเกิด {chart.luck.startAfter.years} ปี {chart.luck.startAfter.months} เดือน{' '}
@@ -238,13 +233,13 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
                   key={l.index}
                   className={`luck-col v-${luckAssess[i]?.verdict}${now ? ' now' : ''}${picked === i ? ' selected' : ''}`}
                   onClick={() => setPicked(picked === i ? null : i)}
-                  title={t('Show the ten years in this luck pillar', 'ดูสิบปีในวัยจรนี้')}
+                  title={ui.showTheTenYears}
                 >
                   <div className="small muted">
                     {l.startYear}–{l.endYear}
                   </div>
                   <div className="small">
-                    {t('age', 'อายุ')} {l.startAge}
+                    {ui.age} {l.startAge}
                   </div>
                   <div className="small" title={w.tenGod[l.stemTenGod]}>{pl.godShort[l.stemTenGod]}</div>
                   <div className={`cn big el-${STEM_INFO[l.stem].element}`}>{l.stem}</div>
@@ -252,16 +247,13 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
                   <div className="small" title={w.tenGod[l.branchTenGod]}>{pl.godShort[l.branchTenGod]}</div>
                   <div className={`verdict-tag ${luckAssess[i]?.verdict}`}>{luckAssess[i] && w.verdict[luckAssess[i].verdict]}</div>
                   <div className="small muted" title={lifeStage(chart.dayMaster.stem, l.branch)}>{pl.phase[lifeStage(chart.dayMaster.stem, l.branch)]}</div>
-                  {now && <div className="small now-tag">{t('now', 'ตอนนี้')}</div>}
+                  {now && <div className="small now-tag">{ui.now}</div>}
                 </div>
               )
             })}
           </div>
           <p className="small muted">
-            {t(
-              'Tap a period to see each of its ten years. The top word is what the first five years are about, the bottom word the last five. Green means a good stretch for you, gold a mix, red a harder one.',
-              'แตะช่วงไหนก็ได้เพื่อดูทีละปีในช่วงนั้น คำบนคือเรื่องเด่นของห้าปีแรก คำล่างคือเรื่องเด่นของห้าปีหลัง สีเขียวคือช่วงที่ดีสำหรับคุณ สีทองคือมีทั้งดีและไม่ดี สีแดงคือช่วงที่ต้องออกแรงมาก',
-            )}
+            {ui.tapAPeriodTo}
           </p>
           {(() => {
             const idx = picked ?? chart.luck.pillars.findIndex((l) => l.startYear <= currentYear && currentYear <= l.endYear)
@@ -271,9 +263,9 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
             return (
               <>
                 <h3>
-                  {t(`Year by year, ${l.startYear}–${l.endYear}`, `ทีละปี ${l.startYear}–${l.endYear}`)}{' '}
+                  {ui.yearByYear(l.startYear, l.endYear)}{' '}
                   <span className="small muted">
-                    ({t('yearly pillars 流年 in', 'ปีจร 流年 ในวัยจร')} <span className="cn">{l.stem + l.branch}</span>)
+                    ({ui.yearlyPillarsIn} <span className="cn">{l.stem + l.branch}</span>)
                   </span>
                 </h3>
                 {luckAssess[idx] && (
@@ -282,9 +274,9 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
                 <table className="table small luck-years">
                   <thead>
                     <tr>
-                      <th>{t('Year', 'ปี')}</th>
-                      <th>{t('Overall', 'ภาพรวม')}</th>
-                      <th>{t('What to expect', 'สิ่งที่น่าจะเกิด')}</th>
+                      <th>{ui.year}</th>
+                      <th>{ui.overall}</th>
+                      <th>{ui.whatToExpect}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -293,7 +285,7 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
                         <td>
                           {y.year}{' '}
                           <span className="muted">
-                            {t('age', 'อายุ')} {y.age}
+                            {ui.age} {y.age}
                           </span>
                         </td>
                         <td>
@@ -302,7 +294,7 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
                         <td>
                           {pl.year(plainFacts(y, a.strength))}
                           <details className="tech">
-                            <summary>{t('Details for Bazi readers', 'รายละเอียดสำหรับคนที่อ่านดวงจีนเป็น')}</summary>
+                            <summary>{ui.detailsForBaziReaders}</summary>
                             <span className="cn">
                               <span className={`el-${y.stemElement}`}>{y.stem}</span>
                               <span className={`el-${y.branchElement}`}>{y.branch}</span>
@@ -325,7 +317,7 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
 
       {chart.notes.length > 0 && (
         <section className="card notes">
-          <h3>{t('Notes', 'หมายเหตุ')}</h3>
+          <h3>{ui.notes}</h3>
           <ul className="small">
             {chart.notes.map((n) => (
               <li key={n}>{w.engineNote(n)}</li>

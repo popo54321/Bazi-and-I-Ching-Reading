@@ -1,7 +1,8 @@
-import { tr } from '../../i18n/lang'
+import { pick } from '../../i18n/lang'
 import type { numerologyChart } from './reading'
 import type { NumerologyWords } from './words'
 import type { PlainNumerologyView } from './plainView'
+import { NUMEROLOGY_VIEW_WORDS as UI_WORDS } from './viewWords'
 
 type NumerologyChart = ReturnType<typeof numerologyChart>
 
@@ -19,13 +20,13 @@ export default function ChaldeanCard({ c, w, pv }: { c: NumerologyChart; w: Nume
             {' '}· {pv.fromName} {c.chaldean.name.name.toLowerCase().replace(/\b[a-z]/g, (x) => x.toUpperCase())} <b>{c.chaldean.name.compound}/{c.chaldean.name.single}</b> ({w.theme[c.chaldean.name.single]})
             {c.chaldean.name.compound !== c.chaldean.name.total && <span className="muted">
                 {' '}
-                ({tr({ en: 'total', th: 'รวม' })} {c.chaldean.name.total})
+                ({pick(UI_WORDS).total2} {c.chaldean.name.total})
               </span>}
           </>
         )}
       </p>
       <p className="small muted">
-        {tr({ en: 'Chaldean values', th: 'ค่าแบบแคลเดียน' })}: 1 A I J Q Y · 2 B K R · 3 C G L S · 4 D M T · 5 E H N X · 6 U V W · 7 O Z · 8 F P. {pv.chaldeanNote}
+        {pick(UI_WORDS).chaldeanValues}: 1 A I J Q Y · 2 B K R · 3 C G L S · 4 D M T · 5 E H N X · 6 U V W · 7 O Z · 8 F P. {pv.chaldeanNote}
       </p>
     </section>
   )

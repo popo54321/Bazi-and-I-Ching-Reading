@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { tr } from '../i18n/lang'
+import { pick } from '../i18n/lang'
+import { COPY_WORDS as W } from './copyWords'
 
 /** Copies a chart as plain text, ready to paste into any AI chat or notes. */
 export default function CopyText({ text, label }: { text: string; label?: string }) {
@@ -14,9 +15,9 @@ export default function CopyText({ text, label }: { text: string; label?: string
           setTimeout(() => setDone(false), 2000)
         }}
       >
-        {done ? tr({ en: 'Copied', th: 'คัดลอกแล้ว' }) : (label ?? tr({ en: 'Copy chart data', th: 'คัดลอกข้อมูลดวง' }))}
+        {done ? pick(W).copied : (label ?? pick(W).copyChartData)}
       </button>
-      <span className="small muted"> {tr({ en: 'Paste it into any AI chat to ask follow-up questions.', th: 'วางในแชต AI ไหนก็ได้ เพื่อถามต่อ' })}</span>
+      <span className="small muted"> {pick(W).pasteItIntoAny}</span>
     </div>
   )
 }

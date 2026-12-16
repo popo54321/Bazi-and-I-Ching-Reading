@@ -5,7 +5,7 @@ import type { Almanac } from '../../core/almanac/almanac'
 import type { GdPerson } from './person'
 import { WAKING, pad2, type Place, type YMD } from '../../core/time'
 import { ART_BASE, ORDER } from '../../arts/base'
-import type { ArtId } from '../../arts/types'
+import type { ArtId } from '../../arts/ids'
 import type { Grade, SlotRating } from '../../core/tone'
 
 export type { Place, YMD } from '../../core/time'

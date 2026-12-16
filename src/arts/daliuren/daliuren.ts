@@ -8,9 +8,12 @@
 import { Solar } from 'lunar-typescript'
 import { BRANCHES, BRANCH_INFO, CONTROLS, GENERATES, STEMS, STEM_INFO, type Branch, type Element, type Stem } from '../../core/ganzhi'
 import { pick, type Lang } from '../../i18n/lang'
-import { LIUREN_WORDS, type LiurenWords } from './words'
-import type { OracleTone } from '../../core/tone'
+import { LIUREN_WORDS } from './words'
+import type { LiurenWords } from './words.types'
 import { GENERAL_EN, GENERAL_NAME, type GeneralName, type Kin, type Method } from './terms'
+import type { Rel, Lesson, Transmission, Moment, LiurenChart, LrTone, LrPoint } from './daliuren.types'
+
+export type { Rel, Lesson, Transmission, Moment, LiurenChart, LrTone, LrPoint } from './daliuren.types'
 
 export { GENERAL_EN, GENERAL_NAME, KIN_EN, METHOD_EN, type GeneralName, type Kin, type Method } from './terms'
 
@@ -34,24 +37,12 @@ export function heavenPlate(general: Branch, hour: Branch): Record<Branch, Branc
 /** The earth branch under a heaven branch. */
 const under = (plate: Record<Branch, Branch>, h: Branch) => BRANCHES.find((e) => plate[e] === h)!
 
-export type Rel = '下賊上' | '上剋下' | '比和' | '下生上' | '上生下'
 function relOf(lower: Element, upper: Element): Rel {
   if (CONTROLS[lower] === upper) return '下賊上'
   if (CONTROLS[upper] === lower) return '上剋下'
   if (lower === upper) return '比和'
   return GENERATES[lower] === upper ? '下生上' : '上生下'
 }
-
-export interface Lesson {
-  n: 1 | 2 | 3 | 4
-  /** The lower character: the day stem for lesson 1, otherwise an earth branch. */
-  lower: Stem | Branch
-  /** Earth position the upper sits over. */
-  seat: Branch
-  upper: Branch
-  rel: Rel
-}
-
 
 /** 刑 (punishment): 子卯, 寅巳申, 丑戌未; 辰午酉亥 punish themselves. */
 const PUNISH: Record<Branch, Branch> = { 子: '卯', 卯: '子', 寅: '巳', 巳: '申', 申: '寅', 丑: '戌', 戌: '未', 未: '丑', 辰: '辰', 午: '午', 酉: '酉', 亥: '亥' }
@@ -73,42 +64,6 @@ function kinOf(day: Element, e: Element): Kin {
   if (GENERATES[day] === e) return '子孫'
   if (CONTROLS[day] === e) return '妻財'
   return '官鬼'
-}
-
-export interface Transmission {
-  branch: Branch
-  /** Hidden stem from the day's ten-day week (遁干); none when the branch is void. */
-  stem?: Stem
-  general: GeneralName
-  kin: Kin
-  void: boolean
-}
-
-export interface Moment {
-  year: number
-  month: number
-  day: number
-  hour: number
-  minute: number
-}
-
-export interface LiurenChart {
-  day: { stem: Stem; branch: Branch }
-  hour: Branch
-  general: Branch
-  daytime: boolean
-  plate: Record<Branch, Branch>
-  /** Heavenly general standing on each heaven branch. */
-  generals: Record<Branch, GeneralName>
-  lessons: Lesson[]
-  method: Method
-  /** Extra method names that also apply, such as 返吟 with 賊剋. */
-  also: Method[]
-  transmissions: [Transmission, Transmission, Transmission]
-  voids: [Branch, Branch]
-  label: string
-  /** The 中氣 solar term that set the monthly general, for a board cast from a moment. */
-  qi?: string
 }
 
 /** The three transmissions as branches and the method that chose them. */
@@ -225,15 +180,6 @@ export function castLiuren(t: Moment): LiurenChart {
   const qi = lunar.getPrevQi()
   const general = GENERAL_BY_QI[qi.getName()]
   return { ...buildChart(gz[0] as Stem, gz[1] as Branch, hour, general, `${gz}日 ${hour}時, ${GENERAL_NAME[general]} ${general} general (after ${qi.getName()})`), qi: qi.getName() }
-}
-
-export type LrTone = OracleTone
-
-export interface LrPoint {
-  text: string
-  weight: number
-  /** Set on the point that describes a transmission: 0 start, 1 middle, 2 end. */
-  stage?: 0 | 1 | 2
 }
 
 /** A rough leaning from the three transmissions: their generals, the void, and how the last one meets the day stem. */

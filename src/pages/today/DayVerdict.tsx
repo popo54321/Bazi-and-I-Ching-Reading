@@ -8,6 +8,8 @@ import { downloadIcs, toIcs, type IcsEvent } from '../gooddays/ics'
 import TodayTimeline from './TodayTimeline'
 import { HOUR_ADVICE, dayAdvice } from './plainToday'
 import { WORD, end } from './dayParts'
+import { TODAY_PAGE_WORDS as W } from './words'
+import { pick as pickWords } from '../../i18n/lang'
 
 interface Props {
   verdict: NonNullable<ReturnType<typeof combine>>
@@ -32,18 +34,15 @@ export default function DayVerdict({ verdict, arts, aim, live, pick, here, next,
   return (
       <div className={`today-now card grade-${verdict.grade.toLowerCase()}`}>
         <div className="today-day">
-          {pick({ en: 'Today overall:', th: 'ภาพรวมวันนี้:' }, { en: 'The day overall:', th: 'ภาพรวมของวัน:' })} <span className={`grade ${verdict.grade.toLowerCase()}`}>{tr(GRADE_WORD[verdict.grade])}</span>{' '}
+          {pick({ en: W.en.todayOverall, th: W.th.todayOverall }, { en: W.en.theDayOverall, th: W.th.theDayOverall })} <span className={`grade ${verdict.grade.toLowerCase()}`}>{tr(GRADE_WORD[verdict.grade])}</span>{' '}
           <span className="small muted">
-            {tr({
-              en: `${verdict.agree} of ${arts.length} arts say good${verdict.against ? `, ${verdict.against} say avoid` : ''}`,
-              th: `${verdict.agree} จาก ${arts.length} ศาสตร์บอกว่าดี${verdict.against ? ` ${verdict.against} ศาสตร์บอกให้เลี่ยง` : ''}`,
-            })}
+            {pickWords(W).ofArtsSayGood(verdict.agree, arts.length, verdict.against ? `, ${verdict.against} say avoid` : '', verdict.against ? ` ${verdict.against} ศาสตร์บอกให้เลี่ยง` : '')}
           </span>
         </div>
         <p className="today-advice">{tr(dayAdvice(verdict.grade, aim, live))}</p>
         {here && (
           <div className="today-right-now">
-            <span className="today-label">{tr({ en: 'Right now', th: 'ตอนนี้' })}</span> <span className={`gd-slot-rate ${here.rating}`}>{tr(WORD[here.rating])}</span>{' '}
+            <span className="today-label">{pickWords(W).rightNow}</span> <span className={`gd-slot-rate ${here.rating}`}>{tr(WORD[here.rating])}</span>{' '}
             <span className="small">
               {hm(here.from)}–{end(here.to)}: {here.label}
             </span>
@@ -53,22 +52,13 @@ export default function DayVerdict({ verdict, arts, aim, live, pick, here, next,
         <div className="small">
           {!live
             ? goodStretches.length
-              ? tr({
-                  en: `Good ${goodStretches.length === 1 ? 'stretch' : 'stretches'}: ${goodStretches.map((s) => `${hm(s.from)}–${end(s.to)}`).join(', ')}.`,
-                  th: `ช่วงดี: ${thaiList(goodStretches.map((s) => `${hm(s.from)}–${end(s.to)} น.`))}`,
-                })
-              : tr({
-                  en: 'No stretch of this day is good across the arts. The Good days tab can find a better day.',
-                  th: 'วันนั้นไม่มีช่วงไหนที่ศาสตร์ส่วนใหญ่ว่าดี หาวันที่ดีกว่าได้ที่แท็บวันดี',
-                })
+              ? pickWords(W).good(goodStretches.length === 1 ? 'stretch' : 'stretches', goodStretches.map((s) => `${hm(s.from)}–${end(s.to)}`).join(', '), thaiList(goodStretches.map((s) => `${hm(s.from)}–${end(s.to)} น.`)))
+              : pickWords(W).noStretchOfThis
             : next
             ? next.from <= nowMinute
-              ? tr({ en: `This is a good stretch, until ${end(next.to)}.`, th: `ตอนนี้อยู่ในช่วงดี ไปจนถึง ${end(next.to)} น.` })
-              : tr({ en: `Next good stretch: ${hm(next.from)}–${end(next.to)}.`, th: `ช่วงดีถัดไป: ${hm(next.from)}–${end(next.to)} น.` })
-            : tr({
-                en: 'No stretch later today is good across the arts. The Good days tab can look further ahead.',
-                th: 'ที่เหลือของวันนี้ไม่มีช่วงไหนที่ศาสตร์ส่วนใหญ่ว่าดี ดูวันข้างหน้าได้ที่แท็บวันดี',
-              })}
+              ? pickWords(W).thisIsAGood(end(next.to))
+              : pickWords(W).nextGoodStretch(hm(next.from), end(next.to))
+            : pickWords(W).noStretchLaterToday}
         </div>
         {events.length > 0 && (
           <div className="small today-ics">
@@ -84,16 +74,16 @@ export default function DayVerdict({ verdict, arts, aim, live, pick, here, next,
                 },
               )}
             </button>{' '}
-            <span className="muted">{tr({ en: 'Downloads a calendar file (.ics) that a phone calendar can open.', th: 'ดาวน์โหลดไฟล์ปฏิทิน (.ics) ที่เปิดในปฏิทินมือถือได้' })}</span>
+            <span className="muted">{pickWords(W).downloadsACalendarFile}</span>
           </div>
         )}
-        <h4>{tr({ en: 'All arts together through the day', th: 'ทุกศาสตร์รวมกันตลอดวัน' })}</h4>
+        <h4>{pickWords(W).allArtsTogetherThrough}</h4>
         <TodayTimeline
           plainLabel
           slots={together}
           waking={waking}
           now={minute}
-          note={tr({ en: 'Each stretch counts the arts that rate it good, less those that rate it poor.', th: 'แต่ละช่วงนับศาสตร์ที่ให้ดี แล้วหักศาสตร์ที่ให้ไม่ดีออก' })}
+          note={pickWords(W).eachStretchCountsThe}
         />
       </div>
   )

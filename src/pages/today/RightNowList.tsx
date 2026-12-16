@@ -1,15 +1,16 @@
 import type { ArtDay } from '../../calendar/gooddays/types'
-import { tr } from '../../i18n/lang'
+import { tr, pick } from '../../i18n/lang'
 import { GRADE_WORD } from '../../core/tone'
 import { slotWords } from './plainToday'
 import { slotAt } from './today'
 import { WORD, artName } from './dayParts'
+import { TODAY_PAGE_WORDS as W } from './words'
 
 /** Where right now falls in each art's hours (today only). */
 export default function RightNowList({ arts, nowMinute }: { arts: ArtDay[]; nowMinute: number }) {
   return (
       <>
-        <h3>{tr({ en: 'Right now in each art', th: 'ตอนนี้ในแต่ละศาสตร์' })}</h3>
+        <h3>{pick(W).rightNowInEach}</h3>
         <ul className="today-arts">
           {arts.map((a) => {
             const s = slotAt(a.slots, nowMinute)
@@ -28,7 +29,7 @@ export default function RightNowList({ arts, nowMinute }: { arts: ArtDay[]; nowM
                 ) : (
                   <>
                     <span className={`grade ${a.grade.toLowerCase()}`}>{tr(GRADE_WORD[a.grade])}</span>
-                    <span className="small muted">{tr({ en: 'for the whole day; this art has no hours', th: 'ทั้งวัน ศาสตร์นี้ไม่ได้แบ่งเป็นชั่วโมง' })}</span>
+                    <span className="small muted">{pick(W).forTheWholeDay}</span>
                   </>
                 )}
               </li>

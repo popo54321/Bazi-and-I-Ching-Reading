@@ -2,7 +2,7 @@
 // Gods), the elements each brings and the day and year branches. match/words.ts and
 // match/plainView.ts take these fields into their word sets (MatchWords, MatchPlainWords).
 import { BRANCH_INFO, ELEMENT_CN, TEN_GOD_EN, type Branch, type Element, type TenGod } from '../../core/ganzhi'
-import type { BranchKind } from '../../match/words'
+import type { BranchKind } from '../../match/kinds'
 
 /** What one day master is to the other, after the head: a tail in plain words, without a full stop. */
 type GodLines = Record<TenGod, (me: string, other: string) => string>

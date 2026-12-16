@@ -13,7 +13,7 @@ import { doubleHours } from '../../calendar/gooddays/doubleHours'
 import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot, type YMD } from '../../calendar/gooddays/types'
 import { ruleId } from '../../calendar/purposes'
 import { gdWords } from '../../calendar/gooddays/wordSet'
-import type { GoodDaysWords } from '../../calendar/gooddays/words'
+import type { GoodDaysWords } from '../../calendar/gooddays/words.types'
 import type { FsAffliction, FsStarWhy } from './goodDaysWords'
 import { dateAtOffset } from '../../core/time'
 

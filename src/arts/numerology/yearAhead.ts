@@ -4,8 +4,8 @@
 import type { GdPerson } from '../../calendar/gooddays/person'
 import type { YMD } from '../../core/time'
 import { msOf, ymdOf } from '../../yearahead/dates'
-import type { ArtMonth, YaEvent } from '../../yearahead/yearAhead'
-import type { YaWords } from '../../yearahead/words'
+import type { ArtMonth, YaEvent } from '../../yearahead/types'
+import type { YaWords } from '../../yearahead/words.types'
 import { personalMonth, personalYear } from './numerology'
 
 export function numerologyMonth(p: GdPerson, ym: { year: number; month: number }, w: YaWords): ArtMonth {

@@ -1,7 +1,8 @@
 // One picker for saved people: the header's "Reading for", the second person on Compatibility and
 // Export (drop-downs) and the row of people on Birth details (buttons).
-import { tr, type Lang } from '../i18n/lang'
+import { type Lang, pick } from '../i18n/lang'
 import { personLabel, usePeople } from './people'
+import { PEOPLE_WORDS as W } from './words'
 
 interface Props {
   value: string
@@ -31,8 +32,8 @@ export default function PersonSelect({ value, onChange, lang, exclude, showDate,
           p.id === exclude ? null : (
             <button key={p.id} className={`person-chip${p.id === value ? ' active' : ''}`} onClick={() => onChange(p.id)}>
               {personLabel(p, i, lang)}
-              {p.id === s.meId && <span className="me-tag">{tr({ en: 'me', th: 'ฉัน' }, lang)}</span>}
-              {p.locked && <span className="lock-tag" title={tr({ en: 'Locked', th: 'ล็อกอยู่' }, lang)}>🔒</span>}
+              {p.id === s.meId && <span className="me-tag">{pick(W, lang).me}</span>}
+              {p.locked && <span className="lock-tag" title={pick(W, lang).locked}>🔒</span>}
             </button>
           ),
         )}
@@ -49,7 +50,7 @@ export default function PersonSelect({ value, onChange, lang, exclude, showDate,
         ) : (
           <option key={p.id} value={p.id}>
             {personLabel(p, i, lang)}
-            {markMe && p.id === s.meId ? tr({ en: ' (me)', th: ' (ฉัน)' }, lang) : ''}
+            {markMe && p.id === s.meId ? pick(W, lang).me2 : ''}
           </option>
         ),
       )}

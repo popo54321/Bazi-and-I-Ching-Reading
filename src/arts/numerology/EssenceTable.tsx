@@ -1,8 +1,9 @@
-import { tr } from '../../i18n/lang'
+import { pick } from '../../i18n/lang'
 import { label } from './numerology'
 import { essenceRuns, type numerologyChart } from './reading'
 import type { NumerologyWords } from './words'
 import type { PlainNumerologyView } from './plainView'
+import { NUMEROLOGY_VIEW_WORDS as W } from './viewWords'
 
 type NumerologyChart = ReturnType<typeof numerologyChart>
 
@@ -18,7 +19,7 @@ export default function EssenceTable({ c, w, pv }: { c: NumerologyChart; w: Nume
           <table className="nu-table">
             <thead>
               <tr>
-                <th>{tr({ en: 'Age', th: 'อายุ' })}</th>
+                <th>{pick(W).age}</th>
                 <th>{pv.body}</th>
                 <th>{pv.mind}</th>
                 <th>{pv.spirit}</th>

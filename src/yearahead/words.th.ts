@@ -12,7 +12,7 @@ import { VEDIC_YA_TH } from '../arts/vedic/yearAheadWords.th'
 import { ZIWEI_YA_TH } from '../arts/ziwei/yearAheadWords.th'
 import { SAJU_YA_TH } from '../arts/saju/yearAheadWords.th'
 import { TH as WESTERN_TH } from '../arts/western/words.th'
-import type { YaWords } from './words'
+import type { YaWords } from './words.types'
 import { BAZI_YA_TH } from '../arts/bazi/yearAheadWords.th'
 
 const MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม']

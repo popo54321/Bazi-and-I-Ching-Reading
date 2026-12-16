@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { ART_NAMES, type ArtDay } from '../../calendar/gooddays/types'
-import { tr, type Tr } from '../../i18n/lang'
+import { tr, type Tr, pick } from '../../i18n/lang'
 import { GRADE_WORD } from '../../core/tone'
 import TodayTimeline from './TodayTimeline'
 import { artDayLine, splitBest } from './plainToday'
 import { artName } from './dayParts'
+import { TODAY_PAGE_WORDS as W } from './words'
 
 /** One art through the day: its verdict, best time, hours and, opened, its reasons. */
 export default function TodayArt({ a, aim, waking, now, today }: { a: ArtDay; aim: Tr; waking: boolean; now?: number; today: boolean }) {
@@ -20,17 +21,17 @@ export default function TodayArt({ a, aim, waking, now, today }: { a: ArtDay; ai
       <div className="small">{tr(artDayLine(a.grade, aim, today))}</div>
       {best && (
         <div className="small">
-          {tr({ en: 'Best time:', th: 'เวลาดีที่สุด:' })} {best.times}
+          {pick(W).bestTime} {best.times}
           {best.detail && <span className="today-term">{best.detail}</span>}
         </div>
       )}
       {hasSlots ? (
         <TodayTimeline slots={a.slots} waking={waking} now={now} />
       ) : (
-        <p className="small muted gd-noslots">{tr({ en: 'This art reads the whole day, not single hours.', th: 'ศาสตร์นี้ดูทั้งวัน ไม่ได้แบ่งเป็นชั่วโมง' })}</p>
+        <p className="small muted gd-noslots">{pick(W).thisArtReadsThe}</p>
       )}
       <button className="link-btn small" onClick={() => setOpen(!open)}>
-        {open ? tr({ en: 'Hide the reasons', th: 'ซ่อนเหตุผล' }) : tr({ en: 'Why this rating?', th: 'ทำไมได้คะแนนนี้' })}
+        {open ? pick(W).hideTheReasons : pick(W).whyThisRating2}
       </button>
       {open && (
         <div className="today-term">

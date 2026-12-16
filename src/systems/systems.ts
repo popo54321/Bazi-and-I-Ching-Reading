@@ -1,19 +1,9 @@
 import { getLang, type Lang } from '../i18n/lang'
 import { SYSTEMS_TH } from './systems.th'
-import type { ArtId } from '../arts/types'
+import type { ArtId } from '../arts/ids'
+import type { SystemInfo } from './systems.types'
 
-export interface SystemInfo {
-  id: ArtId
-  name: string
-  native: string
-  /** Built and usable now. */
-  ready: boolean
-  origin: string
-  how: string
-  goodAt: string[]
-  limits: string[]
-  needs: string
-}
+export type { SystemInfo } from './systems.types'
 
 export const SYSTEMS: SystemInfo[] = [
   {
