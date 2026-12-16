@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useLang, pick } from '../i18n/lang.ts'
 import { promptInstall, useInstallState } from './install.ts'
 import { INSTALL_WORDS as W } from './words.ts'
+import AndroidDownload from './AndroidDownload.tsx'
 
 export default function InstallButton({ compact = false }: { compact?: boolean }) {
   const state = useInstallState()
@@ -82,6 +83,7 @@ export default function InstallButton({ compact = false }: { compact?: boolean }
           )}
         </ol>
       )}
+      {!compact && <AndroidDownload />}
     </div>
   )
 }

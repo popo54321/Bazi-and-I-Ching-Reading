@@ -5,4 +5,8 @@ export interface InstallWords {
   installedAsAnApp: string
   installTheApp: string
   itOpensFullScreen: string
+  downloadForAndroid: string
+  allowUnknownApps: string
+  updatesByItself: string
+  testVersionForNow: string
 }

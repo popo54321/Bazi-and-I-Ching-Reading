@@ -1,6 +1,6 @@
 # Roadmap: Destiny Atlas
 
-Updated 16 December 2026, 10:45 Bangkok time. This is the to-do list. Work from the top down: the first step that is not ticked is the next job. `HANDOVER.md` explains how the app is built; this file says what to do next.
+Updated 16 December 2026, 11:15 Bangkok time. This is the to-do list. Work from the top down: the first step that is not ticked is the next job. `HANDOVER.md` explains how the app is built; this file says what to do next.
 
 ## How to pick this up in a new chat
 
@@ -71,7 +71,8 @@ To do:
 Po decided on 15 December 2026: the APK waits until after step 12, together with step 11. Do the APK bullet below and step 11 as the very last work.
 
 - [x] Step 3's install button covers Android in Chrome (Chrome's own install prompt), with written steps for other Android browsers; Samsung Internet's steps added 15 December 2026.
-- [ ] (After step 12.) For a real APK: wrap the web app as a Trusted Web Activity (for example with Bubblewrap), build it in GitHub Actions and attach the APK to a GitHub release, with a "Download for Android" link in the app. This needs a signing key kept as a GitHub secret, which only Po can add, so ask Po before this part. Installing needs "install unknown apps" allowed on the phone; say so next to the link.
+- [x] (After step 12.) The web app wrapped as a Trusted Web Activity with Bubblewrap, built in GitHub Actions (`.github/workflows/android.yml`) and put on a GitHub release, with a "Download for Android" link in the app and the "install unknown apps" note next to it. Until Po adds the signing key, each build is a test build on the prerelease "Android test build". See HANDOVER "Android app".
+- [ ] Waiting on Po: add the two secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASSWORD` (HANDOVER "Android app" has the commands), then run the "Android app" workflow. Once the real release `android-v…` exists, set `REAL_APK_RELEASED` to `true` in `src/install/android.ts` so the button gives the real app.
 
 ### 8. Fortune telling tab: more Plum Blossom methods and other arts (Po asked)
 
@@ -132,9 +133,9 @@ Bazi 大運, Saju 대운, Zi Wei 大限, the Hindu dashas, numerology's pinnacle
 
 Po's words: it "just need to be able to auto update the way tally and money tracking is. But on install for the first time the button basically let you download the whole APK." Po also said it is not about getting around any Google check. Look at Po's Tally and money tracking apps for how they do it.
 
-- [ ] A "Download for Android" button that gives the full APK on first install (builds on step 7's APK and GitHub release).
-- [ ] After that, the app updates itself with no reinstall: the APK is a thin shell that loads the web app, keeps a small core on board so it opens fast, and fetches new pages and each new version as needed and caches them.
-- [ ] Ask Po before the signing-key part, as in step 7.
+- [x] A "Download for Android" button that gives the full APK on first install (builds on step 7's APK and GitHub release). For now it gives the test build; it switches to the real app with step 7's last item.
+- [x] After that, the app updates itself with no reinstall: the APK is a thin shell that opens the live site, and the service worker keeps the pages on the phone so it opens fast and works offline, fetching each new version when online.
+- [x] Ask Po before the signing-key part, as in step 7. Po decided on 16 December 2026: two secrets (a PKCS12 keystore and its password), no second repository, and a thin address bar accepted. Adding the secrets is step 7's last item.
 
 ### 12. Rebuild the inside of the app to a clean structure (Po asked, 15 December 2026; the very last step)
 

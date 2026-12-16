@@ -1,0 +1,37 @@
+import { renderToString } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+import AndroidDownload from './AndroidDownload.tsx'
+import { ANDROID_PACKAGE, androidApkUrl, showAndroidDownload } from './android.ts'
+import twaText from '../../android/twa-manifest.json?raw'
+
+const android = 'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36'
+const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Version/18.1 Mobile/15E148 Safari/604.1'
+const desktop = 'Mozilla/5.0 (X11; Linux x86_64) Chrome/131.0 Safari/537.36'
+
+describe('Download for Android', () => {
+  it('shows only in an Android browser, not in the installed app', () => {
+    expect(showAndroidDownload({ userAgent: android, standalone: false, referrer: '' })).toBe(true)
+    expect(showAndroidDownload({ userAgent: android, standalone: false, referrer: 'https://www.google.com/' })).toBe(true)
+    expect(showAndroidDownload({ userAgent: android, standalone: true, referrer: '' })).toBe(false)
+    expect(showAndroidDownload({ userAgent: android, standalone: false, referrer: `android-app://${ANDROID_PACKAGE}/` })).toBe(false)
+    expect(showAndroidDownload({ userAgent: iphone, standalone: false, referrer: '' })).toBe(false)
+    expect(showAndroidDownload({ userAgent: desktop, standalone: false, referrer: '' })).toBe(false)
+  })
+
+  it('links to the test build until the real one is released', () => {
+    expect(androidApkUrl(false)).toBe('https://github.com/popo54321/Destiny-Atlas/releases/download/android-test/destiny-atlas-test.apk')
+    expect(androidApkUrl(true)).toBe('https://github.com/popo54321/Destiny-Atlas/releases/latest/download/destiny-atlas.apk')
+  })
+
+  it('renders the link with the install note, or nothing', () => {
+    const html = renderToString(<AndroidDownload show />)
+    expect(html).toContain('Download for Android')
+    expect(html).toContain('install unknown apps')
+    expect(html).toContain(androidApkUrl())
+    expect(renderToString(<AndroidDownload show={false} />)).toBe('')
+  })
+
+  it('uses the same package id as the Android build', () => {
+    expect(JSON.parse(twaText).packageId).toBe(ANDROID_PACKAGE)
+  })
+})
