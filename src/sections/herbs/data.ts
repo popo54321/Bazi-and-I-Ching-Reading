@@ -45,7 +45,12 @@ export const HERBS: readonly Herb[] = [
         th: 'อาจทำให้ปวดท้องหรือท้องเสีย มีรายงานตับอักเสบจากผลิตภัณฑ์เคอร์คูมินแบบเข้มข้นบางชนิด ถ้าอ่อนเพลีย คลื่นไส้ ปัสสาวะสีเข้ม หรือตัวเหลือง ให้หยุดแล้วไปพบแพทย์',
       },
     },
-    sources: [nccih('Turmeric', 'turmeric'), NLEM],
+    lore: [
+      { en: 'At Hindu weddings across India, turmeric paste is rubbed on the bride and groom before the wedding day. This is the haldi ceremony, called gaye holud in Bengal.', th: 'งานแต่งงานฮินดูทั่วอินเดีย ก่อนวันแต่งจะมีพิธีทาขมิ้นบนตัวเจ้าบ่าวเจ้าสาว เรียกว่าพิธีหัลดี (haldi) ในเบงกอลเรียกว่าคาเย โฮลุด (gaye holud)' },
+      { en: 'In Tamil Nadu and Andhra Pradesh, a dried turmeric root on a string can be the thali, the necklace the groom ties on the bride.', th: 'ในรัฐทมิฬนาฑูและอานธรประเทศ ใช้เหง้าขมิ้นแห้งร้อยเชือกเป็นทาลี (thali) สร้อยที่เจ้าบ่าวผูกให้เจ้าสาวในพิธีแต่งงาน' },
+      { en: 'In India its yellow dye was used to colour the robes of Buddhist monks and Hindu priests.', th: 'ในอินเดีย สีเหลืองจากขมิ้นเคยใช้ย้อมจีวรพระสงฆ์และผ้าของนักบวชฮินดู' },
+    ],
+    sources: [nccih('Turmeric', 'turmeric'), NLEM, wiki('Turmeric', 'Turmeric')],
   },
   {
     id: 'ginger',
@@ -72,7 +77,11 @@ export const HERBS: readonly Herb[] = [
       medicines: ASK_IF_MEDICINE,
       other: { en: 'Can cause heartburn, stomach ache or diarrhoea.', th: 'อาจทำให้แสบร้อนกลางอก ปวดท้อง หรือท้องเสีย' },
     },
-    sources: [nccih('Ginger', 'ginger'), ema('Zingiberis rhizoma (ginger)', 'zingiberis-rhizoma'), NLEM],
+    lore: [
+      { en: 'The Austronesian peoples (the island peoples from Taiwan through the Philippines and Indonesia to the Pacific) used ginger in rites for healing, in asking spirits for protection, and in blessing ships.', th: 'ชาวออสโตรนีเซียน (ชาวเกาะตั้งแต่ไต้หวัน ฟิลิปปินส์ อินโดนีเซีย ไปจนถึงหมู่เกาะแปซิฟิก) ใช้ขิงในพิธีรักษาโรค พิธีขอให้ผีคุ้มครอง และพิธีเจิมเรือ' },
+      { en: 'In Gorgan, in Iran, a ginger biscuit is baked for Nowruz, the Persian New Year.', th: 'ที่เมืองกอร์กานในอิหร่าน คนอบขนมขิงกินในวันนอรูซ ปีใหม่เปอร์เซีย' },
+    ],
+    sources: [nccih('Ginger', 'ginger'), ema('Zingiberis rhizoma (ginger)', 'zingiberis-rhizoma'), NLEM, wiki('Ginger', 'Ginger')],
   },
   {
     id: 'andrographis',
@@ -115,7 +124,11 @@ export const HERBS: readonly Herb[] = [
       allergies: { en: 'On the skin it can sometimes burn, itch or cause a rash.', th: 'ทาแล้วบางคนแสบ คัน หรือเป็นผื่น' },
       other: { en: 'Some aloe leaf drinks and pills have been linked to liver inflammation. Large or deep burns need a doctor.', th: 'มีรายงานตับอักเสบจากเครื่องดื่มและยาเม็ดสารสกัดใบว่านหางจระเข้บางชนิด แผลไฟไหม้ที่กว้างหรือลึกต้องไปพบแพทย์' },
     },
-    sources: [nccih('Aloe vera', 'aloe-vera'), NLEM],
+    lore: [
+      { en: 'In many Latin American countries, Colombia among them, people hang an aloe leaf near the front door, believing it keeps out envy, the evil eye and bad energy.', th: 'ในหลายประเทศของละตินอเมริกา รวมทั้งโคลอมเบีย คนแขวนใบว่านหางจระเข้ไว้ใกล้ประตูหน้าบ้าน เชื่อว่ากันคนอิจฉา ตาร้าย และพลังไม่ดีไม่ให้เข้าบ้าน' },
+      { en: 'Some Mexican families tie a red ribbon round an aloe leaf to keep off evil spirits and bad luck.', th: 'บางครอบครัวในเม็กซิโกผูกริบบิ้นแดงไว้รอบใบว่านหางจระเข้ เพื่อกันผีร้ายและโชคร้าย' },
+    ],
+    sources: [nccih('Aloe vera', 'aloe-vera'), NLEM, { title: 'Colocar una hoja de aloe vera cerca de la entrada: para qué sirve y por qué muchos lo recomiendan', by: 'El Cronista (Colombia)', year: 2026, url: 'https://www.cronista.com/colombia/curiosidades/colocar-una-hoja-de-aloe-vera-cerca-de-la-entrada-para-que-sirve-y-por-que-muchos-lo-recomiendan/' }, { title: 'Tying Red Ribbon Around Aloe Vera (Mexican superstition, collected 2018)', by: 'Dartmouth Folklore Archive', url: 'https://journeys.dartmouth.edu/folklorearchive/author/f002r9j/' }],
   },
   {
     id: 'plai',
@@ -136,7 +149,10 @@ export const HERBS: readonly Herb[] = [
       allergies: { en: 'Try a little on the skin first: some people get a rash.', th: 'ลองทาน้อยๆ ก่อน บางคนเป็นผื่น' },
       other: { en: 'For the skin only. Not on broken skin or near the eyes.', th: 'ใช้ทาภายนอกเท่านั้น ห้ามทาบนแผลเปิดหรือใกล้ตา' },
     },
-    sources: [NLEM, wiki('Zingiber montanum', 'Zingiber_montanum')],
+    lore: [
+      { en: 'In old Thai belief, plai with white-striped leaves, called ว่านไพลปลุกเสก or ว่านฤาษีสร้าง (“the hermit’s plai”), is ordinary plai that a hermit blessed with magic. People planted it at home to keep away ghosts and black magic, and believed it kept them safe from harm.', th: 'ตามความเชื่อไทยโบราณ ไพลที่ใบมีลายขาว เรียกว่าว่านไพลปลุกเสกหรือว่านฤาษีสร้าง คือไพลธรรมดาที่ฤาษีปลุกเสกจนใบเกิดลายขาว คนโบราณนิยมปลูกไว้ในบ้าน เชื่อว่ากันภูตผีปีศาจและมนต์ดำ และทำให้แคล้วคลาดจากภัย' },
+    ],
+    sources: [NLEM, wiki('Zingiber montanum', 'Zingiber_montanum'), { title: 'ฮือฮา! พบไพลด่าง ‘ว่านฤาษีสร้าง’ หายากใกล้สูญพันธุ์', by: 'เดลินิวส์ (Daily News, Thailand)', year: 2021, url: 'https://www.dailynews.co.th/news/99491/' }],
   },
   {
     id: 'lemongrass',
@@ -154,7 +170,10 @@ export const HERBS: readonly Herb[] = [
       pregnancy: FOOD_AMOUNTS,
       other: { en: 'The essential oil can irritate the skin; do not swallow it.', th: 'น้ำมันหอมระเหยตะไคร้อาจระคายผิว ห้ามกิน' },
     },
-    sources: [wiki('Cymbopogon citratus', 'Cymbopogon_citratus')],
+    lore: [
+      { en: 'In Thai folk belief, to keep rain off a place, a virgin girl pushes stalks of lemongrass into the ground there. Even people who do it say it works some days and not others.', th: 'ความเชื่อพื้นบ้านไทย ถ้าไม่อยากให้ฝนตกที่ไหน ให้หญิงพรหมจารีปักตะไคร้ลงดินที่นั่น คนที่ทำเองก็บอกว่าได้ผลบ้างไม่ได้ผลบ้าง' },
+    ],
+    sources: [wiki('Cymbopogon citratus', 'Cymbopogon_citratus'), { title: 'อาชีพ “ห้ามฝน” ใกล้ศูนย์สูตร', by: 'วรากรณ์ สามโกเศศ, ไทยพับลิก้า (Thai Publica)', url: 'https://thaipublica.org/?p=190381' }],
   },
   {
     id: 'holy-basil',
@@ -210,7 +229,10 @@ export const HERBS: readonly Herb[] = [
     howUsed: [{ en: 'Fresh or dried flowers steeped in hot water.', th: 'แช่ดอกสดหรือดอกแห้งในน้ำร้อน' }],
     known: { en: 'No studies in people have tested it as a medicine.', th: 'ยังไม่มีการวิจัยในคนว่าใช้เป็นยาได้' },
     safety: { pregnancy: FOOD_AMOUNTS },
-    sources: [wiki('Clitoria ternatea', 'Clitoria_ternatea')],
+    lore: [
+      { en: 'At Durga Puja in Bengal, the goddess is called into the nabapatrika, a bundle of nine plants tied with yellow thread to twigs of white butterfly pea (aparajita).', th: 'ในพิธีทุรคาบูชาของเบงกอล คนอัญเชิญเจ้าแม่ทุรคาลงในนวปัตริกา (nabapatrika) กำพืชเก้าชนิดที่มัดด้วยด้ายเหลืองติดกับกิ่งอัญชันดอกขาว (อปราชิตา)' },
+    ],
+    sources: [wiki('Clitoria ternatea', 'Clitoria_ternatea'), { title: 'The Mysterious Nabapatrika & Kola Bou At The Heart Of Durga Puja', by: 'Umang Sharma, India Currents', year: 2024, url: 'https://indiacurrents.com/the-mysterious-nabapatrika-kola-bou-at-the-heart-of-durga-puja/' }],
   },
   {
     id: 'pandan',
@@ -225,7 +247,11 @@ export const HERBS: readonly Herb[] = [
     howUsed: [{ en: 'Leaves boiled in water, or wrapped round food.', th: 'ต้มใบเป็นน้ำใบเตย หรือใช้ห่ออาหาร' }],
     known: LITTLE_KNOWN,
     safety: { pregnancy: FOOD_AMOUNTS },
-    sources: [wiki('Pandanus amaryllifolius', 'Pandanus_amaryllifolius')],
+    lore: [
+      { en: 'At Malay weddings, guests are given bunga rampai: finely cut pandan leaves mixed with flowers scented with rosewater, wrapped in a cone of betel leaf or a handkerchief.', th: 'งานแต่งงานมลายู แขกจะได้บุหงารำไป (bunga rampai) คือใบเตยหั่นฝอยคลุกดอกไม้ที่พรมน้ำกุหลาบ ห่อเป็นกรวยใบพลูหรือห่อผ้าเช็ดหน้า' },
+      { en: 'In Indonesia, families visiting graves at Lebaran (the end of Ramadan) add pandan leaves to the flowers they scatter, so the grave stays fragrant.', th: 'ในอินโดนีเซีย ช่วงเลอบารัน (วันออกบวชหลังเดือนรอมฎอน) ครอบครัวที่ไปเยี่ยมหลุมศพใส่ใบเตยลงในดอกไม้ที่โปรยบนหลุม ให้หลุมศพยังหอมอยู่' },
+    ],
+    sources: [wiki('Pandanus amaryllifolius', 'Pandanus_amaryllifolius'), { title: 'Malay Weddings', by: 'Roots.sg, National Heritage Board, Singapore', url: 'https://www.roots.gov.sg/ich-landing/ich/malay-weddings' }, { title: 'Lebaran, bunga, dan semangat keluarga', by: 'ANTARA News', year: 2026, url: 'https://megapolitan.antaranews.com/berita/516718/lebaran-bunga-dan-semangat-keluarga' }],
   },
   {
     id: 'roselle',
@@ -247,7 +273,10 @@ export const HERBS: readonly Herb[] = [
       medicines: { en: 'Ask first if you take blood pressure or diabetes medicine. It can weaken the malaria drug chloroquine.', th: 'ถ้ากินยาลดความดันหรือยาเบาหวาน ถามก่อน และอาจทำให้ยามาลาเรียคลอโรควินได้ผลน้อยลง' },
       other: { en: 'Stop two weeks before surgery.', th: 'หยุดดื่มสองสัปดาห์ก่อนผ่าตัด' },
     },
-    sources: [medline('Hibiscus sabdariffa', 211)],
+    lore: [
+      { en: 'In the United States, red drinks are served at Juneteenth, the holiday marking the end of slavery. They go back to the hibiscus (roselle) drinks of West Africa, and the red is said to stand for the blood of enslaved ancestors, and for resilience and joy.', th: 'ในสหรัฐอเมริกา วันจูนทีนท์ (Juneteenth) ซึ่งรำลึกการเลิกทาส คนดื่มเครื่องดื่มสีแดงที่มาจากน้ำกระเจี๊ยบของแอฟริกาตะวันตก ว่ากันว่าสีแดงหมายถึงเลือดของบรรพบุรุษที่ตกเป็นทาส และความอดทนกับความยินดี' },
+    ],
+    sources: [medline('Hibiscus sabdariffa', 211), wiki('Red drink', 'Red_drink')],
   },
   {
     id: 'amla',
@@ -265,6 +294,11 @@ export const HERBS: readonly Herb[] = [
     ],
     known: LITTLE_KNOWN,
     safety: { pregnancy: FOOD_AMOUNTS, medicines: ASK_IF_MEDICINE },
+    lore: [
+      { en: 'Hindu legend says the first amla trees grew from the tears of the goddesses Lakshmi and Parvati, and the tree is held sacred to Brahma, Vishnu and Shiva.', th: 'ตำนานฮินดูเล่าว่า ต้นมะขามป้อมต้นแรกงอกจากน้ำตาของพระลักษมีกับพระแม่ปารวตี และถือว่าต้นนี้ศักดิ์สิทธิ์ต่อพระพรหม พระวิษณุ และพระศิวะ' },
+      { en: 'On Amalaka Ekadashi, a Hindu holy day for Vishnu, people worship the amla tree.', th: 'วันอามลกีเอกาทศี (Amalaka Ekadashi) วันบูชาพระวิษณุ คนฮินดูบูชาต้นมะขามป้อม' },
+      { en: 'In a Buddhist text, Emperor Ashoka’s last gift to the monks was half an amla fruit.', th: 'ในคัมภีร์พุทธ ของถวายชิ้นสุดท้ายที่พระเจ้าอโศกถวายแด่คณะสงฆ์คือมะขามป้อมครึ่งผล' },
+    ],
     sources: [wiki('Phyllanthus emblica', 'Phyllanthus_emblica'), AYURVEDIC_PHARMACOPOEIA],
   },
   {
@@ -284,7 +318,10 @@ export const HERBS: readonly Herb[] = [
       medicines: ASK_IF_MEDICINE,
       other: { en: 'Not for more than a week without a doctor: long use can make the bowel stop working on its own and harm the liver. It can cause cramps and diarrhoea.', th: 'ห้ามใช้เกินหนึ่งสัปดาห์โดยไม่ปรึกษาแพทย์ ใช้นานแล้วลำไส้อาจไม่ทำงานเอง และอาจทำร้ายตับ อาจทำให้ปวดบิดและท้องเสีย' },
     },
-    sources: [medline('Senna', 652), NLEM],
+    lore: [
+      { en: 'A saying of the Prophet Muhammad, recorded by al-Tirmidhi, runs: “If there was anything that would have a cure for death in it, then it would have been senna.” Hadith scholars class this report as weak.', th: 'หะดีษที่อัตติรมิซีบันทึกไว้ เล่าว่าท่านนบีมุฮัมมัดกล่าวว่า “ถ้ามีสิ่งใดรักษาความตายได้ สิ่งนั้นคือมะขามแขก” นักวิชาการหะดีษจัดว่ารายงานนี้อ่อน' },
+    ],
+    sources: [medline('Senna', 652), NLEM, { title: 'Jami` at-Tirmidhi 2081', by: 'Hadith Unlocked', url: 'https://hadithunlocked.com/tirmidhi:2081' }],
   },
   {
     id: 'neem',
@@ -305,7 +342,12 @@ export const HERBS: readonly Herb[] = [
       pregnancy: { en: 'Do not use it as a remedy while pregnant or trying to get pregnant.', th: 'ห้ามใช้เป็นยาตอนตั้งครรภ์หรือตอนอยากมีลูก' },
       other: { en: 'Neem oil is poisonous to small children and has killed some. Keep it away from them.', th: 'น้ำมันสะเดาเป็นพิษต่อเด็กเล็ก และมีเด็กเสียชีวิตแล้ว เก็บให้พ้นมือเด็ก' },
     },
-    sources: [wiki('Azadirachta indica', 'Azadirachta_indica'), AYURVEDIC_PHARMACOPOEIA],
+    lore: [
+      { en: 'Hindus see the neem tree as a form of Shakti, the goddess, and as the home of the deities of disease. In Tamil Nadu villages, women dress a neem tree in a sari and call it “mother”.', th: 'ชาวฮินดูถือว่าต้นสะเดาเป็นร่างหนึ่งของศักติ (เทวี) และเป็นที่สถิตของเทพที่ดูแลโรคภัย ในหมู่บ้านของรัฐทมิฬนาฑู ผู้หญิงนุ่งส่าหรีให้ต้นสะเดาและเรียกว่า “แม่”' },
+      { en: 'At some temples a neem and a peepal tree are planted together and married to each other, as goddess and god.', th: 'บางวัดปลูกต้นสะเดาคู่กับต้นโพธิ์ แล้วจัดพิธีแต่งงานให้สองต้น โดยถือว่าเป็นเทวีกับเทพ' },
+      { en: 'At Ugadi, the New Year in South India, people eat pachadi made with neem flowers. The bitter neem stands for the sad times in the year ahead, eaten together with sweet jaggery for the happy ones.', th: 'วันอูกาดี ปีใหม่ของอินเดียใต้ คนกินปัจฉฑี (pachadi) ที่ใส่ดอกสะเดา รสขมของสะเดาแทนเรื่องทุกข์ในปีที่จะมา กินรวมกับน้ำตาลโตนดที่แทนเรื่องสุข' },
+    ],
+    sources: [wiki('Azadirachta indica', 'Azadirachta_indica'), AYURVEDIC_PHARMACOPOEIA, wiki('Ugadi', 'Ugadi')],
   },
   // ---------- China, Japan and Korea ----------
   {
@@ -331,7 +373,11 @@ export const HERBS: readonly Herb[] = [
       medicines: { en: 'May lower blood sugar and affect blood clotting. Ask first if you take diabetes medicine or blood thinners.', th: 'อาจลดน้ำตาลในเลือดและมีผลต่อการแข็งตัวของเลือด ถ้ากินยาเบาหวานหรือยาละลายลิ่มเลือด ถามก่อน' },
       other: { en: 'Can cause trouble sleeping. Not for people with autoimmune illnesses. Up to six months is thought safe.', th: 'อาจทำให้นอนไม่หลับ ไม่ควรใช้ถ้าเป็นโรคภูมิต้านตนเอง เชื่อว่าใช้ได้ไม่เกินหกเดือน' },
     },
-    sources: [nccih('Asian ginseng', 'asian-ginseng'), medline('Panax ginseng', 1000)],
+    lore: [
+      { en: 'The name is said to mean “form of a man”, after the forked root’s shape.', th: 'ชื่อโสมว่ากันว่าหมายถึง “รูปคน” เพราะรากที่แตกง่ามดูคล้ายคน' },
+      { en: 'In Korea, wild-ginseng hunters (simmani) hold a rite for the mountain god before they climb. They keep strict taboos and pay close attention to their dreams.', th: 'ในเกาหลี คนหาโสมป่า (ซิมมานี) ทำพิธีไหว้เจ้าภูเขาก่อนขึ้นเขา ถือข้อห้ามอย่างเคร่งครัด และให้ความสำคัญกับความฝันมาก' },
+    ],
+    sources: [nccih('Asian ginseng', 'asian-ginseng'), medline('Panax ginseng', 1000), wiki('Panax ginseng', 'Panax_ginseng'), { title: 'Wild ginseng hunters in a modern world', by: 'Korea.net (Korean Culture and Information Service)', year: 2017, url: 'https://www.korea.net/NewsFocus/Culture/view?articleId=144082' }],
   },
   {
     id: 'goji',
@@ -400,7 +446,10 @@ export const HERBS: readonly Herb[] = [
       medicines: { en: 'Do not take it with warfarin or other blood thinners: it may slow clotting.', th: 'ห้ามกินคู่กับวาร์ฟารินหรือยาละลายลิ่มเลือดอื่น เพราะอาจทำให้เลือดแข็งตัวช้า' },
       other: { en: 'May act like oestrogen, so not for breast, womb or ovarian cancer, endometriosis or fibroids. Can make the skin burn more easily in the sun. Stop two weeks before surgery.', th: 'อาจออกฤทธิ์คล้ายเอสโตรเจน จึงไม่ควรใช้ถ้าเป็นมะเร็งเต้านม มดลูก รังไข่ เยื่อบุโพรงมดลูกเจริญผิดที่ หรือเนื้องอกมดลูก ผิวอาจไหม้แดดง่ายขึ้น หยุดสองสัปดาห์ก่อนผ่าตัด' },
     },
-    sources: [medline('Dong quai', 936), CHINESE_PHARMACOPOEIA],
+    lore: [
+      { en: 'The Chinese name 当归 (dang gui) means “ought to return”, which is said to mean that a husband shall come home to his wife.', th: 'ชื่อจีน 当归 (ตังกุย) แปลว่า “ควรกลับมา” ว่ากันว่าหมายถึงสามีจะกลับบ้านมาหาภรรยา' },
+    ],
+    sources: [medline('Dong quai', 936), CHINESE_PHARMACOPOEIA, wiki('Angelica sinensis', 'Angelica_sinensis')],
   },
   {
     id: 'licorice',
@@ -419,7 +468,10 @@ export const HERBS: readonly Herb[] = [
       medicines: { en: 'Can interact with steroid medicines. Ask first if you take any medicine.', th: 'อาจตีกับยาสเตียรอยด์ ถ้ากินยาอยู่ ถามก่อน' },
       other: { en: 'Large amounts or long use can raise blood pressure and cause a dangerous heartbeat. Not for people with high blood pressure, heart or kidney disease, or who eat a lot of salt.', th: 'กินมากหรือนานอาจทำให้ความดันขึ้นและหัวใจเต้นผิดจังหวะอย่างอันตราย ไม่ควรใช้ถ้าความดันสูง เป็นโรคหัวใจ โรคไต หรือกินเค็มมาก' },
     },
-    sources: [nccih('Licorice root', 'licorice-root'), CHINESE_PHARMACOPOEIA],
+    lore: [
+      { en: 'In Yorkshire, Lancashire, Cumbria and County Durham, liquorice is called “Spanish”. The story goes that Spanish monks grew the root at Rievaulx Abbey.', th: 'ในยอร์กเชียร์ แลงคาเชียร์ คัมเบรีย และเคาน์ตีเดอรัมในอังกฤษ คนเรียกชะเอมเทศว่า “สแปนิช” เล่ากันว่าพระชาวสเปนเคยปลูกรากชะเอมไว้ที่วัดรีโวลซ์' },
+    ],
+    sources: [nccih('Licorice root', 'licorice-root'), CHINESE_PHARMACOPOEIA, wiki('Glycyrrhiza glabra', 'Glycyrrhiza_glabra')],
   },
   {
     id: 'jujube',
@@ -434,7 +486,11 @@ export const HERBS: readonly Herb[] = [
     howUsed: [{ en: 'Dried fruit boiled in soups and teas, or eaten as a snack.', th: 'ต้มผลแห้งในซุปหรือชา หรือกินเล่น' }],
     known: LITTLE_KNOWN,
     safety: { pregnancy: FOOD_AMOUNTS },
-    sources: [CHINESE_PHARMACOPOEIA, wiki('Jujube', 'Jujube')],
+    lore: [
+      { en: 'At Chinese weddings, red dates go on the bridal bed with dried longans and lotus seeds, and dates and peanuts are among the betrothal gifts. 枣 (zǎo, date) sounds like 早 (zǎo, early), so the dates wish the couple a child soon.', th: 'งานแต่งงานจีน คนวางพุทราจีนแดงบนเตียงเจ้าบ่าวเจ้าสาว คู่กับลำไยแห้งและเม็ดบัว และใส่พุทราจีนกับถั่วลิสงในของหมั้น คำว่า 枣 (จ่าว พุทราจีน) ออกเสียงคล้าย 早 (จ่าว เร็ว) จึงเป็นคำอวยพรให้มีลูกเร็วๆ' },
+      { en: 'At the Korean pyebaek, after the wedding, the groom’s parents toss jujubes and chestnuts and the bride tries to catch them in her skirt. They stand for the children the couple may have.', th: 'ในพิธีเพแบก (pyebaek) ของเกาหลีหลังงานแต่ง พ่อแม่เจ้าบ่าวโยนพุทราจีนและเกาลัดให้เจ้าสาวเอากระโปรงรับ ผลไม้ที่รับได้หมายถึงลูกที่คู่บ่าวสาวจะมี' },
+    ],
+    sources: [CHINESE_PHARMACOPOEIA, wiki('Jujube', 'Jujube'), wiki('Chinese pre-wedding customs', 'Chinese_pre-wedding_customs'), wiki('Pyebaek', 'Pyebaek')],
   },
   {
     id: 'green-tea',
@@ -456,7 +512,10 @@ export const HERBS: readonly Herb[] = [
       medicines: { en: 'Large amounts can weaken some heart and cholesterol medicines (nadolol, atorvastatin).', th: 'ดื่มมากอาจทำให้ยาหัวใจและยาลดไขมันบางตัว (นาโดลอล อะทอร์วาสแตติน) ได้ผลน้อยลง' },
       other: { en: 'As a drink it is safe. Green tea extract pills have been linked to liver damage in a few people.', th: 'ดื่มเป็นชาปลอดภัย แต่สารสกัดชาเขียวแบบเม็ดมีรายงานทำร้ายตับในบางคน' },
     },
-    sources: [nccih('Green tea', 'green-tea')],
+    lore: [
+      { en: 'In Japan, a tea stalk floating upright in your cup (茶柱が立つ, chabashira ga tatsu) is a sign of good luck. One idea links it to the strong pillars of the palace in the Kojiki; another says Edo-period tea sellers started the saying to sell cheaper tea that had stalks in it.', th: 'ในญี่ปุ่น ถ้าก้านชาลอยตั้งตรงในถ้วย (茶柱が立つ) ถือว่าเป็นลางดี บางคนว่ามาจากเสาวังที่แข็งแรงในโคจิกิ บางคนว่าพ่อค้าชาสมัยเอโดะคิดคำนี้ขึ้นมาเพื่อขายชาเกรดรองที่มีก้านปน' },
+    ],
+    sources: [nccih('Green tea', 'green-tea'), { title: '身近な飲み物で運勢占い！茶柱が立つとなんで縁起がいいの？その理由も解説！', by: '和樂web (Waraku, Shogakukan)', url: 'https://intojapanwaraku.com/culture/100508/' }],
   },
   {
     id: 'ginkgo',
@@ -472,7 +531,10 @@ export const HERBS: readonly Herb[] = [
       medicines: { en: 'May raise the risk of bleeding with blood thinners such as warfarin.', th: 'อาจเพิ่มความเสี่ยงเลือดออกเมื่อกินคู่กับยาละลายลิ่มเลือด เช่น วาร์ฟาริน' },
       other: { en: 'Raw seeds are poisonous. Eat seeds only cooked, and only a few.', th: 'เมล็ดดิบเป็นพิษ กินได้เฉพาะเมล็ดที่ปรุงสุกแล้ว และกินน้อยๆ' },
     },
-    sources: [nccih('Ginkgo', 'ginkgo')],
+    lore: [
+      { en: 'At Ichōzan Shrine in Akita, Japan, local folklore says that praying before the shrine’s “breast-pillar ginkgo” helps women who struggle to make breast milk. The story goes back to a lord’s wife in the Edo period who tied a written prayer to one of its branches.', th: 'ที่ศาลเจ้าอิโจซันในจังหวัดอากิตะ ญี่ปุ่น ความเชื่อท้องถิ่นว่าผู้หญิงที่น้ำนมไม่ค่อยมี ถ้ามาไหว้ “แปะก๊วยเสาเต้านม” ของศาลเจ้าจะมีน้ำนม เรื่องนี้เริ่มจากภรรยาของเจ้าเมืองสมัยเอโดะที่เขียนคำขอผูกไว้กับกิ่งต้นนี้' },
+    ],
+    sources: [nccih('Ginkgo', 'ginkgo'), { title: 'Ichōzan Shrine', by: 'Japan Tourism Agency (multilingual explanation database)', url: 'https://www.mlit.go.jp/tagengo-db/en/R2-01055.html' }],
   },
   {
     id: 'shiso',
@@ -487,7 +549,10 @@ export const HERBS: readonly Herb[] = [
     howUsed: [{ en: 'Fresh leaves in food; dried leaves in tea.', th: 'ใบสดใส่อาหาร ใบแห้งชงเป็นชา' }],
     known: LITTLE_KNOWN,
     safety: { pregnancy: FOOD_AMOUNTS, allergies: MINT_FAMILY },
-    sources: [CHINESE_PHARMACOPOEIA, wiki('Shiso', 'Perilla_frutescens_var._crispa')],
+    lore: [
+      { en: 'An old story explains the name 紫蘇: at the end of the Han dynasty a young man in Luoyang fell ill from eating too many crabs, and the doctor Hua Tuo cured him with a purple brew. So the herb was named “purple” (紫) and “revive” (蘇).', th: 'มีเรื่องเล่าที่มาของชื่อ 紫蘇 ว่าปลายราชวงศ์ฮั่น ชายหนุ่มในเมืองลั่วหยางกินปูมากจนป่วย หมอฮัวโต๋ต้มยาสีม่วงให้กินแล้วหาย สมุนไพรนี้จึงได้ชื่อว่า “ม่วง” (紫) กับ “ฟื้น” (蘇)' },
+    ],
+    sources: [CHINESE_PHARMACOPOEIA, wiki('Shiso', 'Perilla_frutescens_var._crispa'), { title: 'Shiso (Perilla)', by: 'Japanese Wiki Corpus (NICT translation of Japanese Wikipedia)', url: 'https://www.japanesewiki.com/culture/Shiso%20(Perilla).html' }],
   },
   {
     id: 'yuzu',
@@ -502,6 +567,9 @@ export const HERBS: readonly Herb[] = [
     howUsed: [{ en: 'As yuzu marmalade stirred into hot water (yuja-cha), or whole fruit in a bath.', th: 'ใช้แยมยูซุผสมน้ำร้อน (ชายูจา) หรือลอยผลในอ่างอาบน้ำ' }],
     known: LITTLE_KNOWN,
     safety: { pregnancy: FOOD_AMOUNTS, allergies: { en: 'The peel oil can irritate sensitive skin in the bath.', th: 'น้ำมันจากเปลือกอาจระคายผิวที่แพ้ง่ายตอนอาบน้ำ' } },
+    lore: [
+      { en: 'In Japan, people float whole yuzu in the bath on Tōji, the winter solstice, a custom at least as old as the early 1700s. The yuzu bath is said to keep colds away. 冬至 (winter solstice) and 湯治 (a hot-spring cure) are both read tōji.', th: 'ในญี่ปุ่น วันโทจิ (冬至 วันเหมายัน) คนลอยส้มยูซุทั้งลูกในอ่างน้ำร้อน ทำกันมาอย่างน้อยตั้งแต่ต้นศตวรรษที่ 18 ว่ากันว่าอาบแล้วไม่เป็นหวัด คำว่า 冬至 (เหมายัน) กับ 湯治 (แช่น้ำร้อนรักษาตัว) อ่านว่าโทจิเหมือนกัน' },
+    ],
     sources: [wiki('Yuzu', 'Yuzu')],
   },
   // ---------- India ----------
@@ -541,7 +609,10 @@ export const HERBS: readonly Herb[] = [
       medicines: { en: 'Large amounts can drop blood sugar too low. Ask first if you take diabetes medicine.', th: 'กินมากอาจทำให้น้ำตาลในเลือดต่ำเกินไป ถ้ากินยาเบาหวาน ถามก่อน' },
       allergies: { en: 'Can cause allergies, some serious.', th: 'แพ้ได้ และบางรายแพ้รุนแรง' },
     },
-    sources: [nccih('Fenugreek', 'fenugreek')],
+    lore: [
+      { en: 'Yemenite Jews take fenugreek to be the rubia named in the Talmud, and eat it at the Rosh Hashanah (Jewish New Year) meal. Rubia sounds like yirbu, “may they increase”: a wish that good deeds multiply in the new year.', th: 'ชาวยิวเยเมนถือว่าลูกซัดคือรูเบีย (rubia) ที่ทัลมุดพูดถึง และกินในมื้อวันโรช ฮาชานาห์ (ปีใหม่ยิว) คำว่ารูเบียออกเสียงคล้ายยิรบู (yirbu) ที่แปลว่า “ขอให้เพิ่มพูน” เป็นคำอวยพรให้ความดีงอกงามในปีใหม่' },
+    ],
+    sources: [nccih('Fenugreek', 'fenugreek'), wiki('Fenugreek', 'Fenugreek'), wiki('Rosh Hashanah seder', 'Rosh_Hashanah_seder')],
   },
   {
     id: 'cinnamon',
@@ -559,7 +630,10 @@ export const HERBS: readonly Herb[] = [
       pregnancy: { en: 'Fine in food. Larger amounts of Ceylon cinnamon are unsafe in pregnancy.', th: 'กินในอาหารได้ แต่อบเชยซีลอนปริมาณมากไม่ปลอดภัยตอนตั้งครรภ์' },
       other: { en: 'Cassia cinnamon can hold a lot of coumarin, which can harm the liver if eaten in large amounts for a long time.', th: 'อบเชยจีนอาจมีสารคูมารินสูง กินมากเป็นเวลานานอาจทำร้ายตับ' },
     },
-    sources: [nccih('Cinnamon', 'cinnamon')],
+    lore: [
+      { en: 'Ancient Greek writers, Herodotus among them, said cinnamon came from the nests of giant “cinnamon birds” in an unknown land. Pliny the Elder thought traders made the story up to charge more, yet it was still told in Byzantium in 1310.', th: 'นักเขียนกรีกโบราณ เช่น เฮโรโดตัส เล่าว่าอบเชยมาจากรังของ “นกอบเชย” ตัวยักษ์ในดินแดนที่ไม่มีใครรู้จัก พลินีผู้อาวุโสคิดว่าพ่อค้าแต่งเรื่องขึ้นเพื่อขายแพง แต่ในไบแซนไทน์ยังเล่าเรื่องนี้กันอยู่จนถึงปี ค.ศ. 1310' },
+    ],
+    sources: [nccih('Cinnamon', 'cinnamon'), wiki('Cinnamon', 'Cinnamon')],
   },
   // ---------- Middle East and the Mediterranean ----------
   {
@@ -579,7 +653,10 @@ export const HERBS: readonly Herb[] = [
       medicines: { en: 'May lower blood pressure and blood sugar and slow clotting. Ask first if you take medicine for these. Stop two weeks before surgery.', th: 'อาจลดความดัน ลดน้ำตาล และทำให้เลือดแข็งตัวช้า ถ้ากินยาเรื่องเหล่านี้ ถามก่อน หยุดสองสัปดาห์ก่อนผ่าตัด' },
       allergies: { en: 'Can cause allergic rashes.', th: 'อาจเป็นผื่นแพ้' },
     },
-    sources: [medline('Black seed', 901)],
+    lore: [
+      { en: 'A saying of the Prophet Muhammad in Sahih al-Bukhari runs: “In the black seed there is healing from every disease except al-sam” (death).', th: 'หะดีษในเศาะฮีหฺอัลบุคอรีเล่าว่า ท่านนบีมุฮัมมัดกล่าวว่า “ในเทียนดำมีการรักษาทุกโรค ยกเว้นอัสสาม” (ความตาย)' },
+    ],
+    sources: [medline('Black seed', 901), { title: 'Sahih al-Bukhari 5688', by: 'Hadith Unlocked', url: 'https://hadithunlocked.com/bukhari:5688' }],
   },
   {
     id: 'sage',
@@ -598,7 +675,12 @@ export const HERBS: readonly Herb[] = [
       allergies: MINT_FAMILY,
       other: { en: 'Fine in food; large amounts or long use can be toxic.', th: 'กินในอาหารได้ แต่กินมากหรือนานอาจเป็นพิษ' },
     },
-    sources: [nccih('Sage', 'sage')],
+    lore: [
+      { en: 'An Anglo-Saxon manuscript asks: “Why should man die when he has sage?”', th: 'ต้นฉบับแองโกล-แซกซันเล่มหนึ่งถามว่า “คนจะตายได้อย่างไร ในเมื่อมีเสจ”' },
+      { en: 'The Romans called sage a holy herb and used it in religious rites.', th: 'ชาวโรมันเรียกเสจว่าสมุนไพรศักดิ์สิทธิ์ และใช้ในพิธีทางศาสนา' },
+      { en: 'Sage went into Four Thieves Vinegar, which people believed kept off the plague during the Black Death.', th: 'เสจเป็นส่วนผสมของ “น้ำส้มสายชูสี่โจร” ที่คนเชื่อว่ากันกาฬโรคได้ในยุคกาฬมรณะ' },
+    ],
+    sources: [nccih('Sage', 'sage'), wiki('Salvia officinalis', 'Salvia_officinalis')],
   },
   {
     id: 'rosemary',
@@ -636,7 +718,11 @@ export const HERBS: readonly Herb[] = [
       allergies: MINT_FAMILY,
       other: { en: 'Most thyme medicines are for adults and children over 12. See a doctor if you have a fever, are short of breath, or the cough lasts over a week.', th: 'ยาไทม์ส่วนใหญ่ใช้ได้กับผู้ใหญ่และเด็กอายุเกิน 12 ปี ถ้ามีไข้ หายใจไม่อิ่ม หรือไอเกินหนึ่งสัปดาห์ ให้ไปพบแพทย์' },
     },
-    sources: [ema('Thymi herba (thyme)', 'thymi-herba')],
+    lore: [
+      { en: 'In the Middle Ages, women gave knights and warriors gifts with thyme leaves, believing thyme brought courage.', th: 'ยุคกลาง ผู้หญิงให้ของขวัญที่มีใบไทม์แก่อัศวินและนักรบ เชื่อว่าไทม์ทำให้กล้าหาญ' },
+      { en: 'Thyme was put under pillows to keep off nightmares, and laid on coffins at funerals, as it was thought to ease the passage into the next life.', th: 'คนเอาไทม์ไว้ใต้หมอนกันฝันร้าย และวางบนโลงศพในงานศพ เชื่อว่าช่วยให้ผู้ตายไปสู่ภพหน้าได้' },
+    ],
+    sources: [ema('Thymi herba (thyme)', 'thymi-herba'), wiki('Thyme', 'Thyme')],
   },
   {
     id: 'olive-leaf',
@@ -651,7 +737,12 @@ export const HERBS: readonly Herb[] = [
       pregnancy: FOOD_AMOUNTS,
       medicines: { en: 'It might lower blood pressure, so ask first if you take blood pressure medicine.', th: 'อาจลดความดัน ถ้ากินยาลดความดันอยู่ ถามก่อน' },
     },
-    sources: [medline('Olive', 233)],
+    lore: [
+      { en: 'The olive branch has meant peace since ancient times. Greeks carried one when they came to beg a favour of the powerful or of the gods, and Roman envoys carried them as a token of peace.', th: 'กิ่งมะกอกเป็นเครื่องหมายของสันติภาพมาตั้งแต่สมัยโบราณ ชาวกรีกที่มาขอความเมตตาจากผู้มีอำนาจหรือเทพเจ้าจะถือกิ่งมะกอกมาด้วย และทูตโรมันถือกิ่งมะกอกเป็นสัญลักษณ์ของสันติ' },
+      { en: 'In the Bible, Noah’s dove came back with an olive branch, which early Christian writers read as a sign that God’s anger had passed.', th: 'ในพระคัมภีร์ นกพิราบของโนอาห์คาบกิ่งมะกอกกลับมา นักเขียนคริสเตียนยุคแรกตีความว่าพระเจ้าหายพิโรธแล้ว' },
+      { en: 'Winners at the ancient Olympic Games were crowned with olive wreaths, and brides wore them too.', th: 'ผู้ชนะกีฬาโอลิมปิกโบราณได้สวมมงกุฎใบมะกอก และเจ้าสาวก็สวมด้วย' },
+    ],
+    sources: [medline('Olive', 233), wiki('Olive branch', 'Olive_branch')],
   },
   // ---------- Europe ----------
   {
@@ -672,7 +763,12 @@ export const HERBS: readonly Herb[] = [
       medicines: { en: 'May interact with warfarin and sedatives, and may weaken birth control pills.', th: 'อาจตีกับยาวาร์ฟารินและยานอนหลับ และอาจทำให้ยาคุมกำเนิดได้ผลน้อยลง' },
       allergies: DAISY_FAMILY,
     },
-    sources: [nccih('Chamomile', 'chamomile')],
+    lore: [
+      { en: 'In old England, chamomile was called the “plant’s physician”: set one next to a drooping, sickly plant, people said, and the plant would recover.', th: 'อังกฤษสมัยก่อนเรียกคาโมมายล์ว่า “หมอของต้นไม้” เชื่อว่าถ้าปลูกไว้ข้างต้นที่เหี่ยวป่วย ต้นนั้นจะฟื้น' },
+      { en: 'It was planted on garden walks, because treading on it seemed to do it good. An old rhyme says: “The more it is trodden, the more it will spread.”', th: 'คนปลูกคาโมมายล์บนทางเดินในสวน เพราะยิ่งโดนเหยียบยิ่งงาม กลอนเก่าว่าไว้ว่า “ยิ่งเหยียบ ยิ่งแผ่”' },
+      { en: 'The Egyptians dedicated it to their gods. The English herbalist William Turner wrote that the wise men of Egypt consecrated it to the sun.', th: 'ชาวอียิปต์ถวายคาโมมายล์แด่เทพเจ้า วิลเลียม เทอร์เนอร์ หมอสมุนไพรชาวอังกฤษ เขียนว่านักปราชญ์อียิปต์อุทิศต้นนี้แด่ดวงอาทิตย์' },
+    ],
+    sources: [nccih('Chamomile', 'chamomile'), grieve('Chamomiles', 'c/chammo49')],
   },
   {
     id: 'peppermint',
@@ -693,7 +789,11 @@ export const HERBS: readonly Herb[] = [
       pregnancy: { en: 'Fine in food amounts; little is known about medicine amounts.', th: 'กินในปริมาณอาหารได้ แต่ยังไม่รู้เรื่องปริมาณแบบยา' },
       other: { en: 'Can bring on heartburn. Never put the oil on a baby’s or young child’s face.', th: 'อาจทำให้แสบร้อนกลางอก ห้ามทาน้ำมันบนหน้าทารกหรือเด็กเล็ก' },
     },
-    sources: [nccih('Peppermint oil', 'peppermint-oil')],
+    lore: [
+      { en: 'In Greek myth, Minthe was a nymph loved by Hades, god of the underworld. Persephone (or, in another telling, Demeter) trampled her, and she became the mint plant.', th: 'ในตำนานกรีก มินธีเป็นนางไม้ที่ฮาเดส เทพแห่งยมโลก หลงรัก เพอร์เซโฟนีเหยียบนางจนกลายเป็นต้นมินต์ (บางตำนานว่าเป็นดีมิเทอร์)' },
+      { en: 'Greek myth calls mint the herb of hospitality, and the ancient Greeks rubbed it on their arms, believing it made them stronger.', th: 'ตำนานกรีกเรียกมินต์ว่าสมุนไพรแห่งการต้อนรับแขก และชาวกรีกโบราณเอามินต์ถูแขน เชื่อว่าจะแข็งแรงขึ้น' },
+    ],
+    sources: [nccih('Peppermint oil', 'peppermint-oil'), wiki('Minthe', 'Minthe'), wiki('Mentha', 'Mentha')],
   },
   {
     id: 'lavender',
@@ -712,7 +812,11 @@ export const HERBS: readonly Herb[] = [
       medicines: { en: 'May add to the effect of sleeping pills and sedatives.', th: 'อาจเสริมฤทธิ์ยานอนหลับและยากล่อมประสาท' },
       allergies: { en: 'Can cause skin allergy.', th: 'อาจแพ้ทางผิวหนัง' },
     },
-    sources: [nccih('Lavender', 'lavender')],
+    lore: [
+      { en: 'In Spain and Portugal, French lavender was burned in bonfires on St John’s Day, when evil spirits were thought to be about, and strewn on church and house floors on feast days.', th: 'ในสเปนและโปรตุเกส คนเอาลาเวนเดอร์ฝรั่งเศสไปเผาในกองไฟวันนักบุญยอห์น ซึ่งเชื่อกันว่าวิญญาณร้ายออกมาเพ่นพ่าน และโรยบนพื้นโบสถ์และบ้านในวันงานฉลอง' },
+      { en: 'People once believed that the asp, a deadly viper, made its home in lavender bushes, so they went near them with care.', th: 'สมัยก่อนคนเชื่อว่างูพิษแอสป์ชอบอาศัยอยู่ในพุ่มลาเวนเดอร์ จึงเข้าใกล้อย่างระวัง' },
+    ],
+    sources: [nccih('Lavender', 'lavender'), grieve('Lavenders', 'l/lavend13')],
   },
   {
     id: 'lemon-balm',
@@ -798,7 +902,11 @@ export const HERBS: readonly Herb[] = [
       medicines: { en: 'Do not take it with alcohol or sleeping pills.', th: 'ห้ามใช้คู่กับแอลกอฮอล์หรือยานอนหลับ' },
       other: { en: 'Can cause headache, an upset stomach and vivid dreams. Stopping suddenly after long use can cause withdrawal.', th: 'อาจปวดหัว ปวดท้อง ฝันชัด และถ้าใช้นานแล้วหยุดทันทีอาจมีอาการถอนยา' },
     },
-    sources: [nccih('Valerian', 'valerian')],
+    lore: [
+      { en: 'In medieval Sweden, valerian was put in the bridegroom’s wedding clothes to keep off the envy of elves.', th: 'ในสวีเดนยุคกลาง คนใส่วาเลอเรียนไว้ในชุดแต่งงานของเจ้าบ่าว เพื่อกันเอลฟ์อิจฉา' },
+      { en: 'Cats and rats love its smell, and rat-catchers baited their traps with it. It has been said that the Pied Piper of Hamelin owed his power over rats to valerian roots hidden in his clothes.', th: 'แมวกับหนูชอบกลิ่นวาเลอเรียนมาก คนจับหนูใช้เป็นเหยื่อล่อ มีคนว่าคนเป่าปี่แห่งฮาเมลินเรียกหนูได้เพราะซ่อนรากวาเลอเรียนไว้ในเสื้อผ้า' },
+    ],
+    sources: [nccih('Valerian', 'valerian'), wiki('Valerian', 'Valerian_(herb)'), grieve('Valerian', 'v/valeri01')],
   },
   {
     id: 'garlic',
@@ -859,7 +967,10 @@ export const HERBS: readonly Herb[] = [
       pregnancy: FOOD_AMOUNTS,
       other: { en: 'Extracts might act like oestrogen: not for breast, womb or ovarian cancer, endometriosis or fibroids.', th: 'สารสกัดอาจออกฤทธิ์คล้ายเอสโตรเจน ไม่ควรใช้ถ้าเป็นมะเร็งเต้านม มดลูก รังไข่ เยื่อบุโพรงมดลูกเจริญผิดที่ หรือเนื้องอกมดลูก' },
     },
-    sources: [medline('Maca', 555)],
+    lore: [
+      { en: 'A Peruvian legend says Inca warriors ate maca before battle to make themselves strong.', th: 'ตำนานเปรูเล่าว่า นักรบอินคากินมาคาก่อนออกรบ เพื่อให้แข็งแรง' },
+    ],
+    sources: [medline('Maca', 555), { title: 'Ayak Chichira, Lepidium meyenni, Ginseng Andin: The Many Ways to Say Maca', by: 'Michelle Santos, The Yale Globalist', year: 2016, url: 'https://globalist.yale.edu/onlinecontent/reporting-trips/peru-2016/ayak-chichira-lepidium-meyenni-ginseng-andin-the-many-ways-to-say-maca' }],
   },
   {
     id: 'yerba-mate',
@@ -874,6 +985,10 @@ export const HERBS: readonly Herb[] = [
       pregnancy: { en: 'Possibly unsafe while pregnant or breastfeeding: it has caffeine and is linked to cancer.', th: 'อาจไม่ปลอดภัยตอนตั้งครรภ์หรือให้นมลูก เพราะมีคาเฟอีนและสัมพันธ์กับมะเร็ง' },
       other: { en: 'Has caffeine: trouble sleeping and a fast heartbeat are possible. Not for children.', th: 'มีคาเฟอีน อาจทำให้นอนไม่หลับและใจสั่น ไม่ควรให้เด็กดื่ม' },
     },
-    sources: [medline('Yerba mate', 828)],
+    lore: [
+      { en: 'A Guaraní legend tells how the goddesses of the Moon and the Cloud came down to Earth and rewarded an old man with a plant for making a “drink of friendship”: yerba mate.', th: 'ตำนานชาวกวารานีเล่าว่า เทพีแห่งดวงจันทร์และเทพีแห่งเมฆลงมาเยือนโลก แล้วให้รางวัลชายชราคนหนึ่งเป็นต้นไม้ไว้ชง “เครื่องดื่มแห่งมิตรภาพ” คือเยอร์บามาเต' },
+      { en: 'When people share mate, one person, the cebador, fills the gourd and passes it to the drinker on the right. Only the cebador touches the straw, and saying “gracias” means you have had enough.', th: 'เวลาดื่มมาเตด้วยกัน จะมีคนชงหนึ่งคน (เซบาดอร์) เติมน้ำแล้วส่งกระบอกให้คนทางขวา คนอื่นห้ามขยับหลอด และถ้าพูดว่า “กราเซียส” (ขอบคุณ) แปลว่าพอแล้ว' },
+    ],
+    sources: [medline('Yerba mate', 828), wiki('Mate (drink)', 'Mate_(drink)')],
   },
 ]
