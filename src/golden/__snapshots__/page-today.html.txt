@@ -234,97 +234,14 @@
 <summary>
 <h3>Lucky colours and numbers today</h3>
 </summary>
+<p class="small">Worked out for Po: each art weighs today against this person’s own chart.</p>
 <section class="card luck-card">
-<h3>Thai colours of the day</h3>
-<p class="small muted">Today is ruled by Mars. Counting the ทักษา from it gives the colour for each occasion; this is the chart printed in Thai newspapers.</p>
+<h3>Thai ทักษา for you today</h3>
+<p class="small muted">You were born on a Venus day. Today&#x27;s planet, Mars, sits in your ศรี: a lucky day for money and charm. The colours below are your own ทักษา, with today&#x27;s กาลกิณี taken out.</p>
 <table class="luck-table">
 <tbody>
-<tr>
-<th scope="row">Work, authority and winning (เดช)</th>
-<td>
-<span class="luck-swatches">
-<span class="luck-swatch">
-<span class="luck-dot" style="background:#6b3fa0" aria-hidden="true">
-</span>purple</span>
-</span>
-<span class="luck-numbers">Number<!-- --> <!-- -->7</span>
-<span class="small muted luck-why">Saturn sits in เดช</span>
-</td>
-</tr>
-<tr>
-<th scope="row">Money, luck and charm (ศรี)</th>
-<td>
-<span class="luck-swatches">
-<span class="luck-swatch">
-<span class="luck-dot" style="background:#e0822b" aria-hidden="true">
-</span>orange</span>
-</span>
-<span class="luck-numbers">Number<!-- --> <!-- -->5</span>
-<span class="small muted luck-why">Jupiter sits in ศรี</span>
-</td>
-</tr>
-<tr>
-<th scope="row">Help from elders and bosses (มนตรี)</th>
-<td>
-<span class="luck-swatches">
-<span class="luck-swatch">
-<span class="luck-dot" style="background:#c8312b" aria-hidden="true">
-</span>red</span>
-</span>
-<span class="luck-numbers">Number<!-- --> <!-- -->1</span>
-<span class="small muted luck-why">Sun sits in มนตรี</span>
-</td>
-</tr>
-<tr>
-<th scope="row">Health and long life (อายุ)</th>
-<td>
-<span class="luck-swatches">
-<span class="luck-swatch">
-<span class="luck-dot" style="background:#2f8a4f" aria-hidden="true">
-</span>green</span>
-</span>
-<span class="luck-numbers">Number<!-- --> <!-- -->4</span>
-<span class="small muted luck-why">Mercury sits in อายุ</span>
-</td>
-</tr>
-<tr>
-<th scope="row">Family, partner and the people around you (บริวาร)</th>
-<td>
-<span class="luck-swatches">
-<span class="luck-swatch">
-<span class="luck-dot" style="background:#e07fa8" aria-hidden="true">
-</span>pink</span>
-</span>
-<span class="luck-numbers">Number<!-- --> <!-- -->3</span>
-<span class="small muted luck-why">Mars sits in บริวาร</span>
-</td>
-</tr>
-<tr>
-<th scope="row">Property, savings and stability (มูละ)</th>
-<td>
-<span class="luck-swatches">
-<span class="luck-swatch">
-<span class="luck-dot" style="background:#55565c" aria-hidden="true">
-</span>grey</span>
-</span>
-<span class="luck-numbers">Number<!-- --> <!-- -->8</span>
-<span class="small muted luck-why">Rahu sits in มูละ</span>
-</td>
-</tr>
-<tr>
-<th scope="row">Hard work and persistence (อุตสาหะ)</th>
-<td>
-<span class="luck-swatches">
-<span class="luck-swatch">
-<span class="luck-dot" style="background:#5b9bd5" aria-hidden="true">
-</span>light blue</span>
-</span>
-<span class="luck-numbers">Number<!-- --> <!-- -->6</span>
-<span class="small muted luck-why">Venus sits in อุตสาหะ</span>
-</td>
-</tr>
 <tr class="avoid">
-<th scope="row">Avoid (กาลกิณี)</th>
+<th scope="row">Work, authority and winning (เดช)</th>
 <td>
 <span class="luck-swatches">
 <span class="luck-swatch">
@@ -332,19 +249,94 @@
 </span>yellow</span>
 </span>
 <span class="luck-numbers">Number<!-- --> <!-- -->2</span>
-<span class="small muted luck-why">Moon sits in กาลกิณี</span>
+<span class="small muted luck-why">not today: Moon is the day&#x27;s กาลกิณี</span>
+</td>
+</tr>
+<tr>
+<th scope="row">Money, luck and charm (ศรี)</th>
+<td>
+<span class="luck-swatches">
+<span class="luck-swatch">
+<span class="luck-dot" style="background:#e07fa8" aria-hidden="true">
+</span>pink</span>
+</span>
+<span class="luck-numbers">Number<!-- --> <!-- -->3</span>
+<span class="small muted luck-why">Mars sits in ศรี</span>
+</td>
+</tr>
+<tr>
+<th scope="row">Help from elders and bosses (มนตรี)</th>
+<td>
+<span class="luck-swatches">
+<span class="luck-swatch">
+<span class="luck-dot" style="background:#e0822b" aria-hidden="true">
+</span>orange</span>
+</span>
+<span class="luck-numbers">Number<!-- --> <!-- -->5</span>
+<span class="small muted luck-why">Jupiter sits in มนตรี</span>
+</td>
+</tr>
+<tr>
+<th scope="row">Health and long life (อายุ)</th>
+<td>
+<span class="luck-swatches">
+<span class="luck-swatch">
+<span class="luck-dot" style="background:#c8312b" aria-hidden="true">
+</span>red</span>
+</span>
+<span class="luck-numbers">Number<!-- --> <!-- -->1</span>
+<span class="small muted luck-why">Sun sits in อายุ</span>
+</td>
+</tr>
+<tr>
+<th scope="row">Family, partner and the people around you (บริวาร)</th>
+<td>
+<span class="luck-swatches">
+<span class="luck-swatch">
+<span class="luck-dot" style="background:#5b9bd5" aria-hidden="true">
+</span>light blue</span>
+</span>
+<span class="luck-numbers">Number<!-- --> <!-- -->6</span>
+<span class="small muted luck-why">Venus sits in บริวาร</span>
+</td>
+</tr>
+<tr>
+<th scope="row">Property, savings and stability (มูละ)</th>
+<td>
+<span class="luck-swatches">
+<span class="luck-swatch">
+<span class="luck-dot" style="background:#2f8a4f" aria-hidden="true">
+</span>green</span>
+</span>
+<span class="luck-numbers">Number<!-- --> <!-- -->4</span>
+<span class="small muted luck-why">Mercury sits in มูละ</span>
+</td>
+</tr>
+<tr>
+<th scope="row">Hard work and persistence (อุตสาหะ)</th>
+<td>
+<span class="luck-swatches">
+<span class="luck-swatch">
+<span class="luck-dot" style="background:#6b3fa0" aria-hidden="true">
+</span>purple</span>
+</span>
+<span class="luck-numbers">Number<!-- --> <!-- -->7</span>
+<span class="small muted luck-why">Saturn sits in อุตสาหะ</span>
 </td>
 </tr>
 <tr class="avoid">
-<th scope="row">Your own colour to avoid, every day</th>
+<th scope="row">Avoid today</th>
 <td>
 <span class="luck-swatches">
 <span class="luck-swatch">
 <span class="luck-dot" style="background:#55565c" aria-hidden="true">
 </span>grey</span>
+<span class="luck-swatch">
+<span class="luck-dot" style="background:#e8c547" aria-hidden="true">
+</span>yellow</span>
 </span>
-<span class="luck-numbers">Number<!-- --> <!-- -->8</span>
-<span class="small muted luck-why">born on a Venus day</span>
+<span class="luck-numbers">Numbers<!-- --> <!-- -->8, 2</span>
+<span class="small muted luck-why">Rahu is your own กาลกิณี; Moon is the day&#x27;s</span>
 </td>
 </tr>
 </tbody>
@@ -374,24 +366,48 @@
 </table>
 </section>
 <section class="card luck-card">
-<h3>Hindu colour of the day</h3>
-<p class="small muted">Each weekday belongs to a planet; today is Mars (Mangala)’s day.</p>
+<h3>Hindu colour for you today</h3>
+<p class="small muted">Today is Mars (Mangala)&#x27;s day. Counted from your lagna, it rules your 7th and 12th houses, so it is neutral for you.</p>
 <table class="luck-table">
 <tbody>
 <tr>
-<th scope="row">Wear today, for any purpose</th>
+<th scope="row">Wear today</th>
 <td>
 <span class="luck-swatches">
 <span class="luck-swatch">
-<span class="luck-dot" style="background:#c8312b" aria-hidden="true">
-</span>red</span>
+<span class="luck-dot" style="background:#f4f1ea" aria-hidden="true">
+</span>white</span>
+<span class="luck-swatch">
+<span class="luck-dot" style="background:#e9c8d4" aria-hidden="true">
+</span>pale pink</span>
 </span>
-<span class="luck-numbers">Number<!-- --> <!-- -->9</span>
-<span class="small muted luck-why">Mars (Mangala) rules the day</span>
+<span class="luck-numbers">Number<!-- --> <!-- -->6</span>
+<span class="small muted luck-why">Venus (Shukra), the lord of your lagna</span>
 </td>
 </tr>
 </tbody>
 </table>
+</section>
+<section class="card luck-card">
+<h3>Numerology for you today</h3>
+<p class="small muted">Your personal day number today is 2, worked out from your birth date and today&#x27;s date.</p>
+<table class="luck-table">
+<tbody>
+<tr>
+<th scope="row">Wear today</th>
+<td>
+<span class="luck-swatches">
+<span class="luck-swatch">
+<span class="luck-dot" style="background:#e0822b" aria-hidden="true">
+</span>orange</span>
+</span>
+<span class="luck-numbers">Number<!-- --> <!-- -->2</span>
+<span class="small muted luck-why">the colour of 2</span>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="small muted">Number colours are a modern custom and vary between books.</p>
 </section>
 <p class="small muted">Your lifelong lucky colours, art by art, are in the Readings tab under “Lucky colours and numbers”.</p>
 </details>
@@ -1557,97 +1573,14 @@
 <summary>
 <h3>สีมงคลและเลขมงคลวันนี้</h3>
 </summary>
+<p class="small">คำนวณสำหรับ Po โดยเฉพาะ ทุกศาสตร์เทียบวันนี้กับดวงของคนนี้</p>
 <section class="card luck-card">
-<h3>สีมงคลประจำวัน</h3>
-<p class="small muted">วันนี้ดาวอังคารเป็นเจ้าวัน นับทักษาจากดาวนี้ได้สีสำหรับแต่ละเรื่อง แบบเดียวกับตารางสีเสื้อมงคลที่ลงในหนังสือพิมพ์</p>
+<h3>ทักษาของคุณวันนี้</h3>
+<p class="small muted">คุณเกิดวันศุกร์ ดาวประจำวันนี้คือดาวอังคาร ซึ่งอยู่ตำแหน่งศรีในทักษาของคุณ วันนี้เด่นเรื่องเงิน โชคลาภ และเสน่ห์ สีด้านล่างนับจากทักษาของคุณเอง โดยตัดสีกาลกิณีของวันนี้ออกแล้ว</p>
 <table class="luck-table">
 <tbody>
-<tr>
-<th scope="row">การงาน อำนาจ ชนะคู่แข่ง (เดช)</th>
-<td>
-<span class="luck-swatches">
-<span class="luck-swatch">
-<span class="luck-dot" style="background:#6b3fa0" aria-hidden="true">
-</span>ม่วง</span>
-</span>
-<span class="luck-numbers">เลข<!-- --> <!-- -->7</span>
-<span class="small muted luck-why">ดาวเสาร์อยู่ตำแหน่งเดช</span>
-</td>
-</tr>
-<tr>
-<th scope="row">การเงิน โชคลาภ เสน่ห์ (ศรี)</th>
-<td>
-<span class="luck-swatches">
-<span class="luck-swatch">
-<span class="luck-dot" style="background:#e0822b" aria-hidden="true">
-</span>ส้ม</span>
-</span>
-<span class="luck-numbers">เลข<!-- --> <!-- -->5</span>
-<span class="small muted luck-why">ดาวพฤหัสบดีอยู่ตำแหน่งศรี</span>
-</td>
-</tr>
-<tr>
-<th scope="row">ผู้ใหญ่เมตตา มีคนอุปถัมภ์ (มนตรี)</th>
-<td>
-<span class="luck-swatches">
-<span class="luck-swatch">
-<span class="luck-dot" style="background:#c8312b" aria-hidden="true">
-</span>แดง</span>
-</span>
-<span class="luck-numbers">เลข<!-- --> <!-- -->1</span>
-<span class="small muted luck-why">ดาวอาทิตย์อยู่ตำแหน่งมนตรี</span>
-</td>
-</tr>
-<tr>
-<th scope="row">สุขภาพ อายุยืน (อายุ)</th>
-<td>
-<span class="luck-swatches">
-<span class="luck-swatch">
-<span class="luck-dot" style="background:#2f8a4f" aria-hidden="true">
-</span>เขียว</span>
-</span>
-<span class="luck-numbers">เลข<!-- --> <!-- -->4</span>
-<span class="small muted luck-why">ดาวพุธอยู่ตำแหน่งอายุ</span>
-</td>
-</tr>
-<tr>
-<th scope="row">ครอบครัว คู่ครอง คนรอบข้าง (บริวาร)</th>
-<td>
-<span class="luck-swatches">
-<span class="luck-swatch">
-<span class="luck-dot" style="background:#e07fa8" aria-hidden="true">
-</span>ชมพู</span>
-</span>
-<span class="luck-numbers">เลข<!-- --> <!-- -->3</span>
-<span class="small muted luck-why">ดาวอังคารอยู่ตำแหน่งบริวาร</span>
-</td>
-</tr>
-<tr>
-<th scope="row">ทรัพย์สิน เงินเก็บ ความมั่นคง (มูละ)</th>
-<td>
-<span class="luck-swatches">
-<span class="luck-swatch">
-<span class="luck-dot" style="background:#55565c" aria-hidden="true">
-</span>เทา</span>
-</span>
-<span class="luck-numbers">เลข<!-- --> <!-- -->8</span>
-<span class="small muted luck-why">ดาวราหูอยู่ตำแหน่งมูละ</span>
-</td>
-</tr>
-<tr>
-<th scope="row">ความขยัน ความพากเพียร (อุตสาหะ)</th>
-<td>
-<span class="luck-swatches">
-<span class="luck-swatch">
-<span class="luck-dot" style="background:#5b9bd5" aria-hidden="true">
-</span>ฟ้า</span>
-</span>
-<span class="luck-numbers">เลข<!-- --> <!-- -->6</span>
-<span class="small muted luck-why">ดาวศุกร์อยู่ตำแหน่งอุตสาหะ</span>
-</td>
-</tr>
 <tr class="avoid">
-<th scope="row">ห้ามใช้ (กาลกิณี)</th>
+<th scope="row">การงาน อำนาจ ชนะคู่แข่ง (เดช)</th>
 <td>
 <span class="luck-swatches">
 <span class="luck-swatch">
@@ -1655,19 +1588,94 @@
 </span>เหลือง</span>
 </span>
 <span class="luck-numbers">เลข<!-- --> <!-- -->2</span>
-<span class="small muted luck-why">ดาวจันทร์อยู่ตำแหน่งกาลกิณี</span>
+<span class="small muted luck-why">วันนี้งดไว้ก่อน ดาวจันทร์เป็นกาลกิณีของวันนี้</span>
+</td>
+</tr>
+<tr>
+<th scope="row">การเงิน โชคลาภ เสน่ห์ (ศรี)</th>
+<td>
+<span class="luck-swatches">
+<span class="luck-swatch">
+<span class="luck-dot" style="background:#e07fa8" aria-hidden="true">
+</span>ชมพู</span>
+</span>
+<span class="luck-numbers">เลข<!-- --> <!-- -->3</span>
+<span class="small muted luck-why">ดาวอังคารอยู่ตำแหน่งศรี</span>
+</td>
+</tr>
+<tr>
+<th scope="row">ผู้ใหญ่เมตตา มีคนอุปถัมภ์ (มนตรี)</th>
+<td>
+<span class="luck-swatches">
+<span class="luck-swatch">
+<span class="luck-dot" style="background:#e0822b" aria-hidden="true">
+</span>ส้ม</span>
+</span>
+<span class="luck-numbers">เลข<!-- --> <!-- -->5</span>
+<span class="small muted luck-why">ดาวพฤหัสบดีอยู่ตำแหน่งมนตรี</span>
+</td>
+</tr>
+<tr>
+<th scope="row">สุขภาพ อายุยืน (อายุ)</th>
+<td>
+<span class="luck-swatches">
+<span class="luck-swatch">
+<span class="luck-dot" style="background:#c8312b" aria-hidden="true">
+</span>แดง</span>
+</span>
+<span class="luck-numbers">เลข<!-- --> <!-- -->1</span>
+<span class="small muted luck-why">ดาวอาทิตย์อยู่ตำแหน่งอายุ</span>
+</td>
+</tr>
+<tr>
+<th scope="row">ครอบครัว คู่ครอง คนรอบข้าง (บริวาร)</th>
+<td>
+<span class="luck-swatches">
+<span class="luck-swatch">
+<span class="luck-dot" style="background:#5b9bd5" aria-hidden="true">
+</span>ฟ้า</span>
+</span>
+<span class="luck-numbers">เลข<!-- --> <!-- -->6</span>
+<span class="small muted luck-why">ดาวศุกร์อยู่ตำแหน่งบริวาร</span>
+</td>
+</tr>
+<tr>
+<th scope="row">ทรัพย์สิน เงินเก็บ ความมั่นคง (มูละ)</th>
+<td>
+<span class="luck-swatches">
+<span class="luck-swatch">
+<span class="luck-dot" style="background:#2f8a4f" aria-hidden="true">
+</span>เขียว</span>
+</span>
+<span class="luck-numbers">เลข<!-- --> <!-- -->4</span>
+<span class="small muted luck-why">ดาวพุธอยู่ตำแหน่งมูละ</span>
+</td>
+</tr>
+<tr>
+<th scope="row">ความขยัน ความพากเพียร (อุตสาหะ)</th>
+<td>
+<span class="luck-swatches">
+<span class="luck-swatch">
+<span class="luck-dot" style="background:#6b3fa0" aria-hidden="true">
+</span>ม่วง</span>
+</span>
+<span class="luck-numbers">เลข<!-- --> <!-- -->7</span>
+<span class="small muted luck-why">ดาวเสาร์อยู่ตำแหน่งอุตสาหะ</span>
 </td>
 </tr>
 <tr class="avoid">
-<th scope="row">สีกาลกิณีของคุณเอง ห้ามใช้ทุกวัน</th>
+<th scope="row">ห้ามใช้วันนี้</th>
 <td>
 <span class="luck-swatches">
 <span class="luck-swatch">
 <span class="luck-dot" style="background:#55565c" aria-hidden="true">
 </span>เทา</span>
+<span class="luck-swatch">
+<span class="luck-dot" style="background:#e8c547" aria-hidden="true">
+</span>เหลือง</span>
 </span>
-<span class="luck-numbers">เลข<!-- --> <!-- -->8</span>
-<span class="small muted luck-why">คนเกิดวันศุกร์</span>
+<span class="luck-numbers">เลข<!-- --> <!-- -->8, 2</span>
+<span class="small muted luck-why">ดาวราหูเป็นกาลกิณีของคุณ ส่วนดาวจันทร์เป็นกาลกิณีของวันนี้</span>
 </td>
 </tr>
 </tbody>
@@ -1697,24 +1705,48 @@
 </table>
 </section>
 <section class="card luck-card">
-<h3>สีประจำวันแบบฮินดู</h3>
-<p class="small muted">แต่ละวันมีดาวเจ้าวัน วันนี้เป็นวันของดาวอังคาร</p>
+<h3>สีตามดาวแบบฮินดูของคุณวันนี้</h3>
+<p class="small muted">วันนี้เป็นวันของดาวอังคาร นับจากลัคนาของคุณ ดาวนี้เป็นเจ้าเรือนที่ 7 และ 12 ของคุณ จึงเป็นกลางกับคุณ</p>
 <table class="luck-table">
 <tbody>
 <tr>
-<th scope="row">ควรใส่วันนี้ ใช้ได้ทุกเรื่อง</th>
+<th scope="row">ควรใส่วันนี้</th>
 <td>
 <span class="luck-swatches">
 <span class="luck-swatch">
-<span class="luck-dot" style="background:#c8312b" aria-hidden="true">
-</span>แดง</span>
+<span class="luck-dot" style="background:#f4f1ea" aria-hidden="true">
+</span>ขาว</span>
+<span class="luck-swatch">
+<span class="luck-dot" style="background:#e9c8d4" aria-hidden="true">
+</span>ชมพูอ่อน</span>
 </span>
-<span class="luck-numbers">เลข<!-- --> <!-- -->9</span>
-<span class="small muted luck-why">ดาวอังคารเป็นเจ้าวัน</span>
+<span class="luck-numbers">เลข<!-- --> <!-- -->6</span>
+<span class="small muted luck-why">ดาวศุกร์ เจ้าเรือนของลัคนาของคุณ</span>
 </td>
 </tr>
 </tbody>
 </table>
+</section>
+<section class="card luck-card">
+<h3>เลขศาสตร์ของคุณวันนี้</h3>
+<p class="small muted">เลขวันส่วนตัวของคุณวันนี้คือ 2 คิดจากวันเกิดของคุณกับวันที่วันนี้</p>
+<table class="luck-table">
+<tbody>
+<tr>
+<th scope="row">ควรใส่วันนี้</th>
+<td>
+<span class="luck-swatches">
+<span class="luck-swatch">
+<span class="luck-dot" style="background:#e0822b" aria-hidden="true">
+</span>ส้ม</span>
+</span>
+<span class="luck-numbers">เลข<!-- --> <!-- -->2</span>
+<span class="small muted luck-why">สีของเลข 2</span>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="small muted">สีของเลขเป็นธรรมเนียมสมัยใหม่ และแต่ละตำราให้ไว้ไม่ตรงกัน</p>
 </section>
 <p class="small muted">สีมงคลประจำตัวตลอดชีวิตของคุณ แยกตามศาสตร์ อยู่ในแท็บอ่านดวง หัวข้อ “สีมงคลและเลขมงคล”</p>
 </details>
@@ -2894,9 +2926,10 @@
 <summary>
 <h3>Lucky colours and numbers today</h3>
 </summary>
+<p class="small">Worked out for London 1987: each art weighs today against this person’s own chart.</p>
 <section class="card luck-card">
-<h3>Thai colours of the day</h3>
-<p class="small muted">Today is ruled by Mars. Counting the ทักษา from it gives the colour for each occasion; this is the chart printed in Thai newspapers.</p>
+<h3>Thai ทักษา for you today</h3>
+<p class="small muted">You were born on a Mars day. Today&#x27;s planet, Mars, sits in your บริวาร: a day for family, your partner and the people around you. The colours below are your own ทักษา, with today&#x27;s กาลกิณี taken out.</p>
 <table class="luck-table">
 <tbody>
 <tr>
@@ -2984,7 +3017,7 @@
 </td>
 </tr>
 <tr class="avoid">
-<th scope="row">Avoid (กาลกิณี)</th>
+<th scope="row">Avoid today</th>
 <td>
 <span class="luck-swatches">
 <span class="luck-swatch">
@@ -2992,19 +3025,7 @@
 </span>yellow</span>
 </span>
 <span class="luck-numbers">Number<!-- --> <!-- -->2</span>
-<span class="small muted luck-why">Moon sits in กาลกิณี</span>
-</td>
-</tr>
-<tr class="avoid">
-<th scope="row">Your own colour to avoid, every day</th>
-<td>
-<span class="luck-swatches">
-<span class="luck-swatch">
-<span class="luck-dot" style="background:#e8c547" aria-hidden="true">
-</span>yellow</span>
-</span>
-<span class="luck-numbers">Number<!-- --> <!-- -->2</span>
-<span class="small muted luck-why">born on a Mars day</span>
+<span class="small muted luck-why">Moon is both your กาลกิณี and the day&#x27;s</span>
 </td>
 </tr>
 </tbody>
@@ -3049,12 +3070,12 @@
 </table>
 </section>
 <section class="card luck-card">
-<h3>Hindu colour of the day</h3>
-<p class="small muted">Each weekday belongs to a planet; today is Mars (Mangala)’s day.</p>
+<h3>Hindu colour for you today</h3>
+<p class="small muted">Today is Mars (Mangala)&#x27;s day. Counted from your lagna, it rules your 5th and 10th houses, so the day is on your side.</p>
 <table class="luck-table">
 <tbody>
 <tr>
-<th scope="row">Wear today, for any purpose</th>
+<th scope="row">Wear today</th>
 <td>
 <span class="luck-swatches">
 <span class="luck-swatch">
@@ -3062,11 +3083,32 @@
 </span>red</span>
 </span>
 <span class="luck-numbers">Number<!-- --> <!-- -->9</span>
-<span class="small muted luck-why">Mars (Mangala) rules the day</span>
+<span class="small muted luck-why">Mars (Mangala), today&#x27;s planet, rules your 5th and 10th houses</span>
 </td>
 </tr>
 </tbody>
 </table>
+</section>
+<section class="card luck-card">
+<h3>Numerology for you today</h3>
+<p class="small muted">Your personal day number today is 6, worked out from your birth date and today&#x27;s date.</p>
+<table class="luck-table">
+<tbody>
+<tr>
+<th scope="row">Wear today</th>
+<td>
+<span class="luck-swatches">
+<span class="luck-swatch">
+<span class="luck-dot" style="background:#3b3f8a" aria-hidden="true">
+</span>indigo</span>
+</span>
+<span class="luck-numbers">Number<!-- --> <!-- -->6</span>
+<span class="small muted luck-why">the colour of 6</span>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="small muted">Number colours are a modern custom and vary between books.</p>
 </section>
 <p class="small muted">Your lifelong lucky colours, art by art, are in the Readings tab under “Lucky colours and numbers”.</p>
 </details>
@@ -4247,9 +4289,10 @@
 <summary>
 <h3>สีมงคลและเลขมงคลวันนี้</h3>
 </summary>
+<p class="small">คำนวณสำหรับ London 1987 โดยเฉพาะ ทุกศาสตร์เทียบวันนี้กับดวงของคนนี้</p>
 <section class="card luck-card">
-<h3>สีมงคลประจำวัน</h3>
-<p class="small muted">วันนี้ดาวอังคารเป็นเจ้าวัน นับทักษาจากดาวนี้ได้สีสำหรับแต่ละเรื่อง แบบเดียวกับตารางสีเสื้อมงคลที่ลงในหนังสือพิมพ์</p>
+<h3>ทักษาของคุณวันนี้</h3>
+<p class="small muted">คุณเกิดวันอังคาร ดาวประจำวันนี้คือดาวอังคาร ซึ่งอยู่ตำแหน่งบริวารในทักษาของคุณ วันนี้เด่นเรื่องครอบครัว คู่ครอง และคนรอบข้าง สีด้านล่างนับจากทักษาของคุณเอง โดยตัดสีกาลกิณีของวันนี้ออกแล้ว</p>
 <table class="luck-table">
 <tbody>
 <tr>
@@ -4337,7 +4380,7 @@
 </td>
 </tr>
 <tr class="avoid">
-<th scope="row">ห้ามใช้ (กาลกิณี)</th>
+<th scope="row">ห้ามใช้วันนี้</th>
 <td>
 <span class="luck-swatches">
 <span class="luck-swatch">
@@ -4345,19 +4388,7 @@
 </span>เหลือง</span>
 </span>
 <span class="luck-numbers">เลข<!-- --> <!-- -->2</span>
-<span class="small muted luck-why">ดาวจันทร์อยู่ตำแหน่งกาลกิณี</span>
-</td>
-</tr>
-<tr class="avoid">
-<th scope="row">สีกาลกิณีของคุณเอง ห้ามใช้ทุกวัน</th>
-<td>
-<span class="luck-swatches">
-<span class="luck-swatch">
-<span class="luck-dot" style="background:#e8c547" aria-hidden="true">
-</span>เหลือง</span>
-</span>
-<span class="luck-numbers">เลข<!-- --> <!-- -->2</span>
-<span class="small muted luck-why">คนเกิดวันอังคาร</span>
+<span class="small muted luck-why">ดาวจันทร์เป็นทั้งกาลกิณีของคุณและของวันนี้</span>
 </td>
 </tr>
 </tbody>
@@ -4402,12 +4433,12 @@
 </table>
 </section>
 <section class="card luck-card">
-<h3>สีประจำวันแบบฮินดู</h3>
-<p class="small muted">แต่ละวันมีดาวเจ้าวัน วันนี้เป็นวันของดาวอังคาร</p>
+<h3>สีตามดาวแบบฮินดูของคุณวันนี้</h3>
+<p class="small muted">วันนี้เป็นวันของดาวอังคาร นับจากลัคนาของคุณ ดาวนี้เป็นเจ้าเรือนที่ 5 และ 10 ของคุณ วันนี้จึงหนุนคุณ</p>
 <table class="luck-table">
 <tbody>
 <tr>
-<th scope="row">ควรใส่วันนี้ ใช้ได้ทุกเรื่อง</th>
+<th scope="row">ควรใส่วันนี้</th>
 <td>
 <span class="luck-swatches">
 <span class="luck-swatch">
@@ -4415,11 +4446,32 @@
 </span>แดง</span>
 </span>
 <span class="luck-numbers">เลข<!-- --> <!-- -->9</span>
-<span class="small muted luck-why">ดาวอังคารเป็นเจ้าวัน</span>
+<span class="small muted luck-why">ดาวอังคาร เจ้าวันนี้ เป็นเจ้าเรือนที่ 5 และ 10 ของคุณ</span>
 </td>
 </tr>
 </tbody>
 </table>
+</section>
+<section class="card luck-card">
+<h3>เลขศาสตร์ของคุณวันนี้</h3>
+<p class="small muted">เลขวันส่วนตัวของคุณวันนี้คือ 6 คิดจากวันเกิดของคุณกับวันที่วันนี้</p>
+<table class="luck-table">
+<tbody>
+<tr>
+<th scope="row">ควรใส่วันนี้</th>
+<td>
+<span class="luck-swatches">
+<span class="luck-swatch">
+<span class="luck-dot" style="background:#3b3f8a" aria-hidden="true">
+</span>คราม</span>
+</span>
+<span class="luck-numbers">เลข<!-- --> <!-- -->6</span>
+<span class="small muted luck-why">สีของเลข 6</span>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="small muted">สีของเลขเป็นธรรมเนียมสมัยใหม่ และแต่ละตำราให้ไว้ไม่ตรงกัน</p>
 </section>
 <p class="small muted">สีมงคลประจำตัวตลอดชีวิตของคุณ แยกตามศาสตร์ อยู่ในแท็บอ่านดวง หัวข้อ “สีมงคลและเลขมงคล”</p>
 </details>

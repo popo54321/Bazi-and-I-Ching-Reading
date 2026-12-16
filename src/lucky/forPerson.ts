@@ -6,7 +6,8 @@ import { STEM_INFO, splitGanZhi } from '../shared/ganzhi'
 import { STARS } from '../systems/ninestar/ninestar'
 import { TH as NINESTAR_TH } from '../systems/ninestar/words.th'
 import { vedicFromChart } from '../systems/vedic/reading'
-import { chineseDayLuck, chineseLuck, nineStarLuck, numerologyLuck, thaiDayLuck, thaiPersonLuck, vedicDayLuck, vedicLuck, westernLuck, type ArtLuck, type ThaiPlanet } from './lucky'
+import { chineseDayLuck, chineseLuck, nineStarLuck, numerologyDayLuck, numerologyLuck, thaiDayLuck, thaiPersonDayLuck, thaiPersonLuck, vedicDayLuck, vedicLuck, vedicPersonDayLuck, westernLuck, type ArtLuck, type ThaiPlanet } from './lucky'
+import { personalDay } from '../systems/numerology/numerology'
 import { safe } from '../core/text'
 
 export function personLuck(chart: ChartResult): ArtLuck[] {
@@ -27,13 +28,28 @@ export function personLuck(chart: ChartResult): ArtLuck[] {
   return out
 }
 
-/** Today’s colours: the Thai day chart for everyone, the Hindu weekday colour, and the Chinese day against the person’s chart. */
-export function dayLuck(date: { year: number; month: number; day: number }, weekday: number, person: GdPerson | null): ArtLuck[] {
-  const out: ArtLuck[] = [thaiDayLuck((weekday + 1) as ThaiPlanet, person?.thaiPlanet as ThaiPlanet | undefined)]
-  if (person) {
-    const gz = Solar.fromYmd(date.year, date.month, date.day).getLunar().getDayInGanZhi()
-    out.push(chineseDayLuck(STEM_INFO[splitGanZhi(gz).stem].element, gz, person.strength))
+const vedicCache = new WeakMap<ChartResult, { firstSign: number; lagnaKnown: boolean } | null>()
+function vedicStart(chart: ChartResult) {
+  if (!vedicCache.has(chart)) {
+    const v = safe(() => vedicFromChart(chart))
+    vedicCache.set(chart, v ? { firstSign: v.lagnaKnown ? v.lagna.sign : v.grahas[1].sign, lagnaKnown: v.lagnaKnown } : null)
   }
-  out.push(vedicDayLuck(weekday))
+  return vedicCache.get(chart)!
+}
+
+/**
+ * Today’s colours. With a person, every art is counted for them: their own ทักษา against today’s
+ * planet, today’s Chinese element against their chart, today’s Hindu planet against their houses,
+ * and their personal day number. With no one chosen, the general colours of the day are shown.
+ */
+export function dayLuck(date: { year: number; month: number; day: number }, weekday: number, person: GdPerson | null): ArtLuck[] {
+  if (!person) return [thaiDayLuck((weekday + 1) as ThaiPlanet), vedicDayLuck(weekday)]
+  const out: ArtLuck[] = []
+  out.push(person.thaiPlanet ? thaiPersonDayLuck((weekday + 1) as ThaiPlanet, person.thaiPlanet as ThaiPlanet) : thaiDayLuck((weekday + 1) as ThaiPlanet))
+  const gz = Solar.fromYmd(date.year, date.month, date.day).getLunar().getDayInGanZhi()
+  out.push(chineseDayLuck(STEM_INFO[splitGanZhi(gz).stem].element, gz, person.strength))
+  const v = vedicStart(person.chart)
+  out.push(v ? vedicPersonDayLuck(weekday, v.firstSign, v.lagnaKnown) : vedicDayLuck(weekday))
+  out.push(numerologyDayLuck(personalDay(person.birth, date.year, date.month, date.day).value))
   return out
 }

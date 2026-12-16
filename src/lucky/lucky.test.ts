@@ -50,6 +50,32 @@ describe('lucky colours', () => {
       }
     }
     const day = dayLuck({ year: 2026, month: 12, day: 16 }, 3, gdPerson(chart))
-    expect(day.map((l) => l.art)).toEqual(['thai', 'bazi', 'vedic'])
+    expect(day.map((l) => l.art)).toEqual(['thai', 'bazi', 'vedic', 'numerology'])
+    for (const l of day) for (const r of l.rows) {
+      expect(r.colours.length, `${l.art} ${r.occasion.en}`).toBeGreaterThan(0)
+      for (const t of [l.basis, r.occasion, ...r.colours.map((c) => c.name), ...(r.why ? [r.why] : [])]) {
+        expect(t.th, t.en).toBeTruthy()
+        expect(`${t.en} ${t.th}`).not.toMatch(/undefined|NaN/)
+      }
+    }
+  })
+
+  it('makes Today personal: two people on the same day get different colours', () => {
+    const base = { timeZone: 'Asia/Bangkok', longitude: 100.5, latitude: 13.75, gender: 'male', useTrueSolarTime: false, ziHourRule: 'next-day' }
+    const a = gdPerson(computeChart({ ...base, date: { year: 1994, month: 4, day: 15 }, time: { hour: 9, minute: 31 } } as ChartInput))
+    const b = gdPerson(computeChart({ ...base, date: { year: 1988, month: 9, day: 6 }, time: { hour: 22, minute: 5 } } as ChartInput))
+    for (let wd = 0; wd < 7; wd++) {
+      const date = { year: 2026, month: 12, day: 13 + wd }
+      const da = dayLuck(date, wd, a)
+      const db = dayLuck(date, wd, b)
+      expect(JSON.stringify(da)).not.toEqual(JSON.stringify(db))
+      // The Thai rows come from each person's own ทักษา, never the general day chart.
+      expect(da[0].title.en).toBe('Thai ทักษา for you today')
+      // The day's กาลกิณี colour is never offered as a colour to wear.
+      const todayBad = da[0].rows[da[0].rows.length - 1]
+      expect(todayBad.avoid).toBe(true)
+    }
+    const general = dayLuck({ year: 2026, month: 12, day: 16 }, 3, null)
+    expect(general.map((l) => l.art)).toEqual(['thai', 'vedic'])
   })
 })

@@ -94,6 +94,7 @@ Po's words: there are many ways to form the trigrams in Plum Blossom, even from 
 - [x] Today: lucky colours and numbers for each occasion today (the Thai day chart from ทักษา, the Chinese day against your chart, the Hindu weekday colour).
 - [x] Readings: a "Lucky colours and numbers" page for the person, art by art (Thai ทักษา, Chinese five elements, Hindu house lords, Western ruling planets, Nine Star Ki, numerology). Arts with no such tradition are left out. Po dropped lucky clothing materials: colours and numbers only.
 - [x] Today: under each art, what its hours are good for; and a filter to show only the arts chosen.
+- [x] Today's colours and numbers worked out for the person in every art (Thai ทักษา against today's planet, Chinese element, Hindu house lords, numerology personal day), with the general chart only when no one is chosen (Po asked, 16 December 2026, #71).
 
 ### 8d. Long life periods for every art that has them (Po asked, 16 December 2026)
 

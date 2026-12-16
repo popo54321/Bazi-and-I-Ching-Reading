@@ -9,8 +9,8 @@
       "th": "นับจากดาวประจำวันเกิดของคุณ คือดาวศุกร์ เวียนไปตามดาวแปดดวงของทักษา แต่ละตำแหน่งใช้สีและเลขของดาวที่อยู่ตรงนั้น (อาทิตย์ 1 ถึงราหู 8)"
     },
     "note": {
-      "en": "These hold every day of your life. For the colour to wear on a given day, see the Today tab, which counts from that day’s planet.",
-      "th": "ชุดนี้ใช้ได้ตลอดชีวิต ส่วนสีเสื้อประจำแต่ละวัน ดูได้ที่แท็บวันนี้ ซึ่งนับจากดาวประจำวันนั้น"
+      "en": "These hold every day of your life. For the colour to wear on a given day, see the Today tab, which sets your own ทักษา against that day’s planet.",
+      "th": "ชุดนี้ใช้ได้ตลอดชีวิต ส่วนสีเสื้อประจำแต่ละวัน ดูได้ที่แท็บวันนี้ ซึ่งเทียบทักษาของคุณกับดาวประจำวันนั้น"
     },
     "rows": [
       {
@@ -942,8 +942,8 @@
       "th": "นับจากดาวประจำวันเกิดของคุณ คือดาวอังคาร เวียนไปตามดาวแปดดวงของทักษา แต่ละตำแหน่งใช้สีและเลขของดาวที่อยู่ตรงนั้น (อาทิตย์ 1 ถึงราหู 8)"
     },
     "note": {
-      "en": "These hold every day of your life. For the colour to wear on a given day, see the Today tab, which counts from that day’s planet.",
-      "th": "ชุดนี้ใช้ได้ตลอดชีวิต ส่วนสีเสื้อประจำแต่ละวัน ดูได้ที่แท็บวันนี้ ซึ่งนับจากดาวประจำวันนั้น"
+      "en": "These hold every day of your life. For the colour to wear on a given day, see the Today tab, which sets your own ทักษา against that day’s planet.",
+      "th": "ชุดนี้ใช้ได้ตลอดชีวิต ส่วนสีเสื้อประจำแต่ละวัน ดูได้ที่แท็บวันนี้ ซึ่งเทียบทักษาของคุณกับดาวประจำวันนั้น"
     },
     "rows": [
       {
@@ -1880,8 +1880,8 @@
       "th": "นับจากดาวประจำวันเกิดของคุณ คือดาวอังคาร เวียนไปตามดาวแปดดวงของทักษา แต่ละตำแหน่งใช้สีและเลขของดาวที่อยู่ตรงนั้น (อาทิตย์ 1 ถึงราหู 8)"
     },
     "note": {
-      "en": "These hold every day of your life. For the colour to wear on a given day, see the Today tab, which counts from that day’s planet.",
-      "th": "ชุดนี้ใช้ได้ตลอดชีวิต ส่วนสีเสื้อประจำแต่ละวัน ดูได้ที่แท็บวันนี้ ซึ่งนับจากดาวประจำวันนั้น"
+      "en": "These hold every day of your life. For the colour to wear on a given day, see the Today tab, which sets your own ทักษา against that day’s planet.",
+      "th": "ชุดนี้ใช้ได้ตลอดชีวิต ส่วนสีเสื้อประจำแต่ละวัน ดูได้ที่แท็บวันนี้ ซึ่งเทียบทักษาของคุณกับดาวประจำวันนั้น"
     },
     "rows": [
       {

@@ -236,6 +236,11 @@ export default function TodayPage() {
         <summary>
           <h3>{tr({ en: 'Lucky colours and numbers today', th: 'สีมงคลและเลขมงคลวันนี้' })}</h3>
         </summary>
+        <p className="small">
+          {person
+            ? tr({ en: `Worked out for ${who?.name ?? 'you'}: each art weighs today against this person’s own chart.`, th: `คำนวณสำหรับ ${who?.name ?? 'คุณ'} โดยเฉพาะ ทุกศาสตร์เทียบวันนี้กับดวงของคนนี้` })
+            : tr({ en: 'No one is chosen, so these are the general colours of the day. Add birth details to make them yours.', th: 'ยังไม่ได้เลือกใคร จึงเป็นสีทั่วไปของวันนี้ ใส่ข้อมูลวันเกิดเพื่อให้เป็นของคุณเอง' })}
+        </p>
         <LuckList list={dayLuck(now.date, now.weekday, person)} />
         <p className="small muted">
           {tr({
