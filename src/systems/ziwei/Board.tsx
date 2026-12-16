@@ -3,6 +3,7 @@ import { BRANCHES } from '../../core/ganzhi'
 import { pick, tr, useLang } from '../../i18n/lang'
 import { ZIWEI_WORDS } from './words'
 import type { StarPlacement, ZiweiChart } from './ziwei'
+import { brightMark, starPlain, ZIWEI_VIEW } from './plainView'
 
 /** The standard ring layout: 巳午未申 on top, 寅丑子亥 at the bottom. */
 const GRID: { pos: number; row: number; col: number }[] = [
@@ -12,12 +13,13 @@ const GRID: { pos: number; row: number; col: number }[] = [
   ['寅', 4, 1], ['丑', 4, 2], ['子', 4, 3], ['亥', 4, 4],
 ].map(([b, row, col]) => ({ pos: BRANCHES.indexOf(b as (typeof BRANCHES)[number]), row: row as number, col: col as number }))
 
-function Star({ s }: { s: StarPlacement }) {
+function Star({ s, plain, hua, bright }: { s: StarPlacement; plain: string; hua?: string; bright?: string }) {
+  const mark = brightMark(s.brightness)
   return (
-    <span className={`zw-star zw-${s.kind}`}>
-      {s.name}
-      {s.brightness && <sup className="zw-bright">{s.brightness}</sup>}
-      {s.hua && <span className={`zw-hua zw-hua-${s.hua}`}>{s.hua}</span>}
+    <span className={`zw-star zw-${s.kind}`} title={[s.name, s.brightness && `${s.brightness} ${bright ?? ''}`, s.hua && `化${s.hua}`].filter(Boolean).join(' · ')}>
+      {plain}
+      {mark && <sup className="zw-bright">{mark}</sup>}
+      {s.hua && <span className={`zw-hua zw-hua-${s.hua}`}>{hua}</span>} <span className="zw-cn">{s.name}</span>
     </span>
   )
 }
@@ -33,6 +35,8 @@ export interface BoardMarks {
 export default function Board({ chart, marks = {}, selected, onSelect, centre }: { chart: ZiweiChart; marks?: BoardMarks; selected?: number; onSelect?: (pos: number) => void; centre: ReactNode }) {
   const [lang] = useLang()
   const w = pick(ZIWEI_WORDS, lang)
+  const v = ZIWEI_VIEW[lang]
+  const star = (st: StarPlacement) => <Star key={st.name} s={st} plain={starPlain(st.name, w, v, lang)} hua={st.hua && v.hua[st.hua]} bright={st.brightness && v.bright[st.brightness]} />
   return (
     <div className="zw-board-wrap">
       <div className="zw-board">
@@ -45,27 +49,37 @@ export default function Board({ chart, marks = {}, selected, onSelect, centre }:
           return (
             <button key={pos} className={cls} style={{ gridRow: row, gridColumn: col }} onClick={() => onSelect?.(pos)} title={w.palace[p.name].theme}>
               <div className="zw-stars">
-                <div className="zw-mains">{main.length ? main.map((s) => <Star key={s.name} s={s} />) : <span className="zw-empty">{tr({ en: 'no main star', th: 'ไม่มีดาวหลัก' })}</span>}</div>
-                <div className="zw-auxs">{aux.map((s) => <Star key={s.name} s={s} />)}</div>
-                <div className="zw-minor">{minor.map((s) => s.name).join(' ')}</div>
+                <div className="zw-mains">{main.length ? main.map(star) : <span className="zw-empty">{tr({ en: 'no main star', th: 'ไม่มีดาวหลัก' })}</span>}</div>
+                <div className="zw-auxs">{aux.map(star)}</div>
+                {minor.length > 0 && (
+                  <div className="zw-minor" title={minor.map((s) => `${s.name} ${w.minor[s.name] ?? ''}`).join(' · ')}>
+                    {v.more(minor.length)}
+                  </div>
+                )}
               </div>
               <div className="zw-foot">
                 <span className="zw-tags">
-                  {marks.decade === pos && <span className="zw-tag t-decade">大限</span>}
-                  {marks.year === pos && <span className="zw-tag t-year">流年</span>}
-                  {marks.minor === pos && <span className="zw-tag t-minor">小限</span>}
-                  {marks.month === pos && <span className="zw-tag t-month">流月</span>}
-                  {marks.day === pos && <span className="zw-tag t-day">流日</span>}
+                  {marks.decade === pos && <span className="zw-tag t-decade" title="大限">{v.tag.decade}</span>}
+                  {marks.year === pos && <span className="zw-tag t-year" title="流年">{v.tag.year}</span>}
+                  {marks.minor === pos && <span className="zw-tag t-minor" title="小限">{v.tag.minor}</span>}
+                  {marks.month === pos && <span className="zw-tag t-month" title="流月">{v.tag.month}</span>}
+                  {marks.day === pos && <span className="zw-tag t-day" title="流日">{v.tag.day}</span>}
                 </span>
-                <span className="zw-life">{[p.changsheng, p.boshi].filter(Boolean).join(' ')}</span>
                 <span className="zw-name">
-                  <b>{p.name}</b>
-                  {p.isBody && <span className="zw-body">身</span>} <span className="zw-en">{w.palace[p.name].en}</span>
+                  <b>{v.box[p.name]}</b>
+                  {p.isBody && (
+                    <span className="zw-body" title="身宮">
+                      {v.laterLife}
+                    </span>
+                  )}{' '}
+                  <span className="zw-cn">{p.name}</span>
                 </span>
                 <span className="zw-gz">
-                  {p.stem}
-                  {p.branch}
-                  {p.decade && <span className="zw-dec"> {p.decade.start}–{p.decade.end}</span>}
+                  {p.decade && <span className="zw-dec">{v.ages(p.decade.start, p.decade.end)} </span>}
+                  <span className="zw-cn">
+                    {p.stem}
+                    {p.branch}
+                  </span>
                 </span>
               </div>
             </button>

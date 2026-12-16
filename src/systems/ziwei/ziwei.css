@@ -46,3 +46,10 @@
 .zw-key { display: inline-block; padding: 0 0.4rem; border-left: 4px solid; }
 .zw-key.good { border-color: var(--wood); }
 .zw-key.bad { border-color: var(--fire); }
+/* Plain words first on the board, the Chinese names after them in small grey type */
+.zw-cell .zw-star, .zw-cell .zw-name b, .zw-tag, .zw-minor, .zw-body, .zw-empty, .zw-dec { font-family: var(--sans); }
+.zw-cell .zw-star { white-space: normal; overflow-wrap: anywhere; }
+.zw-cn { font-family: var(--cjk); font-size: 0.6rem; color: var(--muted); font-weight: 400; }
+.zw-cell .zw-foot { grid-template-columns: 1fr; }
+.zw-cell .zw-gz { text-align: left; }
+.zw-detail .zw-cn, .zw-centre .zw-cn { font-size: 0.72rem; }

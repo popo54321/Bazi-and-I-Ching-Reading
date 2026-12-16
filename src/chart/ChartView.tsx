@@ -189,7 +189,7 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
           {chart.elements.map((e) => (
             <div key={e.element} className="el-row">
               <span className={`el-name el-${e.element}`}>
-                <span className="cn">{ELEMENT_CN[e.element]}</span> {w.element[e.element]}
+                {w.element[e.element]} <span className="cn muted">{ELEMENT_CN[e.element]}</span>
               </span>
               <div className="bar">
                 <div className={`fill bg-${e.element}`} style={{ width: `${e.percent}%` }} />
