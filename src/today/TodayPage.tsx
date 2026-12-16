@@ -11,7 +11,7 @@ import SlotTimeline from '../calendar/gooddays/SlotTimeline'
 import { ART_NAMES, ART_ORDER, hm, type ArtDay, type ArtId, type Place } from '../calendar/gooddays/types'
 import type { GdPerson } from '../calendar/gooddays/person'
 import { useGdPerson } from '../calendar/gooddays/useGdPerson'
-import { GROUPS, groupOfArt } from '../systems/groups'
+import { FAMILIES, familyOf, groupOfArt } from '../systems/groups'
 import { usePageArt } from '../systems/pageTheme'
 import { BANGKOK } from '../systems/vedic/panchang'
 import { combinedSlots, nextGood, nowIn, slotAt } from './today'
@@ -98,7 +98,7 @@ export default function TodayPage() {
   const together = combinedSlots(arts)
   const here = slotAt(together, now.minute)
   const next = nextGood(together, now.minute)
-  const byGroup = GROUPS.map((g) => ({ g, arts: arts.filter((a) => groupOfArt(a.art) === g.id) })).filter((x) => x.arts.length)
+  const byGroup = FAMILIES.map((g) => ({ g, arts: arts.filter((a) => familyOf(groupOfArt(a.art)).id === g.id) })).filter((x) => x.arts.length)
   const noSlots = arts.filter((a) => !a.slots?.length)
   const events = todayEvents(now.date, together, now.minute, arts, { purpose, place, name: who && person ? who.name : undefined, waking })
 
@@ -248,7 +248,7 @@ export default function TodayPage() {
       {byGroup.map(({ g, arts: list }) => (
         <div key={g.id} className="gd-culture">
           <h4 className="gd-culture-name">
-            {g.name} {g.native !== g.name && <span className="small muted">{g.native}</span>}
+            {tr(g.name)} <span className="small muted">{g.native}</span>
           </h4>
           {list.map((a) => (
             <TodayArt key={a.art} a={a} waking={saved.waking} now={now.minute} />

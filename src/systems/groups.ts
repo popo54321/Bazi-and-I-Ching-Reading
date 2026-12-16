@@ -2,6 +2,7 @@
 // together on one page. This file is the one place the groups are defined.
 import { useEffect, useState } from 'react'
 import { SYSTEMS, type SystemId } from './systems'
+import type { Tr } from '../i18n/lang'
 
 export type GroupId = 'chinese' | 'japanese' | 'korean' | 'thai' | 'indian' | 'western'
 
@@ -68,6 +69,57 @@ export const GROUPS: GroupInfo[] = [
       'Western astrology and numerology both come down from the Hellenistic world: Babylonian sky-watching met Greek geometry in Alexandria, and Pythagoras taught that numbers hold the pattern of things. Modern numerology was shaped in the early 20th century, and Cheiro linked each number to a planet, so the two are often read together.',
   },
 ]
+
+export type FamilyId = 'east' | 'south' | 'west'
+
+/** The three families the cultures belong to: the Chinese family, the Indian family and the West. */
+export interface FamilyInfo {
+  id: FamilyId
+  name: Tr
+  native: string
+  /** Cultures in reading order. */
+  groups: GroupId[]
+  origin: Tr
+}
+
+export const FAMILIES: FamilyInfo[] = [
+  {
+    id: 'east',
+    name: { en: 'East Asian', th: 'เอเชียตะวันออก' },
+    native: '中 · 한 · 日',
+    groups: ['chinese', 'korean', 'japanese'],
+    origin: {
+      en: 'Chinese, Korean and Japanese astrology share one root: yin and yang, the five elements and the Chinese calendar of stems and branches. Korea’s Saju and Japan’s Nine Star Ki took Chinese methods and added rules of their own.',
+      th: 'โหราศาสตร์จีน เกาหลี และญี่ปุ่นมีรากเดียวกัน คือหยินหยาง ธาตุทั้งห้า และปฏิทินจีนที่นับด้วยก้านฟ้ากิ่งดิน ซาจูของเกาหลีและเก้าดาวของญี่ปุ่นรับวิธีของจีนไปแล้วเพิ่มกฎของตัวเอง',
+    },
+  },
+  {
+    id: 'south',
+    name: { en: 'Indian and Thai', th: 'อินเดียและไทย' },
+    native: 'भा · ไทย',
+    groups: ['indian', 'thai'],
+    origin: {
+      en: 'Thai astrology came from India’s Jyotish through the Khmer and Mon courts. Both read the planets against the fixed stars and use the same lunar mansions; Thai astrologers added the weekday of birth, ทักษา and มหาทักษา.',
+      th: 'โหราศาสตร์ไทยรับมาจากโหราศาสตร์อินเดีย (โชฺยติษ) ผ่านราชสำนักเขมรและมอญ ทั้งสองแบบดูดาวเทียบกับดาวฤกษ์ที่อยู่กับที่ และใช้ฤกษ์ชุดเดียวกัน โหรไทยเพิ่มวันเกิด ทักษา และมหาทักษาเข้าไป',
+    },
+  },
+  {
+    id: 'west',
+    name: { en: 'Western', th: 'ตะวันตก' },
+    native: '☉ · 1–9',
+    groups: ['western'],
+    origin: {
+      en: 'Western astrology and numerology both come down from the Greek world of Alexandria.',
+      th: 'โหราศาสตร์ตะวันตกและเลขศาสตร์สืบมาจากโลกกรีกที่เมืองอเล็กซานเดรีย',
+    },
+  },
+]
+
+export const familyInfo = (id: FamilyId): FamilyInfo => FAMILIES.find((f) => f.id === id)!
+/** The family a culture belongs to. */
+export const familyOf = (g: GroupId): FamilyInfo => FAMILIES.find((f) => f.groups.includes(g))!
+/** Every art of a family, culture by culture. */
+export const familyArts = (f: FamilyInfo): SystemId[] => f.groups.flatMap((g) => GROUPS.find((x) => x.id === g)!.arts)
 
 export const groupInfo = (id: GroupId): GroupInfo => GROUPS.find((g) => g.id === id)!
 

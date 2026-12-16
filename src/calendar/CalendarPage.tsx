@@ -8,7 +8,8 @@ import NumerologyCalendar from '../systems/numerology/NumerologyCalendar'
 import FlyingStarsCalendar from '../systems/flyingstars/FlyingStarsCalendar'
 import ZiweiCalendar from '../systems/ziwei/ZiweiCalendar'
 import VedicCalendar from '../systems/vedic/VedicCalendar'
-import { GROUPS, groupOfArt } from '../systems/groups'
+import { FAMILIES, familyArts, familyOf, groupOfArt } from '../systems/groups'
+import { tr } from '../i18n/lang'
 import { groupThemeStyle, themeStyle } from '../systems/themes'
 import { usePageArt } from '../systems/pageTheme'
 import '../systems/thai/thai.css'
@@ -40,17 +41,16 @@ export default function CalendarPage() {
     localStorage.setItem(KEY, a)
   }
   usePageArt(art)
-  const group = groupOfArt(art)
-  // Calendars of the chosen group, in the group's order.
-  const inGroup = GROUPS.find((g) => g.id === group)!.arts.map((id) => ARTS.find((a) => a.id === id)!)
+  const family = familyOf(groupOfArt(art))
+  // Calendars of the chosen family, culture by culture.
+  const inGroup = familyArts(family).map((id) => ARTS.find((a) => a.id === id)!)
   return (
     <>
       <div className="cal-groups">
         <span className="small muted">Calendar of:</span>
-        {GROUPS.map((g) => (
-          <button key={g.id} className={`person-chip${group === g.id ? ' active' : ''}`} style={groupThemeStyle(g.id)} onClick={() => group !== g.id && pick(g.arts[0] as Art)}>
-            {g.name}
-            {g.native !== g.name && <span className="small"> {g.native}</span>}
+        {FAMILIES.map((f) => (
+          <button key={f.id} className={`person-chip${family.id === f.id ? ' active' : ''}`} style={groupThemeStyle(f.groups[0])} onClick={() => family.id !== f.id && pick(familyArts(f)[0] as Art)}>
+            {tr(f.name)} <span className="small">{f.native}</span>
           </button>
         ))}
       </div>

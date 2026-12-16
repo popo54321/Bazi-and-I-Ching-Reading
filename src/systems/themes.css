@@ -56,3 +56,10 @@
   .together-fact { grid-template-columns: 1fr; gap: 0; }
 }
 .systems-group { margin-bottom: 1.6rem; }
+
+/* Families: the East Asian, Indian and Thai, and Western families of cultures. */
+.family-head { border-top: 4px solid var(--accent); }
+.family-head h2 { margin-top: 0; }
+.family-head .native { font-size: 0.8em; color: var(--muted); margin-left: 0.3rem; }
+.family-culture + .family-culture { margin-top: 1.6rem; }
+.family-title { margin: 1.6rem 0 0.5rem; }
