@@ -8,7 +8,7 @@ import { vedicFromChart } from './reading'
 import { KARANA_GLOSS, SPECIAL_TEXT, YOGA_GLOSS } from './texts'
 import { KARANA_GLOSS_TH, KARANA_NAME_TH, LUNAR_MONTH_TH, SPECIAL_NAME_TH, SPECIAL_TH, TARA_TH, VARA_TH, WEEKDAY_TH, YOGA_GLOSS_TH, YOGA_NAME_TH, tithiNameTh } from './texts.th'
 import { NAKSHATRA_TH, SIGN_TH } from 'suriyayatra'
-import { tr, useLang, getLang } from '../../i18n/lang'
+import { useLang, getLang, pick } from '../../i18n/lang'
 import { thaiList } from '../../i18n/thai'
 import { VD_CAL } from './plainCalendar'
 import { CAL_WORDS } from '../../calendar/plainDay'
@@ -17,6 +17,7 @@ import { NAKSHATRAS, RASHI, SIGN_EN, VARA, YOGAS, fmtTime, karanaName, nakLord, 
 import '../../calendar/calendar.css'
 import './vedic.css'
 import type { CalendarDayHook } from '../types'
+import { VEDIC_CALENDAR_WORDS as W } from './calendarWords'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
@@ -75,13 +76,13 @@ export default function VedicCalendar({ day: hook }: { day?: CalendarDayHook }) 
 
   return (
     <div className="calendar vd-cal">
-      <h2>{tr({ en: 'Hindu calendar पञ्चाङ्ग · Panchang', th: 'ปฏิทินฮินดู पञ्चाङ्ग · ปัญจางค์' })}</h2>
+      <h2>{pick(W).hinduCalendarPanchang}</h2>
       <div className="controls">
         <label>
-          {tr({ en: 'Year', th: 'ปี (ค.ศ.)' })} <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
+          {pick(W).year} <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
         </label>
         <label>
-          {tr({ en: 'Month', th: 'เดือน' })}
+          {pick(W).month}
           <select value={ym.month} onChange={(e) => set({ month: Number(e.target.value) })}>
             {MONTHS.map((m, k) => (
               <option key={m} value={k + 1}>{th ? MONTHS_TH[k] : m}</option>
@@ -89,7 +90,7 @@ export default function VedicCalendar({ day: hook }: { day?: CalendarDayHook }) 
           </select>
         </label>
         <label>
-          {tr({ en: 'Place', th: 'สถานที่' })}
+          {pick(W).place}
           <select
             value={usePersonPlace && me?.place ? 'person' : 'bangkok'}
             onChange={(e) => {
@@ -98,27 +99,27 @@ export default function VedicCalendar({ day: hook }: { day?: CalendarDayHook }) 
             }}
           >
             {me?.place && <option value="person">{th ? `${placeTh(me.place.name)} (สถานที่เกิดของ${me.name})` : `${me.place.name} (${me.name}’s birth place)`}</option>}
-            <option value="bangkok">{tr({ en: 'Bangkok', th: 'กรุงเทพฯ' })}</option>
+            <option value="bangkok">{pick(W).bangkok}</option>
           </select>
         </label>
       </div>
-      {!ok && <p className="error">{tr({ en: 'This calendar covers 1800 to 2200, away from the polar circles.', th: 'ปฏิทินนี้ใช้ได้ตั้งแต่ปี 1800 ถึง 2200 และใช้ไม่ได้ในเขตขั้วโลก' })}</p>}
+      {!ok && <p className="error">{pick(W).thisCalendarCovers1800}</p>}
       <p className="small muted">
         {th
           ? `เวลาทั้งหมดเป็นเวลาของ${placeTh(place.name)} (${place.timeZone}) วันแบบฮินดูนับจากพระอาทิตย์ขึ้นถึงพระอาทิตย์ขึ้นวันถัดไป แต่ละช่องจึงบอกดิถี (วันทางจันทรคติ) และฤกษ์ (ที่อยู่ของดวงจันทร์) ตอนพระอาทิตย์ขึ้น เดือนจันทรคติ (แบบอมานตะ นับจากวันดับถึงวันดับ): ${months.join(' ')}`
           : `Times are for ${place.name} (${place.timeZone}). Each Hindu day runs from sunrise to sunrise, so each square shows the tithi (lunar day) and nakshatra (Moon’s mansion) at sunrise. Lunar month${months.length > 1 ? 's' : ''} (amanta, new moon to new moon): ${months.join(', ')}.`}
       </p>
       <div className="vd-legend">
-        <span><i className="vd-key today" /> {tr({ en: 'today', th: 'วันนี้' })}</span>
-        <span><i className="vd-key gen-good" /> {tr({ en: 'generally good for new starts', th: 'โดยรวมเหมาะกับการเริ่มเรื่องใหม่' })}</span>
-        <span><i className="vd-key gen-bad" /> {tr({ en: 'avoid new starts (empty tithi, new moon, Bhadra or harsh yoga)', th: 'ไม่ควรเริ่มเรื่องใหม่ (ดิถีว่าง วันดับ ภัทรา หรือโยคร้าย)' })}</span>
+        <span><i className="vd-key today" /> {pick(W).today}</span>
+        <span><i className="vd-key gen-good" /> {pick(W).generallyGoodForNew}</span>
+        <span><i className="vd-key gen-bad" /> {pick(W).avoidNewStartsEmpty}</span>
         {me && (
           <>
             <span><i className="vd-key good" /> {th ? `ดีสำหรับ${me.name} (ตาราพละและจันทรพละดีทั้งคู่)` : `good for ${me.name} (Tara Bala and Chandra Bala both strong)`}</span>
             <span><i className="vd-key bad" /> {th ? `ยากสำหรับ${me.name} (ฤกษ์ไม่ดี หรือดวงจันทร์อยู่ภพที่ 8)` : `difficult for ${me.name} (bad star or Moon 8th)`}</span>
           </>
         )}
-        <span><b className="vd-mark holy">{tr({ en: 'Ekadashi', th: 'เอกาทศี' })}</b> {tr({ en: 'fasting day and other holy days', th: 'วันถือศีลอดและวันศักดิ์สิทธิ์อื่นๆ' })}</span>
+        <span><b className="vd-mark holy">{pick(W).ekadashi}</b> {pick(W).fastingDayAndOther}</span>
       </div>
       <div className="grid">
         {(th ? WEEK_TH : WEEK).map((w) => (
@@ -140,7 +141,7 @@ export default function VedicCalendar({ day: hook }: { day?: CalendarDayHook }) 
               {d.special.map((s) => (
                 <span key={s} className="vd-mark holy">{th ? SPECIAL_NAME_TH[s] : s}</span>
               ))}
-              {pd?.cb.house === 8 && <span className="vd-mark bad" title={tr({ en: 'Moon 8th (Chandrashtama)', th: 'จันทร์ภพ 8 (จันทราษฏมะ)' })}>{vc.cell.moon8}</span>}
+              {pd?.cb.house === 8 && <span className="vd-mark bad" title={pick(W).moon8thChandrashtama}>{vc.cell.moon8}</span>}
               <span className="vd-tithi" title={th ? `${tithiNameTh(t)} · ${NAKSHATRA_TH[d.nakshatras[0].index]}` : `${tithiName(t)} · ${NAKSHATRAS[d.nakshatras[0].index]}`}>{vc.lunarShort(t <= 15, ((t - 1) % 15) + 1)}</span>
             </button>
           )

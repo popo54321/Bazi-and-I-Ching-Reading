@@ -24,6 +24,8 @@ import DayVerdict from './DayVerdict'
 import DayLuck from './DayLuck'
 import RightNowList from './RightNowList'
 import TodayArt from './TodayArt'
+import { TODAY_PAGE_WORDS as W } from './words'
+import { pick as pickWords } from '../../i18n/lang'
 
 /**
  * The person's reading for one day: every art's verdict, the hours, lucky
@@ -85,23 +87,20 @@ export function DayReading({ iso: day, head }: { iso?: string; head?: ReactNode 
         <b>
           {tr(WEEK[weekday])} {iso}
         </b>{' '}
-        · {pick({ en: `${hm(now.minute)} in ${place.name}`, th: `${hm(now.minute)} น. ที่${placeName(place)}` }, { en: `times are for ${place.name}`, th: `เวลาตาม${placeName(place)}` })}
+        · {pick({ en: W.en.in(hm(now.minute), place.name, placeName(place)), th: W.th.in(hm(now.minute), place.name, placeName(place)) }, { en: W.en.timesAreFor(place.name, placeName(place)), th: W.th.timesAreFor(place.name, placeName(place)) })}
         {who ? (
-          <span className="muted"> · {tr({ en: `for ${who.name}`, th: `ของ${who.name}` })}</span>
+          <span className="muted"> · {pickWords(W).for(who.name)}</span>
         ) : (
           <span className="muted">
             {' '}
             ·{' '}
-            {tr({
-              en: 'a general reading: enter birth details on the Birth details tab to make it personal',
-              th: 'ดวงทั่วไป ถ้าอยากได้ดวงเฉพาะตัว กรอกข้อมูลเกิดที่แท็บข้อมูลเกิด',
-            })}
+            {pickWords(W).aGeneralReadingEnter}
           </span>
         )}
       </p>
 
       <DayControls purpose={purpose} saved={saved} set={set} who={who} allArts={allArts} toggle={toggle} />
-      {arts.length === 0 && <p className="card small">{tr({ en: 'No art is chosen. Tap an art above to show it.', th: 'ยังไม่ได้เลือกศาสตร์ แตะชื่อศาสตร์ด้านบนเพื่อแสดง' })}</p>}
+      {arts.length === 0 && <p className="card small">{pickWords(W).noArtIsChosen}</p>}
 
       {verdict && (
         <DayVerdict
@@ -128,19 +127,13 @@ export function DayReading({ iso: day, head }: { iso?: string; head?: ReactNode 
       {live && <RightNowList arts={arts} nowMinute={now.minute} />}
       {noSlots.length > 0 && (
         <p className="small muted">
-          {tr({
-            en: `${noSlots.map((a) => artName(a.art)).join(', ')} ${noSlots.length > 1 ? 'judge' : 'judges'} the whole day only, so ${noSlots.length > 1 ? 'they are' : 'it is'} left out of the hour-by-hour bar.`,
-            th: `${thaiList(noSlots.map((a) => artName(a.art)))} ดูทั้งวันอย่างเดียว จึงไม่ได้อยู่ในแถบรายชั่วโมง`,
-          })}
+          {pickWords(W).theWholeDayOnly(noSlots.map((a) => artName(a.art)).join(', '), noSlots.length > 1 ? 'judge' : 'judges', noSlots.length > 1 ? 'they are' : 'it is', thaiList(noSlots.map((a) => artName(a.art))))}
         </p>
       )}
 
-      <h3>{tr({ en: 'Each art through the day', th: 'แต่ละศาสตร์ตลอดวัน' })}</h3>
+      <h3>{pickWords(W).eachArtThroughThe}</h3>
       <p className="small muted">
-        {tr({
-          en: `The bars rate each art’s hours for “${purpose.en}”. Change “What for” at the top to rate them for something else. Each hour says what it is good for and why it got its rating.`,
-          th: `แถบสีให้คะแนนชั่วโมงของแต่ละศาสตร์สำหรับเรื่อง “${purpose.th}” เปลี่ยน “ทำอะไร” ด้านบนเพื่อดูคะแนนสำหรับเรื่องอื่น แต่ละช่วงเวลาบอกไว้ว่าเหมาะกับอะไร และทำไมได้คะแนนเท่านั้น`,
-        })}
+        {pickWords(W).theBarsRateEach(purpose.en, purpose.th)}
       </p>
       {byGroup.map(({ g, arts: list }) => (
         <div key={g.id} className="gd-culture">
@@ -153,18 +146,12 @@ export function DayReading({ iso: day, head }: { iso?: string; head?: ReactNode 
         </div>
       ))}
       <p className="small muted">
-        {tr({
-          en: 'Each art rates the hours in its own way. Treat it as a tradition to think about, not a promise of how things will go.',
-          th: 'แต่ละศาสตร์ให้คะแนนชั่วโมงด้วยวิธีของตัวเอง ใช้เป็นความเชื่อไว้ประกอบการคิด ไม่ใช่คำสัญญาว่าจะเป็นอย่างนั้น',
-        })}
+        {pickWords(W).eachArtRatesThe}
       </p>
       <details className="today-details small">
-        <summary>{tr({ en: 'Details: how each art counts the hours', th: 'รายละเอียด: แต่ละศาสตร์นับชั่วโมงอย่างไร' })}</summary>
+        <summary>{pickWords(W).detailsHowEachArt}</summary>
         <p className="today-term">
-          {tr({
-            en: 'The twelve double hours in Chinese and Korean, the Thai ยามอัฐกาล watches, Hindu muhurta periods and Rahu Kalam, Western planetary hours, Japanese 六曜 time windows and Zi Wei 流時.',
-            th: 'จีนและเกาหลีใช้สิบสองยามแบบจีน ไทยใช้ยามอัฐกาล ฮินดูใช้มุหูรตะและราหูกาล ตะวันตกใช้ชั่วโมงดาว ญี่ปุ่นใช้ช่วงเวลาของ 六曜 และจื่อเวยใช้ 流時',
-          })}
+          {pickWords(W).theTwelveDoubleHours}
         </p>
       </details>
     </div>

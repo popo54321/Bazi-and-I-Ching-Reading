@@ -6,7 +6,7 @@
 import type { Tr } from '../i18n/lang'
 import type { Element } from '../core/ganzhi'
 import { GENERATES } from '../core/ganzhi'
-import type { ArtId } from '../arts/types'
+import type { ArtId } from '../arts/ids'
 
 export interface Swatch {
   hex: string

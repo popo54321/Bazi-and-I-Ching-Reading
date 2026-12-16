@@ -1,19 +1,15 @@
 // Shared types and helpers for the Compatibility page: two people compared in each art.
 import type { GdPerson } from '../calendar/gooddays/person'
 import type { NameEntry } from '../arts/numerology/names'
-import { EN, type MatchWords } from './words'
+import { EN } from './words'
+import type { MatchWords } from './words.types'
 import type { MatchTone } from '../core/tone'
-import type { ArtId } from '../arts/types'
+import type { ArtId } from '../arts/ids'
+import type { Bond, Purpose, Topic } from './kinds'
 
-/**
- * What the two people are to each other. Each art weighs its rules differently for each.
- * love: partner or marriage; business: business partners; coworker: colleague or boss;
- * friend; parent: parent and child; siblings: brothers and sisters.
- */
-export type Purpose = 'love' | 'business' | 'coworker' | 'friend' | 'parent' | 'siblings'
+export type { Bond, Purpose, Topic } from './kinds'
+
 export const PURPOSES: Purpose[] = ['love', 'business', 'coworker', 'friend', 'parent', 'siblings']
-/** The broad kind of bond: a couple, people who work together, or family and friends. */
-export type Bond = 'love' | 'work' | 'kin'
 export const bondOf = (p: Purpose): Bond => (p === 'love' ? 'love' : p === 'business' || p === 'coworker' ? 'work' : 'kin')
 /** A weight for a couple, for people who work together, and halfway between for family and friends. */
 export const byPurpose = (purpose: Purpose, love: number, business: number) => {
@@ -22,8 +18,6 @@ export const byPurpose = (purpose: Purpose, love: number, business: number) => {
 }
 export const isPurpose = (x: unknown): x is Purpose => PURPOSES.includes(x as Purpose)
 export type { MatchTone } from '../core/tone'
-/** What a hard point is about, so the advice can group the arts' warnings and say what to do. */
-export type Topic = 'talk' | 'money' | 'pressure' | 'temper' | 'change' | 'plans' | 'space' | 'worry' | 'home' | 'luck' | 'health' | 'pace' | 'feelings'
 
 export interface MatchPerson extends GdPerson {
   /** The names saved on the Numerology page, when there are any. */

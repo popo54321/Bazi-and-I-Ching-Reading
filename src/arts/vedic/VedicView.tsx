@@ -24,12 +24,13 @@ import {
   ordinal,
   type VedicChart,
 } from './vedic'
-import { pick, tr, useLang, type Lang } from '../../i18n/lang'
+import { pick, useLang, type Lang } from '../../i18n/lang'
 import { VEDIC_VIEW, type Labelled } from './plainView'
 import { plainLed } from '../../systems/plainLed'
 import { Head, Note } from '../../systems/PlainTerm'
 import '../western/western.css'
 import './vedic.css'
+import { VEDIC_VIEW_WORDS as W } from './viewWords'
 
 type Style = 'north' | 'south'
 
@@ -139,7 +140,7 @@ export default function VedicView({ chart: base, name }: { chart: ChartResult; n
           <summary>{v.details}</summary>
           <p>{v.method(fmtDms(chart.ayanamsa))}</p>
           <p>
-            {v.d9Line} {chart.lagnaKnown ? `${tr({ en: 'Lagna', th: 'ลัคนา' })} ${signOf(chart.lagna.d9)}${th ? ' · ' : ', '}` : ''}
+            {v.d9Line} {chart.lagnaKnown ? `${pick(W).lagna} ${signOf(chart.lagna.d9)}${th ? ' · ' : ', '}` : ''}
             {chart.grahas.map((x) => `${planet(x.key)} ${signOf(x.d9)}`).join(th ? ' · ' : ', ')}
           </p>
         </details>
@@ -284,7 +285,7 @@ export default function VedicView({ chart: base, name }: { chart: ChartResult; n
           </li>
         </ul>
       </section>
-      <ReadingView reading={shown} title={tr({ en: 'Your reading', th: 'คำทำนายดวงกำเนิด' })} />
+      <ReadingView reading={shown} title={pick(W).yourReading} />
       <CopyText text={vedicText(chart, name, today, exEn)} />
     </>
   )

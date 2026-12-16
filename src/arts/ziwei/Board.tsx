@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react'
 import { BRANCHES } from '../../core/ganzhi'
-import { pick, tr, useLang } from '../../i18n/lang'
+import { pick, useLang } from '../../i18n/lang'
 import { ZIWEI_WORDS } from './words'
 import type { ZiweiChart } from './chart'
 import type { StarPlacement } from './stars'
 import { brightMark, starPlain, ZIWEI_VIEW } from './plainView'
+import { ZIWEI_VIEW_WORDS as W } from './viewWords'
 
 /** The standard ring layout: 巳午未申 on top, 寅丑子亥 at the bottom. */
 const GRID: { pos: number; row: number; col: number }[] = [
@@ -50,7 +51,7 @@ export default function Board({ chart, marks = {}, selected, onSelect, centre }:
           return (
             <button key={pos} className={cls} style={{ gridRow: row, gridColumn: col }} onClick={() => onSelect?.(pos)} title={w.palace[p.name].theme}>
               <div className="zw-stars">
-                <div className="zw-mains">{main.length ? main.map(star) : <span className="zw-empty">{tr({ en: 'no main star', th: 'ไม่มีดาวหลัก' })}</span>}</div>
+                <div className="zw-mains">{main.length ? main.map(star) : <span className="zw-empty">{pick(W).noMainStar}</span>}</div>
                 <div className="zw-auxs">{aux.map(star)}</div>
                 {minor.length > 0 && (
                   <div className="zw-minor" title={minor.map((s) => `${s.name} ${w.minor[s.name] ?? ''}`).join(' · ')}>

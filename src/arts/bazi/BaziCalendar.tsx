@@ -25,7 +25,7 @@ import { assessPillar, type Verdict } from './flow';
 import type { PillarKey, SimplePillar } from './pillars';
 import type { StrengthResult } from './strength';
 import { activityWord, almanacFor, directionWord, OFFICER_TH } from '../../core/almanac/almanac';
-import { tr, useLang, type Lang } from '../../i18n/lang';
+import { tr, useLang, type Lang, pick } from '../../i18n/lang';
 import { thaiList } from '../../i18n/thai';
 import { TEN_GOD as TEN_GOD_TH, TH as BAZI_TH } from './words.th';
 import type { Relation } from '../../core/ganzhi';
@@ -41,6 +41,7 @@ import { godUse } from '../../calendar/gooddays/hourUse';
 import { OFFICERS } from '../saju/almanac';
 import { OFFICER_TH as OFFICER_TH_KO } from '../saju/almanac.th';
 import type { CalendarDayHook } from '../types';
+import { BAZI_CALENDAR_WORDS as W } from './calendarWords'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -52,7 +53,7 @@ function loadSettings(): Settings {
 function parseChartText(text: string, lang: Lang): { chart?: NatalChart; error?: string } {
   const parts = text.trim().split(/\s+/).filter(Boolean);
   if (!parts.length) return {};
-  if (parts.length < 3) return { error: tr({ en: 'Enter at least year, month and day pillars, e.g. 庚午 戊寅 甲子 丙寅', th: 'ใส่อย่างน้อยเสาปี เสาเดือน และเสาวัน เช่น 庚午 戊寅 甲子 丙寅' }, lang) };
+  if (parts.length < 3) return { error: pick(W, lang).enterAtLeastYear };
   try {
     const [year, month, day, hour] = parts;
     return { chart: parseChart({ year, month, day, hour }) };
@@ -99,7 +100,7 @@ function DayCell({ d, chart, personal, selected, onSelect, lang }: { d: Calendar
   const you = CAL_WORDS[lang].cellYou;
   const lunar = d.lunar.day === '初一' ? `${d.lunar.leap ? '闰' : ''}${d.lunar.month}月` : d.lunar.day;
   return (
-    <button className={`day ${selected ? 'selected' : ''} ${v ? `v-${v}` : ''}`} onClick={onSelect} title={v ? tr({ en: `For you: ${v}`, th: `สำหรับคุณ: ${BAZI_TH.verdict[v]}` }, lang) : undefined}>
+    <button className={`day ${selected ? 'selected' : ''} ${v ? `v-${v}` : ''}`} onClick={onSelect} title={v ? pick(W, lang).forYou(v, BAZI_TH.verdict[v]) : undefined}>
       <span className="date">{Number(d.date.slice(8))}</span>
       <span className={`plain-word ${tone ?? ''}`} title={`建除 ${d.officer}`}>{officerWord(d.officer, lang)}</span>
       {v && v !== 'mixed' && <span className={`plain-word ${v === 'favourable' ? 'good' : 'bad'}`}>{v === 'favourable' ? you.good : you.bad}</span>}
@@ -109,11 +110,11 @@ function DayCell({ d, chart, personal, selected, onSelect, lang }: { d: Calendar
       {i && (
         <span className="marks">
           <span className="plain-word" title={`十神 ${i.stemTenGod}`}>{PLAIN_LUCK[lang].godShort[i.stemTenGod]}</span>
-          {harmony && <span className="dot harmony" title={tr({ en: 'harmony', th: 'เข้ากัน' }, lang)} />}
-          {tension && <span className="dot tension" title={tr({ en: 'tension', th: 'ขัดกัน' }, lang)} />}
+          {harmony && <span className="dot harmony" title={pick(W, lang).harmony} />}
+          {tension && <span className="dot tension" title={pick(W, lang).tension} />}
         </span>
       )}
-      <span className="cal-term" title={tr({ en: `Lunar day ${lunar}, day pillar ${pillarText(d.day)}`, th: `วันจันทรคติ ${lunar} เสาวัน ${pillarText(d.day)}` }, lang)}>
+      <span className="cal-term" title={pick(W, lang).lunarDayDayPillar(lunar, pillarText(d.day))}>
         {lunar} <span className={el(d.day.stem)}>{pillarText(d.day)}</span>
       </span>
     </button>
@@ -252,8 +253,8 @@ export function CalendarView({ day: hook }: { day?: CalendarDayHook }) {
     setUndo(resetLoses(s, ziHourRule) ? before : null);
     setResetNote(
       s.chart.trim()
-        ? tr({ en: `Back to the defaults. The chart you typed, ${s.chart.trim()}, is cleared.`, th: `กลับเป็นค่าเริ่มต้นแล้ว ลบดวงที่พิมพ์ไว้ (${s.chart.trim()}) แล้ว` }, lang)
-        : tr({ en: 'Back to the defaults.', th: 'กลับเป็นค่าเริ่มต้นแล้ว' }, lang),
+        ? pick(W, lang).backToTheDefaults(s.chart.trim())
+        : pick(W, lang).backToTheDefaults2,
     );
   };
   const undoReset = () => {
@@ -286,19 +287,19 @@ export function CalendarView({ day: hook }: { day?: CalendarDayHook }) {
   const copy = async (whole: boolean) => {
     await navigator.clipboard.writeText(toMarkdown(exportInput(whole)));
     setNote(
-      tr({ en: `Copied ${whole ? 'the whole year' : MONTHS[s.month - 1]} as Markdown. Paste it into Claude.`, th: `คัดลอก${whole ? 'ทั้งปี' : `เดือน${MONTHS_TH[s.month - 1]}`}เป็น Markdown แล้ว วางลงใน Claude ได้เลย` }, lang),
+      pick(W, lang).copiedAsMarkdownPaste(whole ? 'the whole year' : MONTHS[s.month - 1], whole ? 'ทั้งปี' : `เดือน${MONTHS_TH[s.month - 1]}`),
     );
   };
 
   return (
     <div className="calendar">
-      <h2>{tr({ en: 'Bazi calendar 萬年曆', th: 'ปฏิทินดวงจีน 萬年曆' }, lang)}</h2>
+      <h2>{pick(W, lang).baziCalendar}</h2>
       <div className="controls">
         <label>
-          {tr({ en: 'Year', th: 'ปี' }, lang)} <NumberInput value={s.year} min={MIN_YEAR} max={MAX_YEAR} size={6} onValue={(year) => update({ year })} />
+          {pick(W, lang).year} <NumberInput value={s.year} min={MIN_YEAR} max={MAX_YEAR} size={6} onValue={(year) => update({ year })} />
         </label>
         <label>
-          {tr({ en: 'Month', th: 'เดือน' }, lang)}
+          {pick(W, lang).month}
           <select value={s.month} onChange={(e) => update({ month: Number(e.target.value) })}>
             {MONTHS.map((m, k) => (
               <option key={m} value={k + 1}>{monthName(k)}</option>
@@ -306,19 +307,19 @@ export function CalendarView({ day: hook }: { day?: CalendarDayHook }) {
           </select>
         </label>
         <label>
-          {tr({ en: 'Time zone (UTC±hours)', th: 'เขตเวลา (UTC ± ชั่วโมง)' }, lang)} <NumberInput value={s.utcOffset} min={-12} max={14} step={0.5} size={5} onValue={(utcOffset) => update({ utcOffset })} />
+          {pick(W, lang).timeZoneUtcHours} <NumberInput value={s.utcOffset} min={-12} max={14} step={0.5} size={5} onValue={(utcOffset) => update({ utcOffset })} />
         </label>
         <label>
-          {tr({ en: 'Hour 23:00–00:00 belongs to', th: 'ช่วง 23:00–00:00 นับเป็น' }, lang)}
+          {pick(W, lang).hour230000}
           <select value={ziHourRule} onChange={(e) => setZiHourRule(e.target.value as ZiHourRule)}>
-            <option value="next-day">{tr({ en: 'the next day', th: 'วันถัดไป' }, lang)}</option>
-            <option value="same-day">{tr({ en: 'the same day', th: 'วันเดิม' }, lang)}</option>
+            <option value="next-day">{pick(W, lang).theNextDay}</option>
+            <option value="same-day">{pick(W, lang).theSameDay}</option>
           </select>
         </label>
         <label className="wide">
-          {tr({ en: 'Chart to compare (year month day hour)', th: 'ดวงที่ใช้เทียบ (ปี เดือน วัน ยาม)' }, lang)} <input placeholder={my ? myChartText(my) : '庚午 戊寅 甲子 丙寅'} value={s.chart} onChange={(e) => update({ chart: e.target.value })} />
+          {pick(W, lang).chartToCompareYear} <input placeholder={my ? myChartText(my) : '庚午 戊寅 甲子 丙寅'} value={s.chart} onChange={(e) => update({ chart: e.target.value })} />
         </label>
-        {my && !usingMine && <button className="btn" onClick={() => update({ chart: '' })}>{tr({ en: 'Use my chart', th: 'ใช้ดวงของฉัน' }, lang)}</button>}
+        {my && !usingMine && <button className="btn" onClick={() => update({ chart: '' })}>{pick(W, lang).useMyChart}</button>}
         <button
           type="button"
           className="btn secondary cal-reset"
@@ -326,7 +327,7 @@ export function CalendarView({ day: hook }: { day?: CalendarDayHook }) {
           disabled={atDefaults(s, ziHourRule)}
           aria-describedby="cal-reset-help"
         >
-          {tr({ en: 'Reset to defaults', th: 'กลับไปค่าเริ่มต้น' }, lang)}
+          {pick(W, lang).resetToDefaults}
         </button>
       </div>
       <p id="cal-reset-help" className="small muted cal-reset-help">
@@ -344,12 +345,12 @@ export function CalendarView({ day: hook }: { day?: CalendarDayHook }) {
           <>
             {' '}
             <button type="button" className="link-btn" onClick={undoReset}>
-              {tr({ en: 'Undo', th: 'ย้อนกลับ' }, lang)}
+              {pick(W, lang).undo}
             </button>
           </>
         )}
       </p>
-      {!yearOk && <p className="error">{tr({ en: `Year must be from ${MIN_YEAR} to ${MAX_YEAR}.`, th: `ปีต้องอยู่ระหว่าง ${MIN_YEAR} ถึง ${MAX_YEAR}` }, lang)}</p>}
+      {!yearOk && <p className="error">{pick(W, lang).yearMustBeFrom(MIN_YEAR, MAX_YEAR)}</p>}
       {chartError && <p className="error">{chartError}</p>}
       {usingMine && (
         <p className="small muted">
@@ -376,21 +377,21 @@ export function CalendarView({ day: hook }: { day?: CalendarDayHook }) {
       {sel && hook?.panel(sel.date)}
 
       <div className="export">
-        <button onClick={() => copy(false)}>{tr({ en: 'Copy month for Claude', th: 'คัดลอกเดือนนี้ไปให้ Claude' }, lang)}</button>
-        <button onClick={() => copy(true)}>{tr({ en: 'Copy year for Claude', th: 'คัดลอกทั้งปีไปให้ Claude' }, lang)}</button>
-        <button onClick={() => download(`bazi-calendar-${s.year}.csv`, toCsv(exportInput(true)), 'text/csv')}>{tr({ en: 'Download year as CSV', th: 'ดาวน์โหลดทั้งปีเป็น CSV' }, lang)}</button>
+        <button onClick={() => copy(false)}>{pick(W, lang).copyMonthForClaude}</button>
+        <button onClick={() => copy(true)}>{pick(W, lang).copyYearForClaude}</button>
+        <button onClick={() => download(`bazi-calendar-${s.year}.csv`, toCsv(exportInput(true)), 'text/csv')}>{pick(W, lang).downloadYearAsCsv}</button>
         {note && <span className="note">{note}</span>}
       </div>
 
       <section>
-        <h2>{tr({ en: `Solar terms ${s.year}`, th: `ยี่สิบสี่สารท ปี ${s.year}` }, lang)}</h2>
+        <h2>{pick(W, lang).solarTerms(s.year)}</h2>
         <table>
           <tbody>
             {terms.map((t) => (
               <tr key={t.zh} className={t.kind}>
                 <td>{t.zh}</td>
                 <td>{th ? (SOLAR_TERM_TH[t.zh] ?? t.en) : t.en}</td>
-                <td>{t.kind === 'jie' ? tr({ en: `starts ${t.monthBranch} month`, th: `เริ่มเดือน ${t.monthBranch}` }, lang) : ''}</td>
+                <td>{t.kind === 'jie' ? pick(W, lang).startsMonth(t.monthBranch) : ''}</td>
                 <td>{`${String(t.at.day).padStart(2, '0')} ${th ? MONTHS_SHORT_TH[t.at.month - 1] : MONTHS[t.at.month - 1].slice(0, 3)} ${String(t.at.hour).padStart(2, '0')}:${String(t.at.minute).padStart(2, '0')}`}</td>
               </tr>
             ))}

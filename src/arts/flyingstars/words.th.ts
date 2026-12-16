@@ -5,7 +5,7 @@ import { thaiList } from '../../i18n/thai'
 import { PALACE_TH, type Element } from '../../core/luoshu'
 import type { FormationId, MansionStar, Mountain, Palace, Star, Timeliness } from './flyingstars'
 import { PALACE_ZH, type FlyingStarText } from './texts'
-import type { FlyingStarsWords, GoodFor, Group } from './words'
+import type { FlyingStarsWords, GoodFor, Group } from './words.types'
 
 const list = thaiList
 const P = PALACE_TH

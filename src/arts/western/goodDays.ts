@@ -10,7 +10,7 @@ import { zoneOffsetMinutes } from '../../chart/engine/time'
 import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from '../../calendar/gooddays/types'
 import { forPurpose, ruleId } from '../../calendar/purposes'
 import { gdWords } from '../../calendar/gooddays/wordSet'
-import type { GoodDaysWords } from '../../calendar/gooddays/words'
+import type { GoodDaysWords } from '../../calendar/gooddays/words.types'
 import { WAKING } from '../../core/time'
 
 /** Purposes that involve cutting, which the old Full Moon rule keeps away from. */

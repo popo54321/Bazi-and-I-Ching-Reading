@@ -4,7 +4,8 @@
 import { setActive } from './people'
 import PersonSelect from './PersonSelect'
 import { useActivePerson } from './usePerson'
-import { tr, getLang } from '../i18n/lang'
+import { getLang, pick } from '../i18n/lang'
+import { PEOPLE_WORDS as W } from './words'
 
 const EDIT = '__edit'
 
@@ -12,7 +13,7 @@ export default function PersonSwitch({ onEdit }: { onEdit: () => void }) {
   const { person } = useActivePerson()
   return (
     <label className="person-switch">
-      <span>{tr({ en: 'Reading for', th: 'ดูดวงของ' })}</span>
+      <span>{pick(W).readingFor}</span>
       <PersonSelect
         value={person.id}
         onChange={(id) => {
@@ -21,7 +22,7 @@ export default function PersonSwitch({ onEdit }: { onEdit: () => void }) {
         }}
         lang={getLang()}
         markMe
-        extra={{ value: EDIT, label: tr({ en: 'Add or edit people…', th: 'เพิ่มหรือแก้ไขรายชื่อ…' }) }}
+        extra={{ value: EDIT, label: pick(W).addOrEditPeople }}
       />
     </label>
   )

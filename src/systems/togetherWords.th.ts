@@ -20,7 +20,7 @@ import { BAZI_TOGETHER_TH, E, VERDICT, els } from '../arts/bazi/togetherWords.th
 import { ZIWEI_TOGETHER_TH, tam, zwStars } from '../arts/ziwei/togetherWords.th'
 import { MAIN_STAR_TH, PALACE_TH } from '../arts/ziwei/texts.th'
 import type { MainStar } from '../arts/ziwei/stars'
-import type { DirEl, TogetherWords } from './togetherWords'
+import type { DirEl, TogetherWords } from './togetherWords.types'
 import { NUMEROLOGY_TOGETHER_TH } from '../arts/numerology/togetherWords.th'
 
 const list = thaiList

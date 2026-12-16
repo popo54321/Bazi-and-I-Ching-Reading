@@ -14,7 +14,6 @@ import { findDays, rankDays, type DayResult } from '../../calendar/gooddays/find
 import { usePageArt } from '../../systems/pageTheme'
 import { familyInfo, type FamilyId } from '../../systems/groups'
 import { useLang } from '../../i18n/lang'
-import { tFor } from '../../core/text'
 import { GROUP_THEME } from '../../systems/themes'
 import { usePerson } from '../../people/usePerson'
 import { timesPlace, type TimesChoice } from './timesPlace'
@@ -30,11 +29,13 @@ import ZiweiNote from './ZiweiNote'
 import CalendarFileCard from './CalendarFileCard'
 import DayCard from './DayCard'
 import SchoolsNote from './SchoolsNote'
+import { GOODDAYS_PAGE_WORDS as W } from './words'
+import { pick as pickWords } from '../../i18n/lang'
 
 export default function GoodDaysView() {
   const who = usePerson()
   const [lang] = useLang()
-  const T = tFor(lang)
+  const w = pickWords(W, lang)
   const [art, setArtState] = useState<Choice>(loadArt)
   const chosenGroup = art.startsWith('group:') ? (art.slice(6) as FamilyId) : null
   usePageArt(art === 'all' ? null : chosenGroup ? GROUP_THEME[familyInfo(chosenGroup).groups[0]] : (art as ArtId))
@@ -56,7 +57,7 @@ export default function GoodDaysView() {
   const [town, setTown] = useState<Place | null>(null)
   const purpose = purposeById(purposeId) ?? PURPOSES[0]
   const place = timesPlace(placeChoice, town, who?.birthPlace ?? null)
-  const placeName = place === BANGKOK ? T('Bangkok', 'กรุงเทพฯ') : place.name
+  const placeName = place === BANGKOK ? w.bangkok2 : place.name
   const arts = artsOf(art)
   const all = arts.length > 1
   const max = all ? MAX_ALL : MAX_ONE
@@ -109,7 +110,7 @@ export default function GoodDaysView() {
 
   return (
     <div className="calendar good-days">
-      <h2>{T('Good day finder 擇日', 'หาฤกษ์ 擇日')}</h2>
+      <h2>{w.goodDayFinder}</h2>
       <ArtPicker art={art} setArt={setArt} chosenGroup={chosenGroup} arts={arts} all={all} lang={lang} />
       <SearchControls
         purposeId={purposeId}
@@ -140,22 +141,19 @@ export default function GoodDaysView() {
       <PurposeNote purpose={purpose} lang={lang} />
       {art === 'ziwei' && <ZiweiNote purpose={purpose} lang={lang} />}
       <p>
-        {T(`${ranked.length} good or fair days found in ${results.length} searched.`, `พบวันดีหรือพอใช้ ${ranked.length} วัน จากที่ค้น ${results.length} วัน`)}{' '}
+        {w.goodOrFairDays(ranked.length, results.length)}{' '}
         <button className="link-btn" onClick={() => setShowAll(!showAll)}>
           {showAll
-            ? T('Show the best 10', 'ดูแค่ 10 วันที่ดีที่สุด')
+            ? w.showTheBest10
             : sortBy === 'score'
-              ? T('Show every day, best first', 'ดูทุกวัน เรียงจากดีที่สุด')
-              : T('Show every day in date order', 'ดูทุกวัน เรียงตามวันที่')}
+              ? w.showEveryDayBest
+              : w.showEveryDayIn}
         </button>
       </p>
       <CalendarFileCard shape={shape} setShape={setShape} tickedDays={tickedDays} ranked={ranked} save={save} all={all} lang={lang} />
       {all && (
         <p className="small muted gd-legend">
-          {T(
-            'Each art’s mark: ★ excellent, ✓ good, · fair, ✗ avoid. Open a day to see why.',
-            'เครื่องหมายของแต่ละศาสตร์: ★ ดีมาก ✓ ดี · พอใช้ ✗ ควรเลี่ยง เปิดดูวันไหนก็ได้เพื่ออ่านเหตุผล',
-          )}
+          {w.eachArtSMark}
         </p>
       )}
       <div className="good-list">

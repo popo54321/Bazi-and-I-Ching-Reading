@@ -5,7 +5,7 @@ import { usePerson } from '../../people/usePerson'
 import Board from './Board'
 import { ziweiChart, type ZiweiChart } from './chart'
 import { flowMonth, periodFor, type FlowDay } from './flow'
-import { pick, tr, useLang, type Lang } from '../../i18n/lang'
+import { pick, useLang, type Lang } from '../../i18n/lang'
 import { thaiList } from '../../i18n/thai'
 import { ZIWEI_WORDS } from './words'
 import { ZW_CAL } from './plainCalendar'
@@ -14,6 +14,7 @@ import '../../calendar/calendar.css'
 import './ziwei.css'
 import type { CalendarDayHook } from '../types'
 import { isoOf } from '../../core/time'
+import { ZIWEI_CALENDAR_WORDS as W } from './calendarWords'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
@@ -27,7 +28,7 @@ function useWho() {
   return useMemo(() => {
     if (!who) return null
     const z = ziweiChart(who.chart)
-    return { name: who.person.form.name.trim() || tr({ en: 'this person', th: 'คนนี้' }), isMe: who.isMe, chart: z }
+    return { name: who.person.form.name.trim() || pick(W).thisPerson, isMe: who.isMe, chart: z }
   }, [who])
 }
 
@@ -54,13 +55,13 @@ export default function ZiweiCalendar({ day: hook }: { day?: CalendarDayHook }) 
 
   return (
     <div className="calendar zw-cal">
-      <h2>{tr({ en: 'Zi Wei calendar 紫微 · 流月 and 流日', th: 'ปฏิทินจื่อเวย 紫微 · 流月 และ 流日' })}</h2>
+      <h2>{pick(W).ziWeiCalendarAnd}</h2>
       <div className="controls">
         <label>
-          {tr({ en: 'Year', th: 'ปี' })} <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
+          {pick(W).year} <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
         </label>
         <label>
-          {tr({ en: 'Month', th: 'เดือน' })}
+          {pick(W).month}
           <select value={ym.month} onChange={(e) => set({ month: Number(e.target.value) })}>
             {monthsOf(lang).map((m, k) => (
               <option key={m} value={k + 1}>{m}</option>
@@ -68,13 +69,10 @@ export default function ZiweiCalendar({ day: hook }: { day?: CalendarDayHook }) 
           </select>
         </label>
       </div>
-      {!ok && <p className="error">{tr({ en: 'This calendar covers 1901 to 2099.', th: 'ปฏิทินนี้ครอบคลุมปี 1901 ถึง 2099' })}</p>}
+      {!ok && <p className="error">{pick(W).thisCalendarCovers1901}</p>}
       {!c && (
         <p className="error">
-          {tr({
-            en: 'This calendar reads a personal Zi Wei chart, which needs a birth date and time. Add a birth time for the person on the first tab.',
-            th: 'ปฏิทินนี้อ่านจากดวงจื่อเวยของแต่ละคน ซึ่งต้องมีทั้งวันและเวลาเกิด ใส่เวลาเกิดของคนนั้นในแท็บแรกก่อน',
-          })}
+          {pick(W).thisCalendarReadsA}
         </p>
       )}
       {c && who && (
@@ -109,11 +107,8 @@ export default function ZiweiCalendar({ day: hook }: { day?: CalendarDayHook }) 
       </div>
       {c && (
         <p className="small">
-          <span className="zw-key good">{tr({ en: 'good day', th: 'วันดี' })}</span> <span className="zw-key bad">{tr({ en: 'take care', th: 'ต้องระวัง' })}</span> ·{' '}
-          {tr({
-            en: 'The word in each square is the part of your life the day touches (its palace in your chart). 初一 marks the first day of a lunar month, when the month palace moves on.',
-            th: 'คำในแต่ละช่องคือเรื่องในชีวิตที่วันนั้นแตะ (ตำหนักที่วันนั้นตกในดวงของคุณ) 初一 คือวันแรกของเดือนจันทรคติ ซึ่งเป็นวันที่ตำหนักของเดือนขยับไป',
-          })}
+          <span className="zw-key good">{pick(W).goodDay}</span> <span className="zw-key bad">{pick(W).takeCare}</span> ·{' '}
+          {pick(W).theWordInEach}
         </p>
       )}
       {sel && c && <DayDetail d={sel} c={c} lang={lang} />}

@@ -7,7 +7,6 @@ import { pairKey, SIX_CLASH, tenGod, type Branch, type Stem } from '../../core/g
 import { koreanMonth, type KoreanDay } from './almanac'
 import { BRANCH_KO, BRANCH_TTI, STAGE_KO, STEM_KO, TEN_GOD_KO, gzKo } from './korean'
 import { pick, useLang, type Lang } from '../../i18n/lang'
-import { tFor } from '../../core/text'
 import { HOLIDAY_TH, OFFICER_TH, TERM_TH } from './almanac.th'
 import { SAJU_WORDS } from './words'
 import { EXTRA_HOLIDAY_TH, SAJU_CAL } from './plainCalendar'
@@ -18,6 +17,7 @@ import '../../calendar/calendar.css'
 import './saju.css'
 import type { CalendarDayHook } from '../types'
 import { isoOf } from '../../core/time'
+import { SAJU_CALENDAR_WORDS as W } from './calendarWords'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const MONTHS_TH = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม']
@@ -58,10 +58,10 @@ export default function SajuCalendar({ day: hook }: { day?: CalendarDayHook }) {
   })
   const me = useMe()
   const [lang] = useLang()
-  const t = tFor(lang)
+  const ui = pick(W, lang)
   const pc = SAJU_CAL[lang]
   const months = lang === 'th' ? MONTHS_TH : MONTHS
-  const whose = me && (me.name === 'you' ? t('your', 'ของคุณ') : lang === 'th' ? `ของ${me.name}` : `${me.name}'s`)
+  const whose = me && (me.name === 'you' ? ui.your : pick(W, lang).s(me.name))
   const set = (p: Partial<typeof ym>) => {
     setYm(p)
     setSelected(undefined)
@@ -73,33 +73,28 @@ export default function SajuCalendar({ day: hook }: { day?: CalendarDayHook }) {
 
   return (
     <div className="calendar saju-cal">
-      <h2>{t('Korean calendar 만세력 · 음력, 일진 and 손 없는 날', 'ปฏิทินเกาหลี 만세력 · 음력 일진 และ 손 없는 날')}</h2>
+      <h2>{ui.koreanCalendarAnd}</h2>
       <div className="controls">
         <label>
-          {t('Year', 'ปี')} <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
+          {ui.year} <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
         </label>
         <label>
-          {t('Month', 'เดือน')}
+          {ui.month}
           <select value={ym.month} onChange={(e) => set({ month: Number(e.target.value) })}>
             {months.map((m, k) => (
               <option key={m} value={k + 1}>{m}</option>
             ))}
           </select>
         </label>
-        <button className="btn" onClick={() => set({ year: today.year, month: today.month })}>{t('This month', 'เดือนนี้')}</button>
+        <button className="btn" onClick={() => set({ year: today.year, month: today.month })}>{ui.thisMonth}</button>
       </div>
-      {!ok && <p className="error">{lang === 'th' ? `ปฏิทินนี้ครอบคลุมปี ${MIN} ถึง ${MAX}` : `This calendar covers ${MIN} to ${MAX}.`}</p>}
+      {!ok && <p className="error">{pick(W, lang).thisCalendarCoversTo(MIN, MAX)}</p>}
       <p className="small muted">
-        {t(
-          'Lunar dates (음력) and solar terms (절기) follow Korean Standard Time, as the Korea Astronomy and Space Science Institute publishes them, so a few dates differ by a day from Chinese calendars. Each day shows its 일진 (日辰, day pillar) and its 12직 (十二直), the twelve day officers used to pick days.',
-          'วันทางจันทรคติ (음력) และสารท (절기) ใช้เวลามาตรฐานเกาหลี ตามที่สถาบันดาราศาสตร์และอวกาศเกาหลีประกาศ บางวันจึงต่างจากปฏิทินจีนหนึ่งวัน แต่ละวันแสดง 일진 (日辰 เสาวัน) และ 12직 (十二直) คือเจ้าวันสิบสองตัวที่ใช้เลือกวัน',
-        )}
+        {ui.lunarDatesAndSolar}
         {me && (
           <>
             {' '}
-            {lang === 'th'
-              ? `วันที่กิ่งปะทะ (충) กับกิ่งวัน${whose} ${BRANCH_KO[me.dayBranch]} (${me.dayBranch}) มีเครื่องหมาย 충 กดที่วันเพื่อดูว่าวันนั้นสัมพันธ์กับดวงนี้อย่างไร`
-              : `Days whose branch clashes (충) with ${whose} day branch ${BRANCH_KO[me.dayBranch]} (${me.dayBranch}) are marked 충; open a day to see how it meets that chart.`}
+            {pick(W, lang).daysWhoseBranchClashes(whose, BRANCH_KO[me.dayBranch], me.dayBranch)}
           </>
         )}
       </p>
@@ -110,7 +105,7 @@ export default function SajuCalendar({ day: hook }: { day?: CalendarDayHook }) {
         <span><span className="tag term">{pc.termName}</span> {pc.legendTerm} <span className="cal-term">(절기)</span></span>
         <span><span className="tag hol">{pc.holidayName}</span> {pc.legendHoliday}</span>
         {me && <span><span className="tag clash">{pc.clash}</span> {pc.legendClash} <span className="cal-term">(충)</span></span>}
-        <span><span className="sw" style={{ outline: '2px solid var(--gold)' }} /> {t('today', 'วันนี้')}</span>
+        <span><span className="sw" style={{ outline: '2px solid var(--gold)' }} /> {ui.today}</span>
       </div>
       <div className="grid">
         {WEEK.map((w, k) => (

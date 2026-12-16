@@ -5,7 +5,7 @@
 import { thaiList } from '../../i18n/thai'
 import { PATTERN_TH, PLAIN_AREA_TH, PLAIN_BODY_TH, PLAIN_STAR_TH, plainCareTh, plainGoodTh, plainInTh, plainPatternTh, plainPeriodTh } from './plainTexts.th'
 import { AUX_TH, BRIGHT_TH, HUA_TH, MAIN_STAR_TH, MINOR_TH, PAIR_TH, PALACE_TH, STRENGTH_BRIEF_TH } from './texts.th'
-import type { ZiweiWords } from './words'
+import type { ZiweiWords } from './words.types'
 import type { PalaceName } from './chart'
 
 const list = thaiList

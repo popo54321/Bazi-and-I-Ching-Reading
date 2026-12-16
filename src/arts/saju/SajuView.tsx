@@ -7,13 +7,13 @@ import { BRANCH_KO, ELEMENT_HANJA, ELEMENT_KO, STAGE_KO, STEM_KO, TEN_GOD_KO, el
 import { sajuReading, sajuText, sajuYearOf } from './reading'
 import { PILLAR_KO, sajuChart, type SajuChart } from './chart'
 import { seun, type SeunYear } from './daeun'
-import { pick, tr, useLang, type Lang } from '../../i18n/lang'
-import { tFor } from '../../core/text'
+import { pick, useLang, type Lang } from '../../i18n/lang'
 import { SAJU_WORDS } from './words'
 import { SAJU_VIEW } from './plainView'
 import { PLAIN_LUCK } from '../bazi/plainLuck'
 import { PLAIN_CHART } from '../bazi/plainChart'
 import './saju.css'
+import { SAJU_VIEW_WORDS as W } from './viewWords'
 
 const EL_CLASS: Record<Element, string> = { Wood: 'wood', Fire: 'fire', Earth: 'earth', Metal: 'metal', Water: 'water' }
 
@@ -34,7 +34,7 @@ function Head({ row }: { row: [string, string] }) {
 
 function SajuChartCard({ c, years, yNow, lang }: { c: SajuChart; years: SeunYear[]; yNow: number; lang: Lang }) {
   const w = pick(SAJU_WORDS, lang)
-  const t = tFor(lang)
+  const ui = pick(W, lang)
   const cols = [...c.pillars].reverse() // Korean charts read 시 일 월 년 from left to right
   const y = c.yongsin
   const i = c.base.input
@@ -165,16 +165,11 @@ function SajuChartCard({ c, years, yNow, lang }: { c: SajuChart; years: SeunYear
         <details className="tech">
           <summary>{v.details}</summary>
           <p className="small muted">
-            {t(
-              "Korean charts run right to left: 년주 (year) on the right, 시주 (hour) on the left. 십성 (ten gods) are read against the 일간. 지장간 (hidden stems) show 여기, 중기 and 정기 with the days each rules after the month's solar term (월률분야). 12운성 is your 일간's life stage in each branch; 자좌 is each stem's stage in its own branch. 12신살 are counted from the year branch (년) and from the day branch (일).",
-              'ดวงเกาหลีอ่านจากขวาไปซ้าย 년주 (เสาปี) อยู่ขวาสุด 시주 (เสาชั่วโมง) อยู่ซ้ายสุด 십성 (สิบเทพ) อ่านเทียบกับ 일간 지장간 (ก้านแฝง) แสดง 여기 중기 และ 정기 พร้อมจำนวนวันที่แต่ละตัวคุมหลังสารทของเดือน (월률분야) 12운성 คือช่วงชีวิตของ 일간 ในแต่ละกิ่ง ส่วน 자좌 คือช่วงของก้านแต่ละตัวในกิ่งของเสาตัวเอง 12신살 นับจากกิ่งปี (년) และจากกิ่งวัน (일)',
-            )}
+            {ui.koreanChartsRunRight}
             {c.saryeong && (
               <>
                 {' '}
-                {lang === 'th'
-                  ? `ตอนเกิด ก้านที่คุมเดือน (사령) คือ ${STEM_KO[c.saryeong.stem]}${c.saryeong.stem} (${c.saryeong.role}) วันที่ ${c.saryeong.day} หลัง ${c.saryeong.term}`
-                  : `At birth the ruling stem (사령) was ${STEM_KO[c.saryeong.stem]}${c.saryeong.stem} (${c.saryeong.role}), day ${c.saryeong.day} after ${c.saryeong.term}.`}
+                {pick(W, lang).atBirthTheRuling(STEM_KO[c.saryeong.stem], c.saryeong.stem, c.saryeong.role, c.saryeong.day, c.saryeong.term)}
               </>
             )}
           </p>
@@ -308,7 +303,7 @@ export default function SajuView({ chart: base, name }: { chart: ChartResult; na
   return (
     <>
       <SajuChartCard c={c} years={years} yNow={yNow} lang={lang} />
-      <ReadingView reading={reading} title={tr({ en: 'Profile reading', th: 'คำทำนายดวงกำเนิด' })} />
+      <ReadingView reading={reading} title={pick(W).profileReading} />
       <CopyText text={sajuText(c, name, now)} />
     </>
   )

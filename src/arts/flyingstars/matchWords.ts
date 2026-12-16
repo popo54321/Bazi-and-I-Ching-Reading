@@ -3,7 +3,7 @@
 // MatchPlainWords).
 import { PALACE_EN, type Palace } from '../../core/luoshu'
 import { andList as list } from '../../core/text'
-import type { Bond } from '../../match/types'
+import type { Bond } from '../../match/kinds'
 import type { MansionStar } from './flyingstars'
 import { MANSION_TEXT } from './texts'
 

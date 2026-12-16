@@ -14,6 +14,7 @@ import '../../calendar/calendar.css'
 import './ninestar.css'
 import type { CalendarDayHook } from '../types'
 import { isoOf } from '../../core/time'
+import { NINESTAR_CALENDAR_WORDS as W } from './calendarWords'
 
 const MONTHS: Record<Lang, string[]> = {
   en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
@@ -45,7 +46,7 @@ function useMe() {
   const who = usePerson()
   return useMemo(() => {
     if (!who) return null
-    return { name: who.person.form.name.trim() || tr({ en: 'you', th: 'คุณ' }), chart: nineStarChart(who.chart) }
+    return { name: who.person.form.name.trim() || pick(W).you, chart: nineStarChart(who.chart) }
   }, [who])
 }
 
@@ -80,13 +81,13 @@ export default function NineStarCalendar({ day: hook }: { day?: CalendarDayHook 
 
   return (
     <div className="calendar ns-cal">
-      <h2>{tr({ en: 'Japanese calendar', th: 'ปฏิทินญี่ปุ่น' }, lang)} 暦 · 九星 {tr({ en: 'and', th: 'และ' }, lang)} 六曜</h2>
+      <h2>{pick(W, lang).japaneseCalendar} 暦 · 九星 {pick(W, lang).and} 六曜</h2>
       <div className="controls">
         <label>
-          {tr({ en: 'Year', th: 'ปี' }, lang)} <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
+          {pick(W, lang).year} <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
         </label>
         <label>
-          {tr({ en: 'Month', th: 'เดือน' }, lang)}
+          {pick(W, lang).month}
           <select value={ym.month} onChange={(e) => set({ month: Number(e.target.value) })}>
             {MONTHS[lang].map((m, k) => (
               <option key={m} value={k + 1}>{m}</option>
@@ -94,7 +95,7 @@ export default function NineStarCalendar({ day: hook }: { day?: CalendarDayHook 
           </select>
         </label>
       </div>
-      {!ok && <p className="error">{tr({ en: 'This calendar covers 1901 to 2099.', th: 'ปฏิทินนี้ครอบคลุมปี 1901 ถึง 2099' }, lang)}</p>}
+      {!ok && <p className="error">{pick(W, lang).thisCalendarCovers1901}</p>}
       <p className="small muted">
         {th ? (
           <>
@@ -133,7 +134,7 @@ export default function NineStarCalendar({ day: hook }: { day?: CalendarDayHook 
       {sel && hook?.panel(isoOf(sel.date))}
       {solar.length > 0 && me && (
         <section>
-          <h3>{tr({ en: 'Your directions this month', th: 'ทิศของคุณเดือนนี้' }, lang)}</h3>
+          <h3>{pick(W, lang).yourDirectionsThisMonth}</h3>
           {solar.map((p) => {
             const best = p.dirs.filter((d) => d.status === 'best').map((d) => w.palace[d.palace])
             const bad = p.dirs.filter((d) => d.status === 'bad').map((d) => w.palace[d.palace])
@@ -176,13 +177,13 @@ export function DayDetail({ d, me, w, lang }: { d: DayInfo; me?: NineStarChart; 
       ))}
       {me && (
         <p className="personal">
-          <b>{tr({ en: 'For you:', th: 'สำหรับคุณ:' }, lang)}</b> {pc.you[feelOf(me, d)]}
+          <b>{pick(W, lang).forYou}</b> {pc.you[feelOf(me, d)]}
         </p>
       )}
-      <Board board={board(d.star)} title={tr({ en: 'Day board (for short trips and errands)', th: 'ผังประจำวัน (สำหรับเดินทางใกล้ ๆ และธุระ)' }, lang)} mine={me?.honmei} dirs={dirs} plain lang={lang} />
+      <Board board={board(d.star)} title={pick(W, lang).dayBoardForShort} mine={me?.honmei} dirs={dirs} plain lang={lang} />
       <Tech art={pc.art}>
         <p>
-          {pc.dayStar}: <b style={{ color: STARS[d.star].hex }}>{starName(d.star, w)}</b> · {d.ganzhi}日 · {tr({ en: 'lunar', th: 'จันทรคติ' }, lang)} {d.lunar.month}/{d.lunar.day}
+          {pc.dayStar}: <b style={{ color: STARS[d.star].hex }}>{starName(d.star, w)}</b> · {d.ganzhi}日 · {pick(W, lang).lunar} {d.lunar.month}/{d.lunar.day}
         </p>
         {me && <p>{th ? `ดาวประจำวันกับ ${STARS[me.honmei].ja} ของคุณ: ${w.relation[relation(me.honmei, d.star)]}` : `The day star and your ${STARS[me.honmei].ja} meet as ${w.relation[relation(me.honmei, d.star)]}.`}</p>}
       </Tech>

@@ -13,6 +13,8 @@ import '../../arts/thai/thai.css'
 import '../../systems/themes.css'
 import '../../people/people.css'
 import '../today/today.css'
+import { CALENDAR_PAGE_WORDS as W } from './words'
+import { pick as pickWords } from '../../i18n/lang'
 
 /** The calendars in the registry's order, each with the Calendar tab's own name for it. */
 const ARTS = ART_IDS.map((id) => ({ id, ...ART_BASE[id].names.calendar }))
@@ -44,7 +46,7 @@ export default function CalendarPage() {
   return (
     <>
       <div className="cal-groups">
-        <span className="small muted">{tr({ en: 'Calendar of:', th: 'ปฏิทินแบบ:' }, lang)}</span>
+        <span className="small muted">{pickWords(W, lang).calendarOf}</span>
         {FAMILIES.map((f) => (
           <button key={f.id} className={`person-chip${family.id === f.id ? ' active' : ''}`} style={groupThemeStyle(f.groups[0])} onClick={() => family.id !== f.id && pick(familyArts(f)[0])}>
             {tr(f.name, lang)} <span className="small">{f.native}</span>
@@ -68,13 +70,13 @@ export default function CalendarPage() {
 }
 
 const WEEKDAYS: { en: string; th: string }[] = [
-  { en: 'Sunday', th: 'อาทิตย์' },
-  { en: 'Monday', th: 'จันทร์' },
-  { en: 'Tuesday', th: 'อังคาร' },
-  { en: 'Wednesday', th: 'พุธ' },
-  { en: 'Thursday', th: 'พฤหัสบดี' },
-  { en: 'Friday', th: 'ศุกร์' },
-  { en: 'Saturday', th: 'เสาร์' },
+  { en: W.en.sunday, th: W.th.sunday },
+  { en: W.en.monday, th: W.th.monday },
+  { en: W.en.tuesday, th: W.th.tuesday },
+  { en: W.en.wednesday, th: W.th.wednesday },
+  { en: W.en.thursday, th: W.th.thursday },
+  { en: W.en.friday, th: W.th.friday },
+  { en: W.en.saturday, th: W.th.saturday },
 ]
 const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
@@ -92,18 +94,18 @@ function DayPanel({ iso, open, setOpen, lang }: { iso: string; open: boolean; se
     return (
       <p className="cal-day-reopen">
         <button className="btn secondary" onClick={() => setOpen(true)}>
-          {tr({ en: `Show your day: ${when}`, th: `ดูดวงประจำวันของคุณ ${when}` }, lang)}
+          {pickWords(W, lang).showYourDay(when)}
         </button>
       </p>
     )
   return (
-    <section className="cal-day-reading card" aria-label={tr({ en: `Your day: ${when}`, th: `ดวงประจำวันของคุณ ${when}` }, lang)}>
+    <section className="cal-day-reading card" aria-label={pickWords(W, lang).yourDay(when)}>
       <div className="cal-day-head">
         <h3>
-          {tr({ en: 'Your day', th: 'ดวงประจำวันของคุณ' }, lang)} <span className="cal-day-date">{when}</span>
+          {pickWords(W, lang).yourDay2} <span className="cal-day-date">{when}</span>
         </h3>
         <button className="btn secondary" onClick={() => setOpen(false)}>
-          {tr({ en: 'Close', th: 'ปิด' }, lang)}
+          {pickWords(W, lang).close}
         </button>
       </div>
       <p className="small muted">

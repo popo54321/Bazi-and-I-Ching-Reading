@@ -8,57 +8,18 @@ import type { Lang } from '../i18n/lang'
 import type { YMD } from '../calendar/gooddays/types'
 import type { Aspect } from '../arts/western/western'
 import { WESTERN_WORDS } from '../arts/western/words'
-import { NINESTAR_YA_EN, type NineStarYaWords } from '../arts/ninestar/yearAheadWords'
-import { NUMEROLOGY_YA_EN, type NumerologyYaWords } from '../arts/numerology/yearAheadWords'
-import { THAI_YA_EN, type ThaiYaWords } from '../arts/thai/yearAheadWords'
-import { VEDIC_YA_EN, type VedicYaWords } from '../arts/vedic/yearAheadWords'
-import { ZIWEI_YA_EN, type ZiweiYaWords } from '../arts/ziwei/yearAheadWords'
-import { SAJU_YA_EN, type SajuYaWords } from '../arts/saju/yearAheadWords'
+import { NINESTAR_YA_EN } from '../arts/ninestar/yearAheadWords'
+import { NUMEROLOGY_YA_EN } from '../arts/numerology/yearAheadWords'
+import { THAI_YA_EN } from '../arts/thai/yearAheadWords'
+import { VEDIC_YA_EN } from '../arts/vedic/yearAheadWords'
+import { ZIWEI_YA_EN } from '../arts/ziwei/yearAheadWords'
+import { SAJU_YA_EN } from '../arts/saju/yearAheadWords'
 import { TH } from './words.th'
 import { andList as list } from '../core/text'
-import type { ArtId } from '../arts/types'
-import { BAZI_YA_EN, type BaziYaWords } from '../arts/bazi/yearAheadWords'
+import { BAZI_YA_EN } from '../arts/bazi/yearAheadWords'
+import type { YaWords } from './words.types'
 
-
-/**
- * Every month row and date on the page has a title and text in everyday words,
- * and a term: the art's own words for it, shown after them in small grey type.
- */
-export interface YaWords {
-  /** Month names, January first. */
-  months: string[]
-  /** "15 Mar 2026". */
-  date: (d: YMD) => string
-  /** "March 2026". */
-  monthLabel: (year: number, month: number) => string
-  /** Each art's name and what it reads, for this page. */
-  art: Partial<Record<ArtId, { name: string; how: string }>>
-
-  bazi: BaziYaWords
-  vedic: VedicYaWords
-  western: {
-    title: (hits: Aspect[]) => string
-    text: (hits: Aspect[], more: number) => string
-    term: (hits: Aspect[], more: number) => string
-    noneTitle: string
-    noneText: string
-    noneTerm: string
-    returnTitle: (body: 'Saturn' | 'Jupiter') => string
-    returnText: (body: 'Saturn' | 'Jupiter') => string
-    returnTerm: (body: 'Saturn' | 'Jupiter') => string
-    birthdayTitle: string
-    birthdayText: string
-    birthdayTerm: string
-    retroTitle: string
-    retroText: (until: YMD) => string
-    retroTerm: string
-  }
-  ninestar: NineStarYaWords
-  ziwei: ZiweiYaWords
-  numerology: NumerologyYaWords
-  saju: SajuYaWords
-  thai: ThaiYaWords
-}
+export type { YaWords } from './words.types'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const SHORT = MONTHS.map((m) => m.slice(0, 3))

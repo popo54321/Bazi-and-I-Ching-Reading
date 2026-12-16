@@ -1,6 +1,6 @@
 // ภาษาไทยของหน้าช่วงชีวิต (Life periods) แบบเดียวกับ words.ts ปีใช้ ค.ศ. เหมือนหน้าอื่น
 // ศัพท์ของแต่ละศาสตร์อยู่ในหมายเหตุสีเทา
-import type { LpWords } from './words'
+import type { LpWords } from './words.types'
 import { DAY_PLANET_TH } from '../arts/thai/thai'
 
 const SIGN_TH: Record<string, string> = {

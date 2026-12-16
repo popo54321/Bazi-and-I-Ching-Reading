@@ -3,28 +3,13 @@
 // them in small grey type or under "Details". The copied text keeps the classic
 // English in words.ts. Thai is in plainWords.th.ts with the same shape.
 import type { Lang } from '../../i18n/lang'
-import type { LrTone, Rel } from './daliuren'
-import { EN, type LiurenWords } from './words'
+import { EN } from './words'
+import type { LiurenWords } from './words.types'
 import { TH } from './words.th'
 import { VIEW_TH } from './plainWords.th'
+import type { LiurenView } from './plainWords.types'
 
-export interface LiurenView {
-  title: string
-  advice: Record<LrTone, string>
-  storyTitle: string
-  /** The three steps: start, middle, end. */
-  stage: [string, string, string]
-  /** One step: what its helper or trouble means and what it touches on. */
-  step: (means: string, kin: string) => string
-  empty: string
-  pointsLead: string
-  caution: string
-  lessonsTitle: string
-  lessonsNote: string
-  lessonLabel: (n: number) => string
-  rel: Record<Rel, string>
-  details: string
-}
+export type { LiurenView } from './plainWords.types'
 
 export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 const STAGE_EN: [string, string, string] = ['How it starts', 'How it turns', 'How it ends']

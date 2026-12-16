@@ -3,35 +3,14 @@
 // their own words. No art terms, no percentages, no foreign script, British spelling.
 // The tables are English; the Thai ones are in plainTexts.th.ts, and the
 // sentences for both languages are in words.ts and words.th.ts.
-import type { NumerologyChart } from './reading'
+import type { NumerologyChart } from './reading.types'
 import { inFamily, single, type Reduced } from './numerology'
 import { THAI_TOTAL } from './thaiTexts'
 import { cheiroCompound } from './texts'
-import type { PlainWords } from './words'
+import type { PlainWords } from './words.types'
+import type { PlainNumber, PlainPart, PlainTables } from './plainTexts.types'
 
-export interface PlainNumber {
-  /** "a natural leader" */
-  like: string
-  /** Two or three everyday adjectives. */
-  adj: string
-  /** Life's main theme, said to "you". */
-  who: string
-  strengths: string
-  watch: string
-  tip: string
-  /** As talents. */
-  talent: string
-  /** What you want deep down. */
-  want: string
-  /** How people first see you. */
-  seen: string
-  work: string
-  money: string
-  love: string
-  /** What you need in love, as a noun phrase. */
-  need: string
-  care: string
-}
+export type { PlainNumber, PlainPart, PlainTables } from './plainTexts.types'
 
 const P: Record<number, PlainNumber> = {
   1: {
@@ -326,12 +305,6 @@ const BALANCE: Record<number, string> = {
   22: 'turn the problem into a practical plan',
 }
 
-
-export interface PlainPart {
-  title: string
-  plain: string[]
-}
-
 const MONTH: Record<number, string> = {
   1: 'start something and act on your own ideas',
   2: 'slow down, work with others and look after the details',
@@ -342,22 +315,6 @@ const MONTH: Record<number, string> = {
   7: 'reflect, study and rest',
   8: 'push for results in work and money',
   9: 'finish things and clear the decks',
-}
-
-export interface PlainTables {
-  p: Record<number, PlainNumber>
-  /** One or two everyday words for each number's theme. */
-  shortTheme: Record<number, string>
-  year: Record<number, { gist: string; tip: string }>
-  masterYear: Record<number, string>
-  chapter: Record<number, string>
-  lesson: Record<number, string>
-  missing: Record<number, string>
-  habit: Record<number, { noun: string; tip: string }>
-  old: Record<number, string>
-  balance: Record<number, string>
-  month: Record<number, string>
-  theme: Record<number, string>
 }
 
 export const PLAIN_TABLES: Omit<PlainTables, 'theme'> = {

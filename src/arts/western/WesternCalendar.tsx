@@ -3,7 +3,7 @@ import { KEYS, useMonthState } from '../../core/store'
 import NumberInput from '../../shared/NumberInput'
 import { usePerson } from '../../people/usePerson'
 import { POINT_GLYPH, SIGN_GLYPH, placePoint, BODIES, type Point } from '../../astro/ephemeris'
-import { pick, tr, useLang } from '../../i18n/lang'
+import { pick, useLang } from '../../i18n/lang'
 import { transits, westernChart } from './western'
 import { planetaryHours, retroPeriods, westernMonth, type WDay, type WEvent } from './westernDays'
 import { WESTERN_WORDS, type Key, type WesternWords } from './words'
@@ -12,6 +12,7 @@ import Tech from '../../calendar/Tech'
 import '../../calendar/calendar.css'
 import './western.css'
 import type { CalendarDayHook } from '../types'
+import { WESTERN_CALENDAR_WORDS as W } from './calendarWords'
 
 /** Bangkok as this calendar has always placed it, a little finer than core's BANGKOK, so its planetary hours stay where they were. */
 const WESTERN_BANGKOK = { latitude: 13.7563, longitude: 100.5018 }
@@ -59,13 +60,13 @@ export default function WesternCalendar({ day: hook }: { day?: CalendarDayHook }
 
   return (
     <div className="calendar">
-      <h2>{tr({ en: 'Western astrology calendar', th: 'ปฏิทินโหราศาสตร์ตะวันตก' })}</h2>
+      <h2>{pick(W).westernAstrologyCalendar}</h2>
       <div className="controls">
         <label>
-          {tr({ en: 'Year', th: 'ปี' })} <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
+          {pick(W).year} <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
         </label>
         <label>
-          {tr({ en: 'Month', th: 'เดือน' })}
+          {pick(W).month}
           <select value={ym.month} onChange={(e) => set({ month: Number(e.target.value) })}>
             {w.months.map((m, k) => (
               <option key={m} value={k + 1}>{m}</option>
@@ -73,12 +74,9 @@ export default function WesternCalendar({ day: hook }: { day?: CalendarDayHook }
           </select>
         </label>
       </div>
-      {!ok && <p className="error">{tr({ en: 'This calendar covers 1700 to 2200.', th: 'ปฏิทินนี้ครอบคลุมปี 1700 ถึง 2200' })}</p>}
+      {!ok && <p className="error">{pick(W).thisCalendarCovers1700}</p>}
       <p className="small muted">
-        {tr({
-          en: "Times are in this device's time zone. Each day shows the Moon's sign at noon, moon phases, planets changing sign and planets turning backwards (retrograde) or forwards.",
-          th: 'เวลาทั้งหมดเป็นเวลาตามเขตเวลาของเครื่องนี้ แต่ละวันบอกราศีของดาวจันทร์ตอนเที่ยง ข้างขึ้นข้างแรม ดาวที่ย้ายราศี และดาวที่เริ่มเดินถอยหลังหรือกลับมาเดินหน้า',
-        })}
+        {pick(W).timesAreInThis}
         {me && sunSign && (
           <>
             {' '}
@@ -114,17 +112,14 @@ export default function WesternCalendar({ day: hook }: { day?: CalendarDayHook }
       {sel && <WesternDayDetail d={sel} me={me} w={w} />}
       {sel && hook?.panel(sel.iso)}
       <section>
-        <h3>{tr({ en: `Retrograde periods in ${ym.year}`, th: `ช่วงดาวเดินถอยหลังในปี ${ym.year}` })}</h3>
+        <h3>{pick(W).retrogradePeriodsIn(ym.year)}</h3>
         <p className="small muted">
-          {tr({
-            en: 'When a planet seems to move backwards, its matters slow down and come back for review. Mercury retrograde is the best known: double-check messages, travel and contracts.',
-            th: 'เมื่อดาวดูเหมือนเดินถอยหลัง เรื่องที่ดาวนั้นดูแลจะช้าลงและวนกลับมาให้ทบทวน ที่รู้จักกันมากที่สุดคือดาวพุธเดินถอยหลัง ช่วงนั้นให้ตรวจข้อความ การเดินทาง และสัญญาให้ดีอีกรอบ',
-          })}
+          {pick(W).whenAPlanetSeems}
         </p>
         <ul className="small">
           {retro.map((r, i) => (
             <li key={i}>
-              {POINT_GLYPH[r.body]} {w.label[r.body]}: {dm(r.from, w)} {r.from.getFullYear()} {tr({ en: 'to', th: 'ถึง' })} {dm(r.to, w)} {r.to.getFullYear()}
+              {POINT_GLYPH[r.body]} {w.label[r.body]}: {dm(r.from, w)} {r.from.getFullYear()} {pick(W).to} {dm(r.to, w)} {r.to.getFullYear()}
             </li>
           ))}
         </ul>
@@ -149,7 +144,7 @@ export function WesternDayDetail({ d, me, w }: { d: WDay; me: ReturnType<typeof 
         {d.date.getDate()} {w.months[d.date.getMonth()]} {d.date.getFullYear()} ({w.weekdays[d.date.getDay()]})
       </h3>
       <p>
-        {tr({ en: 'Moon in', th: 'ดาวจันทร์อยู่' })} <b>{SIGN_GLYPH[d.moonSign]} {w.sign[d.moonSign]}</b> {tr({ en: 'at noon', th: 'ตอนเที่ยง' })} · {phaseName}, {tr({ en: '', th: 'สว่าง ' })}
+        {pick(W).moonIn} <b>{SIGN_GLYPH[d.moonSign]} {w.sign[d.moonSign]}</b> {pick(W).atNoon} · {phaseName}, {pick(W).text}
         {Math.round(((1 - Math.cos((phaseAngle * Math.PI) / 180)) / 2) * 100)}%{en ? ' lit' : ''}
       </p>
       <p>
@@ -189,13 +184,13 @@ export function WesternDayDetail({ d, me, w }: { d: WDay; me: ReturnType<typeof 
               ))}
             </ul>
           ) : (
-            <p className="small">{tr({ en: 'No exact slow-planet aspects to your chart on this day.', th: 'วันนี้ไม่มีดาวเคลื่อนช้าดวงไหนทำมุมตรงกับดวงของคุณ' })}</p>
+            <p className="small">{pick(W).noExactSlowPlanet}</p>
           )}
         </>
       )}
       {hours && (
         <>
-          <h4>{tr({ en: 'Planetary hours', th: 'ชั่วโมงดาว' })}</h4>
+          <h4>{pick(W).planetaryHours}</h4>
           <p className="small muted">
             {en
               ? `An old European and Arabic tradition: each daylight and night-time hour (a twelfth of the time from sunrise to sunset, or sunset to sunrise) is ruled by a planet. Worked out for ${me?.place ? 'your birth place' : 'Bangkok'}.`
@@ -218,7 +213,7 @@ export function WesternDayDetail({ d, me, w }: { d: WDay; me: ReturnType<typeof 
         </>
       )}
       <Tech art={pc.art}>
-        <p>{tr({ en: 'Planets at noon', th: 'ตำแหน่งดาวตอนเที่ยง' })}</p>
+        <p>{pick(W).planetsAtNoon}</p>
         <div className="hours">
           {BODIES.map((b) => {
             const p = placePoint(b, noon)

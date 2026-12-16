@@ -3,7 +3,7 @@
 // astrology already uses (ราศีเมษ, ภพ, ดาวพฤหัสบดี, ฤกษ์), as in
 // src/arts/thai/words.th.ts; Sanskrit terms are written in Thai script.
 import type { Graha } from './vedic'
-import type { GrahaText, NakText, SignText } from './words'
+import type { GrahaText, NakText, SignText } from './words.types'
 
 export const SIGN_TEXT_TH: SignText[] = [
   { element: 'ไฟ', quality: 'จรราศี', lagna: 'ตรงไปตรงมา ลงมือเร็ว และชอบนำหน้า เจออะไรก็ชนตรงๆ ฟื้นตัวเร็ว และทนรอไม่เก่ง', moon: 'อารมณ์มาเร็วไปเร็วและซื่อตรง รู้สึกอะไรก็พูดออกมาแล้วก็จบ ต้องมีอิสระและมีเรื่องท้าทายถึงจะรู้สึกมีชีวิตชีวา', sun: 'วิญญาณของผู้บุกเบิกที่อยากเริ่มก่อนและเป็นที่หนึ่ง ดาวอาทิตย์เป็นอุจในราศีนี้ ความมั่นใจและพลังใจจึงแรง' },

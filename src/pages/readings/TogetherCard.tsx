@@ -1,12 +1,13 @@
 import type { GroupInfo } from '../../systems/groups'
-import { tr, useLang } from '../../i18n/lang'
+import { tr, useLang, pick } from '../../i18n/lang'
 import { GROUP_THEME, groupThemeStyle, themeStyle } from '../../systems/themes'
 import type { NoteKind, Together } from '../../systems/together'
+import { READINGS_PAGE_WORDS as W } from './words'
 
 const TAG: Record<NoteKind, { en: string; th: string }> = {
-  agree: { en: 'Agree', th: 'ตรงกัน' },
-  differ: { en: 'Differ', th: 'ต่างกัน' },
-  note: { en: 'Note', th: 'ข้อสังเกต' },
+  agree: { en: W.en.agree, th: W.th.agree },
+  differ: { en: W.en.differ, th: W.th.differ },
+  note: { en: W.en.note, th: W.th.note },
 }
 
 /** `group` carries the culture's name in the reader's language (see groupText). */
@@ -15,17 +16,11 @@ export default function TogetherCard({ group, together, onJump }: { group: Group
   const single = together.arts.length === 1
   return (
     <section className="card together art-theme" id={`together-${group.id}`} style={groupThemeStyle(group.id)} data-art={GROUP_THEME[group.id]}>
-      <h2>{single ? tr({ en: 'At a glance', th: 'ดูสรุป' }) : tr({ en: 'Read together', th: 'อ่านรวมกัน' })}</h2>
+      <h2>{single ? pick(W).atAGlance : pick(W).readTogether}</h2>
       <p className="muted small">
         {single
-          ? tr({
-              en: 'The headline results, with links to the other traditions where they read the same thing.',
-              th: 'ผลหลักของศาสตร์นี้ พร้อมจุดที่ศาสตร์สายอื่นอ่านเรื่องเดียวกัน',
-            })
-          : tr({
-              en: `The headline results of each ${group.name} art side by side, and where they agree or differ.`,
-              th: `ผลหลักของศาสตร์${group.name}แต่ละวิชาวางเทียบกัน และตรงไหนที่ตรงกันหรือต่างกัน`,
-            })}
+          ? pick(W).theHeadlineResultsWith
+          : pick(W).theHeadlineResultsOf(group.name)}
       </p>
       <div className="together-grid">
         {together.arts.map((a) => (
@@ -52,7 +47,7 @@ export default function TogetherCard({ group, together, onJump }: { group: Group
       </div>
       {together.notes.length > 0 && (
         <>
-          <h3 className="together-sub">{single ? tr({ en: 'Across traditions', th: 'เทียบกับสายอื่น' }) : tr({ en: 'Where they meet', th: 'จุดที่มาบรรจบกัน' })}</h3>
+          <h3 className="together-sub">{single ? pick(W).acrossTraditions : pick(W).whereTheyMeet}</h3>
           <ul className="together-notes">
             {together.notes.map((n) => (
               <li key={n.title}>

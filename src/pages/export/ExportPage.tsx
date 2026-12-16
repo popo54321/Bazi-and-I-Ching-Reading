@@ -23,12 +23,15 @@ import IncludeFieldset from './IncludeFieldset'
 import ExportResult from './ExportResult'
 import '../../systems/themes.css'
 import './export.css'
+import { EXPORT_PAGE_WORDS as W } from './words'
+import { pick as pickWords } from '../../i18n/lang'
 
 export default function ExportPage() {
   const who = usePersonChart()
   const s = who.people
   const [lang] = useLang()
   const t = tFor(lang)
+  const w = pickWords(W, lang)
   const [zi] = useZiHourRule()
   const [opts, setOpts] = useState<Options>(loadOptions)
   usePageArt(opts.arts.length === 1 ? opts.arts[0] : null)
@@ -68,7 +71,7 @@ export default function ExportPage() {
   const rangeProblem = range ? checkRequest({ ...range, arts: opts.arts }) : null
   // The page shows the reason in its own language; checkRequest's English stays the export's rule.
   const rangeProblemTh = !rangeProblem ? null : days < 1 ? 'วันสิ้นสุดอยู่ก่อนวันเริ่มต้น' : days > MAX_DAYS ? `ช่วงนี้ยาว ${days} วัน ทำได้มากที่สุด ${MAX_DAYS} วัน` : 'ติ๊กอย่างน้อยหนึ่งศาสตร์'
-  const problem = !range ? t('Enter both dates.', 'ใส่วันที่ให้ครบทั้งสองช่อง') : (rangeProblem && t(rangeProblem, rangeProblemTh!)) ?? main.error ?? second.error ?? null
+  const problem = !range ? w.enterBothDates : (rangeProblem && t(rangeProblem, rangeProblemTh!)) ?? main.error ?? second.error ?? null
   const estimate = range && days > 0 ? estimateChars({ ...range, arts: opts.arts, include: opts.include, second: second.person }) : 0
   const noBirthPlace = main.person && opts.place === 'birth' && !birthPlace(main.person.chart)
   const key = JSON.stringify([mainP.id, mainP.updated, secondP?.id, secondP?.updated, zi, opts.arts, range && isoOf(range.from), range && isoOf(range.to), opts.place, opts.include, mainNames, secondNames])
@@ -117,7 +120,7 @@ export default function ExportPage() {
       await copyText(text)
       setCopied(true)
     } catch {
-      setError(t('Copying failed. Select the preview text and copy it by hand, or download the file.', 'คัดลอกไม่สำเร็จ เลือกข้อความในตัวอย่างแล้วคัดลอกเอง หรือดาวน์โหลดเป็นไฟล์'))
+      setError(w.copyingFailedSelectThe)
     }
   }
   const saveFile = () => {
@@ -131,12 +134,9 @@ export default function ExportPage() {
   return (
     <div className="export-page">
       <div className="card">
-        <h2>{t('Export for Claude', 'ส่งออกให้ Claude')}</h2>
+        <h2>{w.exportForClaude}</h2>
         <p className="small muted">
-          {t(
-            "One Markdown document with a person's birth details, the charts of the arts you tick and a day-by-day calendar for the time frame. Paste it into Claude, or attach the downloaded file, and ask your question. Everything is worked out in this browser; nothing is sent anywhere.",
-            'ได้เอกสาร Markdown หนึ่งไฟล์ มีข้อมูลเกิด ผังดวงของศาสตร์ที่ติ๊กไว้ และปฏิทินรายวันตามช่วงเวลาที่เลือก วางลงใน Claude หรือแนบไฟล์ที่ดาวน์โหลด แล้วถามคำถามได้เลย ทุกอย่างคำนวณในเบราว์เซอร์นี้ ไม่ได้ส่งไปที่ไหน ตัวเอกสารเป็นภาษาอังกฤษ เพราะเขียนให้ AI อ่าน',
-          )}
+          {w.oneMarkdownDocumentWith}
         </p>
 
         <PersonFieldset mainP={mainP} mainIndex={index(mainP.id)} secondP={secondP} setSecondId={setSecondId} lang={lang} />
@@ -149,21 +149,21 @@ export default function ExportPage() {
 
         <div className="export-go">
           <button className="btn" disabled={!!problem || progress !== null} onClick={generate}>
-            {result && !stale ? t('Make it again', 'ทำใหม่อีกครั้ง') : t('Make the export', 'สร้างเอกสาร')}
+            {result && !stale ? w.makeItAgain : w.makeTheExport}
           </button>
           {progress && (
             <button className="btn secondary" onClick={stop}>
-              {t('Stop', 'หยุด')}
+              {w.stop}
             </button>
           )}
           <span className="small muted">
-            {problem ? <span className="error-text">{problem}</span> : t(`About ${estimate.toLocaleString('en-GB')} characters.`, `ประมาณ ${estimate.toLocaleString('en-GB')} ตัวอักษร`)}
-            {!problem && estimate > BIG && t(' That may be too long to paste into one chat: attach the downloaded file, shorten the range or untick some arts.', ' อาจยาวเกินกว่าจะวางในแชตเดียว ให้แนบไฟล์ที่ดาวน์โหลด ย่นช่วงเวลา หรือเอาบางศาสตร์ออก')}
+            {problem ? <span className="error-text">{problem}</span> : w.aboutCharacters(estimate.toLocaleString('en-GB'))}
+            {!problem && estimate > BIG && w.thatMayBeToo}
           </span>
         </div>
         {progress && (
           <div className="export-progress small">
-            <progress value={progress.done} max={progress.total} /> {progress.label} ({t(`${progress.done + 1} of ${progress.total}`, `${progress.done + 1} จาก ${progress.total}`)})
+            <progress value={progress.done} max={progress.total} /> {progress.label} ({w.of(progress.done + 1, progress.total)})
           </div>
         )}
         {error && <div className="error small">{error}</div>}

@@ -10,8 +10,9 @@ import { thaiReading, thaiText } from './reading'
 import { WEEKDAY_TEXT } from './texts'
 import { THAI_WORDS } from './words'
 import '../../arts/western/western.css'
-import { pick, tr, useLang } from '../../i18n/lang'
+import { pick, useLang } from '../../i18n/lang'
 import './thai.css'
+import { THAI_VIEW_WORDS as W } from './viewWords'
 
 export default function ThaiView({ chart: base, name }: { chart: ChartResult; name?: string }) {
   const [lang] = useLang()
@@ -29,7 +30,7 @@ export default function ThaiView({ chart: base, name }: { chart: ChartResult; na
       <section className="card thai-chart">
         <div className="western-top">
           {svg ? (
-            <div className="rasi" role="img" aria-label={tr({ en: 'Thai birth chart drawing', th: 'ภาพดวงชะตา' })} dangerouslySetInnerHTML={{ __html: svg }} />
+            <div className="rasi" role="img" aria-label={pick(W).thaiBirthChartDrawing} dangerouslySetInnerHTML={{ __html: svg }} />
           ) : null}
           <div className="western-side">
             <h2>
@@ -136,7 +137,7 @@ export default function ThaiView({ chart: base, name }: { chart: ChartResult; na
         </div>
         <LifeChapter chart={chart} />
       </section>
-      <ReadingView reading={shown} title={tr({ en: 'Your reading', th: 'คำทำนายดวงกำเนิด' })} />
+      <ReadingView reading={shown} title={pick(W).yourReading} />
       <CopyText text={thaiText(chart, name)} />
     </>
   )

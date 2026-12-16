@@ -3,7 +3,8 @@ import { findAspects, SIGN_ELEMENT, type Aspect, type WesternChart } from './wes
 import { pick, type Lang } from '../../i18n/lang'
 import { MATCH_WORDS } from '../../match/words'
 import { MATCH_PLAIN } from '../../match/plainView'
-import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, type Purpose, type Topic, bondOf } from '../../match/types'
+import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, bondOf } from '../../match/types'
+import type { Purpose, Topic } from '../../match/kinds'
 
 type Key = Aspect['a']
 const PERSONAL = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto']

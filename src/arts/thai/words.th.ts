@@ -6,7 +6,7 @@ import type { AspectKind, DignityKey, Direction, KalaKey, PairKind, ReukGroup, T
 import { thaiList } from '../../i18n/thai'
 import type { Body, DayPlanet, YMD } from './thai'
 import { DAY_PLANET_BODY, DAY_PLANET_TH, S, THAI_DIGIT } from './thai'
-import type { ThaiWords, WeekdayWords } from './words'
+import type { ThaiWords, WeekdayWords } from './words.types'
 import { hhmm } from '../../core/time'
 
 const list = thaiList

@@ -30,9 +30,12 @@ import {
   type Period,
   type VedicChart,
 } from './vedic'
-import { findYogas, kaalSarp, kemadruma, kujaDosha, saturnNow, saturnPhases, type Dosha, type SaturnPhase } from './yogas'
+import { findYogas, kaalSarp, kemadruma, kujaDosha, saturnNow, saturnPhases } from './yogas'
+import type { SaturnPhase } from './yogas.types'
+import type { VedicExtras } from './reading.types'
 import { vedicPlain } from './plainTexts'
-import { EN, VEDIC_WORDS, type VedicWords } from './words'
+import { EN, VEDIC_WORDS } from './words'
+import type { VedicWords } from './words.types'
 
 export { houseName } from './words'
 
@@ -92,15 +95,7 @@ function periodMeaning(c: VedicChart, p: Graha, w: VedicWords): string {
 
 const phaseLine = (p: SaturnPhase, tz: string, w: VedicWords = EN) => w.phaseLine(p, tz)
 
-export interface VedicExtras {
-  yogas: ReturnType<typeof findYogas>
-  doshas: Dosha[]
-  kuja: ReturnType<typeof kujaDosha>
-  sarp: ReturnType<typeof kaalSarp>
-  phases: SaturnPhase[]
-  saturn: { house: number; sign: number }
-  now: ReturnType<typeof currentDasha>
-}
+export type { VedicExtras } from './reading.types'
 
 export function vedicExtras(c: VedicChart, today: Date = new Date(), lang: Lang = 'en'): VedicExtras {
   const moon = g(c, 'Moon')

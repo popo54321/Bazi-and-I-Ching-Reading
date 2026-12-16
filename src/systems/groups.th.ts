@@ -1,6 +1,6 @@
 // Thai text for each culture: its name, where it came from and the extra note,
 // in the same shape as GROUPS. The native names stay as they are.
-import type { GroupId } from './groups'
+import type { CultureId as GroupId } from '../arts/ids'
 
 export interface GroupText {
   name: string

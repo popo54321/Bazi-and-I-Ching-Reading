@@ -7,7 +7,7 @@ import ReadingView from '../../reading/ReadingView'
 import CopyText from '../../systems/CopyText'
 import { setNameEntry, useNameEntry } from './names'
 import { numerologyChart, numerologyReading, numerologyText } from './reading'
-import { pick, tr, useLang } from '../../i18n/lang'
+import { pick, useLang } from '../../i18n/lang'
 import { NUMEROLOGY_WORDS } from './words'
 import { PLAIN_NU_VIEW } from './plainView'
 import NamesCard from './NamesCard'
@@ -19,6 +19,7 @@ import EssenceTable from './EssenceTable'
 import ChaldeanCard from './ChaldeanCard'
 import ThaiCard from './ThaiCard'
 import './numerology.css'
+import { NUMEROLOGY_VIEW_WORDS as W } from './viewWords'
 
 export default function NumerologyView({ chart: base, name, personId }: { chart: ChartResult; name?: string; personId?: string }) {
   const id = personId ?? 'default'
@@ -70,7 +71,7 @@ export default function NumerologyView({ chart: base, name, personId }: { chart:
 
       <ThaiCard c={c} w={w} />
 
-      <ReadingView reading={reading} title={tr({ en: 'Profile reading', th: 'คำทำนายดวงกำเนิด' })} />
+      <ReadingView reading={reading} title={pick(W).profileReading} />
       <CopyText text={numerologyText(c, name)} />
     </>
   )

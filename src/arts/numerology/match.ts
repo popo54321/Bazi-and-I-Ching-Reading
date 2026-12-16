@@ -1,8 +1,11 @@
 // Compatibility in numerology: Life Path, Birthday and name numbers, and this year's Personal Years.
 import { pick, type Lang } from '../../i18n/lang'
-import { MATCH_WORDS, type MatchWords } from '../../match/words'
-import { MATCH_PLAIN, type MatchPlainWords } from '../../match/plainView'
-import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, type Purpose, bondOf } from '../../match/types'
+import { MATCH_WORDS } from '../../match/words'
+import type { MatchWords } from '../../match/words.types'
+import { MATCH_PLAIN } from '../../match/plainView'
+import type { MatchPlainWords } from '../../match/plainView.types'
+import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, bondOf } from '../../match/types'
+import type { Purpose } from '../../match/kinds'
 import { FAMILY, label, nameNumbers, personalYear, single, type Reduced } from './numerology'
 
 const num = (r: Reduced) => label(r)

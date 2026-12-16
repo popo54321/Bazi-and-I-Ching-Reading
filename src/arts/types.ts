@@ -5,48 +5,19 @@ import type { ChartResult } from '../chart/engine/chart'
 import type { ArtDay, DayCtx, YMD } from '../calendar/gooddays/types'
 import type { GdPerson } from '../calendar/gooddays/person'
 import type { ArtExport } from '../export/calendar/arts/types'
-import type { Lang, Tr } from '../i18n/lang'
+import type { Lang } from '../i18n/lang'
 import type { Article } from '../learn/types'
 import type { ArtLuck } from '../lucky/lucky'
-import type { ArtMatch, MatchPerson, Purpose } from '../match/types'
-import type { SystemInfo } from '../systems/systems'
+import type { ArtMatch, MatchPerson } from '../match/types'
+import type { Purpose } from '../match/kinds'
+import type { SystemInfo } from '../systems/systems.types'
 import type { SystemText } from '../systems/systems.th'
-import type { ArtTheme } from '../systems/themes'
-import type { ArtMonth, YaEvent } from '../yearahead/yearAhead'
-import type { YaWords } from '../yearahead/words'
+import type { ArtBase, OracleBase } from './base.types'
+import type { ArtMonth, YaEvent } from '../yearahead/types'
+import type { YaWords } from '../yearahead/words.types'
 
-/** The nine chart arts. The one name for an art everywhere in the app. */
-export type ArtId = 'bazi' | 'thai' | 'western' | 'ninestar' | 'saju' | 'numerology' | 'flyingstars' | 'ziwei' | 'vedic'
-
-/** The six cultures the arts come from (the groups on the Readings page). */
-export type CultureId = 'chinese' | 'japanese' | 'korean' | 'thai' | 'indian' | 'western'
-
-/** Names kept per page, so no page's wording changes when it reads the registry. */
-export interface ArtNames {
-  /** Good days and Today: the short name ("Korean", "Feng shui", "Hindu"), English and Thai. */
-  short: Tr
-  /** Good days and Today: the native name shown in grey ("택일", "मुहूर्त"). */
-  native: string
-  /** Good days: the method in a few words, English (the Export and the .ics file use it). */
-  method: string
-  /** The seal for the art's pages. */
-  seal: string
-  /** The Calendar tab's button: name and native name. */
-  calendar: { name: Tr; native: string }
-  /** The Export tab's tick: English label and native name ("Saju", "사주"). */
-  exportLabel: [string, string]
-  /** The Export tab's tick in Thai ("ซาจู"). */
-  exportTh: string
-}
-
-/** The light part of an art: what pages show about it, with no art code. */
-export interface ArtBase {
-  id: ArtId
-  culture: CultureId
-  names: ArtNames
-  /** The art's colours and heading font. */
-  theme: ArtTheme
-}
+export type { ArtId, CultureId, OracleId } from './ids'
+export type { ArtBase, ArtNames, ArtTheme, OracleBase } from './base.types'
 
 /** One art in the registry: its light part plus the art's own code for each page. */
 export interface ArtModule extends ArtBase {
@@ -95,18 +66,6 @@ export interface CalendarDayHook {
 
 /** An art's calendar on the Calendar tab (calendars.ts). */
 export type ArtCalendar = ComponentType<{ day?: CalendarDayHook }>
-
-/** The four fortune-telling arts (oracles) on the Fortune telling tab, apart from the chart arts' ArtId. */
-export type OracleId = 'plum' | 'liuyao' | 'xiaoliuren' | 'daliuren'
-
-/** The light part of a fortune art: its button name and article, with no art code or React. */
-export interface OracleBase {
-  id: OracleId
-  /** The art's button on the Fortune telling tab, English and Thai. */
-  name: Tr
-  /** About the arts: the article in English and Thai, for an art that has one. */
-  article?: { en: Article; th: Article }
-}
 
 /** A fortune art's page on the Fortune telling tab (React, so kept out of the light part). */
 export type OracleView = ComponentType

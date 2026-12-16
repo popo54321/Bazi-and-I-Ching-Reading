@@ -3,7 +3,8 @@
 // itself is DayReading, which the Calendar tab also shows for a tapped day.
 import { DayReading } from './DayReading'
 import { usePageArt } from '../../systems/pageTheme'
-import { tr } from '../../i18n/lang'
+import { pick } from '../../i18n/lang'
+import { TODAY_PAGE_WORDS as W } from './words'
 
 export { DayReading }
 
@@ -13,7 +14,7 @@ export default function TodayPage() {
     <DayReading
       head={
         <h2>
-          {tr({ en: 'Today', th: 'วันนี้' })} <span className="today-term">今日</span>
+          {pick(W).today} <span className="today-term">今日</span>
         </h2>
       }
     />

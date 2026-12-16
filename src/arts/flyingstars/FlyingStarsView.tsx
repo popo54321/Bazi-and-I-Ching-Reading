@@ -30,8 +30,9 @@ import { chartSummary, flyingStarsReading, flyingStarsText } from './reading'
 import { PALACE_ZH } from './texts'
 import { FLYINGSTARS_WORDS } from './words'
 import { PLAIN_FS_VIEW, cellKind } from './plainView'
-import { pick, tr, useLang } from '../../i18n/lang'
+import { pick, useLang } from '../../i18n/lang'
 import './flyingstars.css'
+import { FLYINGSTARS_VIEW_WORDS as W } from './viewWords'
 
 const PERIODS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as Star[]
 
@@ -62,7 +63,7 @@ export default function FlyingStarsView({ chart: base, name }: { chart: ChartRes
     <>
       <section className="card fs-chart">
         <h2>
-          {tr({ en: 'Feng shui Flying Stars', th: 'ฮวงจุ้ยดาวเหิน' })} <span className="cn small muted">玄空飛星</span>
+          {pick(W).fengShuiFlyingStars} <span className="cn small muted">玄空飛星</span>
         </h2>
         <p className="small">{PLAIN_FS_VIEW[lang].intro}</p>
         <div className="fs-kua">
@@ -71,16 +72,16 @@ export default function FlyingStarsView({ chart: base, name }: { chart: ChartRes
       </section>
 
       <section className="card fs-homes">
-        <h3>{tr({ en: 'Your homes', th: 'บ้านของคุณ' })}</h3>
-        <p className="small muted">{tr({ en: 'Save the places you spend time in, such as home and office. They are kept in this browser for this person only.', th: 'บันทึกที่ที่คุณใช้เวลาอยู่ เช่น บ้านและที่ทำงาน ข้อมูลเก็บไว้ในเบราว์เซอร์นี้ เฉพาะของคนนี้เท่านั้น' })}</p>
+        <h3>{pick(W).yourHomes}</h3>
+        <p className="small muted">{pick(W).saveThePlacesYou}</p>
         <div className="fs-home-tabs">
           {homes.map((h) => (
             <button key={h.id} className={`person-chip${open?.id === h.id ? ' active' : ''}`} onClick={() => setOpenId(h.id)}>
               {h.name}
             </button>
           ))}
-          <button className="person-chip" onClick={() => setEditing({ id: newHomeId(), name: homes.length ? tr({ en: 'Office', th: 'ที่ทำงาน' }) : tr({ en: 'Home', th: 'บ้าน' }), facing: 180, period: periodOfYear(solarYearMonth(today.getTime()).year) })}>
-            + {tr({ en: 'Add a home', th: 'เพิ่มบ้าน' })}
+          <button className="person-chip" onClick={() => setEditing({ id: newHomeId(), name: homes.length ? pick(W).office : pick(W).home, facing: 180, period: periodOfYear(solarYearMonth(today.getTime()).year) })}>
+            + {pick(W).addAHome}
           </button>
         </div>
         {editing && (
@@ -104,7 +105,7 @@ export default function FlyingStarsView({ chart: base, name }: { chart: ChartRes
             today={today}
             onEdit={() => setEditing(open)}
             onDelete={() => {
-              if (!confirm(tr({ en: `Remove ${open.name}?`, th: `ลบ ${open.name} ใช่ไหม` }))) return
+              if (!confirm(pick(W).remove(open.name))) return
               setHomes(homes.filter((h) => h.id !== open.id))
               setOpenId(null)
             }}
@@ -112,7 +113,7 @@ export default function FlyingStarsView({ chart: base, name }: { chart: ChartRes
         )}
       </section>
 
-      <ReadingView reading={reading} title={tr({ en: 'Profile reading', th: 'คำทำนายดวงกำเนิด' })} />
+      <ReadingView reading={reading} title={pick(W).profileReading} />
       <CopyText text={text} />
     </>
   )
@@ -149,7 +150,7 @@ function KuaBody({ kua }: { kua: KuaProfile }) {
           {BAD_MANSIONS.map((m) => item(m, 'bad-text'))}
         </ul>
       </div>
-      <div className="fs-sgrid fs-kgrid" aria-label={tr({ en: 'Your directions, south at the top', th: 'ทิศของคุณ ทิศใต้อยู่ด้านบน' })}>
+      <div className="fs-sgrid fs-kgrid" aria-label={pick(W).yourDirectionsSouthAt}>
         {ROWS.flat().map((p) => {
           const m = at(p)
           const good = m && GOOD_MANSIONS.includes(m)
@@ -191,7 +192,7 @@ function HomeForm({ home, onSave, onCancel }: { home: Home; onSave: (h: Home) =>
     <div className="fs-form">
       <div className="controls">
         <label>
-          {tr({ en: 'Name', th: 'ชื่อ' })}
+          {pick(W).name}
           <input value={h.name} onChange={(e) => setH({ ...h, name: e.target.value })} />
         </label>
         <label>
@@ -200,14 +201,14 @@ function HomeForm({ home, onSave, onCancel }: { home: Home; onSave: (h: Home) =>
         </label>
         <label className="wide">
           &nbsp;
-          <input type="range" min={0} max={359.5} step={0.5} value={facing} onChange={(e) => setH({ ...h, facing: Number(e.target.value) })} aria-label={tr({ en: 'Facing degrees', th: 'องศาหน้าบ้าน' })} />
+          <input type="range" min={0} max={359.5} step={0.5} value={facing} onChange={(e) => setH({ ...h, facing: Number(e.target.value) })} aria-label={pick(W).facingDegrees} />
         </label>
         <label>
-          {tr({ en: 'Year built or moved in', th: 'ปีที่สร้างหรือย้ายเข้า' })}
+          {pick(W).yearBuiltOrMoved}
           <input
             type="text"
             inputMode="numeric"
-            placeholder={tr({ en: 'e.g. 2019', th: 'เช่น 2019' })}
+            placeholder={pick(W).eG2019}
             value={yearText}
             onChange={(e) => {
               const t = e.target.value.replace(/\D/g, '').slice(0, 4)
@@ -258,8 +259,8 @@ function HomeForm({ home, onSave, onCancel }: { home: Home; onSave: (h: Home) =>
         </div>
       </div>
       <div className="fs-form-buttons">
-        <button className="btn" onClick={() => onSave({ ...h, name: h.name.trim() || tr({ en: 'Home', th: 'บ้าน' }), facing })}>{tr({ en: 'Save', th: 'บันทึก' })}</button>{' '}
-        <button className="btn secondary" onClick={onCancel}>{tr({ en: 'Cancel', th: 'ยกเลิก' })}</button>
+        <button className="btn" onClick={() => onSave({ ...h, name: h.name.trim() || pick(W).home, facing })}>{pick(W).save}</button>{' '}
+        <button className="btn secondary" onClick={onCancel}>{pick(W).cancel}</button>
       </div>
     </div>
   )
@@ -292,7 +293,7 @@ function HomeChart({ home, kua, today, onEdit, onDelete }: { home: Home; kua: Ku
     <div className="fs-home">
       <p>
         <b>{pv.summary({ back: w.palace[c.sitting.palace], front: w.palace[c.facing.palace], from: start, to: start + 19 })}</b>{' '}
-        <button className="link" onClick={onEdit}>{tr({ en: 'edit', th: 'แก้ไข' })}</button> · <button className="link" onClick={onDelete}>{tr({ en: 'remove', th: 'ลบ' })}</button>
+        <button className="link" onClick={onEdit}>{pick(W).edit}</button> · <button className="link" onClick={onDelete}>{pick(W).remove2}</button>
         <span className="fs-term">{chartSummary(c, lang)}</span>
       </p>
       {c.formations.length > 0 && (
@@ -320,9 +321,9 @@ function HomeChart({ home, kua, today, onEdit, onDelete }: { home: Home; kua: Ku
           <p>
             <b>{cell}</b>
           </p>
-          <p>{tr({ en: 'People and health', th: 'คนและสุขภาพ' })}: {said(s.mountain, s.mountainState)}{dot}</p>
-          <p>{tr({ en: 'Money and activity', th: 'เงินและความเคลื่อนไหว' })}: {said(s.facing, s.facingState)}{dot}</p>
-          {s.suits.length > 0 && <p><b>{tr({ en: 'Suits:', th: 'เหมาะกับ:' })}</b> {th ? w.list(s.suits) : `${s.suits.join('; ')}.`}</p>}
+          <p>{pick(W).peopleAndHealth}: {said(s.mountain, s.mountainState)}{dot}</p>
+          <p>{pick(W).moneyAndActivity}: {said(s.facing, s.facingState)}{dot}</p>
+          {s.suits.length > 0 && <p><b>{pick(W).suits}</b> {th ? w.list(s.suits) : `${s.suits.join('; ')}.`}</p>}
           {s.cures.map((x) => <p key={x}><b>{pv.balance}:</b> {x}</p>)}
           {mansion && (
             <p>

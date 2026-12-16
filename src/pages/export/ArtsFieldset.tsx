@@ -1,28 +1,28 @@
 import { FAMILIES, familyArts } from '../../systems/groups'
-import { tr, type Lang } from '../../i18n/lang'
-import { tFor } from '../../core/text'
+import { tr, type Lang, pick } from '../../i18n/lang'
 import { groupThemeStyle, themeStyle } from '../../systems/themes'
 import { ART_BASE } from '../../arts/registry'
 import type { ArtId } from '../../arts/types'
 import { ALL_ARTS } from './options'
+import { EXPORT_PAGE_WORDS as W } from './words'
 
 /** The arts to export: a button per culture, all or none, and a box per art. */
 export default function ArtsFieldset({ arts, pickOnly, toggleArt, lang }: { arts: ArtId[]; pickOnly: (ids: ArtId[]) => void; toggleArt: (id: ArtId, on: boolean) => void; lang: Lang }) {
-  const t = tFor(lang)
+  const w = pick(W, lang)
   return (
     <fieldset className="export-fs">
-      <legend>{t('Arts', 'ศาสตร์')}</legend>
+      <legend>{w.arts}</legend>
       <div className="export-shortcuts">
         {FAMILIES.map((f) => (
-          <button key={f.id} type="button" className="person-chip" style={groupThemeStyle(f.groups[0])} onClick={() => pickOnly(familyArts(f))} title={t(`Tick only the ${tr(f.name, 'en')} arts`, `ติ๊กเฉพาะศาสตร์กลุ่ม${tr(f.name, 'th')}`)}>
+          <button key={f.id} type="button" className="person-chip" style={groupThemeStyle(f.groups[0])} onClick={() => pickOnly(familyArts(f))} title={w.tickOnlyTheArts(tr(f.name, 'en'), tr(f.name, 'th'))}>
             {tr(f.name)} <span className="small">{f.native}</span>
           </button>
         ))}
         <button type="button" className="person-chip" onClick={() => pickOnly(ALL_ARTS)}>
-          {t('All', 'ทั้งหมด')}
+          {w.all}
         </button>
         <button type="button" className="person-chip" onClick={() => pickOnly([])}>
-          {t('None', 'ไม่เลือก')}
+          {w.none2}
         </button>
       </div>
       <div className="export-arts">

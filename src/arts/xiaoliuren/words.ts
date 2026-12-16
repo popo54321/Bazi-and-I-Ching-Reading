@@ -2,31 +2,15 @@
 // xiaoliuren.ts. English is here; Thai is in words.th.ts with the same shape.
 // The page picks one set with pick(XLR_WORDS, lang).
 import type { Lang } from '../../i18n/lang'
-import { PALACES, XLR_TOPICS, type PalaceName, type XlrResult, type XlrTone, type XlrTopic } from './xiaoliuren'
+import { PALACES, XLR_TOPICS, type PalaceName } from './xiaoliuren'
 import { TH } from './words.th'
 import { BRANCH_INFO } from '../../core/ganzhi'
 import { XLR_TONE_WORD, wordsIn } from '../../core/tone'
+import type { XlrWords } from './words.types'
+
+export type { XlrPalaceWords, XlrWords } from './words.types'
 
 const PLAIN_NAME = Object.fromEntries(PALACES.map((p) => [p.name, p.en])) as Record<PalaceName, string>
-
-export interface XlrPalaceWords {
-  /** How the name sounds: pinyin in English, a Thai reading in Thai. */
-  sound: string
-  /** The name's meaning, e.g. "Great Peace". */
-  en: string
-  plain: string
-  answers: Record<XlrTopic, string>
-}
-
-export interface XlrWords {
-  palace: Record<PalaceName, XlrPalaceWords>
-  topic: Record<XlrTopic, string>
-  tone: Record<XlrTone, string>
-  /** The lunar date and hour of a cast by time. */
-  timeLabel: (r: XlrResult) => string
-  /** Where each count stopped, for the line under the hand. */
-  steps: (r: XlrResult) => string
-}
 
 export const EN: XlrWords = {
   palace: Object.fromEntries(PALACES.map((p) => [p.name, { sound: p.pinyin, en: p.en, plain: p.plain, answers: p.answers }])) as XlrWords['palace'],

@@ -7,11 +7,11 @@ import { addPerson, downloadPeople, importPeople, personLabel, removePerson, set
 import { timeNotes } from './personChart'
 import { usePersonChart } from './usePerson'
 import PersonSelect from './PersonSelect'
-import { useLang } from '../i18n/lang'
-import { tFor } from '../core/text'
+import { useLang, pick } from '../i18n/lang'
 import { ANIMAL_TH, ELEMENT_TH } from '../fortune/terms.th'
 import '../chart/chart.css'
 import './people.css'
+import { PROFILE_WORDS as W } from './profileWords'
 
 const PILLAR_TH: Record<string, string> = { year: 'ปี', month: 'เดือน', day: 'วัน', hour: 'ยาม' }
 const ELEMENT_EN: Record<string, string> = { Wood: 'wood', Fire: 'fire', Earth: 'earth', Metal: 'metal', Water: 'water' }
@@ -20,7 +20,7 @@ export default function ProfilePage({ onRead }: { onRead: () => void }) {
   const result = usePersonChart()
   const { people: s, person } = result
   const [lang] = useLang()
-  const t = tFor(lang)
+  const w = pick(W, lang)
   const [zi, setZi] = useZiHourRule()
   const form = useMemo(() => ({ ...person.form, ziHourRule: zi }), [person.form, zi])
   const locked = !!person.locked
@@ -38,7 +38,7 @@ export default function ProfilePage({ onRead }: { onRead: () => void }) {
     if (!file) return
     try {
       const n = importPeople(await file.text(), mode)
-      setMsg(t(`Loaded ${n} ${n === 1 ? 'person' : 'people'} from ${file.name}.`, `โหลด ${n} คนจาก ${file.name} แล้ว`))
+      setMsg(w.loadedFrom(n, n === 1 ? 'person' : 'people', file.name))
     } catch (e) {
       setMsg((e as Error).message)
     }
@@ -51,34 +51,31 @@ export default function ProfilePage({ onRead }: { onRead: () => void }) {
         <div className="people-list">
           <PersonSelect value={person.id} onChange={setActive} lang={lang} chips />
           <button className="person-chip add" onClick={() => addPerson()}>
-            {t('+ Add person', '+ เพิ่มคน')}
+            {w.addPerson}
           </button>
         </div>
         <div className="people-actions small">
-          <button className="btn secondary" onClick={downloadPeople}>{t('Download all', 'ดาวน์โหลดทั้งหมด')}</button>
-          <button className="btn secondary" onClick={() => fileRef.current?.click()}>{t('Load from file', 'โหลดจากไฟล์')}</button>
+          <button className="btn secondary" onClick={downloadPeople}>{w.downloadAll}</button>
+          <button className="btn secondary" onClick={() => fileRef.current?.click()}>{w.loadFromFile}</button>
           <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={(e) => { onFile(e.target.files?.[0], 'merge'); e.target.value = '' }} />
           <button className={`btn secondary lock-btn${locked ? ' on' : ''}`} aria-pressed={locked} onClick={() => setLocked(person.id, !locked)}>
-            {locked ? t(`🔓 Unlock ${label}`, `🔓 ปลดล็อก ${label}`) : t(`🔒 Lock ${label}`, `🔒 ล็อก ${label}`)}
+            {locked ? w.unlock(label) : w.lock(label)}
           </button>
           {s.people.length > 1 && !locked && (
-            <button className="btn secondary" onClick={() => confirm(t(`Remove ${label} from this browser?`, `ลบ ${label} ออกจากเบราว์เซอร์นี้ไหม`)) && removePerson(person.id)}>
-              {t(`Remove ${label}`, `ลบ ${label}`)}
+            <button className="btn secondary" onClick={() => confirm(w.removeFromThisBrowser(label)) && removePerson(person.id)}>
+              {w.remove(label)}
             </button>
           )}
         </div>
         <p className="muted small">
-          {t('Everything stays in this browser; nothing is sent anywhere. Download a file to keep a backup or to move your people to another device.', 'ข้อมูลทั้งหมดอยู่ในเบราว์เซอร์นี้ ไม่ได้ส่งไปที่ไหน ดาวน์โหลดเป็นไฟล์เก็บไว้สำรอง หรือใช้ย้ายรายชื่อไปเครื่องอื่นได้')}
+          {w.everythingStaysInThis}
         </p>
         {msg && <p className="small time-note">{msg}</p>}
       </section>
 
       {locked && (
         <p className="card small lock-note">
-          {t(
-            `${label} is locked, so these birth details cannot be changed or removed by accident. Tap Unlock above to edit them.`,
-            `${label} ล็อกอยู่ ข้อมูลเกิดจึงไม่ถูกแก้หรือลบโดยไม่ตั้งใจ กดปลดล็อกด้านบนถ้าต้องการแก้`,
-          )}
+          {w.isLockedSoThese(label)}
         </p>
       )}
       <ChartForm value={form} onChange={onChange} timeNotes={notes} locked={locked} />
@@ -87,10 +84,7 @@ export default function ProfilePage({ onRead }: { onRead: () => void }) {
       {c && (
         <section className="card profile-summary">
           <p className="small">
-            {t(
-              'Your Chinese birth chart in short: one column each for the year, month, day and hour you were born, with its element and animal underneath. Open the reading to see what they mean for you.',
-              'ดวงจีนของคุณแบบย่อ มีเสาละหนึ่งเสาสำหรับปี เดือน วัน และยามที่เกิด ใต้แต่ละเสาบอกธาตุกับนักษัตร กดอ่านดวงเพื่อดูว่าหมายถึงอะไรสำหรับคุณ',
-            )}
+            {w.yourChineseBirthChart}
           </p>
           <div className="pillars-mini">
             {c.pillars.map((p) => (
@@ -108,11 +102,11 @@ export default function ProfilePage({ onRead }: { onRead: () => void }) {
           </div>
           <div className="profile-actions">
             {s.meId === person.id ? (
-              <span className="small">{t('This is you, marked “me” in the list at the top of the page.', 'คนนี้คือคุณ มีป้าย “ฉัน” ในรายชื่อด้านบนของหน้า')}</span>
+              <span className="small">{w.thisIsYouMarked}</span>
             ) : (
-              <button className="btn secondary" onClick={() => setMe(person.id)}>{t('This person is me', 'คนนี้คือฉัน')}</button>
+              <button className="btn secondary" onClick={() => setMe(person.id)}>{w.thisPersonIsMe}</button>
             )}
-            <button className="btn" onClick={onRead}>{t(`Read ${label} →`, `อ่านดวงของ ${label} →`)}</button>
+            <button className="btn" onClick={onRead}>{w.read(label)}</button>
           </div>
         </section>
       )}

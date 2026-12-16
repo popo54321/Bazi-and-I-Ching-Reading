@@ -4,13 +4,12 @@
 // knowing feng shui. The Chinese terms and star numbers stay as small notes.
 import type { Lang } from '../../i18n/lang'
 import { timely, type FormationId, type MansionStar, type Palace } from './flyingstars'
-import type { Sector } from './home'
+import type { Sector, VisitKind } from './home'
 
 /** What a square of the home is good for, decided from its two stars. */
 export type CellKind = 'both' | 'money' | 'rest' | 'weak' | 'everyday' | 'centre'
 
-/** What a visiting yearly or monthly star brings, as visitKinds in home.ts names it. */
-export type VisitKind = 'fiveOnHeavy' | 'five' | 'twoOnFive' | 'two' | 'period' | 'threeOnTwo' | 'sevenOnThree' | 'nineOnEarth' | 'taiSui' | 'breaker' | 'sanSha'
+export type { VisitKind } from './home'
 
 export interface PlainFlyingStarsView {
   intro: string

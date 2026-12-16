@@ -20,7 +20,6 @@ import {
 } from './flyingstars'
 import { pick, type Lang } from '../../i18n/lang'
 import { FLYINGSTARS_WORDS } from './words'
-import type { VisitKind } from './plainView'
 import { KEYS, readJson, writeJson } from '../../core/store'
 
 export interface Home {
@@ -110,6 +109,9 @@ export function readSector(c: NatalChart, palace: Palace, lang: Lang = 'en'): Se
 export const homeChart = (h: Home) => natalChart(h.period, h.facing)
 
 export const readSectors = (c: NatalChart, lang: Lang = 'en') => FLIGHT.map((p) => readSector(c, p, lang))
+
+/** What a visiting yearly or monthly star brings, as visitKinds below names it. */
+export type VisitKind = 'fiveOnHeavy' | 'five' | 'twoOnFive' | 'two' | 'period' | 'threeOnTwo' | 'sevenOnThree' | 'nineOnEarth' | 'taiSui' | 'breaker' | 'sanSha'
 
 /** What the annual (or monthly) star adds to a sector, as kinds the words can carry. */
 export function visitKinds(c: NatalChart, palace: Palace, visitor: Star, a?: Afflictions, kind: 'year' | 'month' = 'year'): VisitKind[] {

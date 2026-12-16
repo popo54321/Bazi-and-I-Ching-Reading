@@ -5,10 +5,11 @@ import CopyText from '../../systems/CopyText'
 import Board from './Board'
 import { CYCLE_JA, PALACE_JA, STARS, type DirectionInfo, type NineStarChart, monthPeriod, nextCycleYear, nineStarChart, nineYearCycle, solarYearMonth, yearPeriod } from './ninestar'
 import { nineStarReading, nineStarText } from './reading'
-import { pick, tr, useLang } from '../../i18n/lang'
+import { pick, useLang } from '../../i18n/lang'
 import { NINESTAR_WORDS } from './words'
 import { PLAIN_NS_VIEW, plainWhy } from './plainView'
 import './ninestar.css'
+import { NINESTAR_VIEW_WORDS as W } from './viewWords'
 
 export default function NineStarView({ chart: base, name }: { chart: ChartResult; name?: string }) {
   const chart = useMemo(() => nineStarChart(base), [base])
@@ -26,7 +27,7 @@ export default function NineStarView({ chart: base, name }: { chart: ChartResult
     <>
       <section className="card ns-chart">
         <h2>
-          {tr({ en: 'Nine Star Ki', th: 'ดาวเก้าดวง' })} <span className="cn small muted">九星気学</span>
+          {pick(W).nineStarKi} <span className="cn small muted">九星気学</span>
         </h2>
         <p className="small">{pv.intro}</p>
         <ul className="ns-facts">
@@ -66,7 +67,7 @@ export default function NineStarView({ chart: base, name }: { chart: ChartResult
         </div>
         <NineYearStrip chart={chart} solarYear={yp.solarYear} />
       </section>
-      <ReadingView reading={reading} title={tr({ en: 'Profile reading', th: 'คำทำนายดวงกำเนิด' })} />
+      <ReadingView reading={reading} title={pick(W).profileReading} />
       <CopyText text={nineStarText(chart, name)} />
     </>
   )

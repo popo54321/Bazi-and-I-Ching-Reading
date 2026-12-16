@@ -3,8 +3,9 @@
 // (Open-Meteo, with the built-in list when offline), so each town comes with its time zone.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { searchPlaces, type Place } from './engine/places'
-import { useT } from '../core/text'
+import { useWords } from '../core/text'
 import './placeSearch.css'
+import { PLACE_WORDS as W } from './placeWords'
 
 interface Props {
   /** The words above the box. */
@@ -14,7 +15,7 @@ interface Props {
 }
 
 export default function PlaceSearch({ label, placeholder, onPick }: Props) {
-  const t = useT()
+  const w = useWords(W)
   const [query, setQuery] = useState('')
   const [results, setResults] = useState<Place[]>([])
   const [searching, setSearching] = useState(false)
@@ -48,7 +49,7 @@ export default function PlaceSearch({ label, placeholder, onPick }: Props) {
           placeholder={placeholder}
         />
       </label>
-      {searching && <div className="muted small">{t('Searching…', 'กำลังค้นหา…')}</div>}
+      {searching && <div className="muted small">{w.searching}</div>}
       {results.length > 0 && (
         <ul className="place-results">
           {results.map((p, i) => (

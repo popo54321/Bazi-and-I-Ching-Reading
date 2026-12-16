@@ -2,8 +2,8 @@
 // what each tension is about, and a birth-year animal in the page's language.
 import { DESTRUCTION, PUNISHMENT, SELF_PUNISH, SIX_CLASH, SIX_COMBINE, SIX_HARM, THREE_HARMONY, WONJIN, pairKey, BRANCH_INFO, type Branch } from '../core/ganzhi'
 import type { Lang } from '../i18n/lang'
-import type { Topic } from './types'
-import type { BranchKind } from './words'
+import type { Topic } from './kinds'
+import type { BranchKind } from './kinds'
 import { ANIMAL } from './words.th'
 
 /** How two branches meet. The strongest relation wins: combine, then trine, then the tensions. */

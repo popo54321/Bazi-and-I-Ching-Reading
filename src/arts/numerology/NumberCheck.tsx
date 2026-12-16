@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { tr } from '../../i18n/lang'
+import { pick } from '../../i18n/lang'
 import { pairKey, phoneCheck, plateCheck } from './thaiNumbers'
 import type { NumerologyWords } from './words'
+import { NUMEROLOGY_VIEW_WORDS as W } from './viewWords'
 
 /** Checks a phone number or a car plate the common Thai way. */
 export default function NumberCheck({ w }: { w: NumerologyWords }) {
@@ -14,28 +15,28 @@ export default function NumberCheck({ w }: { w: NumerologyWords }) {
   const meaning = total !== undefined ? THAI_TOTAL[total] : undefined
   return (
     <>
-      <h3>{tr({ en: 'Check a number', th: 'ดูเลขเบอร์โทรหรือทะเบียนรถ' })}</h3>
+      <h3>{pick(W).checkANumber}</h3>
       <div className="nu-fields">
         <label>
-          {tr({ en: 'Kind', th: 'ประเภท' })}
+          {pick(W).kind}
           <select value={kind} onChange={(e) => setKind(e.target.value as 'phone' | 'plate')}>
-            <option value="phone">{tr({ en: 'Phone number', th: 'เบอร์โทรศัพท์' })}</option>
-            <option value="plate">{tr({ en: 'Car plate', th: 'ทะเบียนรถ' })}</option>
+            <option value="phone">{pick(W).phoneNumber}</option>
+            <option value="plate">{pick(W).carPlate}</option>
           </select>
         </label>
         <label>
-          {kind === 'phone' ? tr({ en: 'Mobile number', th: 'เบอร์มือถือ' }) : tr({ en: 'Plate (letters and digits)', th: 'ทะเบียน (ตัวอักษรและตัวเลข)' })}
+          {kind === 'phone' ? pick(W).mobileNumber : pick(W).plateLettersAndDigits}
           <input value={value} placeholder={kind === 'phone' ? '081-234-5678' : 'กข 1234'} onChange={(e) => setValue(e.target.value)} />
         </label>
       </div>
       {total !== undefined && (
         <div className="nu-check">
           <p>
-            {tr({ en: 'Total', th: 'ผลรวม' })} <b>{total}</b>
+            {pick(W).total} <b>{total}</b>
             {plate && plate.letters.length > 0 && (
               <span className="muted">
                 {' '}
-                ({tr({ en: 'letters', th: 'ตัวอักษร' })} {plate.letters.map((l) => `${l.ch}${l.value}`).join(' + ')}, {tr({ en: 'digits', th: 'ตัวเลข' })} {[...plate.digits].join(' + ') || tr({ en: 'none', th: 'ไม่มี' })})
+                ({pick(W).letters} {plate.letters.map((l) => `${l.ch}${l.value}`).join(' + ')}, {pick(W).digits} {[...plate.digits].join(' + ') || pick(W).none})
               </span>
             )}
             {meaning ? (
@@ -43,7 +44,7 @@ export default function NumberCheck({ w }: { w: NumerologyWords }) {
                 : <span className={`nu-v ${meaning.v}`}>{meaning.title}</span> {meaning.text}.
               </>
             ) : (
-              tr({ en: ': beyond the 1 to 100 table.', th: ': เกินตำรา 1 ถึง 100' })
+              pick(W).beyondThe1To
             )}
           </p>
           {phone && (
@@ -62,15 +63,9 @@ export default function NumberCheck({ w }: { w: NumerologyWords }) {
       )}
       <p className="small muted">
         {kind === 'phone'
-          ? tr({
-              en: 'The common Thai method: add all the digits, and read the six pairs of neighbouring digits in the last seven (the first three belong to the network). Pairs count more than the sum.',
-              th: 'วิธีที่นิยมกันในไทย รวมทุกหลัก แล้วอ่านเลขคู่ติดกันหกคู่ในเจ็ดหลักท้าย (สามหลักแรกเป็นของเครือข่าย) เลขคู่มีน้ำหนักมากกว่าผลรวม',
-            })
-          : tr({
-              en: 'The common Thai method: add the letter values of the plate’s Thai letters and every digit. The province is not counted.',
-              th: 'วิธีที่นิยมกันในไทย รวมค่าตัวอักษรไทยบนป้ายกับตัวเลขทุกตัว ไม่นับชื่อจังหวัด',
-            })}{' '}
-        {tr({ en: 'This is Thai popular practice, for fun and reflection.', th: 'เป็นความเชื่อแบบไทย ไว้ดูเล่นและคิดตาม' })}
+          ? pick(W).theCommonThaiMethod
+          : pick(W).theCommonThaiMethod2}{' '}
+        {pick(W).thisIsThaiPopular}
       </p>
     </>
   )

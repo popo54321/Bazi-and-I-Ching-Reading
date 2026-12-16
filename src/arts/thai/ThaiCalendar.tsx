@@ -14,6 +14,7 @@ import { THAI_WATCH_USE } from '../../calendar/gooddays/hourUse'
 import '../../calendar/calendar.css'
 import './thai.css'
 import type { CalendarDayHook } from '../types'
+import { THAI_CALENDAR_WORDS as W } from './calendarWords'
 
 const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const MONTHS_TH = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม']
@@ -52,7 +53,7 @@ function useMe() {
   return useMemo(() => {
     if (!who) return null
     const c = thaiChart(who.chart)
-    return { name: who.person.form.name.trim() || tr({ en: 'you', th: 'คุณ' }), planet: c.weekday.planet }
+    return { name: who.person.form.name.trim() || pick(W).you, planet: c.weekday.planet }
   }, [who])
 }
 
@@ -89,13 +90,13 @@ export default function ThaiCalendar({ day: hook }: { day?: CalendarDayHook }) {
 
   return (
     <div className="calendar">
-      <h2>{tr({ en: 'Thai calendar ปฏิทินโหราศาสตร์ไทย', th: 'ปฏิทินโหราศาสตร์ไทย' })}</h2>
+      <h2>{pick(W).thaiCalendar}</h2>
       <div className="controls">
         <label>
-          {tr({ en: 'Year', th: 'ปี ค.ศ.' })} <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
+          {pick(W).year} <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
         </label>
         <label>
-          {tr({ en: 'Month', th: 'เดือน' })}
+          {pick(W).month}
           <select value={ym.month} onChange={(e) => set({ month: Number(e.target.value) })}>
             {MONTHS.map((m, k) => (
               <option key={m} value={k + 1}>{m}</option>
@@ -103,7 +104,7 @@ export default function ThaiCalendar({ day: hook }: { day?: CalendarDayHook }) {
           </select>
         </label>
       </div>
-      {!ok && <p className="error">{tr({ en: 'The Thai calendar here covers 1890 to 2235.', th: 'ปฏิทินไทยในหน้านี้ครอบคลุม ค.ศ. 1890 ถึง 2235 (พ.ศ. 2433 ถึง 2778)' })}</p>}
+      {!ok && <p className="error">{pick(W).theThaiCalendarHere}</p>}
       {kalayok &&
         (th ? (
           <p className="small">
@@ -156,10 +157,7 @@ export default function ThaiCalendar({ day: hook }: { day?: CalendarDayHook }) {
           ))}
         </ul>
         <p className="small muted">
-          {tr({
-            en: 'Lunar dates, holy days and day rules follow the traditional Thai calendar (สุริยยาตร์) and the standard textbook of Luang Wisan Darunkorn. วันพระ are the Buddhist observance days on the 8th and 15th of each half-month.',
-            th: 'วันทางจันทรคติ วันพระ และข้อห้ามข้อดีของแต่ละวัน คำนวณตามปฏิทินสุริยยาตร์และตำราของหลวงวิศาลดรุณกร วันพระคือวันขึ้นหรือแรม 8 ค่ำ และ 15 ค่ำ (หรือ 14 ค่ำในเดือนขาด)',
-          })}
+          {pick(W).lunarDatesHolyDays}
         </p>
       </section>
     </div>
@@ -221,19 +219,16 @@ export function ThaiDayDetail({ d, mePlanet, lang }: { d: ThaiDay; mePlanet?: Da
         </p>
       )}
       {r.akkhaniroth && <p className="small">{pc.avoidOnly(r.akkhaniroth)} <span className="cal-term">ดิถีอัคนิโรธ</span></p>}
-      {r.riangmon && <p className="good-text small">{tr({ en: 'A traditional wedding day.', th: 'วันดีสำหรับแต่งงานตามประเพณี' })} <span className="cal-term">ดิถีเรียงหมอน</span></p>}
+      {r.riangmon && <p className="good-text small">{pick(W).aTraditionalWeddingDay} <span className="cal-term">ดิถีเรียงหมอน</span></p>}
       {mine && (
         <p className={`personal feel-${mine.feel}`}>
           <b>{pc.you.label}</b> {mine.feel === 'bad' ? pc.you.bad : mine.feel === 'good' ? pc.you.good(w.taksa[mine.place].text) : pc.you.plain(w.taksa[mine.place].text)}{' '}
           <span className="cal-term">{th ? `วัน${mine.place}ในทักษา` : `your ${w.taksa[mine.place].en} day (${mine.place}) in ทักษา`}</span>
         </p>
       )}
-      <h4>{tr({ en: 'Watches of the day (ยามอัฐกาล)', th: 'ยามอัฐกาล' })}</h4>
+      <h4>{pick(W).watchesOfTheDay}</h4>
       <p className="small muted">
-        {tr({
-          en: 'Each 1½-hour watch is ruled by a planet. Thai custom starts important things in a watch ruled by a planet that is good for you or for the task.',
-          th: 'ยามละชั่วโมงครึ่ง แต่ละยามมีดาวครอง คนไทยนิยมเริ่มเรื่องสำคัญในยามที่ดาวครองเป็นคุณกับตัวเองหรือเข้ากับงานนั้น',
-        })}{' '}
+        {pick(W).each1HourWatch}{' '}
         {pc.watchHelp}
       </p>
       <div className="hours">
@@ -250,8 +245,8 @@ export function ThaiDayDetail({ d, mePlanet, lang }: { d: ThaiDay; mePlanet?: Da
       <Tech art={pc.art}>
         <p>{th ? `จ.ศ. ${d.lunar.cs} ปี${S.yearAnimal(d.date).th}` : `Thai minor era (จ.ศ.) ${d.lunar.cs}, ปี${S.yearAnimal(d.date).th}`}</p>
         {r.bad.length > 0 && <p>{th ? `ดิถีร้ายตามตำรา ${r.bad.join(', ')}` : `Unlucky lunar-day names by the textbook: ${r.bad.join(', ')}.`}</p>}
-        {r.mahasunMonth && <p>{tr({ en: 'ดิถีมหาสูญ for this lunar month (a mild warning in some books).', th: 'ดิถีมหาสูญของเดือนนี้ (บางตำราถือเป็นข้อระวังเบาๆ)' })}</p>}
-        <p>{tr({ en: "Moon's mansion ฤกษ์ (Thai time)", th: 'ฤกษ์ของดวงจันทร์ (เวลาประเทศไทย)' })}</p>
+        {r.mahasunMonth && <p>{pick(W).forThisLunarMonth}</p>}
+        <p>{pick(W).moonSMansionThai}</p>
         <ul className="small">
           {nak.map((n, i) => (
             <li key={i}>
@@ -263,7 +258,7 @@ export function ThaiDayDetail({ d, mePlanet, lang }: { d: ThaiDay; mePlanet?: Da
         </ul>
         {changes.length > 0 && (
           <>
-            <p>{tr({ en: 'Planets changing sign', th: 'ดาวย้ายราศี' })}</p>
+            <p>{pick(W).planetsChangingSign}</p>
             <ul className="small">
               {changes.map((c, i) => (
                 <li key={i}>

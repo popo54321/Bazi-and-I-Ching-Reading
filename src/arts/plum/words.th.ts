@@ -9,7 +9,7 @@ import { RELATION_INFO, branchNumber, mod, type CastInput, type CastSteps, type 
 import type { Hexagram, Trigram } from './data'
 import { DIRECTIONS, splitWords, SIGN_GROUPS } from './signs'
 import type { Topic } from './texts'
-import type { PlumWords } from './words'
+import type { PlumWords } from './words.types'
 
 const ELEMENT: Record<Element, string> = { Wood: 'ไม้', Fire: 'ไฟ', Earth: 'ดิน', Metal: 'ทอง', Water: 'น้ำ' }
 

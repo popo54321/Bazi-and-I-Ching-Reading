@@ -4,38 +4,14 @@
 // AI chat keeps the classic English in words.ts, so it does not change.
 // Thai is in plainWords.th.ts with the same shape.
 import type { Lang } from '../../i18n/lang'
-import type { YaoTone } from './liuyao'
-import type { Relative, Spirit } from './terms'
-import { EN, type KeyName, type LiuyaoWords } from './words'
+import type { Relative } from './terms'
+import { EN } from './words'
+import type { KeyName, LiuyaoWords } from './words.types'
 import { VIEW_TH } from './plainWords.th'
 import { TH } from './words.th'
+import type { YaoView } from './plainWords.types'
 
-export interface YaoView {
-  /** What each relative (六親) stands for, as it reads inside a sentence: "money and things". */
-  rel: Record<Relative, string>
-  /** What each spirit (六神) colours the line with: "good news". */
-  spirit: Record<Spirit, string>
-  /** The marks on a line. */
-  mark: { you: string; them: string; moving: string; empty: string; key: string }
-  head: { line: string; stands: string; marks: string }
-  chartTitle: string
-  chartNote: string
-  /** "Becomes" before what a changing line turns into. */
-  becomes: string
-  /** The line the app follows for a question: "your own line" or "the line for money and things". */
-  useHint: (use: Relative | '世', dispute: boolean) => string
-  /** What to do, by how the cast leans. */
-  advice: Record<YaoTone, string>
-  pointsLead: string
-  noKey: string
-  now: string
-  leads: string
-  classic: string
-  details: string
-  /** The marks as the details list them. */
-  marksKey: string
-  summary: (o: { label: string; palace: string; element: string; stage: string; voids: string }) => string
-}
+export type { YaoView } from './plainWords.types'
 
 export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 

@@ -7,49 +7,18 @@ import type { GdPerson } from '../calendar/gooddays/person'
 import type { YMD } from '../calendar/gooddays/types'
 import { thaiHighlights, thaiYaMonth, type Highlight } from '../arts/thai/yearAhead'
 import { pick, type Lang } from '../i18n/lang'
-import { EN, YA_WORDS, type YaWords } from './words'
+import { EN, YA_WORDS } from './words'
+import type { YaWords } from './words.types'
 import { safeOr } from '../core/text'
 import { msOf } from './dates'
-import { monthNetTone, type Tone } from '../core/tone'
+import { monthNetTone } from '../core/tone'
 import { ARTS, ORDER } from '../arts/registry'
-import type { ArtId } from '../arts/types'
+import type { ArtId } from '../arts/ids'
 
 export type { Tone } from '../core/tone'
+import type { ArtMonth, YaEvent, YaMonth, YearAhead } from './types'
 
-/** One art's word on a month: a title and text in everyday words, and the art's own term for it. */
-export interface ArtMonth {
-  art: ArtId
-  tone: Tone
-  title: string
-  text: string
-  term: string
-}
-
-export interface YaMonth {
-  year: number
-  month: number
-  label: string
-  arts: ArtMonth[]
-  tone: Tone
-  good: number
-  hard: number
-}
-
-export interface YaEvent {
-  art: ArtId
-  date: YMD
-  tone: Tone
-  title: string
-  text: string
-  term: string
-}
-
-export interface YearAhead {
-  months: YaMonth[]
-  events: YaEvent[]
-  best: YaMonth[]
-  hardest: YaMonth[]
-}
+export type { ArtMonth, YaEvent, YaMonth, YearAhead } from './types'
 
 /** What each art reads for the year, named for this page rather than for choosing days. */
 export const YA_ART: Partial<Record<ArtId, { name: string; how: string }>> = EN.art

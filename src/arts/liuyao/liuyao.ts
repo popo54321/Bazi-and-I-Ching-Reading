@@ -8,14 +8,14 @@ import { Solar } from 'lunar-typescript'
 import { BRANCHES, BRANCH_INFO, CONTROLS, GENERATES, SIX_COMBINE, STEMS, pairKey, type Branch, type Element, type Stem } from '../../core/ganzhi'
 import { hexagramByLines, trigramByLines, type Hexagram, type Line, type Trigram } from '../plum/data'
 import { pick, type Lang } from '../../i18n/lang'
-import { LIUYAO_WORDS, type LiuyaoWords, type Season } from './words'
-import type { OracleTone } from '../../core/tone'
+import { LIUYAO_WORDS } from './words'
+import type { LiuyaoWords, Season } from './words.types'
 import { YAO_TOPICS, type Relative, type Spirit, type YaoTopic } from './terms'
+import type { Throw, PalaceStage, YaoLine, Moment, YaoCast, YaoJudgement } from './liuyao.types'
+
+export type { Throw, PalaceStage, YaoLine, Moment, YaoCast, YaoTone, YaoJudgement } from './liuyao.types'
 
 export { RELATIVE_EN, SPIRIT_EN, YAO_TOPICS, type Relative, type Spirit, type YaoTopic } from './terms'
-
-/** A coin throw: how many of the three coins landed heads (heads count 3, tails 2). */
-export type Throw = 0 | 1 | 2 | 3
 
 /** The line a throw gives: 6 old yin (moving), 7 young yang, 8 young yin, 9 old yang (moving). */
 export const throwValue = (heads: Throw): 6 | 7 | 8 | 9 => (6 + heads) as 6 | 7 | 8 | 9
@@ -45,7 +45,6 @@ export function najia(hex: Hexagram): { stem: Stem; branch: Branch }[] {
 
 // ---------- 八宮: the eight palaces, world and response ----------
 
-export type PalaceStage = '本宮' | '一世' | '二世' | '三世' | '四世' | '五世' | '游魂' | '歸魂'
 const STAGE_WORLD: Record<PalaceStage, number> = { 本宮: 6, 一世: 1, 二世: 2, 三世: 3, 四世: 4, 五世: 5, 游魂: 4, 歸魂: 3 }
 
 const flip = (lines: Line[], i: number) => lines.map((l, k) => (k === i ? ((1 - l) as Line) : l))
@@ -79,7 +78,6 @@ export function palaceOf(hex: Hexagram): { palace: Trigram; stage: PalaceStage; 
 
 // ---------- 六親 and 六神 ----------
 
-
 export function relativeOf(palace: Element, line: Element): Relative {
   if (palace === line) return '兄弟'
   if (GENERATES[line] === palace) return '父母'
@@ -106,46 +104,6 @@ export function voidOf(stem: Stem, branch: Branch): [Branch, Branch] {
 const el = (b: Branch): Element => BRANCH_INFO[b].element
 
 // ---------- The cast ----------
-
-export interface YaoLine {
-  /** 1 (bottom) to 6 (top). */
-  pos: number
-  value: 6 | 7 | 8 | 9
-  yang: boolean
-  moving: boolean
-  stem: Stem
-  branch: Branch
-  element: Element
-  relative: Relative
-  spirit: Spirit
-  world: boolean
-  response: boolean
-  void: boolean
-  /** What a moving line turns into. */
-  changed?: { stem: Stem; branch: Branch; element: Element; relative: Relative }
-}
-
-
-export interface Moment {
-  year: number
-  month: number
-  day: number
-  hour: number
-  minute: number
-}
-
-export interface YaoCast {
-  values: (6 | 7 | 8 | 9)[]
-  main: Hexagram
-  changed: Hexagram | null
-  palace: Trigram
-  stage: PalaceStage
-  lines: YaoLine[]
-  day: { stem: Stem; branch: Branch }
-  month: Branch
-  voids: [Branch, Branch]
-  label: string
-}
 
 /** The day pillar and the solar-term month of a moment. */
 function timeOf(m: Moment) {
@@ -203,17 +161,6 @@ function secureRandom(): number {
 }
 
 // ---------- Judging the question ----------
-
-export type YaoTone = OracleTone
-
-export interface YaoJudgement {
-  topic: (typeof YAO_TOPICS)[number]
-  /** The line that stands for the question, or a hidden one (伏神) found in the palace's pure hexagram. */
-  use: { line: YaoLine; hidden: boolean } | null
-  points: { text: string; weight: number }[]
-  score: number
-  tone: YaoTone
-}
 
 /** How the month treats an element: 旺 same, 相 fed by it, 休 feeding it, 囚 fighting it, 死 controlled by it. */
 function monthStrength(e: Element, month: Element): { season: Season; weight: number } {

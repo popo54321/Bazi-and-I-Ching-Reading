@@ -12,7 +12,7 @@ import { SIX_CLASH, pairKey, BRANCHES, BRANCH_INFO, STEM_INFO, type Branch, type
 import { assessPillar } from './flow'
 import type { ArtDay, DayCtx, SlotRating, TimeSlot } from '../../calendar/gooddays/types'
 import { gdWords } from '../../calendar/gooddays/wordSet'
-import type { GoodDaysWords } from '../../calendar/gooddays/words'
+import type { GoodDaysWords } from '../../calendar/gooddays/words.types'
 import type { ChineseDayFacts } from './goodDaysWords'
 
 const clashes = (a: Branch, b: Branch) => SIX_CLASH.has(pairKey(a, b))

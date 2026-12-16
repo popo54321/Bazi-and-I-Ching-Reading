@@ -3,8 +3,9 @@ import { PageArtContext, applyLook } from './systems/pageTheme'
 import PageGuard from './shared/PageGuard'
 import { useSyncMe } from './people/useSyncMe'
 import PersonSwitch from './people/PersonSwitch'
-import { LANGS, tr, useLang } from './i18n/lang'
+import { LANGS, tr, useLang, pick } from './i18n/lang'
 import { HOME, TABS, tabOf } from './app/tabs'
+import { APP_WORDS as UI_WORDS } from './app/words'
 
 // The tabs, their order, their atlas links, their pages and their looks all come
 // from the registry: the shell's own tabs in src/app/tabs.tsx and each section's
@@ -43,11 +44,11 @@ export default function App() {
     <div className="app">
       <header className="app-header">
         <h1>
-          <button className="brand" onClick={() => choose(HOME)} aria-label={tr({ en: 'Destiny Atlas: back to the map', th: 'Destiny Atlas: กลับไปที่แผนที่' }, lang)}>
+          <button className="brand" onClick={() => choose(HOME)} aria-label={pick(UI_WORDS, lang).destinyAtlasBackTo}>
             <span className="seal seal-atlas" aria-hidden="true">命</span>
             <span>
               Destiny Atlas
-              <small>{tr({ en: 'Your chart and your good days, from six traditions', th: 'ดวงชะตาและวันดีของคุณ จากหกวัฒนธรรม' }, lang)}</small>
+              <small>{pick(UI_WORDS, lang).yourChartAndYour}</small>
               <small className="culture-marks" aria-hidden="true">
                 中 · 日 · 한 · ไทย · भा · W
               </small>
@@ -74,14 +75,14 @@ export default function App() {
       </header>
       <main key={lang}>
         <PageGuard key={tab} page={tab}>
-          <Suspense fallback={<p className="small muted">{tr({ en: 'Loading…', th: 'กำลังโหลด…' }, lang)}</p>}>
+          <Suspense fallback={<p className="small muted">{pick(UI_WORDS, lang).loading}</p>}>
             <current.Page go={choose} tabs={TABS} />
           </Suspense>
         </PageGuard>
       </main>
       <footer className="app-footer">
-        <b>{tr({ en: 'For entertainment only. This app cannot predict the future.', th: 'เพื่อความบันเทิงเท่านั้น แอปนี้ทำนายอนาคตไม่ได้' }, lang)}</b>{' '}
-        {tr({ en: 'Everything is calculated in your browser.', th: 'ทุกอย่างคำนวณในเบราว์เซอร์ของคุณ' }, lang)}
+        <b>{pick(UI_WORDS, lang).forEntertainmentOnlyThis}</b>{' '}
+        {pick(UI_WORDS, lang).everythingIsCalculatedIn}
       </footer>
     </div>
     </PageArtContext.Provider>

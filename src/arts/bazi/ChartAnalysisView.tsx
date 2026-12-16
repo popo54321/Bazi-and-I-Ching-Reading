@@ -4,13 +4,14 @@ import type { ChartAnalysis } from './analysis'
 import type { PillarKey } from './pillars'
 import type { ChartResult } from '../../chart/engine/chart'
 import { pick, useLang } from '../../i18n/lang'
-import { andList, tFor } from '../../core/text'
+import { andList } from '../../core/text'
 import { thaiList } from '../../i18n/thai'
 import { BAZI_WORDS } from './words'
 import { patternFacts, relFacts, strengthFacts } from './reading'
 import { PLAIN_CHART } from './plainChart'
 import { PLAIN_LUCK } from './plainLuck'
 import { PLAIN_ANALYSIS } from './plainAnalysis'
+import { BAZI_VIEW_WORDS as W } from './viewWords'
 
 /** A grey note after the plain words: the art's own term. */
 function Term({ children }: { children: React.ReactNode }) {
@@ -49,7 +50,7 @@ export default function ChartAnalysisView({ chart }: { chart: ChartResult }) {
   const s = a.strength
   const [lang] = useLang()
   const w = pick(BAZI_WORDS, lang)
-  const t = tFor(lang)
+  const ui = pick(W, lang)
   const th = lang === 'th'
   const pa = PLAIN_ANALYSIS[lang]
   const pc = PLAIN_CHART[lang]
@@ -151,7 +152,7 @@ export default function ChartAnalysisView({ chart }: { chart: ChartResult }) {
           {w.stars.plainTitle} <Term>神煞</Term>
         </h2>
         {a.stars.length === 0 ? (
-          <p className="small muted">{t('No common symbolic stars fall in this chart.', 'ดวงนี้ไม่มีดาวที่พบบ่อย')}</p>
+          <p className="small muted">{ui.noCommonSymbolicStars}</p>
         ) : (
           <table className="table small">
             <thead>
@@ -205,7 +206,7 @@ export default function ChartAnalysisView({ chart }: { chart: ChartResult }) {
           {w.interactions.plainTitle} <Term>刑沖合害</Term>
         </h2>
         {a.interactions.length === 0 ? (
-          <p className="small muted">{t('No combinations or clashes between your own pillars.', 'เสาในดวงของคุณไม่มีการประสานหรือการชงกัน')}</p>
+          <p className="small muted">{ui.noCombinationsOrClashes}</p>
         ) : (
           <ul className="small">
             {a.interactions.map((r, i) => {
@@ -253,7 +254,7 @@ export default function ChartAnalysisView({ chart }: { chart: ChartResult }) {
                 <td>
                   {pa.gua}{' '}
                   <Term>
-                    <span className="cn">命卦</span> {t('Ming Gua', 'เลขกัว')}
+                    <span className="cn">命卦</span> {ui.mingGua}
                   </Term>
                 </td>
                 <td>

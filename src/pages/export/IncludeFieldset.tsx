@@ -1,29 +1,30 @@
-import { tFor } from '../../core/text'
 import type { Include } from '../../export/calendar/document'
 import type { Lang } from '../../i18n/lang'
 import { PurposeOptions } from '../gooddays/PurposeOptions'
+import { EXPORT_PAGE_WORDS as W } from './words'
+import { pick } from '../../i18n/lang'
 
 /** What goes in the document: chart data, readings, periods, days and Good days verdicts. */
 export default function IncludeFieldset({ include, setInclude, lang }: { include: Include; setInclude: (i: Partial<Include>) => void; lang: Lang }) {
-  const t = tFor(lang)
+  const w = pick(W, lang)
   return (
     <fieldset className="export-fs">
-      <legend>{t('Include', 'สิ่งที่ใส่')}</legend>
+      <legend>{w.include}</legend>
       <div className="export-includes small">
         <label>
-          <input type="checkbox" checked={include.profile} onChange={(e) => setInclude({ profile: e.target.checked })} /> {t('Profile chart data for each art', 'ข้อมูลผังดวงของแต่ละศาสตร์')}
+          <input type="checkbox" checked={include.profile} onChange={(e) => setInclude({ profile: e.target.checked })} /> {w.profileChartDataFor}
         </label>
         <label>
-          <input type="checkbox" checked={include.reading} onChange={(e) => setInclude({ reading: e.target.checked })} /> {t('Profile reading for each art (long)', 'คำทำนายพื้นดวงของแต่ละศาสตร์ (ยาว)')}
+          <input type="checkbox" checked={include.reading} onChange={(e) => setInclude({ reading: e.target.checked })} /> {w.profileReadingForEach}
         </label>
         <label>
-          <input type="checkbox" checked={include.periods} onChange={(e) => setInclude({ periods: e.target.checked })} /> {t('Periods in the range (luck pillars, years, months, dashas)', 'ช่วงดวงในระยะนี้ (วัยจร ปี เดือน และทศา)')}
+          <input type="checkbox" checked={include.periods} onChange={(e) => setInclude({ periods: e.target.checked })} /> {w.periodsInTheRange}
         </label>
         <label>
-          <input type="checkbox" checked={include.days} onChange={(e) => setInclude({ days: e.target.checked })} /> {t('Day-by-day calendar', 'ปฏิทินรายวัน')}
+          <input type="checkbox" checked={include.days} onChange={(e) => setInclude({ days: e.target.checked })} /> {w.dayByDayCalendar}
         </label>
         <label>
-          <input type="checkbox" checked={include.goodDays !== null} onChange={(e) => setInclude({ goodDays: e.target.checked ? 'any' : null })} /> {t('Good days verdicts for', 'ผลวันดีสำหรับ')}{' '}
+          <input type="checkbox" checked={include.goodDays !== null} onChange={(e) => setInclude({ goodDays: e.target.checked ? 'any' : null })} /> {w.goodDaysVerdictsFor}{' '}
           <select value={include.goodDays ?? 'any'} disabled={include.goodDays === null} onChange={(e) => setInclude({ goodDays: e.target.value })}>
             <PurposeOptions thai={false} />
           </select>

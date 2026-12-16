@@ -1,0 +1,33 @@
+// The Thai words of the Flying Stars reading views. The English is in viewWords.ts.
+import type { FlyingstarsViewWords } from './viewWords.types'
+
+export const TH: FlyingstarsViewWords = {
+  fengShuiFlyingStars: 'ฮวงจุ้ยดาวเหิน',
+  yourHomes: 'บ้านของคุณ',
+  saveThePlacesYou: 'บันทึกที่ที่คุณใช้เวลาอยู่ เช่น บ้านและที่ทำงาน ข้อมูลเก็บไว้ในเบราว์เซอร์นี้ เฉพาะของคนนี้เท่านั้น',
+  office: 'ที่ทำงาน',
+  home: 'บ้าน',
+  addAHome: 'เพิ่มบ้าน',
+  remove: (name) => `ลบ ${name} ใช่ไหม`,
+  profileReading: 'คำทำนายดวงกำเนิด',
+  yourDirectionsSouthAt: 'ทิศของคุณ ทิศใต้อยู่ด้านบน',
+  name: 'ชื่อ',
+  facingDegrees: 'องศาหน้าบ้าน',
+  yearBuiltOrMoved: 'ปีที่สร้างหรือย้ายเข้า',
+  eG2019: 'เช่น 2019',
+  save: 'บันทึก',
+  cancel: 'ยกเลิก',
+  edit: 'แก้ไข',
+  remove2: 'ลบ',
+  peopleAndHealth: 'คนและสุขภาพ',
+  moneyAndActivity: 'เงินและความเคลื่อนไหว',
+  suits: 'เหมาะกับ:',
+  flyingStarChartSouth: 'ผังดาวเหิน ทิศใต้อยู่ด้านบน',
+  centre: 'กลาง',
+  mountainStar: 'ดาวภูเขา 山星',
+  facingStar: 'ดาวหน้าบ้าน 向星',
+  baseStar: 'ดาวยุค 運星',
+  yearStar: 'ดาวประจำปี 年星',
+  monthStar: 'ดาวประจำเดือน 月星',
+  compassOfThe24: (x) => `เข็มทิศ 24 ทิศย่อย หน้าบ้านหัน ${x} องศา`,
+}

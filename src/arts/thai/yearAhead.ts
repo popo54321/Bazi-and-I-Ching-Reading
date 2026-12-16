@@ -5,8 +5,8 @@
 // window's triggers, and the slot is given one month only.
 import type { GdPerson } from '../../calendar/gooddays/person'
 import { msOf } from '../../yearahead/dates'
-import type { ArtMonth } from '../../yearahead/yearAhead'
-import type { YaWords } from '../../yearahead/words'
+import type { ArtMonth } from '../../yearahead/types'
+import type { YaWords } from '../../yearahead/words.types'
 import { thaiChart, upcomingTransits, type Body } from './thai'
 import type { ThaiPoint, ThaiTrigger } from './yearAheadWords'
 

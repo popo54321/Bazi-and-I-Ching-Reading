@@ -1,6 +1,7 @@
-import { tr } from '../i18n/lang'
+import { tr, pick } from '../i18n/lang'
 import type { ArtLuck } from './lucky'
 import './lucky.css'
+import { LUCK_VIEW_WORDS as W } from './viewWords'
 
 /** One art’s lucky colours and numbers, occasion by occasion. */
 export function LuckCard({ luck }: { luck: ArtLuck }) {
@@ -31,7 +32,7 @@ export function LuckCard({ luck }: { luck: ArtLuck }) {
                 </span>
                 {r.numbers && r.numbers.length > 0 && (
                   <span className="luck-numbers">
-                    {r.numbers.length === 1 ? tr({ en: 'Number', th: 'เลข' }) : tr({ en: 'Numbers', th: 'เลข' })} {r.numbers.join(', ')}
+                    {r.numbers.length === 1 ? pick(W).number : pick(W).numbers} {r.numbers.join(', ')}
                   </span>
                 )}
                 {r.why && <span className="small muted luck-why">{tr(r.why)}</span>}

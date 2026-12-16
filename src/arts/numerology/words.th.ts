@@ -27,7 +27,7 @@ import {
   cheiroCompoundTh,
 } from './texts.th'
 import { THAI_PAIR_TH, THAI_TOTAL_TH, VERDICT_TH } from './thaiTexts.th'
-import type { NumerologyWords, PlainWords, Pos } from './words'
+import type { NumerologyWords, PlainWords, Pos } from './words.types'
 
 const list = thaiList
 const MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม']

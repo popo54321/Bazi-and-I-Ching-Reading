@@ -3,19 +3,9 @@
 // when the birth day starts. Arts that read the exact moment or the date (Western, Hindu, Nine Star
 // Ki, feng shui, numerology) have nothing to choose.
 import { computeChart, type ChartInput, type ChartResult, type ZiHourRule } from './chart'
+import type { ArtTime } from './artTime.types'
 
-export type SolarChoice = 'bazi' | 'on' | 'off'
-export type ZiChoice = 'bazi' | ZiHourRule
-/** When the Thai birth day starts: 06:00 (the textbook), sunrise at the birth place, or midnight. */
-export type ThaiDayStart = 'six' | 'sunrise' | 'midnight'
-
-export interface ArtTime {
-  sajuSolar: SolarChoice
-  sajuZi: ZiChoice
-  ziweiSolar: SolarChoice
-  ziweiZi: ZiChoice
-  thaiDayStart: ThaiDayStart
-}
+export type { ArtTime, SolarChoice, ThaiDayStart, ZiChoice } from './artTime.types'
 
 /** The defaults keep every art as it was before these choices existed. */
 export const DEFAULT_ART_TIME: ArtTime = { sajuSolar: 'bazi', sajuZi: 'bazi', ziweiSolar: 'bazi', ziweiZi: 'bazi', thaiDayStart: 'six' }

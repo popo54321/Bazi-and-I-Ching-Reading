@@ -8,7 +8,9 @@ import { pick, type Lang } from '../../i18n/lang'
 import { MATCH_WORDS } from '../../match/words'
 import { VARNA, type KootaId } from './matchWords'
 import { MATCH_PLAIN } from '../../match/plainView'
-import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, type MatchTone, type Purpose, type Topic, bondOf } from '../../match/types'
+import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, bondOf } from '../../match/types'
+import type { MatchTone } from '../../core/tone/index'
+import type { Purpose, Topic } from '../../match/kinds'
 
 // ---------- Vedic Ashtakoota ----------
 // Tables follow the North Indian practice as coded in the open-source PyJHora (after saravali.de)

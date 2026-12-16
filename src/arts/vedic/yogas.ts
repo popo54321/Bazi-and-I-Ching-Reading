@@ -14,20 +14,11 @@ import {
   type Graha,
   type VedicChart,
 } from './vedic'
-import { EN, type Cancel, type FromPoint, type RescueRule, type VedicWords, type WeakNote } from './words'
+import { EN } from './words'
+import type { Cancel, FromPoint, RescueRule, VedicWords, WeakNote } from './words.types'
+import type { Yoga, Dosha, SaturnPhase, KujaDosha, KaalSarp } from './yogas.types'
 
-export interface Yoga {
-  id: string
-  name: string
-  /** Sanskrit name with a plain gloss. */
-  gloss: string
-  /** Who forms it, in plain words. */
-  formedBy: string
-  /** Notes on strength or cancellation. */
-  notes: string[]
-  kind: 'raja' | 'dhana' | 'mahapurusha' | 'lunar' | 'solar' | 'cancellation'
-  strong: boolean
-}
+export type { Yoga, Dosha, SaturnPhase, KujaDosha, KaalSarp } from './yogas.types'
 
 const KENDRA = [1, 4, 7, 10]
 const TRIKONA = [1, 5, 9]
@@ -211,15 +202,6 @@ export function findYogas(c: VedicChart, w: VedicWords = EN): Yoga[] {
 
 // ---------- Doshas ----------
 
-export interface Dosha {
-  id: 'kemadruma' | 'kuja' | 'kaalsarp'
-  name: string
-  gloss: string
-  status: 'present' | 'cancelled' | 'absent' | 'partial'
-  detail: string
-  cancellations: string[]
-}
-
 export function kemadruma(c: VedicChart, w: VedicWords = EN): Dosha {
   const D = w.dosha
   const moon = g(c, 'Moon')
@@ -245,7 +227,7 @@ export function kemadruma(c: VedicChart, w: VedicWords = EN): Dosha {
   }
 }
 
-export function kujaDosha(c: VedicChart, w: VedicWords = EN): Dosha & { fromLagna: boolean | null; fromMoon: boolean; fromVenus: boolean } {
+export function kujaDosha(c: VedicChart, w: VedicWords = EN): KujaDosha {
   const D = w.dosha
   const mars = g(c, 'Mars')
   const DOSHA_HOUSES = [1, 2, 4, 7, 8, 12]
@@ -282,7 +264,7 @@ export function kujaDosha(c: VedicChart, w: VedicWords = EN): Dosha & { fromLagn
   }
 }
 
-export function kaalSarp(c: VedicChart, w: VedicWords = EN): Dosha & { type?: string; direction?: 'rahu-first' | 'ketu-first' } {
+export function kaalSarp(c: VedicChart, w: VedicWords = EN): KaalSarp {
   const K = w.dosha.kaalSarp
   const rahu = g(c, 'Rahu')
   const arcs = SEVEN.map((p) => ({ p, a: (g(c, p).lon - rahu.lon + 360) % 360 }))
@@ -308,14 +290,6 @@ export function kaalSarp(c: VedicChart, w: VedicWords = EN): Dosha & { type?: st
 }
 
 // ---------- Sade Sati and Saturn transits ----------
-
-export interface SaturnPhase {
-  kind: 'sade-sati' | 'ashtama' | 'kantaka'
-  start: number
-  end: number
-  /** Sub-phases of Sade Sati: rising (12th from Moon), peak (over the Moon), setting (2nd from Moon). */
-  parts: { house: 12 | 1 | 2 | 8 | 4; start: number; end: number }[]
-}
 
 /** Saturn's sidereal sign changes between two moments (scanning every 10 days, refined to the hour). */
 export function saturnIngresses(from: number, to: number): { at: number; sign: number }[] {

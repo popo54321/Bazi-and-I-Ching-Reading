@@ -8,13 +8,14 @@ import { westernChart } from './western'
 import { westernReading } from './reading'
 import Wheel from './Wheel'
 import CopyText from '../../systems/CopyText'
-import { pick as pickWords, tr, useLang } from '../../i18n/lang'
+import { pick as pickWords, useLang } from '../../i18n/lang'
 import { WESTERN_WORDS } from './words'
 import { WESTERN_VIEW } from './plainView'
 import { plainLed } from '../../systems/plainLed'
 import { Head, Note } from '../../systems/PlainTerm'
 import { pad2 } from '../../core/time'
 import './western.css'
+import { WESTERN_VIEW_WORDS as W } from './viewWords'
 
 export default function WesternView({ chart: base, name }: { chart: ChartResult; name?: string }) {
   const [hs, setHs] = useState<HouseSystem>(() => (read(KEYS.westernHouses) as HouseSystem) || 'placidus')
@@ -112,7 +113,7 @@ export default function WesternView({ chart: base, name }: { chart: ChartResult;
           </tbody>
         </table>
       </section>
-      <ReadingView reading={shown} title={tr({ en: 'Your reading', th: 'คำทำนายดวงกำเนิด' })} />
+      <ReadingView reading={shown} title={pickWords(W).yourReading} />
       <CopyText text={westernText(chart, name)} />
     </>
   )

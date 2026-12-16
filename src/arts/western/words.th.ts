@@ -8,7 +8,7 @@ import type { Sign } from '../../astro/ephemeris'
 import { POINT_GLYPH, SIGN_GLYPH } from '../../astro/ephemeris'
 import { PLANET_HOUR_USE } from '../../calendar/gooddays/hourUse'
 import { thaiList } from '../../i18n/thai'
-import type { AspectFacts, Deg, Key, SignText, WesternWords } from './words'
+import type { AspectFacts, Deg, Key, SignText, WesternWords } from './words.types'
 
 const list = thaiList
 

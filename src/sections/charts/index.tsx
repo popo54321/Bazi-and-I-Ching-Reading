@@ -5,19 +5,20 @@ import { ORDER } from '../../arts/base'
 import { lazyPage } from '../../core/ui/lazyPage'
 import { ATLAS_LOOK } from '../../systems/pageTheme'
 import type { SectionModule, TabProps } from '../types'
+import { CHARTS_SECTION_WORDS as W } from './words'
 
 export const charts: SectionModule = {
   id: 'charts',
-  name: { en: 'Birth charts', th: 'ดวงชะตา' },
+  name: { en: W.en.birthCharts, th: W.th.birthCharts },
   arts: ORDER.culture,
   look: ATLAS_LOOK,
   tabs: [
-    { id: 'today', label: { en: 'Today', th: 'วันนี้' }, icon: '☀️', note: { en: 'Good and poor times right now, across every art', th: 'ช่วงเวลาดีและไม่ดีตอนนี้ จากทุกศาสตร์' }, Page: lazyPage(() => import('../../pages/today/TodayPage')) },
+    { id: 'today', label: { en: W.en.today, th: W.th.today }, icon: '☀️', note: { en: W.en.goodAndPoorTimes, th: W.th.goodAndPoorTimes }, Page: lazyPage(() => import('../../pages/today/TodayPage')) },
     {
       id: 'read',
-      label: { en: 'Readings', th: 'อ่านดวง' },
+      label: { en: W.en.readings, th: W.th.readings },
       icon: '📜',
-      note: { en: 'Your chart in each tradition, in plain English', th: 'ดวงของคุณในแต่ละศาสตร์ เป็นภาษาที่อ่านง่าย' },
+      note: { en: W.en.yourChartInEach, th: W.th.yourChartInEach },
       aliases: ['chart'],
       onHome: false,
       Page: lazyPage(() =>
@@ -26,10 +27,10 @@ export const charts: SectionModule = {
         })),
       ),
     },
-    { id: 'year', label: { en: 'Year ahead', th: 'ปีข้างหน้า' }, icon: '🗓️', note: { en: 'The next twelve months, art by art', th: 'สิบสองเดือนข้างหน้า แยกตามศาสตร์' }, Page: lazyPage(() => import('../../pages/yearahead/YearAheadPage')) },
-    { id: 'match', label: { en: 'Compatibility', th: 'ดวงสมพงษ์' }, icon: '🤝', note: { en: 'Compare two saved people in each art', th: 'เทียบดวงของสองคนที่บันทึกไว้ ในแต่ละศาสตร์' }, Page: lazyPage(() => import('../../pages/match/MatchPage')) },
-    { id: 'gooddays', label: { en: 'Good days', th: 'หาฤกษ์' }, icon: '⭐', note: { en: 'Find the best days and times for a plan', th: 'หาวันและเวลาที่ดีที่สุดสำหรับเรื่องที่วางไว้' }, Page: lazyPage(() => import('../../pages/gooddays/GoodDaysView')) },
-    { id: 'calendar', label: { en: 'Calendar', th: 'ปฏิทิน' }, icon: '📅', note: { en: 'Each tradition’s almanac, day by day', th: 'ปฏิทินของแต่ละศาสตร์ ดูทีละวัน' }, Page: lazyPage(() => import('../../pages/calendar/CalendarPage')) },
-    { id: 'export', label: { en: 'Export', th: 'ส่งออก' }, icon: '📤', note: { en: 'One document of your charts for an AI chat', th: 'รวมดวงทั้งหมดเป็นเอกสารเดียว ไว้คุยกับ AI' }, Page: lazyPage(() => import('../../pages/export/ExportPage')) },
+    { id: 'year', label: { en: W.en.yearAhead, th: W.th.yearAhead }, icon: '🗓️', note: { en: W.en.theNextTwelveMonths, th: W.th.theNextTwelveMonths }, Page: lazyPage(() => import('../../pages/yearahead/YearAheadPage')) },
+    { id: 'match', label: { en: W.en.compatibility, th: W.th.compatibility }, icon: '🤝', note: { en: W.en.compareTwoSavedPeople, th: W.th.compareTwoSavedPeople }, Page: lazyPage(() => import('../../pages/match/MatchPage')) },
+    { id: 'gooddays', label: { en: W.en.goodDays, th: W.th.goodDays }, icon: '⭐', note: { en: W.en.findTheBestDays, th: W.th.findTheBestDays }, Page: lazyPage(() => import('../../pages/gooddays/GoodDaysView')) },
+    { id: 'calendar', label: { en: W.en.calendar, th: W.th.calendar }, icon: '📅', note: { en: W.en.eachTraditionSAlmanac, th: W.th.eachTraditionSAlmanac }, Page: lazyPage(() => import('../../pages/calendar/CalendarPage')) },
+    { id: 'export', label: { en: W.en.export, th: W.th.export }, icon: '📤', note: { en: W.en.oneDocumentOfYour, th: W.th.oneDocumentOfYour }, Page: lazyPage(() => import('../../pages/export/ExportPage')) },
   ],
 }

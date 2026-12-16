@@ -2,12 +2,13 @@
 // the same bar as the Good days SlotTimeline, but each hour leads with what it
 // is good for in plain words; the art's own name for the hour (戊午 Horse hour,
 // Abhijit muhurta and the like) and its reasons sit in small grey type.
-import { tr, type Tr } from '../../i18n/lang'
+import { tr, type Tr, pick } from '../../i18n/lang'
 import { WAKING } from '../../core/time'
 import { hm, wakingSlots, type SlotRating, type TimeSlot } from '../../calendar/gooddays/types'
 import { slotWords } from './plainToday'
+import { TODAY_PAGE_WORDS as W } from './words'
 
-const WORD: Record<SlotRating, Tr> = { good: { en: 'Good', th: 'ดี' }, fair: { en: 'Fair', th: 'พอใช้' }, poor: { en: 'Poor', th: 'ไม่ดี' } }
+const WORD: Record<SlotRating, Tr> = { good: { en: W.en.good2, th: W.th.good2 }, fair: { en: W.en.fair, th: W.th.fair }, poor: { en: W.en.poor, th: W.th.poor } }
 const end = (m: number) => (m >= 1440 ? '24:00' : hm(m))
 
 /** `plainLabel` marks slots whose labels are already everyday words. */
@@ -46,13 +47,13 @@ export default function TodayTimeline({ slots, note, waking, now, plainLabel = f
               </span>
               <span className={`gd-slot-rate ${s.rating}`}>{tr(WORD[s.rating])}</span>
               <span className="gd-slot-label">
-                {isNow && <b className="gd-now-tag">{tr({ en: 'Now', th: 'ตอนนี้' })} </b>}
+                {isNow && <b className="gd-now-tag">{pick(W).now} </b>}
                 {w.lead}
               </span>
               {w.term && <span className="today-term">{w.term}</span>}
               {s.note && (
                 <span className="gd-slot-why today-term">
-                  {tr({ en: 'Why this rating: ', th: 'เหตุผล: ' })}
+                  {pick(W).whyThisRating}
                   {s.note}
                 </span>
               )}

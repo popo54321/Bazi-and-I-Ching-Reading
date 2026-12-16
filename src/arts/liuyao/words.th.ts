@@ -2,7 +2,7 @@
 // The tables keep the Chinese terms beside the Thai; the judgement (point) is in
 // everyday Thai, with the line names from plainWords.th.ts.
 import type { Relative } from './terms'
-import type { KeyName, LiuyaoWords } from './words'
+import type { KeyName, LiuyaoWords } from './words.types'
 import { ELEMENT_TH, KIN_TH } from '../../fortune/terms.th'
 import { ORACLE_TONE_WORD, wordsIn } from '../../core/tone'
 import { REL_TH } from './plainWords.th'

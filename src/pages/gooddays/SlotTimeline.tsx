@@ -1,12 +1,13 @@
 // The day broken into an art's own time slots, as a coloured bar and a list. Labels and notes
 // from the plain word sets show their art terms in small grey type (TermText).
-import { tr, type Tr } from '../../i18n/lang'
+import { tr, type Tr, pick } from '../../i18n/lang'
 import { WAKING } from '../../core/time'
 import { hm, wakingSlots, type SlotRating, type TimeSlot } from '../../calendar/gooddays/types'
 import { textOf } from '../../calendar/gooddays/term'
 import TermText from './TermText'
+import { GOODDAYS_PAGE_WORDS as W } from './words'
 
-const WORD: Record<SlotRating, Tr> = { good: { en: 'Good', th: 'ดี' }, fair: { en: 'Fair', th: 'พอใช้' }, poor: { en: 'Poor', th: 'ไม่ดี' } }
+const WORD: Record<SlotRating, Tr> = { good: { en: W.en.good, th: W.th.good }, fair: { en: W.en.fair, th: W.th.fair }, poor: { en: W.en.poor, th: W.th.poor } }
 
 /** `now`, in minutes after local midnight, draws a "now" line on the bar and marks the slot it falls in. */
 export default function SlotTimeline({ slots, note, waking, now }: { slots?: TimeSlot[]; note?: string; waking: boolean; now?: number }) {
@@ -49,13 +50,13 @@ export default function SlotTimeline({ slots, note, waking, now }: { slots?: Tim
             </span>
             <span className={`gd-slot-rate ${s.rating}`}>{tr(WORD[s.rating])}</span>
             <span className="gd-slot-label">
-              {now != null && now >= s.from && now < s.to && <b className="gd-now-tag">{tr({ en: 'Now', th: 'ตอนนี้' })} </b>}
+              {now != null && now >= s.from && now < s.to && <b className="gd-now-tag">{pick(W).now} </b>}
               <TermText s={s.label} />
             </span>
             {s.use && <span className="gd-slot-use">{tr(s.use)}</span>}
             {s.note && (
               <span className="gd-slot-why muted">
-                {tr({ en: 'Why this rating: ', th: 'เหตุผล: ' })}
+                {pick(W).whyThisRating}
                 <TermText s={s.note} />
               </span>
             )}
