@@ -15,6 +15,8 @@ import { thaiList } from '../i18n/thai'
 import { compare, matchText, type Match } from './match'
 import { adviceText, matchAdvice, type Advice } from './advice'
 import { ADVICE_WORDS } from './advice.words'
+import { MATCH_PLAIN } from './plainView'
+import { MATCH_WORDS } from './words'
 import { bondOf, isPurpose, PURPOSES, type ArtMatch, type MatchPerson, type MatchTone, type Purpose } from './types'
 import { KEYS, readJson, writeJson } from '../core/store'
 
@@ -72,7 +74,13 @@ function toMatchPerson(p: Person | undefined, label: string, zi: ZiHourRule, nam
 
 function ArtCard({ m, purpose, lang }: { m: ArtMatch; purpose: Purpose; lang: Lang }) {
   const aw = ADVICE_WORDS[lang === 'th' ? 'th' : 'en']
+  const pw = MATCH_PLAIN[lang === 'th' ? 'th' : 'en']
   const t = tFor(lang)
+  // Everyday words first: the usual verdict for this bond, and what the art looks at. The art's own
+  // headline (the Hindu "15 of 36 gunas") and method follow in small grey type and under Details.
+  const head = MATCH_WORDS[lang === 'th' ? 'th' : 'en'].headline[m.tone][purpose]
+  const bond = bondOf(purpose)
+  const methodKey = m.art === 'vedic' || m.art === 'western' ? (purpose === 'love' ? m.art : bond === 'work' ? (`${m.art}Work` as const) : (`${m.art}Kin` as const)) : (m.art as keyof typeof pw.method)
   return (
     <div className={`card mt-art mt-${m.tone}`}>
       <h3>
@@ -80,26 +88,23 @@ function ArtCard({ m, purpose, lang }: { m: ArtMatch; purpose: Purpose; lang: La
         <span className="mt-score small muted"> {t(`${m.score} of 100`, `${m.score} จาก 100`)}</span>
       </h3>
       <p className="mt-headline">
-        {lang === 'th' ? (
-          <>
-            <b>{m.headline}</b> <span className="small muted">ดูจาก {m.method}</span>
-          </>
-        ) : (
-          <>
-            <b>{m.headline}.</b> <span className="small muted">Compared: {m.method}.</span>
-          </>
-        )}
+        <b>
+          {head}
+          {lang === 'th' ? '' : '.'}
+        </b>
+        {head !== m.headline && <span className="small muted"> {lang === 'th' ? m.headline : `${m.headline}.`}</span>} <span className="small muted mt-looks">{pw.looksAt(pw.method[methodKey])}</span>
       </p>
       <ul className="mt-points">
         {m.points.map((p, k) => {
-          const tip = p.topic && m.points.findIndex((q) => q.topic === p.topic) === k ? aw.tip[p.topic][bondOf(purpose)] : null
+          const tip = p.topic && m.points.findIndex((q) => q.topic === p.topic) === k ? aw.tip[p.topic][bond] : null
           return (
             <li key={k} className={p.tone}>
               <span className="mt-mark" aria-label={p.tone === 'good' ? t('helps', 'ช่วย') : p.tone === 'hard' ? t('strains', 'ถ่วง') : t('note', 'หมายเหตุ')}>
                 {p.tone === 'good' ? '+' : p.tone === 'hard' ? '−' : '·'}
               </span>
               <span className="small">
-                {p.text}
+                {p.plain ?? p.text}
+                {p.term && <span className="muted mt-term">{p.term}</span>}
                 {tip && (
                   <span className="mt-tip">
                     <b>{aw.whatToDo}</b> {tip}
@@ -110,6 +115,15 @@ function ArtCard({ m, purpose, lang }: { m: ArtMatch; purpose: Purpose; lang: La
           )
         })}
       </ul>
+      <details className="small muted mt-tech">
+        <summary>{pw.details(m.name)}</summary>
+        <p>{pw.compared(m.method)}</p>
+        <ul>
+          {m.points.map((p, k) => (
+            <li key={k}>{p.text}</li>
+          ))}
+        </ul>
+      </details>
     </div>
   )
 }
@@ -125,7 +139,7 @@ function AdviceBlock({ v, lang }: { v: Advice; lang: Lang }) {
           <ul className="small">
             {v.works.map((p, k) => (
               <li key={k}>
-                <b>{p.art}:</b> {p.text}
+                <b>{p.art}:</b> {p.plain ?? p.text}
               </li>
             ))}
           </ul>
@@ -245,7 +259,9 @@ export default function MatchPage() {
 
   return (
     <div className="calendar match-page">
-      <h2>{t('Compatibility', 'ดวงสมพงษ์')} 合婚</h2>
+      <h2>
+        {t('Compatibility', 'ดวงสมพงษ์')} <span className="muted">合婚</span>
+      </h2>
       <p className="muted">
         {t(
           'Two saved people, compared in each art the way that art matches couples or partners. Every art has its own method, so they will not always agree.',
@@ -287,10 +303,16 @@ export default function MatchPage() {
                 <summary>{t('How the scores work', 'คะแนนคิดอย่างไร')}</summary>
                 <ul>
                   <li>{t('Each art starts at 50 of 100. What helps the match adds points and what strains it takes them away. An art scoring 60 or more says good, 40 or less says hard, and anything between is mixed.', 'ทุกศาสตร์เริ่มที่ 50 จาก 100 เรื่องที่ช่วยให้เข้ากันได้จะบวกคะแนน เรื่องที่ถ่วงจะหักคะแนน ศาสตร์ที่ได้ 60 ขึ้นไปถือว่าดี 40 ลงมาถือว่ายาก ส่วนที่อยู่ระหว่างนั้นถือว่ากลาง ๆ')}</li>
-                  <li>{t('In each art’s list, + is something that helps the match, − is something that strains it, and · is background with no effect on the score.', 'ในรายการของแต่ละศาสตร์ + คือเรื่องที่ช่วย − คือเรื่องที่ถ่วง และ · คือข้อมูลประกอบที่ไม่มีผลต่อคะแนน')}</li>
-                  <li>{t('The Hindu score is the Ashtakoota total out of 36, read on Drik Panchang’s scale: 21 or more is good, 17 to 20 middling. A Nadi dosha or a one-sided Mangal dosha holds a good result down to mixed.', 'คะแนนดวงฮินดูคือผลรวมอัษฏกูฏจาก 36 คะแนน อ่านตามเกณฑ์ของ Drik Panchang ได้ 21 ขึ้นไปถือว่าดี 17 ถึง 20 พอใช้ ถ้ามีนาฑีโทษ หรือมีมังคลิกโทษฝ่ายเดียว ผลที่ดีจะลดลงเหลือกลาง ๆ')}</li>
+                  <li>{t('In each art’s list, + is something that helps the match, − is something that strains it, and · is background with no effect on the score. The small grey words after each line are the art’s own terms; open “Details” under a card for the full traditional reading.', 'ในรายการของแต่ละศาสตร์ + คือเรื่องที่ช่วย − คือเรื่องที่ถ่วง และ · คือข้อมูลประกอบที่ไม่มีผลต่อคะแนน ตัวเล็กสีเทาท้ายแต่ละข้อคือศัพท์ของศาสตร์นั้น ถ้าอยากอ่านแบบตำราเต็ม ๆ ให้เปิด “รายละเอียด” ใต้การ์ด')}</li>
+                  <li>
+                    {t(
+                      'The Hindu score adds up eight checks on where your Moons were at birth, out of 36 points: 21 or more is good and 17 to 20 is middling. If both Moons fall in the same group, or only one of you has the Mars mark that the old rules check before marriage, a good result drops to mixed.',
+                      'คะแนนดวงฮินดูคือผลรวมการเทียบดาวจันทร์ตอนเกิดแปดข้อ เต็ม 36 คะแนน ได้ 21 ขึ้นไปถือว่าดี 17 ถึง 20 พอใช้ ถ้าดาวจันทร์ของทั้งคู่อยู่กลุ่มเดียวกัน หรือมีโทษดาวอังคารที่ตำราดูก่อนแต่งงานแค่ฝ่ายเดียว ผลที่ดีจะลดลงเหลือกลาง ๆ',
+                    )}{' '}
+                    <span className="muted">{t('(Ashtakoota on Drik Panchang’s scale; Nadi dosha; Mangal dosha)', '(อัษฏกูฏ ตามเกณฑ์ของ Drik Panchang นาฑีโทษ และกุชโทษ)')}</span>
+                  </li>
                   <li>{t('Overall, the match is called good or hard when clearly more arts lean that way, by at least a third of them.', 'ผลรวมจะบอกว่าดีหรือยากก็ต่อเมื่อศาสตร์ที่เอียงไปทางนั้นมีมากกว่าอีกฝั่งอย่างน้อยหนึ่งในสามของทั้งหมด')}</li>
-                  <li>{t('Zi Wei needs a birth time for at least one person. With no birth time, Western and Thai leave out the rising sign.', 'จื่อเวยต้องรู้เวลาเกิดอย่างน้อยหนึ่งคน ถ้าไม่รู้เวลาเกิด โหราศาสตร์ตะวันตกและดวงไทยจะไม่ดูลัคนา')}</li>
+                  <li>{t('Zi Wei needs a birth time for at least one person. With no birth time, Western and Thai leave out how you come across (the rising sign).', 'จื่อเวยต้องรู้เวลาเกิดอย่างน้อยหนึ่งคน ถ้าไม่รู้เวลาเกิด โหราศาสตร์ตะวันตกและดวงไทยจะไม่ดูบุคลิกที่คนอื่นเห็น (ลัคนา)')}</li>
                   <li>{t('For two men, two women or any match other than a couple, the arts that read a bride and a groom put the first person on the groom’s side.', 'ถ้าเป็นชายสองคน หญิงสองคน หรือดูคู่แบบอื่นที่ไม่ใช่คู่ครอง ศาสตร์ที่อ่านแบบเจ้าบ่าวเจ้าสาวจะให้คนแรกเป็นฝ่ายเจ้าบ่าว')}</li>
                 </ul>
               </details>

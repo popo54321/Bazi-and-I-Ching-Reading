@@ -13,7 +13,7 @@ export type Role = 'lead' | 'care' | 'manage' | 'ideas' | 'advise'
 
 export interface Advice {
   /** The strongest good points, one per art, up to three. */
-  works: { art: string; text: string }[]
+  works: { art: string; text: string; plain?: string }[]
   /** What the arts warn about, grouped by topic, the most pressing first, up to four. */
   watch: { topic: Topic; title: string; arts: string[]; tip: string }[]
   /** Each person's likely roles, with the arts that point to them. */
@@ -90,9 +90,9 @@ export function matchAdvice(m: Match, a: MatchPerson, b: MatchPerson, lang: Lang
   const bond: Bond = bondOf(m.purpose as Purpose)
 
   const works: Advice['works'] = []
-  for (const x of m.arts.flatMap((art) => art.points.filter((p) => p.tone === 'good' && p.weight > 0).map((p) => ({ art: art.name, text: p.text, weight: p.weight }))).sort((x, y) => y.weight - x.weight)) {
+  for (const x of m.arts.flatMap((art) => art.points.filter((p) => p.tone === 'good' && p.weight > 0).map((p) => ({ art: art.name, text: p.text, plain: p.plain, weight: p.weight }))).sort((x, y) => y.weight - x.weight)) {
     if (works.length >= 3) break
-    if (!works.some((u) => u.art === x.art)) works.push({ art: x.art, text: x.text })
+    if (!works.some((u) => u.art === x.art)) works.push({ art: x.art, text: x.text, ...(x.plain ? { plain: x.plain } : {}) })
   }
 
   const byTopic = new Map<Topic, { arts: Set<string>; weight: number }>()
