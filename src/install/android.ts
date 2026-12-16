@@ -8,7 +8,7 @@ export const ANDROID_PACKAGE = 'io.github.popo54321.destinyatlas'
  * Set to true once the first real release (signed with Po's key) exists. Until then the
  * link gives the test build, which is signed with a throwaway key on every build.
  */
-export const REAL_APK_RELEASED = false
+export const REAL_APK_RELEASED = true
 
 const RELEASES = 'https://github.com/popo54321/Destiny-Atlas/releases'
 const REAL_APK_URL = `${RELEASES}/latest/download/destiny-atlas.apk`

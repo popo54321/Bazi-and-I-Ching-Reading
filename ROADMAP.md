@@ -14,7 +14,8 @@ Po has given full authority to decide details and keep going until everything is
 
 - Live site: https://popo54321.github.io/Destiny-Atlas/ (deploys on every push to `main`).
 - Repository renamed from `Bazi-and-I-Ching-Reading` to `Destiny-Atlas` by Po on 15 December 2026. The build uses relative paths (`base: './'`), so the new address works with no change. Saved people stay in the browser under keys that start with `bazi.`; never rename those keys.
-- Merged and live (last: #33): nine arts (Bazi, Zi Wei Dou Shu, Flying Stars, Nine Star Ki, Korean Saju, Thai, Vedic, Western astrology, numerology) grouped by culture with "Read together"; a calendar per art; Good days for every art with rated time slots per art, grouped by culture, and a waking-hours switch; Plum Blossom I Ching; Export tab for Claude; a plain-English mode on every reading; a theme per art across the whole page; a lock on each saved person; every page fits a phone screen.
+- 16 December 2026: every step up to 12 is done (last: #115). Step 7 and 11's Android app is out (`android-v1`), and step 12's rebuild is finished (#94–#113). Only step 13 is open, and it waits for Po to say go.
+- Merged and live (as of #33): nine arts (Bazi, Zi Wei Dou Shu, Flying Stars, Nine Star Ki, Korean Saju, Thai, Vedic, Western astrology, numerology) grouped by culture with "Read together"; a calendar per art; Good days for every art with rated time slots per art, grouped by culture, and a waking-hours switch; Plum Blossom I Ching; Export tab for Claude; a plain-English mode on every reading; a theme per art across the whole page; a lock on each saved person; every page fits a phone screen.
 
 ## Steps
 
@@ -66,13 +67,13 @@ To do:
 
 - [x] From Good days and Today, download chosen days and times as an `.ics` file that a phone calendar can open. Good days has a tick on each day, "Download ticked days" and "Download the best 10", each event covering the day's best time or the whole day; Today adds the good stretches still ahead. See HANDOVER "Calendar files".
 
-### 7. Android install button and a downloadable APK (Po asked)
+### 7. Android install button and a downloadable APK (Po asked): done (#114, #115)
 
 Po decided on 15 December 2026: the APK waits until after step 12, together with step 11. Do the APK bullet below and step 11 as the very last work.
 
 - [x] Step 3's install button covers Android in Chrome (Chrome's own install prompt), with written steps for other Android browsers; Samsung Internet's steps added 15 December 2026.
 - [x] (After step 12.) The web app wrapped as a Trusted Web Activity with Bubblewrap, built in GitHub Actions (`.github/workflows/android.yml`) and put on a GitHub release, with a "Download for Android" link in the app and the "install unknown apps" note next to it. Until Po adds the signing key, each build is a test build on the prerelease "Android test build". See HANDOVER "Android app".
-- [ ] Waiting on Po: add the two secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEYSTORE_PASSWORD` (HANDOVER "Android app" has the commands), then run the "Android app" workflow. Once the real release `android-v…` exists, set `REAL_APK_RELEASED` to `true` in `src/install/android.ts` so the button gives the real app.
+- [x] Po added the two secrets on 16 December 2026. The first real release, `android-v1`, was built and signed with Po's key (#114), and the button now gives the real app (`REAL_APK_RELEASED` is `true`).
 
 ### 8. Fortune telling tab: more Plum Blossom methods and other arts (Po asked)
 
@@ -129,7 +130,7 @@ Bazi 大運, Saju 대운, Zi Wei 大限, the Hindu dashas, numerology's pinnacle
 - [x] Thai ภาษาไทย for the whole app, plain-English mode included, with a language switch. Thai terms the Thai art already uses stay as they are. Done in #56 to #65. Export documents, calendar files and "Copy for Claude" text stay English, because an AI or another app reads them.
 - [x] ~~Chinese 中文 beside it.~~ Po scrapped the Chinese translation on 15 December 2026.
 
-### 11. Self-updating Android app (Po asked, 15 December 2026; after step 12, with step 7's APK)
+### 11. Self-updating Android app (Po asked, 15 December 2026; after step 12, with step 7's APK): done (#114)
 
 Po's words: it "just need to be able to auto update the way tally and money tracking is. But on install for the first time the button basically let you download the whole APK." Po also said it is not about getting around any Google check. Look at Po's Tally and money tracking apps for how they do it.
 
@@ -137,7 +138,7 @@ Po's words: it "just need to be able to auto update the way tally and money trac
 - [x] After that, the app updates itself with no reinstall: the APK is a thin shell that opens the live site, and the service worker keeps the pages on the phone so it opens fast and works offline, fetching each new version when online.
 - [x] Ask Po before the signing-key part, as in step 7. Po decided on 16 December 2026: two secrets (a PKCS12 keystore and its password), no second repository, and a thin address bar accepted. Adding the secrets is step 7's last item.
 
-### 12. Rebuild the inside of the app to a clean structure (Po asked, 15 December 2026; the very last step)
+### 12. Rebuild the inside of the app to a clean structure (Po asked, 15 December 2026; the very last step): done (#94–#113)
 
 Po's words: the app should "look the same, work the same", but the inside should be neat, with no technical debt, so that any software engineer would call it a masterpiece of coding, design and structure. Nothing a user sees or saves may change.
 
