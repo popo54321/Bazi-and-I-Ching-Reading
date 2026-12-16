@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { getLang, type Lang } from '../i18n/lang'
+import { SYSTEMS_TH } from './systems.th'
 
 export type SystemId = 'bazi' | 'thai' | 'western' | 'ninestar' | 'saju' | 'numerology' | 'flyingstars' | 'ziwei' | 'vedic'
 
@@ -199,6 +201,12 @@ export const SYSTEMS: SystemInfo[] = [
 ]
 
 export const systemInfo = (id: SystemId) => SYSTEMS.find((s) => s.id === id)!
+
+/** An art's details in the reader's language: the Thai text over the English, with the same id and ready flag. */
+export const systemText = (id: SystemId, lang: Lang = getLang()): SystemInfo => {
+  const s = systemInfo(id)
+  return lang === 'th' ? { ...s, ...SYSTEMS_TH[id] } : s
+}
 
 const KEY = 'bazi.system.v1'
 

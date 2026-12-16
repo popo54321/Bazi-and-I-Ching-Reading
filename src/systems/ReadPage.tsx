@@ -55,7 +55,7 @@ export default function ReadPage({ onEdit }: { onEdit: () => void }) {
           </button>
         </div>
       </div>
-      {result.error && <div className="card error">{result.error} <button className="link" onClick={onEdit}>Fix the birth details</button></div>}
+      {result.error && <div className="card error">{result.error} <button className="link" onClick={onEdit}>{tr({ en: 'Fix the birth details', th: 'แก้ข้อมูลวันเกิด' })}</button></div>}
       {luck && result.chart && (
         <div className="lucky-page">
           <p className="small muted">

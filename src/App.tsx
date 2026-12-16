@@ -116,7 +116,8 @@ export default function App() {
         {tab === 'export' && <ExportPage />}
       </main>
       <footer className="app-footer">
-        {tr({ en: 'For reflection, not fate. Everything is calculated in your browser.', th: 'ไว้ทบทวนตัวเอง ไม่ใช่ชะตาที่ตายตัว ทุกอย่างคำนวณในเบราว์เซอร์ของคุณ' }, lang)}
+        <b>{tr({ en: 'For entertainment only. This app cannot predict the future.', th: 'เพื่อความบันเทิงเท่านั้น แอปนี้ทำนายอนาคตไม่ได้' }, lang)}</b>{' '}
+        {tr({ en: 'Everything is calculated in your browser.', th: 'ทุกอย่างคำนวณในเบราว์เซอร์ของคุณ' }, lang)}
       </footer>
     </div>
     </PageArtContext.Provider>

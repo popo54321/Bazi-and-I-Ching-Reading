@@ -2,7 +2,8 @@
 // together on one page. This file is the one place the groups are defined.
 import { useEffect, useState } from 'react'
 import { SYSTEMS, type SystemId } from './systems'
-import type { Tr } from '../i18n/lang'
+import { getLang, type Lang, type Tr } from '../i18n/lang'
+import { GROUPS_TH } from './groups.th'
 
 export type GroupId = 'chinese' | 'japanese' | 'korean' | 'thai' | 'indian' | 'western'
 
@@ -122,6 +123,13 @@ export const familyOf = (g: GroupId): FamilyInfo => FAMILIES.find((f) => f.group
 export const familyArts = (f: FamilyInfo): SystemId[] => f.groups.flatMap((g) => GROUPS.find((x) => x.id === g)!.arts)
 
 export const groupInfo = (id: GroupId): GroupInfo => GROUPS.find((g) => g.id === id)!
+
+/** A culture's name, origin and note in the reader's language (the id, native name and arts stay the same). */
+export const groupText = (g: GroupInfo, lang: Lang = getLang()): GroupInfo => {
+  if (lang !== 'th') return g
+  const t = GROUPS_TH[g.id]
+  return { ...g, name: t.name, origin: t.origin, extra: g.extra && t.extra }
+}
 
 /** The group an art belongs to. */
 export function groupOfArt(id: SystemId): GroupId {

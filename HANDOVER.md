@@ -103,9 +103,9 @@ Workflow used so far: one branch per change (`claude/<name>`), a draft pull requ
 
 ## 6. Future plan
 
-- **Thai translation ภาษาไทย** (Po asked, 15 December 2026): the whole app in Thai, readings and plain-English mode included, with a language switch. Thai terms already used in the Thai art stay as they are.
-- **Chinese translation 中文** (Po asked, 15 December 2026): the whole app in Chinese, in a language switch beside Thai. Decide traditional or simplified characters first (the app uses traditional for Chinese arts today).
-- Both need every reading text moved into per-language text files first, so the rules and the words are kept apart. That is the biggest job, so it comes after the features in progress.
+- **Thai translation ภาษาไทย:** done (see "Languages: English and Thai").
+- **Chinese translation 中文:** Po scrapped it on 15 December 2026.
+- **A wider app, working name "Magic is Real"** (Po asked, 16 December 2026; ROADMAP step 13, after everything else): sections by type (spellcraft, herbs and plants, witchcraft, pagan traditions, local beliefs about magic, fortune telling, and today's charts and readings), each breaking down into its arts. The final name is chosen with Po later. The step 12 rebuild should make a new section one folder plus one registry entry. Also planned there: a feng shui compass (羅盤) that reads the phone's compass for a house reading with the existing Flying Stars.
 
 ## 6b. Ideas for more arts (for Po to choose)
 
@@ -291,7 +291,7 @@ The Fortune telling tab now has a button per art (`src/fortune/FortunePage.tsx`,
 
 ## Languages: English and Thai (started 15 December 2026)
 
-The header has an English | ไทย switch. The choice is stored under `bazi.lang.v1` (`src/i18n/lang.ts`). Any part with no Thai yet shows English, so the switch is safe while the translation is under way (ROADMAP step 10). `<main>` is keyed by the language, so switching remounts the page and every component reads the new language.
+The header has an English | ไทย switch. The choice is stored under `bazi.lang.v1` (`src/i18n/lang.ts`). Every page and art has Thai (finished 16 December 2026, ROADMAP step 10). Anything new must come with its Thai. `<main>` is keyed by the language, so switching remounts the page and every component reads the new language.
 
 - **Interface text:** `tr({ en: '…', th: '…' })` for a label or a line of help. `useLang()` gives `[lang, setLang]` in a component; `getLang()` works outside React.
 - **Readings (one art at a time):** the rules stay in `reading.ts`, and every word moves into a word set. Nine Star Ki is the pattern:
@@ -307,6 +307,9 @@ The header has an English | ไทย switch. The choice is stored under `bazi.l
   - years stay in the Western count (2026), except in the Thai art, which already uses พ.ศ.;
   - the arts' own terms stay in their script in the detailed reading (本命星, 五黄殺), as in English;
   - all Thai goes through the write-like-a-human-thai skill.
+- **Shared pages:** the same pattern covers Compatibility (`src/match/words*.ts`), Good days reasons (`src/calendar/gooddays/words*.ts`, `findDays({ lang })`), Year ahead (`src/yearahead/words*.ts`), the calendars (`src/calendar/words.th.ts`, `activityWord` in `almanac.ts`), Read together (`src/systems/togetherWords*.ts`), the art and culture texts (`systems.th.ts`, `groups.th.ts`) and the About articles (`src/learn/articles/*.th.ts`, `articlesFor(lang)`).
+- **Tests and the language hook:** `renderToString` always reads English from `useLang()`, so a page test in Thai sets `bazi.lang.v1` and mocks `useLang`.
+- **Calendar files stay English** like Export: Today and Good days work the days out again in English before writing an `.ics` file.
 - **Export stays English.** The documents for Claude (`*Text` functions and `src/export/`) are read by an AI, not a person, and stay in English.
 
 ## Lucky colours and numbers (added 16 December 2026)
@@ -335,3 +338,7 @@ The six cultures (`GROUPS` in `src/systems/groups.ts`) sit in three families (`F
 ## Looks: one for the shared pages, one per art
 
 The shared pages (header, tabs, Today, Birth details, Good days and the rest) always wear the atlas look: ink blue and brass on map paper (`ATLAS` in `src/systems/themes.ts`, the root variables in `src/index.css`). `usePageArt` no longer re-themes the whole page; it is kept so pages need no change. Each art's own sections (its section on Readings, its calendar, its culture header and summary) carry `data-art` and that art's colours, and `src/systems/artStyles.css` gives each art a style of its own: Bazi a seal and ink frame, Zi Wei a field of stars, Feng shui luopan rings, Nine Star Ki washi hairlines and a red sun, Saju 단청 stripes, Thai a gold frame with ลายกนก corners, Hindu a temple arch with lotus marks, Western an engraved double rule with small capitals, and Numerology graph paper with numbered steps.
+
+## Entertainment notice
+
+Po asked on 16 December 2026 that the app say plainly it is for entertainment only and cannot predict the future. The footer of every page (`App.tsx`) and the map home (`.atlas-fun` in `AtlasHome.tsx`) say so in both languages. Keep it on any new section.
