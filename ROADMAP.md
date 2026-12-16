@@ -120,6 +120,10 @@ Bazi 大運, Saju 대운, Zi Wei 大限, the Hindu dashas, numerology's pinnacle
 - [x] Good days: let the "Times for" box search any town, with the same place search as Birth details, so the hours come out in that town's time zone (today it offers only Bangkok and the birth place). (#90)
 - [x] (#92) Good days: modern purposes with the best hours, as their own group in "What for": gaming, ranked matches and tournaments, a competition, taking on a challenge, opening a gacha or loot box, buying lottery or lucky draw tickets, posting content, starting a stream or a channel, a first date from an app, buying collectibles or trading cards, launching a side hustle. Map each to the nearest almanac terms so every art judges it its own way.
 
+### 8f. How the arts are combined (Po asked, 16 December 2026)
+
+- [x] Each art scores each topic (work, money, love, health, travel, study, home and family; for a match: talking, money, family, passion and overall). The arts are grouped into four traditions (Chinese, Korean, Thai and Indian, Western), and the traditions are combined with double weight for those known for the purpose and for the user's own tradition. Results are Very good, Good, Mixed, Split or Avoid with "N of M traditions agree"; a firm rule caps a topic at Mixed and always shows. A split is settled by the user's own tradition, or shown side by side with the nearest agreed day and "Follow …" buttons. On Today, Good days, the Calendar's day panel, Year ahead and Compatibility, plus the setting "Which tradition do you follow most?" (`bazi.tradition.v1`) and the article "How we combine the arts". The old net rules are gone (`core/agree`, HANDOVER "How the arts are combined").
+
 ### 9. Check everything at phone width on the live site
 
 - [x] Every tab, every art, both on a narrow phone width and a tablet width.
