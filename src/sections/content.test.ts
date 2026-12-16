@@ -93,11 +93,15 @@ describe('list section data', () => {
     expect(herb('meadowsweet').safety.allergies?.en).toMatch(/aspirin/)
     expect(herb('wild-garlic').safety.other?.en).toMatch(/lily of the valley/)
     expect(herb('st-johns-wort').lore?.length).toBeGreaterThan(0)
+    const remedy = (id: string) => REMEDIES.find((r) => r.id === id)!
+    expect(remedy('dream-pillow').whatFor.en).toMatch(/^Not to eat/)
+    expect(remedy('dream-pillow').safety.pregnancy?.en).toMatch(/mugwort/)
+    expect(remedy('calendula-oil-salve').whatFor.en).toMatch(/skin only/)
   })
 
   it('has a good shelf of European folk herbs, with folk beliefs kept apart', () => {
     expect(HERBS.filter((h) => h.regions.includes('europe')).length).toBeGreaterThanOrEqual(40)
-    expect(REMEDIES.filter((r) => r.region === 'europe').length).toBeGreaterThanOrEqual(3)
+    expect(REMEDIES.filter((r) => r.region === 'europe').length).toBeGreaterThanOrEqual(12)
     for (const h of HERBS) for (const l of h.lore ?? []) expect(l.en.length, h.id).toBeGreaterThan(20)
     expect(HERBS.filter((h) => h.lore?.length).length).toBeGreaterThanOrEqual(25)
     // Dangerous plants stay out.
