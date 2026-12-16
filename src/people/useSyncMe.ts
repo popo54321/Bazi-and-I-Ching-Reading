@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useZiHourRule } from '../shared/settings'
-import { getMyChart, setMyChart } from '../shared/myChart'
+import { getMyChart, setMyChart } from '../arts/bazi/myChart'
 import { activePerson, setMe, usePeople } from './people'
 import { chartFor, toMyChart } from './personChart'
 

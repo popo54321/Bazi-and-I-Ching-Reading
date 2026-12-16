@@ -2,7 +2,7 @@
 // registry.ts so code without React (the arts' tests, the golden files) can read
 // the registry without loading every view. The calendars are in calendars.ts, so
 // each page loads only its own parts (and the style sheets keep their order).
-import BaziView from '../systems/bazi/BaziView'
+import BaziView from './bazi/BaziView'
 import FlyingStarsView from './flyingstars/FlyingStarsView'
 import NineStarView from './ninestar/NineStarView'
 import NumerologyView from './numerology/NumerologyView'

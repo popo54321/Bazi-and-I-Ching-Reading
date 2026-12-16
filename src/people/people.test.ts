@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { _resetPeopleCache, addPerson, exportPeople, getPeople, importPeople, removePerson, setLocked, setMe, updatePerson } from './people'
-import { _resetMyChartCache, getMyChart } from '../shared/myChart'
+import { _resetMyChartCache, getMyChart } from '../arts/bazi/myChart'
 import { timeNotes } from './personChart'
 import { DEFAULT_FORM } from '../chart/formState'
 

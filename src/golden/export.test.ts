@@ -9,7 +9,7 @@ vi.hoisted(() => {
   vi.setSystemTime(new Date('2026-12-15T05:00:00Z'))
 })
 import { toExportChart } from '../chart/engine/toExport'
-import { formatChartForClaude } from '../export'
+import { formatChartForClaude } from '../arts/bazi/claude'
 import type { ExportPerson } from '../export/calendar/context'
 import { EXPORT_ARTS, buildExport, type ExportRequest } from '../export/calendar/document'
 import type { Home } from '../arts/flyingstars/home'

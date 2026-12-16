@@ -1,6 +1,6 @@
 import { Solar } from 'lunar-typescript';
 import { LIBRARY_UTC_OFFSET, type LocalDateTime, compare, shiftOffset } from './time.ts';
-import type { Branch } from '../core/ganzhi/index.ts';
+import type { Branch } from '../ganzhi/index.ts';
 
 export interface SolarTermInfo {
   /** Simplified Chinese name, as lunar-typescript spells it. */

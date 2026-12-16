@@ -1,4 +1,4 @@
-# Bazi calendar
+# Chinese almanac and Bazi calendar
 
 Day-by-day Bazi calendar for any Gregorian year from 1583 to 9999, built on `lunar-typescript`.
 

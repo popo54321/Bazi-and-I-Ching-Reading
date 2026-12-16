@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { almanacFor, enActivity } from '../../calendar/almanac'
+import { almanacFor, enActivity } from '../../core/almanac/almanac'
 import { PURPOSES } from '../../calendar/purposes'
 import { findGoodDays } from './rateDay'
 import { analyseChart } from './analysis'

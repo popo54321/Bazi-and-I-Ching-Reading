@@ -8,7 +8,7 @@ The "Copy for Claude" button puts one block of text on the clipboard, ready to p
 
 ## Input
 
-`BaziChartInput` in `src/export/types.ts`. The chart generator only supplies the four pillars (Chinese characters), birth details, and optional luck pillars and notes. Hidden stems, Ten Gods, element counts, current luck pillar and current year are derived in `src/export/derive.ts`.
+`BaziChartInput` in `src/arts/bazi/claude/types.ts`. The chart generator only supplies the four pillars (Chinese characters), birth details, and optional luck pillars and notes. Hidden stems, Ten Gods, element counts, current luck pillar and current year are derived in `src/arts/bazi/claude/derive.ts`.
 
 ## Reuse for a Claude connector
 

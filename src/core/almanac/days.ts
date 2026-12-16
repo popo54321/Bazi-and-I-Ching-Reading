@@ -1,9 +1,9 @@
 import { Solar } from 'lunar-typescript';
-import { BRANCHES, STEMS, type Pillar, type Stem, parsePillar, stemIndex } from '../core/ganzhi/index.ts';
+import { BRANCHES, STEMS, type Pillar, type Stem, parsePillar, stemIndex } from '../ganzhi/index.ts';
 import { getSolarTermsSpan, type SolarTermMoment } from './solarTerms.ts';
-import type { ZiHourRule } from '../shared/settings.ts';
+import type { ZiHourRule } from '../../shared/settings.ts';
 import { LIBRARY_UTC_OFFSET, type LocalDateTime, addMinutes, daysInMonth, formatDate, shiftOffset } from './time.ts';
-import { pad2 } from '../core/time/date.ts';
+import { pad2 } from '../time/date.ts';
 
 export const MIN_YEAR = 1583; // first full Gregorian year; earlier dates mix Julian/Gregorian rules
 export const MAX_YEAR = 9999;

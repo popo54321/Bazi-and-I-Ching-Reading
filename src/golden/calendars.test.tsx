@@ -9,7 +9,7 @@ vi.hoisted(() => {
   vi.setSystemTime(new Date('2026-12-15T05:00:00Z'))
 })
 import { renderToString } from 'react-dom/server'
-import { getCalendar, getSolarTerms, parseChart, toCsv, toMarkdown } from '../calendar'
+import { getCalendar, getSolarTerms, parseChart, toCsv, toMarkdown } from '../core/almanac'
 import CalendarPage from '../calendar/CalendarPage'
 import { fsMonth } from '../arts/flyingstars/calendarDays'
 import { nineStarMonth } from '../arts/ninestar/ninestar'

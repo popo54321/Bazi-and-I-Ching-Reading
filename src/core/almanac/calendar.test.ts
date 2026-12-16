@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getCalendar, getSolarTerms, hourPillars, interact, parseChart, parsePillar, pillarText, tenGod, toCsv, toMarkdown, formatDateTime } from '../index.ts';
+import { getCalendar, getSolarTerms, hourPillars, interact, parseChart, parsePillar, pillarText, tenGod, toCsv, toMarkdown, formatDateTime } from './index.ts';
 
 const dayOf = (y: number, m: number, d: number) => pillarText(getCalendar(y, { month: m }).find((x) => x.date.endsWith(`-${String(d).padStart(2, '0')}`))!.day);
 

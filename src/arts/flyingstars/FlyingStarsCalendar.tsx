@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { KEYS, useMonthState } from '../../core/store'
 import NumberInput from '../../shared/NumberInput'
-import { activityWord } from '../../calendar/almanac'
+import { activityWord } from '../../core/almanac/almanac'
 import { usePerson } from '../../people/usePerson'
 import { STARS, board, solarYearMonth } from '../../core/luoshu'
 import { avoidDay, clashesPerson, fsMonth, type Activity, type FsDay } from './calendarDays'

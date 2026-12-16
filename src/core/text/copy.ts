@@ -1,7 +1,5 @@
-// Framework-free clipboard helper for the "Copy for Claude" button.
-import type { BaziChartInput, ExportOptions } from "./types";
-import { formatChartForClaude } from "./formatForClaude";
-
+// Copies text to the clipboard, with the old textarea way where the clipboard API is missing or
+// refused (for example outside a secure context). Used by the Export tab and Bazi's "Copy for Claude".
 export async function copyText(text: string): Promise<void> {
   if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
     try {
@@ -21,11 +19,4 @@ export async function copyText(text: string): Promise<void> {
   const ok = document.execCommand("copy");
   document.body.removeChild(ta);
   if (!ok) throw new Error("Copy failed");
-}
-
-/** Formats the chart and copies it. Returns the copied text. */
-export async function copyChartForClaude(chart: BaziChartInput, opts?: ExportOptions): Promise<string> {
-  const text = formatChartForClaude(chart, opts);
-  await copyText(text);
-  return text;
 }

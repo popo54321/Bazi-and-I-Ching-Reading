@@ -3,7 +3,7 @@
 // in goodDaysWords.th.ts and the plain screen words in goodDaysWords.plain(.th).ts.
 // src/calendar/gooddays/words.ts puts these in GoodDaysWords as its chinese part, so the text is
 // exactly as before.
-import { enActivity } from '../../calendar/almanac'
+import { enActivity } from '../../core/almanac/almanac'
 import { BRANCH_INFO, type Branch, type Element, type Stem, type PillarName } from '../../core/ganzhi'
 import type { Role } from '../../calendar/purposes'
 

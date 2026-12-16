@@ -160,7 +160,7 @@ function thaiNote(c: ChartResult, lang: Lang): TimeNote | undefined {
     : { text: `For this birth: ${rules.map((x) => `${x.d.en} by ${THAI_RULE[x.r]}`).join(', ')}.`, term: thaiNames }
 }
 
-import type { MyChart } from '../shared/myChart'
+import type { MyChart } from '../arts/bazi/myChart'
 
 export function toMyChart(c: ChartResult, name?: string): MyChart {
   const gz = (k: 'year' | 'month' | 'day' | 'hour') => {

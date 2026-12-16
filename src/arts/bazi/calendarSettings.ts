@@ -1,8 +1,8 @@
 // The Bazi calendar's settings (year, month, time zone, chart box) and its
 // "Reset to defaults" (ROADMAP 8e). They live under `bazi-calendar-settings`;
 // the 23:00 rule is shared by every page and lives in `bazi.shared.v1`.
-import { KEYS, remove } from '../core/store';
-import { browserUtcOffset, DEFAULT_SHARED, type ZiHourRule } from '../shared/settings';
+import { KEYS, remove } from '../../core/store';
+import { browserUtcOffset, DEFAULT_SHARED, type ZiHourRule } from '../../shared/settings';
 
 export interface Settings {
   year: number;
