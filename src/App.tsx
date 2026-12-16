@@ -8,17 +8,37 @@ import { LANGS, tr, useLang } from './i18n/lang'
 // Each page loads when its tab is first opened, so the first screen downloads
 // less JavaScript. The style sheets are not split with them: src/styles.ts loads
 // them all up front, in one fixed order.
-const AtlasHome = lazy(() => import('./pages/home/AtlasHome'))
-const TodayPage = lazy(() => import('./pages/today/TodayPage'))
-const ProfilePage = lazy(() => import('./people/ProfilePage'))
-const ReadPage = lazy(() => import('./pages/readings/ReadPage'))
-const CalendarPage = lazy(() => import('./pages/calendar/CalendarPage'))
-const GoodDaysView = lazy(() => import('./pages/gooddays/GoodDaysView'))
-const YearAheadPage = lazy(() => import('./pages/yearahead/YearAheadPage'))
-const MatchPage = lazy(() => import('./pages/match/MatchPage'))
-const FortunePage = lazy(() => import('./pages/fortune/FortunePage'))
-const LearnPage = lazy(() => import('./pages/learn/LearnPage'))
-const ExportPage = lazy(() => import('./pages/export/ExportPage'))
+// A tab left open across a deploy asks for page files that no longer exist.
+// Reload once to fetch the new version; a second failure shows the error box.
+function page<T>(load: () => Promise<T>): Promise<T> {
+  const key = 'atlas-page-reload'
+  return load().then(
+    (m) => {
+      sessionStorage.removeItem(key)
+      return m
+    },
+    (e: unknown) => {
+      if (!sessionStorage.getItem(key)) {
+        sessionStorage.setItem(key, '1')
+        location.reload()
+        return new Promise<T>(() => {})
+      }
+      throw e
+    },
+  )
+}
+
+const AtlasHome = lazy(() => page(() => import('./pages/home/AtlasHome')))
+const TodayPage = lazy(() => page(() => import('./pages/today/TodayPage')))
+const ProfilePage = lazy(() => page(() => import('./people/ProfilePage')))
+const ReadPage = lazy(() => page(() => import('./pages/readings/ReadPage')))
+const CalendarPage = lazy(() => page(() => import('./pages/calendar/CalendarPage')))
+const GoodDaysView = lazy(() => page(() => import('./pages/gooddays/GoodDaysView')))
+const YearAheadPage = lazy(() => page(() => import('./pages/yearahead/YearAheadPage')))
+const MatchPage = lazy(() => page(() => import('./pages/match/MatchPage')))
+const FortunePage = lazy(() => page(() => import('./pages/fortune/FortunePage')))
+const LearnPage = lazy(() => page(() => import('./pages/learn/LearnPage')))
+const ExportPage = lazy(() => page(() => import('./pages/export/ExportPage')))
 
 // Every tab of the app. A tab whose page is still being built has ready: false
 // and stays hidden. `note` and `icon` are for the links on the atlas page.
