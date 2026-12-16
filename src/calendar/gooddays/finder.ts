@@ -1,4 +1,5 @@
 // The Good days finder for one art or all of them together.
+import type { Lang } from '../../i18n/lang'
 import type { Purpose } from '../goodDays'
 import { chineseDay } from './chinese'
 import { flyingStarsDay } from './flyingstars'
@@ -42,6 +43,8 @@ export interface FinderOptions {
   weekendsOnly?: boolean
   /** Only suggest times between 07:00 and 21:00 (default true). */
   daytimeOnly?: boolean
+  /** The language of the reasons, notes and labels (default English). Calendar files and Export keep English. */
+  lang?: Lang
 }
 
 export interface DayResult {
@@ -82,7 +85,7 @@ export function findDays(arts: ArtId[], opts: FinderOptions): DayResult[] {
     const weekday = t.getUTCDay()
     const weekend = weekday === 0 || weekday === 6
     if ((opts.weekdaysOnly && weekend) || (opts.weekendsOnly && !weekend)) continue
-    const ctx: DayCtx = { date, iso: `${date.year}-${pad2(date.month)}-${pad2(date.day)}`, weekday, purpose: opts.purpose, person: opts.person, place: opts.place, daytimeOnly: opts.daytimeOnly ?? true }
+    const ctx: DayCtx = { date, iso: `${date.year}-${pad2(date.month)}-${pad2(date.day)}`, weekday, purpose: opts.purpose, person: opts.person, place: opts.place, daytimeOnly: opts.daytimeOnly ?? true, lang: opts.lang }
     const results = list.map((a) => artDay(a, ctx)).filter((x): x is ArtDay => !!x)
     if (!results.length) continue
     out.push({ date, iso: ctx.iso, weekday, arts: results, ...combine(results) })

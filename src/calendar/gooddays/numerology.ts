@@ -2,9 +2,9 @@
 // with the Personal Year and Month as background (Hans Decoz's cycles).
 import { ageOn, cycleAt, cycleLabel, personalDay, personalMonth, personalYear, universalDay } from '../../systems/numerology/numerology'
 import { dayFeel } from '../../systems/numerology/calendarDays'
-import { DAY_SUITS } from '../../systems/numerology/texts'
 import { Tally, type ArtDay, type DayCtx } from './types'
 import { forPurpose, ruleId } from '../purposes'
+import { gdWords } from './words'
 
 /**
  * For each purpose: the best day numbers, other good ones, and numbers that work against it.
@@ -50,16 +50,17 @@ const FIT: Record<string, { best: number[]; good: number[]; poor: number[]; mast
 
 export function numerologyDay(ctx: DayCtx): ArtDay {
   const fit = forPurpose(FIT, ctx.purpose)
+  const w = gdWords(ctx.lang).numerology
   const t = new Tally()
   const { year, month, day } = ctx.date
   const ud = universalDay(year, month, day)
   const p = ctx.person
-  const judge = (n: { value: number; master?: number }, who: 'Personal' | 'Universal', w: number) => {
-    const name = `${who} Day ${cycleLabel(n as never)}`
-    if (n.master && fit.master?.includes(n.master as 11 | 22)) t.good(3 * w, `${name}: a master day that suits this purpose${n.master === 11 ? ' (inspiration and insight)' : ' (building something that lasts)'}.`)
-    else if (fit.best.includes(n.value)) t.good(3 * w, `${name}: ${DAY_SUITS[n.value].suits}. The best number for this.`)
-    else if (fit.good.includes(n.value)) t.good(1.5 * w, `${name}: ${DAY_SUITS[n.value].suits}.`)
-    else if (fit.poor.includes(n.value)) t.bad(2 * w, `${name}: a poor fit; this number is better for ${DAY_SUITS[n.value].suits}, and warns against ${DAY_SUITS[n.value].avoid}.`)
+  const judge = (n: { value: number; master?: number }, who: 'Personal' | 'Universal', k: number) => {
+    const name = w.name(who, cycleLabel(n as never))
+    if (n.master && fit.master?.includes(n.master as 11 | 22)) t.good(3 * k, w.master(name, n.master))
+    else if (fit.best.includes(n.value)) t.good(3 * k, w.best(name, n.value))
+    else if (fit.good.includes(n.value)) t.good(1.5 * k, w.good(name, n.value))
+    else if (fit.poor.includes(n.value)) t.bad(2 * k, w.poor(name, n.value))
   }
   if (p?.numerology) {
     const birth = p.birth
@@ -69,15 +70,15 @@ export function numerologyDay(ctx: DayCtx): ArtDay {
     const pm = personalMonth(birth, year, month)
     const ch = p.numerology.challenges[cycleAt(p.numerology.challenges, ageOn(birth, ctx.date))].number.value
     const feel = dayFeel(pd.value, p.numerology.lifePath.value, ch)
-    if (feel === 'mine') t.good(1, `The Personal Day equals your Life Path ${p.numerology.lifePath.value}: a day that feels like your own.`)
-    else if (feel === 'test') t.bad(1, `The Personal Day equals your current Challenge number ${ch}: that lesson tends to show up today.`)
+    if (feel === 'mine') t.good(1, w.mine(p.numerology.lifePath.value))
+    else if (feel === 'test') t.bad(1, w.test(ch))
     const starts = !['funeral', 'prayer', 'medical'].includes(ruleId(ctx.purpose))
-    if (starts && py.value === 9) t.bad(1, 'You are in a Personal Year 9, a year for finishing rather than founding; keep new ventures small until January.')
-    if (starts && py.value === 1) t.good(1, 'You are in a Personal Year 1, the start of a new nine-year cycle: good for beginnings.')
-    if (fit.best.includes(pm.value)) t.good(1, `Your Personal Month ${cycleLabel(pm)} also suits this.`)
+    if (starts && py.value === 9) t.bad(1, w.year9)
+    if (starts && py.value === 1) t.good(1, w.year1)
+    if (fit.best.includes(pm.value)) t.good(1, w.month(cycleLabel(pm)))
   }
   judge(ud, 'Universal', p?.numerology ? 0.5 : 1)
   return t.done('numerology', p?.numerology ? [4.5, 3, -1.5] : [3, 1.5, -1], {
-    slotsNote: 'Numerology rates whole days, not hours: the Personal and Universal Day numbers hold from midnight to midnight.',
+    slotsNote: w.slotsNote,
   })
 }

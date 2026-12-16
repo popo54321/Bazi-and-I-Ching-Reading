@@ -3,12 +3,13 @@
 // for work…), then the hour (流時) whose stem brings 化祿 to that palace.
 import { ZIWEI_USE } from './hourUse'
 import { HOUR_RANGES } from '../almanac'
-import { BRANCHES, BRANCH_INFO, STEMS, type Branch, type Stem } from '../../shared/ganzhi'
-import { flowDay, huaOf, mod, palaceOf, sanFang, type Hua, type PalaceName, type ZiweiChart } from '../../systems/ziwei/ziwei'
-import { PALACE_TEXT } from '../../systems/ziwei/texts'
+import { BRANCHES, STEMS, type Branch, type Stem } from '../../shared/ganzhi'
+import { flowDay, huaOf, mod, palaceOf, sanFang, type PalaceName, type ZiweiChart } from '../../systems/ziwei/ziwei'
+import { ZIWEI_WORDS } from '../../systems/ziwei/words'
 import { doubleHours } from './chinese'
 import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from './types'
 import { forPurpose } from '../purposes'
+import { gdWords } from './words'
 
 /** The natal palaces that govern each purpose, the main one first. */
 export const PURPOSE_PALACE: Record<string, PalaceName[]> = {
@@ -56,17 +57,14 @@ export const PURPOSE_PALACE: Record<string, PalaceName[]> = {
   ancestors: ['福德', '父母'],
   settle: ['交友', '官祿'],
 }
-const HUA_EN: Record<Hua, string> = { 祿: 'gain', 權: 'authority', 科: 'recognition', 忌: 'obstacle' }
 const DAYTIME: Branch[] = ['辰', '巳', '午', '未', '申', '酉', '戌']
-
-function pname(c: ZiweiChart, pos: number) {
-  const n = c.palaces[mod(pos)].name
-  return `${n} ${PALACE_TEXT[n].en}`
-}
 
 export function ziweiDay(ctx: DayCtx): ArtDay | null {
   const c = ctx.person?.ziwei
   if (!c) return null
+  const words = gdWords(ctx.lang)
+  const w = words.ziwei
+  const pname = (cc: ZiweiChart, pos: number) => w.palace(cc.palaces[mod(pos)].name)
   const t = new Tally()
   const names = forPurpose(PURPOSE_PALACE, ctx.purpose)
   const targets = names.map((n) => palaceOf(c, n).pos)
@@ -74,23 +72,24 @@ export function ziweiDay(ctx: DayCtx): ArtDay | null {
   const f = flowDay(c, ctx.date.year, ctx.date.month, ctx.date.day)
 
   // Where the day falls.
-  if (targets.includes(f.dayPos)) t.good(f.dayPos === main ? 3 : 2, `The day falls in your ${pname(c, f.dayPos)} palace (流日), the palace of this matter.`)
-  else if (sanFang(main).includes(f.dayPos)) t.good(1, `The day falls in your ${pname(c, f.dayPos)} palace, which faces or supports the ${pname(c, main)} palace.`)
+  if (targets.includes(f.dayPos)) t.good(f.dayPos === main ? 3 : 2, w.dayIn(pname(c, f.dayPos)))
+  else if (sanFang(main).includes(f.dayPos)) t.good(1, w.dayNear(pname(c, f.dayPos), pname(c, main)))
 
   // The day stem's four transformations against the purpose palace.
   for (const h of f.hua) {
     if (h.pos < 0) continue
-    const label = `the day stem ${f.dayStem} turns ${h.star} 化${h.hua} (${HUA_EN[h.hua]})`
+    const label = w.hua(f.dayStem, h.star, h.hua)
     if (h.hua === '忌') {
-      if (h.pos === main) t.block(`${label} in your ${pname(c, main)} palace: an obstacle falls right on this matter.`)
-      else if (targets.includes(h.pos)) t.bad(2, `${label} in your ${pname(c, h.pos)} palace.`)
-      else if (sanFang(main).includes(h.pos)) t.bad(1, `${label}, pressing on the ${pname(c, main)} palace from ${pname(c, h.pos)}.`)
-    } else if (targets.includes(h.pos)) t.good(h.hua === '祿' ? 3 : 1.5, `${label} in your ${pname(c, h.pos)} palace.`)
-    else if (h.hua === '祿' && sanFang(main).includes(h.pos)) t.good(1, `${label}, supporting the ${pname(c, main)} palace.`)
+      if (h.pos === main) t.block(w.jiMain(label, pname(c, main)))
+      else if (targets.includes(h.pos)) t.bad(2, w.jiIn(label, pname(c, h.pos)))
+      else if (sanFang(main).includes(h.pos)) t.bad(1, w.jiNear(label, pname(c, main), pname(c, h.pos)))
+    } else if (targets.includes(h.pos)) t.good(h.hua === '祿' ? 3 : 1.5, w.huaIn(label, pname(c, h.pos)))
+    else if (h.hua === '祿' && sanFang(main).includes(h.pos)) t.good(1, w.luNear(label, pname(c, main)))
   }
   // The day in general (gain or obstacle on the day's own palace, helpful or harsh stars there).
-  if (f.feel === 'good') t.good(1, `A good day in general: ${f.reasons.join('; ')}.`)
-  if (f.feel === 'caution') t.bad(1, `A day to take care in general: ${f.reasons.join('; ')}.`)
+  const dayWhy = f.why.map(ZIWEI_WORDS[ctx.lang ?? 'en'].dayReason)
+  if (f.feel === 'good') t.good(1, w.generalGood(dayWhy))
+  if (f.feel === 'caution') t.bad(1, w.generalCaution(dayWhy))
 
   // The hour (流時): counted on from the day's palace, 子 hour first; hour stems by 五鼠遁.
   const hour = (stem: Stem, hourPos: number) => {
@@ -100,20 +99,20 @@ export function ziweiDay(ctx: DayCtx): ArtDay | null {
     for (const h of huaOf(c, stem)) {
       if (h.hua === '忌' && targets.includes(h.pos)) {
         s -= 3
-        bad.push(`${h.star} 化忌 on your ${c.palaces[h.pos].name}`)
+        bad.push(w.hourJi(h.star, c.palaces[h.pos].name))
       }
       if (h.hua === '祿' && targets.includes(h.pos)) {
         s += 2
-        why.push(`${h.star} 化祿`)
+        why.push(w.hourHua(h.star, '祿'))
       }
       if ((h.hua === '權' || h.hua === '科') && targets.includes(h.pos)) {
         s += 1
-        why.push(`${h.star} 化${h.hua}`)
+        why.push(w.hourHua(h.star, h.hua))
       }
     }
     if (targets.includes(hourPos)) {
       s += 1
-      why.push(`hour palace ${c.palaces[hourPos].name}`)
+      why.push(w.hourPalace(c.palaces[hourPos].name))
     }
     return { s, why, bad }
   }
@@ -126,7 +125,7 @@ export function ziweiDay(ctx: DayCtx): ArtDay | null {
     const { s, why } = hour(stem, mod(f.dayPos + i))
     if (s > bestScore) {
       bestScore = s
-      best = `${HOUR_RANGES[br as Branch]} (${stem}${br} hour: ${why.join(', ')})`
+      best = w.best(HOUR_RANGES[br as Branch], `${stem}${br}`, why)
     }
   })
 
@@ -147,15 +146,13 @@ export function ziweiDay(ctx: DayCtx): ArtDay | null {
     }
     const { s, why, bad } = hour(stem, pos)
     const rating: SlotRating = s >= 2 ? 'good' : s < 0 ? 'poor' : 'fair'
-    const note = [...why, ...bad].join('; ') || 'no transformation touches this matter'
-    const name = `${stem}${p.branch} ${BRANCH_INFO[p.branch].animal} hour in your ${pname(c, pos)}`
-    const label = p.part === 1 ? `${name} (late 子, the next day's first hour)` : p.branch === '子' ? `${name} (early 子)` : name
+    const note = words.semi([...why, ...bad]) || w.noTouch
+    const label = w.hourLabel(`${stem}${p.branch}`, p.branch, pname(c, pos), p.part)
     return { from: p.from, to: p.to, rating, label, note, use: ZIWEI_USE[rating] }
   })
-  const palaces = names.map((n) => `${n} ${PALACE_TEXT[n].en}`).join(' and ')
   return t.done('ziwei', [5, 3, -1.5], {
     best,
     slots,
-    slotsNote: `The day's twelve 流時 double hours (clock time), rated by whether the hour's stem brings 化祿, 化權 or 化科 to your ${palaces} palace or 化忌 onto it, and whether the hour lights that palace.`,
+    slotsNote: w.slotsNote(names.map(w.palace)),
   })
 }

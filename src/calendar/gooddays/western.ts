@@ -9,6 +9,7 @@ import { sunDay } from './sun'
 import { zoneOffsetMinutes } from '../../chart/engine/time'
 import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from './types'
 import { forPurpose, ruleId } from '../purposes'
+import { gdWords, type GoodDaysWords } from './words'
 
 /** Purposes that involve cutting, which the old Full Moon rule keeps away from. */
 const SURGERY = new Set(['medical', 'surgery', 'dental', 'cosmetic'])
@@ -171,7 +172,6 @@ function eclipses(year: number) {
 
 const CHALDEAN: Body[] = ['Saturn', 'Jupiter', 'Mars', 'Sun', 'Venus', 'Mercury', 'Moon']
 const DAY_RULER: Body[] = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn']
-const ASPECT_NAME: Record<number, string> = { 0: 'conjunct', 60: 'sextile', 90: 'square', 120: 'trine', 180: 'opposite' }
 
 export function isRetrograde(body: Body, ms: number): boolean {
   return placePoint(body, new Date(ms)).speed < 0
@@ -180,6 +180,7 @@ export function isRetrograde(body: Body, ms: number): boolean {
 export function westernDay(ctx: DayCtx): ArtDay {
   const rule = forPurpose(R, ctx.purpose)
   const pid = ruleId(ctx.purpose)
+  const w = gdWords(ctx.lang).western
   const t = new Tally()
   const tz = ctx.place.timeZone
   const sun = sunDay(ctx.date, ctx.place)
@@ -193,26 +194,26 @@ export function westernDay(ctx: DayCtx): ArtDay {
   const phase = A.MoonPhase(new Date(noon))
 
   // The Moon's sign.
-  if (rule.signs.includes(moonSign)) t.good(rule.signs[0] === moonSign ? 3 : 2, `The Moon is in ${moonSign} at midday, a sign that suits this purpose.`)
-  else if (rule.mod && modality(ms) === rule.mod) t.good(1, `The Moon is in ${moonSign}, a ${rule.mod} sign (${rule.mod === 'fixed' ? 'for what should last' : rule.mod === 'cardinal' ? 'for a quick start' : 'for what may change'}).`)
+  if (rule.signs.includes(moonSign)) t.good(rule.signs[0] === moonSign ? 3 : 2, w.moonSuits(moonSign))
+  else if (rule.mod && modality(ms) === rule.mod) t.good(1, w.moonMod(moonSign, rule.mod))
   if (pid !== 'planting' && pid !== 'funeral') {
-    if (moonSign === 'Taurus') t.good(1, 'The Moon is exalted in Taurus: steady and fruitful.')
-    if (moonSign === 'Cancer') t.good(0.5, 'The Moon is at home in Cancer.')
-    if (moonSign === 'Scorpio') t.bad(1, 'The Moon is in its fall in Scorpio: feelings run deep and things can turn sour.')
-    if (moonSign === 'Capricorn') t.bad(1, 'The Moon is in its detriment in Capricorn: cool and hard going.')
+    if (moonSign === 'Taurus') t.good(1, w.exaltTaurus)
+    if (moonSign === 'Cancer') t.good(0.5, w.homeCancer)
+    if (moonSign === 'Scorpio') t.bad(1, w.fallScorpio)
+    if (moonSign === 'Capricorn') t.bad(1, w.detrCapricorn)
   }
 
   // Phase.
   const waxing = phase < 180
   if (phase < 6 || phase > 354) {
-    if (rule.waxing !== null && pid !== 'funeral') t.bad(2, 'New Moon day (the dark Moon): wait until the crescent shows before starting.')
+    if (rule.waxing !== null && pid !== 'funeral') t.bad(2, w.newMoon)
   } else if (rule.waxing === true) {
-    if (waxing) t.good(phase < 120 ? 2 : 1, `The Moon is waxing (${Math.round((phase / 180) * 100)}% of the way to full): good for things that should grow.`)
-    else t.bad(1, 'The Moon is waning: better for finishing than for starting.')
+    if (waxing) t.good(phase < 120 ? 2 : 1, w.waxing(Math.round((phase / 180) * 100)))
+    else t.bad(1, w.waning)
   } else if (rule.waxing === false) {
-    if (!waxing) t.good(1, 'The Moon is waning, the traditional time for treatment and removing things.')
+    if (!waxing) t.good(1, w.waningTreat)
   }
-  if (SURGERY.has(ctx.purpose.id) && Math.abs(phase - 180) < 15) t.bad(3, 'Close to the Full Moon: traditional advice avoids surgery now (more swelling and bleeding).')
+  if (SURGERY.has(ctx.purpose.id) && Math.abs(phase - 180) < 15) t.bad(3, w.fullSurgery)
 
   // Void of course.
   const vocs = vocPeriods(sun.midnight, sun.midnight + DAY)
@@ -220,10 +221,10 @@ export function westernDay(ctx: DayCtx): ArtDay {
   const vocMs = vocs.reduce((a, v) => a + Math.max(0, Math.min(v.to, window[1]) - Math.max(v.from, window[0])), 0)
   if (rule.voc) {
     for (const v of vocs) {
-      const span = `${fmtTime(Math.max(v.from, sun.midnight), tz)}–${v.to < sun.midnight + DAY ? fmtTime(v.to, tz) : 'after midnight'}`
+      const span = w.span(fmtTime(Math.max(v.from, sun.midnight), tz), v.to < sun.midnight + DAY ? fmtTime(v.to, tz) : null)
       const all = vocMs >= window[1] - window[0] - MIN
-      if (all) t.bad(3, `The Moon is void of course all through the hours you can use (${span}): the classic advice is that what starts now comes to nothing.`)
-      else if (vocMs > 0) t.bad(1, `The Moon is void of course ${span}: do not start then.`)
+      if (all) t.bad(3, w.vocAll(span))
+      else if (vocMs > 0) t.bad(1, w.vocPart(span))
     }
   }
 
@@ -231,24 +232,24 @@ export function westernDay(ctx: DayCtx): ArtDay {
   const retro = (b: Body) => isRetrograde(b, noon)
   const stationNear = (b: Body) => isRetrograde(b, noon - DAY) !== isRetrograde(b, noon + DAY)
   if (rule.mercury && retro('Mercury')) {
-    if (rule.mercury === 2) t.bad(4, 'Mercury is retrograde: electional astrologers avoid signing, launching, buying and travel plans now (delays, rework, misunderstandings).')
-    else t.bad(1.5, 'Mercury is retrograde: expect delays and double-check details.')
+    if (rule.mercury === 2) t.bad(4, w.mercury2)
+    else t.bad(1.5, w.mercury1)
   }
-  if (rule.mercury && stationNear('Mercury')) t.bad(1, 'Mercury is standing still (turning) within a day: a jolt in plans and messages.')
+  if (rule.mercury && stationNear('Mercury')) t.bad(1, w.mercuryStation)
   if (rule.venus && retro('Venus')) {
-    if (rule.venus === 2) t.bad(4, 'Venus is retrograde: the classic time not to marry or commit; old loves and doubts return.')
-    else t.bad(1.5, 'Venus is retrograde: not a time for beauty changes or big purchases.')
+    if (rule.venus === 2) t.bad(4, w.venus2)
+    else t.bad(1.5, w.venus1)
   }
-  if (rule.mars && retro('Mars')) t.bad(rule.mars === 2 ? 3 : 1.5, 'Mars is retrograde: effort stalls or backfires; avoid surgery, fights and heavy building starts.')
+  if (rule.mars && retro('Mars')) t.bad(rule.mars === 2 ? 3 : 1.5, w.mars)
 
   // Eclipses: avoid new starts within three days.
   if (pid !== 'funeral' && pid !== 'prayer') {
     for (const e of eclipses(ctx.date.year)) {
       const dd = Math.abs(e.at - noon) / DAY
       if (dd <= 3.5) {
-        const name = `${e.solar ? 'solar' : 'lunar'} eclipse (${e.kind}) at ${fmtTime(e.at, tz)} on ${new Intl.DateTimeFormat('en-GB', { timeZone: tz, day: 'numeric', month: 'short' }).format(new Date(e.at))}`
-        if (dd <= 1) t.bad(4, `Eclipse day: a ${name}. Eclipses are avoided for any new start.`)
-        else t.bad(2, `Within three days of a ${name}: avoid new starts.`)
+        const name = w.eclipse({ solar: e.solar, kind: e.kind, time: fmtTime(e.at, tz), at: e.at, tz })
+        if (dd <= 1) t.bad(4, w.eclipseDay(name))
+        else t.bad(2, w.eclipseNear(name))
         break
       }
     }
@@ -257,7 +258,7 @@ export function westernDay(ctx: DayCtx): ArtDay {
   // Aspects to the natal chart at midday.
   const natal = ctx.person?.western
   if (natal) {
-    const targets: { name: string; lon: number }[] = [
+    const targets: { name: 'Sun' | 'Moon' | 'Ascendant'; lon: number }[] = [
       { name: 'Sun', lon: natal.planets.find((p) => p.key === 'Sun')!.lon },
       { name: 'Moon', lon: natal.planets.find((p) => p.key === 'Moon')!.lon },
     ]
@@ -277,10 +278,9 @@ export function westernDay(ctx: DayCtx): ArtDay {
         const asp = [0, 60, 90, 120, 180].find((a) => Math.abs(d - a) <= m.orb)
         if (asp === undefined) continue
         const soft = asp === 60 || asp === 120 || (asp === 0 && m.kind !== 'malefic')
-        const text = `Transiting ${m.body} ${ASPECT_NAME[asp]} your natal ${n.name}`
-        if (soft) t.good(m.kind === 'benefic' ? 1.5 : 1, `${text}: a helpful link to you.`)
-        else if (m.kind === 'malefic') t.bad(1.5, `${text}: pressure on you today.`)
-        else if (asp !== 0) t.bad(0.5, `${text}: a touch of friction.`)
+        if (soft) t.good(m.kind === 'benefic' ? 1.5 : 1, w.aspect('help', m.body, asp, n.name))
+        else if (m.kind === 'malefic') t.bad(1.5, w.aspect('pressure', m.body, asp, n.name))
+        else if (asp !== 0) t.bad(0.5, w.aspect('friction', m.body, asp, n.name))
       }
     }
   }
@@ -299,30 +299,18 @@ export function westernDay(ctx: DayCtx): ArtDay {
   for (const ruler of rule.hours) {
     const h = hours.find((x) => x.ruler === ruler && x.from >= window[0] - MIN && x.to <= window[1] + MIN && !vocs.some((v) => v.from < x.to && v.to > x.from))
     if (h) {
-      best = `${fmtTime(h.from, tz)}–${fmtTime(h.to, tz)} (hour of ${ruler})`
+      best = w.best(fmtTime(h.from, tz), fmtTime(h.to, tz), ruler)
       break
     }
   }
   return t.done('western', [6, 3, -1.5], {
     best,
-    slots: planetarySlots(ctx, rule, hours, vocs),
-    slotsNote: 'The planetary hours: daylight and darkness each cut into twelve equal hours from sunrise and sunset, each ruled by a planet, rated by that planet for the purpose and by the Moon void of course.',
+    slots: planetarySlots(ctx, rule, hours, vocs, w),
+    slotsNote: w.slotsNote,
   })
 }
 
 // ---------- Planetary hours as time slots ----------
-
-/** What each planet's hour brings, in a few words (Lilly, Christian Astrology, on the hours). */
-const HOUR_GLOSS: Record<string, string> = {
-  Sun: 'honours, standing, dealing with superiors',
-  Moon: 'journeys, the public, home matters',
-  Mercury: 'writing, signing, trade, messages',
-  Venus: 'love, marriage, beauty, pleasure',
-  Mars: 'quarrels, cutting, haste',
-  Jupiter: 'gain, law, good fortune',
-  Saturn: 'delays, burdens, endings',
-}
-const WEEKDAY_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 
 interface PlanetHour {
   from: number
@@ -336,7 +324,7 @@ interface PlanetHour {
  * A suitable ruler is good, Mars and Saturn (the malefics) are poor unless the purpose wants them, the rest are fair;
  * while the Moon is void of course a stretch is poor for anything meant to bring a result (fair at best otherwise).
  */
-function planetarySlots(ctx: DayCtx, rule: Rule, today: PlanetHour[], dayVocs: Voc[]): TimeSlot[] {
+function planetarySlots(ctx: DayCtx, rule: Rule, today: PlanetHour[], dayVocs: Voc[], w: GoodDaysWords['western']): TimeSlot[] {
   const tz = ctx.place.timeZone
   const sun = sunDay(ctx.date, ctx.place)
   const prevT = new Date(Date.UTC(ctx.date.year, ctx.date.month - 1, ctx.date.day) - DAY)
@@ -348,12 +336,12 @@ function planetarySlots(ctx: DayCtx, rule: Rule, today: PlanetHour[], dayVocs: V
   const vocs = nextMidnight === sun.midnight + DAY ? dayVocs : vocPeriods(sun.midnight, nextMidnight)
 
   // Yesterday's night: its first hour follows the 12 day hours of yesterday's ruler.
-  type Labeled = PlanetHour & { name: string }
+  type Labeled = PlanetHour & { kind: 'prevNight' | 'day' | 'night'; n: number }
   const all: Labeled[] = []
   const len = (sun.sunrise - prev.sunset) / 12
   let k = CHALDEAN.indexOf(DAY_RULER[prevDay]) + 12
-  for (let i = 0; i < 12; i++, k++) all.push({ from: prev.sunset + i * len, to: prev.sunset + (i + 1) * len, ruler: CHALDEAN[k % 7], name: `night hour ${i + 1} of ${WEEKDAY_EN[prevDay]}` })
-  today.forEach((h, i) => all.push({ ...h, name: i < 12 ? `day hour ${i + 1}` : `night hour ${i - 11}` }))
+  for (let i = 0; i < 12; i++, k++) all.push({ from: prev.sunset + i * len, to: prev.sunset + (i + 1) * len, ruler: CHALDEAN[k % 7], kind: 'prevNight', n: i + 1 })
+  today.forEach((h, i) => all.push({ ...h, kind: i < 12 ? 'day' : 'night', n: i < 12 ? i + 1 : i - 11 }))
 
   // Wall-clock minutes after local midnight (handles a change of clocks during the day).
   const base = Date.UTC(ctx.date.year, ctx.date.month - 1, ctx.date.day)
@@ -361,19 +349,16 @@ function planetarySlots(ctx: DayCtx, rule: Rule, today: PlanetHour[], dayVocs: V
   const toMin = (ms: number) => (ms <= sun.midnight ? 0 : ms >= nextMidnight ? 1440 : Math.floor(fixed ? (ms - sun.midnight) / MIN : (ms + zoneOffsetMinutes(tz, ms) * MIN - base) / MIN))
 
   const rate = (ruler: Body): [SlotRating, string] => {
-    if (rule.hours.includes(ruler)) return ['good', `${ruler} suits this: ${HOUR_GLOSS[ruler]}`]
-    if (ruler === 'Mars' || ruler === 'Saturn') return ['poor', `${ruler} is a malefic: ${HOUR_GLOSS[ruler]}`]
-    return ['fair', `${ruler}: ${HOUR_GLOSS[ruler]}`]
+    if (rule.hours.includes(ruler)) return ['good', w.hourSuits(ruler)]
+    if (ruler === 'Mars' || ruler === 'Saturn') return ['poor', w.hourMalefic(ruler)]
+    return ['fair', w.hourPlain(ruler)]
   }
   const out: TimeSlot[] = []
   for (const h of all) {
     const a = Math.max(h.from, sun.midnight)
     const b = Math.min(h.to, nextMidnight)
     if (b <= a) continue
-    let label = `Hour of ${h.ruler} (${h.name}`
-    if (h.from < sun.midnight) label += ', from before midnight'
-    if (h.to > nextMidnight) label += ', on past midnight'
-    label += ')'
+    const label = w.hourLabel({ ruler: h.ruler, kind: h.kind, n: h.n, weekday: prevDay, before: h.from < sun.midnight, past: h.to > nextMidnight })
     // Cut the hour where the Moon goes void of course or leaves it.
     const cuts = [a, b, ...vocs.flatMap((v) => [v.from, v.to]).filter((x) => x > a && x < b)].sort((x, y) => x - y)
     for (let i = 0; i + 1 < cuts.length; i++) {
@@ -382,10 +367,10 @@ function planetarySlots(ctx: DayCtx, rule: Rule, today: PlanetHour[], dayVocs: V
       let use = PLANET_HOUR_USE[h.ruler]
       if (vocs.some((v) => v.from < d && v.to > c)) {
         if (rule.voc) {
-          ;[rating, note] = ['poor', 'Moon void of course: what starts now comes to nothing']
+          ;[rating, note] = ['poor', w.voc]
           use = VOC_USE
         }
-        else if (rating === 'good') [rating, note] = ['fair', `${note}; Moon void of course`]
+        else if (rating === 'good') [rating, note] = ['fair', w.plusVoc(note)]
       }
       const from = toMin(c)
       const to = toMin(d)

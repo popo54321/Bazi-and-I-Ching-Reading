@@ -19,7 +19,7 @@ import { todayEvents } from '../calendar/gooddays/calendarFile'
 import { downloadIcs, toIcs } from '../calendar/ics'
 import { dayLuck } from '../lucky/forPerson'
 import { LuckList } from '../lucky/LuckView'
-import { tr, useLang, type Tr } from '../i18n/lang'
+import { tr, useLang, type Lang, type Tr } from '../i18n/lang'
 import { thaiList } from '../i18n/thai'
 
 const KEY = 'bazi.today.v1'
@@ -73,10 +73,10 @@ const artName = (a: ArtId) => (IN_GROUP[a] ? tr(IN_GROUP[a]) : artNameIn(a))
 const placeName = (p: Place) => (p === BANGKOK ? tr({ en: p.name, th: 'กรุงเทพฯ' }) : p.name)
 
 /** Every art's verdict on one day (ISO date) at a place. */
-function artsFor(iso: string, purposeId: string, place: Place, waking: boolean, person: GdPerson | null): ArtDay[] {
+function artsFor(iso: string, purposeId: string, place: Place, waking: boolean, person: GdPerson | null, lang: Lang = 'en'): ArtDay[] {
   const [year, month, day] = iso.split('-').map(Number)
   const purpose = PURPOSES.find((p) => p.id === purposeId) ?? PURPOSES[0]
-  return findDays(ART_ORDER, { purpose, from: { year, month, day }, days: 1, person, place, daytimeOnly: waking })[0]?.arts ?? []
+  return findDays(ART_ORDER, { purpose, from: { year, month, day }, days: 1, person, place, daytimeOnly: waking, lang })[0]?.arts ?? []
 }
 
 export default function TodayPage() {
@@ -103,8 +103,10 @@ export default function TodayPage() {
   const person = who?.person ?? null
 
   // About 25 ms for all nine arts, so recomputing on each 30-second clock tick is fine.
-  const allArts = artsFor(iso, purposeId, placeChoice === 'birth' && birthPlace ? birthPlace : BANGKOK, waking, person)
-  const arts = allArts.filter((a) => !saved.hidden.includes(a.art))
+  const atPlace = placeChoice === 'birth' && birthPlace ? birthPlace : BANGKOK
+  const allArts = artsFor(iso, purposeId, atPlace, waking, person, lang)
+  const shownArts = (list: ArtDay[]) => list.filter((a) => !saved.hidden.includes(a.art))
+  const arts = shownArts(allArts)
   const toggle = (a: ArtId) => set({ hidden: saved.hidden.includes(a) ? saved.hidden.filter((x) => x !== a) : [...saved.hidden, a] })
   const verdict = arts.length ? combine(arts) : null
   const together = combinedSlots(arts, lang)
@@ -112,7 +114,9 @@ export default function TodayPage() {
   const next = nextGood(together, now.minute)
   const byGroup = FAMILIES.map((g) => ({ g, arts: arts.filter((a) => familyOf(groupOfArt(a.art)).id === g.id) })).filter((x) => x.arts.length)
   const noSlots = arts.filter((a) => !a.slots?.length)
-  const events = todayEvents(now.date, together, now.minute, arts, { purpose, place, name: who && person ? who.name : undefined, waking })
+  // The calendar file stays in English, like Export, so it is built from an English run.
+  const fileArts = lang === 'en' ? arts : shownArts(artsFor(iso, purposeId, atPlace, waking, person))
+  const events = todayEvents(now.date, lang === 'en' ? together : combinedSlots(fileArts), now.minute, fileArts, { purpose, place, name: who && person ? who.name : undefined, waking })
 
   return (
     <div className="calendar good-days today-page">
