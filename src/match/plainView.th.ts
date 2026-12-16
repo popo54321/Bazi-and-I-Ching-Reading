@@ -7,15 +7,14 @@ import { ELEMENT as E, TEN_GOD } from '../reading/baziWords.th'
 import { TH as FS } from '../systems/flyingstars/words.th'
 import type { MansionStar } from '../systems/flyingstars/flyingstars'
 import { elKo } from '../systems/saju/korean'
-import { DAY_PLANET_TH, S } from '../systems/thai/thai'
 import type { Graha } from '../systems/vedic/vedic'
 import type { Aspect } from '../arts/western/western'
 import type { MatchPlainWords } from './plainView'
-import type { BranchKind, SignKind } from './words'
+import type { BranchKind } from './words'
 import { GANA, KOOTA, NADI, TARA, VARNA, VASHYA, YONI } from './words.th'
 import { NUMEROLOGY_MATCH_PLAIN_TH } from '../arts/numerology/matchWords.th'
+import { THAI_MATCH_PLAIN_TH } from '../arts/thai/matchWords.th'
 
-const dayTh = (p: S.DayPlanet) => (p === 8 ? 'วันพุธกลางคืน' : `วัน${DAY_PLANET_TH[p]}`)
 const GRAHA: Record<string, string> = { Sun: 'ดาวอาทิตย์', Moon: 'ดาวจันทร์', Mars: 'ดาวอังคาร', Mercury: 'ดาวพุธ', Jupiter: 'ดาวพฤหัสบดี', Venus: 'ดาวศุกร์', Saturn: 'ดาวเสาร์' }
 const grahaTh = (g: Graha) => GRAHA[g] ?? g
 const W_ELEMENT: Record<string, string> = { Fire: 'ไฟ', Earth: 'ดิน', Air: 'ลม', Water: 'น้ำ' }
@@ -43,7 +42,6 @@ const MANSION_PLAIN: Record<MansionStar, string> = {
   wuGui: 'การหักหลังและอุบัติเหตุ',
   jueMing: 'ความสูญเสีย ความเจ็บป่วย และแผนพัง',
 }
-const SIGN_TERM: Record<SignKind, string> = { kum: 'กุม', trikon: 'ตรีโกณ', yok: 'โยค', leng: 'เล็ง', hard: 'ห่างกันหกและแปดราศี', next: 'ราศีติดกัน' }
 const sajuEl = (e: Element) => `ธาตุ${E[e]} ${elKo(e)}`
 
 export const TH: MatchPlainWords = {
@@ -139,37 +137,7 @@ export const TH: MatchPlainWords = {
   diffGroup: 'ทิศที่ดีกับคนหนึ่งมักไม่ดีกับอีกคน ให้แต่ละคนมีมุมของตัวเอง',
   groupTerm: (a, ga, b, gb) => (ga === gb ? `ทั้งคู่อยู่กลุ่ม${FS.group[ga]} (${ga === 'East' ? '東四命' : '西四命'})` : `${a} กลุ่ม${FS.group[ga]} ${b} กลุ่ม${FS.group[gb]} (東四命 กับ 西四命)`),
 
-  sameDay: (p) => `เกิด${dayTh(p)}เหมือนกัน จึงคิดคล้ายกัน`,
-  bornTerm: (pa, pb) => `เกิด${dayTh(pa)}กับ${dayTh(pb)}`,
-  pair: {
-    mit: 'วันเกิดของทั้งคู่เป็นคู่ที่ช่วยเหลือกัน',
-    sompon: 'วันเกิดของทั้งคู่ส่งเสริมกัน ต่างคนต่างทำให้อีกฝ่ายแข็งแรงขึ้น',
-    thatu: 'วันเกิดของทั้งคู่ธาตุเดียวกัน ทำงานด้วยกันได้ง่าย',
-    sattru: 'วันเกิดของทั้งคู่ขัดกัน มักทำให้อีกฝ่ายหงุดหงิดโดยไม่ตั้งใจ',
-  },
-  pairTerm: (k, pa, pb) => `${S.PAIR_TH[k]} (${dayTh(pa)}กับ${dayTh(pb)})`,
-  taksa: {
-    บริวาร: (me, o) => `${o} เป็นคนในวงใกล้ตัวของ ${me}`,
-    อายุ: (me, o) => `${o} อยู่ข้าง ${me} อย่างสม่ำเสมอในชีวิตประจำวัน`,
-    เดช: (me, o) => `${o} ช่วยให้ ${me} มีบารมีและมั่นใจขึ้น`,
-    ศรี: (me, o) => `${o} นำโชคลาภมาให้ ${me}`,
-    มูละ: (me, o) => `${o} ช่วย ${me} สร้างบ้านและเก็บเงิน`,
-    อุตสาหะ: (me, o) => `${o} กับ ${me} ทำงานหนักไปด้วยกันได้`,
-    มนตรี: (me, o) => `${o} คอยปกป้อง ให้คำปรึกษา และหนุนหลัง ${me}`,
-    กาลกิณี: (me, o) => `${o} อาจนำอุปสรรคและเรื่องทะเลาะมาให้ ${me} ตามตำราวันเกิดของไทยถือว่าแย่ที่สุด`,
-  },
-  taksaTerm: (me, o, place) => `ทักษาของ ${me} วันเกิดของ ${o} ตก${place}`,
-  signWhere: { rising: 'ในเรื่องบุคลิกที่คนอื่นเห็น', moon: 'ในเรื่องใจและอารมณ์' },
-  sign: {
-    kum: 'คล้ายกัน',
-    trikon: 'เข้ากันง่ายมาก',
-    yok: 'เป็นมิตรและช่วยเหลือกัน',
-    leng: 'ดึงดูดกันแรงแต่มีแรงตึงอยู่บ้าง',
-    hard: 'ขัดกันจนมีเรื่องกระทบกระทั่ง',
-    next: 'มีอะไรเหมือนกันน้อย',
-  },
-  signLine: (where, kind) => `${where} ${kind}`,
-  signTerm: (rising, sa, sb, k) => `${rising ? 'ลัคนา' : 'ราศีของดาวจันทร์ (ต้องรู้เวลาเกิดทั้งคู่จึงจะดูลัคนาได้)'} ราศี${S.SIGN_TH[sa]}กับราศี${S.SIGN_TH[sb]} ${SIGN_TERM[k]}`,
+  ...THAI_MATCH_PLAIN_TH,
 
   groomSide: (boy) => `ตำราเขียนไว้สำหรับเจ้าบ่าวกับเจ้าสาว ในที่นี้อ่าน ${boy} เป็นฝ่ายเจ้าบ่าว`,
   noTimes: 'ไม่รู้เวลาเกิดของคนใดคนหนึ่ง ตำแหน่งดาวจันทร์จึงอาจคลาดไปไม่กี่องศา และไม่ได้ดูบุคลิกที่คนอื่นเห็น (ลัคนา)',

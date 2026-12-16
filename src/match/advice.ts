@@ -3,7 +3,7 @@
 import type { TaksaPlace } from 'suriyayatra'
 import { tenGod, type Stem, type TenGod } from '../core/ganzhi'
 import { relation, type Relation } from '../systems/ninestar/ninestar'
-import { thaiChart, S } from '../systems/thai/thai'
+import { thaiChart, S } from '../arts/thai/thai'
 import { pick, type Lang } from '../i18n/lang'
 import type { Match } from './match'
 import { bondOf, type Bond, type MatchPerson, type Purpose, type Topic } from './types'

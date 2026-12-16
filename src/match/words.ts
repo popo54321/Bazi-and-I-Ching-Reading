@@ -8,8 +8,8 @@ import { PALACE_EN, STARS, type Palace, type Relation, type Star } from '../syst
 import { PALACE_TEXT } from '../systems/ziwei/texts'
 import type { PalaceName } from '../systems/ziwei/ziwei'
 import { NUMEROLOGY_MATCH_EN, type NumerologyMatchWords } from '../arts/numerology/matchWords'
+import { THAI_MATCH_EN, type ThaiMatchWords } from '../arts/thai/matchWords'
 import { BRANCH_INFO, ELEMENT_CN, TEN_GOD_EN, type Branch, type Element, type TenGod } from '../core/ganzhi'
-import { DAY_PLANET_EN, DAY_PLANET_TH, SIGN_EN as THAI_SIGN_EN, S } from '../systems/thai/thai'
 import { NAKSHATRAS, RASHI, SIGN_EN as V_SIGN_EN, type Graha } from '../systems/vedic/vedic'
 import { TARAS } from '../systems/vedic/panchang'
 import type { Lang } from '../i18n/lang'
@@ -20,9 +20,6 @@ import { andList as list } from '../core/text'
 import type { ArtId } from '../arts/types'
 
 export type BranchKind = 'same' | 'combine' | 'trine' | 'clash' | 'harm' | 'punish' | 'destroy' | 'wonjin' | 'none'
-export type TaksaPlace = (typeof S.TAKSA_PLACES)[number]
-export type PairKind = 'mit' | 'sompon' | 'thatu' | 'sattru'
-export type SignKind = 'kum' | 'trikon' | 'yok' | 'leng' | 'hard' | 'next'
 export type KootaId = 'Varna' | 'Vashya' | 'Tara' | 'Yoni' | 'Graha Maitri' | 'Gana' | 'Bhakoot' | 'Nadi'
 /** What one day master is to the other, after the head: a tail in plain words, without a full stop. */
 type GodLines = Record<TenGod, (me: string, other: string) => string>
@@ -35,7 +32,7 @@ export const GANA = ['Deva', 'Manushya', 'Rakshasa'] as const
 const GANA_EN = ['divine', 'human', 'fierce'] as const
 export const NADI = ['Adi', 'Madhya', 'Antya'] as const
 
-export interface MatchWords extends NumerologyMatchWords {
+export interface MatchWords extends NumerologyMatchWords, ThaiMatchWords {
   list: (xs: string[]) => string
   /** The art's name on the page and in "left out". */
   artName: Record<ArtId, string>
@@ -97,18 +94,6 @@ export interface MatchWords extends NumerologyMatchWords {
   diffGroup: (a: string, ga: 'East' | 'West', b: string, gb: 'East' | 'West') => string
   sharedDirs: (bond: Bond, dirs: Palace[]) => string
   noShared: string
-
-  // Thai
-  place: Record<TaksaPlace, { en: string; text: string }>
-  pair: Record<PairKind, string>
-  bornOn: (pa: S.DayPlanet, pb: S.DayPlanet) => string
-  sameDay: (head: string) => string
-  pairLine: (head: string, pairTh: string, pair: string) => string
-  taksa: (me: string, other: string, place: TaksaPlace) => string
-  signHead: (label: string, a: string, sa: number, b: string, sb: number) => string
-  sign: Record<SignKind, (head: string) => string>
-  risingSigns: string
-  moonSigns: string
 
   // Hindu
   kootaName: (k: KootaId) => string
@@ -268,32 +253,7 @@ export const EN: MatchWords = {
   sharedDirs: (bond, dirs) => `Directions good for both of you (for a shared ${{ love: 'bed head or sofa', work: 'desk or meeting seat', kin: 'dining table or sofa' }[bond]}): ${list(dirs.map((d) => PALACE_EN[d]))}.`,
   noShared: 'No direction is good for both of you, so give each person their own best direction to face.',
 
-  place: {
-    บริวาร: { en: 'family and followers', text: 'part of the same circle' },
-    อายุ: { en: 'life and health', text: 'a steady, everyday presence' },
-    เดช: { en: 'power and standing', text: 'raises standing and confidence' },
-    ศรี: { en: 'luck and charm', text: 'brings luck and good fortune' },
-    มูละ: { en: 'roots and property', text: 'helps build a home base and savings' },
-    อุตสาหะ: { en: 'effort and work', text: 'makes for hard work together' },
-    มนตรี: { en: 'patrons and protection', text: 'protects, advises and backs up' },
-    กาลกิณี: { en: 'misfortune', text: 'brings setbacks and quarrels, the worst place for a partner' },
-  },
-  pair: { mit: 'friends', sompon: 'a well-matched pair', thatu: 'the same element', sattru: 'enemies' },
-  bornOn: (pa, pb) => `Born on ${DAY_PLANET_EN[pa]} (${DAY_PLANET_TH[pa]}) and ${DAY_PLANET_EN[pb]} (${DAY_PLANET_TH[pb]})`,
-  sameDay: (head) => `${head}: the same birth day, so you think alike.`,
-  pairLine: (head, th, pair) => `${head}: ${th}, the two planets are ${pair}.`,
-  taksa: (me, o, place) => `In ${me}'s ทักษา, ${o}'s birth day falls on ${place} (${EN.place[place].en}): ${o} ${EN.place[place].text}.`,
-  signHead: (label, a, sa, b, sb) => `${label}: ${a} ${THAI_SIGN_EN[sa]} (${S.SIGN_TH[sa]}), ${b} ${THAI_SIGN_EN[sb]} (${S.SIGN_TH[sb]})`,
-  sign: {
-    kum: (h) => `${h}, the same sign (กุม): alike in outlook.`,
-    trikon: (h) => `${h}, in ตรีโกณ (trine, five signs apart): the easiest harmony.`,
-    yok: (h) => `${h}, in โยค (three signs apart): helpful and friendly.`,
-    leng: (h) => `${h}, facing each other (เล็ง): strong attraction with some tension.`,
-    hard: (h) => `${h}, six and eight signs apart: a hard angle that brings friction.`,
-    next: (h) => `${h}, next to each other (two and twelve): little in common.`,
-  },
-  risingSigns: 'Rising signs (ลัคนา)',
-  moonSigns: 'Moon signs (the rising sign needs both birth times)',
+  ...THAI_MATCH_EN,
 
   kootaName: (k) => k,
   varna: (b, g) => `${VARNA[b]} and ${VARNA[g]}: spiritual outlook`,

@@ -13,9 +13,9 @@ import { TH as VEDIC_TH } from '../systems/vedic/words.th'
 import { TH as NINESTAR_TH } from '../systems/ninestar/words.th'
 import { PALACE_TH } from '../systems/ziwei/texts.th'
 import { NUMEROLOGY_YA_TH } from '../arts/numerology/yearAheadWords.th'
-import { TH as THAI_TH } from '../systems/thai/words.th'
+import { THAI_YA_TH } from '../arts/thai/yearAheadWords.th'
 import { TH as WESTERN_TH } from '../arts/western/words.th'
-import type { Samjae, Strength, ThaiPoint, YaWords } from './words'
+import type { Samjae, Strength, YaWords } from './words'
 import { areasOf } from './areas'
 
 const MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม']
@@ -47,8 +47,6 @@ const westernHit = (a: Aspect) => {
   const verb = a.name === 'Conjunction' || a.name === 'Opposition' ? WESTERN_TH.aspectName[a.name] : `ทำมุม${WESTERN_TH.aspectName[a.name]}กับ`
   return `${westernPoint(a.a)}จร${verb}${westernPoint(a.b)}ของคุณ`
 }
-const thaiPoint = (x: ThaiPoint) => (x === 'ascendant' ? 'ลัคนา' : THAI_TH.body(x))
-const days = (t: { from: YMD; to: YMD }) => (t.from.month === t.to.month ? `${t.from.day} ถึง ${date(t.to)}` : `${date(t.from)} ถึง ${date(t.to)}`)
 
 /** A Bazi month in plain words: what each half brings, whether it helps, and where to take care. */
 function baziMonth(f: PlainFacts): string {
@@ -148,19 +146,5 @@ export const TH: YaWords = {
     text: 'ความเชื่อพื้นบ้านเกาหลีถือว่าทุกสิบสองปี ทุกคนมีสามปีที่ต้องระวัง ปีแบบนี้ให้เริ่มเรื่องใหญ่แต่พอดีและเตรียมตัวให้พร้อม ระวังดีลเสี่ยง สัญญา และการเดินทางเป็นพิเศษ',
     term: (stem, branch, kind) => `ปี 삼재 (三災) ${kind} ${SAMJAE_WAY[kind]} คือปี ${stem}${branch} นับจาก 입춘`,
   },
-  thai: {
-    title: (houses) => `เรื่อง${list(houses.slice(0, 3).map((h) => THAI_TH.houseLower(h)))}มีความเคลื่อนไหว`,
-    trigger: (t) => `${days(t)} มีความเคลื่อนไหวเรื่อง${list(t.houses.map((h) => THAI_TH.houseLower(h)))}`,
-    term: (t) => {
-      const hits = [
-        { verb: 'กุม', pts: t.joins.map(thaiPoint) },
-        { verb: 'เล็ง', pts: t.faces.map(thaiPoint) },
-      ]
-        .filter((g) => g.pts.length)
-        .map((g) => `${g.verb}${list(g.pts)}ของคุณ`)
-      return `${THAI_TH.body(t.body)}ใน${THAI_TH.sign(t.sign)} ${hits.join(' และ')}`
-    },
-    join: (xs) => [...new Set(xs)].join(' '),
-    joinTerms: (xs) => `ดาวจร: ${xs.join(' ')}`,
-  },
+  thai: THAI_YA_TH,
 }

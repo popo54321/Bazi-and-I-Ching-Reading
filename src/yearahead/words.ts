@@ -11,7 +11,6 @@ import type { Branch, Stem } from '../core/ganzhi'
 import type { Aspect } from '../arts/western/western'
 import type { Palace } from '../systems/ninestar/ninestar'
 import type { PalaceName } from '../systems/ziwei/ziwei'
-import type { Body } from '../systems/thai/thai'
 import { BAZI_WORDS } from '../reading/baziWords'
 import { PLAIN_LUCK, type PlainFacts } from '../chart/plainLuck'
 import { VEDIC_WORDS } from '../systems/vedic/words'
@@ -21,8 +20,7 @@ import { PALACE_EN } from '../systems/ninestar/ninestar'
 import { PERIOD_PLAIN } from '../systems/ninestar/plainTexts'
 import { PALACE_TEXT } from '../systems/ziwei/texts'
 import { NUMEROLOGY_YA_EN, type NumerologyYaWords } from '../arts/numerology/yearAheadWords'
-import { BODY_EN, SIGN_EN } from '../systems/thai/thai'
-import { HOUSE_TEXT as THAI_HOUSE } from '../systems/thai/texts'
+import { THAI_YA_EN, type ThaiYaWords } from '../arts/thai/yearAheadWords'
 import { TH } from './words.th'
 import { andList as list } from '../core/text'
 import { areasOf } from './areas'
@@ -31,18 +29,6 @@ import type { ArtId } from '../arts/types'
 
 export type Strength = 'strong' | 'mixed' | 'weak'
 export type Samjae = '들삼재' | '눌삼재' | '날삼재'
-export type ThaiPoint = Body | 'ascendant'
-
-/** One Thai trigger: a slow planet's sign change (or the Sun's) setting off birth points. */
-export interface ThaiTrigger {
-  body: Body
-  sign: number
-  joins: ThaiPoint[]
-  faces: ThaiPoint[]
-  houses: number[]
-  from: YMD
-  to: YMD
-}
 
 /**
  * Every month row and date on the page has a title and text in everyday words,
@@ -117,17 +103,7 @@ export interface YaWords {
     text: string
     term: (stem: string, branch: string, kind: Samjae) => string
   }
-  thai: {
-    /** The parts of life the month's triggers touch, most often first. */
-    title: (houses: number[]) => string
-    /** One trigger in everyday words: when, and which parts of life. */
-    trigger: (t: ThaiTrigger) => string
-    /** One trigger in the art's words: which planet, in which sign, meets which birth points. */
-    term: (t: ThaiTrigger) => string
-    /** How the triggers of one month are run together. */
-    join: (xs: string[]) => string
-    joinTerms: (xs: string[]) => string
-  }
+  thai: ThaiYaWords
 }
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -147,8 +123,6 @@ const planet = (g: string) => VEDIC_WORDS.en.planetPlain[g as Graha]
 /** What a Vedic planet brings, by how strong it is in the chart. */
 const brings = (g: string, s: Strength) => (s === 'strong' ? `expect ${planet(g).strong}` : s === 'weak' ? `watch for ${planet(g).weak}` : `the focus is ${planet(g).period}`)
 const hit = (a: Aspect) => `${a.a} ${a.name.toLowerCase()} your ${pointName(a.b)}`
-const thaiHouse = (h: number) => THAI_HOUSE[h - 1].en.toLowerCase()
-const days = (t: { from: YMD; to: YMD }) => (t.from.month === t.to.month ? `${t.from.day} to ${date(t.to)}` : `${date(t.from)} to ${date(t.to)}`)
 
 /** A Bazi month in plain words: what each half brings, whether it helps, and where to take care. */
 function baziMonth(f: PlainFacts): string {
@@ -248,22 +222,7 @@ export const EN: YaWords = {
     text: 'Korean folk belief gives everyone three careful years in every twelve. Keep big starts modest and well prepared, and take extra care with risky deals, contracts and travel.',
     term: (stem, branch, kind) => `삼재 (三災), ${kind} (${SAMJAE_WAY[kind]}): the ${stem}${branch} year, from 입춘`,
   },
-  thai: {
-    title: (houses) => `Changes around ${list(houses.slice(0, 3).map(thaiHouse))}`,
-    trigger: (t) => `${cap(days(t))}: news or changes around ${list(t.houses.map(thaiHouse))}.`,
-    term: (t) => {
-      const point = (x: ThaiPoint) => (x === 'ascendant' ? 'rising sign' : BODY_EN[x])
-      const hits = [
-        { verb: 'joins (กุม)', pts: t.joins.map(point) },
-        { verb: 'faces (เล็ง)', pts: t.faces.map(point) },
-      ]
-        .filter((g) => g.pts.length)
-        .map((g) => `${g.verb} your ${list(g.pts)}`)
-      return `${BODY_EN[t.body]} in ${SIGN_EN[t.sign]} ${list(hits)}`
-    },
-    join: (xs) => [...new Set(xs)].join(' '),
-    joinTerms: (xs) => `${xs.join('. ')} (ดาวจร)`,
-  },
+  thai: THAI_YA_EN,
 }
 
 export const YA_WORDS: Record<Lang, YaWords> = { en: EN, th: TH }

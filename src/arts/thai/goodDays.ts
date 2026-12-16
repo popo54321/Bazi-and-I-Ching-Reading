@@ -1,13 +1,13 @@
 // Thai ฤกษ์ (day choosing): the year's กาลโยค weekdays, the lunar-day (ดิถี) rules of the
 // standard textbook, the person's ทักษา weekday roles (วันกาลกิณี above all), วันพระ customs,
 // the Moon's ฤกษ์ group, and the best ยามอัฐกาล watch.
-import { KALAKINI_USE, THAI_WATCH_USE } from './hourUse'
-import { S, type DayPlanet } from '../../systems/thai/thai'
-import { dayPlanetOf, taksaFeel, yamAttakan, THAI_CLOCK_SHIFT } from '../../systems/thai/thaiDays'
-import { Tally, hm, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from './types'
-import { forPurpose, ruleId } from '../purposes'
-import { gdWords } from './wordSet'
-import type { GoodDaysWords } from './words'
+import { KALAKINI_USE, THAI_WATCH_USE } from '../../calendar/gooddays/hourUse'
+import { S, type DayPlanet } from './thai'
+import { dayPlanetOf, taksaFeel, yamAttakan, THAI_CLOCK_SHIFT } from './thaiDays'
+import { Tally, hm, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from '../../calendar/gooddays/types'
+import { forPurpose, ruleId } from '../../calendar/purposes'
+import { gdWords } from '../../calendar/gooddays/wordSet'
+import type { GoodDaysWords } from '../../calendar/gooddays/words'
 import { WAKING } from '../../core/time'
 
 type Place = S.TaksaPlace

@@ -1,7 +1,7 @@
 // Thai words for the Hindu astrology (Jyotish) reading. Same shape as EN in
 // words.ts. Signs, houses, planets and lunar mansions use the words Thai
 // astrology already has (ราศีเมษ, ภพที่ 10, ดาวพฤหัสบดี, ฤกษ์ปุษยะ), the same
-// as src/systems/thai/words.th.ts. Sanskrit terms are written in Thai script
+// as src/arts/thai/words.th.ts. Sanskrit terms are written in Thai script
 // (ลัคนา, ทศา, โยค, โทษ, ดิถี); the Devanagari stays in the section headings.
 // Plain mode is everyday Thai and never names Rahu or Ketu. Years stay in the
 // Western count.

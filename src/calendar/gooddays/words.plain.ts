@@ -6,8 +6,7 @@
 import { enActivity } from '../almanac'
 import { BRANCH_INFO, type Branch, type Element, type PillarName } from '../../core/ganzhi'
 import type { Role } from '../purposes'
-import { DAY_PLANET_EN, DAY_PLANET_TH, S } from '../../systems/thai/thai'
-import { REUK_TEXT, TAKSA_TEXT } from '../../systems/thai/texts'
+import { THAI_GD_PLAIN_EN } from '../../arts/thai/goodDaysWords'
 import { PALACE_EN, STARS, type Rokuyo, type Star } from '../../systems/ninestar/ninestar'
 import { NUMEROLOGY_GD_PLAIN_EN } from '../../arts/numerology/goodDaysWords'
 import type { Hua, PalaceName } from '../../systems/ziwei/ziwei'
@@ -112,55 +111,7 @@ export const PLAIN_EN: GoodDaysWords = {
     },
   },
 
-  thai: {
-    ...EN.thai,
-    thongchai: withTerm("This year's luckiest weekday in the Thai calendar: good for starting things.", 'วันธงชัย'),
-    athibodi: withTerm('Good for taking up a post and for dealing with bosses and officials.', 'วันอธิบดี'),
-    ubatBlock: withTerm("An unlucky weekday this Thai year: the old books say don't hold weddings, openings or other happy events.", 'วันอุบาทว์'),
-    ubat: withTerm('An unlucky weekday this Thai year.', 'วันอุบาทว์'),
-    lokaBlock: withTerm("This year's worst weekday in the Thai calendar for anything new.", 'วันโลกาวินาศ'),
-    loka: withTerm('A bad weekday this Thai year.', 'วันโลกาวินาศ'),
-    goodDithi: (names) => withTerm('A lucky day of the lunar month.', `ดิถี ${names.join(', ')}`),
-    banBlock: (names) => withTerm('The old books ban happy ceremonies on this day of the lunar month.', names.join(', ')),
-    ban: (names) => withTerm('A day of the lunar month the old books warn against.', names.join(', ')),
-    badDithi: (names) => withTerm('An unlucky day of the lunar month.', `ดิถี ${names.join(', ')}`),
-    akkhaniroth: (_th, en) => withTerm(`The old books say avoid ${en} today.`, 'ดิถีอัคนิโรธ'),
-    kalakiniBlock: (wd) => withTerm(`${DAY_NAME[wd]} is the unlucky weekday for someone born on your day: avoid it for anything important.`, 'วันกาลกิณี, ทักษา'),
-    kalakini: (wd) => withTerm(`${DAY_NAME[wd]} is your unlucky weekday.`, 'วันกาลกิณี'),
-    placeServes: (wd, place) => withTerm(`${DAY_NAME[wd]} brings you ${TAKSA_TEXT[place].text}, which helps with this.`, `วัน${place}, ทักษา`),
-    placeGood: (wd, place) => withTerm(`${DAY_NAME[wd]} is a good weekday for you (${TAKSA_TEXT[place].en.toLowerCase()}).`, `วัน${place}, ทักษา`),
-    holyPrayer: withTerm('A Buddhist holy day: the best day for merit, prayer and temple visits.', 'วันพระ'),
-    holyAvoid: withTerm('A Buddhist holy day: custom avoids this today, as monks keep their own observances.', 'วันพระ'),
-    noWedWednesday: withTerm('Thai custom says don’t marry on a Wednesday: Mercury is unsteady, and a marriage should last.', 'ห้ามแต่งงานวันพุธ'),
-    samrot7: (friday) => withTerm(`Weddings are avoided on the 7th day of the waxing or waning moon${friday ? ', above all on a Friday' : ''}.`, 'สมรส 7'),
-    riangmon: withTerm('A traditional wedding day.', 'ดิถีเรียงหมอน'),
-    noMoveSaturday: withTerm('Thai custom says don’t move into a new house on a Saturday.', 'ห้ามขึ้นบ้านใหม่วันเสาร์'),
-    noHaircutWednesday: withTerm('Thai custom says no haircut on a Wednesday.', 'ห้ามตัดผมวันพุธ'),
-    noCremationFriday: withTerm('Thai custom says no cremation on a Friday.', 'ห้ามเผาศพวันศุกร์'),
-    phaophi15: withTerm('Cremation is avoided on the 15th day of the moon.', 'เผาผี 15'),
-    reukSuits: (r) => withTerm(`The Moon this morning suits this: ${REUK_TEXT[r].split(': ')[1]}.`, S.REUK_TH[r]),
-    reukHarsh: (r) => withTerm(`The Moon this morning is in a harsh spot: ${REUK_TEXT[r].split(': ')[1]}.`, `${S.REUK_TH[r]}, ฤกษ์ร้าย`),
-    reukPlain: (r) => withTerm(`The Moon this morning brings ${REUK_TEXT[r].split(': ')[1]}.`, S.REUK_TH[r]),
-    best: (o) =>
-      withTerm(
-        `${o.from}–${o.to}${o.why.length ? `: ${o.why.map(textOf).join(', ')}` : ''}`,
-        `ยามอัฐกาล, ${o.night ? 'night' : 'day'} watch ${o.index}, ${DAY_PLANET_TH[o.planet]} ${DAY_PLANET_EN[o.planet]}`,
-        ...o.why.map(termOf),
-      ),
-    yourPlanet: (place) => withTerm(`its planet is good for you (${TAKSA_TEXT[place].en.toLowerCase()})`, `ดาว${place}`),
-    kalakiniPlanet: withTerm('its planet is your unlucky one', 'ดาวกาลกิณี'),
-    reukName: (r) => withTerm(`the Moon brings ${REUK_TEXT[r].split(': ')[1].split(',')[0]}`, S.REUK_TH[r]),
-    harsh: (r) => withTerm('the Moon is in a harsh spot', `${S.REUK_TH[r]}, ฤกษ์ร้าย`),
-    watchLabel: (o) =>
-      withTerm(
-        `${o.night ? 'Night' : 'Day'} block ${o.index}${o.prevWeekday !== null ? `, ${DAY_NAME[o.prevWeekday]} night` : ''}`,
-        `${o.night ? 'ยามกลางคืน' : 'ยามกลางวัน'}, ${DAY_PLANET_TH[o.planet]} ${DAY_PLANET_EN[o.planet]}`,
-      ),
-    slotsNote: withTerm(
-      'The day in blocks of an hour and a half: eight by day from 06:00 and eight by night from 18:00. Each block is rated by the weekday you were born on and by the Moon. Before 06:00 it still counts as the night before, as Thai custom has it.',
-      'ยามอัฐกาล, ทักษา, ฤกษ์',
-    ),
-  },
+  thai: THAI_GD_PLAIN_EN,
 
   western: WESTERN_GD_PLAIN_EN,
 

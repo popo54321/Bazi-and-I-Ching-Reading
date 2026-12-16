@@ -14,7 +14,7 @@ import { PALACE_JA, STARS } from './ninestar/ninestar'
 import { TH as NS } from './ninestar/words.th'
 import { elKo } from './saju/korean'
 import { TH as SJ } from './saju/words.th'
-import { TH as TT } from './thai/words.th'
+import { THAI_TOGETHER_TH } from '../arts/thai/togetherWords.th'
 import type { Graha } from './vedic/vedic'
 import { TH as WT } from '../arts/western/words.th'
 import { MAIN_STAR_TH, PALACE_TH } from './ziwei/texts.th'
@@ -105,17 +105,7 @@ export const TH: TogetherWords = {
     samjae: '삼재 สามภัย',
     samjaeValue: (a, b) => `ปี ${a} ถึง ${b}`,
   },
-  thai: {
-    born: 'วันเกิด',
-    bornValue: (p) => `${TT.weekday[p].day} (${TT.dayPlanetName(p)}) สีประจำวันคือสี${TT.weekday[p].colour}`,
-    rising: 'ลัคนา',
-    moon: 'ดาวจันทร์',
-    sign: (s) => TT.sign(s),
-    maha: 'มหาทักษา',
-    mahaValue: (p, a, b) => `ช่วง${TT.dayPlanetName(p)} ${TT.date(a)} ถึง ${TT.date(b)}`,
-    animal: 'ปีนักษัตร',
-    animalValue: (_en, th) => `ปี${th}`,
-  },
+  thai: THAI_TOGETHER_TH,
   vedic: {
     lagna: (known) => (known ? 'ลัคนา' : 'จันทรลัคนา (ใช้ดาวจันทร์เป็นภพแรก)'),
     sign: thSign,
