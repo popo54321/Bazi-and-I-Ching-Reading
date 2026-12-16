@@ -13,8 +13,9 @@ import { TH as FS } from '../arts/flyingstars/words.th'
 import { PALACE_TH as DIR_TH } from '../core/luoshu'
 import { FLYINGSTARS_TOGETHER_TH } from '../arts/flyingstars/togetherWords.th'
 import { NINESTAR_TOGETHER_TH } from '../arts/ninestar/togetherWords.th'
-import { elKo } from './saju/korean'
-import { TH as SJ } from './saju/words.th'
+import { elKo } from '../arts/saju/korean'
+import { TH as SJ } from '../arts/saju/words.th'
+import { SAJU_TOGETHER_TH } from '../arts/saju/togetherWords.th'
 import { THAI_TOGETHER_TH } from '../arts/thai/togetherWords.th'
 import { VEDIC_TOGETHER_TH } from '../arts/vedic/togetherWords.th'
 import { TH as WT } from '../arts/western/words.th'
@@ -54,16 +55,7 @@ export const TH: TogetherWords = {
   ziwei: ZIWEI_TOGETHER_TH,
   flyingstars: FLYINGSTARS_TOGETHER_TH,
   ninestar: NINESTAR_TOGETHER_TH,
-  saju: {
-    day: '일주 เสาวัน',
-    strength: '신강/신약 กำลังของดวง',
-    useful: '용신 ธาตุที่เป็นคุณ',
-    usefulValue: (o) => `${elKo(o.yongsin)} ได้จาก ${o.method}, 희신 ${elKo(o.huisin)}, 기신 ${elKo(o.gisin)}`,
-    luck: '대운 วัยจรตอนนี้',
-    luckValue: (o) => `${o.gz} ปี ${o.start} ถึง ${o.end}: ${SJ.verdictKo[o.verdict]}`,
-    samjae: '삼재 สามภัย',
-    samjaeValue: (a, b) => `ปี ${a} ถึง ${b}`,
-  },
+  saju: SAJU_TOGETHER_TH,
   thai: THAI_TOGETHER_TH,
   vedic: VEDIC_TOGETHER_TH,
   western: {

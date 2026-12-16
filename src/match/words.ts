@@ -10,7 +10,7 @@ import { NINESTAR_MATCH_EN, type NineStarMatchWords } from '../arts/ninestar/mat
 import { FLYINGSTARS_MATCH_EN, type FlyingStarsMatchWords } from '../arts/flyingstars/matchWords'
 import { BRANCH_INFO, ELEMENT_CN, TEN_GOD_EN, type Branch, type Element, type TenGod } from '../core/ganzhi'
 import type { Lang } from '../i18n/lang'
-import { elKo } from '../systems/saju/korean'
+import { SAJU_MATCH_EN, type SajuMatchWords } from '../arts/saju/matchWords'
 import { TH } from './words.th'
 import type { MatchTone, Purpose } from './types'
 import { andList as list } from '../core/text'
@@ -21,7 +21,7 @@ export type BranchKind = 'same' | 'combine' | 'trine' | 'clash' | 'harm' | 'puni
 type GodLines = Record<TenGod, (me: string, other: string) => string>
 
 
-export interface MatchWords extends NumerologyMatchWords, ThaiMatchWords, VedicMatchWords, NineStarMatchWords, ZiweiMatchWords, FlyingStarsMatchWords {
+export interface MatchWords extends NumerologyMatchWords, ThaiMatchWords, VedicMatchWords, NineStarMatchWords, ZiweiMatchWords, FlyingStarsMatchWords, SajuMatchWords {
   list: (xs: string[]) => string
   /** The art's name on the page and in "left out". */
   artName: Record<ArtId, string>
@@ -50,15 +50,6 @@ export interface MatchWords extends NumerologyMatchWords, ThaiMatchWords, VedicM
   dayBranches: (x: string, y: string, love: boolean, rel: string) => string
   yearAnimals: (x: string, y: string, rel: string) => string
   baziNone: string
-
-  // Saju
-  yong: (other: string, e: Element, me: string) => string
-  hui: (other: string, e: Element, me: string) => string
-  gi: (other: string, e: Element, me: string) => string
-  gu: (other: string, e: Element, me: string) => string
-  outer: (x: string, y: string, group: string | null) => string
-  innerStem: (x: string, y: string) => string
-  innerBranch: (love: boolean, x: string, y: string, group: string) => string
 
   // Western
   point: (k: Aspect['a']) => string
@@ -160,13 +151,7 @@ export const EN: MatchWords = {
   yearAnimals: (x, y, rel) => `Birth-year animals ${x} and ${y} ${rel}.`,
   baziNone: 'No strong links or clashes between the two charts.',
 
-  yong: (o, e, me) => `${o}'s chart is strongest in ${elKo(e)}, ${me}'s 용신 (the element that helps most): a strong support.`,
-  hui: (o, e, me) => `${o}'s chart is strongest in ${elKo(e)}, ${me}'s 희신 (the helping element).`,
-  gi: (o, e, me) => `${o}'s chart is strongest in ${elKo(e)}, ${me}'s 기신 (the element that works against): ${me} can feel worn down.`,
-  gu: (o, e, me) => `${o}'s chart is strongest in ${elKo(e)}, ${me}'s 구신 (feeds what works against).`,
-  outer: (x, y, g) => `겉궁합 (the outer match, by birth-year animal): ${x} and ${y} ${g === null ? 'have no special link' : `are ${g}`}.`,
-  innerStem: (x, y) => `속궁합 (the inner match, by day pillar): the day stems ${x} and ${y} form 천간합 (天干合), a close natural bond.`,
-  innerBranch: (love, x, y, g) => `속궁합: the day branches (${love ? 'the spouse seat 배우자궁' : 'the private self'}) ${x} and ${y} are ${g}.`,
+  ...SAJU_MATCH_EN,
 
   ...ZIWEI_MATCH_EN,
 

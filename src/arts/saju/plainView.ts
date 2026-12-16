@@ -4,7 +4,8 @@
 import type { Lang } from '../../i18n/lang'
 import { andList } from '../../core/text'
 import { thaiList } from '../../i18n/thai'
-import type { Shinsal12, StrengthKo } from './saju'
+import type { StrengthKo } from './chart'
+import type { Shinsal12 } from './sinsal'
 
 type Row = [plain: string, term: string]
 

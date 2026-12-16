@@ -6,7 +6,7 @@
 import { thaiList } from '../i18n/thai'
 import { ELEMENT_CN, type Branch, type Element } from '../core/ganzhi'
 import { ELEMENT as E, TEN_GOD } from '../reading/baziWords.th'
-import { elKo } from '../systems/saju/korean'
+import { SAJU_MATCH_TH } from '../arts/saju/matchWords.th'
 import type { Aspect } from '../arts/western/western'
 import type { MatchWords } from './words'
 import { NUMEROLOGY_MATCH_TH } from '../arts/numerology/matchWords.th'
@@ -29,8 +29,6 @@ const POINT: Record<Aspect['a'], string> = {
 const W_ELEMENT: Record<string, string> = { Fire: 'ไฟ', Earth: 'ดิน', Air: 'ลม', Water: 'น้ำ' }
 const BODY = { Sun: 'ดาวอาทิตย์', Moon: 'ดาวจันทร์' } as const
 
-
-const sajuEl = (e: Element) => `ธาตุ${E[e]} ${elKo(e)}`
 
 export const TH: MatchWords = {
   list,
@@ -120,13 +118,7 @@ export const TH: MatchWords = {
   yearAnimals: (x, y, rel) => `นักษัตรปีเกิด ${x} กับ ${y} ${rel}`,
   baziNone: 'ดวงทั้งสองไม่มีจุดที่ประสานหรือชงกันแรง',
 
-  yong: (o, e, me) => `ดวงของ ${o} เด่นที่สุดใน${sajuEl(e)} ซึ่งเป็น 용신 ของ ${me} (ธาตุที่ช่วยได้มากที่สุด) เป็นแรงหนุนที่ดีมาก`,
-  hui: (o, e, me) => `ดวงของ ${o} เด่นที่สุดใน${sajuEl(e)} ซึ่งเป็น 희신 ของ ${me} (ธาตุที่ช่วยหนุน)`,
-  gi: (o, e, me) => `ดวงของ ${o} เด่นที่สุดใน${sajuEl(e)} ซึ่งเป็น 기신 ของ ${me} (ธาตุที่ให้โทษ) ${me} อาจรู้สึกเหนื่อยล้า`,
-  gu: (o, e, me) => `ดวงของ ${o} เด่นที่สุดใน${sajuEl(e)} ซึ่งเป็น 구신 ของ ${me} (ธาตุที่ไปเสริมธาตุให้โทษ)`,
-  outer: (x, y, g) => `겉궁합 (ดวงคู่ภายนอก ดูจากนักษัตรปีเกิด) ${x} กับ ${y} ${g === null ? 'ไม่มีความสัมพันธ์พิเศษ' : `เป็น ${g}`}`,
-  innerStem: (x, y) => `속궁합 (ดวงคู่ภายใน ดูจากเสาวัน) ก้านวัน ${x} กับ ${y} เป็น 천간합 (天干合) ผูกพันกันใกล้ชิดโดยธรรมชาติ`,
-  innerBranch: (love, x, y, g) => `속궁합 กิ่งวัน (${love ? 'ตำแหน่งคู่ครอง 배우자궁' : 'ตัวตนส่วนตัว'}) ${x} กับ ${y} เป็น ${g}`,
+  ...SAJU_MATCH_TH,
 
   ...ZIWEI_MATCH_TH,
 

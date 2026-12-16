@@ -12,8 +12,9 @@ import { KUA_TEXT, PALACE_EN } from '../arts/flyingstars/texts'
 import { FLYINGSTARS_TOGETHER_EN, type FlyingStarsTogetherWords } from '../arts/flyingstars/togetherWords'
 import { NINESTAR_TOGETHER_EN, type NineStarTogetherWords } from '../arts/ninestar/togetherWords'
 import { NUMEROLOGY_TOGETHER_EN, type NumerologyTogetherWords } from '../arts/numerology/togetherWords'
-import { elKo } from './saju/korean'
-import { VERDICT_KO } from './saju/texts'
+import { elKo } from '../arts/saju/korean'
+import { VERDICT_KO } from '../arts/saju/texts'
+import { SAJU_TOGETHER_EN, type SajuTogetherWords } from '../arts/saju/togetherWords'
 import { SIGN_EN as THAI_SIGN_EN } from '../arts/thai/thai'
 import { THAI_TOGETHER_EN, type ThaiTogetherWords } from '../arts/thai/togetherWords'
 import { SIGN_EN as VEDIC_SIGN_EN } from '../arts/vedic/vedic'
@@ -50,16 +51,7 @@ export interface TogetherWords {
   ziwei: ZiweiTogetherWords
   flyingstars: FlyingStarsTogetherWords
   ninestar: NineStarTogetherWords
-  saju: {
-    day: string
-    strength: string
-    useful: string
-    usefulValue: (o: { yongsin: Element; method: '억부' | '조후'; huisin: Element; gisin: Element }) => string
-    luck: string
-    luckValue: (o: { gz: string; start: number; end: number; verdict: Verdict }) => string
-    samjae: string
-    samjaeValue: (from: number, to: number) => string
-  }
+  saju: SajuTogetherWords
   thai: ThaiTogetherWords
   vedic: VedicTogetherWords
   western: {
@@ -125,16 +117,7 @@ export const EN: TogetherWords = {
   ziwei: ZIWEI_TOGETHER_EN,
   flyingstars: FLYINGSTARS_TOGETHER_EN,
   ninestar: NINESTAR_TOGETHER_EN,
-  saju: {
-    day: '일주 Day pillar',
-    strength: '신강/신약 Strength',
-    useful: '용신 Useful element',
-    usefulValue: (o) => `${elKo(o.yongsin)} by ${o.method}; 희신 ${elKo(o.huisin)}, 기신 ${elKo(o.gisin)}`,
-    luck: '대운 Luck now',
-    luckValue: (o) => `${o.gz}, ${o.start} to ${o.end}: ${VERDICT_KO[o.verdict]}`,
-    samjae: '삼재 Three troubles',
-    samjaeValue: (a, b) => `${a} to ${b}`,
-  },
+  saju: SAJU_TOGETHER_EN,
   thai: THAI_TOGETHER_EN,
   vedic: VEDIC_TOGETHER_EN,
   western: {

@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { computeChart, type ChartInput } from '../chart/engine/chart'
 import type { Lang } from '../i18n/lang'
 import BaziView from './bazi/BaziView'
-import SajuView from './saju/SajuView'
+import SajuView from '../arts/saju/SajuView'
 import ZiweiView from '../arts/ziwei/ZiweiView'
 
 const state = vi.hoisted(() => ({ lang: 'en' as 'en' | 'th' }))

@@ -8,7 +8,6 @@ import type { GdPerson } from '../calendar/gooddays/person'
 import type { YMD } from '../calendar/gooddays/types'
 import { assessPillar } from '../shared/flow'
 import type { Stem, Branch } from '../core/ganzhi'
-import { sajuChart, seun } from '../systems/saju/saju'
 import { thaiHighlights, thaiYaMonth, type Highlight } from '../arts/thai/yearAhead'
 import { pick, type Lang } from '../i18n/lang'
 import { EN, YA_WORDS, type YaWords } from './words'
@@ -98,23 +97,6 @@ function baziEvents(p: GdPerson, from: number, to: number, w: YaWords, lang: Lan
   return out
 }
 
-// ---------- Saju: dated events only ----------
-
-function sajuEvents(p: GdPerson, from: number, to: number, w: YaWords): YaEvent[] {
-  const out: YaEvent[] = []
-  const y0 = ymdOf(from).year
-  const c = sajuChart(p.chart)
-  for (const s of seun(c, y0, ymdOf(to).year - y0 + 1)) {
-    if (!s.samjae) continue
-    const lichun = Lunar.fromYmd(s.year, 1, 1).getJieQiTable()['立春']
-    const d: YMD = { year: lichun.getYear(), month: lichun.getMonth(), day: lichun.getDay() }
-    const t = msOf(d)
-    if (t < from || t >= to) continue
-    out.push({ art: 'saju', date: d, tone: 'hard', title: w.saju.title(s.samjae), text: w.saju.text, term: w.saju.term(s.stem, s.branch, s.samjae) })
-  }
-  return out
-}
-
 // ---------- Together ----------
 
 /** The month's overall tone: arts that call it good, less those that call it hard, against a third of those with a view. */
@@ -144,7 +126,6 @@ const MONTH: Partial<Record<ArtId, (c: YaCtx, year: number, month: number, mid: 
 /** Each art's turning dates in the window, in the same order before they are sorted by date. Moved arts give theirs in the registry (yearAhead.keyDates). */
 const EVENTS: Partial<Record<ArtId, (c: YaCtx) => YaEvent[]>> = {
   bazi: ({ p, from, to, w, lang }) => safeOr(() => baziEvents(p, from, to, w, lang), []),
-  saju: ({ p, from, to, w }) => safeOr(() => sajuEvents(p, from, to, w), []),
 }
 
 /** One art's word on a month: from the registry for an art that has moved, else from MONTH. */

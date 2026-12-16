@@ -10,21 +10,18 @@
 // themselves import, such as the Good days types and the themes, can read it
 // without importing every art.
 import { chineseDay } from '../calendar/gooddays/chinese'
-import { koreanDay } from '../calendar/gooddays/korean'
 import { baziExport } from '../export/calendar/arts/chinese'
-import { sajuExport } from '../export/calendar/arts/eastAsia'
 import { bazi as baziArticle } from '../learn/articles/bazi'
 import { bazi as baziArticleTh } from '../learn/articles/bazi.th'
-import { saju as sajuArticle } from '../learn/articles/saju'
-import { saju as sajuArticleTh } from '../learn/articles/saju.th'
 import * as luck from '../lucky/byArt'
-import { baziMatch, sajuMatch } from '../match/east'
+import { baziMatch } from '../match/east'
 import { systemInfo } from '../systems/systems'
 import { SYSTEMS_TH } from '../systems/systems.th'
 import { ART_BASE } from './base'
 import { flyingstars } from './flyingstars'
 import { ninestar } from './ninestar'
 import { numerology } from './numerology'
+import { saju } from './saju'
 import { thai } from './thai'
 import type { ArtBase, ArtId, ArtModule } from './types'
 import { vedic } from './vedic'
@@ -51,13 +48,7 @@ export const ARTS: Record<ArtId, ArtModule> = {
   ziwei,
   flyingstars,
   ninestar,
-  saju: entry('saju', {
-    goodDays: koreanDay,
-    match: { read: (a, b, purpose, { lang }) => sajuMatch(a, b, purpose, lang), skip: 'unread' },
-    export: sajuExport,
-    exportSize: { perDay: 210, profile: 2200 },
-    article: { en: sajuArticle, th: sajuArticleTh },
-  }),
+  saju,
   thai,
   vedic,
   western,

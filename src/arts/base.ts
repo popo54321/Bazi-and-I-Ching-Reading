@@ -6,6 +6,7 @@ import type { ArtBase, ArtId } from './types'
 import { flyingstarsBase } from './flyingstars/base'
 import { ninestarBase } from './ninestar/base'
 import { numerologyBase } from './numerology/base'
+import { sajuBase } from './saju/base'
 import { thaiBase } from './thai/base'
 import { vedicBase } from './vedic/base'
 import { westernBase } from './western/base'
@@ -62,30 +63,7 @@ export const ART_BASE: Record<ArtId, ArtBase> = {
   ziwei: ziweiBase,
   flyingstars: flyingstarsBase,
   ninestar: ninestarBase,
-  saju: {
-    id: 'saju',
-    culture: 'korean',
-    names: {
-      short: { en: 'Korean', th: 'เกาหลี' },
-      native: '택일',
-      method: 'Korean almanac and your Saju',
-      seal: '사주',
-      calendar: { name: { en: 'Korean', th: 'เกาหลี' }, native: '만세력' },
-      exportLabel: ['Saju', '사주'],
-      exportTh: 'ซาจู',
-    },
-    theme: {
-      accent: '#1f4e8c',
-      accent2: '#b3261e',
-      accent3: '#b08300',
-      paper: '#f9f7f1',
-      card: '#fffefa',
-      border: '#dcd5c4',
-      heading: '#1f4e8c',
-      font: "Georgia, 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', 'Noto Serif KR', serif",
-      look: '오방색 blue (청), red (적) and yellow (황) on hanji white.',
-    },
-  },
+  saju: sajuBase,
   thai: thaiBase,
   vedic: vedicBase,
   western: westernBase,

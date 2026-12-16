@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { computeChart, type ChartInput } from '../../chart/engine/chart'
 import { plainProblems } from '../../reading/plainCheck'
-import { sajuChart } from './saju'
+import { sajuChart } from './chart'
 import { sajuReading } from './reading'
 
 /** Saju words a newcomer would not know. */

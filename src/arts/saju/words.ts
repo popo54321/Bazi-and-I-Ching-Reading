@@ -27,7 +27,10 @@ import {
   lowerFirst,
   unbracket,
 } from './plainTexts'
-import { PILLAR_KO, type DaeunPillar, type FlowLink, type SajuRelation, type SeunYear, type Shinsal12, type ShinsalHit, type Yongsin } from './saju'
+import { PILLAR_KO, type Yongsin } from './chart'
+import type { DaeunPillar, SeunYear } from './daeun'
+import type { FlowLink, SajuRelation } from './relations'
+import type { Shinsal12, ShinsalHit } from './sinsal'
 import {
   ELEMENT_FIELDS,
   ELEMENT_HEALTH,

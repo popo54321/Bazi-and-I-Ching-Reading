@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { computeChart, type ChartInput } from './chart'
 import { artTimeOf, chartForArt, DEFAULT_ART_TIME } from './artTime'
-import { sajuChart } from '../../systems/saju/saju'
+import { sajuChart } from '../../arts/saju/chart'
 import { ziweiChart } from '../../arts/ziwei/chart'
 import { thaiChart } from '../../arts/thai/thai'
 import { gdPerson } from '../../calendar/gooddays/person'
