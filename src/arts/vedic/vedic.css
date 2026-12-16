@@ -7,7 +7,7 @@
 .vd-line { stroke: var(--board-line); stroke-width: 1; fill: none; }
 .vd-asc { fill: #f6ecd2; stroke: var(--board-line); stroke-width: 1; }
 .vd-centre { fill: var(--card); stroke: var(--board-line); stroke-width: 1; }
-.vd-num { font-size: 10px; fill: #8b7a66; font-family: var(--sans); }
+.vd-num { font-size: 10px; fill: #665846; font-family: var(--sans); }
 .vd-pl { font-size: 12px; fill: var(--text, #2b2118); font-family: var(--sans); font-weight: 600; }
 .vd-pl .vd-strong { fill: var(--wood); }
 .vd-pl .vd-weak { fill: var(--fire); }

@@ -10,7 +10,7 @@
 .hex-line { display: flex; gap: 14%; height: 11px; position: relative; }
 .hex-line span { flex: 1; background: var(--text); border-radius: 2px; }
 .hex-line.body span { background: var(--accent); }
-.hex-line.moving em { position: absolute; right: -1.3rem; top: -6px; font-style: normal; color: var(--gold); font-weight: 700; }
+.hex-line.moving em { position: absolute; right: -1.3rem; top: -6px; font-style: normal; color: color-mix(in srgb, var(--gold) 70%, #000); font-weight: 700; }
 .hex-name { margin-top: 0.4rem; font-family: var(--cjk); }
 .hex-arrow { font-size: 1.4rem; color: var(--muted); padding-bottom: 3rem; }
 .plum-history li { margin-bottom: 0.2rem; }

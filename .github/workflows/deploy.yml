@@ -28,6 +28,9 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      # Readable colours: every page in Chromium, no text below 4.5:1 (HANDOVER "Readable colours").
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run contrast
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:

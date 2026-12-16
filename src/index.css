@@ -1,10 +1,16 @@
 /* The atlas look, for every shared page: ink blue and brass on map paper. The
    arts' own sections bring their own themes (themes.ts, artStyles.css). The
    five elements keep their traditional colours (青 Wood, 赤 Fire, 黄 Earth,
-   白 Metal, 黑 Water, softened so text stays readable). */
+   白 Metal, 黑 Water), dark enough to read as text.
+
+   Readable colours (Po, 16 December 2026): every text must reach 4.5:1 against
+   what is behind it (3:1 if 24 px or bigger, or 18.66 px bold). These colours
+   pass on every paper, card and tinted cell the app uses. Make small or minor
+   text smaller or lighter in weight, never paler or see-through (no opacity on
+   text). `npm run contrast` checks every page; HANDOVER.md, "Readable colours". */
 :root {
   --text: #231d18;
-  --muted: #74685a;
+  --muted: #665a4d;
   --bg: #f3efe6;
   --card: #fffdf8;
   --border: #dcd2bf;
@@ -12,10 +18,10 @@
   --accent: #2a4365; /* atlas ink blue */
   --gold: #9a6f24; /* brass */
   --heading: #22375a;
-  --wood: #2f7a4f;
-  --fire: #c0352b;
-  --earth: #a06a1c;
-  --metal: #7d7f86;
+  --wood: #2a6e47;
+  --fire: #b0302a;
+  --earth: #855713;
+  --metal: #5f6168;
   --water: #1f4f8a;
   /* Lines of the square boards (Lo Shu, Zi Wei, Nine Star): the theme's gold, darkened. */
   --board-line: color-mix(in srgb, var(--gold) 55%, #3a2c1a);
@@ -68,6 +74,8 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .btn, .export button, .copy-for-claude button { padding: 0.5rem 1rem; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: #fbf3e4; font-weight: 600; }
 .btn.secondary, .export button + button { background: transparent; color: var(--accent); }
 .btn:disabled { opacity: 0.45; cursor: default; }
+/* Grey notes inside a filled button or tag take the button's own light text colour. */
+.btn .muted, .person-chip.active .muted, .dm-tag .muted { color: inherit; }
 input, select, textarea { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.4rem 0.55rem; max-width: 100%; }
 input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
 label { display: block; }

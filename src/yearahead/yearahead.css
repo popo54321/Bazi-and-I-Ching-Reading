@@ -19,7 +19,7 @@
 .ya-cell { text-align: center; font-size: 0.75rem; padding: 0.3rem 0; border-radius: 4px; background: var(--border); color: var(--text, inherit); }
 .ya-cell.good { background: var(--wood); color: #fff; }
 .ya-cell.hard { background: var(--fire); color: #fff; }
-.ya-cell.mixed { background: var(--earth); color: #fff; opacity: 0.55; }
+.ya-cell.mixed { background: color-mix(in srgb, var(--earth) 35%, var(--card)); color: var(--text); }
 .ya-how { margin-top: 1rem; }
 .ya-key p { margin: 0.2rem 0; }
 .ya-key ul { list-style: none; padding: 0; margin: 0.3rem 0; display: grid; gap: 0.25rem; }
@@ -34,7 +34,7 @@
 
 /* Art filter */
 .ya-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; margin: 0 0 0.8rem; }
-.ya-filter .person-chip:not(.active) { opacity: 0.55; }
+.ya-filter .person-chip:not(.active) { border-style: dashed; color: var(--muted); text-decoration: line-through; }
 
 /* Plain words first: the art's own term sits under them in small grey type. */
 .year-ahead .plain-term { display: block; font-size: 0.8rem; font-weight: 400; }

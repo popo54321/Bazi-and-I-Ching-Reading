@@ -12,11 +12,10 @@ button.link { border: 0; background: none; padding: 0; color: var(--accent); tex
 .pillars .colhead { font-family: var(--serif); font-weight: 600; background: #efe0c0; color: var(--accent); }
 .pillars .char { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--gold) 6%, transparent)); }
 .big { font-size: 2.4rem; line-height: 1.1; }
-.char .small { opacity: 0.85; }
 .god .small { color: var(--muted); }
 .dm-tag { font-weight: 700; color: #fbf3e4; background: var(--accent); padding: 0.05rem 0.5rem; border-radius: 4px; font-size: 0.85rem; }
 .hidden-stems > div { font-size: 0.9rem; }
-.hidden-stems .middle, .hidden-stems .residual { opacity: 0.75; font-size: 0.8rem; }
+.hidden-stems .middle, .hidden-stems .residual { font-size: 0.8rem; }
 
 .elements { display: flex; flex-direction: column; gap: 0.4rem; }
 .el-row { display: grid; grid-template-columns: 6.5rem 1fr 9rem; align-items: center; gap: 0.6rem; }
@@ -56,7 +55,7 @@ button.link { border: 0; background: none; padding: 0; color: var(--accent); tex
 .verdict-tag { font-size: 0.75rem; font-weight: 600; }
 .verdict-tag.favourable { color: var(--wood); }
 .verdict-tag.challenging { color: var(--fire); }
-.verdict-tag.mixed { color: var(--gold); }
+.verdict-tag.mixed { color: color-mix(in srgb, var(--gold) 70%, #000); }
 tr.this-year { background: color-mix(in srgb, var(--accent) 7%, transparent); }
 .void { color: var(--muted); font-style: italic; }
 

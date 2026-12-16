@@ -22,7 +22,7 @@
 .mt-bar { display: block; height: 0.6rem; border-radius: 4px; background: var(--border); overflow: hidden; }
 .mt-fill { display: block; height: 100%; }
 .mt-fill.good { background: var(--wood); }
-.mt-fill.mixed { background: var(--earth); opacity: 0.6; }
+.mt-fill.mixed { background: color-mix(in srgb, var(--earth) 60%, var(--card)); }
 .mt-fill.hard { background: var(--fire); }
 .mt-num { text-align: right; font-variant-numeric: tabular-nums; }
 .mt-how { margin-top: 1rem; }

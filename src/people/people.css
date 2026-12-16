@@ -4,7 +4,7 @@
 .person-chip { border: 1px solid var(--border); background: var(--card); border-radius: 999px; padding: 0.3rem 0.8rem; cursor: pointer; font: inherit; }
 .person-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 .person-chip.add { border-style: dashed; color: var(--muted); }
-.me-tag { margin-left: 0.4rem; font-size: 0.75em; background: var(--gold); color: #fff; border-radius: 999px; padding: 0 0.4rem; }
+.me-tag { margin-left: 0.4rem; font-size: 0.75em; background: color-mix(in srgb, var(--gold) 70%, #000); color: #fff; border-radius: 999px; padding: 0 0.4rem; }
 .people-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .profile-summary { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
 .pillars-mini { display: flex; gap: 0.75rem; }
@@ -15,11 +15,11 @@
 .system-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .systems-grid { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
 .system-card h3 { margin: 0; }
-.system-card .native { opacity: 0.75; }
+.system-card .native { font-weight: 400; }
 .system-card h4 { margin: 0.6rem 0 0.2rem; font-size: 0.95rem; }
 .system-card ul { margin: 0; padding-left: 1.1rem; }
 .system-card p { margin: 0.35rem 0; }
-.system-card.soon { opacity: 0.75; }
+.system-card.soon { filter: saturate(0.3); }
 
 /* Locked people: read-only birth details. */
 .lock-tag { margin-left: 0.35rem; font-size: 0.8em; }
