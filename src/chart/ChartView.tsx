@@ -9,13 +9,27 @@ import { BAZI_WORDS, type BaziWords } from '../reading/baziWords'
 import { flowNoteFacts, relFacts } from '../reading/baziReading'
 import { pad2 } from '../core/time'
 import { PLAIN_LUCK, plainFacts } from './plainLuck'
+import { PLAIN_CHART } from './plainChart'
 
 
-function God({ g, w }: { g: TenGod; w: BaziWords }) {
+function God({ g, w, plain }: { g: TenGod; w: BaziWords; plain: string }) {
   return (
     <span className="god" title={w.tenGod[g]}>
-      <span className="cn">{g}</span> <span className="small">{w.tenGod[g]}</span>
+      <b>{plain}</b>{' '}
+      <span className="small muted">
+        <span className="cn">{g}</span> {w.tenGod[g]}
+      </span>
     </span>
+  )
+}
+
+/** A grid row heading: the plain words, with the term underneath. */
+function RowHead({ label }: { label: [string, string] }) {
+  return (
+    <div className="rowhead">
+      {label[0]}
+      <span className="term">{label[1]}</span>
+    </div>
   )
 }
 
@@ -35,6 +49,7 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
   const w = pick(BAZI_WORDS, lang)
   const t = tFor(lang)
   const pl = PLAIN_LUCK[lang]
+  const pc = PLAIN_CHART[lang]
 
   return (
     <>
@@ -56,20 +71,33 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
               : ` (${chart.solarCorrectionMinutes > 0 ? '+' : ''}${chart.solarCorrectionMinutes} min from clock)`)}
           {lang === 'th' ? '' : '.'}
         </p>
+        <p className="small">{pc.intro}</p>
+        <p className="small">
+          <b>{w.polEl(dm.polarity, dm.element)}</b>: {w.dayMaster[dm.stem].image}
+        </p>
         <div className="pillars" style={{ gridTemplateColumns: `8rem repeat(${cols.length}, minmax(0, 1fr))` }}>
           <div className="rowhead" />
           {cols.map((p) => (
             <div key={p.key} className="colhead">
               {lang === 'th' ? `เสา${w.pillarCap[p.key]}` : w.pillarCap[p.key]}
+              <span className="term">{pc.column[p.key]}</span>
             </div>
           ))}
 
-          <div className="rowhead">{t('Ten god', 'สิบเทพ')}</div>
+          <RowHead label={pc.row.god} />
           {cols.map((p) => (
-            <div key={p.key}>{p.stemTenGod ? <God g={p.stemTenGod} w={w} /> : <span className="dm-tag">{t('Day Master', 'ธาตุประจำตัว')}</span>}</div>
+            <div key={p.key}>
+              {p.stemTenGod ? (
+                <God g={p.stemTenGod} w={w} plain={pl.godShort[p.stemTenGod]} />
+              ) : (
+                <span className="dm-tag">
+                  <b>{pc.you}</b> <span className="small muted">{t('Day Master', 'ธาตุประจำตัว')}</span>
+                </span>
+              )}
+            </div>
           ))}
 
-          <div className="rowhead">{t('Heavenly stem', 'ก้านฟ้า')}</div>
+          <RowHead label={pc.row.stem} />
           {cols.map((p) => (
             <div key={p.key} className={`char el-${p.stemElement}`}>
               <span className="cn big">{p.stem}</span>
@@ -79,7 +107,7 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
             </div>
           ))}
 
-          <div className="rowhead">{t('Earthly branch', 'กิ่งดิน')}</div>
+          <RowHead label={pc.row.branch} />
           {cols.map((p) => (
             <div key={p.key} className={`char el-${p.branchElement}`}>
               <span className="cn big">{p.branch}</span>
@@ -89,53 +117,63 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
             </div>
           ))}
 
-          <div className="rowhead">{t('Hidden stems', 'ก้านแฝง')}</div>
+          <RowHead label={pc.row.hidden} />
           {cols.map((p) => (
             <div key={p.key} className="hidden-stems">
               {p.hidden.map((h) => (
                 <div key={h.stem} className={h.role}>
-                  <span className={`cn el-${h.element}`}>{h.stem}</span> <God g={h.tenGod} w={w} />
+                  <span className={`cn el-${h.element}`}>{h.stem}</span> <God g={h.tenGod} w={w} plain={pl.godShort[h.tenGod]} />
                 </div>
               ))}
             </div>
           ))}
 
-          <div className="rowhead">{t('Na Yin', 'ธาตุนาอิม')}</div>
-          {cols.map((p) => (
-            <div key={p.key} className="cn small">
-              {p.naYin}
-            </div>
-          ))}
-
-          <div className="rowhead">{t('Day Master stage 星運', 'ระยะของธาตุประจำตัว 星運')}</div>
+          <RowHead label={pc.row.naYin} />
           {cols.map((p) => (
             <div key={p.key} className="small">
-              <span className="cn">{p.lifeStage}</span> {w.lifeStage[p.lifeStage]}
+              {pc.naYin[p.naYin] ?? p.naYin} <span className="cn muted">{p.naYin}</span>
             </div>
           ))}
 
-          <div className="rowhead">{t('Self-sitting 自坐', 'ระยะที่นั่งเอง 自坐')}</div>
+          <RowHead label={pc.row.stage} />
+          {cols.map((p) => (
+            <div key={p.key} className="small">
+              {pl.phase[p.lifeStage] ?? p.lifeStage}{' '}
+              <span className="muted">
+                <span className="cn">{p.lifeStage}</span> {w.lifeStage[p.lifeStage]}
+              </span>
+            </div>
+          ))}
+
+          <RowHead label={pc.row.selfSitting} />
           {cols.map((p) => {
             const st = a.selfSitting.find((x) => x.pillar === p.key)?.stage ?? ''
             return (
               <div key={p.key} className="small">
-                <span className="cn">{st}</span> {w.lifeStage[st]}
+                {pl.phase[st] ?? st}{' '}
+                <span className="muted">
+                  <span className="cn">{st}</span> {w.lifeStage[st]}
+                </span>
               </div>
             )
           })}
 
-          <div className="rowhead">{t('Stars 神煞', 'ดาว 神煞')}</div>
+          <RowHead label={pc.row.stars} />
           {cols.map((p) => {
             const here = a.stars.filter((s) => s.pillar === p.key)
             const voids = a.kongWang.hits.filter((h) => h.pillar === p.key)
             return (
               <div key={p.key} className="small">
                 {here.map((s, i) => (
-                  <span key={i} title={`${w.starName(s.zh)}: ${w.starMeaning(s.zh)}`} className="cn">
-                    {s.zh}{' '}
-                  </span>
+                  <div key={i} title={w.starMeaning(s.zh)}>
+                    {w.starName(s.zh)} <span className="cn muted">{s.zh}</span>
+                  </div>
                 ))}
-                {voids.length > 0 && <span className="cn void">空亡</span>}
+                {voids.length > 0 && (
+                  <div className="void">
+                    {t('empty spot', 'จุดว่าง')} <span className="cn">空亡</span>
+                  </div>
+                )}
                 {here.length === 0 && voids.length === 0 && <span className="muted">{t('none', 'ไม่มี')}</span>}
               </div>
             )

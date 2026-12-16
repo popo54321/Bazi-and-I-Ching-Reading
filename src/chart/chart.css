@@ -78,3 +78,5 @@ tr.this-year { background: color-mix(in srgb, var(--accent) 7%, transparent); }
 .luck-years td { vertical-align: top; }
 details.tech { margin-top: 0.25rem; color: var(--muted); }
 details.tech summary { cursor: pointer; color: var(--accent); font-size: 0.85em; }
+.pillars .term { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 400; font-family: inherit; }
+.pillars .god b, .pillars .dm-tag b { font-weight: 600; }
