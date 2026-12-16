@@ -103,9 +103,23 @@ describe('list section data', () => {
     expect(HERBS.filter((h) => h.regions.includes('europe')).length).toBeGreaterThanOrEqual(40)
     expect(REMEDIES.filter((r) => r.region === 'europe').length).toBeGreaterThanOrEqual(12)
     for (const h of HERBS) for (const l of h.lore ?? []) expect(l.en.length, h.id).toBeGreaterThan(20)
-    expect(HERBS.filter((h) => h.lore?.length).length).toBeGreaterThanOrEqual(25)
     // Dangerous plants stay out.
     for (const bad of ['pennyroyal', 'foxglove', 'belladonna', 'wormwood', 'tansy']) expect(HERBS.some((h) => h.id === bad || h.names.en.toLowerCase() === bad), bad).toBe(false)
+  })
+
+  it('gives folk beliefs in both languages, with a source, for most herbs', () => {
+    // Po, 16 December 2026: "Add folk beliefs for all the herbs too." A herb is
+    // left without lore only when no source records a belief about it.
+    const withLore = HERBS.filter((h) => h.lore?.length)
+    console.info(`Herbs with folk beliefs: ${withLore.length} of ${HERBS.length}`)
+    expect(withLore.length).toBeGreaterThanOrEqual(62)
+    for (const h of withLore) {
+      for (const l of h.lore!) {
+        expect(l.en.trim().length, `${h.id} lore needs English`).toBeGreaterThan(20)
+        expect(l.th.trim().length, `${h.id} lore needs Thai`).toBeGreaterThan(10)
+      }
+      expect(h.sources.length, h.id).toBeGreaterThan(0)
+    }
   })
 
   it('points charm recipes at listed stones', () => {
