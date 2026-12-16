@@ -3,6 +3,7 @@
 import type { ComponentType, ReactNode } from 'react'
 import type { ChartResult } from '../chart/engine/chart.ts'
 import type { ArtDay, DayCtx, YMD } from '../calendar/gooddays/types.ts'
+import type { Purpose as DayPurpose } from '../calendar/purposes.ts'
 import type { GdPerson } from '../calendar/gooddays/person.ts'
 import type { ArtExport } from '../export/calendar/arts/types.ts'
 import type { Lang } from '../i18n/lang.ts'
@@ -25,6 +26,11 @@ export interface ArtModule extends ArtBase {
   info: { en: SystemInfo; th: SystemText }
   /** Good days: the art's verdict on one day, or null outside its date range. */
   goodDays: (ctx: DayCtx) => ArtDay | null
+  /**
+   * Good days: the parts of the chart a purpose is read from, for the note under the search
+   * (Zi Wei only): their own names and the same in everyday words.
+   */
+  goodDaysFocus?: (purpose: DayPurpose, lang: Lang) => { names: string[]; plain: string[] }
   /** Compatibility: the art's reading of two people, and why it is left out when it cannot read them. */
   match: {
     read: (a: MatchPerson, b: MatchPerson, purpose: Purpose, opts: { today: Date; lang: Lang }) => ArtMatch | null

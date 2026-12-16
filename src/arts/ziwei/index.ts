@@ -10,12 +10,14 @@ import { ziweiBase } from './base.ts'
 import { ziweiExport } from './export.ts'
 import { ziweiDay } from './goodDays.ts'
 import { ziweiMatch } from './match.ts'
+import { purposeFocus } from './purposeFocus.ts'
 import { yearEvents, yearMonth } from './yearAhead.ts'
 
 export const ziwei: ArtModule = {
   ...ziweiBase,
   info: { en: systemInfo('ziwei'), th: SYSTEMS_TH.ziwei },
   goodDays: ziweiDay,
+  goodDaysFocus: purposeFocus,
   match: { read: (a, b, purpose, { lang }) => ziweiMatch(a, b, purpose, lang), skip: 'needsTime' },
   export: ziweiExport,
   exportSize: { perDay: 190, profile: 1200 },

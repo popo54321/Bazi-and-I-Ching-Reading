@@ -1,7 +1,7 @@
 // The Export page's saved choices (arts, time frame, place, what to include)
 // and the small helpers its parts share.
 import type { PersonResult } from '../../people/usePerson.ts'
-import type { NameEntry } from '../../arts/numerology/names.ts'
+import type { NameEntry } from '../../arts/personData.ts'
 import type { ExportPerson, PlaceChoice } from '../../export/calendar/context.ts'
 import { DEFAULT_INCLUDE, EXPORT_ARTS, type Include } from '../../export/calendar/document.ts'
 import { PRESETS, presetRange, type PresetId } from '../../export/calendar/range.ts'
