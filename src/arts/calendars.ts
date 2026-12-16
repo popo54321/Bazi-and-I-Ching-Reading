@@ -1,7 +1,7 @@
 // Each art's calendar on the Calendar tab, kept apart from registry.ts (no React
 // there) and from views.ts (the Readings page's parts).
 import { CalendarView } from '../calendar/CalendarView'
-import ThaiCalendar from '../systems/thai/ThaiCalendar'
+import ThaiCalendar from './thai/ThaiCalendar'
 import WesternCalendar from './western/WesternCalendar'
 import NineStarCalendar from '../systems/ninestar/NineStarCalendar'
 import SajuCalendar from '../systems/saju/SajuCalendar'

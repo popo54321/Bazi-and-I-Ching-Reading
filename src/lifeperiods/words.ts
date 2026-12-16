@@ -4,7 +4,7 @@
 // have one (Bazi's godShort, the Vedic planetPlain, numerology's shortTheme, Nine Star Ki's
 // PERIOD_PLAIN); the rest are written here.
 import type { PalaceName } from '../systems/ziwei/ziwei'
-import type { DayPlanet } from '../systems/thai/thai'
+import type { DayPlanet } from '../arts/thai/thai'
 import type { Sign } from '../astro/ephemeris'
 import type { Lang } from '../i18n/lang'
 import { TH } from './words.th'

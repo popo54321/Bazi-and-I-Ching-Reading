@@ -8,14 +8,10 @@ import type { YMD } from '../core/time'
 import { STARS } from '../systems/ninestar/ninestar'
 import { TH as NINESTAR_TH } from '../systems/ninestar/words.th'
 import { vedicFromChart } from '../systems/vedic/reading'
-import { chineseDayLuck, chineseLuck, nineStarLuck, thaiDayLuck, thaiPersonDayLuck, thaiPersonLuck, vedicDayLuck, vedicLuck, vedicPersonDayLuck, type ArtLuck, type ThaiPlanet } from './lucky'
+import { chineseDayLuck, chineseLuck, nineStarLuck, vedicDayLuck, vedicLuck, vedicPersonDayLuck, type ArtLuck } from './lucky'
 import { safe } from '../core/text'
 
 // ---------- For a person ----------
-
-export function thaiPerson(p: GdPerson): ArtLuck | null {
-  return p.thaiPlanet ? thaiPersonLuck(p.thaiPlanet as ThaiPlanet) : null
-}
 
 export function baziPerson(p: GdPerson): ArtLuck {
   const dm = p.pillars.find((x) => x.key === 'day')!.stem
@@ -47,10 +43,6 @@ function vedicStart(chart: ChartResult) {
     vedicCache.set(chart, v ? { firstSign: v.lagnaKnown ? v.lagna.sign : v.grahas[1].sign, lagnaKnown: v.lagnaKnown } : null)
   }
   return vedicCache.get(chart)!
-}
-
-export function thaiDay(_date: YMD, weekday: number, person: GdPerson | null): ArtLuck {
-  return person?.thaiPlanet ? thaiPersonDayLuck((weekday + 1) as ThaiPlanet, person.thaiPlanet as ThaiPlanet) : thaiDayLuck((weekday + 1) as ThaiPlanet)
 }
 
 export function baziDay(date: YMD, _weekday: number, person: GdPerson | null): ArtLuck | null {

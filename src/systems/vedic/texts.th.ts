@@ -1,7 +1,7 @@
 // Thai tables for the detailed Hindu astrology reading. Same shapes as the
 // English tables in texts.ts. Signs, houses and planets use the words Thai
 // astrology already uses (ราศีเมษ, ภพ, ดาวพฤหัสบดี, ฤกษ์), as in
-// src/systems/thai/words.th.ts; Sanskrit terms are written in Thai script.
+// src/arts/thai/words.th.ts; Sanskrit terms are written in Thai script.
 import type { Graha } from './vedic'
 import type { GrahaText, NakText, SignText } from './words'
 

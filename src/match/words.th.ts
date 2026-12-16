@@ -15,12 +15,13 @@ import { TH as FS } from '../systems/flyingstars/words.th'
 import type { MansionStar } from '../systems/flyingstars/flyingstars'
 import { HUA_TH, PALACE_TH } from '../systems/ziwei/texts.th'
 import { NAKSHATRA_TH } from 'suriyayatra'
-import { DAY_PLANET_TH, S } from '../systems/thai/thai'
+import { S } from '../arts/thai/thai'
 import { GANA_TH, TARA_TH } from '../systems/vedic/texts.th'
 import type { Graha } from '../systems/vedic/vedic'
 import type { Aspect } from '../arts/western/western'
 import type { MatchWords } from './words'
 import { NUMEROLOGY_MATCH_TH } from '../arts/numerology/matchWords.th'
+import { THAI_MATCH_TH } from '../arts/thai/matchWords.th'
 
 const list = thaiList
 
@@ -40,7 +41,6 @@ const MANSION_ABOUT: Record<MansionStar, string> = {
   jueMing: 'ความสูญเสีย ความเจ็บป่วย และแผนพัง',
 }
 
-const dayTh = (p: S.DayPlanet) => (p === 8 ? 'วันพุธกลางคืน' : `วัน${DAY_PLANET_TH[p]}`)
 
 export const VARNA = ['กษัตริย์', 'แพศย์', 'ศูทร', 'พราหมณ์']
 export const VASHYA = ['สัตว์สี่เท้า', 'มนุษย์', 'สัตว์น้ำ', 'สัตว์ป่า', 'แมลง']
@@ -191,32 +191,7 @@ export const TH: MatchWords = {
   sharedDirs: (bond, dirs) => `ทิศที่ดีกับทั้งคู่ (สำหรับ${{ love: 'หัวเตียงหรือโซฟาที่ใช้ร่วมกัน', work: 'โต๊ะทำงานหรือที่นั่งประชุมร่วมกัน', kin: 'โต๊ะกินข้าวหรือโซฟาที่ใช้ร่วมกัน' }[bond]}) ${list(dirs.map((d) => `ทิศ${NS.palace[d]}`))}`,
   noShared: 'ไม่มีทิศไหนดีกับทั้งคู่ ให้แต่ละคนหันไปทางทิศที่ดีที่สุดของตัวเอง',
 
-  place: {
-    บริวาร: { en: 'คนรอบตัว', text: 'เป็นคนในวงเดียวกัน' },
-    อายุ: { en: 'สุขภาพ', text: 'อยู่ข้างกันอย่างสม่ำเสมอในชีวิตประจำวัน' },
-    เดช: { en: 'อำนาจ', text: 'ช่วยเสริมบารมีและความมั่นใจ' },
-    ศรี: { en: 'โชคลาภ', text: 'นำโชคลาภและสิริมงคลมาให้' },
-    มูละ: { en: 'ฐานะ', text: 'ช่วยสร้างบ้านและเก็บเงิน' },
-    อุตสาหะ: { en: 'ความเพียร', text: 'ทำงานหนักไปด้วยกันได้' },
-    มนตรี: { en: 'ผู้อุปถัมภ์', text: 'คอยปกป้อง ให้คำปรึกษา และหนุนหลัง' },
-    กาลกิณี: { en: 'อัปมงคล', text: 'นำอุปสรรคและการทะเลาะมาให้ ถือเป็นตำแหน่งที่แย่ที่สุดสำหรับคู่' },
-  },
-  pair: { mit: 'ช่วยเหลือกัน', sompon: 'ต่างเสริมกำลังให้กัน', thatu: 'ทำงานเข้ากันได้เอง', sattru: 'ขัดกัน' },
-  bornOn: (pa, pb) => `เกิด${dayTh(pa)}กับ${dayTh(pb)}`,
-  sameDay: (h) => `${h} เกิดวันเดียวกัน จึงคิดคล้ายกัน`,
-  pairLine: (h, th, pair) => `${h} ดาวประจำวันเกิดเป็น${th} ${pair}`,
-  taksa: (me, o, place) => `ในทักษาของ ${me} วันเกิดของ ${o} ตกที่${place} (${TH.place[place].en}) ${o} ${TH.place[place].text}`,
-  signHead: (label, a, sa, b, sb) => `${label} ${a} ราศี${S.SIGN_TH[sa]} ${b} ราศี${S.SIGN_TH[sb]}`,
-  sign: {
-    kum: (h) => `${h} อยู่ราศีเดียวกัน (กุม) มองโลกคล้ายกัน`,
-    trikon: (h) => `${h} เป็นตรีโกณกัน (ห่างกันห้าราศี) เข้ากันง่ายที่สุด`,
-    yok: (h) => `${h} เป็นโยคกัน (ห่างกันสามราศี) ช่วยเหลือและเป็นมิตร`,
-    leng: (h) => `${h} เล็งกัน (อยู่ตรงข้ามกัน) ดึงดูดกันแรงแต่มีแรงตึงอยู่บ้าง`,
-    hard: (h) => `${h} ห่างกันหกและแปดราศี เป็นมุมที่ขัดกันและมีเรื่องกระทบกระทั่ง`,
-    next: (h) => `${h} อยู่ติดกัน (ราศีที่สองและสิบสอง) มีอะไรเหมือนกันน้อย`,
-  },
-  risingSigns: 'ลัคนา',
-  moonSigns: 'ราศีของดาวจันทร์ (ต้องรู้เวลาเกิดทั้งคู่จึงจะดูลัคนาได้)',
+  ...THAI_MATCH_TH,
 
   kootaName: (k) => KOOTA[k],
   varna: (b, g) => `วรรณะ${VARNA[b]}กับ${VARNA[g]} ดูความเชื่อและมุมมองทางธรรม`,

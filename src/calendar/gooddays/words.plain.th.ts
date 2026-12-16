@@ -4,8 +4,7 @@
 // plain already. Today and the other pages keep using TH, so their text does not change.
 import type { Branch, PillarName } from '../../core/ganzhi'
 import type { Role } from '../purposes'
-import { DAY_PLANET_TH, S } from '../../systems/thai/thai'
-import { TH as THAI } from '../../systems/thai/words.th'
+import { THAI_GD_PLAIN_TH } from '../../arts/thai/goodDaysWords.th'
 import type { Rokuyo, Star } from '../../systems/ninestar/ninestar'
 import { HOLIDAY_TH, OFFICER_TH } from '../../systems/saju/almanac.th'
 import { NUMEROLOGY_GD_PLAIN_TH } from '../../arts/numerology/goodDaysWords.th'
@@ -13,7 +12,7 @@ import type { Hua, PalaceName } from '../../systems/ziwei/ziwei'
 import { KARANA_NAME_TH, LUNAR_MONTH_TH, TARA_TH, WEEKDAY_TH, YOGA_NAME_TH, tithiNameTh } from '../../systems/vedic/texts.th'
 import { karanaName } from '../../systems/vedic/vedic'
 import type { FsMansion, GoodDaysWords, NakClass } from './words'
-import { ANIMAL, ANIMAL_LIST, CHOG, CHOG_GLOSS, DAY, EL, FS_NAME, NAK, ROKUYO, SON_DIR, TH, act, acts, dirs, god, ja2, ko, list, officer } from './words.th'
+import { ANIMAL, ANIMAL_LIST, CHOG, CHOG_GLOSS, EL, FS_NAME, NAK, ROKUYO, SON_DIR, TH, act, acts, dirs, god, ja2, ko, list, officer } from './words.th'
 import { addTerm, joinTermed, pt, termOf, textOf, withTerm } from './term'
 import { WESTERN_GD_PLAIN_TH } from '../../arts/western/goodDaysWords.plain.th'
 
@@ -49,7 +48,6 @@ const splitHead = (s: string) => {
   return i < 0 ? s : withTerm(s.slice(i + 2), s.slice(0, i))
 }
 const mapHours = (r: Record<Rokuyo, string[]>) => Object.fromEntries(Object.entries(r).map(([k, xs]) => [k, xs.map(splitHead)])) as Record<Rokuyo, string[]>
-const reukText = (r: S.ReukGroup) => THAI.reuk[r].replace(/^ฤกษ์ของ\S+\s*/, '')
 /** Korean holidays that HOLIDAY_TH does not name. */
 const HOLIDAY_MORE: Record<string, string> = { 섣달그믐: 'วันสิ้นปีตามจันทรคติ (วันหยุด)', 동지: 'วันเหมายัน (กินโจ๊กถั่วแดง)', 한식: 'วันฮันชิก (กินอาหารเย็น ไปไหว้หลุมศพ)' }
 const holidayName = (h: { ko: string; en: string }) => HOLIDAY_TH[h.ko] ?? HOLIDAY_MORE[h.ko] ?? h.en
@@ -104,42 +102,7 @@ export const PLAIN_TH: GoodDaysWords = {
     },
   },
 
-  thai: {
-    ...TH.thai,
-    thongchai: withTerm('วันในสัปดาห์ที่ดีที่สุดของปีนี้ เหมาะกับการเริ่มงาน', 'วันธงชัย'),
-    athibodi: withTerm('เหมาะกับรับตำแหน่ง และติดต่อเจ้านายหรือผู้ใหญ่', 'วันอธิบดี'),
-    ubatBlock: withTerm('วันร้ายประจำปีนี้ ตำราห้ามจัดงานแต่ง เปิดกิจการ และงานมงคลอื่น', 'วันอุบาทว์'),
-    ubat: withTerm('วันร้ายประจำปีนี้', 'วันอุบาทว์'),
-    lokaBlock: withTerm('วันที่ร้ายที่สุดของปีนี้สำหรับเริ่มเรื่องใหม่', 'วันโลกาวินาศ'),
-    loka: withTerm('วันไม่ดีประจำปีนี้', 'วันโลกาวินาศ'),
-    goodDithi: (names) => withTerm('ค่ำนี้เป็นวันดีตามตำรา', `ดิถี ${list(names)}`),
-    banBlock: (names) => withTerm('ตำราห้ามจัดงานมงคลในค่ำนี้', list(names)),
-    ban: (names) => withTerm('ค่ำนี้ตำราห้ามไว้', list(names)),
-    badDithi: (names) => withTerm('ค่ำนี้ไม่ดีตามตำรา', `ดิถี ${list(names)}`),
-    akkhaniroth: (th) => withTerm(`ตำราห้าม${th}ในวันนี้`, 'ดิถีอัคนิโรธ'),
-    kalakiniBlock: (wd) => withTerm(`${DAY[wd]}เป็นวันอัปมงคลของคนที่เกิดวันเดียวกับคุณ เลี่ยงเรื่องสำคัญทุกอย่าง`, 'วันกาลกิณี ตามทักษา'),
-    kalakini: (wd) => withTerm(`${DAY[wd]}เป็นวันอัปมงคลของคุณ`, 'วันกาลกิณี'),
-    placeServes: (wd, place) => withTerm(`${DAY[wd]}ให้${THAI.taksa[place].text}กับคุณ ช่วยเรื่องนี้ได้`, `วัน${place} ตามทักษา`),
-    placeGood: (wd, place) => withTerm(`${DAY[wd]}เป็นวันดีของคุณ (${THAI.taksa[place].en})`, `วัน${place} ตามทักษา`),
-    samrot7: (friday) => withTerm(`เลี่ยงแต่งงานวันขึ้นหรือแรม 7 ค่ำ${friday ? ' โดยเฉพาะถ้าตรงกับวันศุกร์' : ''}`, 'สมรส 7'),
-    riangmon: withTerm('วันแต่งงานตามธรรมเนียม', 'ดิถีเรียงหมอน'),
-    phaophi15: withTerm('เลี่ยงเผาศพวัน 15 ค่ำ', 'เผาผี 15'),
-    reukSuits: (r) => withTerm(`ดวงจันทร์ช่วงเช้าเข้ากับเรื่องนี้ ${reukText(r)}`, S.REUK_TH[r]),
-    reukHarsh: (r) => withTerm(`ดวงจันทร์ช่วงเช้าอยู่ตำแหน่งร้าย ${reukText(r)}`, `${S.REUK_TH[r]} ฤกษ์ร้าย`),
-    reukPlain: (r) => withTerm(`ดวงจันทร์ช่วงเช้า ${reukText(r)}`, S.REUK_TH[r]),
-    best: (o) =>
-      withTerm(`${o.from}–${o.to}${o.why.length ? `: ${list(o.why.map(textOf))}` : ''}`, `ยามอัฐกาล ยาม${o.night ? 'กลางคืน' : 'กลางวัน'}ที่ ${o.index} ดาว${DAY_PLANET_TH[o.planet]}`, ...o.why.map(termOf)),
-    yourPlanet: (place) => withTerm(`ดาวประจำช่วงนี้ดีกับคุณ (${THAI.taksa[place].en})`, `ดาว${place}`),
-    kalakiniPlanet: withTerm('ดาวประจำช่วงนี้เป็นดาวอัปมงคลของคุณ', 'ดาวกาลกิณี'),
-    reukName: (r) => withTerm(`ดวงจันทร์${reukText(r).split(' ')[0]}`, S.REUK_TH[r]),
-    harsh: (r) => withTerm('ดวงจันทร์อยู่ตำแหน่งร้าย', `${S.REUK_TH[r]} ฤกษ์ร้าย`),
-    watchLabel: (o) =>
-      withTerm(`ช่วง${o.night ? 'กลางคืน' : 'กลางวัน'}ที่ ${o.index}${o.prevWeekday !== null ? ` ของคืน${DAY[o.prevWeekday]}` : ''}`, `ยาม${o.night ? 'กลางคืน' : 'กลางวัน'} ดาว${DAY_PLANET_TH[o.planet]}`),
-    slotsNote: withTerm(
-      'แบ่งวันเป็นช่วงละชั่วโมงครึ่ง กลางวันแปดช่วงเริ่ม 06:00 กลางคืนแปดช่วงเริ่ม 18:00 ให้คะแนนแต่ละช่วงจากวันเกิดของคุณและดวงจันทร์ ก่อน 06:00 ยังนับเป็นคืนของวันก่อนตามแบบไทย',
-      'ยามอัฐกาล ทักษา ฤกษ์',
-    ),
-  },
+  thai: THAI_GD_PLAIN_TH,
 
   western: WESTERN_GD_PLAIN_TH,
 

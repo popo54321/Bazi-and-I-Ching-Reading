@@ -2,7 +2,7 @@ import { computeChart, type ChartInput, type ChartResult } from '../chart/engine
 import { chartForArt, type ThaiDayStart } from '../chart/engine/artTime'
 import type { TimeNote, TimeNotes } from '../chart/ChartForm'
 import { birthWeekday } from 'suriyayatra'
-import { thaiDayStart } from '../systems/thai/thai'
+import { thaiDayStart } from '../arts/thai/thai'
 import { formToInput, type FormState } from '../chart/formState'
 import { BRANCH_INFO, type Branch } from '../core/ganzhi'
 import type { ZiHourRule } from '../shared/settings'

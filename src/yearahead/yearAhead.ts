@@ -14,9 +14,9 @@ import { monthPeriod, solarYearMonth, yearPeriod, type Palace } from '../systems
 import { PALACE_THEME } from '../systems/ninestar/texts'
 import { flowMonth, periodFor, type ZiweiChart } from '../systems/ziwei/ziwei'
 import { sajuChart, seun } from '../systems/saju/saju'
-import { thaiChart, upcomingTransits, type Body } from '../systems/thai/thai'
+import { thaiHighlights, thaiYaMonth, type Highlight } from '../arts/thai/yearAhead'
 import { pick, type Lang } from '../i18n/lang'
-import { EN, YA_WORDS, type ThaiPoint, type ThaiTrigger, type YaWords } from './words'
+import { EN, YA_WORDS, type YaWords } from './words'
 import { PLAIN_LUCK, plainFacts } from '../chart/plainLuck'
 import { safeOr } from '../core/text'
 import { msOf, ymdOf } from './dates'
@@ -186,7 +186,7 @@ function ziweiEvents(c: ZiweiChart, from: number, to: number, w: YaWords): YaEve
   return out
 }
 
-// ---------- Saju and Thai: dated events only ----------
+// ---------- Saju: dated events only ----------
 
 function sajuEvents(p: GdPerson, from: number, to: number, w: YaWords): YaEvent[] {
   const out: YaEvent[] = []
@@ -201,37 +201,6 @@ function sajuEvents(p: GdPerson, from: number, to: number, w: YaWords): YaEvent[
     out.push({ art: 'saju', date: d, tone: 'hard', title: w.saju.title(s.samjae), text: w.saju.text, term: w.saju.term(s.stem, s.branch, s.samjae) })
   }
   return out
-}
-
-type Highlight = ReturnType<typeof upcomingTransits>[number]
-
-function thaiHighlights(p: GdPerson, from: number, to: number): Highlight[] {
-  const c = thaiChart(p.chart, new Date(from))
-  return upcomingTransits(c, Math.ceil((to - from) / 2_629_746_000) + 1).filter((h) => msOf(h.window.to) >= from && msOf(h.window.from) < to)
-}
-
-/** One Thai trigger as facts: a slow planet's sign change (or the Sun's) setting off birth points. */
-function thaiTrigger(h: Highlight): ThaiTrigger {
-  const pts = (kum: boolean) => h.hits.filter((x) => (x.aspect === 'kum') === kum).map((x) => x.point as ThaiPoint)
-  const houses = [...new Set(h.hits.flatMap((x) => x.effectHouses.map((e) => e.house)))]
-  return { body: h.body as Body, sign: h.sign, joins: pts(true), faces: pts(false), houses, from: h.window.from, to: h.window.to }
-}
-
-function thaiMonth(all: Highlight[], y: number, m: number, w: YaWords): ArtMonth | null {
-  const hs = all.filter((h) => h.window.from.year === y && h.window.from.month === m)
-  if (!hs.length) return null
-  const ts = hs.map(thaiTrigger)
-  // The parts of life touched most often lead the title.
-  const count = new Map<number, number>()
-  for (const t of ts) for (const x of t.houses) count.set(x, (count.get(x) ?? 0) + 1)
-  const houses = [...count.keys()].sort((a, b) => count.get(b)! - count.get(a)!)
-  return {
-    art: 'thai',
-    tone: 'neutral',
-    title: w.thai.title(houses),
-    text: w.thai.join(ts.map(w.thai.trigger)),
-    term: w.thai.joinTerms(ts.map(w.thai.term)),
-  }
 }
 
 // ---------- Together ----------
@@ -262,7 +231,7 @@ const MONTH: Partial<Record<ArtId, (c: YaCtx, year: number, month: number, mid: 
   vedic: ({ vedic, w }, _y, _m, mid) => (vedic ? safeOr(() => vedicMonth(vedic, mid, w), null) : null),
   ninestar: ({ p, w }, _y, _m, mid) => safeOr(() => nineStarMonth(p, mid, w), null),
   ziwei: ({ zw, w }, year, month) => (zw ? safeOr(() => ziweiMonth(zw, year, month, w), null) : null),
-  thai: ({ thai, w }, year, month) => thaiMonth(thai, year, month, w),
+  thai: ({ thai, w }, year, month) => thaiYaMonth(thai, year, month, w),
 }
 
 /** Each art's turning dates in the window, in the same order before they are sorted by date. Moved arts give theirs in the registry (yearAhead.keyDates). */

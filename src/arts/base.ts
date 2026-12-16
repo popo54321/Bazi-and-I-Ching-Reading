@@ -4,6 +4,7 @@
 // registry.ts adds each art's code and re-exports everything here.
 import type { ArtBase, ArtId } from './types'
 import { numerologyBase } from './numerology/base'
+import { thaiBase } from './thai/base'
 import { westernBase } from './western/base'
 
 /**
@@ -150,30 +151,7 @@ export const ART_BASE: Record<ArtId, ArtBase> = {
       look: '오방색 blue (청), red (적) and yellow (황) on hanji white.',
     },
   },
-  thai: {
-    id: 'thai',
-    culture: 'thai',
-    names: {
-      short: { en: 'Thai', th: 'ไทย' },
-      native: 'ฤกษ์',
-      method: 'Thai day rules and your ทักษา',
-      seal: 'โหร',
-      calendar: { name: { en: 'Thai', th: 'ไทย' }, native: 'ปฏิทินไทย' },
-      exportLabel: ['Thai', 'โหราศาสตร์'],
-      exportTh: 'ดวงไทย',
-    },
-    theme: {
-      accent: '#1e5b3a',
-      accent2: '#a07a17',
-      accent3: '#a07a17',
-      paper: '#f3f0e2',
-      card: '#fcfbf3',
-      border: '#d4cdab',
-      heading: '#184a2f',
-      font: "'Noto Serif', Georgia, 'Noto Serif Thai', 'Sukhumvit Set', 'Leelawadee UI', 'Thonburi', 'Tahoma', serif",
-      look: 'Deep green and temple gold.',
-    },
-  },
+  thai: thaiBase,
   vedic: {
     id: 'vedic',
     culture: 'indian',

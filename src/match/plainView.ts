@@ -10,21 +10,21 @@ import type { MansionStar } from '../systems/flyingstars/flyingstars'
 import { MANSION_TEXT } from '../systems/flyingstars/texts'
 import type { Relation } from '../systems/ninestar/ninestar'
 import { NUMEROLOGY_MATCH_PLAIN_EN, type NumerologyMatchPlainWords } from '../arts/numerology/matchWords'
+import { THAI_MATCH_PLAIN_EN, type ThaiMatchPlainWords } from '../arts/thai/matchWords'
 import { elKo } from '../systems/saju/korean'
-import { DAY_PLANET_TH, SIGN_EN as THAI_SIGN_EN, S } from '../systems/thai/thai'
 import { TARAS } from '../systems/vedic/panchang'
 import type { Graha } from '../systems/vedic/vedic'
 import type { Aspect } from '../arts/western/western'
 import type { PalaceName } from '../systems/ziwei/ziwei'
 import type { Lang } from '../i18n/lang'
-import { GANA, NADI, VARNA, VASHYA, YONI, type BranchKind, type KootaId, type PairKind, type SignKind, type TaksaPlace } from './words'
+import { GANA, NADI, VARNA, VASHYA, YONI, type BranchKind, type KootaId } from './words'
 import { TH } from './plainView.th'
 import type { ArtId } from '../arts/types'
 
 type Hua = '祿' | '權' | '科' | '忌'
 export type SajuNeed = '용신' | '희신' | '기신' | '구신'
 
-export interface MatchPlainWords extends NumerologyMatchPlainWords {
+export interface MatchPlainWords extends NumerologyMatchPlainWords, ThaiMatchPlainWords {
   // The page
   looksAt: (method: string) => string
   details: (art: string) => string
@@ -79,18 +79,6 @@ export interface MatchPlainWords extends NumerologyMatchPlainWords {
   diffGroup: string
   groupTerm: (a: string, ga: 'East' | 'West', b: string, gb: 'East' | 'West') => string
 
-  // Thai
-  sameDay: (p: S.DayPlanet) => string
-  bornTerm: (pa: S.DayPlanet, pb: S.DayPlanet) => string
-  pair: Record<PairKind, string>
-  pairTerm: (k: PairKind, pa: S.DayPlanet, pb: S.DayPlanet) => string
-  taksa: Record<TaksaPlace, (me: string, other: string) => string>
-  taksaTerm: (me: string, other: string, place: TaksaPlace) => string
-  signWhere: { rising: string; moon: string }
-  sign: Record<SignKind, string>
-  signLine: (where: string, kind: string) => string
-  signTerm: (rising: boolean, sa: number, sb: number, kind: SignKind) => string
-
   // Hindu
   moonStars: string
   groomSide: (boy: string) => string
@@ -128,7 +116,6 @@ export interface MatchPlainWords extends NumerologyMatchPlainWords {
   elementTerm: (body: 'Sun' | 'Moon', x: string, y?: string) => string
 }
 
-const WEEKDAY: Record<S.DayPlanet, string> = { 1: 'Sunday', 2: 'Monday', 3: 'Tuesday', 4: 'Wednesday', 5: 'Thursday', 6: 'Friday', 7: 'Saturday', 8: 'Wednesday night' }
 const BRANCH_FRAG: Record<BranchKind, string> = {
   same: 'you share the same rhythm and habits',
   combine: 'you bond very closely',
@@ -236,38 +223,7 @@ const EN: MatchPlainWords = {
   diffGroup: 'A direction that suits one of you rarely suits the other, so give each person their own spot.',
   groupTerm: (a, ga, b, gb) => (ga === gb ? `both ${ga} group, ${ga === 'East' ? '東四命' : '西四命'}` : `${a} ${ga} group, ${b} ${gb} group (東四命, 西四命)`),
 
-  sameDay: (p) => `You were both born on a ${WEEKDAY[p]}, so you think alike.`,
-  bornTerm: (pa, pb) => `born on ${DAY_PLANET_TH[pa]} and ${DAY_PLANET_TH[pb]}`,
-  pair: {
-    mit: 'Your birth days make a friendly pair: you help each other.',
-    sompon: 'Your birth days make a well-matched pair: each of you makes the other stronger.',
-    thatu: 'Your birth days share an element, so you work together easily.',
-    sattru: 'Your birth days make an enemy pair: you can rub each other up the wrong way.',
-  },
-  pairTerm: (k, pa, pb) => `${S.PAIR_TH[k]}: ${WEEKDAY[pa]} ${DAY_PLANET_TH[pa]}, ${WEEKDAY[pb]} ${DAY_PLANET_TH[pb]}`,
-  taksa: {
-    บริวาร: (me, o) => `${o} is part of ${me}'s inner circle.`,
-    อายุ: (me, o) => `${o} is a steady, everyday presence for ${me}.`,
-    เดช: (me, o) => `${o} lifts ${me}'s standing and confidence.`,
-    ศรี: (me, o) => `${o} brings ${me} luck and good fortune.`,
-    มูละ: (me, o) => `${o} helps ${me} build a home and savings.`,
-    อุตสาหะ: (me, o) => `${o} and ${me} work hard together.`,
-    มนตรี: (me, o) => `${o} protects, advises and backs ${me}.`,
-    กาลกิณี: (me, o) => `${o} can bring ${me} setbacks and quarrels. By the Thai birth-day rules this is the worst spot.`,
-  },
-  taksaTerm: (me, o, place) => `ทักษา: ${o}'s birth day is ${me}'s ${place}`,
-  signWhere: { rising: 'In how you come across', moon: 'In your feelings' },
-  sign: {
-    kum: 'you are alike',
-    trikon: 'you get on very easily',
-    yok: 'you are friendly and helpful to each other',
-    leng: 'there is a strong pull, with some tension',
-    hard: 'your styles grate, so expect friction',
-    next: 'you have little in common',
-  },
-  signLine: (where, kind) => `${where}, ${kind}.`,
-  signTerm: (rising, sa, sb, k) =>
-    `${rising ? 'ลัคนา rising signs' : 'Moon signs (the rising sign needs both birth times)'}: ${THAI_SIGN_EN[sa]} ${S.SIGN_TH[sa]} + ${THAI_SIGN_EN[sb]} ${S.SIGN_TH[sb]}, ${SIGN_TERM[k]}`,
+  ...THAI_MATCH_PLAIN_EN,
 
   groomSide: (boy) => `The old rules are written for a bride and groom, so ${boy} is read on the groom's side here.`,
   noTimes: 'Without both birth times the Moon can be a few degrees out, and how you come across (the rising sign) is left out.',
@@ -344,8 +300,6 @@ const MANSION_PLAIN: Record<MansionStar, string> = {
   wuGui: 'betrayal and accidents',
   jueMing: 'loss, illness and broken plans',
 }
-
-export const SIGN_TERM: Record<SignKind, string> = { kum: 'กุม', trikon: 'ตรีโกณ', yok: 'โยค', leng: 'เล็ง', hard: '6/8', next: '2/12' }
 
 export const MATCH_PLAIN: Record<Lang, MatchPlainWords> = { en: EN, th: TH }
 export { EN as PLAIN_EN }

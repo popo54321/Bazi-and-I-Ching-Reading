@@ -14,10 +14,8 @@ import { starName } from './ninestar/reading'
 import { NUMEROLOGY_TOGETHER_EN, type NumerologyTogetherWords } from '../arts/numerology/togetherWords'
 import { elKo } from './saju/korean'
 import { VERDICT_KO } from './saju/texts'
-import type { DayPlanet, YMD } from './thai/thai'
-import { DAY_PLANET_EN, SIGN_EN as THAI_SIGN_EN } from './thai/thai'
-import { fmtDate as thaiDate } from './thai/reading'
-import { WEEKDAY_TEXT } from './thai/texts'
+import { SIGN_EN as THAI_SIGN_EN } from '../arts/thai/thai'
+import { THAI_TOGETHER_EN, type ThaiTogetherWords } from '../arts/thai/togetherWords'
 import { NAKSHATRAS, RASHI, SIGN_EN as VEDIC_SIGN_EN, type Graha } from './vedic/vedic'
 import type { Dignity, ElementW } from '../arts/western/western'
 import { MAIN_STAR_TEXT, PALACE_TEXT } from './ziwei/texts'
@@ -93,17 +91,7 @@ export interface TogetherWords {
     samjae: string
     samjaeValue: (from: number, to: number) => string
   }
-  thai: {
-    born: string
-    bornValue: (p: DayPlanet) => string
-    rising: string
-    moon: string
-    sign: (s: number) => string
-    maha: string
-    mahaValue: (p: DayPlanet, start: YMD, end: YMD) => string
-    animal: string
-    animalValue: (en: string, th: string) => string
-  }
+  thai: ThaiTogetherWords
   vedic: {
     lagna: (known: boolean) => string
     sign: (s: number) => string
@@ -220,17 +208,7 @@ export const EN: TogetherWords = {
     samjae: '삼재 Three troubles',
     samjaeValue: (a, b) => `${a} to ${b}`,
   },
-  thai: {
-    born: 'Born on',
-    bornValue: (p) => `${WEEKDAY_TEXT[p].day} (${DAY_PLANET_EN[p]}), lucky colour ${WEEKDAY_TEXT[p].colour}`,
-    rising: 'ลัคนา Rising sign',
-    moon: 'Moon',
-    sign: (s) => `${THAI_SIGN_EN[s]}`,
-    maha: 'มหาทักษา Life period',
-    mahaValue: (p, a, b) => `${DAY_PLANET_EN[p]} period, ${thaiDate(a)} to ${thaiDate(b)}`,
-    animal: 'Year animal',
-    animalValue: (en, th) => `${en} (ปี${th})`,
-  },
+  thai: THAI_TOGETHER_EN,
   vedic: {
     lagna: (known) => (known ? 'Lagna (rising sign)' : 'Chandra lagna (Moon as first house)'),
     sign: (s) => `${RASHI[s]} (${VEDIC_SIGN_EN[s]})`,

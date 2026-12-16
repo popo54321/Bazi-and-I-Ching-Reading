@@ -13,12 +13,11 @@ import { chineseDay } from '../calendar/gooddays/chinese'
 import { flyingStarsDay } from '../calendar/gooddays/flyingstars'
 import { japaneseDay } from '../calendar/gooddays/japanese'
 import { koreanDay } from '../calendar/gooddays/korean'
-import { thaiDay } from '../calendar/gooddays/thai'
 import { vedicDay } from '../calendar/gooddays/vedic'
 import { ziweiDay } from '../calendar/gooddays/ziwei'
 import { baziExport, flyingStarsExport, ziweiExport } from '../export/calendar/arts/chinese'
 import { nineStarExport, sajuExport } from '../export/calendar/arts/eastAsia'
-import { thaiExport, vedicExport } from '../export/calendar/arts/south'
+import { vedicExport } from '../export/calendar/arts/south'
 import { bazi as baziArticle } from '../learn/articles/bazi'
 import { bazi as baziArticleTh } from '../learn/articles/bazi.th'
 import { flyingstars as flyingstarsArticle } from '../learn/articles/flyingstars'
@@ -27,19 +26,18 @@ import { ninestar as ninestarArticle } from '../learn/articles/ninestar'
 import { ninestar as ninestarArticleTh } from '../learn/articles/ninestar.th'
 import { saju as sajuArticle } from '../learn/articles/saju'
 import { saju as sajuArticleTh } from '../learn/articles/saju.th'
-import { thai as thaiArticle } from '../learn/articles/thai'
-import { thai as thaiArticleTh } from '../learn/articles/thai.th'
 import { vedic as vedicArticle } from '../learn/articles/vedic'
 import { vedic as vedicArticleTh } from '../learn/articles/vedic.th'
 import { ziwei as ziweiArticle } from '../learn/articles/ziwei'
 import { ziwei as ziweiArticleTh } from '../learn/articles/ziwei.th'
 import * as luck from '../lucky/byArt'
 import { baziMatch, fengShuiMatch, nineStarMatch, sajuMatch, ziweiMatch } from '../match/east'
-import { thaiMatch, vedicMatch } from '../match/south'
+import { vedicMatch } from '../match/south'
 import { systemInfo } from '../systems/systems'
 import { SYSTEMS_TH } from '../systems/systems.th'
 import { ART_BASE } from './base'
 import { numerology } from './numerology'
+import { thai } from './thai'
 import type { ArtBase, ArtId, ArtModule } from './types'
 import { western } from './western'
 
@@ -89,14 +87,7 @@ export const ARTS: Record<ArtId, ArtModule> = {
     exportSize: { perDay: 210, profile: 2200 },
     article: { en: sajuArticle, th: sajuArticleTh },
   }),
-  thai: entry('thai', {
-    goodDays: thaiDay,
-    match: { read: (a, b, purpose, { lang }) => thaiMatch(a, b, purpose, lang), skip: 'unread' },
-    export: thaiExport,
-    exportSize: { perDay: 420, profile: 1300 },
-    lucky: { person: luck.thaiPerson, day: luck.thaiDay },
-    article: { en: thaiArticle, th: thaiArticleTh },
-  }),
+  thai,
   vedic: entry('vedic', {
     goodDays: vedicDay,
     match: { read: (a, b, purpose, { lang }) => vedicMatch(a, b, purpose, lang), skip: 'unread' },

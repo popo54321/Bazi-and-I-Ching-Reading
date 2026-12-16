@@ -118,7 +118,7 @@ const DIGNITY: Record<DignityKey, { en: string; text: string }> = {
   nich: { en: 'นิจ', text: 'ดาวเป็นนิจ อยู่ในราศีที่กำลังต่ำสุด เรื่องที่ดาวดูแลมักเจออุปสรรค แต่ตำราว่าความเพียรและการคบคนดีช่วยยกดาวขึ้นได้' },
 }
 
-/** Weekdays. Colours follow THAI_COLOUR in src/lucky/lucky.ts. Strengths and cautions are split by "; ". */
+/** Weekdays. Colours follow THAI_COLOUR in src/arts/thai/lucky.ts. Strengths and cautions are split by "; ". */
 const WEEKDAY: Record<DayPlanet, WeekdayWords> = {
   1: { day: 'วันอาทิตย์', colour: 'แดง', profile: 'ตำราไทยว่าคนเกิดวันอาทิตย์ทะนงตัว มีสง่า เป็นตัวของตัวเอง เป็นผู้นำโดยธรรมชาติ และรักษาคำพูด', strengths: 'ความเป็นผู้นำ; ความใจกว้าง; ความนับถือตัวเอง', cautions: 'ความทะนง; ใจร้อน; ไม่ยอมขอความช่วยเหลือ' },
   2: { day: 'วันจันทร์', colour: 'เหลือง', profile: 'ว่ากันว่าคนเกิดวันจันทร์อ่อนโยน มีเสน่ห์ อ่อนไหว ความจำดี และมีหัวทางศิลปะ', strengths: 'ความใจดี; เสน่ห์; จินตนาการ', cautions: 'อารมณ์แปรปรวน; ขี้กังวล; ตัดสินใจไม่เด็ดขาด' },

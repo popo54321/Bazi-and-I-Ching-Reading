@@ -3,14 +3,13 @@
 // English does; Hindu terms are written in Thai script, as in the Hindu reading,
 // and Western signs and aspects use the Thai names (ราศีเมษ, กุม, ตรีโกณ…).
 // The art's settled Thai comes from its own word set: ทักษา and ฤกษ์ from
-// src/systems/thai, ตำหนัก from Zi Wei, ทิศ from Nine Star Ki, ก้านฟ้า and
+// src/arts/thai, ตำหนัก from Zi Wei, ทิศ from Nine Star Ki, ก้านฟ้า and
 // กิ่งดิน from Bazi, the 12직 and holidays from src/systems/saju/almanac.th.ts.
 import { thActivity } from '../almanac'
 import { thaiList } from '../../i18n/thai'
 import type { Branch, Element, PillarName } from '../../core/ganzhi'
 import type { Role } from '../purposes'
-import { DAY_PLANET_TH, S, type DayPlanet } from '../../systems/thai/thai'
-import { TH as THAI } from '../../systems/thai/words.th'
+import { THAI_GD_TH } from '../../arts/thai/goodDaysWords.th'
 import { TH as NS } from '../../systems/ninestar/words.th'
 import { TH as FS } from '../../systems/flyingstars/words.th'
 import { STARS, type Palace, type Rokuyo, type Star } from '../../systems/ninestar/ninestar'
@@ -21,7 +20,6 @@ import type { Hua, PalaceName } from '../../systems/ziwei/ziwei'
 import { KARANA_NAME_TH, LUNAR_MONTH_TH, TARA_TH, VARA_TH, WEEKDAY_TH, YOGA_NAME_TH, tithiNameTh } from '../../systems/vedic/texts.th'
 import { karanaName } from '../../systems/vedic/vedic'
 import type { GoodDaysWords } from './words'
-import { DAY_TH as DAY } from './weekdays'
 import { WESTERN_GD_TH } from '../../arts/western/goodDaysWords.th'
 
 export const list = thaiList
@@ -144,43 +142,7 @@ export const TH: GoodDaysWords = {
     },
   },
 
-  thai: {
-    thongchai: 'วันธงชัย วันดีที่สุดของปีนี้สำหรับเริ่มงาน',
-    athibodi: 'วันอธิบดี เหมาะกับรับตำแหน่งและติดต่อผู้ใหญ่',
-    ubatBlock: 'วันอุบาทว์ของปีนี้ ตำราห้ามทำงานมงคล',
-    ubat: 'วันอุบาทว์ของปีนี้',
-    lokaBlock: 'วันโลกาวินาศ วันร้ายที่สุดของปีนี้สำหรับเริ่มสิ่งใหม่',
-    loka: 'วันโลกาวินาศของปีนี้',
-    goodDithi: (names) => `ดิถีดี: ${list(names)}`,
-    banBlock: (names) => `วันนี้ตำราห้ามงานมงคล: ${list(names)}`,
-    ban: (names) => `วันต้องห้ามตามตำรา: ${list(names)}`,
-    badDithi: (names) => `ดิถีร้าย: ${list(names)}`,
-    akkhaniroth: (th) => `ดิถีอัคนิโรธ วันนี้ตำราห้าม${th}`,
-    kalakiniBlock: (wd) => `${DAY[wd]}เป็นวันกาลกิณีของคุณตามทักษา เลี่ยงเรื่องสำคัญทุกอย่าง`,
-    kalakini: (wd) => `${DAY[wd]}เป็นวันกาลกิณีของคุณ`,
-    placeServes: (wd, place) => `${DAY[wd]}เป็นวัน${place}ของคุณ (${THAI.taksa[place].en}: ${THAI.taksa[place].text}) ช่วยเรื่องนี้ได้`,
-    placeGood: (wd, place) => `${DAY[wd]}เป็นวัน${place}ของคุณ (${THAI.taksa[place].en})`,
-    holyPrayer: 'วันพระ วันที่ดีที่สุดสำหรับทำบุญ สวดมนต์ และไปวัด',
-    holyAvoid: 'วันพระ ธรรมเนียมเลี่ยงเรื่องนี้ในวันพระ เพราะพระสงฆ์มีกิจของท่าน',
-    noWedWednesday: 'ธรรมเนียมห้ามแต่งงานวันพุธ เพราะดาวพุธไม่นิ่ง แต่ชีวิตคู่ควรยั่งยืน',
-    samrot7: (friday) => `สมรส 7: เลี่ยงแต่งงานวันขึ้นหรือแรม 7 ค่ำ${friday ? ' โดยเฉพาะถ้าตรงกับวันศุกร์' : ''}`,
-    riangmon: 'ดิถีเรียงหมอน วันแต่งงานตามธรรมเนียม',
-    noMoveSaturday: 'ธรรมเนียมห้ามขึ้นบ้านใหม่วันเสาร์',
-    noHaircutWednesday: 'ธรรมเนียมห้ามตัดผมวันพุธ',
-    noCremationFriday: 'ธรรมเนียมห้ามเผาศพวันศุกร์',
-    phaophi15: 'เผาผี 15: เลี่ยงเผาศพวัน 15 ค่ำ',
-    reukSuits: (r) => `ช่วงเช้าดวงจันทร์ให้${S.REUK_TH[r]} (${THAI.reuk[r]}) เหมาะกับเรื่องนี้`,
-    reukHarsh: (r) => `ช่วงเช้าดวงจันทร์ให้${S.REUK_TH[r]} (${THAI.reuk[r]}) เป็นหนึ่งในสามฤกษ์ร้าย`,
-    reukPlain: (r) => `ช่วงเช้าดวงจันทร์ให้${S.REUK_TH[r]} (${THAI.reuk[r]})`,
-    best: (o) => `${o.from}–${o.to} (ยาม${o.night ? 'กลางคืน' : 'กลางวัน'}ที่ ${o.index} ดาว${DAY_PLANET_TH[o.planet]}เป็นเจ้ายาม${o.why.length ? `: ${list(o.why)}` : ''})`,
-    yourPlanet: (place) => `ดาว${place}ของคุณ`,
-    kalakiniPlanet: 'ดาวกาลกิณีของคุณ',
-    reukName: (r) => S.REUK_TH[r],
-    harsh: (r) => `${S.REUK_TH[r]} ซึ่งเป็นฤกษ์ร้าย`,
-    watchLabel: (o) => `ยาม${o.night ? 'กลางคืน' : 'กลางวัน'}ที่ ${o.index} (ดาว${DAY_PLANET_TH[o.planet as DayPlanet]})${o.prevWeekday !== null ? ` ของคืน${DAY[o.prevWeekday]}` : ''}`,
-    slotsNote:
-      'ยามอัฐกาล กลางวันแปดยามเริ่ม 06:00 กลางคืนแปดยามเริ่ม 18:00 ยามละชั่วโมงครึ่ง แต่ละยามมีดาวเป็นเจ้ายาม ให้คะแนนจากทักษาของคุณและฤกษ์ของดวงจันทร์ ก่อน 06:00 ยังนับเป็นยามกลางคืนของวันก่อนตามแบบไทย',
-  },
+  thai: THAI_GD_TH,
 
   western: WESTERN_GD_TH,
 

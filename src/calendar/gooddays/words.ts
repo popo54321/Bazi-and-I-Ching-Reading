@@ -6,8 +6,7 @@ import type { Lang } from '../../i18n/lang'
 import { enActivity } from '../almanac'
 import { BRANCH_INFO, type Branch, type Element, type Stem, type PillarName } from '../../core/ganzhi'
 import type { Role } from '../purposes'
-import { DAY_PLANET_EN, DAY_PLANET_TH, S, type DayPlanet } from '../../systems/thai/thai'
-import { REUK_TEXT, TAKSA_TEXT } from '../../systems/thai/texts'
+import { THAI_GD_EN, type ThaiGdWords } from '../../arts/thai/goodDaysWords'
 import { PALACE_EN, STARS, type Palace, type Rokuyo, type Star } from '../../systems/ninestar/ninestar'
 import type { Holiday, Officer } from '../../systems/saju/almanac'
 import { NUMEROLOGY_GD_EN, type NumerologyGdWords } from '../../arts/numerology/goodDaysWords'
@@ -18,9 +17,6 @@ import { NAKSHATRAS, YOGAS, karanaName, tithiName } from '../../systems/vedic/ve
 import { TH } from './words.th'
 import { DAY_NAME } from './weekdays'
 import { WESTERN_GD_EN, type WesternGdWords } from '../../arts/western/goodDaysWords'
-
-type Taksa = S.TaksaPlace
-type Reuk = S.ReukGroup
 
 // ---------- Facts handed to the words ----------
 
@@ -90,42 +86,7 @@ export interface GoodDaysWords {
     day: (f: ChineseDayFacts) => { reasons: string[]; warnings: string[] } | null
   }
 
-  thai: {
-    thongchai: string
-    athibodi: string
-    ubatBlock: string
-    ubat: string
-    lokaBlock: string
-    loka: string
-    goodDithi: (names: string[]) => string
-    banBlock: (names: string[]) => string
-    ban: (names: string[]) => string
-    badDithi: (names: string[]) => string
-    akkhaniroth: (th: string, en: string) => string
-    kalakiniBlock: (wd: number) => string
-    kalakini: (wd: number) => string
-    placeServes: (wd: number, place: Taksa) => string
-    placeGood: (wd: number, place: Taksa) => string
-    holyPrayer: string
-    holyAvoid: string
-    noWedWednesday: string
-    samrot7: (friday: boolean) => string
-    riangmon: string
-    noMoveSaturday: string
-    noHaircutWednesday: string
-    noCremationFriday: string
-    phaophi15: string
-    reukSuits: (r: Reuk) => string
-    reukHarsh: (r: Reuk) => string
-    reukPlain: (r: Reuk) => string
-    best: (o: { from: string; to: string; night: boolean; index: number; planet: DayPlanet; why: string[] }) => string
-    yourPlanet: (place: Taksa) => string
-    kalakiniPlanet: string
-    reukName: (r: Reuk) => string
-    harsh: (r: Reuk) => string
-    watchLabel: (o: { night: boolean; index: number; planet: DayPlanet; prevWeekday: number | null }) => string
-    slotsNote: string
-  }
+  thai: ThaiGdWords
 
   western: WesternGdWords
 
@@ -345,44 +306,7 @@ export const EN: GoodDaysWords = {
     day: () => null,
   },
 
-  thai: {
-    thongchai: `วันธงชัย Victory day: this Thai year's best weekday for starting things.`,
-    athibodi: `วันอธิบดี Lordship day: good for taking office and dealing with people above you.`,
-    ubatBlock: `วันอุบาทว์ Misfortune day of this Thai year: the textbook says avoid auspicious undertakings.`,
-    ubat: `วันอุบาทว์ Misfortune day of this Thai year.`,
-    lokaBlock: `วันโลกาวินาศ Ruin day: this Thai year's worst weekday for new beginnings.`,
-    loka: `วันโลกาวินาศ Ruin day of this Thai year.`,
-    goodDithi: (names) => `Lucky lunar day: ${names.join(', ')}.`,
-    banBlock: (names) => `The textbook bans auspicious ceremonies today: ${names.join(', ')}.`,
-    ban: (names) => `Textbook ban day: ${names.join(', ')}.`,
-    badDithi: (names) => `Unlucky lunar-day names: ${names.join(', ')}.`,
-    akkhaniroth: (th, en) => `ดิถีอัคนิโรธ: today the textbook says avoid ${th} (${en}).`,
-    kalakiniBlock: (wd) => `${DAY_NAME[wd]} is your วันกาลกิณี (Misfortune weekday in ทักษา): avoid it for anything important.`,
-    kalakini: (wd) => `${DAY_NAME[wd]} is your วันกาลกิณี (Misfortune weekday).`,
-    placeServes: (wd, place) => `${DAY_NAME[wd]} is your ${place} day (${TAKSA_TEXT[place].en}: ${TAKSA_TEXT[place].text}), which serves this purpose.`,
-    placeGood: (wd, place) => `${DAY_NAME[wd]} is your ${place} day (${TAKSA_TEXT[place].en}).`,
-    holyPrayer: 'วันพระ, a Buddhist holy day: the best day for merit, prayer and temple visits.',
-    holyAvoid: 'วันพระ: custom avoids this on a holy day, when monks keep their own observances.',
-    noWedWednesday: 'Custom says do not marry on a Wednesday (ห้ามแต่งงานวันพุธ): Mercury is unsteady and a marriage should last.',
-    samrot7: (friday) => `สมรส 7: weddings are avoided on the 7th of the waxing or waning moon${friday ? ', above all on a Friday' : ''}.`,
-    riangmon: 'ดิถีเรียงหมอน: a traditional wedding day.',
-    noMoveSaturday: 'Custom says do not move into a new house on a Saturday (ห้ามขึ้นบ้านใหม่วันเสาร์).',
-    noHaircutWednesday: 'Custom says no haircut on a Wednesday (ห้ามตัดผมวันพุธ).',
-    noCremationFriday: 'Custom says no cremation on a Friday (ห้ามเผาศพวันศุกร์).',
-    phaophi15: 'เผาผี 15: cremation is avoided on the 15th of the moon.',
-    reukSuits: (r) => `In the morning the Moon gives ${S.REUK_TH[r]} (${REUK_TEXT[r]}), which suits this purpose.`,
-    reukHarsh: (r) => `In the morning the Moon gives ${S.REUK_TH[r]} (${REUK_TEXT[r]}), one of the three harsh ฤกษ์.`,
-    reukPlain: (r) => `In the morning the Moon gives ${S.REUK_TH[r]} (${REUK_TEXT[r]}).`,
-    best: (o) => `${o.from}–${o.to} (${o.night ? 'night' : 'day'} watch ${o.index}, ruled by ${DAY_PLANET_TH[o.planet]} ${DAY_PLANET_EN[o.planet]}${o.why.length ? `: ${o.why.join(', ')}` : ''})`,
-    yourPlanet: (place) => `your ${place} planet`,
-    kalakiniPlanet: 'your กาลกิณี planet',
-    reukName: (r) => S.REUK_TH[r],
-    harsh: (r) => `harsh ${S.REUK_TH[r]}`,
-    watchLabel: (o) =>
-      `${o.night ? 'ยามกลางคืน' : 'ยามกลางวัน'} ${o.night ? 'Night' : 'Day'} watch ${o.index} (${DAY_PLANET_TH[o.planet]} ${DAY_PLANET_EN[o.planet]})${o.prevWeekday !== null ? `, ${DAY_NAME[o.prevWeekday]}'s night` : ''}`,
-    slotsNote:
-      'The ยามอัฐกาล watches, eight by day from 06:00 and eight by night from 18:00, each 1.5 hours and ruled by a planet, rated by your ทักษา and the Moon\'s ฤกษ์; before 06:00 the watches are the previous Thai day\'s night.',
-  },
+  thai: THAI_GD_EN,
 
   western: WESTERN_GD_EN,
 

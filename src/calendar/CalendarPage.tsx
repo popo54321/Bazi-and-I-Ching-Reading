@@ -7,7 +7,7 @@ import { tr, useLang } from '../i18n/lang'
 import { groupThemeStyle, themeStyle } from '../systems/themes'
 import { usePageArt } from '../systems/pageTheme'
 import { KEYS, read, write } from '../core/store'
-import '../systems/thai/thai.css'
+import '../arts/thai/thai.css'
 import '../systems/themes.css'
 import '../people/people.css'
 
