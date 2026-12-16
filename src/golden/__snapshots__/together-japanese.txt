@@ -1,0 +1,258 @@
+
+==================== Po (en) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "本命星 Main star",
+          "value": "六白金星 (Six White Metal)"
+        },
+        {
+          "label": "月命星 Month star",
+          "value": "三碧木星 (Three Jade Wood)"
+        },
+        {
+          "label": "傾斜 Tilt palace",
+          "value": "艮宮 (north-east)"
+        },
+        {
+          "label": "Good directions for moves and travel in 2026",
+          "value": "north-west, south-west and east"
+        }
+      ],
+      "headline": "六白金星 Six White Metal, month star 三碧木星, 艮宮傾斜; this year north palace",
+      "id": "ninestar",
+      "name": "Nine Star Ki",
+      "native": "九星気学"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "agree",
+      "text": "Your main star 六白金星 is Metal, from your birth year. Your Chinese Bazi Day Master 辛, from your birth day, is Metal. Both arts give you the same element, so its qualities are strong in you.",
+      "title": "Across traditions: your element"
+    },
+    {
+      "kind": "agree",
+      "text": "This year's good Nine Star Ki directions for travel and moves include the north-west and south-west, which are also good for your Chinese Feng shui Gua 6. A move or trip that way has both on its side.",
+      "title": "Across traditions: directions in 2026"
+    }
+  ]
+}
+
+==================== Po (th) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "本命星 ดาวประจำปีเกิด",
+          "value": "六白金星 (หกขาว ธาตุทอง)"
+        },
+        {
+          "label": "月命星 ดาวประจำเดือนเกิด",
+          "value": "三碧木星 (สามเขียวหยก ธาตุไม้)"
+        },
+        {
+          "label": "傾斜 วังเอียง",
+          "value": "艮宮 (ทิศตะวันออกเฉียงเหนือ)"
+        },
+        {
+          "label": "ทิศดีสำหรับย้ายบ้านและเดินทางในปี 2026",
+          "value": "ทิศตะวันตกเฉียงเหนือ ทิศตะวันตกเฉียงใต้ และทิศตะวันออก"
+        }
+      ],
+      "headline": "六白金星 หกขาว ธาตุทอง ดาวประจำเดือน 三碧木星 艮宮傾斜 ปีนี้ดาวอยู่วังเหนือ",
+      "id": "ninestar",
+      "name": "เก้าดาว",
+      "native": "九星気学"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "agree",
+      "text": "ดาวประจำปีเกิด 六白金星 ของคุณเป็นธาตุทอง ได้จากปีเกิด ส่วนธาตุประจำตัวในดวงจีน 辛 ได้จากวันเกิด เป็นธาตุทอง ทั้งสองศาสตร์ให้ธาตุเดียวกัน ลักษณะของธาตุนี้จึงเด่นในตัวคุณ",
+      "title": "เทียบกับสายอื่น: ธาตุของคุณ"
+    },
+    {
+      "kind": "agree",
+      "text": "ทิศดีของเก้าดาวปีนี้สำหรับเดินทางและย้ายบ้านมีทิศตะวันตกเฉียงเหนือ และทิศตะวันตกเฉียงใต้ ซึ่งเป็นทิศดีของกั้ว 6 ในฮวงจุ้ยจีนด้วย ย้ายหรือเดินทางไปทางนั้นจึงมีทั้งสองศาสตร์หนุน",
+      "title": "เทียบกับสายอื่น: ทิศในปี 2026"
+    }
+  ]
+}
+
+==================== London 1987 (en) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "本命星 Main star",
+          "value": "四緑木星 (Four Green Wood)"
+        },
+        {
+          "label": "月命星 Month star",
+          "value": "九紫火星 (Nine Purple Fire)"
+        },
+        {
+          "label": "傾斜 Tilt palace",
+          "value": "離宮 (south)"
+        },
+        {
+          "label": "Good directions for moves and travel in 2026",
+          "value": "west and south-east"
+        }
+      ],
+      "headline": "四緑木星 Four Green Wood, month star 九紫火星, 離宮傾斜; this year north-east palace",
+      "id": "ninestar",
+      "name": "Nine Star Ki",
+      "native": "九星気学"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "note",
+      "text": "Your main star 四緑木星 is Wood, from your birth year. Your Chinese Bazi Day Master 丙, from your birth day, is Fire. Nine Star Ki speaks of your outer, year-born nature and Bazi of your inner self, so both elements show in you.",
+      "title": "Across traditions: your element"
+    },
+    {
+      "kind": "agree",
+      "text": "This year's good Nine Star Ki directions for travel and moves include the west, which are also good for your Chinese Feng shui Gua 2. A move or trip that way has both on its side.",
+      "title": "Across traditions: directions in 2026"
+    }
+  ]
+}
+
+==================== London 1987 (th) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "本命星 ดาวประจำปีเกิด",
+          "value": "四緑木星 (สี่เขียว ธาตุไม้)"
+        },
+        {
+          "label": "月命星 ดาวประจำเดือนเกิด",
+          "value": "九紫火星 (เก้าม่วง ธาตุไฟ)"
+        },
+        {
+          "label": "傾斜 วังเอียง",
+          "value": "離宮 (ทิศใต้)"
+        },
+        {
+          "label": "ทิศดีสำหรับย้ายบ้านและเดินทางในปี 2026",
+          "value": "ทิศตะวันตก และทิศตะวันออกเฉียงใต้"
+        }
+      ],
+      "headline": "四緑木星 สี่เขียว ธาตุไม้ ดาวประจำเดือน 九紫火星 離宮傾斜 ปีนี้ดาวอยู่วังตะวันออกเฉียงเหนือ",
+      "id": "ninestar",
+      "name": "เก้าดาว",
+      "native": "九星気学"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "note",
+      "text": "ดาวประจำปีเกิด 四緑木星 ของคุณเป็นธาตุไม้ ได้จากปีเกิด ส่วนธาตุประจำตัวในดวงจีน 丙 ได้จากวันเกิด เป็นธาตุไฟ เก้าดาวพูดถึงตัวตนด้านนอกที่มากับปีเกิด ส่วนดวงจีนพูดถึงตัวตนข้างใน ธาตุทั้งสองจึงมีให้เห็นในตัวคุณ",
+      "title": "เทียบกับสายอื่น: ธาตุของคุณ"
+    },
+    {
+      "kind": "agree",
+      "text": "ทิศดีของเก้าดาวปีนี้สำหรับเดินทางและย้ายบ้านมีทิศตะวันตก ซึ่งเป็นทิศดีของกั้ว 2 ในฮวงจุ้ยจีนด้วย ย้ายหรือเดินทางไปทางนั้นจึงมีทั้งสองศาสตร์หนุน",
+      "title": "เทียบกับสายอื่น: ทิศในปี 2026"
+    }
+  ]
+}
+
+==================== Tokyo 2000, no time (en) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "本命星 Main star",
+          "value": "九紫火星 (Nine Purple Fire)"
+        },
+        {
+          "label": "月命星 Month star",
+          "value": "五黄土星 (Five Yellow Earth)"
+        },
+        {
+          "label": "傾斜 Tilt palace",
+          "value": "離宮 (south)"
+        },
+        {
+          "label": "Good directions for moves and travel in 2026",
+          "value": "west, north-east and east"
+        }
+      ],
+      "headline": "九紫火星 Nine Purple Fire, month star 五黄土星, 離宮傾斜; this year south-east palace",
+      "id": "ninestar",
+      "name": "Nine Star Ki",
+      "native": "九星気学"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "agree",
+      "text": "Your main star 九紫火星 is Fire, from your birth year. Your Chinese Bazi Day Master 丁, from your birth day, is Fire. Both arts give you the same element, so its qualities are strong in you.",
+      "title": "Across traditions: your element"
+    },
+    {
+      "kind": "agree",
+      "text": "This year's good Nine Star Ki directions for travel and moves include the east, which are also good for your Chinese Feng shui Gua 9. A move or trip that way has both on its side.",
+      "title": "Across traditions: directions in 2026"
+    }
+  ]
+}
+
+==================== Tokyo 2000, no time (th) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "本命星 ดาวประจำปีเกิด",
+          "value": "九紫火星 (เก้าม่วง ธาตุไฟ)"
+        },
+        {
+          "label": "月命星 ดาวประจำเดือนเกิด",
+          "value": "五黄土星 (ห้าเหลือง ธาตุดิน)"
+        },
+        {
+          "label": "傾斜 วังเอียง",
+          "value": "離宮 (ทิศใต้)"
+        },
+        {
+          "label": "ทิศดีสำหรับย้ายบ้านและเดินทางในปี 2026",
+          "value": "ทิศตะวันตก ทิศตะวันออกเฉียงเหนือ และทิศตะวันออก"
+        }
+      ],
+      "headline": "九紫火星 เก้าม่วง ธาตุไฟ ดาวประจำเดือน 五黄土星 離宮傾斜 ปีนี้ดาวอยู่วังตะวันออกเฉียงใต้",
+      "id": "ninestar",
+      "name": "เก้าดาว",
+      "native": "九星気学"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "agree",
+      "text": "ดาวประจำปีเกิด 九紫火星 ของคุณเป็นธาตุไฟ ได้จากปีเกิด ส่วนธาตุประจำตัวในดวงจีน 丁 ได้จากวันเกิด เป็นธาตุไฟ ทั้งสองศาสตร์ให้ธาตุเดียวกัน ลักษณะของธาตุนี้จึงเด่นในตัวคุณ",
+      "title": "เทียบกับสายอื่น: ธาตุของคุณ"
+    },
+    {
+      "kind": "agree",
+      "text": "ทิศดีของเก้าดาวปีนี้สำหรับเดินทางและย้ายบ้านมีทิศตะวันออก ซึ่งเป็นทิศดีของกั้ว 9 ในฮวงจุ้ยจีนด้วย ย้ายหรือเดินทางไปทางนั้นจึงมีทั้งสองศาสตร์หนุน",
+      "title": "เทียบกับสายอื่น: ทิศในปี 2026"
+    }
+  ]
+}

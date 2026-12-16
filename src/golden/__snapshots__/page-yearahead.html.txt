@@ -1,0 +1,1460 @@
+
+==================== en ====================
+
+<div class="calendar year-ahead">
+<h2>Year ahead 流年</h2>
+<p class="muted">Twelve months for Po, from December 2026. Each art reads the months its own way; a month is marked good or hard when clearly more of them lean that way.</p>
+<div class="controls">
+<label>Starting<select>
+<option value="2026-12" selected="">December 2026 (this month)</option>
+<option value="2027-1">January 2027</option>
+<option value="2027-2">February 2027</option>
+<option value="2027-3">March 2027</option>
+<option value="2027-4">April 2027</option>
+<option value="2027-5">May 2027</option>
+<option value="2027-6">June 2027</option>
+<option value="2027-7">July 2027</option>
+<option value="2027-8">August 2027</option>
+<option value="2027-9">September 2027</option>
+<option value="2027-10">October 2027</option>
+<option value="2027-11">November 2027</option>
+<option value="2027-12">December 2027</option>
+</select>
+</label>
+</div>
+<div class="card ya-summary">
+<p>
+<b>Best months:</b> <!-- -->March 2027, December 2026, February 2027.</p>
+<p>
+<b>Hardest months:</b> <!-- -->no month stands out as clearly hard.</p>
+<div class="ya-strip" aria-label="Month by month">
+<span class="ya-cell good" title="December 2026: Good">Dec</span>
+<span class="ya-cell mixed" title="January 2027: Mixed">Jan</span>
+<span class="ya-cell good" title="February 2027: Good">Feb</span>
+<span class="ya-cell good" title="March 2027: Good">Mar</span>
+<span class="ya-cell mixed" title="April 2027: Mixed">Apr</span>
+<span class="ya-cell mixed" title="May 2027: Mixed">May</span>
+<span class="ya-cell mixed" title="June 2027: Mixed">Jun</span>
+<span class="ya-cell mixed" title="July 2027: Mixed">Jul</span>
+<span class="ya-cell mixed" title="August 2027: Mixed">Aug</span>
+<span class="ya-cell mixed" title="September 2027: Mixed">Sep</span>
+<span class="ya-cell mixed" title="October 2027: Mixed">Oct</span>
+<span class="ya-cell good" title="November 2027: Good">Nov</span>
+</div>
+</div>
+<h3>Dates to note</h3>
+<ul class="ya-events">
+<li>
+<span class="ya-date">1 Jan 2027</span>
+<span class="ya-art-name">Numerology</span>
+<span class="small">
+<b>Personal Year 3: a year of expression and enjoyment<!-- -->.</b> <!-- -->Life opens up. This is a social, creative, expressive year: good for writing, speaking, socialising, travel for pleasure and anything that shows your talents. The trap is scattering yourself; keep an eye on money and commitments.</span>
+</li>
+<li>
+<span class="ya-date">4 Feb 2027</span>
+<span class="ya-art-name">Bazi</span>
+<span class="small">
+<b>The 丁未 year begins (立春)<!-- -->.</b> <!-- -->Big tests and chances to take charge, and underneath it study, research and quiet time alone. For you, the stem Fire is unfavourable and the branch Earth is unfavourable. The year counts as challenging for you.</span>
+</li>
+<li>
+<span class="ya-date">4 Feb 2027</span>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="small">
+<b>New Nine Star year: your star moves to the south-west<!-- -->.</b> <!-- -->For the year, a time for groundwork. Results come slowly, so lay foundations and work steadily. It is good for health routines and family.</span>
+</li>
+<li>
+<span class="ya-date">6 Feb 2027</span>
+<span class="ya-art-name">Zi Wei</span>
+<span class="small">
+<b>Lunar New Year: the year falls in your 財帛 (Wealth) palace<!-- -->.</b> <!-- -->The year brings money and earning to the fore.</span>
+</li>
+<li>
+<span class="ya-date">10 Feb 2027</span>
+<span class="ya-art-name">Western</span>
+<span class="small">
+<b>Mercury retrograde<!-- -->.</b> <!-- -->Until 3 Mar 2027. Double-check contracts, travel plans and messages; good for reviewing and finishing.</span>
+</li>
+<li>
+<span class="ya-date">15 Apr 2027</span>
+<span class="ya-art-name">Western</span>
+<span class="small">
+<b>Your birthday (solar return)<!-- -->.</b> <!-- -->The Sun returns to its birth place and your astrological year starts again.</span>
+</li>
+<li>
+<span class="ya-date">19 Apr 2027</span>
+<span class="ya-art-name">Hindu</span>
+<span class="small">
+<b>Jupiter–Saturn sub-period begins<!-- -->.</b> <!-- -->Saturn colours the next 30 months; it is strong in your chart.</span>
+</li>
+<li>
+<span class="ya-date">11 Jun 2027</span>
+<span class="ya-art-name">Western</span>
+<span class="small">
+<b>Mercury retrograde<!-- -->.</b> <!-- -->Until 5 Jul 2027. Double-check contracts, travel plans and messages; good for reviewing and finishing.</span>
+</li>
+<li>
+<span class="ya-date">7 Oct 2027</span>
+<span class="ya-art-name">Western</span>
+<span class="small">
+<b>Mercury retrograde<!-- -->.</b> <!-- -->Until 28 Oct 2027. Double-check contracts, travel plans and messages; good for reviewing and finishing.</span>
+</li>
+</ul>
+<h3>Month by month</h3>
+<div class="card ya-key small">
+<p>
+<b>How to read the marks.</b> <!-- -->Each art gives its own mark for the month:</p>
+<ul>
+<li>
+<span class="ya-tone good">Good</span> <!-- -->the art says the month works in your favour.</li>
+<li>
+<span class="ya-tone mixed">Mixed</span> <!-- -->the art sees help and trouble in about equal measure, or nothing strong either way.</li>
+<li>
+<span class="ya-tone hard">Hard</span> <!-- -->the art warns of trouble, so take more care.</li>
+<li>
+<span class="ya-tone neutral">Not rated</span> <!-- -->the art says what the month is about but does not call it good or bad. Numerology and Thai work this way, so they are left out of the count.</li>
+</ul>
+<p>The mark beside each month comes from counting the arts that rate it. It is Good when the arts saying good outnumber those saying hard by at least a third of the arts that rate the month, Hard the other way round, and Mixed otherwise. With five arts rating, that means a lead of two.</p>
+</div>
+<div class="card ya-month ya-good">
+<h3>December 2026<!-- --> <span class="ya-tone good">Good</span>
+<span class="small muted"> <!-- -->3 of 5 say good, 1 hard</span>
+</h3>
+<ul class="ya-arts">
+<li>
+<span class="ya-art-name">Bazi</span>
+<span class="ya-tone mixed">Mixed</span>
+<span class="small">
+<b>庚子 month, from about the 6th<!-- -->.</b> <!-- -->Bold moves and rivalry, and underneath it creativity, enjoyment and better health. For you, the stem Metal is unfavourable and the branch Water is favourable.</span>
+</li>
+<li>
+<span class="ya-art-name">Hindu</span>
+<span class="ya-tone hard">Hard</span>
+<span class="small">
+<b>Jupiter period<!-- -->.</b> <!-- -->The opening sub-period of your Jupiter major period, until 19 Apr 2027. Jupiter is weak in your chart.</span>
+</li>
+<li>
+<span class="ya-art-name">Western</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>Saturn sextile your Moon<!-- -->.</b> <!-- -->Saturn sextile your Moon, Neptune conjunction your Mars and Saturn conjunction your Mercury. Also 1 lighter contact.</span>
+</li>
+<li>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>Your star in the south-east: a time of growth and connection<!-- -->.</b> <!-- -->Deals, travel and partnerships are favoured, and your good name spreads. Say yes to the right invitations.</span>
+</li>
+<li>
+<span class="ya-art-name">Zi Wei</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>Month palace: 財帛 (Wealth)<!-- -->.</b> <!-- -->The lunar month brings money and earning to the fore. 7 good days and 0 days to take care.</span>
+</li>
+<li>
+<span class="ya-art-name">Numerology</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>Personal Month 5<!-- -->.</b> <!-- -->A month to expect change, movement and new contacts.</span>
+</li>
+<li>
+<span class="ya-art-name">Thai</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>3 triggers from the moving planets (ดาวจร)<!-- -->.</b> <!-- -->Ketu in Virgo faces your Mars and Mercury (6 to 14 Dec 2026), touching partner, loss, wealth and children. Jupiter in Leo faces your Saturn (12 to 20 Dec 2026), touching fortune and work. Mars in Leo faces your Saturn (12 to 20 Dec 2026), touching fortune and work.</span>
+</li>
+</ul>
+</div>
+<div class="card ya-month ya-mixed">
+<h3>January 2027<!-- --> <span class="ya-tone mixed">Mixed</span>
+<span class="small muted"> <!-- -->2 of 5 say good, 2 hard</span>
+</h3>
+<ul class="ya-arts">
+<li>
+<span class="ya-art-name">Bazi</span>
+<span class="ya-tone hard">Hard</span>
+<span class="small">
+<b>辛丑 month, from about the 6th<!-- -->.</b> <!-- -->Friends, partners and some healthy competition, and underneath it study, research and quiet time alone. For you, the stem Metal is unfavourable and the branch Earth is unfavourable.</span>
+</li>
+<li>
+<span class="ya-art-name">Hindu</span>
+<span class="ya-tone hard">Hard</span>
+<span class="small">
+<b>Jupiter period<!-- -->.</b> <!-- -->The opening sub-period of your Jupiter major period, until 19 Apr 2027. Jupiter is weak in your chart.</span>
+</li>
+<li>
+<span class="ya-art-name">Western</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>Saturn sextile your Moon<!-- -->.</b> <!-- -->Saturn sextile your Moon, Saturn conjunction your Mercury and Jupiter trine your Sun. Also 1 lighter contact.</span>
+</li>
+<li>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="ya-tone mixed">Mixed</span>
+<span class="small">
+<b>Your star in the centre: a turning point<!-- -->.</b> <!-- -->Big new ventures are risky now, so finish what you have started and look inward.</span>
+</li>
+<li>
+<span class="ya-art-name">Zi Wei</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>Month palace: 子女 (Children)<!-- -->.</b> <!-- -->The lunar month brings children, students, creativity and pleasure to the fore. 10 good days and 2 days to take care.</span>
+</li>
+<li>
+<span class="ya-art-name">Numerology</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>Personal Month 4<!-- -->.</b> <!-- -->A month to work steadily and get organised.</span>
+</li>
+<li>
+<span class="ya-art-name">Thai</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>2 triggers from the moving planets (ดาวจร)<!-- -->.</b> <!-- -->Saturn in Pisces joins your Mars and Mercury (11 to 19 Jan 2027), touching partner, loss, wealth and children. Ketu in Virgo faces your Mars and Mercury (11 to 19 Jan 2027), touching partner, loss, wealth and children.</span>
+</li>
+</ul>
+</div>
+<div class="card ya-month ya-good">
+<h3>February 2027<!-- --> <span class="ya-tone good">Good</span>
+<span class="small muted"> <!-- -->3 of 4 say good, 1 hard</span>
+</h3>
+<ul class="ya-arts">
+<li>
+<span class="ya-art-name">Bazi</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>壬寅 month, from about the 6th<!-- -->.</b> <!-- -->Fresh ideas and breaking out of old routines, and underneath it steady earnings and responsibility. For you, the stem Water is favourable and the branch Wood is favourable.</span>
+</li>
+<li>
+<span class="ya-art-name">Hindu</span>
+<span class="ya-tone hard">Hard</span>
+<span class="small">
+<b>Jupiter period<!-- -->.</b> <!-- -->The opening sub-period of your Jupiter major period, until 19 Apr 2027. Jupiter is weak in your chart.</span>
+</li>
+<li>
+<span class="ya-art-name">Western</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>No major slow transits<!-- -->.</b> <!-- -->The slow planets make no close contact with your personal planets this month, so it runs on your own steam.</span>
+</li>
+<li>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>Your star in the north-west: a busy, productive time<!-- -->.</b> <!-- -->Work grows and people above you notice your effort. Push ahead, but watch for overwork.</span>
+</li>
+<li>
+<span class="ya-art-name">Zi Wei</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>Month palace: 兄弟 (Siblings)<!-- -->.</b> <!-- -->The lunar month brings siblings, partners and cash flow to the fore. 2 good days and 1 day to take care.</span>
+</li>
+<li>
+<span class="ya-art-name">Numerology</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>Personal Month 5<!-- -->.</b> <!-- -->A month to expect change, movement and new contacts.</span>
+</li>
+<li>
+<span class="ya-art-name">Thai</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>2 triggers from the moving planets (ดาวจร)<!-- -->.</b> <!-- -->Ketu in Leo faces your Saturn (9 to 17 Feb 2027), touching fortune and work. Mars in Leo faces your Saturn (9 to 17 Feb 2027), touching fortune and work.</span>
+</li>
+</ul>
+</div>
+<div class="card ya-month ya-good">
+<h3>March 2027<!-- --> <span class="ya-tone good">Good</span>
+<span class="small muted"> <!-- -->4 of 5 say good, 1 hard</span>
+</h3>
+<ul class="ya-arts">
+<li>
+<span class="ya-art-name">Bazi</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>癸卯 month, from about the 6th<!-- -->.</b> <!-- -->Creativity, enjoyment and better health, and underneath it opportunities, side income and a busy social life. For you, the stem Water is favourable and the branch Wood is favourable.</span>
+</li>
+<li>
+<span class="ya-art-name">Hindu</span>
+<span class="ya-tone hard">Hard</span>
+<span class="small">
+<b>Jupiter period<!-- -->.</b> <!-- -->The opening sub-period of your Jupiter major period, until 19 Apr 2027. Jupiter is weak in your chart.</span>
+</li>
+<li>
+<span class="ya-art-name">Western</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>Jupiter sextile your rising sign<!-- -->.</b> <!-- -->Jupiter sextile your rising sign.</span>
+</li>
+<li>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>Your star in the west: a time of harvest and enjoyment<!-- -->.</b> <!-- -->Money and fun flow more easily and romance is likely. Enjoy it, but keep spending in check.</span>
+</li>
+<li>
+<span class="ya-art-name">Zi Wei</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>Month palace: 命宮 (Life)<!-- -->.</b> <!-- -->The lunar month puts you yourself at the centre: a time of personal direction and new starts. 8 good days and 0 days to take care.</span>
+</li>
+<li>
+<span class="ya-art-name">Numerology</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>Personal Month 6<!-- -->.</b> <!-- -->A month to focus on home, family and responsibilities.</span>
+</li>
+<li>
+<span class="ya-art-name">Thai</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>1 trigger from the moving planets (ดาวจร)<!-- -->.</b> <!-- -->Saturn in Pisces joins your Mars and Mercury (11 to 19 Mar 2027), touching partner, loss, wealth and children.</span>
+</li>
+</ul>
+</div>
+<div class="card ya-month ya-mixed">
+<h3>April 2027<!-- --> <span class="ya-tone mixed">Mixed</span>
+<span class="small muted"> <!-- -->2 of 5 say good, 2 hard</span>
+</h3>
+<ul class="ya-arts">
+<li>
+<span class="ya-art-name">Bazi</span>
+<span class="ya-tone hard">Hard</span>
+<span class="small">
+<b>甲辰 month, from about the 6th<!-- -->.</b> <!-- -->Steady earnings and responsibility, and underneath it help from mentors, learning and rest. For you, the stem Wood is favourable and the branch Earth is unfavourable.</span>
+</li>
+<li>
+<span class="ya-art-name">Hindu</span>
+<span class="ya-tone hard">Hard</span>
+<span class="small">
+<b>Jupiter period<!-- -->.</b> <!-- -->The opening sub-period of your Jupiter major period, until 19 Apr 2027. Jupiter is weak in your chart.</span>
+</li>
+<li>
+<span class="ya-art-name">Western</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>Saturn sextile your rising sign<!-- -->.</b> <!-- -->Saturn sextile your rising sign, Jupiter square your Venus and Jupiter sextile your rising sign. Also 1 lighter contact.</span>
+</li>
+<li>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="ya-tone mixed">Mixed</span>
+<span class="small">
+<b>Your star in the north-east: a time of change<!-- -->.</b> <!-- -->Jobs, homes or plans may shift as old things end. Treat it as a reset rather than holding on.</span>
+</li>
+<li>
+<span class="ya-art-name">Zi Wei</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>Month palace: 父母 (Parents)<!-- -->.</b> <!-- -->The lunar month brings parents, seniors, bosses and paperwork to the fore. 3 good days and 1 day to take care.</span>
+</li>
+<li>
+<span class="ya-art-name">Numerology</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>Personal Month 7<!-- -->.</b> <!-- -->A month to reflect, study and rest.</span>
+</li>
+<li>
+<span class="ya-art-name">Thai</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>1 trigger from the moving planets (ดาวจร)<!-- -->.</b> <!-- -->Mars in Leo faces your Saturn (22 to 30 Apr 2027), touching fortune and work.</span>
+</li>
+</ul>
+</div>
+<div class="card ya-month ya-mixed">
+<h3>May 2027<!-- --> <span class="ya-tone mixed">Mixed</span>
+<span class="small muted"> <!-- -->2 of 5 say good, 1 hard</span>
+</h3>
+<ul class="ya-arts">
+<li>
+<span class="ya-art-name">Bazi</span>
+<span class="ya-tone hard">Hard</span>
+<span class="small">
+<b>乙巳 month, from about the 6th<!-- -->.</b> <!-- -->Opportunities, side income and a busy social life, and underneath it recognition, promotion and commitments. For you, the stem Wood is favourable and the branch Fire is unfavourable.</span>
+</li>
+<li>
+<span class="ya-art-name">Hindu</span>
+<span class="ya-tone mixed">Mixed</span>
+<span class="small">
+<b>Jupiter–Saturn period<!-- -->.</b> <!-- -->The Saturn sub-period of your Jupiter major period, until 30 Oct 2029. Saturn is strong in your chart and Jupiter is weak.</span>
+</li>
+<li>
+<span class="ya-art-name">Western</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>Jupiter sextile your rising sign<!-- -->.</b> <!-- -->Jupiter sextile your rising sign and Pluto trine your Moon.</span>
+</li>
+<li>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="ya-tone mixed">Mixed</span>
+<span class="small">
+<b>Your star in the south: a time in the spotlight<!-- -->.</b> <!-- -->You are more visible, for good and bad, and hidden things come out. Stay honest and steer clear of quarrels.</span>
+</li>
+<li>
+<span class="ya-art-name">Zi Wei</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>Month palace: 福德 (Wellbeing)<!-- -->.</b> <!-- -->The lunar month brings inner life, peace of mind and personal interests to the fore. 7 good days and 2 days to take care.</span>
+</li>
+<li>
+<span class="ya-art-name">Numerology</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>Personal Month 8<!-- -->.</b> <!-- -->A month to push for results in work and money.</span>
+</li>
+<li>
+<span class="ya-art-name">Thai</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>1 trigger from the moving planets (ดาวจร)<!-- -->.</b> <!-- -->Saturn in Pisces joins your Mars and Mercury (11 to 19 May 2027), touching partner, loss, wealth and children.</span>
+</li>
+</ul>
+</div>
+<div class="card ya-month ya-mixed">
+<h3>June 2027<!-- --> <span class="ya-tone mixed">Mixed</span>
+<span class="small muted"> <!-- -->1 of 5 say good, 2 hard</span>
+</h3>
+<ul class="ya-arts">
+<li>
+<span class="ya-art-name">Bazi</span>
+<span class="ya-tone mixed">Mixed</span>
+<span class="small">
+<b>丙午 month, from about the 6th<!-- -->.</b> <!-- -->Recognition, promotion and commitments, and underneath it big tests and chances to take charge. For you, the stem Fire is unfavourable and the branch Fire is unfavourable.</span>
+</li>
+<li>
+<span class="ya-art-name">Hindu</span>
+<span class="ya-tone mixed">Mixed</span>
+<span class="small">
+<b>Jupiter–Saturn period<!-- -->.</b> <!-- -->The Saturn sub-period of your Jupiter major period, until 30 Oct 2029. Saturn is strong in your chart and Jupiter is weak.</span>
+</li>
+<li>
+<span class="ya-art-name">Western</span>
+<span class="ya-tone hard">Hard</span>
+<span class="small">
+<b>Saturn conjunction your Sun<!-- -->.</b> <!-- -->Saturn conjunction your Sun and Uranus conjunction your Moon.</span>
+</li>
+<li>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="ya-tone hard">Hard</span>
+<span class="small">
+<b>Your star in the north: a quiet, low-energy time<!-- -->.</b> <!-- -->Progress is slow, so rest, study and plan. It is good for quiet romance and inner work.</span>
+</li>
+<li>
+<span class="ya-art-name">Zi Wei</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>Month palace: 田宅 (Property)<!-- -->.</b> <!-- -->The lunar month brings home, family and property to the fore. 5 good days and 0 days to take care.</span>
+</li>
+<li>
+<span class="ya-art-name">Numerology</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>Personal Month 9<!-- -->.</b> <!-- -->A month to finish things and clear the decks.</span>
+</li>
+<li>
+<span class="ya-art-name">Thai</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>2 triggers from the moving planets (ดาวจร)<!-- -->.</b> <!-- -->Mars in Leo faces your Saturn (11 to 19 Jun 2027), touching fortune and work. Jupiter in Leo faces your Saturn (19 to 27 Jun 2027), touching fortune and work.</span>
+</li>
+</ul>
+</div>
+<div class="card ya-month ya-mixed">
+<h3>July 2027<!-- --> <span class="ya-tone mixed">Mixed</span>
+<span class="small muted"> <!-- -->1 of 5 say good, 2 hard</span>
+</h3>
+<ul class="ya-arts">
+<li>
+<span class="ya-art-name">Bazi</span>
+<span class="ya-tone hard">Hard</span>
+<span class="small">
+<b>丁未 month, from about the 6th<!-- -->.</b> <!-- -->Big tests and chances to take charge, and underneath it study, research and quiet time alone. For you, the stem Fire is unfavourable and the branch Earth is unfavourable.</span>
+</li>
+<li>
+<span class="ya-art-name">Hindu</span>
+<span class="ya-tone mixed">Mixed</span>
+<span class="small">
+<b>Jupiter–Saturn period<!-- -->.</b> <!-- -->The Saturn sub-period of your Jupiter major period, until 30 Oct 2029. Saturn is strong in your chart and Jupiter is weak.</span>
+</li>
+<li>
+<span class="ya-art-name">Western</span>
+<span class="ya-tone hard">Hard</span>
+<span class="small">
+<b>Uranus conjunction your Moon<!-- -->.</b> <!-- -->Uranus conjunction your Moon, Uranus sextile your Mercury and Uranus square your Midheaven (career point). Also 1 lighter contact.</span>
+</li>
+<li>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="ya-tone mixed">Mixed</span>
+<span class="small">
+<b>Your star in the south-west: a time for groundwork<!-- -->.</b> <!-- -->Results come slowly, so lay foundations and work steadily. It is good for health routines and family.</span>
+</li>
+<li>
+<span class="ya-art-name">Zi Wei</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>Month palace: 官祿 (Career)<!-- -->.</b> <!-- -->The lunar month brings career and achievement to the fore. 7 good days and 1 day to take care.</span>
+</li>
+<li>
+<span class="ya-art-name">Numerology</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>Personal Month 1<!-- -->.</b> <!-- -->A month to start something; act on your own initiative.</span>
+</li>
+<li>
+<span class="ya-art-name">Thai</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>3 triggers from the moving planets (ดาวจร)<!-- -->.</b> <!-- -->Saturn in Pisces joins your Mars and Mercury (13 to 21 Jul 2027), touching partner, loss, wealth and children. Mars in Virgo faces your Mars and Mercury (13 to 21 Jul 2027), touching partner, loss, wealth and children. Ketu in Taurus joins your rising sign and Moon and faces your Rahu (20 to 28 Jul 2027), touching self, siblings and work.</span>
+</li>
+</ul>
+</div>
+<div class="card ya-month ya-mixed">
+<h3>August 2027<!-- --> <span class="ya-tone mixed">Mixed</span>
+<span class="small muted"> <!-- -->2 of 5 say good, 1 hard</span>
+</h3>
+<ul class="ya-arts">
+<li>
+<span class="ya-art-name">Bazi</span>
+<span class="ya-tone hard">Hard</span>
+<span class="small">
+<b>戊申 month, from about the 6th<!-- -->.</b> <!-- -->Help from mentors, learning and rest, and underneath it bold moves and rivalry. For you, the stem Earth is unfavourable and the branch Metal is unfavourable.</span>
+</li>
+<li>
+<span class="ya-art-name">Hindu</span>
+<span class="ya-tone mixed">Mixed</span>
+<span class="small">
+<b>Jupiter–Saturn period<!-- -->.</b> <!-- -->The Saturn sub-period of your Jupiter major period, until 30 Oct 2029. Saturn is strong in your chart and Jupiter is weak.</span>
+</li>
+<li>
+<span class="ya-art-name">Western</span>
+<span class="ya-tone mixed">Mixed</span>
+<span class="small">
+<b>Uranus square your Midheaven (career point)<!-- -->.</b> <!-- -->Uranus square your Midheaven (career point), Uranus sextile your Mercury and Uranus conjunction your Moon.</span>
+</li>
+<li>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>Your star in the east: a time of new starts<!-- -->.</b> <!-- -->Energy rises and your voice is heard. Act on your ideas, but think before you speak.</span>
+</li>
+<li>
+<span class="ya-art-name">Zi Wei</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>Month palace: 交友 (Friends)<!-- -->.</b> <!-- -->The lunar month brings friends, teams and networks to the fore. 9 good days and 1 day to take care.</span>
+</li>
+<li>
+<span class="ya-art-name">Numerology</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>Personal Month 11<!-- -->.</b> <!-- -->A month to slow down, co-operate and attend to details.</span>
+</li>
+<li>
+<span class="ya-art-name">Thai</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>2 triggers from the moving planets (ดาวจร)<!-- -->.</b> <!-- -->Jupiter in Leo faces your Saturn (14 to 22 Aug 2027), touching fortune and work. Mars in Libra joins your Jupiter and faces your Sun and Venus (18 to 26 Aug 2027), touching home, crisis, gains, self and enemies.</span>
+</li>
+</ul>
+</div>
+<div class="card ya-month ya-mixed">
+<h3>September 2027<!-- --> <span class="ya-tone mixed">Mixed</span>
+<span class="small muted"> <!-- -->2 of 5 say good, 2 hard</span>
+</h3>
+<ul class="ya-arts">
+<li>
+<span class="ya-art-name">Bazi</span>
+<span class="ya-tone hard">Hard</span>
+<span class="small">
+<b>己酉 month, from about the 6th<!-- -->.</b> <!-- -->Study, research and quiet time alone, and underneath it friends, partners and some healthy competition. For you, the stem Earth is unfavourable and the branch Metal is unfavourable.</span>
+</li>
+<li>
+<span class="ya-art-name">Hindu</span>
+<span class="ya-tone mixed">Mixed</span>
+<span class="small">
+<b>Jupiter–Saturn period<!-- -->.</b> <!-- -->The Saturn sub-period of your Jupiter major period, until 30 Oct 2029. Saturn is strong in your chart and Jupiter is weak.</span>
+</li>
+<li>
+<span class="ya-art-name">Western</span>
+<span class="ya-tone hard">Hard</span>
+<span class="small">
+<b>Uranus square your Midheaven (career point)<!-- -->.</b> <!-- -->Uranus square your Midheaven (career point), Uranus sextile your Mercury and Uranus conjunction your Moon. Also 3 lighter contacts.</span>
+</li>
+<li>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>Your star in the south-east: a time of growth and connection<!-- -->.</b> <!-- -->Deals, travel and partnerships are favoured, and your good name spreads. Say yes to the right invitations.</span>
+</li>
+<li>
+<span class="ya-art-name">Zi Wei</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>Month palace: 遷移 (Travel)<!-- -->.</b> <!-- -->The lunar month brings travel, moves and outside chances to the fore. 4 good days and 0 days to take care.</span>
+</li>
+<li>
+<span class="ya-art-name">Numerology</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>Personal Month 3<!-- -->.</b> <!-- -->A month to communicate, create and enjoy company.</span>
+</li>
+<li>
+<span class="ya-art-name">Thai</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>2 triggers from the moving planets (ดาวจร)<!-- -->.</b> <!-- -->Saturn in Pisces joins your Mars and Mercury (14 to 22 Sep 2027), touching partner, loss, wealth and children. Ketu in Taurus joins your rising sign and Moon and faces your Rahu (14 to 22 Sep 2027), touching self, siblings and work.</span>
+</li>
+</ul>
+</div>
+<div class="card ya-month ya-mixed">
+<h3>October 2027<!-- --> <span class="ya-tone mixed">Mixed</span>
+<span class="small muted"> <!-- -->1 of 5 say good, 1 hard</span>
+</h3>
+<ul class="ya-arts">
+<li>
+<span class="ya-art-name">Bazi</span>
+<span class="ya-tone hard">Hard</span>
+<span class="small">
+<b>庚戌 month, from about the 6th<!-- -->.</b> <!-- -->Bold moves and rivalry, and underneath it help from mentors, learning and rest. For you, the stem Metal is unfavourable and the branch Earth is unfavourable.</span>
+</li>
+<li>
+<span class="ya-art-name">Hindu</span>
+<span class="ya-tone mixed">Mixed</span>
+<span class="small">
+<b>Jupiter–Saturn period<!-- -->.</b> <!-- -->The Saturn sub-period of your Jupiter major period, until 30 Oct 2029. Saturn is strong in your chart and Jupiter is weak.</span>
+</li>
+<li>
+<span class="ya-art-name">Western</span>
+<span class="ya-tone mixed">Mixed</span>
+<span class="small">
+<b>Uranus square your Midheaven (career point)<!-- -->.</b> <!-- -->Uranus square your Midheaven (career point), Uranus sextile your Mercury and Saturn conjunction your Sun. Also 3 lighter contacts.</span>
+</li>
+<li>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="ya-tone mixed">Mixed</span>
+<span class="small">
+<b>Your star in the centre: a turning point<!-- -->.</b> <!-- -->Big new ventures are risky now, so finish what you have started and look inward.</span>
+</li>
+<li>
+<span class="ya-art-name">Zi Wei</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>Month palace: 疾厄 (Health)<!-- -->.</b> <!-- -->The lunar month puts body and energy in focus: a time to look after yourself. 5 good days and 1 day to take care.</span>
+</li>
+<li>
+<span class="ya-art-name">Numerology</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>Personal Month 4<!-- -->.</b> <!-- -->A month to work steadily and get organised.</span>
+</li>
+<li>
+<span class="ya-art-name">Thai</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>3 triggers from the moving planets (ดาวจร)<!-- -->.</b> <!-- -->Mars in Scorpio joins your Rahu and faces your rising sign and Moon (2 to 10 Oct 2027), touching self, siblings and work. Jupiter in Leo faces your Saturn (14 to 22 Oct 2027), touching fortune and work. Ketu in Aries joins your Sun and Venus and faces your Jupiter (14 to 22 Oct 2027), touching home, crisis, gains, self and enemies.</span>
+</li>
+</ul>
+</div>
+<div class="card ya-month ya-good">
+<h3>November 2027<!-- --> <span class="ya-tone good">Good</span>
+<span class="small muted"> <!-- -->2 of 5 say good</span>
+</h3>
+<ul class="ya-arts">
+<li>
+<span class="ya-art-name">Bazi</span>
+<span class="ya-tone mixed">Mixed</span>
+<span class="small">
+<b>辛亥 month, from about the 6th<!-- -->.</b> <!-- -->Friends, partners and some healthy competition, and underneath it fresh ideas and breaking out of old routines. For you, the stem Metal is unfavourable and the branch Water is favourable.</span>
+</li>
+<li>
+<span class="ya-art-name">Hindu</span>
+<span class="ya-tone mixed">Mixed</span>
+<span class="small">
+<b>Jupiter–Saturn period<!-- -->.</b> <!-- -->The Saturn sub-period of your Jupiter major period, until 30 Oct 2029. Saturn is strong in your chart and Jupiter is weak.</span>
+</li>
+<li>
+<span class="ya-art-name">Western</span>
+<span class="ya-tone mixed">Mixed</span>
+<span class="small">
+<b>Uranus conjunction your Moon<!-- -->.</b> <!-- -->Uranus conjunction your Moon, Uranus sextile your Mercury and Uranus square your Midheaven (career point).</span>
+</li>
+<li>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>Your star in the north-west: a busy, productive time<!-- -->.</b> <!-- -->Work grows and people above you notice your effort. Push ahead, but watch for overwork.</span>
+</li>
+<li>
+<span class="ya-art-name">Zi Wei</span>
+<span class="ya-tone good">Good</span>
+<span class="small">
+<b>Month palace: 財帛 (Wealth)<!-- -->.</b> <!-- -->The lunar month brings money and earning to the fore. 3 good days and 2 days to take care.</span>
+</li>
+<li>
+<span class="ya-art-name">Numerology</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>Personal Month 5<!-- -->.</b> <!-- -->A month to expect change, movement and new contacts.</span>
+</li>
+<li>
+<span class="ya-art-name">Thai</span>
+<span class="ya-tone neutral">Not rated</span>
+<span class="small">
+<b>3 triggers from the moving planets (ดาวจร)<!-- -->.</b> <!-- -->Jupiter in Virgo faces your Mars and Mercury (13 to 21 Nov 2027), touching partner, loss, wealth and children. Saturn in Pisces joins your Mars and Mercury (13 to 21 Nov 2027), touching partner, loss, wealth and children. Ketu in Pisces joins your Mars and Mercury (13 to 21 Nov 2027), touching partner, loss, wealth and children.</span>
+</li>
+</ul>
+</div>
+<details class="small muted ya-how">
+<summary>How each art reads the year</summary>
+<ul>
+<li>
+<b>Bazi<!-- -->:</b> <!-- -->each Chinese month pillar against your chart<!-- -->.</li>
+<li>
+<b>Hindu<!-- -->:</b> <!-- -->your Vimshottari dasha period and sub-period<!-- -->.</li>
+<li>
+<b>Western<!-- -->:</b> <!-- -->Jupiter to Pluto touching your Sun, Moon, inner planets and angles<!-- -->.</li>
+<li>
+<b>Nine Star Ki<!-- -->:</b> <!-- -->where your main star sits on the month’s board<!-- -->.</li>
+<li>
+<b>Zi Wei<!-- -->:</b> <!-- -->the month palace of your chart and its good and careful days<!-- -->.</li>
+<li>
+<b>Numerology<!-- -->:</b> <!-- -->your Personal Month number<!-- -->.</li>
+<li>
+<b>Thai<!-- -->:</b> <!-- -->moving planets setting off your birth chart (ดาวจร)<!-- -->.</li>
+<li>
+<b>Korean<!-- -->:</b> <!-- -->삼재 three-disaster years<!-- -->.</li>
+<li>
+<b>Feng shui</b> <!-- -->is left out: its Flying Stars read a home, not a person.</li>
+<li>Numerology and Thai say what the month is about without calling it good or hard, so they show as “Not rated” and do not count towards the month’s mark.</li>
+</ul>
+</details>
+</div>
+
+==================== th ====================
+
+<div class="calendar year-ahead">
+<h2>ปีข้างหน้า 流年</h2>
+<p class="muted">สิบสองเดือนของPo เริ่มตั้งแต่December 2026 แต่ละศาสตร์อ่านเดือนตามแบบของตัวเอง เดือนไหนที่ศาสตร์ส่วนใหญ่เอนไปทางดีหรือหนักอย่างชัดเจน จะได้เครื่องหมายนั้น</p>
+<div class="controls">
+<label>เริ่มเดือน<select>
+<option value="2026-12" selected="">December 2026 (this month)</option>
+<option value="2027-1">January 2027</option>
+<option value="2027-2">February 2027</option>
+<option value="2027-3">March 2027</option>
+<option value="2027-4">April 2027</option>
+<option value="2027-5">May 2027</option>
+<option value="2027-6">June 2027</option>
+<option value="2027-7">July 2027</option>
+<option value="2027-8">August 2027</option>
+<option value="2027-9">September 2027</option>
+<option value="2027-10">October 2027</option>
+<option value="2027-11">November 2027</option>
+<option value="2027-12">December 2027</option>
+</select>
+</label>
+</div>
+<div class="card ya-summary">
+<p>
+<b>เดือนที่ดีที่สุด:</b> <!-- -->March 2027 December 2026 February 2027</p>
+<p>
+<b>เดือนที่หนักที่สุด:</b> <!-- -->ไม่มีเดือนไหนที่หนักเด่นชัด</p>
+<div class="ya-strip" aria-label="ทีละเดือน">
+<span class="ya-cell good" title="December 2026: ดี">Dec</span>
+<span class="ya-cell mixed" title="January 2027: กลาง ๆ">Jan</span>
+<span class="ya-cell good" title="February 2027: ดี">Feb</span>
+<span class="ya-cell good" title="March 2027: ดี">Mar</span>
+<span class="ya-cell mixed" title="April 2027: กลาง ๆ">Apr</span>
+<span class="ya-cell mixed" title="May 2027: กลาง ๆ">May</span>
+<span class="ya-cell mixed" title="June 2027: กลาง ๆ">Jun</span>
+<span class="ya-cell mixed" title="July 2027: กลาง ๆ">Jul</span>
+<span class="ya-cell mixed" title="August 2027: กลาง ๆ">Aug</span>
+<span class="ya-cell mixed" title="September 2027: กลาง ๆ">Sep</span>
+<span class="ya-cell mixed" title="October 2027: กลาง ๆ">Oct</span>
+<span class="ya-cell good" title="November 2027: ดี">Nov</span>
+</div>
+</div>
+<h3>วันที่ควรจำ</h3>
+<ul class="ya-events">
+<li>
+<span class="ya-date">1 Jan 2027</span>
+<span class="ya-art-name">Numerology</span>
+<span class="small">
+<b>Personal Year 3: a year of expression and enjoyment<!-- -->.</b> <!-- -->Life opens up. This is a social, creative, expressive year: good for writing, speaking, socialising, travel for pleasure and anything that shows your talents. The trap is scattering yourself; keep an eye on money and commitments.</span>
+</li>
+<li>
+<span class="ya-date">4 Feb 2027</span>
+<span class="ya-art-name">Bazi</span>
+<span class="small">
+<b>The 丁未 year begins (立春)<!-- -->.</b> <!-- -->Big tests and chances to take charge, and underneath it study, research and quiet time alone. For you, the stem Fire is unfavourable and the branch Earth is unfavourable. The year counts as challenging for you.</span>
+</li>
+<li>
+<span class="ya-date">4 Feb 2027</span>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="small">
+<b>New Nine Star year: your star moves to the south-west<!-- -->.</b> <!-- -->For the year, a time for groundwork. Results come slowly, so lay foundations and work steadily. It is good for health routines and family.</span>
+</li>
+<li>
+<span class="ya-date">6 Feb 2027</span>
+<span class="ya-art-name">Zi Wei</span>
+<span class="small">
+<b>Lunar New Year: the year falls in your 財帛 (Wealth) palace<!-- -->.</b> <!-- -->The year brings money and earning to the fore.</span>
+</li>
+<li>
+<span class="ya-date">10 Feb 2027</span>
+<span class="ya-art-name">Western</span>
+<span class="small">
+<b>Mercury retrograde<!-- -->.</b> <!-- -->Until 3 Mar 2027. Double-check contracts, travel plans and messages; good for reviewing and finishing.</span>
+</li>
+<li>
+<span class="ya-date">15 Apr 2027</span>
+<span class="ya-art-name">Western</span>
+<span class="small">
+<b>Your birthday (solar return)<!-- -->.</b> <!-- -->The Sun returns to its birth place and your astrological year starts again.</span>
+</li>
+<li>
+<span class="ya-date">19 Apr 2027</span>
+<span class="ya-art-name">Hindu</span>
+<span class="small">
+<b>Jupiter–Saturn sub-period begins<!-- -->.</b> <!-- -->Saturn colours the next 30 months; it is strong in your chart.</span>
+</li>
+<li>
+<span class="ya-date">11 Jun 2027</span>
+<span class="ya-art-name">Western</span>
+<span class="small">
+<b>Mercury retrograde<!-- -->.</b> <!-- -->Until 5 Jul 2027. Double-check contracts, travel plans and messages; good for reviewing and finishing.</span>
+</li>
+<li>
+<span class="ya-date">7 Oct 2027</span>
+<span class="ya-art-name">Western</span>
+<span class="small">
+<b>Mercury retrograde<!-- -->.</b> <!-- -->Until 28 Oct 2027. Double-check contracts, travel plans and messages; good for reviewing and finishing.</span>
+</li>
+</ul>
+<h3>ทีละเดือน</h3>
+<div class="card ya-key small">
+<p>
+<b>วิธีอ่านเครื่องหมาย</b> <!-- -->แต่ละศาสตร์ให้เครื่องหมายของเดือนตามแบบของตัวเอง</p>
+<ul>
+<li>
+<span class="ya-tone good">ดี</span> <!-- -->ศาสตร์นั้นบอกว่าเดือนนี้เป็นใจให้คุณ</li>
+<li>
+<span class="ya-tone mixed">กลาง ๆ</span> <!-- -->ศาสตร์นั้นเห็นทั้งเรื่องดีและเรื่องยุ่งพอ ๆ กัน หรือไม่มีอะไรเด่นไปทางไหน</li>
+<li>
+<span class="ya-tone hard">หนัก</span> <!-- -->ศาสตร์นั้นเตือนว่ามีเรื่องยุ่ง ควรระวังมากขึ้น</li>
+<li>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span> <!-- -->ศาสตร์นั้นบอกว่าเดือนนี้เป็นเรื่องอะไร แต่ไม่ได้บอกว่าดีหรือไม่ดี เลขศาสตร์และโหราศาสตร์ไทยดูแบบนี้ จึงไม่ได้นับรวม</li>
+</ul>
+<p>เครื่องหมายข้างชื่อเดือนมาจากการนับศาสตร์ที่ให้คะแนน ถ้าศาสตร์ที่บอกว่าดีมีมากกว่าศาสตร์ที่บอกว่าหนักอย่างน้อยหนึ่งในสามของศาสตร์ที่ให้คะแนน เดือนนั้นได้ “ดี” ถ้ากลับกันได้ “หนัก” นอกนั้นได้ “กลาง ๆ” เช่น ถ้ามีห้าศาสตร์ให้คะแนน ฝั่งหนึ่งต้องนำอีกฝั่งสองศาสตร์</p>
+</div>
+<div class="card ya-month ya-good">
+<h3>December 2026<!-- --> <span class="ya-tone good">ดี</span>
+<span class="small muted"> <!-- -->ดี 3 จาก 5 ศาสตร์ หนัก 1</span>
+</h3>
+<ul class="ya-arts">
+<li>
+<span class="ya-art-name">Bazi</span>
+<span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small">
+<b>庚子 month, from about the 6th<!-- -->.</b> <!-- -->Bold moves and rivalry, and underneath it creativity, enjoyment and better health. For you, the stem Metal is unfavourable and the branch Water is favourable.</span>
+</li>
+<li>
+<span class="ya-art-name">Hindu</span>
+<span class="ya-tone hard">หนัก</span>
+<span class="small">
+<b>Jupiter period<!-- -->.</b> <!-- -->The opening sub-period of your Jupiter major period, until 19 Apr 2027. Jupiter is weak in your chart.</span>
+</li>
+<li>
+<span class="ya-art-name">Western</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>Saturn sextile your Moon<!-- -->.</b> <!-- -->Saturn sextile your Moon, Neptune conjunction your Mars and Saturn conjunction your Mercury. Also 1 lighter contact.</span>
+</li>
+<li>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>Your star in the south-east: a time of growth and connection<!-- -->.</b> <!-- -->Deals, travel and partnerships are favoured, and your good name spreads. Say yes to the right invitations.</span>
+</li>
+<li>
+<span class="ya-art-name">Zi Wei</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>Month palace: 財帛 (Wealth)<!-- -->.</b> <!-- -->The lunar month brings money and earning to the fore. 7 good days and 0 days to take care.</span>
+</li>
+<li>
+<span class="ya-art-name">Numerology</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>Personal Month 5<!-- -->.</b> <!-- -->A month to expect change, movement and new contacts.</span>
+</li>
+<li>
+<span class="ya-art-name">Thai</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>3 triggers from the moving planets (ดาวจร)<!-- -->.</b> <!-- -->Ketu in Virgo faces your Mars and Mercury (6 to 14 Dec 2026), touching partner, loss, wealth and children. Jupiter in Leo faces your Saturn (12 to 20 Dec 2026), touching fortune and work. Mars in Leo faces your Saturn (12 to 20 Dec 2026), touching fortune and work.</span>
+</li>
+</ul>
+</div>
+<div class="card ya-month ya-mixed">
+<h3>January 2027<!-- --> <span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small muted"> <!-- -->ดี 2 จาก 5 ศาสตร์ หนัก 2</span>
+</h3>
+<ul class="ya-arts">
+<li>
+<span class="ya-art-name">Bazi</span>
+<span class="ya-tone hard">หนัก</span>
+<span class="small">
+<b>辛丑 month, from about the 6th<!-- -->.</b> <!-- -->Friends, partners and some healthy competition, and underneath it study, research and quiet time alone. For you, the stem Metal is unfavourable and the branch Earth is unfavourable.</span>
+</li>
+<li>
+<span class="ya-art-name">Hindu</span>
+<span class="ya-tone hard">หนัก</span>
+<span class="small">
+<b>Jupiter period<!-- -->.</b> <!-- -->The opening sub-period of your Jupiter major period, until 19 Apr 2027. Jupiter is weak in your chart.</span>
+</li>
+<li>
+<span class="ya-art-name">Western</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>Saturn sextile your Moon<!-- -->.</b> <!-- -->Saturn sextile your Moon, Saturn conjunction your Mercury and Jupiter trine your Sun. Also 1 lighter contact.</span>
+</li>
+<li>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small">
+<b>Your star in the centre: a turning point<!-- -->.</b> <!-- -->Big new ventures are risky now, so finish what you have started and look inward.</span>
+</li>
+<li>
+<span class="ya-art-name">Zi Wei</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>Month palace: 子女 (Children)<!-- -->.</b> <!-- -->The lunar month brings children, students, creativity and pleasure to the fore. 10 good days and 2 days to take care.</span>
+</li>
+<li>
+<span class="ya-art-name">Numerology</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>Personal Month 4<!-- -->.</b> <!-- -->A month to work steadily and get organised.</span>
+</li>
+<li>
+<span class="ya-art-name">Thai</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>2 triggers from the moving planets (ดาวจร)<!-- -->.</b> <!-- -->Saturn in Pisces joins your Mars and Mercury (11 to 19 Jan 2027), touching partner, loss, wealth and children. Ketu in Virgo faces your Mars and Mercury (11 to 19 Jan 2027), touching partner, loss, wealth and children.</span>
+</li>
+</ul>
+</div>
+<div class="card ya-month ya-good">
+<h3>February 2027<!-- --> <span class="ya-tone good">ดี</span>
+<span class="small muted"> <!-- -->ดี 3 จาก 4 ศาสตร์ หนัก 1</span>
+</h3>
+<ul class="ya-arts">
+<li>
+<span class="ya-art-name">Bazi</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>壬寅 month, from about the 6th<!-- -->.</b> <!-- -->Fresh ideas and breaking out of old routines, and underneath it steady earnings and responsibility. For you, the stem Water is favourable and the branch Wood is favourable.</span>
+</li>
+<li>
+<span class="ya-art-name">Hindu</span>
+<span class="ya-tone hard">หนัก</span>
+<span class="small">
+<b>Jupiter period<!-- -->.</b> <!-- -->The opening sub-period of your Jupiter major period, until 19 Apr 2027. Jupiter is weak in your chart.</span>
+</li>
+<li>
+<span class="ya-art-name">Western</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>No major slow transits<!-- -->.</b> <!-- -->The slow planets make no close contact with your personal planets this month, so it runs on your own steam.</span>
+</li>
+<li>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>Your star in the north-west: a busy, productive time<!-- -->.</b> <!-- -->Work grows and people above you notice your effort. Push ahead, but watch for overwork.</span>
+</li>
+<li>
+<span class="ya-art-name">Zi Wei</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>Month palace: 兄弟 (Siblings)<!-- -->.</b> <!-- -->The lunar month brings siblings, partners and cash flow to the fore. 2 good days and 1 day to take care.</span>
+</li>
+<li>
+<span class="ya-art-name">Numerology</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>Personal Month 5<!-- -->.</b> <!-- -->A month to expect change, movement and new contacts.</span>
+</li>
+<li>
+<span class="ya-art-name">Thai</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>2 triggers from the moving planets (ดาวจร)<!-- -->.</b> <!-- -->Ketu in Leo faces your Saturn (9 to 17 Feb 2027), touching fortune and work. Mars in Leo faces your Saturn (9 to 17 Feb 2027), touching fortune and work.</span>
+</li>
+</ul>
+</div>
+<div class="card ya-month ya-good">
+<h3>March 2027<!-- --> <span class="ya-tone good">ดี</span>
+<span class="small muted"> <!-- -->ดี 4 จาก 5 ศาสตร์ หนัก 1</span>
+</h3>
+<ul class="ya-arts">
+<li>
+<span class="ya-art-name">Bazi</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>癸卯 month, from about the 6th<!-- -->.</b> <!-- -->Creativity, enjoyment and better health, and underneath it opportunities, side income and a busy social life. For you, the stem Water is favourable and the branch Wood is favourable.</span>
+</li>
+<li>
+<span class="ya-art-name">Hindu</span>
+<span class="ya-tone hard">หนัก</span>
+<span class="small">
+<b>Jupiter period<!-- -->.</b> <!-- -->The opening sub-period of your Jupiter major period, until 19 Apr 2027. Jupiter is weak in your chart.</span>
+</li>
+<li>
+<span class="ya-art-name">Western</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>Jupiter sextile your rising sign<!-- -->.</b> <!-- -->Jupiter sextile your rising sign.</span>
+</li>
+<li>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>Your star in the west: a time of harvest and enjoyment<!-- -->.</b> <!-- -->Money and fun flow more easily and romance is likely. Enjoy it, but keep spending in check.</span>
+</li>
+<li>
+<span class="ya-art-name">Zi Wei</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>Month palace: 命宮 (Life)<!-- -->.</b> <!-- -->The lunar month puts you yourself at the centre: a time of personal direction and new starts. 8 good days and 0 days to take care.</span>
+</li>
+<li>
+<span class="ya-art-name">Numerology</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>Personal Month 6<!-- -->.</b> <!-- -->A month to focus on home, family and responsibilities.</span>
+</li>
+<li>
+<span class="ya-art-name">Thai</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>1 trigger from the moving planets (ดาวจร)<!-- -->.</b> <!-- -->Saturn in Pisces joins your Mars and Mercury (11 to 19 Mar 2027), touching partner, loss, wealth and children.</span>
+</li>
+</ul>
+</div>
+<div class="card ya-month ya-mixed">
+<h3>April 2027<!-- --> <span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small muted"> <!-- -->ดี 2 จาก 5 ศาสตร์ หนัก 2</span>
+</h3>
+<ul class="ya-arts">
+<li>
+<span class="ya-art-name">Bazi</span>
+<span class="ya-tone hard">หนัก</span>
+<span class="small">
+<b>甲辰 month, from about the 6th<!-- -->.</b> <!-- -->Steady earnings and responsibility, and underneath it help from mentors, learning and rest. For you, the stem Wood is favourable and the branch Earth is unfavourable.</span>
+</li>
+<li>
+<span class="ya-art-name">Hindu</span>
+<span class="ya-tone hard">หนัก</span>
+<span class="small">
+<b>Jupiter period<!-- -->.</b> <!-- -->The opening sub-period of your Jupiter major period, until 19 Apr 2027. Jupiter is weak in your chart.</span>
+</li>
+<li>
+<span class="ya-art-name">Western</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>Saturn sextile your rising sign<!-- -->.</b> <!-- -->Saturn sextile your rising sign, Jupiter square your Venus and Jupiter sextile your rising sign. Also 1 lighter contact.</span>
+</li>
+<li>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small">
+<b>Your star in the north-east: a time of change<!-- -->.</b> <!-- -->Jobs, homes or plans may shift as old things end. Treat it as a reset rather than holding on.</span>
+</li>
+<li>
+<span class="ya-art-name">Zi Wei</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>Month palace: 父母 (Parents)<!-- -->.</b> <!-- -->The lunar month brings parents, seniors, bosses and paperwork to the fore. 3 good days and 1 day to take care.</span>
+</li>
+<li>
+<span class="ya-art-name">Numerology</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>Personal Month 7<!-- -->.</b> <!-- -->A month to reflect, study and rest.</span>
+</li>
+<li>
+<span class="ya-art-name">Thai</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>1 trigger from the moving planets (ดาวจร)<!-- -->.</b> <!-- -->Mars in Leo faces your Saturn (22 to 30 Apr 2027), touching fortune and work.</span>
+</li>
+</ul>
+</div>
+<div class="card ya-month ya-mixed">
+<h3>May 2027<!-- --> <span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small muted"> <!-- -->ดี 2 จาก 5 ศาสตร์ หนัก 1</span>
+</h3>
+<ul class="ya-arts">
+<li>
+<span class="ya-art-name">Bazi</span>
+<span class="ya-tone hard">หนัก</span>
+<span class="small">
+<b>乙巳 month, from about the 6th<!-- -->.</b> <!-- -->Opportunities, side income and a busy social life, and underneath it recognition, promotion and commitments. For you, the stem Wood is favourable and the branch Fire is unfavourable.</span>
+</li>
+<li>
+<span class="ya-art-name">Hindu</span>
+<span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small">
+<b>Jupiter–Saturn period<!-- -->.</b> <!-- -->The Saturn sub-period of your Jupiter major period, until 30 Oct 2029. Saturn is strong in your chart and Jupiter is weak.</span>
+</li>
+<li>
+<span class="ya-art-name">Western</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>Jupiter sextile your rising sign<!-- -->.</b> <!-- -->Jupiter sextile your rising sign and Pluto trine your Moon.</span>
+</li>
+<li>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small">
+<b>Your star in the south: a time in the spotlight<!-- -->.</b> <!-- -->You are more visible, for good and bad, and hidden things come out. Stay honest and steer clear of quarrels.</span>
+</li>
+<li>
+<span class="ya-art-name">Zi Wei</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>Month palace: 福德 (Wellbeing)<!-- -->.</b> <!-- -->The lunar month brings inner life, peace of mind and personal interests to the fore. 7 good days and 2 days to take care.</span>
+</li>
+<li>
+<span class="ya-art-name">Numerology</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>Personal Month 8<!-- -->.</b> <!-- -->A month to push for results in work and money.</span>
+</li>
+<li>
+<span class="ya-art-name">Thai</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>1 trigger from the moving planets (ดาวจร)<!-- -->.</b> <!-- -->Saturn in Pisces joins your Mars and Mercury (11 to 19 May 2027), touching partner, loss, wealth and children.</span>
+</li>
+</ul>
+</div>
+<div class="card ya-month ya-mixed">
+<h3>June 2027<!-- --> <span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small muted"> <!-- -->ดี 1 จาก 5 ศาสตร์ หนัก 2</span>
+</h3>
+<ul class="ya-arts">
+<li>
+<span class="ya-art-name">Bazi</span>
+<span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small">
+<b>丙午 month, from about the 6th<!-- -->.</b> <!-- -->Recognition, promotion and commitments, and underneath it big tests and chances to take charge. For you, the stem Fire is unfavourable and the branch Fire is unfavourable.</span>
+</li>
+<li>
+<span class="ya-art-name">Hindu</span>
+<span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small">
+<b>Jupiter–Saturn period<!-- -->.</b> <!-- -->The Saturn sub-period of your Jupiter major period, until 30 Oct 2029. Saturn is strong in your chart and Jupiter is weak.</span>
+</li>
+<li>
+<span class="ya-art-name">Western</span>
+<span class="ya-tone hard">หนัก</span>
+<span class="small">
+<b>Saturn conjunction your Sun<!-- -->.</b> <!-- -->Saturn conjunction your Sun and Uranus conjunction your Moon.</span>
+</li>
+<li>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="ya-tone hard">หนัก</span>
+<span class="small">
+<b>Your star in the north: a quiet, low-energy time<!-- -->.</b> <!-- -->Progress is slow, so rest, study and plan. It is good for quiet romance and inner work.</span>
+</li>
+<li>
+<span class="ya-art-name">Zi Wei</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>Month palace: 田宅 (Property)<!-- -->.</b> <!-- -->The lunar month brings home, family and property to the fore. 5 good days and 0 days to take care.</span>
+</li>
+<li>
+<span class="ya-art-name">Numerology</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>Personal Month 9<!-- -->.</b> <!-- -->A month to finish things and clear the decks.</span>
+</li>
+<li>
+<span class="ya-art-name">Thai</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>2 triggers from the moving planets (ดาวจร)<!-- -->.</b> <!-- -->Mars in Leo faces your Saturn (11 to 19 Jun 2027), touching fortune and work. Jupiter in Leo faces your Saturn (19 to 27 Jun 2027), touching fortune and work.</span>
+</li>
+</ul>
+</div>
+<div class="card ya-month ya-mixed">
+<h3>July 2027<!-- --> <span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small muted"> <!-- -->ดี 1 จาก 5 ศาสตร์ หนัก 2</span>
+</h3>
+<ul class="ya-arts">
+<li>
+<span class="ya-art-name">Bazi</span>
+<span class="ya-tone hard">หนัก</span>
+<span class="small">
+<b>丁未 month, from about the 6th<!-- -->.</b> <!-- -->Big tests and chances to take charge, and underneath it study, research and quiet time alone. For you, the stem Fire is unfavourable and the branch Earth is unfavourable.</span>
+</li>
+<li>
+<span class="ya-art-name">Hindu</span>
+<span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small">
+<b>Jupiter–Saturn period<!-- -->.</b> <!-- -->The Saturn sub-period of your Jupiter major period, until 30 Oct 2029. Saturn is strong in your chart and Jupiter is weak.</span>
+</li>
+<li>
+<span class="ya-art-name">Western</span>
+<span class="ya-tone hard">หนัก</span>
+<span class="small">
+<b>Uranus conjunction your Moon<!-- -->.</b> <!-- -->Uranus conjunction your Moon, Uranus sextile your Mercury and Uranus square your Midheaven (career point). Also 1 lighter contact.</span>
+</li>
+<li>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small">
+<b>Your star in the south-west: a time for groundwork<!-- -->.</b> <!-- -->Results come slowly, so lay foundations and work steadily. It is good for health routines and family.</span>
+</li>
+<li>
+<span class="ya-art-name">Zi Wei</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>Month palace: 官祿 (Career)<!-- -->.</b> <!-- -->The lunar month brings career and achievement to the fore. 7 good days and 1 day to take care.</span>
+</li>
+<li>
+<span class="ya-art-name">Numerology</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>Personal Month 1<!-- -->.</b> <!-- -->A month to start something; act on your own initiative.</span>
+</li>
+<li>
+<span class="ya-art-name">Thai</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>3 triggers from the moving planets (ดาวจร)<!-- -->.</b> <!-- -->Saturn in Pisces joins your Mars and Mercury (13 to 21 Jul 2027), touching partner, loss, wealth and children. Mars in Virgo faces your Mars and Mercury (13 to 21 Jul 2027), touching partner, loss, wealth and children. Ketu in Taurus joins your rising sign and Moon and faces your Rahu (20 to 28 Jul 2027), touching self, siblings and work.</span>
+</li>
+</ul>
+</div>
+<div class="card ya-month ya-mixed">
+<h3>August 2027<!-- --> <span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small muted"> <!-- -->ดี 2 จาก 5 ศาสตร์ หนัก 1</span>
+</h3>
+<ul class="ya-arts">
+<li>
+<span class="ya-art-name">Bazi</span>
+<span class="ya-tone hard">หนัก</span>
+<span class="small">
+<b>戊申 month, from about the 6th<!-- -->.</b> <!-- -->Help from mentors, learning and rest, and underneath it bold moves and rivalry. For you, the stem Earth is unfavourable and the branch Metal is unfavourable.</span>
+</li>
+<li>
+<span class="ya-art-name">Hindu</span>
+<span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small">
+<b>Jupiter–Saturn period<!-- -->.</b> <!-- -->The Saturn sub-period of your Jupiter major period, until 30 Oct 2029. Saturn is strong in your chart and Jupiter is weak.</span>
+</li>
+<li>
+<span class="ya-art-name">Western</span>
+<span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small">
+<b>Uranus square your Midheaven (career point)<!-- -->.</b> <!-- -->Uranus square your Midheaven (career point), Uranus sextile your Mercury and Uranus conjunction your Moon.</span>
+</li>
+<li>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>Your star in the east: a time of new starts<!-- -->.</b> <!-- -->Energy rises and your voice is heard. Act on your ideas, but think before you speak.</span>
+</li>
+<li>
+<span class="ya-art-name">Zi Wei</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>Month palace: 交友 (Friends)<!-- -->.</b> <!-- -->The lunar month brings friends, teams and networks to the fore. 9 good days and 1 day to take care.</span>
+</li>
+<li>
+<span class="ya-art-name">Numerology</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>Personal Month 11<!-- -->.</b> <!-- -->A month to slow down, co-operate and attend to details.</span>
+</li>
+<li>
+<span class="ya-art-name">Thai</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>2 triggers from the moving planets (ดาวจร)<!-- -->.</b> <!-- -->Jupiter in Leo faces your Saturn (14 to 22 Aug 2027), touching fortune and work. Mars in Libra joins your Jupiter and faces your Sun and Venus (18 to 26 Aug 2027), touching home, crisis, gains, self and enemies.</span>
+</li>
+</ul>
+</div>
+<div class="card ya-month ya-mixed">
+<h3>September 2027<!-- --> <span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small muted"> <!-- -->ดี 2 จาก 5 ศาสตร์ หนัก 2</span>
+</h3>
+<ul class="ya-arts">
+<li>
+<span class="ya-art-name">Bazi</span>
+<span class="ya-tone hard">หนัก</span>
+<span class="small">
+<b>己酉 month, from about the 6th<!-- -->.</b> <!-- -->Study, research and quiet time alone, and underneath it friends, partners and some healthy competition. For you, the stem Earth is unfavourable and the branch Metal is unfavourable.</span>
+</li>
+<li>
+<span class="ya-art-name">Hindu</span>
+<span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small">
+<b>Jupiter–Saturn period<!-- -->.</b> <!-- -->The Saturn sub-period of your Jupiter major period, until 30 Oct 2029. Saturn is strong in your chart and Jupiter is weak.</span>
+</li>
+<li>
+<span class="ya-art-name">Western</span>
+<span class="ya-tone hard">หนัก</span>
+<span class="small">
+<b>Uranus square your Midheaven (career point)<!-- -->.</b> <!-- -->Uranus square your Midheaven (career point), Uranus sextile your Mercury and Uranus conjunction your Moon. Also 3 lighter contacts.</span>
+</li>
+<li>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>Your star in the south-east: a time of growth and connection<!-- -->.</b> <!-- -->Deals, travel and partnerships are favoured, and your good name spreads. Say yes to the right invitations.</span>
+</li>
+<li>
+<span class="ya-art-name">Zi Wei</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>Month palace: 遷移 (Travel)<!-- -->.</b> <!-- -->The lunar month brings travel, moves and outside chances to the fore. 4 good days and 0 days to take care.</span>
+</li>
+<li>
+<span class="ya-art-name">Numerology</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>Personal Month 3<!-- -->.</b> <!-- -->A month to communicate, create and enjoy company.</span>
+</li>
+<li>
+<span class="ya-art-name">Thai</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>2 triggers from the moving planets (ดาวจร)<!-- -->.</b> <!-- -->Saturn in Pisces joins your Mars and Mercury (14 to 22 Sep 2027), touching partner, loss, wealth and children. Ketu in Taurus joins your rising sign and Moon and faces your Rahu (14 to 22 Sep 2027), touching self, siblings and work.</span>
+</li>
+</ul>
+</div>
+<div class="card ya-month ya-mixed">
+<h3>October 2027<!-- --> <span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small muted"> <!-- -->ดี 1 จาก 5 ศาสตร์ หนัก 1</span>
+</h3>
+<ul class="ya-arts">
+<li>
+<span class="ya-art-name">Bazi</span>
+<span class="ya-tone hard">หนัก</span>
+<span class="small">
+<b>庚戌 month, from about the 6th<!-- -->.</b> <!-- -->Bold moves and rivalry, and underneath it help from mentors, learning and rest. For you, the stem Metal is unfavourable and the branch Earth is unfavourable.</span>
+</li>
+<li>
+<span class="ya-art-name">Hindu</span>
+<span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small">
+<b>Jupiter–Saturn period<!-- -->.</b> <!-- -->The Saturn sub-period of your Jupiter major period, until 30 Oct 2029. Saturn is strong in your chart and Jupiter is weak.</span>
+</li>
+<li>
+<span class="ya-art-name">Western</span>
+<span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small">
+<b>Uranus square your Midheaven (career point)<!-- -->.</b> <!-- -->Uranus square your Midheaven (career point), Uranus sextile your Mercury and Saturn conjunction your Sun. Also 3 lighter contacts.</span>
+</li>
+<li>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small">
+<b>Your star in the centre: a turning point<!-- -->.</b> <!-- -->Big new ventures are risky now, so finish what you have started and look inward.</span>
+</li>
+<li>
+<span class="ya-art-name">Zi Wei</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>Month palace: 疾厄 (Health)<!-- -->.</b> <!-- -->The lunar month puts body and energy in focus: a time to look after yourself. 5 good days and 1 day to take care.</span>
+</li>
+<li>
+<span class="ya-art-name">Numerology</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>Personal Month 4<!-- -->.</b> <!-- -->A month to work steadily and get organised.</span>
+</li>
+<li>
+<span class="ya-art-name">Thai</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>3 triggers from the moving planets (ดาวจร)<!-- -->.</b> <!-- -->Mars in Scorpio joins your Rahu and faces your rising sign and Moon (2 to 10 Oct 2027), touching self, siblings and work. Jupiter in Leo faces your Saturn (14 to 22 Oct 2027), touching fortune and work. Ketu in Aries joins your Sun and Venus and faces your Jupiter (14 to 22 Oct 2027), touching home, crisis, gains, self and enemies.</span>
+</li>
+</ul>
+</div>
+<div class="card ya-month ya-good">
+<h3>November 2027<!-- --> <span class="ya-tone good">ดี</span>
+<span class="small muted"> <!-- -->ดี 2 จาก 5 ศาสตร์</span>
+</h3>
+<ul class="ya-arts">
+<li>
+<span class="ya-art-name">Bazi</span>
+<span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small">
+<b>辛亥 month, from about the 6th<!-- -->.</b> <!-- -->Friends, partners and some healthy competition, and underneath it fresh ideas and breaking out of old routines. For you, the stem Metal is unfavourable and the branch Water is favourable.</span>
+</li>
+<li>
+<span class="ya-art-name">Hindu</span>
+<span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small">
+<b>Jupiter–Saturn period<!-- -->.</b> <!-- -->The Saturn sub-period of your Jupiter major period, until 30 Oct 2029. Saturn is strong in your chart and Jupiter is weak.</span>
+</li>
+<li>
+<span class="ya-art-name">Western</span>
+<span class="ya-tone mixed">กลาง ๆ</span>
+<span class="small">
+<b>Uranus conjunction your Moon<!-- -->.</b> <!-- -->Uranus conjunction your Moon, Uranus sextile your Mercury and Uranus square your Midheaven (career point).</span>
+</li>
+<li>
+<span class="ya-art-name">Nine Star Ki</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>Your star in the north-west: a busy, productive time<!-- -->.</b> <!-- -->Work grows and people above you notice your effort. Push ahead, but watch for overwork.</span>
+</li>
+<li>
+<span class="ya-art-name">Zi Wei</span>
+<span class="ya-tone good">ดี</span>
+<span class="small">
+<b>Month palace: 財帛 (Wealth)<!-- -->.</b> <!-- -->The lunar month brings money and earning to the fore. 3 good days and 2 days to take care.</span>
+</li>
+<li>
+<span class="ya-art-name">Numerology</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>Personal Month 5<!-- -->.</b> <!-- -->A month to expect change, movement and new contacts.</span>
+</li>
+<li>
+<span class="ya-art-name">Thai</span>
+<span class="ya-tone neutral">ไม่ให้คะแนน</span>
+<span class="small">
+<b>3 triggers from the moving planets (ดาวจร)<!-- -->.</b> <!-- -->Jupiter in Virgo faces your Mars and Mercury (13 to 21 Nov 2027), touching partner, loss, wealth and children. Saturn in Pisces joins your Mars and Mercury (13 to 21 Nov 2027), touching partner, loss, wealth and children. Ketu in Pisces joins your Mars and Mercury (13 to 21 Nov 2027), touching partner, loss, wealth and children.</span>
+</li>
+</ul>
+</div>
+<details class="small muted ya-how">
+<summary>แต่ละศาสตร์อ่านปีอย่างไร</summary>
+<ul>
+<li>
+<b>Bazi<!-- -->:</b> <!-- -->each Chinese month pillar against your chart<!-- -->.</li>
+<li>
+<b>Hindu<!-- -->:</b> <!-- -->your Vimshottari dasha period and sub-period<!-- -->.</li>
+<li>
+<b>Western<!-- -->:</b> <!-- -->Jupiter to Pluto touching your Sun, Moon, inner planets and angles<!-- -->.</li>
+<li>
+<b>Nine Star Ki<!-- -->:</b> <!-- -->where your main star sits on the month’s board<!-- -->.</li>
+<li>
+<b>Zi Wei<!-- -->:</b> <!-- -->the month palace of your chart and its good and careful days<!-- -->.</li>
+<li>
+<b>Numerology<!-- -->:</b> <!-- -->your Personal Month number<!-- -->.</li>
+<li>
+<b>Thai<!-- -->:</b> <!-- -->moving planets setting off your birth chart (ดาวจร)<!-- -->.</li>
+<li>
+<b>Korean<!-- -->:</b> <!-- -->삼재 three-disaster years<!-- -->.</li>
+<li>
+<b>ฮวงจุ้ย</b> <!-- -->ไม่ได้นำมาคิด เพราะดาวเหินอ่านบ้าน ไม่ได้อ่านคน</li>
+<li>เลขศาสตร์และโหราศาสตร์ไทยบอกว่าเดือนนี้เป็นเรื่องอะไร โดยไม่ได้บอกว่าดีหรือหนัก จึงขึ้นว่า “ไม่ให้คะแนน” และไม่ได้นับรวมในเครื่องหมายของเดือน</li>
+</ul>
+</details>
+</div>

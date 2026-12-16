@@ -1,0 +1,414 @@
+
+==================== Po (en) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "Sun",
+          "value": "Aries"
+        },
+        {
+          "label": "Moon",
+          "value": "Gemini"
+        },
+        {
+          "label": "Rising sign",
+          "value": "Gemini"
+        },
+        {
+          "label": "Chart ruler",
+          "value": "Mercury"
+        },
+        {
+          "label": "Strongest element",
+          "value": "Fire"
+        }
+      ],
+      "headline": "Sun in Aries, Moon in Gemini and Gemini rising. Strongest element: Fire.",
+      "id": "western",
+      "name": "Western astrology",
+      "native": "Tropical natal chart"
+    },
+    {
+      "facts": [
+        {
+          "label": "Life Path",
+          "value": "15/6"
+        },
+        {
+          "label": "Expression",
+          "value": "12/3"
+        },
+        {
+          "label": "Birthday number",
+          "value": "15/6"
+        },
+        {
+          "label": "Personal Year 2026",
+          "value": "11/2"
+        },
+        {
+          "label": "Cheiro birth number",
+          "value": "6, Venus"
+        }
+      ],
+      "headline": "Life Path 15/6, The Nurturer, with Expression 12/3 and Soul Urge 9. 2026 is your Personal Year 11/2: a year of patience and partnership.",
+      "id": "numerology",
+      "name": "Numerology",
+      "native": "Pythagorean"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "agree",
+      "text": "Cheiro links 6 to Venus. In your birth chart Venus is in Taurus, house 11. Astrology backs the number up: it is strong in Taurus (its own sign).",
+      "title": "Your Life Path 6 and Venus"
+    }
+  ]
+}
+
+==================== Po (th) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "ดาวอาทิตย์",
+          "value": "ราศีเมษ"
+        },
+        {
+          "label": "ดาวจันทร์",
+          "value": "ราศีเมถุน"
+        },
+        {
+          "label": "ลัคนา",
+          "value": "ราศีเมถุน"
+        },
+        {
+          "label": "เจ้าเรือนลัคนา",
+          "value": "ดาวพุธ"
+        },
+        {
+          "label": "ธาตุที่เด่นที่สุด",
+          "value": "ไฟ"
+        }
+      ],
+      "headline": "ดาวอาทิตย์ในราศีเมษ ดาวจันทร์ในราศีเมถุน และลัคนาราศีเมถุน ธาตุที่เด่นที่สุดคือธาตุไฟ",
+      "id": "western",
+      "name": "โหราศาสตร์ตะวันตก",
+      "native": "ดวงกำเนิดแบบทรอปิคอล"
+    },
+    {
+      "facts": [
+        {
+          "label": "เลขเส้นทางชีวิต",
+          "value": "15/6"
+        },
+        {
+          "label": "เลขแสดงออก",
+          "value": "12/3"
+        },
+        {
+          "label": "เลขวันเกิด",
+          "value": "15/6"
+        },
+        {
+          "label": "เลขปีส่วนตัว 2026",
+          "value": "11/2"
+        },
+        {
+          "label": "เลขวันเกิดแบบไคโร",
+          "value": "6 ดาวศุกร์"
+        }
+      ],
+      "headline": "เลขเส้นทางชีวิต 15/6 ผู้ดูแล กับเลขแสดงออก 12/3 และเลขหัวใจ 9 ปี 2026 เป็นเลขปีส่วนตัว 11/2 ของคุณ ปีแห่งความอดทนและการเป็นคู่",
+      "id": "numerology",
+      "name": "เลขศาสตร์",
+      "native": "พีทาโกรัส"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "agree",
+      "text": "ไคโรผูกเลข 6 กับดาวศุกร์ ในดวงกำเนิดของคุณ ดาวศุกร์อยู่ราศีพฤษภ เรือนที่ 11 โหราศาสตร์หนุนเลขนี้ เพราะดาวนี้มีกำลังในราศีพฤษภ (เป็นเกษตร อยู่ราศีของตัวเอง)",
+      "title": "เลขเส้นทางชีวิต 6 กับดาวศุกร์"
+    }
+  ]
+}
+
+==================== London 1987 (en) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "Sun",
+          "value": "Scorpio"
+        },
+        {
+          "label": "Moon",
+          "value": "Aries"
+        },
+        {
+          "label": "Rising sign",
+          "value": "Leo"
+        },
+        {
+          "label": "Chart ruler",
+          "value": "Sun"
+        },
+        {
+          "label": "Strongest element",
+          "value": "Fire"
+        }
+      ],
+      "headline": "Sun in Scorpio, Moon in Aries and Leo rising. Strongest element: Fire.",
+      "id": "western",
+      "name": "Western astrology",
+      "native": "Tropical natal chart"
+    },
+    {
+      "facts": [
+        {
+          "label": "Life Path",
+          "value": "21/3"
+        },
+        {
+          "label": "Expression",
+          "value": "16/7"
+        },
+        {
+          "label": "Birthday number",
+          "value": "3"
+        },
+        {
+          "label": "Personal Year 2026",
+          "value": "6"
+        },
+        {
+          "label": "Cheiro birth number",
+          "value": "3, Jupiter"
+        }
+      ],
+      "headline": "Life Path 21/3, The Communicator, with Expression 16/7 and Soul Urge 21/3. 2026 is your Personal Year 6: a year of home, love and responsibility.",
+      "id": "numerology",
+      "name": "Numerology",
+      "native": "Pythagorean"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "note",
+      "text": "Cheiro links 3 to Jupiter. In your birth chart Jupiter is in Aries, house 10. Read the number’s themes through that placement.",
+      "title": "Your Life Path 3 and Jupiter"
+    }
+  ]
+}
+
+==================== London 1987 (th) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "ดาวอาทิตย์",
+          "value": "ราศีพิจิก"
+        },
+        {
+          "label": "ดาวจันทร์",
+          "value": "ราศีเมษ"
+        },
+        {
+          "label": "ลัคนา",
+          "value": "ราศีสิงห์"
+        },
+        {
+          "label": "เจ้าเรือนลัคนา",
+          "value": "ดาวอาทิตย์"
+        },
+        {
+          "label": "ธาตุที่เด่นที่สุด",
+          "value": "ไฟ"
+        }
+      ],
+      "headline": "ดาวอาทิตย์ในราศีพิจิก ดาวจันทร์ในราศีเมษ และลัคนาราศีสิงห์ ธาตุที่เด่นที่สุดคือธาตุไฟ",
+      "id": "western",
+      "name": "โหราศาสตร์ตะวันตก",
+      "native": "ดวงกำเนิดแบบทรอปิคอล"
+    },
+    {
+      "facts": [
+        {
+          "label": "เลขเส้นทางชีวิต",
+          "value": "21/3"
+        },
+        {
+          "label": "เลขแสดงออก",
+          "value": "16/7"
+        },
+        {
+          "label": "เลขวันเกิด",
+          "value": "3"
+        },
+        {
+          "label": "เลขปีส่วนตัว 2026",
+          "value": "6"
+        },
+        {
+          "label": "เลขวันเกิดแบบไคโร",
+          "value": "3 ดาวพฤหัสบดี"
+        }
+      ],
+      "headline": "เลขเส้นทางชีวิต 21/3 นักสื่อสาร กับเลขแสดงออก 16/7 และเลขหัวใจ 21/3 ปี 2026 เป็นเลขปีส่วนตัว 6 ของคุณ ปีแห่งบ้าน ความรัก และความรับผิดชอบ",
+      "id": "numerology",
+      "name": "เลขศาสตร์",
+      "native": "พีทาโกรัส"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "note",
+      "text": "ไคโรผูกเลข 3 กับดาวพฤหัสบดี ในดวงกำเนิดของคุณ ดาวพฤหัสบดีอยู่ราศีเมษ เรือนที่ 10 ให้อ่านความหมายของเลขผ่านตำแหน่งดาวนี้",
+      "title": "เลขเส้นทางชีวิต 3 กับดาวพฤหัสบดี"
+    }
+  ]
+}
+
+==================== Tokyo 2000, no time (en) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "Sun",
+          "value": "Pisces"
+        },
+        {
+          "label": "Moon",
+          "value": "Capricorn"
+        },
+        {
+          "label": "Strongest element",
+          "value": "Earth"
+        }
+      ],
+      "headline": "Sun in Pisces and Moon in Capricorn. Strongest element: Earth.",
+      "id": "western",
+      "name": "Western astrology",
+      "native": "Tropical natal chart"
+    },
+    {
+      "facts": [
+        {
+          "label": "Life Path",
+          "value": "15/6"
+        },
+        {
+          "label": "Expression",
+          "value": "26/8"
+        },
+        {
+          "label": "Birthday number",
+          "value": "11/2"
+        },
+        {
+          "label": "Personal Year 2026",
+          "value": "5"
+        },
+        {
+          "label": "Cheiro birth number",
+          "value": "2, Moon"
+        }
+      ],
+      "headline": "Life Path 15/6, The Nurturer, with Expression 26/8 and Soul Urge 10/1. 2026 is your Personal Year 5: a year of change and freedom.",
+      "id": "numerology",
+      "name": "Numerology",
+      "native": "Pythagorean"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "note",
+      "text": "Cheiro links 6 to Venus. In your birth chart Venus is in Aquarius. Read the number’s themes through that placement.",
+      "title": "Your Life Path 6 and Venus"
+    },
+    {
+      "kind": "note",
+      "text": "Cheiro links 2 to Moon. In your birth chart Moon is in Capricorn (in detriment, so its gifts come with effort). Read the number’s themes through that placement.",
+      "title": "Your Cheiro birth number 2 and Moon"
+    }
+  ]
+}
+
+==================== Tokyo 2000, no time (th) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "ดาวอาทิตย์",
+          "value": "ราศีมีน"
+        },
+        {
+          "label": "ดาวจันทร์",
+          "value": "ราศีมังกร"
+        },
+        {
+          "label": "ธาตุที่เด่นที่สุด",
+          "value": "ดิน"
+        }
+      ],
+      "headline": "ดาวอาทิตย์ในราศีมีน และดาวจันทร์ในราศีมังกร ธาตุที่เด่นที่สุดคือธาตุดิน",
+      "id": "western",
+      "name": "โหราศาสตร์ตะวันตก",
+      "native": "ดวงกำเนิดแบบทรอปิคอล"
+    },
+    {
+      "facts": [
+        {
+          "label": "เลขเส้นทางชีวิต",
+          "value": "15/6"
+        },
+        {
+          "label": "เลขแสดงออก",
+          "value": "26/8"
+        },
+        {
+          "label": "เลขวันเกิด",
+          "value": "11/2"
+        },
+        {
+          "label": "เลขปีส่วนตัว 2026",
+          "value": "5"
+        },
+        {
+          "label": "เลขวันเกิดแบบไคโร",
+          "value": "2 ดาวจันทร์"
+        }
+      ],
+      "headline": "เลขเส้นทางชีวิต 15/6 ผู้ดูแล กับเลขแสดงออก 26/8 และเลขหัวใจ 10/1 ปี 2026 เป็นเลขปีส่วนตัว 5 ของคุณ ปีแห่งความเปลี่ยนแปลงและอิสรภาพ",
+      "id": "numerology",
+      "name": "เลขศาสตร์",
+      "native": "พีทาโกรัส"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "note",
+      "text": "ไคโรผูกเลข 6 กับดาวศุกร์ ในดวงกำเนิดของคุณ ดาวศุกร์อยู่ราศีกุมภ์ ให้อ่านความหมายของเลขผ่านตำแหน่งดาวนี้",
+      "title": "เลขเส้นทางชีวิต 6 กับดาวศุกร์"
+    },
+    {
+      "kind": "note",
+      "text": "ไคโรผูกเลข 2 กับดาวจันทร์ ในดวงกำเนิดของคุณ ดาวจันทร์อยู่ราศีมังกร (เป็นประ ข้อดีของดาวจึงต้องแลกด้วยความพยายาม) ให้อ่านความหมายของเลขผ่านตำแหน่งดาวนี้",
+      "title": "เลขวันเกิดแบบไคโร 2 กับดาวจันทร์"
+    }
+  ]
+}

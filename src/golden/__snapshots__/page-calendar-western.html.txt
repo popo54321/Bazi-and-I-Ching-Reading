@@ -1,0 +1,404 @@
+
+==================== en ====================
+
+<div class="cal-groups">
+<span class="small muted">Calendar of:</span>
+<button class="person-chip" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif">East Asian<!-- --> <span class="small">中 · 한 · 日</span>
+</button>
+<button class="person-chip" style="--accent:#7b1e2e;--gold:#c25e0a;--accent3:#c25e0a;--bg:#fbf2e4;--card:#fffaf1;--border:#e5cdab;--heading:#7b1e2e;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif Devanagari&#x27;, &#x27;Kohinoor Devanagari&#x27;, &#x27;Nirmala UI&#x27;, &#x27;Mangal&#x27;, serif">Indian and Thai<!-- --> <span class="small">भा · ไทย</span>
+</button>
+<button class="person-chip active" style="--accent:#1f2f5c;--gold:#3a73ad;--accent3:#3a73ad;--bg:#f5efe0;--card:#fdf9ef;--border:#d6caab;--heading:#1f2f5c;--heading-font:Garamond, &#x27;EB Garamond&#x27;, Baskerville, &#x27;Baskerville Old Face&#x27;, &#x27;Hoefler Text&#x27;, Georgia, serif">Western<!-- --> <span class="small">☉ · 1–9</span>
+</button>
+</div>
+<div class="cal-arts">
+<button class="person-chip active" style="--accent:#1f2f5c;--gold:#3a73ad;--accent3:#3a73ad;--bg:#f5efe0;--card:#fdf9ef;--border:#d6caab;--heading:#1f2f5c;--heading-font:Garamond, &#x27;EB Garamond&#x27;, Baskerville, &#x27;Baskerville Old Face&#x27;, &#x27;Hoefler Text&#x27;, Georgia, serif">Western<!-- --> <span class="small">☉ ☽</span>
+</button>
+<button class="person-chip" style="--accent:#1b5d87;--gold:#b0502c;--accent3:#b0502c;--bg:#f6f2ea;--card:#fffcf6;--border:#dad0bf;--heading:#164c70;--heading-font:Optima, Candara, &#x27;Gill Sans&#x27;, &#x27;Gill Sans MT&#x27;, &#x27;Segoe UI&#x27;, sans-serif">Numerology<!-- --> <span class="small">1–9</span>
+</button>
+</div>
+<div class="art-theme cal-theme" style="--accent:#1f2f5c;--gold:#3a73ad;--accent3:#3a73ad;--bg:#f5efe0;--card:#fdf9ef;--border:#d6caab;--heading:#1f2f5c;--heading-font:Garamond, &#x27;EB Garamond&#x27;, Baskerville, &#x27;Baskerville Old Face&#x27;, &#x27;Hoefler Text&#x27;, Georgia, serif" data-art="western">
+<div class="calendar">
+<h2>Western astrology calendar</h2>
+<div class="controls">
+<label>Year<!-- --> <input size="6" type="text" inputMode="numeric" value="2026"/>
+</label>
+<label>Month<select>
+<option value="1">January</option>
+<option value="2">February</option>
+<option value="3">March</option>
+<option value="4">April</option>
+<option value="5">May</option>
+<option value="6">June</option>
+<option value="7">July</option>
+<option value="8">August</option>
+<option value="9">September</option>
+<option value="10">October</option>
+<option value="11">November</option>
+<option value="12" selected="">December</option>
+</select>
+</label>
+</div>
+<p class="small muted">Times are in this device&#x27;s time zone. Each day shows the Moon&#x27;s sign at noon, moon phases, planets changing sign and planets turning backwards (retrograde) or forwards.<!-- --> <!-- -->Days when the Moon is in your Sun sign (Aries) or rising sign (Gemini) are underlined: you tend to feel more yourself and noticed.</p>
+<div class="grid">
+<div class="wd">Sun</div>
+<div class="wd">Mon</div>
+<div class="wd">Tue</div>
+<div class="wd">Wed</div>
+<div class="wd">Thu</div>
+<div class="wd">Fri</div>
+<div class="wd">Sat</div>
+<div>
+</div>
+<div>
+</div>
+<button class="day  ">
+<span class="date">1</span>
+<span class="lunar">☽ <!-- -->♍<!-- --> <!-- -->Vir</span>
+<span class="term jie">◑ Last Quarter</span>
+</button>
+<button class="day  ">
+<span class="date">2</span>
+<span class="lunar">☽ <!-- -->♍<!-- --> <!-- -->Vir</span>
+</button>
+<button class="day  ">
+<span class="date">3</span>
+<span class="lunar">☽ <!-- -->♎<!-- --> <!-- -->Lib</span>
+</button>
+<button class="day  ">
+<span class="date">4</span>
+<span class="lunar">☽ <!-- -->♎<!-- --> <!-- -->Lib</span>
+<span class="term ">♀ Venus enters ♏</span>
+</button>
+<button class="day  ">
+<span class="date">5</span>
+<span class="lunar">☽ <!-- -->♏<!-- --> <!-- -->Sco</span>
+</button>
+<button class="day  ">
+<span class="date">6</span>
+<span class="lunar">☽ <!-- -->♏<!-- --> <!-- -->Sco</span>
+<span class="term ">☿ Mercury enters ♐</span>
+</button>
+<button class="day  ">
+<span class="date">7</span>
+<span class="lunar">☽ <!-- -->♏<!-- --> <!-- -->Sco</span>
+</button>
+<button class="day  ">
+<span class="date">8</span>
+<span class="lunar">☽ <!-- -->♐<!-- --> <!-- -->Sag</span>
+</button>
+<button class="day  ">
+<span class="date">9</span>
+<span class="lunar">☽ <!-- -->♐<!-- --> <!-- -->Sag</span>
+<span class="term jie">● New Moon</span>
+</button>
+<button class="day  ">
+<span class="date">10</span>
+<span class="lunar">☽ <!-- -->♑<!-- --> <!-- -->Cap</span>
+<span class="term ">♄ Saturn turns direct</span>
+</button>
+<button class="day  ">
+<span class="date">11</span>
+<span class="lunar">☽ <!-- -->♑<!-- --> <!-- -->Cap</span>
+</button>
+<button class="day  ">
+<span class="date">12</span>
+<span class="lunar">☽ <!-- -->♑<!-- --> <!-- -->Cap</span>
+<span class="term ">♆ Neptune turns direct</span>
+</button>
+<button class="day  ">
+<span class="date">13</span>
+<span class="lunar">☽ <!-- -->♒<!-- --> <!-- -->Aqu</span>
+<span class="term ">♃ Jupiter turns retrograde</span>
+</button>
+<button class="day  ">
+<span class="date">14</span>
+<span class="lunar">☽ <!-- -->♒<!-- --> <!-- -->Aqu</span>
+</button>
+<button class="day  ">
+<span class="date">15</span>
+<span class="lunar">☽ <!-- -->♓<!-- --> <!-- -->Pis</span>
+</button>
+<button class="day  ">
+<span class="date">16</span>
+<span class="lunar">☽ <!-- -->♓<!-- --> <!-- -->Pis</span>
+</button>
+<button class="day  ">
+<span class="date">17</span>
+<span class="lunar">☽ <!-- -->♓<!-- --> <!-- -->Pis</span>
+<span class="term jie">◐ First Quarter</span>
+</button>
+<button class="day v-favourable ">
+<span class="date">18</span>
+<span class="lunar">☽ <!-- -->♈<!-- --> <!-- -->Ari</span>
+</button>
+<button class="day v-favourable ">
+<span class="date">19</span>
+<span class="lunar">☽ <!-- -->♈<!-- --> <!-- -->Ari</span>
+</button>
+<button class="day  ">
+<span class="date">20</span>
+<span class="lunar">☽ <!-- -->♉<!-- --> <!-- -->Tau</span>
+</button>
+<button class="day  ">
+<span class="date">21</span>
+<span class="lunar">☽ <!-- -->♉<!-- --> <!-- -->Tau</span>
+<span class="term ">☉ Sun enters ♑</span>
+</button>
+<button class="day v-favourable ">
+<span class="date">22</span>
+<span class="lunar">☽ <!-- -->♊<!-- --> <!-- -->Gem</span>
+</button>
+<button class="day v-favourable ">
+<span class="date">23</span>
+<span class="lunar">☽ <!-- -->♊<!-- --> <!-- -->Gem</span>
+</button>
+<button class="day  ">
+<span class="date">24</span>
+<span class="lunar">☽ <!-- -->♋<!-- --> <!-- -->Can</span>
+<span class="term jie">○ Full Moon</span>
+</button>
+<button class="day  ">
+<span class="date">25</span>
+<span class="lunar">☽ <!-- -->♋<!-- --> <!-- -->Can</span>
+<span class="term ">☿ Mercury enters ♑</span>
+</button>
+<button class="day  ">
+<span class="date">26</span>
+<span class="lunar">☽ <!-- -->♌<!-- --> <!-- -->Leo</span>
+</button>
+<button class="day  ">
+<span class="date">27</span>
+<span class="lunar">☽ <!-- -->♌<!-- --> <!-- -->Leo</span>
+</button>
+<button class="day  ">
+<span class="date">28</span>
+<span class="lunar">☽ <!-- -->♍<!-- --> <!-- -->Vir</span>
+</button>
+<button class="day  ">
+<span class="date">29</span>
+<span class="lunar">☽ <!-- -->♍<!-- --> <!-- -->Vir</span>
+</button>
+<button class="day  ">
+<span class="date">30</span>
+<span class="lunar">☽ <!-- -->♎<!-- --> <!-- -->Lib</span>
+<span class="term jie">◑ Last Quarter</span>
+</button>
+<button class="day  ">
+<span class="date">31</span>
+<span class="lunar">☽ <!-- -->♎<!-- --> <!-- -->Lib</span>
+</button>
+</div>
+<section>
+<h3>Retrograde periods in 2026</h3>
+<p class="small muted">When a planet seems to move backwards, its matters slow down and come back for review. Mercury retrograde is the best known: double-check messages, travel and contracts.</p>
+<ul class="small">
+<li>☿<!-- --> <!-- -->Mercury<!-- -->: <!-- -->26 Feb<!-- --> <!-- -->2026<!-- --> <!-- -->to<!-- --> <!-- -->20 Mar<!-- --> <!-- -->2026</li>
+<li>☿<!-- --> <!-- -->Mercury<!-- -->: <!-- -->29 Jun<!-- --> <!-- -->2026<!-- --> <!-- -->to<!-- --> <!-- -->23 Jul<!-- --> <!-- -->2026</li>
+<li>♀<!-- --> <!-- -->Venus<!-- -->: <!-- -->3 Oct<!-- --> <!-- -->2026<!-- --> <!-- -->to<!-- --> <!-- -->14 Nov<!-- --> <!-- -->2026</li>
+<li>☿<!-- --> <!-- -->Mercury<!-- -->: <!-- -->24 Oct<!-- --> <!-- -->2026<!-- --> <!-- -->to<!-- --> <!-- -->13 Nov<!-- --> <!-- -->2026</li>
+</ul>
+</section>
+</div>
+</div>
+
+==================== th ====================
+
+<div class="cal-groups">
+<span class="small muted">Calendar of:</span>
+<button class="person-chip" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif">East Asian<!-- --> <span class="small">中 · 한 · 日</span>
+</button>
+<button class="person-chip" style="--accent:#7b1e2e;--gold:#c25e0a;--accent3:#c25e0a;--bg:#fbf2e4;--card:#fffaf1;--border:#e5cdab;--heading:#7b1e2e;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif Devanagari&#x27;, &#x27;Kohinoor Devanagari&#x27;, &#x27;Nirmala UI&#x27;, &#x27;Mangal&#x27;, serif">Indian and Thai<!-- --> <span class="small">भा · ไทย</span>
+</button>
+<button class="person-chip active" style="--accent:#1f2f5c;--gold:#3a73ad;--accent3:#3a73ad;--bg:#f5efe0;--card:#fdf9ef;--border:#d6caab;--heading:#1f2f5c;--heading-font:Garamond, &#x27;EB Garamond&#x27;, Baskerville, &#x27;Baskerville Old Face&#x27;, &#x27;Hoefler Text&#x27;, Georgia, serif">Western<!-- --> <span class="small">☉ · 1–9</span>
+</button>
+</div>
+<div class="cal-arts">
+<button class="person-chip active" style="--accent:#1f2f5c;--gold:#3a73ad;--accent3:#3a73ad;--bg:#f5efe0;--card:#fdf9ef;--border:#d6caab;--heading:#1f2f5c;--heading-font:Garamond, &#x27;EB Garamond&#x27;, Baskerville, &#x27;Baskerville Old Face&#x27;, &#x27;Hoefler Text&#x27;, Georgia, serif">Western<!-- --> <span class="small">☉ ☽</span>
+</button>
+<button class="person-chip" style="--accent:#1b5d87;--gold:#b0502c;--accent3:#b0502c;--bg:#f6f2ea;--card:#fffcf6;--border:#dad0bf;--heading:#164c70;--heading-font:Optima, Candara, &#x27;Gill Sans&#x27;, &#x27;Gill Sans MT&#x27;, &#x27;Segoe UI&#x27;, sans-serif">Numerology<!-- --> <span class="small">1–9</span>
+</button>
+</div>
+<div class="art-theme cal-theme" style="--accent:#1f2f5c;--gold:#3a73ad;--accent3:#3a73ad;--bg:#f5efe0;--card:#fdf9ef;--border:#d6caab;--heading:#1f2f5c;--heading-font:Garamond, &#x27;EB Garamond&#x27;, Baskerville, &#x27;Baskerville Old Face&#x27;, &#x27;Hoefler Text&#x27;, Georgia, serif" data-art="western">
+<div class="calendar">
+<h2>ปฏิทินโหราศาสตร์ตะวันตก</h2>
+<div class="controls">
+<label>ปี<!-- --> <input size="6" type="text" inputMode="numeric" value="2026"/>
+</label>
+<label>เดือน<select>
+<option value="1">January</option>
+<option value="2">February</option>
+<option value="3">March</option>
+<option value="4">April</option>
+<option value="5">May</option>
+<option value="6">June</option>
+<option value="7">July</option>
+<option value="8">August</option>
+<option value="9">September</option>
+<option value="10">October</option>
+<option value="11">November</option>
+<option value="12" selected="">December</option>
+</select>
+</label>
+</div>
+<p class="small muted">เวลาทั้งหมดเป็นเวลาตามเขตเวลาของเครื่องนี้ แต่ละวันบอกราศีของดาวจันทร์ตอนเที่ยง ข้างขึ้นข้างแรม ดาวที่ย้ายราศี และดาวที่เริ่มเดินถอยหลังหรือกลับมาเดินหน้า<!-- --> <!-- -->Days when the Moon is in your Sun sign (Aries) or rising sign (Gemini) are underlined: you tend to feel more yourself and noticed.</p>
+<div class="grid">
+<div class="wd">Sun</div>
+<div class="wd">Mon</div>
+<div class="wd">Tue</div>
+<div class="wd">Wed</div>
+<div class="wd">Thu</div>
+<div class="wd">Fri</div>
+<div class="wd">Sat</div>
+<div>
+</div>
+<div>
+</div>
+<button class="day  ">
+<span class="date">1</span>
+<span class="lunar">☽ <!-- -->♍<!-- --> <!-- -->Vir</span>
+<span class="term jie">◑ Last Quarter</span>
+</button>
+<button class="day  ">
+<span class="date">2</span>
+<span class="lunar">☽ <!-- -->♍<!-- --> <!-- -->Vir</span>
+</button>
+<button class="day  ">
+<span class="date">3</span>
+<span class="lunar">☽ <!-- -->♎<!-- --> <!-- -->Lib</span>
+</button>
+<button class="day  ">
+<span class="date">4</span>
+<span class="lunar">☽ <!-- -->♎<!-- --> <!-- -->Lib</span>
+<span class="term ">♀ Venus enters ♏</span>
+</button>
+<button class="day  ">
+<span class="date">5</span>
+<span class="lunar">☽ <!-- -->♏<!-- --> <!-- -->Sco</span>
+</button>
+<button class="day  ">
+<span class="date">6</span>
+<span class="lunar">☽ <!-- -->♏<!-- --> <!-- -->Sco</span>
+<span class="term ">☿ Mercury enters ♐</span>
+</button>
+<button class="day  ">
+<span class="date">7</span>
+<span class="lunar">☽ <!-- -->♏<!-- --> <!-- -->Sco</span>
+</button>
+<button class="day  ">
+<span class="date">8</span>
+<span class="lunar">☽ <!-- -->♐<!-- --> <!-- -->Sag</span>
+</button>
+<button class="day  ">
+<span class="date">9</span>
+<span class="lunar">☽ <!-- -->♐<!-- --> <!-- -->Sag</span>
+<span class="term jie">● New Moon</span>
+</button>
+<button class="day  ">
+<span class="date">10</span>
+<span class="lunar">☽ <!-- -->♑<!-- --> <!-- -->Cap</span>
+<span class="term ">♄ Saturn turns direct</span>
+</button>
+<button class="day  ">
+<span class="date">11</span>
+<span class="lunar">☽ <!-- -->♑<!-- --> <!-- -->Cap</span>
+</button>
+<button class="day  ">
+<span class="date">12</span>
+<span class="lunar">☽ <!-- -->♑<!-- --> <!-- -->Cap</span>
+<span class="term ">♆ Neptune turns direct</span>
+</button>
+<button class="day  ">
+<span class="date">13</span>
+<span class="lunar">☽ <!-- -->♒<!-- --> <!-- -->Aqu</span>
+<span class="term ">♃ Jupiter turns retrograde</span>
+</button>
+<button class="day  ">
+<span class="date">14</span>
+<span class="lunar">☽ <!-- -->♒<!-- --> <!-- -->Aqu</span>
+</button>
+<button class="day  ">
+<span class="date">15</span>
+<span class="lunar">☽ <!-- -->♓<!-- --> <!-- -->Pis</span>
+</button>
+<button class="day  ">
+<span class="date">16</span>
+<span class="lunar">☽ <!-- -->♓<!-- --> <!-- -->Pis</span>
+</button>
+<button class="day  ">
+<span class="date">17</span>
+<span class="lunar">☽ <!-- -->♓<!-- --> <!-- -->Pis</span>
+<span class="term jie">◐ First Quarter</span>
+</button>
+<button class="day v-favourable ">
+<span class="date">18</span>
+<span class="lunar">☽ <!-- -->♈<!-- --> <!-- -->Ari</span>
+</button>
+<button class="day v-favourable ">
+<span class="date">19</span>
+<span class="lunar">☽ <!-- -->♈<!-- --> <!-- -->Ari</span>
+</button>
+<button class="day  ">
+<span class="date">20</span>
+<span class="lunar">☽ <!-- -->♉<!-- --> <!-- -->Tau</span>
+</button>
+<button class="day  ">
+<span class="date">21</span>
+<span class="lunar">☽ <!-- -->♉<!-- --> <!-- -->Tau</span>
+<span class="term ">☉ Sun enters ♑</span>
+</button>
+<button class="day v-favourable ">
+<span class="date">22</span>
+<span class="lunar">☽ <!-- -->♊<!-- --> <!-- -->Gem</span>
+</button>
+<button class="day v-favourable ">
+<span class="date">23</span>
+<span class="lunar">☽ <!-- -->♊<!-- --> <!-- -->Gem</span>
+</button>
+<button class="day  ">
+<span class="date">24</span>
+<span class="lunar">☽ <!-- -->♋<!-- --> <!-- -->Can</span>
+<span class="term jie">○ Full Moon</span>
+</button>
+<button class="day  ">
+<span class="date">25</span>
+<span class="lunar">☽ <!-- -->♋<!-- --> <!-- -->Can</span>
+<span class="term ">☿ Mercury enters ♑</span>
+</button>
+<button class="day  ">
+<span class="date">26</span>
+<span class="lunar">☽ <!-- -->♌<!-- --> <!-- -->Leo</span>
+</button>
+<button class="day  ">
+<span class="date">27</span>
+<span class="lunar">☽ <!-- -->♌<!-- --> <!-- -->Leo</span>
+</button>
+<button class="day  ">
+<span class="date">28</span>
+<span class="lunar">☽ <!-- -->♍<!-- --> <!-- -->Vir</span>
+</button>
+<button class="day  ">
+<span class="date">29</span>
+<span class="lunar">☽ <!-- -->♍<!-- --> <!-- -->Vir</span>
+</button>
+<button class="day  ">
+<span class="date">30</span>
+<span class="lunar">☽ <!-- -->♎<!-- --> <!-- -->Lib</span>
+<span class="term jie">◑ Last Quarter</span>
+</button>
+<button class="day  ">
+<span class="date">31</span>
+<span class="lunar">☽ <!-- -->♎<!-- --> <!-- -->Lib</span>
+</button>
+</div>
+<section>
+<h3>ช่วงดาวเดินถอยหลังในปี 2026</h3>
+<p class="small muted">เมื่อดาวดูเหมือนเดินถอยหลัง เรื่องที่ดาวนั้นดูแลจะช้าลงและวนกลับมาให้ทบทวน ที่รู้จักกันมากที่สุดคือดาวพุธเดินถอยหลัง ช่วงนั้นให้ตรวจข้อความ การเดินทาง และสัญญาให้ดีอีกรอบ</p>
+<ul class="small">
+<li>☿<!-- --> <!-- -->Mercury<!-- -->: <!-- -->26 Feb<!-- --> <!-- -->2026<!-- --> <!-- -->ถึง<!-- --> <!-- -->20 Mar<!-- --> <!-- -->2026</li>
+<li>☿<!-- --> <!-- -->Mercury<!-- -->: <!-- -->29 Jun<!-- --> <!-- -->2026<!-- --> <!-- -->ถึง<!-- --> <!-- -->23 Jul<!-- --> <!-- -->2026</li>
+<li>♀<!-- --> <!-- -->Venus<!-- -->: <!-- -->3 Oct<!-- --> <!-- -->2026<!-- --> <!-- -->ถึง<!-- --> <!-- -->14 Nov<!-- --> <!-- -->2026</li>
+<li>☿<!-- --> <!-- -->Mercury<!-- -->: <!-- -->24 Oct<!-- --> <!-- -->2026<!-- --> <!-- -->ถึง<!-- --> <!-- -->13 Nov<!-- --> <!-- -->2026</li>
+</ul>
+</section>
+</div>
+</div>

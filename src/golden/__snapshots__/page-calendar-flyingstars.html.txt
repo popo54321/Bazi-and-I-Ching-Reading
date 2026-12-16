@@ -1,0 +1,1078 @@
+
+==================== en ====================
+
+<div class="cal-groups">
+<span class="small muted">Calendar of:</span>
+<button class="person-chip active" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif">East Asian<!-- --> <span class="small">中 · 한 · 日</span>
+</button>
+<button class="person-chip" style="--accent:#7b1e2e;--gold:#c25e0a;--accent3:#c25e0a;--bg:#fbf2e4;--card:#fffaf1;--border:#e5cdab;--heading:#7b1e2e;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif Devanagari&#x27;, &#x27;Kohinoor Devanagari&#x27;, &#x27;Nirmala UI&#x27;, &#x27;Mangal&#x27;, serif">Indian and Thai<!-- --> <span class="small">भा · ไทย</span>
+</button>
+<button class="person-chip" style="--accent:#1f2f5c;--gold:#3a73ad;--accent3:#3a73ad;--bg:#f5efe0;--card:#fdf9ef;--border:#d6caab;--heading:#1f2f5c;--heading-font:Garamond, &#x27;EB Garamond&#x27;, Baskerville, &#x27;Baskerville Old Face&#x27;, &#x27;Hoefler Text&#x27;, Georgia, serif">Western<!-- --> <span class="small">☉ · 1–9</span>
+</button>
+</div>
+<div class="cal-arts">
+<button class="person-chip" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif">Chinese almanac<!-- --> <span class="small">萬年曆</span>
+</button>
+<button class="person-chip" style="--accent:#5b2a86;--gold:#9a7419;--accent3:#9a7419;--bg:#f4eff6;--card:#fcfafd;--border:#d6c8df;--heading:#4a1f70;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti TC&#x27;, &#x27;PMingLiU&#x27;, &#x27;MingLiU&#x27;, serif">Zi Wei<!-- --> <span class="small">紫微</span>
+</button>
+<button class="person-chip active" style="--accent:#1f6b52;--gold:#8a682c;--accent3:#8a682c;--bg:#edf2ea;--card:#fafcf7;--border:#c2d2bd;--heading:#195843;--heading-font:&#x27;Hoefler Text&#x27;, Georgia, &#x27;Kaiti TC&#x27;, &#x27;STKaiti&#x27;, &#x27;KaiTi&#x27;, &#x27;BiauKai&#x27;, &#x27;Noto Serif TC&#x27;, serif">Feng shui<!-- --> <span class="small">玄空飛星</span>
+</button>
+<button class="person-chip" style="--accent:#1f4e8c;--gold:#b3261e;--accent3:#b08300;--bg:#f9f7f1;--card:#fffefa;--border:#dcd5c4;--heading:#1f4e8c;--heading-font:Georgia, &#x27;Nanum Myeongjo&#x27;, &#x27;AppleMyungjo&#x27;, &#x27;Batang&#x27;, &#x27;Noto Serif KR&#x27;, serif">Korean<!-- --> <span class="small">만세력</span>
+</button>
+<button class="person-chip" style="--accent:#2b3a6b;--gold:#c0442a;--accent3:#c0442a;--bg:#f4f1e8;--card:#fdfbf6;--border:#d4cdbc;--heading:#24315c;--heading-font:&#x27;Iowan Old Style&#x27;, Georgia, &#x27;Hiragino Mincho ProN&#x27;, &#x27;Yu Mincho&#x27;, &#x27;YuMincho&#x27;, &#x27;Noto Serif JP&#x27;, &#x27;MS PMincho&#x27;, serif">Japanese<!-- --> <span class="small">九星 六曜</span>
+</button>
+</div>
+<div class="art-theme cal-theme" style="--accent:#1f6b52;--gold:#8a682c;--accent3:#8a682c;--bg:#edf2ea;--card:#fafcf7;--border:#c2d2bd;--heading:#195843;--heading-font:&#x27;Hoefler Text&#x27;, Georgia, &#x27;Kaiti TC&#x27;, &#x27;STKaiti&#x27;, &#x27;KaiTi&#x27;, &#x27;BiauKai&#x27;, &#x27;Noto Serif TC&#x27;, serif" data-art="flyingstars">
+<div class="calendar fs-cal">
+<h2>Flying Star calendar<!-- --> 玄空擇日 · 通勝</h2>
+<div class="controls">
+<label>Year<!-- --> <input size="6" type="text" inputMode="numeric" value="2026"/>
+</label>
+<label>Month<select>
+<option value="1">January</option>
+<option value="2">February</option>
+<option value="3">March</option>
+<option value="4">April</option>
+<option value="5">May</option>
+<option value="6">June</option>
+<option value="7">July</option>
+<option value="8">August</option>
+<option value="9">September</option>
+<option value="10">October</option>
+<option value="11">November</option>
+<option value="12" selected="">December</option>
+</select>
+</label>
+</div>
+<p class="small muted">Each day shows the daily flying star in the centre (日家紫白), the Tong Shu day officer (建除十二神) and whether the almanac favours moving house, building work or starting work. Green tags show what the almanac favours that day: <span class="fs-leg good">Move</span> moving house, <span class="fs-leg good">Build</span> renovation or breaking ground, <span class="fs-leg good">Start</span> opening a business or starting work. <span class="fs-leg bad">Avoid</span> marks the month breaker (破) and days the almanac closes to everything. Click a day for what to avoid. Today has a dark border.<!-- --> A red corner marks days that clash <!-- -->Po&#x27;s<!-- --> birth animal (<!-- -->Dog<!-- -->): avoid big steps on those.</p>
+<div class="grid">
+<div class="wd">Sun</div>
+<div class="wd">Mon</div>
+<div class="wd">Tue</div>
+<div class="wd">Wed</div>
+<div class="wd">Thu</div>
+<div class="wd">Fri</div>
+<div class="wd">Sat</div>
+<div>
+</div>
+<div>
+</div>
+<button class="day fs-day">
+<span class="date">1</span>
+<span class="fs-dstar" style="color:#7d7f86">6<span class="cn"> <!-- -->六白</span>
+</span>
+<span class="fs-off cn">開<!-- --> <!-- -->己酉</span>
+<span class="fs-acts">
+<span class="fs-leg good">Build</span>
+<span class="fs-leg good">Start</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">2</span>
+<span class="fs-dstar" style="color:#c49a1c">5<span class="cn"> <!-- -->五黃</span>
+</span>
+<span class="fs-off cn">閉<!-- --> <!-- -->庚戌</span>
+<span class="fs-acts">
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">3</span>
+<span class="fs-dstar" style="color:#2f7a4f">4<span class="cn"> <!-- -->四綠</span>
+</span>
+<span class="fs-off cn">建<!-- --> <!-- -->辛亥</span>
+<span class="fs-acts">
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">4</span>
+<span class="fs-dstar" style="color:#2c7a7b">3<span class="cn"> <!-- -->三碧</span>
+</span>
+<span class="fs-off cn">除<!-- --> <!-- -->壬子</span>
+<span class="fs-acts">
+<span class="fs-leg good">Move</span>
+<span class="fs-leg good">Build</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">5</span>
+<span class="fs-dstar" style="color:#3a332c">2<span class="cn"> <!-- -->二黑</span>
+</span>
+<span class="fs-off cn">滿<!-- --> <!-- -->癸丑</span>
+<span class="fs-acts">
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">6</span>
+<span class="fs-dstar" style="color:#8a9bb0">1<span class="cn"> <!-- -->一白</span>
+</span>
+<span class="fs-off cn">平<!-- --> <!-- -->甲寅</span>
+<span class="fs-acts">
+<span class="fs-leg good">Move</span>
+<span class="fs-leg good">Build</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">7</span>
+<span class="fs-dstar" style="color:#6b3fa0">9<span class="cn"> <!-- -->九紫</span>
+</span>
+<span class="fs-off cn">平<!-- --> <!-- -->乙卯</span>
+<span class="fs-acts">
+<span class="fs-leg bad">Avoid</span>
+</span>
+</button>
+<button class="day fs-day fs-clash">
+<span class="date">8</span>
+<span class="fs-dstar" style="color:#a06a1c">8<span class="cn"> <!-- -->八白</span>
+</span>
+<span class="fs-off cn">定<!-- --> <!-- -->丙辰</span>
+<span class="fs-acts">
+<span class="fs-leg good">Move</span>
+<span class="fs-leg good">Build</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">9</span>
+<span class="fs-dstar" style="color:#c0352b">7<span class="cn"> <!-- -->七赤</span>
+</span>
+<span class="fs-off cn">執<!-- --> <!-- -->丁巳</span>
+<span class="fs-acts">
+<span class="fs-leg bad">Avoid</span>
+</span>
+</button>
+<button class="day fs-day fs-po">
+<span class="date">10</span>
+<span class="fs-dstar" style="color:#7d7f86">6<span class="cn"> <!-- -->六白</span>
+</span>
+<span class="fs-off cn">破<!-- --> <!-- -->戊午</span>
+<span class="fs-acts">
+<span class="fs-leg bad">Avoid</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">11</span>
+<span class="fs-dstar" style="color:#c49a1c">5<span class="cn"> <!-- -->五黃</span>
+</span>
+<span class="fs-off cn">危<!-- --> <!-- -->己未</span>
+<span class="fs-acts">
+<span class="fs-leg good">Build</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">12</span>
+<span class="fs-dstar" style="color:#2f7a4f">4<span class="cn"> <!-- -->四綠</span>
+</span>
+<span class="fs-off cn">成<!-- --> <!-- -->庚申</span>
+<span class="fs-acts">
+<span class="fs-leg bad">Avoid</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">13</span>
+<span class="fs-dstar" style="color:#2c7a7b">3<span class="cn"> <!-- -->三碧</span>
+</span>
+<span class="fs-off cn">收<!-- --> <!-- -->辛酉</span>
+<span class="fs-acts">
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">14</span>
+<span class="fs-dstar" style="color:#3a332c">2<span class="cn"> <!-- -->二黑</span>
+</span>
+<span class="fs-off cn">開<!-- --> <!-- -->壬戌</span>
+<span class="fs-acts">
+<span class="fs-leg good">Build</span>
+</span>
+</button>
+<button class="day fs-day fs-today">
+<span class="date">15</span>
+<span class="fs-dstar" style="color:#8a9bb0">1<span class="cn"> <!-- -->一白</span>
+</span>
+<span class="fs-off cn">閉<!-- --> <!-- -->癸亥</span>
+<span class="fs-acts">
+<span class="fs-leg good">Build</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">16</span>
+<span class="fs-dstar" style="color:#8a9bb0">1<span class="cn"> <!-- -->一白</span>
+</span>
+<span class="fs-off cn">建<!-- --> <!-- -->甲子</span>
+<span class="fs-acts">
+<span class="fs-leg good">Start</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">17</span>
+<span class="fs-dstar" style="color:#3a332c">2<span class="cn"> <!-- -->二黑</span>
+</span>
+<span class="fs-off cn">除<!-- --> <!-- -->乙丑</span>
+<span class="fs-acts">
+<span class="fs-leg good">Move</span>
+<span class="fs-leg good">Build</span>
+<span class="fs-leg good">Start</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">18</span>
+<span class="fs-dstar" style="color:#2c7a7b">3<span class="cn"> <!-- -->三碧</span>
+</span>
+<span class="fs-off cn">滿<!-- --> <!-- -->丙寅</span>
+<span class="fs-acts">
+<span class="fs-leg good">Start</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">19</span>
+<span class="fs-dstar" style="color:#2f7a4f">4<span class="cn"> <!-- -->四綠</span>
+</span>
+<span class="fs-off cn">平<!-- --> <!-- -->丁卯</span>
+<span class="fs-acts">
+</span>
+</button>
+<button class="day fs-day fs-clash">
+<span class="date">20</span>
+<span class="fs-dstar" style="color:#c49a1c">5<span class="cn"> <!-- -->五黃</span>
+</span>
+<span class="fs-off cn">定<!-- --> <!-- -->戊辰</span>
+<span class="fs-acts">
+<span class="fs-leg good">Move</span>
+<span class="fs-leg good">Build</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">21</span>
+<span class="fs-dstar" style="color:#7d7f86">6<span class="cn"> <!-- -->六白</span>
+</span>
+<span class="fs-off cn">執<!-- --> <!-- -->己巳</span>
+<span class="fs-acts">
+</span>
+</button>
+<button class="day fs-day fs-po">
+<span class="date">22</span>
+<span class="fs-dstar" style="color:#c0352b">7<span class="cn"> <!-- -->七赤</span>
+</span>
+<span class="fs-off cn">破<!-- --> <!-- -->庚午</span>
+<span class="fs-acts">
+<span class="fs-leg bad">Avoid</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">23</span>
+<span class="fs-dstar" style="color:#a06a1c">8<span class="cn"> <!-- -->八白</span>
+</span>
+<span class="fs-off cn">危<!-- --> <!-- -->辛未</span>
+<span class="fs-acts">
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">24</span>
+<span class="fs-dstar" style="color:#6b3fa0">9<span class="cn"> <!-- -->九紫</span>
+</span>
+<span class="fs-off cn">成<!-- --> <!-- -->壬申</span>
+<span class="fs-acts">
+<span class="fs-leg good">Move</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">25</span>
+<span class="fs-dstar" style="color:#8a9bb0">1<span class="cn"> <!-- -->一白</span>
+</span>
+<span class="fs-off cn">收<!-- --> <!-- -->癸酉</span>
+<span class="fs-acts">
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">26</span>
+<span class="fs-dstar" style="color:#3a332c">2<span class="cn"> <!-- -->二黑</span>
+</span>
+<span class="fs-off cn">開<!-- --> <!-- -->甲戌</span>
+<span class="fs-acts">
+<span class="fs-leg good">Build</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">27</span>
+<span class="fs-dstar" style="color:#2c7a7b">3<span class="cn"> <!-- -->三碧</span>
+</span>
+<span class="fs-off cn">閉<!-- --> <!-- -->乙亥</span>
+<span class="fs-acts">
+<span class="fs-leg good">Move</span>
+<span class="fs-leg good">Build</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">28</span>
+<span class="fs-dstar" style="color:#2f7a4f">4<span class="cn"> <!-- -->四綠</span>
+</span>
+<span class="fs-off cn">建<!-- --> <!-- -->丙子</span>
+<span class="fs-acts">
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">29</span>
+<span class="fs-dstar" style="color:#c49a1c">5<span class="cn"> <!-- -->五黃</span>
+</span>
+<span class="fs-off cn">除<!-- --> <!-- -->丁丑</span>
+<span class="fs-acts">
+<span class="fs-leg good">Move</span>
+<span class="fs-leg good">Build</span>
+<span class="fs-leg good">Start</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">30</span>
+<span class="fs-dstar" style="color:#7d7f86">6<span class="cn"> <!-- -->六白</span>
+</span>
+<span class="fs-off cn">滿<!-- --> <!-- -->戊寅</span>
+<span class="fs-acts">
+<span class="fs-leg good">Build</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">31</span>
+<span class="fs-dstar" style="color:#c0352b">7<span class="cn"> <!-- -->七赤</span>
+</span>
+<span class="fs-off cn">平<!-- --> <!-- -->己卯</span>
+<span class="fs-acts">
+</span>
+</button>
+</div>
+<section>
+<h3>Where the bad stars sit this month</h3>
+<p class="small muted">Five Yellow (五黃, yellow squares) and the Sickness Star (二黑, grey squares) are the two stars to keep quiet. Do not start renovation or drilling in their sectors, nor where the Year Breaker (歲破), the Month Breaker (月破) or the Three Killings (三煞) fall. Sectors are measured from the centre of the home, south at the top.</p>
+<div class="fs-period">
+<figure class="fs-board">
+<figcaption>Year from 4 Feb 2026: 午 (Horse)</figcaption>
+<div class="fs-sgrid">
+<div class="fs-scell">
+<span class="fs-dir">south-east</span>
+<b style="color:#6b3fa0">9</b>
+</div>
+<div class="fs-scell five">
+<span class="fs-dir">south</span>
+<b style="color:#c49a1c">5</b>
+<span class="fs-tag">太歲</span>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">south-west</span>
+<b style="color:#c0352b">7</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">east</span>
+<b style="color:#a06a1c">8</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">
+</span>
+<b style="color:#8a9bb0">1</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">west</span>
+<b style="color:#2c7a7b">3</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">north-east</span>
+<b style="color:#2f7a4f">4</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">north</span>
+<b style="color:#7d7f86">6</b>
+<span class="fs-tag">歲破</span>
+<span class="fs-tag">三煞</span>
+</div>
+<div class="fs-scell two">
+<span class="fs-dir">north-west</span>
+<b style="color:#3a332c">2</b>
+</div>
+</div>
+</figure>
+<figure class="fs-board">
+<figcaption>亥 month from 7 Nov</figcaption>
+<div class="fs-sgrid">
+<div class="fs-scell">
+<span class="fs-dir">south-east</span>
+<b style="color:#c0352b">7</b>
+<span class="fs-tag">月破</span>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">south</span>
+<b style="color:#2c7a7b">3</b>
+</div>
+<div class="fs-scell five">
+<span class="fs-dir">south-west</span>
+<b style="color:#c49a1c">5</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">east</span>
+<b style="color:#7d7f86">6</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">
+</span>
+<b style="color:#a06a1c">8</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">west</span>
+<b style="color:#8a9bb0">1</b>
+<span class="fs-tag">三煞</span>
+</div>
+<div class="fs-scell two">
+<span class="fs-dir">north-east</span>
+<b style="color:#3a332c">2</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">north</span>
+<b style="color:#2f7a4f">4</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">north-west</span>
+<b style="color:#6b3fa0">9</b>
+</div>
+</div>
+</figure>
+<div class="small fs-period-text">
+<p>
+<b>Year <!-- -->2026<!-- -->:</b> 五黃 in the <!-- -->south<!-- -->, 二黑 in the <!-- -->north-west<!-- -->. Grand Duke 太歲 at <!-- -->午<!-- --> (<!-- -->180<!-- -->°), Year Breaker 歲破 at <!-- -->子<!-- -->, Three Killings 三煞 in the <!-- -->north<!-- --> (<!-- -->亥子丑<!-- -->). At a desk, do not face the Grand Duke, and do not sit with your back to the Three Killings.</p>
+<p>
+<b>This month:</b> 五黃 in the <!-- -->south-west<!-- -->, 二黑 in the <!-- -->north-east<!-- -->, Month Breaker 月破 at <!-- -->巳<!-- -->, monthly 三煞 in the <!-- -->west<!-- -->.</p>
+</div>
+</div>
+<div class="fs-period">
+<figure class="fs-board">
+<figcaption>Year from 4 Feb 2026: 午 (Horse)</figcaption>
+<div class="fs-sgrid">
+<div class="fs-scell">
+<span class="fs-dir">south-east</span>
+<b style="color:#6b3fa0">9</b>
+</div>
+<div class="fs-scell five">
+<span class="fs-dir">south</span>
+<b style="color:#c49a1c">5</b>
+<span class="fs-tag">太歲</span>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">south-west</span>
+<b style="color:#c0352b">7</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">east</span>
+<b style="color:#a06a1c">8</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">
+</span>
+<b style="color:#8a9bb0">1</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">west</span>
+<b style="color:#2c7a7b">3</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">north-east</span>
+<b style="color:#2f7a4f">4</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">north</span>
+<b style="color:#7d7f86">6</b>
+<span class="fs-tag">歲破</span>
+<span class="fs-tag">三煞</span>
+</div>
+<div class="fs-scell two">
+<span class="fs-dir">north-west</span>
+<b style="color:#3a332c">2</b>
+</div>
+</div>
+</figure>
+<figure class="fs-board">
+<figcaption>子 month from 7 Dec</figcaption>
+<div class="fs-sgrid">
+<div class="fs-scell">
+<span class="fs-dir">south-east</span>
+<b style="color:#7d7f86">6</b>
+</div>
+<div class="fs-scell two">
+<span class="fs-dir">south</span>
+<b style="color:#3a332c">2</b>
+<span class="fs-tag">月破</span>
+<span class="fs-tag">三煞</span>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">south-west</span>
+<b style="color:#2f7a4f">4</b>
+</div>
+<div class="fs-scell five">
+<span class="fs-dir">east</span>
+<b style="color:#c49a1c">5</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">
+</span>
+<b style="color:#c0352b">7</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">west</span>
+<b style="color:#6b3fa0">9</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">north-east</span>
+<b style="color:#8a9bb0">1</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">north</span>
+<b style="color:#2c7a7b">3</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">north-west</span>
+<b style="color:#a06a1c">8</b>
+</div>
+</div>
+</figure>
+<div class="small fs-period-text">
+<p>
+<b>Year <!-- -->2026<!-- -->:</b> 五黃 in the <!-- -->south<!-- -->, 二黑 in the <!-- -->north-west<!-- -->. Grand Duke 太歲 at <!-- -->午<!-- --> (<!-- -->180<!-- -->°), Year Breaker 歲破 at <!-- -->子<!-- -->, Three Killings 三煞 in the <!-- -->north<!-- --> (<!-- -->亥子丑<!-- -->). At a desk, do not face the Grand Duke, and do not sit with your back to the Three Killings.</p>
+<p>
+<b>This month:</b> 五黃 in the <!-- -->east<!-- -->, 二黑 in the <!-- -->south<!-- -->, Month Breaker 月破 at <!-- -->午<!-- -->, monthly 三煞 in the <!-- -->south<!-- -->.<!-- --> The south holds both a 5 and a 2 this month: the most sensitive spot.</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+
+==================== th ====================
+
+<div class="cal-groups">
+<span class="small muted">Calendar of:</span>
+<button class="person-chip active" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif">East Asian<!-- --> <span class="small">中 · 한 · 日</span>
+</button>
+<button class="person-chip" style="--accent:#7b1e2e;--gold:#c25e0a;--accent3:#c25e0a;--bg:#fbf2e4;--card:#fffaf1;--border:#e5cdab;--heading:#7b1e2e;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif Devanagari&#x27;, &#x27;Kohinoor Devanagari&#x27;, &#x27;Nirmala UI&#x27;, &#x27;Mangal&#x27;, serif">Indian and Thai<!-- --> <span class="small">भा · ไทย</span>
+</button>
+<button class="person-chip" style="--accent:#1f2f5c;--gold:#3a73ad;--accent3:#3a73ad;--bg:#f5efe0;--card:#fdf9ef;--border:#d6caab;--heading:#1f2f5c;--heading-font:Garamond, &#x27;EB Garamond&#x27;, Baskerville, &#x27;Baskerville Old Face&#x27;, &#x27;Hoefler Text&#x27;, Georgia, serif">Western<!-- --> <span class="small">☉ · 1–9</span>
+</button>
+</div>
+<div class="cal-arts">
+<button class="person-chip" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif">Chinese almanac<!-- --> <span class="small">萬年曆</span>
+</button>
+<button class="person-chip" style="--accent:#5b2a86;--gold:#9a7419;--accent3:#9a7419;--bg:#f4eff6;--card:#fcfafd;--border:#d6c8df;--heading:#4a1f70;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti TC&#x27;, &#x27;PMingLiU&#x27;, &#x27;MingLiU&#x27;, serif">Zi Wei<!-- --> <span class="small">紫微</span>
+</button>
+<button class="person-chip active" style="--accent:#1f6b52;--gold:#8a682c;--accent3:#8a682c;--bg:#edf2ea;--card:#fafcf7;--border:#c2d2bd;--heading:#195843;--heading-font:&#x27;Hoefler Text&#x27;, Georgia, &#x27;Kaiti TC&#x27;, &#x27;STKaiti&#x27;, &#x27;KaiTi&#x27;, &#x27;BiauKai&#x27;, &#x27;Noto Serif TC&#x27;, serif">Feng shui<!-- --> <span class="small">玄空飛星</span>
+</button>
+<button class="person-chip" style="--accent:#1f4e8c;--gold:#b3261e;--accent3:#b08300;--bg:#f9f7f1;--card:#fffefa;--border:#dcd5c4;--heading:#1f4e8c;--heading-font:Georgia, &#x27;Nanum Myeongjo&#x27;, &#x27;AppleMyungjo&#x27;, &#x27;Batang&#x27;, &#x27;Noto Serif KR&#x27;, serif">Korean<!-- --> <span class="small">만세력</span>
+</button>
+<button class="person-chip" style="--accent:#2b3a6b;--gold:#c0442a;--accent3:#c0442a;--bg:#f4f1e8;--card:#fdfbf6;--border:#d4cdbc;--heading:#24315c;--heading-font:&#x27;Iowan Old Style&#x27;, Georgia, &#x27;Hiragino Mincho ProN&#x27;, &#x27;Yu Mincho&#x27;, &#x27;YuMincho&#x27;, &#x27;Noto Serif JP&#x27;, &#x27;MS PMincho&#x27;, serif">Japanese<!-- --> <span class="small">九星 六曜</span>
+</button>
+</div>
+<div class="art-theme cal-theme" style="--accent:#1f6b52;--gold:#8a682c;--accent3:#8a682c;--bg:#edf2ea;--card:#fafcf7;--border:#c2d2bd;--heading:#195843;--heading-font:&#x27;Hoefler Text&#x27;, Georgia, &#x27;Kaiti TC&#x27;, &#x27;STKaiti&#x27;, &#x27;KaiTi&#x27;, &#x27;BiauKai&#x27;, &#x27;Noto Serif TC&#x27;, serif" data-art="flyingstars">
+<div class="calendar fs-cal">
+<h2>Flying Star calendar<!-- --> 玄空擇日 · 通勝</h2>
+<div class="controls">
+<label>Year<!-- --> <input size="6" type="text" inputMode="numeric" value="2026"/>
+</label>
+<label>Month<select>
+<option value="1">January</option>
+<option value="2">February</option>
+<option value="3">March</option>
+<option value="4">April</option>
+<option value="5">May</option>
+<option value="6">June</option>
+<option value="7">July</option>
+<option value="8">August</option>
+<option value="9">September</option>
+<option value="10">October</option>
+<option value="11">November</option>
+<option value="12" selected="">December</option>
+</select>
+</label>
+</div>
+<p class="small muted">Each day shows the daily flying star in the centre (日家紫白), the Tong Shu day officer (建除十二神) and whether the almanac favours moving house, building work or starting work. Green tags show what the almanac favours that day: <span class="fs-leg good">Move</span> moving house, <span class="fs-leg good">Build</span> renovation or breaking ground, <span class="fs-leg good">Start</span> opening a business or starting work. <span class="fs-leg bad">Avoid</span> marks the month breaker (破) and days the almanac closes to everything. Click a day for what to avoid. Today has a dark border.<!-- --> A red corner marks days that clash <!-- -->Po&#x27;s<!-- --> birth animal (<!-- -->Dog<!-- -->): avoid big steps on those.</p>
+<div class="grid">
+<div class="wd">Sun</div>
+<div class="wd">Mon</div>
+<div class="wd">Tue</div>
+<div class="wd">Wed</div>
+<div class="wd">Thu</div>
+<div class="wd">Fri</div>
+<div class="wd">Sat</div>
+<div>
+</div>
+<div>
+</div>
+<button class="day fs-day">
+<span class="date">1</span>
+<span class="fs-dstar" style="color:#7d7f86">6<span class="cn"> <!-- -->六白</span>
+</span>
+<span class="fs-off cn">開<!-- --> <!-- -->己酉</span>
+<span class="fs-acts">
+<span class="fs-leg good">Build</span>
+<span class="fs-leg good">Start</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">2</span>
+<span class="fs-dstar" style="color:#c49a1c">5<span class="cn"> <!-- -->五黃</span>
+</span>
+<span class="fs-off cn">閉<!-- --> <!-- -->庚戌</span>
+<span class="fs-acts">
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">3</span>
+<span class="fs-dstar" style="color:#2f7a4f">4<span class="cn"> <!-- -->四綠</span>
+</span>
+<span class="fs-off cn">建<!-- --> <!-- -->辛亥</span>
+<span class="fs-acts">
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">4</span>
+<span class="fs-dstar" style="color:#2c7a7b">3<span class="cn"> <!-- -->三碧</span>
+</span>
+<span class="fs-off cn">除<!-- --> <!-- -->壬子</span>
+<span class="fs-acts">
+<span class="fs-leg good">Move</span>
+<span class="fs-leg good">Build</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">5</span>
+<span class="fs-dstar" style="color:#3a332c">2<span class="cn"> <!-- -->二黑</span>
+</span>
+<span class="fs-off cn">滿<!-- --> <!-- -->癸丑</span>
+<span class="fs-acts">
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">6</span>
+<span class="fs-dstar" style="color:#8a9bb0">1<span class="cn"> <!-- -->一白</span>
+</span>
+<span class="fs-off cn">平<!-- --> <!-- -->甲寅</span>
+<span class="fs-acts">
+<span class="fs-leg good">Move</span>
+<span class="fs-leg good">Build</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">7</span>
+<span class="fs-dstar" style="color:#6b3fa0">9<span class="cn"> <!-- -->九紫</span>
+</span>
+<span class="fs-off cn">平<!-- --> <!-- -->乙卯</span>
+<span class="fs-acts">
+<span class="fs-leg bad">Avoid</span>
+</span>
+</button>
+<button class="day fs-day fs-clash">
+<span class="date">8</span>
+<span class="fs-dstar" style="color:#a06a1c">8<span class="cn"> <!-- -->八白</span>
+</span>
+<span class="fs-off cn">定<!-- --> <!-- -->丙辰</span>
+<span class="fs-acts">
+<span class="fs-leg good">Move</span>
+<span class="fs-leg good">Build</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">9</span>
+<span class="fs-dstar" style="color:#c0352b">7<span class="cn"> <!-- -->七赤</span>
+</span>
+<span class="fs-off cn">執<!-- --> <!-- -->丁巳</span>
+<span class="fs-acts">
+<span class="fs-leg bad">Avoid</span>
+</span>
+</button>
+<button class="day fs-day fs-po">
+<span class="date">10</span>
+<span class="fs-dstar" style="color:#7d7f86">6<span class="cn"> <!-- -->六白</span>
+</span>
+<span class="fs-off cn">破<!-- --> <!-- -->戊午</span>
+<span class="fs-acts">
+<span class="fs-leg bad">Avoid</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">11</span>
+<span class="fs-dstar" style="color:#c49a1c">5<span class="cn"> <!-- -->五黃</span>
+</span>
+<span class="fs-off cn">危<!-- --> <!-- -->己未</span>
+<span class="fs-acts">
+<span class="fs-leg good">Build</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">12</span>
+<span class="fs-dstar" style="color:#2f7a4f">4<span class="cn"> <!-- -->四綠</span>
+</span>
+<span class="fs-off cn">成<!-- --> <!-- -->庚申</span>
+<span class="fs-acts">
+<span class="fs-leg bad">Avoid</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">13</span>
+<span class="fs-dstar" style="color:#2c7a7b">3<span class="cn"> <!-- -->三碧</span>
+</span>
+<span class="fs-off cn">收<!-- --> <!-- -->辛酉</span>
+<span class="fs-acts">
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">14</span>
+<span class="fs-dstar" style="color:#3a332c">2<span class="cn"> <!-- -->二黑</span>
+</span>
+<span class="fs-off cn">開<!-- --> <!-- -->壬戌</span>
+<span class="fs-acts">
+<span class="fs-leg good">Build</span>
+</span>
+</button>
+<button class="day fs-day fs-today">
+<span class="date">15</span>
+<span class="fs-dstar" style="color:#8a9bb0">1<span class="cn"> <!-- -->一白</span>
+</span>
+<span class="fs-off cn">閉<!-- --> <!-- -->癸亥</span>
+<span class="fs-acts">
+<span class="fs-leg good">Build</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">16</span>
+<span class="fs-dstar" style="color:#8a9bb0">1<span class="cn"> <!-- -->一白</span>
+</span>
+<span class="fs-off cn">建<!-- --> <!-- -->甲子</span>
+<span class="fs-acts">
+<span class="fs-leg good">Start</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">17</span>
+<span class="fs-dstar" style="color:#3a332c">2<span class="cn"> <!-- -->二黑</span>
+</span>
+<span class="fs-off cn">除<!-- --> <!-- -->乙丑</span>
+<span class="fs-acts">
+<span class="fs-leg good">Move</span>
+<span class="fs-leg good">Build</span>
+<span class="fs-leg good">Start</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">18</span>
+<span class="fs-dstar" style="color:#2c7a7b">3<span class="cn"> <!-- -->三碧</span>
+</span>
+<span class="fs-off cn">滿<!-- --> <!-- -->丙寅</span>
+<span class="fs-acts">
+<span class="fs-leg good">Start</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">19</span>
+<span class="fs-dstar" style="color:#2f7a4f">4<span class="cn"> <!-- -->四綠</span>
+</span>
+<span class="fs-off cn">平<!-- --> <!-- -->丁卯</span>
+<span class="fs-acts">
+</span>
+</button>
+<button class="day fs-day fs-clash">
+<span class="date">20</span>
+<span class="fs-dstar" style="color:#c49a1c">5<span class="cn"> <!-- -->五黃</span>
+</span>
+<span class="fs-off cn">定<!-- --> <!-- -->戊辰</span>
+<span class="fs-acts">
+<span class="fs-leg good">Move</span>
+<span class="fs-leg good">Build</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">21</span>
+<span class="fs-dstar" style="color:#7d7f86">6<span class="cn"> <!-- -->六白</span>
+</span>
+<span class="fs-off cn">執<!-- --> <!-- -->己巳</span>
+<span class="fs-acts">
+</span>
+</button>
+<button class="day fs-day fs-po">
+<span class="date">22</span>
+<span class="fs-dstar" style="color:#c0352b">7<span class="cn"> <!-- -->七赤</span>
+</span>
+<span class="fs-off cn">破<!-- --> <!-- -->庚午</span>
+<span class="fs-acts">
+<span class="fs-leg bad">Avoid</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">23</span>
+<span class="fs-dstar" style="color:#a06a1c">8<span class="cn"> <!-- -->八白</span>
+</span>
+<span class="fs-off cn">危<!-- --> <!-- -->辛未</span>
+<span class="fs-acts">
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">24</span>
+<span class="fs-dstar" style="color:#6b3fa0">9<span class="cn"> <!-- -->九紫</span>
+</span>
+<span class="fs-off cn">成<!-- --> <!-- -->壬申</span>
+<span class="fs-acts">
+<span class="fs-leg good">Move</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">25</span>
+<span class="fs-dstar" style="color:#8a9bb0">1<span class="cn"> <!-- -->一白</span>
+</span>
+<span class="fs-off cn">收<!-- --> <!-- -->癸酉</span>
+<span class="fs-acts">
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">26</span>
+<span class="fs-dstar" style="color:#3a332c">2<span class="cn"> <!-- -->二黑</span>
+</span>
+<span class="fs-off cn">開<!-- --> <!-- -->甲戌</span>
+<span class="fs-acts">
+<span class="fs-leg good">Build</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">27</span>
+<span class="fs-dstar" style="color:#2c7a7b">3<span class="cn"> <!-- -->三碧</span>
+</span>
+<span class="fs-off cn">閉<!-- --> <!-- -->乙亥</span>
+<span class="fs-acts">
+<span class="fs-leg good">Move</span>
+<span class="fs-leg good">Build</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">28</span>
+<span class="fs-dstar" style="color:#2f7a4f">4<span class="cn"> <!-- -->四綠</span>
+</span>
+<span class="fs-off cn">建<!-- --> <!-- -->丙子</span>
+<span class="fs-acts">
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">29</span>
+<span class="fs-dstar" style="color:#c49a1c">5<span class="cn"> <!-- -->五黃</span>
+</span>
+<span class="fs-off cn">除<!-- --> <!-- -->丁丑</span>
+<span class="fs-acts">
+<span class="fs-leg good">Move</span>
+<span class="fs-leg good">Build</span>
+<span class="fs-leg good">Start</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">30</span>
+<span class="fs-dstar" style="color:#7d7f86">6<span class="cn"> <!-- -->六白</span>
+</span>
+<span class="fs-off cn">滿<!-- --> <!-- -->戊寅</span>
+<span class="fs-acts">
+<span class="fs-leg good">Build</span>
+</span>
+</button>
+<button class="day fs-day">
+<span class="date">31</span>
+<span class="fs-dstar" style="color:#c0352b">7<span class="cn"> <!-- -->七赤</span>
+</span>
+<span class="fs-off cn">平<!-- --> <!-- -->己卯</span>
+<span class="fs-acts">
+</span>
+</button>
+</div>
+<section>
+<h3>Where the bad stars sit this month</h3>
+<p class="small muted">Five Yellow (五黃, yellow squares) and the Sickness Star (二黑, grey squares) are the two stars to keep quiet. Do not start renovation or drilling in their sectors, nor where the Year Breaker (歲破), the Month Breaker (月破) or the Three Killings (三煞) fall. Sectors are measured from the centre of the home, south at the top.</p>
+<div class="fs-period">
+<figure class="fs-board">
+<figcaption>Year from 4 Feb 2026: 午 (Horse)</figcaption>
+<div class="fs-sgrid">
+<div class="fs-scell">
+<span class="fs-dir">south-east</span>
+<b style="color:#6b3fa0">9</b>
+</div>
+<div class="fs-scell five">
+<span class="fs-dir">south</span>
+<b style="color:#c49a1c">5</b>
+<span class="fs-tag">太歲</span>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">south-west</span>
+<b style="color:#c0352b">7</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">east</span>
+<b style="color:#a06a1c">8</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">
+</span>
+<b style="color:#8a9bb0">1</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">west</span>
+<b style="color:#2c7a7b">3</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">north-east</span>
+<b style="color:#2f7a4f">4</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">north</span>
+<b style="color:#7d7f86">6</b>
+<span class="fs-tag">歲破</span>
+<span class="fs-tag">三煞</span>
+</div>
+<div class="fs-scell two">
+<span class="fs-dir">north-west</span>
+<b style="color:#3a332c">2</b>
+</div>
+</div>
+</figure>
+<figure class="fs-board">
+<figcaption>亥 month from 7 Nov</figcaption>
+<div class="fs-sgrid">
+<div class="fs-scell">
+<span class="fs-dir">south-east</span>
+<b style="color:#c0352b">7</b>
+<span class="fs-tag">月破</span>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">south</span>
+<b style="color:#2c7a7b">3</b>
+</div>
+<div class="fs-scell five">
+<span class="fs-dir">south-west</span>
+<b style="color:#c49a1c">5</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">east</span>
+<b style="color:#7d7f86">6</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">
+</span>
+<b style="color:#a06a1c">8</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">west</span>
+<b style="color:#8a9bb0">1</b>
+<span class="fs-tag">三煞</span>
+</div>
+<div class="fs-scell two">
+<span class="fs-dir">north-east</span>
+<b style="color:#3a332c">2</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">north</span>
+<b style="color:#2f7a4f">4</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">north-west</span>
+<b style="color:#6b3fa0">9</b>
+</div>
+</div>
+</figure>
+<div class="small fs-period-text">
+<p>
+<b>Year <!-- -->2026<!-- -->:</b> 五黃 in the <!-- -->south<!-- -->, 二黑 in the <!-- -->north-west<!-- -->. Grand Duke 太歲 at <!-- -->午<!-- --> (<!-- -->180<!-- -->°), Year Breaker 歲破 at <!-- -->子<!-- -->, Three Killings 三煞 in the <!-- -->north<!-- --> (<!-- -->亥子丑<!-- -->). At a desk, do not face the Grand Duke, and do not sit with your back to the Three Killings.</p>
+<p>
+<b>This month:</b> 五黃 in the <!-- -->south-west<!-- -->, 二黑 in the <!-- -->north-east<!-- -->, Month Breaker 月破 at <!-- -->巳<!-- -->, monthly 三煞 in the <!-- -->west<!-- -->.</p>
+</div>
+</div>
+<div class="fs-period">
+<figure class="fs-board">
+<figcaption>Year from 4 Feb 2026: 午 (Horse)</figcaption>
+<div class="fs-sgrid">
+<div class="fs-scell">
+<span class="fs-dir">south-east</span>
+<b style="color:#6b3fa0">9</b>
+</div>
+<div class="fs-scell five">
+<span class="fs-dir">south</span>
+<b style="color:#c49a1c">5</b>
+<span class="fs-tag">太歲</span>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">south-west</span>
+<b style="color:#c0352b">7</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">east</span>
+<b style="color:#a06a1c">8</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">
+</span>
+<b style="color:#8a9bb0">1</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">west</span>
+<b style="color:#2c7a7b">3</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">north-east</span>
+<b style="color:#2f7a4f">4</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">north</span>
+<b style="color:#7d7f86">6</b>
+<span class="fs-tag">歲破</span>
+<span class="fs-tag">三煞</span>
+</div>
+<div class="fs-scell two">
+<span class="fs-dir">north-west</span>
+<b style="color:#3a332c">2</b>
+</div>
+</div>
+</figure>
+<figure class="fs-board">
+<figcaption>子 month from 7 Dec</figcaption>
+<div class="fs-sgrid">
+<div class="fs-scell">
+<span class="fs-dir">south-east</span>
+<b style="color:#7d7f86">6</b>
+</div>
+<div class="fs-scell two">
+<span class="fs-dir">south</span>
+<b style="color:#3a332c">2</b>
+<span class="fs-tag">月破</span>
+<span class="fs-tag">三煞</span>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">south-west</span>
+<b style="color:#2f7a4f">4</b>
+</div>
+<div class="fs-scell five">
+<span class="fs-dir">east</span>
+<b style="color:#c49a1c">5</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">
+</span>
+<b style="color:#c0352b">7</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">west</span>
+<b style="color:#6b3fa0">9</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">north-east</span>
+<b style="color:#8a9bb0">1</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">north</span>
+<b style="color:#2c7a7b">3</b>
+</div>
+<div class="fs-scell">
+<span class="fs-dir">north-west</span>
+<b style="color:#a06a1c">8</b>
+</div>
+</div>
+</figure>
+<div class="small fs-period-text">
+<p>
+<b>Year <!-- -->2026<!-- -->:</b> 五黃 in the <!-- -->south<!-- -->, 二黑 in the <!-- -->north-west<!-- -->. Grand Duke 太歲 at <!-- -->午<!-- --> (<!-- -->180<!-- -->°), Year Breaker 歲破 at <!-- -->子<!-- -->, Three Killings 三煞 in the <!-- -->north<!-- --> (<!-- -->亥子丑<!-- -->). At a desk, do not face the Grand Duke, and do not sit with your back to the Three Killings.</p>
+<p>
+<b>This month:</b> 五黃 in the <!-- -->east<!-- -->, 二黑 in the <!-- -->south<!-- -->, Month Breaker 月破 at <!-- -->午<!-- -->, monthly 三煞 in the <!-- -->south<!-- -->.<!-- --> The south holds both a 5 and a 2 this month: the most sensitive spot.</p>
+</div>
+</div>
+</section>
+</div>
+</div>

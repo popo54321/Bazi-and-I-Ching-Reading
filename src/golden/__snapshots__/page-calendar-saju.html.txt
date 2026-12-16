@@ -1,0 +1,574 @@
+
+==================== en ====================
+
+<div class="cal-groups">
+<span class="small muted">Calendar of:</span>
+<button class="person-chip active" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif">East Asian<!-- --> <span class="small">中 · 한 · 日</span>
+</button>
+<button class="person-chip" style="--accent:#7b1e2e;--gold:#c25e0a;--accent3:#c25e0a;--bg:#fbf2e4;--card:#fffaf1;--border:#e5cdab;--heading:#7b1e2e;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif Devanagari&#x27;, &#x27;Kohinoor Devanagari&#x27;, &#x27;Nirmala UI&#x27;, &#x27;Mangal&#x27;, serif">Indian and Thai<!-- --> <span class="small">भा · ไทย</span>
+</button>
+<button class="person-chip" style="--accent:#1f2f5c;--gold:#3a73ad;--accent3:#3a73ad;--bg:#f5efe0;--card:#fdf9ef;--border:#d6caab;--heading:#1f2f5c;--heading-font:Garamond, &#x27;EB Garamond&#x27;, Baskerville, &#x27;Baskerville Old Face&#x27;, &#x27;Hoefler Text&#x27;, Georgia, serif">Western<!-- --> <span class="small">☉ · 1–9</span>
+</button>
+</div>
+<div class="cal-arts">
+<button class="person-chip" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif">Chinese almanac<!-- --> <span class="small">萬年曆</span>
+</button>
+<button class="person-chip" style="--accent:#5b2a86;--gold:#9a7419;--accent3:#9a7419;--bg:#f4eff6;--card:#fcfafd;--border:#d6c8df;--heading:#4a1f70;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti TC&#x27;, &#x27;PMingLiU&#x27;, &#x27;MingLiU&#x27;, serif">Zi Wei<!-- --> <span class="small">紫微</span>
+</button>
+<button class="person-chip" style="--accent:#1f6b52;--gold:#8a682c;--accent3:#8a682c;--bg:#edf2ea;--card:#fafcf7;--border:#c2d2bd;--heading:#195843;--heading-font:&#x27;Hoefler Text&#x27;, Georgia, &#x27;Kaiti TC&#x27;, &#x27;STKaiti&#x27;, &#x27;KaiTi&#x27;, &#x27;BiauKai&#x27;, &#x27;Noto Serif TC&#x27;, serif">Feng shui<!-- --> <span class="small">玄空飛星</span>
+</button>
+<button class="person-chip active" style="--accent:#1f4e8c;--gold:#b3261e;--accent3:#b08300;--bg:#f9f7f1;--card:#fffefa;--border:#dcd5c4;--heading:#1f4e8c;--heading-font:Georgia, &#x27;Nanum Myeongjo&#x27;, &#x27;AppleMyungjo&#x27;, &#x27;Batang&#x27;, &#x27;Noto Serif KR&#x27;, serif">Korean<!-- --> <span class="small">만세력</span>
+</button>
+<button class="person-chip" style="--accent:#2b3a6b;--gold:#c0442a;--accent3:#c0442a;--bg:#f4f1e8;--card:#fdfbf6;--border:#d4cdbc;--heading:#24315c;--heading-font:&#x27;Iowan Old Style&#x27;, Georgia, &#x27;Hiragino Mincho ProN&#x27;, &#x27;Yu Mincho&#x27;, &#x27;YuMincho&#x27;, &#x27;Noto Serif JP&#x27;, &#x27;MS PMincho&#x27;, serif">Japanese<!-- --> <span class="small">九星 六曜</span>
+</button>
+</div>
+<div class="art-theme cal-theme" style="--accent:#1f4e8c;--gold:#b3261e;--accent3:#b08300;--bg:#f9f7f1;--card:#fffefa;--border:#dcd5c4;--heading:#1f4e8c;--heading-font:Georgia, &#x27;Nanum Myeongjo&#x27;, &#x27;AppleMyungjo&#x27;, &#x27;Batang&#x27;, &#x27;Noto Serif KR&#x27;, serif" data-art="saju">
+<div class="calendar saju-cal">
+<h2>Korean calendar 만세력 · 음력, 일진 and 손 없는 날</h2>
+<div class="controls">
+<label>Year<!-- --> <input size="6" type="text" inputMode="numeric" value="2026"/>
+</label>
+<label>Month<select>
+<option value="1">January</option>
+<option value="2">February</option>
+<option value="3">March</option>
+<option value="4">April</option>
+<option value="5">May</option>
+<option value="6">June</option>
+<option value="7">July</option>
+<option value="8">August</option>
+<option value="9">September</option>
+<option value="10">October</option>
+<option value="11">November</option>
+<option value="12" selected="">December</option>
+</select>
+</label>
+<button class="btn">This month</button>
+</div>
+<p class="small muted">Lunar dates (음력) and solar terms (절기) follow Korean Standard Time, as the Korea Astronomy and Space Science Institute publishes them, so a few dates differ by a day from Chinese calendars. Each day shows its 일진 (日辰, day pillar) and its 12직 (十二直), the twelve day officers used to pick days.<!-- --> <!-- -->Days whose branch clashes (충) with Po&#x27;s day branch 미 (未) are marked 충; open a day to see how it meets that chart.</p>
+<div class="legend">
+<span>
+<span class="sw" style="box-shadow:inset 0 -4px 0 var(--wood)">
+</span> <!-- -->good officer<!-- --> (제 정 집 위 성 개)</span>
+<span>
+<span class="sw" style="box-shadow:inset 0 -4px 0 var(--fire)">
+</span> <!-- -->bad officer<!-- --> (파 폐)</span>
+<span>
+<span class="tag son">손</span> <!-- -->no-spirit day, good for moving</span>
+<span>
+<span class="tag term">절기</span> <!-- -->solar term</span>
+<span>
+<span class="tag hol">명절</span> <!-- -->holiday</span>
+<span>
+<span class="tag clash">충</span> <!-- -->clashes your day branch</span>
+<span>
+<span class="sw" style="outline:2px solid var(--gold)">
+</span> <!-- -->today</span>
+</div>
+<div class="grid">
+<div class="wd">Sun<!-- --> <!-- -->일</div>
+<div class="wd">Mon<!-- --> <!-- -->월</div>
+<div class="wd">Tue<!-- --> <!-- -->화</div>
+<div class="wd">Wed<!-- --> <!-- -->수</div>
+<div class="wd">Thu<!-- --> <!-- -->목</div>
+<div class="wd">Fri<!-- --> <!-- -->금</div>
+<div class="wd">Sat<!-- --> <!-- -->토</div>
+<div>
+</div>
+<div>
+</div>
+<button class="day off-good">
+<span class="date">1</span>
+<span class="ko-small">음 <!-- -->10.23</span>
+<span class="iljin">己<!-- -->酉</span>
+<span class="ko-small">기<!-- -->유<!-- -->일 · <!-- -->개</span>
+</button>
+<button class="day off-bad">
+<span class="date">2</span>
+<span class="ko-small">음 <!-- -->10.24</span>
+<span class="iljin">庚<!-- -->戌</span>
+<span class="ko-small">경<!-- -->술<!-- -->일 · <!-- -->폐</span>
+</button>
+<button class="day ">
+<span class="date">3</span>
+<span class="ko-small">음 <!-- -->10.25</span>
+<span class="iljin">辛<!-- -->亥</span>
+<span class="ko-small">신<!-- -->해<!-- -->일 · <!-- -->건</span>
+</button>
+<button class="day off-good">
+<span class="date">4</span>
+<span class="ko-small">음 <!-- -->10.26</span>
+<span class="iljin">壬<!-- -->子</span>
+<span class="ko-small">임<!-- -->자<!-- -->일 · <!-- -->제</span>
+</button>
+<button class="day ">
+<span class="date">5</span>
+<span class="ko-small">음 <!-- -->10.27</span>
+<span class="iljin">癸<!-- -->丑</span>
+<span class="ko-small">계<!-- -->축<!-- -->일 · <!-- -->만</span>
+<span class="tag clash">충</span>
+</button>
+<button class="day  sun">
+<span class="date">6</span>
+<span class="ko-small">음 <!-- -->10.28</span>
+<span class="iljin">甲<!-- -->寅</span>
+<span class="ko-small">갑<!-- -->인<!-- -->일 · <!-- -->평</span>
+</button>
+<button class="day ">
+<span class="date">7</span>
+<span class="ko-small">음 <!-- -->10.29</span>
+<span class="iljin">乙<!-- -->卯</span>
+<span class="ko-small">을<!-- -->묘<!-- -->일 · <!-- -->평</span>
+<span class="tag term">대설</span>
+<span class="tag son">손없음</span>
+</button>
+<button class="day off-good">
+<span class="date">8</span>
+<span class="ko-small">음 <!-- -->10.30</span>
+<span class="iljin">丙<!-- -->辰</span>
+<span class="ko-small">병<!-- -->진<!-- -->일 · <!-- -->정</span>
+<span class="tag son">손없음</span>
+</button>
+<button class="day off-good">
+<span class="date">9</span>
+<span class="ko-small">음 <!-- -->11.1</span>
+<span class="iljin">丁<!-- -->巳</span>
+<span class="ko-small">정<!-- -->사<!-- -->일 · <!-- -->집</span>
+</button>
+<button class="day off-bad">
+<span class="date">10</span>
+<span class="ko-small">음 <!-- -->11.2</span>
+<span class="iljin">戊<!-- -->午</span>
+<span class="ko-small">무<!-- -->오<!-- -->일 · <!-- -->파</span>
+</button>
+<button class="day off-good">
+<span class="date">11</span>
+<span class="ko-small">음 <!-- -->11.3</span>
+<span class="iljin">己<!-- -->未</span>
+<span class="ko-small">기<!-- -->미<!-- -->일 · <!-- -->위</span>
+</button>
+<button class="day off-good">
+<span class="date">12</span>
+<span class="ko-small">음 <!-- -->11.4</span>
+<span class="iljin">庚<!-- -->申</span>
+<span class="ko-small">경<!-- -->신<!-- -->일 · <!-- -->성</span>
+</button>
+<button class="day  sun">
+<span class="date">13</span>
+<span class="ko-small">음 <!-- -->11.5</span>
+<span class="iljin">辛<!-- -->酉</span>
+<span class="ko-small">신<!-- -->유<!-- -->일 · <!-- -->수</span>
+</button>
+<button class="day off-good">
+<span class="date">14</span>
+<span class="ko-small">음 <!-- -->11.6</span>
+<span class="iljin">壬<!-- -->戌</span>
+<span class="ko-small">임<!-- -->술<!-- -->일 · <!-- -->개</span>
+</button>
+<button class="day off-bad today">
+<span class="date">15</span>
+<span class="ko-small">음 <!-- -->11.7</span>
+<span class="iljin">癸<!-- -->亥</span>
+<span class="ko-small">계<!-- -->해<!-- -->일 · <!-- -->폐</span>
+</button>
+<button class="day ">
+<span class="date">16</span>
+<span class="ko-small">음 <!-- -->11.8</span>
+<span class="iljin">甲<!-- -->子</span>
+<span class="ko-small">갑<!-- -->자<!-- -->일 · <!-- -->건</span>
+</button>
+<button class="day off-good">
+<span class="date">17</span>
+<span class="ko-small">음 <!-- -->11.9</span>
+<span class="iljin">乙<!-- -->丑</span>
+<span class="ko-small">을<!-- -->축<!-- -->일 · <!-- -->제</span>
+<span class="tag son">손없음</span>
+<span class="tag clash">충</span>
+</button>
+<button class="day ">
+<span class="date">18</span>
+<span class="ko-small">음 <!-- -->11.10</span>
+<span class="iljin">丙<!-- -->寅</span>
+<span class="ko-small">병<!-- -->인<!-- -->일 · <!-- -->만</span>
+<span class="tag son">손없음</span>
+</button>
+<button class="day ">
+<span class="date">19</span>
+<span class="ko-small">음 <!-- -->11.11</span>
+<span class="iljin">丁<!-- -->卯</span>
+<span class="ko-small">정<!-- -->묘<!-- -->일 · <!-- -->평</span>
+</button>
+<button class="day off-good sun">
+<span class="date">20</span>
+<span class="ko-small">음 <!-- -->11.12</span>
+<span class="iljin">戊<!-- -->辰</span>
+<span class="ko-small">무<!-- -->진<!-- -->일 · <!-- -->정</span>
+</button>
+<button class="day off-good">
+<span class="date">21</span>
+<span class="ko-small">음 <!-- -->11.13</span>
+<span class="iljin">己<!-- -->巳</span>
+<span class="ko-small">기<!-- -->사<!-- -->일 · <!-- -->집</span>
+</button>
+<button class="day off-bad">
+<span class="date">22</span>
+<span class="ko-small">음 <!-- -->11.14</span>
+<span class="iljin">庚<!-- -->午</span>
+<span class="ko-small">경<!-- -->오<!-- -->일 · <!-- -->파</span>
+<span class="tag term">동지</span>
+</button>
+<button class="day off-good">
+<span class="date">23</span>
+<span class="ko-small">음 <!-- -->11.15</span>
+<span class="iljin">辛<!-- -->未</span>
+<span class="ko-small">신<!-- -->미<!-- -->일 · <!-- -->위</span>
+</button>
+<button class="day off-good">
+<span class="date">24</span>
+<span class="ko-small">음 <!-- -->11.16</span>
+<span class="iljin">壬<!-- -->申</span>
+<span class="ko-small">임<!-- -->신<!-- -->일 · <!-- -->성</span>
+</button>
+<button class="day  holiday">
+<span class="date">25</span>
+<span class="ko-small">음 <!-- -->11.17</span>
+<span class="iljin">癸<!-- -->酉</span>
+<span class="ko-small">계<!-- -->유<!-- -->일 · <!-- -->수</span>
+<span class="tag hol">성탄절</span>
+</button>
+<button class="day off-good">
+<span class="date">26</span>
+<span class="ko-small">음 <!-- -->11.18</span>
+<span class="iljin">甲<!-- -->戌</span>
+<span class="ko-small">갑<!-- -->술<!-- -->일 · <!-- -->개</span>
+</button>
+<button class="day off-bad sun">
+<span class="date">27</span>
+<span class="ko-small">음 <!-- -->11.19</span>
+<span class="iljin">乙<!-- -->亥</span>
+<span class="ko-small">을<!-- -->해<!-- -->일 · <!-- -->폐</span>
+<span class="tag son">손없음</span>
+</button>
+<button class="day ">
+<span class="date">28</span>
+<span class="ko-small">음 <!-- -->11.20</span>
+<span class="iljin">丙<!-- -->子</span>
+<span class="ko-small">병<!-- -->자<!-- -->일 · <!-- -->건</span>
+<span class="tag son">손없음</span>
+</button>
+<button class="day off-good">
+<span class="date">29</span>
+<span class="ko-small">음 <!-- -->11.21</span>
+<span class="iljin">丁<!-- -->丑</span>
+<span class="ko-small">정<!-- -->축<!-- -->일 · <!-- -->제</span>
+<span class="tag clash">충</span>
+</button>
+<button class="day ">
+<span class="date">30</span>
+<span class="ko-small">음 <!-- -->11.22</span>
+<span class="iljin">戊<!-- -->寅</span>
+<span class="ko-small">무<!-- -->인<!-- -->일 · <!-- -->만</span>
+</button>
+<button class="day ">
+<span class="date">31</span>
+<span class="ko-small">음 <!-- -->11.23</span>
+<span class="iljin">己<!-- -->卯</span>
+<span class="ko-small">기<!-- -->묘<!-- -->일 · <!-- -->평</span>
+</button>
+</div>
+<section class="small">
+<h3>How to read this calendar</h3>
+<p>
+<b>손 없는 날</b> (days without 손): Korean folk belief says a wandering spirit called 손 moves round the four directions and rests only on lunar days ending in 9 or 0 (the 9th, 10th, 19th, 20th, 29th and 30th). These days are still the most popular for moving house and opening a shop, and removal firms charge more on them.</p>
+<p>
+<b>12직</b> (twelve officers) repeat in a fixed order from 건 (建), which falls on the day whose branch matches the month branch; the month changes at each 절 (the solar terms 입춘, 경칩, 청명 and so on), when one officer repeats. The old rhyme says 建滿平收 are middling, 除危定執 are good, 成開 can be used for anything, and 閉破 should be avoided.</p>
+</section>
+</div>
+</div>
+
+==================== th ====================
+
+<div class="cal-groups">
+<span class="small muted">Calendar of:</span>
+<button class="person-chip active" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif">East Asian<!-- --> <span class="small">中 · 한 · 日</span>
+</button>
+<button class="person-chip" style="--accent:#7b1e2e;--gold:#c25e0a;--accent3:#c25e0a;--bg:#fbf2e4;--card:#fffaf1;--border:#e5cdab;--heading:#7b1e2e;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif Devanagari&#x27;, &#x27;Kohinoor Devanagari&#x27;, &#x27;Nirmala UI&#x27;, &#x27;Mangal&#x27;, serif">Indian and Thai<!-- --> <span class="small">भा · ไทย</span>
+</button>
+<button class="person-chip" style="--accent:#1f2f5c;--gold:#3a73ad;--accent3:#3a73ad;--bg:#f5efe0;--card:#fdf9ef;--border:#d6caab;--heading:#1f2f5c;--heading-font:Garamond, &#x27;EB Garamond&#x27;, Baskerville, &#x27;Baskerville Old Face&#x27;, &#x27;Hoefler Text&#x27;, Georgia, serif">Western<!-- --> <span class="small">☉ · 1–9</span>
+</button>
+</div>
+<div class="cal-arts">
+<button class="person-chip" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif">Chinese almanac<!-- --> <span class="small">萬年曆</span>
+</button>
+<button class="person-chip" style="--accent:#5b2a86;--gold:#9a7419;--accent3:#9a7419;--bg:#f4eff6;--card:#fcfafd;--border:#d6c8df;--heading:#4a1f70;--heading-font:&#x27;Palatino Linotype&#x27;, Palatino, &#x27;Book Antiqua&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti TC&#x27;, &#x27;PMingLiU&#x27;, &#x27;MingLiU&#x27;, serif">Zi Wei<!-- --> <span class="small">紫微</span>
+</button>
+<button class="person-chip" style="--accent:#1f6b52;--gold:#8a682c;--accent3:#8a682c;--bg:#edf2ea;--card:#fafcf7;--border:#c2d2bd;--heading:#195843;--heading-font:&#x27;Hoefler Text&#x27;, Georgia, &#x27;Kaiti TC&#x27;, &#x27;STKaiti&#x27;, &#x27;KaiTi&#x27;, &#x27;BiauKai&#x27;, &#x27;Noto Serif TC&#x27;, serif">Feng shui<!-- --> <span class="small">玄空飛星</span>
+</button>
+<button class="person-chip active" style="--accent:#1f4e8c;--gold:#b3261e;--accent3:#b08300;--bg:#f9f7f1;--card:#fffefa;--border:#dcd5c4;--heading:#1f4e8c;--heading-font:Georgia, &#x27;Nanum Myeongjo&#x27;, &#x27;AppleMyungjo&#x27;, &#x27;Batang&#x27;, &#x27;Noto Serif KR&#x27;, serif">Korean<!-- --> <span class="small">만세력</span>
+</button>
+<button class="person-chip" style="--accent:#2b3a6b;--gold:#c0442a;--accent3:#c0442a;--bg:#f4f1e8;--card:#fdfbf6;--border:#d4cdbc;--heading:#24315c;--heading-font:&#x27;Iowan Old Style&#x27;, Georgia, &#x27;Hiragino Mincho ProN&#x27;, &#x27;Yu Mincho&#x27;, &#x27;YuMincho&#x27;, &#x27;Noto Serif JP&#x27;, &#x27;MS PMincho&#x27;, serif">Japanese<!-- --> <span class="small">九星 六曜</span>
+</button>
+</div>
+<div class="art-theme cal-theme" style="--accent:#1f4e8c;--gold:#b3261e;--accent3:#b08300;--bg:#f9f7f1;--card:#fffefa;--border:#dcd5c4;--heading:#1f4e8c;--heading-font:Georgia, &#x27;Nanum Myeongjo&#x27;, &#x27;AppleMyungjo&#x27;, &#x27;Batang&#x27;, &#x27;Noto Serif KR&#x27;, serif" data-art="saju">
+<div class="calendar saju-cal">
+<h2>Korean calendar 만세력 · 음력, 일진 and 손 없는 날</h2>
+<div class="controls">
+<label>Year<!-- --> <input size="6" type="text" inputMode="numeric" value="2026"/>
+</label>
+<label>Month<select>
+<option value="1">January</option>
+<option value="2">February</option>
+<option value="3">March</option>
+<option value="4">April</option>
+<option value="5">May</option>
+<option value="6">June</option>
+<option value="7">July</option>
+<option value="8">August</option>
+<option value="9">September</option>
+<option value="10">October</option>
+<option value="11">November</option>
+<option value="12" selected="">December</option>
+</select>
+</label>
+<button class="btn">This month</button>
+</div>
+<p class="small muted">Lunar dates (음력) and solar terms (절기) follow Korean Standard Time, as the Korea Astronomy and Space Science Institute publishes them, so a few dates differ by a day from Chinese calendars. Each day shows its 일진 (日辰, day pillar) and its 12직 (十二直), the twelve day officers used to pick days.<!-- --> <!-- -->Days whose branch clashes (충) with Po&#x27;s day branch 미 (未) are marked 충; open a day to see how it meets that chart.</p>
+<div class="legend">
+<span>
+<span class="sw" style="box-shadow:inset 0 -4px 0 var(--wood)">
+</span> <!-- -->good officer<!-- --> (제 정 집 위 성 개)</span>
+<span>
+<span class="sw" style="box-shadow:inset 0 -4px 0 var(--fire)">
+</span> <!-- -->bad officer<!-- --> (파 폐)</span>
+<span>
+<span class="tag son">손</span> <!-- -->no-spirit day, good for moving</span>
+<span>
+<span class="tag term">절기</span> <!-- -->solar term</span>
+<span>
+<span class="tag hol">명절</span> <!-- -->holiday</span>
+<span>
+<span class="tag clash">충</span> <!-- -->clashes your day branch</span>
+<span>
+<span class="sw" style="outline:2px solid var(--gold)">
+</span> <!-- -->today</span>
+</div>
+<div class="grid">
+<div class="wd">Sun<!-- --> <!-- -->일</div>
+<div class="wd">Mon<!-- --> <!-- -->월</div>
+<div class="wd">Tue<!-- --> <!-- -->화</div>
+<div class="wd">Wed<!-- --> <!-- -->수</div>
+<div class="wd">Thu<!-- --> <!-- -->목</div>
+<div class="wd">Fri<!-- --> <!-- -->금</div>
+<div class="wd">Sat<!-- --> <!-- -->토</div>
+<div>
+</div>
+<div>
+</div>
+<button class="day off-good">
+<span class="date">1</span>
+<span class="ko-small">음 <!-- -->10.23</span>
+<span class="iljin">己<!-- -->酉</span>
+<span class="ko-small">기<!-- -->유<!-- -->일 · <!-- -->개</span>
+</button>
+<button class="day off-bad">
+<span class="date">2</span>
+<span class="ko-small">음 <!-- -->10.24</span>
+<span class="iljin">庚<!-- -->戌</span>
+<span class="ko-small">경<!-- -->술<!-- -->일 · <!-- -->폐</span>
+</button>
+<button class="day ">
+<span class="date">3</span>
+<span class="ko-small">음 <!-- -->10.25</span>
+<span class="iljin">辛<!-- -->亥</span>
+<span class="ko-small">신<!-- -->해<!-- -->일 · <!-- -->건</span>
+</button>
+<button class="day off-good">
+<span class="date">4</span>
+<span class="ko-small">음 <!-- -->10.26</span>
+<span class="iljin">壬<!-- -->子</span>
+<span class="ko-small">임<!-- -->자<!-- -->일 · <!-- -->제</span>
+</button>
+<button class="day ">
+<span class="date">5</span>
+<span class="ko-small">음 <!-- -->10.27</span>
+<span class="iljin">癸<!-- -->丑</span>
+<span class="ko-small">계<!-- -->축<!-- -->일 · <!-- -->만</span>
+<span class="tag clash">충</span>
+</button>
+<button class="day  sun">
+<span class="date">6</span>
+<span class="ko-small">음 <!-- -->10.28</span>
+<span class="iljin">甲<!-- -->寅</span>
+<span class="ko-small">갑<!-- -->인<!-- -->일 · <!-- -->평</span>
+</button>
+<button class="day ">
+<span class="date">7</span>
+<span class="ko-small">음 <!-- -->10.29</span>
+<span class="iljin">乙<!-- -->卯</span>
+<span class="ko-small">을<!-- -->묘<!-- -->일 · <!-- -->평</span>
+<span class="tag term">대설</span>
+<span class="tag son">손없음</span>
+</button>
+<button class="day off-good">
+<span class="date">8</span>
+<span class="ko-small">음 <!-- -->10.30</span>
+<span class="iljin">丙<!-- -->辰</span>
+<span class="ko-small">병<!-- -->진<!-- -->일 · <!-- -->정</span>
+<span class="tag son">손없음</span>
+</button>
+<button class="day off-good">
+<span class="date">9</span>
+<span class="ko-small">음 <!-- -->11.1</span>
+<span class="iljin">丁<!-- -->巳</span>
+<span class="ko-small">정<!-- -->사<!-- -->일 · <!-- -->집</span>
+</button>
+<button class="day off-bad">
+<span class="date">10</span>
+<span class="ko-small">음 <!-- -->11.2</span>
+<span class="iljin">戊<!-- -->午</span>
+<span class="ko-small">무<!-- -->오<!-- -->일 · <!-- -->파</span>
+</button>
+<button class="day off-good">
+<span class="date">11</span>
+<span class="ko-small">음 <!-- -->11.3</span>
+<span class="iljin">己<!-- -->未</span>
+<span class="ko-small">기<!-- -->미<!-- -->일 · <!-- -->위</span>
+</button>
+<button class="day off-good">
+<span class="date">12</span>
+<span class="ko-small">음 <!-- -->11.4</span>
+<span class="iljin">庚<!-- -->申</span>
+<span class="ko-small">경<!-- -->신<!-- -->일 · <!-- -->성</span>
+</button>
+<button class="day  sun">
+<span class="date">13</span>
+<span class="ko-small">음 <!-- -->11.5</span>
+<span class="iljin">辛<!-- -->酉</span>
+<span class="ko-small">신<!-- -->유<!-- -->일 · <!-- -->수</span>
+</button>
+<button class="day off-good">
+<span class="date">14</span>
+<span class="ko-small">음 <!-- -->11.6</span>
+<span class="iljin">壬<!-- -->戌</span>
+<span class="ko-small">임<!-- -->술<!-- -->일 · <!-- -->개</span>
+</button>
+<button class="day off-bad today">
+<span class="date">15</span>
+<span class="ko-small">음 <!-- -->11.7</span>
+<span class="iljin">癸<!-- -->亥</span>
+<span class="ko-small">계<!-- -->해<!-- -->일 · <!-- -->폐</span>
+</button>
+<button class="day ">
+<span class="date">16</span>
+<span class="ko-small">음 <!-- -->11.8</span>
+<span class="iljin">甲<!-- -->子</span>
+<span class="ko-small">갑<!-- -->자<!-- -->일 · <!-- -->건</span>
+</button>
+<button class="day off-good">
+<span class="date">17</span>
+<span class="ko-small">음 <!-- -->11.9</span>
+<span class="iljin">乙<!-- -->丑</span>
+<span class="ko-small">을<!-- -->축<!-- -->일 · <!-- -->제</span>
+<span class="tag son">손없음</span>
+<span class="tag clash">충</span>
+</button>
+<button class="day ">
+<span class="date">18</span>
+<span class="ko-small">음 <!-- -->11.10</span>
+<span class="iljin">丙<!-- -->寅</span>
+<span class="ko-small">병<!-- -->인<!-- -->일 · <!-- -->만</span>
+<span class="tag son">손없음</span>
+</button>
+<button class="day ">
+<span class="date">19</span>
+<span class="ko-small">음 <!-- -->11.11</span>
+<span class="iljin">丁<!-- -->卯</span>
+<span class="ko-small">정<!-- -->묘<!-- -->일 · <!-- -->평</span>
+</button>
+<button class="day off-good sun">
+<span class="date">20</span>
+<span class="ko-small">음 <!-- -->11.12</span>
+<span class="iljin">戊<!-- -->辰</span>
+<span class="ko-small">무<!-- -->진<!-- -->일 · <!-- -->정</span>
+</button>
+<button class="day off-good">
+<span class="date">21</span>
+<span class="ko-small">음 <!-- -->11.13</span>
+<span class="iljin">己<!-- -->巳</span>
+<span class="ko-small">기<!-- -->사<!-- -->일 · <!-- -->집</span>
+</button>
+<button class="day off-bad">
+<span class="date">22</span>
+<span class="ko-small">음 <!-- -->11.14</span>
+<span class="iljin">庚<!-- -->午</span>
+<span class="ko-small">경<!-- -->오<!-- -->일 · <!-- -->파</span>
+<span class="tag term">동지</span>
+</button>
+<button class="day off-good">
+<span class="date">23</span>
+<span class="ko-small">음 <!-- -->11.15</span>
+<span class="iljin">辛<!-- -->未</span>
+<span class="ko-small">신<!-- -->미<!-- -->일 · <!-- -->위</span>
+</button>
+<button class="day off-good">
+<span class="date">24</span>
+<span class="ko-small">음 <!-- -->11.16</span>
+<span class="iljin">壬<!-- -->申</span>
+<span class="ko-small">임<!-- -->신<!-- -->일 · <!-- -->성</span>
+</button>
+<button class="day  holiday">
+<span class="date">25</span>
+<span class="ko-small">음 <!-- -->11.17</span>
+<span class="iljin">癸<!-- -->酉</span>
+<span class="ko-small">계<!-- -->유<!-- -->일 · <!-- -->수</span>
+<span class="tag hol">성탄절</span>
+</button>
+<button class="day off-good">
+<span class="date">26</span>
+<span class="ko-small">음 <!-- -->11.18</span>
+<span class="iljin">甲<!-- -->戌</span>
+<span class="ko-small">갑<!-- -->술<!-- -->일 · <!-- -->개</span>
+</button>
+<button class="day off-bad sun">
+<span class="date">27</span>
+<span class="ko-small">음 <!-- -->11.19</span>
+<span class="iljin">乙<!-- -->亥</span>
+<span class="ko-small">을<!-- -->해<!-- -->일 · <!-- -->폐</span>
+<span class="tag son">손없음</span>
+</button>
+<button class="day ">
+<span class="date">28</span>
+<span class="ko-small">음 <!-- -->11.20</span>
+<span class="iljin">丙<!-- -->子</span>
+<span class="ko-small">병<!-- -->자<!-- -->일 · <!-- -->건</span>
+<span class="tag son">손없음</span>
+</button>
+<button class="day off-good">
+<span class="date">29</span>
+<span class="ko-small">음 <!-- -->11.21</span>
+<span class="iljin">丁<!-- -->丑</span>
+<span class="ko-small">정<!-- -->축<!-- -->일 · <!-- -->제</span>
+<span class="tag clash">충</span>
+</button>
+<button class="day ">
+<span class="date">30</span>
+<span class="ko-small">음 <!-- -->11.22</span>
+<span class="iljin">戊<!-- -->寅</span>
+<span class="ko-small">무<!-- -->인<!-- -->일 · <!-- -->만</span>
+</button>
+<button class="day ">
+<span class="date">31</span>
+<span class="ko-small">음 <!-- -->11.23</span>
+<span class="iljin">己<!-- -->卯</span>
+<span class="ko-small">기<!-- -->묘<!-- -->일 · <!-- -->평</span>
+</button>
+</div>
+<section class="small">
+<h3>How to read this calendar</h3>
+<p>
+<b>손 없는 날</b> (days without 손): Korean folk belief says a wandering spirit called 손 moves round the four directions and rests only on lunar days ending in 9 or 0 (the 9th, 10th, 19th, 20th, 29th and 30th). These days are still the most popular for moving house and opening a shop, and removal firms charge more on them.</p>
+<p>
+<b>12직</b> (twelve officers) repeat in a fixed order from 건 (建), which falls on the day whose branch matches the month branch; the month changes at each 절 (the solar terms 입춘, 경칩, 청명 and so on), when one officer repeats. The old rhyme says 建滿平收 are middling, 除危定執 are good, 成開 can be used for anything, and 閉破 should be avoided.</p>
+</section>
+</div>
+</div>

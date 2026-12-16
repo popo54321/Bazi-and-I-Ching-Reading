@@ -1,0 +1,264 @@
+
+==================== Po (en) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "Born on",
+          "value": "Friday (Venus), lucky colour light blue"
+        },
+        {
+          "label": "ลัคนา Rising sign",
+          "value": "Taurus"
+        },
+        {
+          "label": "Moon",
+          "value": "Taurus"
+        },
+        {
+          "label": "มหาทักษา Life period",
+          "value": "Moon period, 15 Apr 2021 to 15 Apr 2036"
+        },
+        {
+          "label": "Year animal",
+          "value": "Dog (ปีจอ)"
+        }
+      ],
+      "headline": "Friday-born, Taurus rising (ลัคนาพฤษภ), now in the Moon period",
+      "id": "thai",
+      "name": "Thai astrology",
+      "native": "โหราศาสตร์ไทย"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "agree",
+      "text": "Thai astrology puts your ลัคนา in Taurus; Vedic astrology puts your lagna in Taurus. The Indian Vedic chart agrees.",
+      "title": "Across traditions: rising sign"
+    },
+    {
+      "kind": "agree",
+      "text": "Your Moon is in Taurus in the Thai chart and Taurus in the Vedic chart, so both read your feelings the same way.",
+      "title": "Across traditions: Moon sign"
+    }
+  ]
+}
+
+==================== Po (th) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "วันเกิด",
+          "value": "วันศุกร์ (ดาวศุกร์ (๖)) สีประจำวันคือสีฟ้า"
+        },
+        {
+          "label": "ลัคนา",
+          "value": "ราศีพฤษภ"
+        },
+        {
+          "label": "ดาวจันทร์",
+          "value": "ราศีพฤษภ"
+        },
+        {
+          "label": "มหาทักษา",
+          "value": "ช่วงดาวจันทร์ (๒) 15 เม.ย. 2564 ถึง 15 เม.ย. 2579"
+        },
+        {
+          "label": "ปีนักษัตร",
+          "value": "ปีจอ"
+        }
+      ],
+      "headline": "คนเกิดวันศุกร์ ลัคนาราศีพฤษภ ตอนนี้อยู่ในมหาทักษาของดาวจันทร์",
+      "id": "thai",
+      "name": "โหราศาสตร์ไทย",
+      "native": "โหราศาสตร์ไทย"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "agree",
+      "text": "โหราศาสตร์ไทยให้ลัคนาของคุณอยู่ราศีพฤษภ โหราศาสตร์ฮินดูให้ลัคนาอยู่ราศีพฤษภ ดวงแบบฮินดูก็ตรงกัน",
+      "title": "เทียบกับสายอื่น: ลัคนา"
+    },
+    {
+      "kind": "agree",
+      "text": "ดาวจันทร์ของคุณอยู่ราศีพฤษภในดวงแบบไทย และอยู่ราศีพฤษภในดวงแบบฮินดู ทั้งสองแบบจึงอ่านเรื่องจิตใจของคุณเหมือนกัน",
+      "title": "เทียบกับสายอื่น: ราศีของดาวจันทร์"
+    }
+  ]
+}
+
+==================== London 1987 (en) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "Born on",
+          "value": "Tuesday (Mars), lucky colour pink"
+        },
+        {
+          "label": "ลัคนา Rising sign",
+          "value": "Gemini"
+        },
+        {
+          "label": "Moon",
+          "value": "Pisces"
+        },
+        {
+          "label": "มหาทักษา Life period",
+          "value": "Jupiter period, 3 Nov 2022 to 3 Nov 2041"
+        },
+        {
+          "label": "Year animal",
+          "value": "Rabbit (ปีเถาะ)"
+        }
+      ],
+      "headline": "Tuesday-born, Gemini rising (ลัคนามิถุน), now in the Jupiter period",
+      "id": "thai",
+      "name": "Thai astrology",
+      "native": "โหราศาสตร์ไทย"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "differ",
+      "text": "Thai astrology puts your ลัคนา in Gemini; Vedic astrology puts your lagna in Cancer. They differ because Thai astrology uses the สุริยยาตร์ star positions and Vedic the Lahiri ayanamsa, a few degrees apart, which matters near a sign edge.",
+      "title": "Across traditions: rising sign"
+    },
+    {
+      "kind": "agree",
+      "text": "Your Moon is in Pisces in the Thai chart and Pisces in the Vedic chart, so both read your feelings the same way.",
+      "title": "Across traditions: Moon sign"
+    }
+  ]
+}
+
+==================== London 1987 (th) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "วันเกิด",
+          "value": "วันอังคาร (ดาวอังคาร (๓)) สีประจำวันคือสีชมพู"
+        },
+        {
+          "label": "ลัคนา",
+          "value": "ราศีมิถุน"
+        },
+        {
+          "label": "ดาวจันทร์",
+          "value": "ราศีมีน"
+        },
+        {
+          "label": "มหาทักษา",
+          "value": "ช่วงดาวพฤหัสบดี (๕) 3 พ.ย. 2565 ถึง 3 พ.ย. 2584"
+        },
+        {
+          "label": "ปีนักษัตร",
+          "value": "ปีเถาะ"
+        }
+      ],
+      "headline": "คนเกิดวันอังคาร ลัคนาราศีมิถุน ตอนนี้อยู่ในมหาทักษาของดาวพฤหัสบดี",
+      "id": "thai",
+      "name": "โหราศาสตร์ไทย",
+      "native": "โหราศาสตร์ไทย"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "differ",
+      "text": "โหราศาสตร์ไทยให้ลัคนาของคุณอยู่ราศีมิถุน โหราศาสตร์ฮินดูให้ลัคนาอยู่ราศีกรกฎ ที่ต่างกันเพราะโหราศาสตร์ไทยใช้ตำแหน่งดาวแบบสุริยยาตร์ ส่วนโหราศาสตร์ฮินดูใช้อายนางศะลาหิรี ต่างกันไม่กี่องศา แต่มีผลเมื่อดาวอยู่ใกล้ขอบราศี",
+      "title": "เทียบกับสายอื่น: ลัคนา"
+    },
+    {
+      "kind": "agree",
+      "text": "ดาวจันทร์ของคุณอยู่ราศีมีนในดวงแบบไทย และอยู่ราศีมีนในดวงแบบฮินดู ทั้งสองแบบจึงอ่านเรื่องจิตใจของคุณเหมือนกัน",
+      "title": "เทียบกับสายอื่น: ราศีของดาวจันทร์"
+    }
+  ]
+}
+
+==================== Tokyo 2000, no time (en) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "Born on",
+          "value": "Tuesday (Mars), lucky colour pink"
+        },
+        {
+          "label": "Moon",
+          "value": "Sagittarius"
+        },
+        {
+          "label": "มหาทักษา Life period",
+          "value": "Saturn period, 28 Feb 2025 to 28 Feb 2035"
+        },
+        {
+          "label": "Year animal",
+          "value": "Rabbit (ปีเถาะ)"
+        }
+      ],
+      "headline": "Tuesday-born, now in the Saturn period",
+      "id": "thai",
+      "name": "Thai astrology",
+      "native": "โหราศาสตร์ไทย"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "agree",
+      "text": "Your Moon is in Sagittarius in the Thai chart and Sagittarius in the Vedic chart, so both read your feelings the same way.",
+      "title": "Across traditions: Moon sign"
+    }
+  ]
+}
+
+==================== Tokyo 2000, no time (th) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "วันเกิด",
+          "value": "วันอังคาร (ดาวอังคาร (๓)) สีประจำวันคือสีชมพู"
+        },
+        {
+          "label": "ดาวจันทร์",
+          "value": "ราศีธนู"
+        },
+        {
+          "label": "มหาทักษา",
+          "value": "ช่วงดาวเสาร์ (๗) 28 ก.พ. 2568 ถึง 28 ก.พ. 2578"
+        },
+        {
+          "label": "ปีนักษัตร",
+          "value": "ปีเถาะ"
+        }
+      ],
+      "headline": "คนเกิดวันอังคาร ตอนนี้อยู่ในมหาทักษาของดาวเสาร์",
+      "id": "thai",
+      "name": "โหราศาสตร์ไทย",
+      "native": "โหราศาสตร์ไทย"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "agree",
+      "text": "ดาวจันทร์ของคุณอยู่ราศีธนูในดวงแบบไทย และอยู่ราศีธนูในดวงแบบฮินดู ทั้งสองแบบจึงอ่านเรื่องจิตใจของคุณเหมือนกัน",
+      "title": "เทียบกับสายอื่น: ราศีของดาวจันทร์"
+    }
+  ]
+}

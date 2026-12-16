@@ -1,0 +1,8059 @@
+
+==================== Bangkok ====================
+
+[
+  {
+    "abhijit": [
+      1796100246232.4,
+      1796102976938.6
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 1,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1796101611585.5,
+      1796106731659.625
+    ],
+    "iso": "2026-12-01",
+    "karanas": [
+      {
+        "ends": 1796105318789,
+        "index": 44
+      },
+      {
+        "ends": 1796147056289,
+        "index": 45
+      },
+      {
+        "ends": null,
+        "index": 46
+      }
+    ],
+    "moonSign": 4,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1796095868789,
+        "index": 9
+      },
+      {
+        "ends": null,
+        "index": 10
+      }
+    ],
+    "nextSunrise": 1796167564003,
+    "rahuKalam": [
+      1796111851733.75,
+      1796116971807.875
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1796081131289,
+    "sunset": 1796122091882,
+    "tithis": [
+      {
+        "ends": 1796147056289,
+        "index": 23
+      },
+      {
+        "ends": null,
+        "index": 24
+      }
+    ],
+    "weekday": 2,
+    "yamaganda": [
+      1796091371437.25,
+      1796096491511.375
+    ],
+    "yogas": [
+      {
+        "ends": 1796107512539,
+        "index": 26
+      },
+      {
+        "ends": null,
+        "index": 0
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796186669610.2666,
+      1796189398982.7334
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [
+      "Rikta (empty) tithi",
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 2,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "avoid",
+    "gulika": [
+      1796182916723.125,
+      1796188034296.5
+    ],
+    "iso": "2026-12-02",
+    "karanas": [
+      {
+        "ends": 1796189360878,
+        "index": 46
+      },
+      {
+        "ends": 1796232167128,
+        "index": 47
+      },
+      {
+        "ends": null,
+        "index": 48
+      }
+    ],
+    "moonSign": 4,
+    "moonSignChange": {
+      "at": 1796203789003,
+      "sign": 5
+    },
+    "nakshatras": [
+      {
+        "ends": 1796181935878,
+        "index": 10
+      },
+      {
+        "ends": null,
+        "index": 11
+      }
+    ],
+    "nextSunrise": 1796253996920,
+    "rahuKalam": [
+      1796188034296.5,
+      1796193151869.875
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1796167564003,
+    "sunset": 1796208504590,
+    "tithis": [
+      {
+        "ends": 1796232167128,
+        "index": 24
+      },
+      {
+        "ends": null,
+        "index": 25
+      }
+    ],
+    "weekday": 3,
+    "yamaganda": [
+      1796172681576.375,
+      1796177799149.75
+    ],
+    "yogas": [
+      {
+        "ends": 1796187729628,
+        "index": 0
+      },
+      {
+        "ends": null,
+        "index": 1
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796273093606,
+      1796275821704
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [],
+    "date": {
+      "day": 3,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1796264227287.5,
+      1796269342471.25
+    ],
+    "iso": "2026-12-03",
+    "karanas": [
+      {
+        "ends": 1796275456295,
+        "index": 48
+      },
+      {
+        "ends": 1796319246920,
+        "index": 49
+      },
+      {
+        "ends": null,
+        "index": 50
+      }
+    ],
+    "moonSign": 5,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1796270028170,
+        "index": 11
+      },
+      {
+        "ends": null,
+        "index": 12
+      }
+    ],
+    "nextSunrise": 1796340430011,
+    "rahuKalam": [
+      1796279572838.75,
+      1796284688022.5
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1796253996920,
+    "sunset": 1796294918390,
+    "tithis": [
+      {
+        "ends": 1796319246920,
+        "index": 25
+      },
+      {
+        "ends": null,
+        "index": 26
+      }
+    ],
+    "weekday": 4,
+    "yamaganda": [
+      1796253996920,
+      1796259112103.75
+    ],
+    "yogas": [
+      {
+        "ends": 1796269550045,
+        "index": 1
+      },
+      {
+        "ends": null,
+        "index": 2
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796359518197.6,
+      1796362245081.4
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [],
+    "date": {
+      "day": 4,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1796345542918.125,
+      1796350655825.25
+    ],
+    "iso": "2026-12-04",
+    "karanas": [
+      {
+        "ends": 1796363464386,
+        "index": 50
+      },
+      {
+        "ends": 1796408126886,
+        "index": 51
+      },
+      {
+        "ends": null,
+        "index": 52
+      }
+    ],
+    "moonSign": 5,
+    "moonSignChange": {
+      "at": 1796405595636,
+      "sign": 6
+    },
+    "nakshatras": [
+      {
+        "ends": 1796360005011,
+        "index": 12
+      },
+      {
+        "ends": null,
+        "index": 13
+      }
+    ],
+    "nextSunrise": 1796426863242,
+    "rahuKalam": [
+      1796355768732.375,
+      1796360881639.5
+    ],
+    "sankranti": null,
+    "special": [
+      "Ekadashi"
+    ],
+    "sunSign": 7,
+    "sunrise": 1796340430011,
+    "sunset": 1796381333268,
+    "tithis": [
+      {
+        "ends": 1796408126886,
+        "index": 26
+      },
+      {
+        "ends": null,
+        "index": 27
+      }
+    ],
+    "weekday": 5,
+    "yamaganda": [
+      1796371107453.75,
+      1796376220360.875
+    ],
+    "yogas": [
+      {
+        "ends": 1796352833136,
+        "index": 2
+      },
+      {
+        "ends": null,
+        "index": 3
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796445943357.1333,
+      1796448669087.8667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [],
+    "date": {
+      "day": 5,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1796426863242,
+      1796431973987.125
+    ],
+    "iso": "2026-12-05",
+    "karanas": [
+      {
+        "ends": 1796453160117,
+        "index": 52
+      },
+      {
+        "ends": 1796498553867,
+        "index": 53
+      },
+      {
+        "ends": null,
+        "index": 54
+      }
+    ],
+    "moonSign": 6,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1796451556992,
+        "index": 13
+      },
+      {
+        "ends": null,
+        "index": 14
+      }
+    ],
+    "nextSunrise": 1796513296580,
+    "rahuKalam": [
+      1796437084732.25,
+      1796442195477.375
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1796426863242,
+    "sunset": 1796467749203,
+    "tithis": [
+      {
+        "ends": 1796498553867,
+        "index": 27
+      },
+      {
+        "ends": null,
+        "index": 28
+      }
+    ],
+    "weekday": 6,
+    "yamaganda": [
+      1796452416967.625,
+      1796457527712.75
+    ],
+    "yogas": [
+      {
+        "ends": 1796437410117,
+        "index": 3
+      },
+      {
+        "ends": null,
+        "index": 4
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796532369058.6,
+      1796535093698.4
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [],
+    "date": {
+      "day": 6,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1796543948777.75,
+      1796549057477.375
+    ],
+    "iso": "2026-12-06",
+    "karanas": [
+      {
+        "ends": 1796544290330,
+        "index": 54
+      },
+      {
+        "ends": 1796590359080,
+        "index": 55
+      },
+      {
+        "ends": null,
+        "index": 56
+      }
+    ],
+    "moonSign": 6,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1796544515330,
+        "index": 14
+      },
+      {
+        "ends": null,
+        "index": 15
+      }
+    ],
+    "nextSunrise": 1796599729990,
+    "rahuKalam": [
+      1796549057477.375,
+      1796554166177
+    ],
+    "sankranti": null,
+    "special": [
+      "Pradosha"
+    ],
+    "sunSign": 7,
+    "sunrise": 1796513296580,
+    "sunset": 1796554166177,
+    "tithis": [
+      {
+        "ends": 1796590359080,
+        "index": 28
+      },
+      {
+        "ends": null,
+        "index": 29
+      }
+    ],
+    "weekday": 0,
+    "yamaganda": [
+      1796533731378.5,
+      1796538840078.125
+    ],
+    "yogas": [
+      {
+        "ends": 1796523112205,
+        "index": 4
+      },
+      {
+        "ends": null,
+        "index": 5
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796618795272.6,
+      1796621518884.4
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [
+      "Rikta (empty) tithi",
+      "inauspicious yoga",
+      "Vishti (Bhadra) karana"
+    ],
+    "date": {
+      "day": 7,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "avoid",
+    "gulika": [
+      1796625263850.625,
+      1796630370622.75
+    ],
+    "iso": "2026-12-07",
+    "karanas": [
+      {
+        "ends": 1796636742490,
+        "index": 56
+      },
+      {
+        "ends": 1796683401865,
+        "index": 57
+      },
+      {
+        "ends": null,
+        "index": 58
+      }
+    ],
+    "moonSign": 6,
+    "moonSignChange": {
+      "at": 1796615058115,
+      "sign": 7
+    },
+    "nakshatras": [
+      {
+        "ends": 1796638711240,
+        "index": 15
+      },
+      {
+        "ends": null,
+        "index": 16
+      }
+    ],
+    "nextSunrise": 1796686163435,
+    "rahuKalam": [
+      1796604836762.125,
+      1796609943534.25
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1796599729990,
+    "sunset": 1796640584167,
+    "tithis": [
+      {
+        "ends": 1796683401865,
+        "index": 29
+      },
+      {
+        "ends": null,
+        "index": 30
+      }
+    ],
+    "weekday": 1,
+    "yamaganda": [
+      1796615050306.375,
+      1796620157078.5
+    ],
+    "yogas": [
+      {
+        "ends": 1796609826865,
+        "index": 5
+      },
+      {
+        "ends": null,
+        "index": 6
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796705221967.2666,
+      1796707944614.7334
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [
+      "Amavasya, the new moon"
+    ],
+    "date": {
+      "day": 8,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1796706583291,
+      1796711688255
+    ],
+    "iso": "2026-12-08",
+    "karanas": [
+      {
+        "ends": 1796730319685,
+        "index": 58
+      },
+      {
+        "ends": null,
+        "index": 59
+      }
+    ],
+    "moonSign": 7,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1796734004060,
+        "index": 16
+      },
+      {
+        "ends": null,
+        "index": 17
+      }
+    ],
+    "nextSunrise": 1796772596876,
+    "rahuKalam": [
+      1796716793219,
+      1796721898183
+    ],
+    "sankranti": null,
+    "special": [
+      "Amavasya"
+    ],
+    "sunSign": 7,
+    "sunrise": 1796686163435,
+    "sunset": 1796727003147,
+    "tithis": [
+      {
+        "ends": null,
+        "index": 30
+      }
+    ],
+    "weekday": 2,
+    "yamaganda": [
+      1796696373363,
+      1796701478327
+    ],
+    "yogas": [
+      {
+        "ends": 1796697413435,
+        "index": 6
+      },
+      {
+        "ends": null,
+        "index": 7
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796791649110.1333,
+      1796794370857.8667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [
+      "Amavasya, the new moon"
+    ],
+    "date": {
+      "day": 9,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1796787906707,
+      1796793009984
+    ],
+    "iso": "2026-12-09",
+    "karanas": [
+      {
+        "ends": 1796777518751,
+        "index": 59
+      },
+      {
+        "ends": 1796824965626,
+        "index": 0
+      },
+      {
+        "ends": null,
+        "index": 1
+      }
+    ],
+    "moonSign": 7,
+    "moonSignChange": {
+      "at": 1796830253126,
+      "sign": 8
+    },
+    "nakshatras": [
+      {
+        "ends": 1796830253126,
+        "index": 17
+      },
+      {
+        "ends": null,
+        "index": 18
+      }
+    ],
+    "nextSunrise": 1796859030276,
+    "rahuKalam": [
+      1796793009984,
+      1796798113261
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1796772596876,
+    "sunset": 1796813423092,
+    "tithis": [
+      {
+        "ends": 1796777518751,
+        "index": 30
+      },
+      {
+        "ends": null,
+        "index": 1
+      }
+    ],
+    "weekday": 3,
+    "yamaganda": [
+      1796777700153,
+      1796782803430
+    ],
+    "yogas": [
+      {
+        "ends": 1796785815626,
+        "index": 7
+      },
+      {
+        "ends": null,
+        "index": 8
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796878076669.3333,
+      1796880797582.6667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 10,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1796869233701,
+      1796874335413.5
+    ],
+    "iso": "2026-12-10",
+    "karanas": [
+      {
+        "ends": 1796872614651,
+        "index": 1
+      },
+      {
+        "ends": 1796920427151,
+        "index": 2
+      },
+      {
+        "ends": null,
+        "index": 3
+      }
+    ],
+    "moonSign": 8,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1796927317776,
+        "index": 18
+      },
+      {
+        "ends": null,
+        "index": 19
+      }
+    ],
+    "nextSunrise": 1796945463594,
+    "rahuKalam": [
+      1796884538838.5,
+      1796889640551
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1796859030276,
+    "sunset": 1796899843976,
+    "tithis": [
+      {
+        "ends": 1796872614651,
+        "index": 1
+      },
+      {
+        "ends": null,
+        "index": 2
+      }
+    ],
+    "weekday": 4,
+    "yamaganda": [
+      1796859030276,
+      1796864131988.5
+    ],
+    "yogas": [
+      {
+        "ends": 1796874892776,
+        "index": 8
+      },
+      {
+        "ends": null,
+        "index": 9
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796964504608.5334,
+      1796967224753.4666
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 11,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1796950563865.75,
+      1796955664137.5
+    ],
+    "iso": "2026-12-11",
+    "karanas": [
+      {
+        "ends": 1796968413594,
+        "index": 3
+      },
+      {
+        "ends": 1797016507344,
+        "index": 4
+      },
+      {
+        "ends": null,
+        "index": 5
+      }
+    ],
+    "moonSign": 8,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1797024888594,
+        "index": 19
+      },
+      {
+        "ends": null,
+        "index": 20
+      }
+    ],
+    "nextSunrise": 1797031896791,
+    "rahuKalam": [
+      1796960764409.25,
+      1796965864681
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1796945463594,
+    "sunset": 1796986265768,
+    "tithis": [
+      {
+        "ends": 1796968413594,
+        "index": 2
+      },
+      {
+        "ends": null,
+        "index": 3
+      }
+    ],
+    "weekday": 5,
+    "yamaganda": [
+      1796976065224.5,
+      1796981165496.25
+    ],
+    "yogas": [
+      {
+        "ends": 1796964504219,
+        "index": 9
+      },
+      {
+        "ends": null,
+        "index": 10
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797050932893.8667,
+      1797053652337.1333
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 12,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1797031896791,
+      1797036995747.125
+    ],
+    "iso": "2026-12-12",
+    "karanas": [
+      {
+        "ends": 1797064606166,
+        "index": 5
+      },
+      {
+        "ends": 1797112699916,
+        "index": 6
+      },
+      {
+        "ends": null,
+        "index": 7
+      }
+    ],
+    "moonSign": 8,
+    "moonSignChange": {
+      "at": 1797049306166,
+      "sign": 9
+    },
+    "nakshatras": [
+      {
+        "ends": null,
+        "index": 20
+      }
+    ],
+    "nextSunrise": 1797118329828,
+    "rahuKalam": [
+      1797042094703.25,
+      1797047193659.375
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1797031896791,
+    "sunset": 1797072688440,
+    "tithis": [
+      {
+        "ends": 1797064606166,
+        "index": 3
+      },
+      {
+        "ends": null,
+        "index": 4
+      }
+    ],
+    "weekday": 6,
+    "yamaganda": [
+      1797057391571.625,
+      1797062490527.75
+    ],
+    "yogas": [
+      {
+        "ends": 1797054424916,
+        "index": 10
+      },
+      {
+        "ends": null,
+        "index": 11
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797137361490.0667,
+      1797140080298.9333
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "Rikta (empty) tithi",
+      "Vishti (Bhadra) karana"
+    ],
+    "date": {
+      "day": 13,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "avoid",
+    "gulika": [
+      1797148916427.75,
+      1797154014194.375
+    ],
+    "iso": "2026-12-13",
+    "karanas": [
+      {
+        "ends": 1797160686078,
+        "index": 7
+      },
+      {
+        "ends": null,
+        "index": 8
+      }
+    ],
+    "moonSign": 9,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1797122548578,
+        "index": 20
+      },
+      {
+        "ends": null,
+        "index": 21
+      }
+    ],
+    "nextSunrise": 1797204762665,
+    "rahuKalam": [
+      1797154014194.375,
+      1797159111961
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1797118329828,
+    "sunset": 1797159111961,
+    "tithis": [
+      {
+        "ends": 1797160686078,
+        "index": 4
+      },
+      {
+        "ends": null,
+        "index": 5
+      }
+    ],
+    "weekday": 0,
+    "yamaganda": [
+      1797138720894.5,
+      1797143818661.125
+    ],
+    "yogas": [
+      {
+        "ends": 1797144289203,
+        "index": 11
+      },
+      {
+        "ends": null,
+        "index": 12
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797223790362.2666,
+      1797226508604.7334
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 14,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1797230246188.125,
+      1797235342892.75
+    ],
+    "iso": "2026-12-14",
+    "karanas": [
+      {
+        "ends": 1797208475165,
+        "index": 8
+      },
+      {
+        "ends": 1797256006415,
+        "index": 9
+      },
+      {
+        "ends": null,
+        "index": 10
+      }
+    ],
+    "moonSign": 9,
+    "moonSignChange": {
+      "at": 1797267959540,
+      "sign": 10
+    },
+    "nakshatras": [
+      {
+        "ends": 1797219753290,
+        "index": 21
+      },
+      {
+        "ends": null,
+        "index": 22
+      }
+    ],
+    "nextSunrise": 1797291195263,
+    "rahuKalam": [
+      1797209859369.625,
+      1797214956074.25
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1797204762665,
+    "sunset": 1797245536302,
+    "tithis": [
+      {
+        "ends": 1797256006415,
+        "index": 5
+      },
+      {
+        "ends": null,
+        "index": 6
+      }
+    ],
+    "weekday": 1,
+    "yamaganda": [
+      1797220052778.875,
+      1797225149483.5
+    ],
+    "yogas": [
+      {
+        "ends": 1797233675165,
+        "index": 12
+      },
+      {
+        "ends": null,
+        "index": 13
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797310219475.2,
+      1797312937219.8
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 15,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1797311578347.5,
+      1797316674118.625
+    ],
+    "iso": "2026-12-15",
+    "karanas": [
+      {
+        "ends": 1797303148388,
+        "index": 10
+      },
+      {
+        "ends": 1797349807763,
+        "index": 11
+      },
+      {
+        "ends": null,
+        "index": 12
+      }
+    ],
+    "moonSign": 10,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1797315804638,
+        "index": 22
+      },
+      {
+        "ends": null,
+        "index": 23
+      }
+    ],
+    "nextSunrise": 1797377627585,
+    "rahuKalam": [
+      1797321769889.75,
+      1797326865660.875
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1797291195263,
+    "sunset": 1797331961432,
+    "tithis": [
+      {
+        "ends": 1797349807763,
+        "index": 6
+      },
+      {
+        "ends": null,
+        "index": 7
+      }
+    ],
+    "weekday": 2,
+    "yamaganda": [
+      1797301386805.25,
+      1797306482576.375
+    ],
+    "yogas": [
+      {
+        "ends": 1797322076513,
+        "index": 13
+      },
+      {
+        "ends": null,
+        "index": 14
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797396648794.6667,
+      1797399366110.3333
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 16,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1797392912485.625,
+      1797398007452.5
+    ],
+    "iso": "2026-12-16",
+    "karanas": [
+      {
+        "ends": 1797395908835,
+        "index": 12
+      },
+      {
+        "ends": 1797441386960,
+        "index": 13
+      },
+      {
+        "ends": null,
+        "index": 14
+      }
+    ],
+    "moonSign": 10,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1797409971335,
+        "index": 23
+      },
+      {
+        "ends": null,
+        "index": 24
+      }
+    ],
+    "nextSunrise": 1797464059594,
+    "rahuKalam": [
+      1797398007452.5,
+      1797403102419.375
+    ],
+    "sankranti": {
+      "at": 1797396907272.5,
+      "sign": 8
+    },
+    "special": [
+      "Sankranti"
+    ],
+    "sunSign": 7,
+    "sunrise": 1797377627585,
+    "sunset": 1797418387320,
+    "tithis": [
+      {
+        "ends": 1797441386960,
+        "index": 7
+      },
+      {
+        "ends": null,
+        "index": 8
+      }
+    ],
+    "weekday": 3,
+    "yamaganda": [
+      1797382722551.875,
+      1797387817518.75
+    ],
+    "yogas": [
+      {
+        "ends": 1797408986960,
+        "index": 14
+      },
+      {
+        "ends": null,
+        "index": 15
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797483078286.4666,
+      1797485795242.5334
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "Vishti (Bhadra) karana"
+    ],
+    "date": {
+      "day": 17,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1797474248179.25,
+      1797479342471.875
+    ],
+    "iso": "2026-12-17",
+    "karanas": [
+      {
+        "ends": 1797486165844,
+        "index": 14
+      },
+      {
+        "ends": 1797530209594,
+        "index": 15
+      },
+      {
+        "ends": null,
+        "index": 16
+      }
+    ],
+    "moonSign": 10,
+    "moonSignChange": {
+      "at": 1797478993969,
+      "sign": 11
+    },
+    "nakshatras": [
+      {
+        "ends": 1797501662719,
+        "index": 24
+      },
+      {
+        "ends": null,
+        "index": 25
+      }
+    ],
+    "nextSunrise": 1797550491253,
+    "rahuKalam": [
+      1797489531057.125,
+      1797494625349.75
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1797464059594,
+    "sunset": 1797504813935,
+    "tithis": [
+      {
+        "ends": 1797530209594,
+        "index": 8
+      },
+      {
+        "ends": null,
+        "index": 9
+      }
+    ],
+    "weekday": 4,
+    "yamaganda": [
+      1797464059594,
+      1797469153886.625
+    ],
+    "yogas": [
+      {
+        "ends": 1797493928344,
+        "index": 15
+      },
+      {
+        "ends": null,
+        "index": 16
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797569507917.3333,
+      1797572224583.6667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "Rikta (empty) tithi",
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 18,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "avoid",
+    "gulika": [
+      1797555585002.375,
+      1797560678751.75
+    ],
+    "iso": "2026-12-18",
+    "karanas": [
+      {
+        "ends": 1797573441253,
+        "index": 16
+      },
+      {
+        "ends": 1797615881878,
+        "index": 17
+      },
+      {
+        "ends": null,
+        "index": 18
+      }
+    ],
+    "moonSign": 11,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1797590428753,
+        "index": 25
+      },
+      {
+        "ends": null,
+        "index": 26
+      }
+    ],
+    "nextSunrise": 1797636922529,
+    "rahuKalam": [
+      1797565772501.125,
+      1797570866250.5
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1797550491253,
+    "sunset": 1797591241248,
+    "tithis": [
+      {
+        "ends": 1797615881878,
+        "index": 9
+      },
+      {
+        "ends": null,
+        "index": 10
+      }
+    ],
+    "weekday": 5,
+    "yamaganda": [
+      1797581053749.25,
+      1797586147498.625
+    ],
+    "yogas": [
+      {
+        "ends": 1797576563128,
+        "index": 16
+      },
+      {
+        "ends": null,
+        "index": 17
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797655937654.7334,
+      1797658654101.2666
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 19,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1797636922529,
+      1797642015866.25
+    ],
+    "iso": "2026-12-19",
+    "karanas": [
+      {
+        "ends": 1797657538154,
+        "index": 18
+      },
+      {
+        "ends": 1797698403779,
+        "index": 19
+      },
+      {
+        "ends": null,
+        "index": 20
+      }
+    ],
+    "moonSign": 11,
+    "moonSignChange": {
+      "at": 1797676100654,
+      "sign": 0
+    },
+    "nakshatras": [
+      {
+        "ends": 1797676100654,
+        "index": 26
+      },
+      {
+        "ends": null,
+        "index": 0
+      }
+    ],
+    "nextSunrise": 1797723353388,
+    "rahuKalam": [
+      1797647109203.5,
+      1797652202540.75
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1797636922529,
+    "sunset": 1797677669227,
+    "tithis": [
+      {
+        "ends": 1797698403779,
+        "index": 10
+      },
+      {
+        "ends": null,
+        "index": 11
+      }
+    ],
+    "weekday": 6,
+    "yamaganda": [
+      1797662389215.25,
+      1797667482552.5
+    ],
+    "yogas": [
+      {
+        "ends": 1797656722529,
+        "index": 17
+      },
+      {
+        "ends": null,
+        "index": 18
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797742367466.5334,
+      1797745083763.4666
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 20,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1797753911728.5,
+      1797759004785.25
+    ],
+    "iso": "2026-12-20",
+    "karanas": [
+      {
+        "ends": 1797738512763,
+        "index": 20
+      },
+      {
+        "ends": 1797777915888,
+        "index": 21
+      },
+      {
+        "ends": null,
+        "index": 22
+      }
+    ],
+    "moonSign": 0,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1797758762763,
+        "index": 0
+      },
+      {
+        "ends": null,
+        "index": 1
+      }
+    ],
+    "nextSunrise": 1797809783797,
+    "rahuKalam": [
+      1797759004785.25,
+      1797764097842
+    ],
+    "sankranti": null,
+    "special": [
+      "Ekadashi"
+    ],
+    "sunSign": 8,
+    "sunrise": 1797723353388,
+    "sunset": 1797764097842,
+    "tithis": [
+      {
+        "ends": 1797777915888,
+        "index": 11
+      },
+      {
+        "ends": null,
+        "index": 12
+      }
+    ],
+    "weekday": 0,
+    "yamaganda": [
+      1797743725615,
+      1797748818671.75
+    ],
+    "yogas": [
+      {
+        "ends": 1797734434638,
+        "index": 18
+      },
+      {
+        "ends": null,
+        "index": 19
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797828797321.1333,
+      1797831513538.8667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 21,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1797835248338.25,
+      1797840341246.5
+    ],
+    "iso": "2026-12-21",
+    "karanas": [
+      {
+        "ends": 1797816674422,
+        "index": 22
+      },
+      {
+        "ends": 1797854811922,
+        "index": 23
+      },
+      {
+        "ends": 1797892471297,
+        "index": 24
+      },
+      {
+        "ends": null,
+        "index": 25
+      }
+    ],
+    "moonSign": 0,
+    "moonSignChange": {
+      "at": 1797858383797,
+      "sign": 1
+    },
+    "nakshatras": [
+      {
+        "ends": 1797838752547,
+        "index": 1
+      },
+      {
+        "ends": null,
+        "index": 2
+      }
+    ],
+    "nextSunrise": 1797896213724,
+    "rahuKalam": [
+      1797814876705.25,
+      1797819969613.5
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1797809783797,
+    "sunset": 1797850527063,
+    "tithis": [
+      {
+        "ends": 1797854811922,
+        "index": 12
+      },
+      {
+        "ends": null,
+        "index": 13
+      }
+    ],
+    "weekday": 1,
+    "yamaganda": [
+      1797825062521.75,
+      1797830155430
+    ],
+    "yogas": [
+      {
+        "ends": 1797809868172,
+        "index": 19
+      },
+      {
+        "ends": 1797883358797,
+        "index": 20
+      },
+      {
+        "ends": null,
+        "index": 21
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797915227187.4666,
+      1797917943396.5334
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 22,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1797916585292,
+      1797921678184
+    ],
+    "iso": "2026-12-22",
+    "karanas": [
+      {
+        "ends": 1797929654349,
+        "index": 25
+      },
+      {
+        "ends": 1797966498099,
+        "index": 26
+      },
+      {
+        "ends": null,
+        "index": 27
+      }
+    ],
+    "moonSign": 1,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1797916548099,
+        "index": 2
+      },
+      {
+        "ends": null,
+        "index": 3
+      }
+    ],
+    "nextSunrise": 1797982643140,
+    "rahuKalam": [
+      1797926771076,
+      1797931863968
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1797896213724,
+    "sunset": 1797936956860,
+    "tithis": [
+      {
+        "ends": 1797929654349,
+        "index": 13
+      },
+      {
+        "ends": null,
+        "index": 14
+      }
+    ],
+    "weekday": 2,
+    "yamaganda": [
+      1797906399508,
+      1797911492400
+    ],
+    "yogas": [
+      {
+        "ends": 1797955332474,
+        "index": 21
+      },
+      {
+        "ends": null,
+        "index": 22
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798001657035.1333,
+      1798004373305.8667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "Rikta (empty) tithi"
+    ],
+    "date": {
+      "day": 23,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1797997922162.875,
+      1798003015170.5
+    ],
+    "iso": "2026-12-23",
+    "karanas": [
+      {
+        "ends": 1798003061890,
+        "index": 27
+      },
+      {
+        "ends": 1798039427515,
+        "index": 28
+      },
+      {
+        "ends": null,
+        "index": 29
+      }
+    ],
+    "moonSign": 1,
+    "moonSignChange": {
+      "at": 1798030568140,
+      "sign": 2
+    },
+    "nakshatras": [
+      {
+        "ends": 1797992824390,
+        "index": 3
+      },
+      {
+        "ends": 1798068199390,
+        "index": 4
+      },
+      {
+        "ends": null,
+        "index": 5
+      }
+    ],
+    "nextSunrise": 1798069072014,
+    "rahuKalam": [
+      1798003015170.5,
+      1798008108178.125
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1797982643140,
+    "sunset": 1798023387201,
+    "tithis": [
+      {
+        "ends": 1798003061890,
+        "index": 14
+      },
+      {
+        "ends": null,
+        "index": 15
+      }
+    ],
+    "weekday": 3,
+    "yamaganda": [
+      1797987736147.625,
+      1797992829155.25
+    ],
+    "yogas": [
+      {
+        "ends": 1798026349390,
+        "index": 22
+      },
+      {
+        "ends": null,
+        "index": 23
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798088086834.0667,
+      1798090803236.9333
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 24,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1798079258524.75,
+      1798084351780.125
+    ],
+    "iso": "2026-12-24",
+    "karanas": [
+      {
+        "ends": 1798075709514,
+        "index": 29
+      },
+      {
+        "ends": 1798111962639,
+        "index": 30
+      },
+      {
+        "ends": 1798148272014,
+        "index": 31
+      },
+      {
+        "ends": null,
+        "index": 32
+      }
+    ],
+    "moonSign": 2,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1798143434514,
+        "index": 5
+      },
+      {
+        "ends": null,
+        "index": 6
+      }
+    ],
+    "nextSunrise": 1798155500316,
+    "rahuKalam": [
+      1798094538290.875,
+      1798099631546.25
+    ],
+    "sankranti": null,
+    "special": [
+      "Purnima"
+    ],
+    "sunSign": 8,
+    "sunrise": 1798069072014,
+    "sunset": 1798109818057,
+    "tithis": [
+      {
+        "ends": 1798075709514,
+        "index": 15
+      },
+      {
+        "ends": 1798148272014,
+        "index": 16
+      },
+      {
+        "ends": null,
+        "index": 17
+      }
+    ],
+    "weekday": 4,
+    "yamaganda": [
+      1798069072014,
+      1798074165269.375
+    ],
+    "yogas": [
+      {
+        "ends": 1798096887639,
+        "index": 23
+      },
+      {
+        "ends": null,
+        "index": 24
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798174516553.8,
+      1798177233159.2
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 25,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1798160593951.125,
+      1798165687586.25
+    ],
+    "iso": "2026-12-25",
+    "karanas": [
+      {
+        "ends": 1798184722191,
+        "index": 32
+      },
+      {
+        "ends": 1798221397191,
+        "index": 33
+      },
+      {
+        "ends": null,
+        "index": 34
+      }
+    ],
+    "moonSign": 2,
+    "moonSignChange": {
+      "at": 1798200190941,
+      "sign": 3
+    },
+    "nakshatras": [
+      {
+        "ends": 1798219231566,
+        "index": 6
+      },
+      {
+        "ends": null,
+        "index": 7
+      }
+    ],
+    "nextSunrise": 1798241928018,
+    "rahuKalam": [
+      1798170781221.375,
+      1798175874856.5
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1798155500316,
+    "sunset": 1798196249397,
+    "tithis": [
+      {
+        "ends": 1798221397191,
+        "index": 17
+      },
+      {
+        "ends": null,
+        "index": 18
+      }
+    ],
+    "weekday": 5,
+    "yamaganda": [
+      1798186062126.75,
+      1798191155761.875
+    ],
+    "yogas": [
+      {
+        "ends": 1798167537816,
+        "index": 24
+      },
+      {
+        "ends": 1798238806566,
+        "index": 25
+      },
+      {
+        "ends": null,
+        "index": 26
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798260946164.9333,
+      1798263663043.0667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 26,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1798241928018,
+      1798247022164.5
+    ],
+    "iso": "2026-12-26",
+    "karanas": [
+      {
+        "ends": 1798258381143,
+        "index": 34
+      },
+      {
+        "ends": 1798295731143,
+        "index": 35
+      },
+      {
+        "ends": null,
+        "index": 36
+      }
+    ],
+    "moonSign": 3,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1798296181143,
+        "index": 7
+      },
+      {
+        "ends": null,
+        "index": 8
+      }
+    ],
+    "nextSunrise": 1798328355092,
+    "rahuKalam": [
+      1798252116311,
+      1798257210457.5
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1798241928018,
+    "sunset": 1798282681190,
+    "tithis": [
+      {
+        "ends": 1798295731143,
+        "index": 18
+      },
+      {
+        "ends": null,
+        "index": 19
+      }
+    ],
+    "weekday": 6,
+    "yamaganda": [
+      1798267398750.5,
+      1798272492897
+    ],
+    "yogas": [
+      {
+        "ends": 1798311171768,
+        "index": 26
+      },
+      {
+        "ends": null,
+        "index": 0
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798347375637.6,
+      1798350092858.4
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "Rikta (empty) tithi",
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 27,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "avoid",
+    "gulika": [
+      1798358923826,
+      1798364018615
+    ],
+    "iso": "2026-12-27",
+    "karanas": [
+      {
+        "ends": 1798333530092,
+        "index": 36
+      },
+      {
+        "ends": 1798371836342,
+        "index": 37
+      },
+      {
+        "ends": 1798410676967,
+        "index": 38
+      },
+      {
+        "ends": null,
+        "index": 39
+      }
+    ],
+    "moonSign": 3,
+    "moonSignChange": {
+      "at": 1798374901967,
+      "sign": 4
+    },
+    "nakshatras": [
+      {
+        "ends": 1798374901967,
+        "index": 8
+      },
+      {
+        "ends": null,
+        "index": 9
+      }
+    ],
+    "nextSunrise": 1798414781507,
+    "rahuKalam": [
+      1798364018615,
+      1798369113404
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1798328355092,
+    "sunset": 1798369113404,
+    "tithis": [
+      {
+        "ends": 1798371836342,
+        "index": 19
+      },
+      {
+        "ends": null,
+        "index": 20
+      }
+    ],
+    "weekday": 0,
+    "yamaganda": [
+      1798348734248,
+      1798353829037
+    ],
+    "yogas": [
+      {
+        "ends": 1798385026967,
+        "index": 0
+      },
+      {
+        "ends": null,
+        "index": 1
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798433804940.3333,
+      1798436522573.6667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 28,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1798440259319.5,
+      1798445354882
+    ],
+    "iso": "2026-12-28",
+    "karanas": [
+      {
+        "ends": 1798450134632,
+        "index": 39
+      },
+      {
+        "ends": 1798490212757,
+        "index": 40
+      },
+      {
+        "ends": null,
+        "index": 41
+      }
+    ],
+    "moonSign": 4,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1798455815882,
+        "index": 9
+      },
+      {
+        "ends": null,
+        "index": 10
+      }
+    ],
+    "nextSunrise": 1798501207238,
+    "rahuKalam": [
+      1798419877069.5,
+      1798424972632
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1798414781507,
+    "sunset": 1798455546007,
+    "tithis": [
+      {
+        "ends": 1798450134632,
+        "index": 20
+      },
+      {
+        "ends": null,
+        "index": 21
+      }
+    ],
+    "weekday": 1,
+    "yamaganda": [
+      1798430068194.5,
+      1798435163757
+    ],
+    "yogas": [
+      {
+        "ends": 1798460737757,
+        "index": 1
+      },
+      {
+        "ends": null,
+        "index": 2
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798520234045.3333,
+      1798522952160.6667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 29,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1798521593103,
+      1798526689569.25
+    ],
+    "iso": "2026-12-29",
+    "karanas": [
+      {
+        "ends": 1798530935363,
+        "index": 41
+      },
+      {
+        "ends": 1798572335363,
+        "index": 42
+      },
+      {
+        "ends": null,
+        "index": 43
+      }
+    ],
+    "moonSign": 4,
+    "moonSignChange": {
+      "at": 1798560466613,
+      "sign": 5
+    },
+    "nakshatras": [
+      {
+        "ends": 1798539204113,
+        "index": 10
+      },
+      {
+        "ends": null,
+        "index": 11
+      }
+    ],
+    "nextSunrise": 1798587632256,
+    "rahuKalam": [
+      1798531786035.5,
+      1798536882501.75
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1798501207238,
+    "sunset": 1798541978968,
+    "tithis": [
+      {
+        "ends": 1798530935363,
+        "index": 21
+      },
+      {
+        "ends": null,
+        "index": 22
+      }
+    ],
+    "weekday": 2,
+    "yamaganda": [
+      1798511400170.5,
+      1798516496636.75
+    ],
+    "yogas": [
+      {
+        "ends": 1798538472863,
+        "index": 2
+      },
+      {
+        "ends": null,
+        "index": 3
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798606662920.8,
+      1798609381587.2
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 30,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1798602924754.5,
+      1798608022254
+    ],
+    "iso": "2026-12-30",
+    "karanas": [
+      {
+        "ends": 1798614435381,
+        "index": 43
+      },
+      {
+        "ends": 1798657185381,
+        "index": 44
+      },
+      {
+        "ends": null,
+        "index": 45
+      }
+    ],
+    "moonSign": 5,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1798625235381,
+        "index": 11
+      },
+      {
+        "ends": null,
+        "index": 12
+      }
+    ],
+    "nextSunrise": 1798674056532,
+    "rahuKalam": [
+      1798608022254,
+      1798613119753.5
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1798587632256,
+    "sunset": 1798628412252,
+    "tithis": [
+      {
+        "ends": 1798614435381,
+        "index": 22
+      },
+      {
+        "ends": null,
+        "index": 23
+      }
+    ],
+    "weekday": 3,
+    "yamaganda": [
+      1798592729755.5,
+      1798597827255
+    ],
+    "yogas": [
+      {
+        "ends": 1798618288506,
+        "index": 3
+      },
+      {
+        "ends": null,
+        "index": 4
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798693091535.4,
+      1798695810821.6
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 31,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1798684253855.25,
+      1798689352516.875
+    ],
+    "iso": "2026-12-31",
+    "karanas": [
+      {
+        "ends": 1798700578407,
+        "index": 45
+      },
+      {
+        "ends": 1798744622157,
+        "index": 46
+      },
+      {
+        "ends": null,
+        "index": 47
+      }
+    ],
+    "moonSign": 5,
+    "moonSignChange": {
+      "at": 1798759050282,
+      "sign": 6
+    },
+    "nakshatras": [
+      {
+        "ends": 1798713825282,
+        "index": 12
+      },
+      {
+        "ends": null,
+        "index": 13
+      }
+    ],
+    "nextSunrise": 1798760480040,
+    "rahuKalam": [
+      1798699549840.125,
+      1798704648501.75
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1798674056532,
+    "sunset": 1798714845825,
+    "tithis": [
+      {
+        "ends": 1798700578407,
+        "index": 23
+      },
+      {
+        "ends": null,
+        "index": 24
+      }
+    ],
+    "weekday": 4,
+    "yamaganda": [
+      1798674056532,
+      1798679155193.625
+    ],
+    "yogas": [
+      {
+        "ends": 1798700212782,
+        "index": 4
+      },
+      {
+        "ends": null,
+        "index": 5
+      }
+    ]
+  }
+]
+
+==================== Birth place of London 1987 ====================
+
+[
+  {
+    "abhijit": [
+      1796124778475.4,
+      1796126743761.6
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 1,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1796125761118.5,
+      1796129446030.125
+    ],
+    "iso": "2026-12-01",
+    "karanas": [
+      {
+        "ends": 1796147077722,
+        "index": 45
+      },
+      {
+        "ends": 1796189349597,
+        "index": 46
+      },
+      {
+        "ends": null,
+        "index": 47
+      }
+    ],
+    "moonSign": 4,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1796181924597,
+        "index": 10
+      },
+      {
+        "ends": null,
+        "index": 11
+      }
+    ],
+    "nextSunrise": 1796197504207,
+    "rahuKalam": [
+      1796133130941.75,
+      1796136815853.375
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1796111021472,
+    "sunset": 1796140500765,
+    "tithis": [
+      {
+        "ends": 1796147077722,
+        "index": 23
+      },
+      {
+        "ends": null,
+        "index": 24
+      }
+    ],
+    "weekday": 2,
+    "yamaganda": [
+      1796118391295.25,
+      1796122076206.875
+    ],
+    "yogas": [
+      {
+        "ends": 1796187718347,
+        "index": 0
+      },
+      {
+        "ends": null,
+        "index": 1
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796211205697.1333,
+      1796213163052.8667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [
+      "Rikta (empty) tithi"
+    ],
+    "date": {
+      "day": 2,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1796208514333,
+      1796212184375
+    ],
+    "iso": "2026-12-02",
+    "karanas": [
+      {
+        "ends": 1796232154207,
+        "index": 47
+      },
+      {
+        "ends": 1796275466707,
+        "index": 48
+      },
+      {
+        "ends": null,
+        "index": 49
+      }
+    ],
+    "moonSign": 4,
+    "moonSignChange": {
+      "at": 1796203776082,
+      "sign": 5
+    },
+    "nakshatras": [
+      {
+        "ends": 1796270038582,
+        "index": 11
+      },
+      {
+        "ends": null,
+        "index": 12
+      }
+    ],
+    "nextSunrise": 1796283985045,
+    "rahuKalam": [
+      1796212184375,
+      1796215854417
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1796197504207,
+    "sunset": 1796226864543,
+    "tithis": [
+      {
+        "ends": 1796232154207,
+        "index": 24
+      },
+      {
+        "ends": null,
+        "index": 25
+      }
+    ],
+    "weekday": 3,
+    "yamaganda": [
+      1796201174249,
+      1796204844291
+    ],
+    "yogas": [
+      {
+        "ends": 1796269532332,
+        "index": 1
+      },
+      {
+        "ends": null,
+        "index": 2
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796297633395.8,
+      1796299583160.2
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [
+      "Vishti (Bhadra) karana"
+    ],
+    "date": {
+      "day": 3,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1796291296661.5,
+      1796294952469.75
+    ],
+    "iso": "2026-12-03",
+    "karanas": [
+      {
+        "ends": 1796319253795,
+        "index": 49
+      },
+      {
+        "ends": 1796363466295,
+        "index": 50
+      },
+      {
+        "ends": null,
+        "index": 51
+      }
+    ],
+    "moonSign": 5,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1796359978795,
+        "index": 12
+      },
+      {
+        "ends": null,
+        "index": 13
+      }
+    ],
+    "nextSunrise": 1796370463899,
+    "rahuKalam": [
+      1796302264086.25,
+      1796305919894.5
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1796283985045,
+    "sunset": 1796313231511,
+    "tithis": [
+      {
+        "ends": 1796319253795,
+        "index": 25
+      },
+      {
+        "ends": null,
+        "index": 26
+      }
+    ],
+    "weekday": 4,
+    "yamaganda": [
+      1796283985045,
+      1796287640853.25
+    ],
+    "yogas": [
+      {
+        "ends": 1796352835045,
+        "index": 2
+      },
+      {
+        "ends": null,
+        "index": 3
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796384061542.2666,
+      1796386004062.7334
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [],
+    "date": {
+      "day": 4,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1796374106124.875,
+      1796377748350.75
+    ],
+    "iso": "2026-12-04",
+    "karanas": [
+      {
+        "ends": 1796408123274,
+        "index": 51
+      },
+      {
+        "ends": 1796453151399,
+        "index": 52
+      },
+      {
+        "ends": null,
+        "index": 53
+      }
+    ],
+    "moonSign": 5,
+    "moonSignChange": {
+      "at": 1796405592024,
+      "sign": 6
+    },
+    "nakshatras": [
+      {
+        "ends": 1796451548274,
+        "index": 13
+      },
+      {
+        "ends": null,
+        "index": 14
+      }
+    ],
+    "nextSunrise": 1796456940682,
+    "rahuKalam": [
+      1796381390576.625,
+      1796385032802.5
+    ],
+    "sankranti": null,
+    "special": [
+      "Ekadashi"
+    ],
+    "sunSign": 7,
+    "sunrise": 1796370463899,
+    "sunset": 1796399601706,
+    "tithis": [
+      {
+        "ends": 1796408123274,
+        "index": 26
+      },
+      {
+        "ends": null,
+        "index": 27
+      }
+    ],
+    "weekday": 5,
+    "yamaganda": [
+      1796392317254.25,
+      1796395959480.125
+    ],
+    "yogas": [
+      {
+        "ends": 1796437401399,
+        "index": 3
+      },
+      {
+        "ends": null,
+        "index": 4
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796470490107.4,
+      1796472425739.6
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [],
+    "date": {
+      "day": 5,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1796456940682,
+      1796460569992.375
+    ],
+    "iso": "2026-12-05",
+    "karanas": [
+      {
+        "ends": 1796498565682,
+        "index": 53
+      },
+      {
+        "ends": null,
+        "index": 54
+      }
+    ],
+    "moonSign": 6,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": null,
+        "index": 14
+      }
+    ],
+    "nextSunrise": 1796543415307,
+    "rahuKalam": [
+      1796464199302.75,
+      1796467828613.125
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1796456940682,
+    "sunset": 1796485975165,
+    "tithis": [
+      {
+        "ends": 1796498565682,
+        "index": 27
+      },
+      {
+        "ends": null,
+        "index": 28
+      }
+    ],
+    "weekday": 6,
+    "yamaganda": [
+      1796475087233.875,
+      1796478716544.25
+    ],
+    "yogas": [
+      {
+        "ends": 1796523118807,
+        "index": 4
+      },
+      {
+        "ends": null,
+        "index": 5
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796556919058.3333,
+      1796558848165.6667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 6,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1796565117764.5,
+      1796568734840.75
+    ],
+    "iso": "2026-12-06",
+    "karanas": [
+      {
+        "ends": 1796544287182,
+        "index": 54
+      },
+      {
+        "ends": 1796590355932,
+        "index": 55
+      },
+      {
+        "ends": null,
+        "index": 56
+      }
+    ],
+    "moonSign": 6,
+    "moonSignChange": {
+      "at": 1796615049682,
+      "sign": 7
+    },
+    "nakshatras": [
+      {
+        "ends": 1796544512182,
+        "index": 14
+      },
+      {
+        "ends": null,
+        "index": 15
+      }
+    ],
+    "nextSunrise": 1796629887689,
+    "rahuKalam": [
+      1796568734840.75,
+      1796572351917
+    ],
+    "sankranti": null,
+    "special": [
+      "Pradosha"
+    ],
+    "sunSign": 7,
+    "sunrise": 1796543415307,
+    "sunset": 1796572351917,
+    "tithis": [
+      {
+        "ends": 1796590355932,
+        "index": 28
+      },
+      {
+        "ends": null,
+        "index": 29
+      }
+    ],
+    "weekday": 0,
+    "yamaganda": [
+      1796557883612,
+      1796561500688.25
+    ],
+    "yogas": [
+      {
+        "ends": 1796609818432,
+        "index": 5
+      },
+      {
+        "ends": null,
+        "index": 6
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796643348362.3333,
+      1796645271315.6667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [
+      "Rikta (empty) tithi",
+      "Vishti (Bhadra) karana"
+    ],
+    "date": {
+      "day": 7,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "avoid",
+    "gulika": [
+      1796647915376.5,
+      1796651520914
+    ],
+    "iso": "2026-12-07",
+    "karanas": [
+      {
+        "ends": 1796636722064,
+        "index": 56
+      },
+      {
+        "ends": 1796683381439,
+        "index": 57
+      },
+      {
+        "ends": null,
+        "index": 58
+      }
+    ],
+    "moonSign": 7,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1796638718939,
+        "index": 15
+      },
+      {
+        "ends": null,
+        "index": 16
+      }
+    ],
+    "nextSunrise": 1796716357741,
+    "rahuKalam": [
+      1796633493226.5,
+      1796637098764
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1796629887689,
+    "sunset": 1796658731989,
+    "tithis": [
+      {
+        "ends": 1796683381439,
+        "index": 29
+      },
+      {
+        "ends": null,
+        "index": 30
+      }
+    ],
+    "weekday": 1,
+    "yamaganda": [
+      1796640704301.5,
+      1796644309839
+    ],
+    "yogas": [
+      {
+        "ends": 1796697415814,
+        "index": 6
+      },
+      {
+        "ends": null,
+        "index": 7
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796729777984.6667,
+      1796731695162.3333
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [
+      "Amavasya, the new moon"
+    ],
+    "date": {
+      "day": 8,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1796730736573.5,
+      1796734331281.625
+    ],
+    "iso": "2026-12-08",
+    "karanas": [
+      {
+        "ends": 1796730335866,
+        "index": 58
+      },
+      {
+        "ends": 1796777529616,
+        "index": 59
+      },
+      {
+        "ends": null,
+        "index": 0
+      }
+    ],
+    "moonSign": 7,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1796733992116,
+        "index": 16
+      },
+      {
+        "ends": null,
+        "index": 17
+      }
+    ],
+    "nextSunrise": 1796802825380,
+    "rahuKalam": [
+      1796737925989.75,
+      1796741520697.875
+    ],
+    "sankranti": null,
+    "special": [
+      "Amavasya"
+    ],
+    "sunSign": 7,
+    "sunrise": 1796716357741,
+    "sunset": 1796745115406,
+    "tithis": [
+      {
+        "ends": 1796777529616,
+        "index": 30
+      },
+      {
+        "ends": null,
+        "index": 1
+      }
+    ],
+    "weekday": 2,
+    "yamaganda": [
+      1796723547157.25,
+      1796727141865.375
+    ],
+    "yogas": [
+      {
+        "ends": 1796785798366,
+        "index": 7
+      },
+      {
+        "ends": null,
+        "index": 8
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796816207889.9333,
+      1796818119677.0667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 9,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1796813579182.625,
+      1796817163783.5
+    ],
+    "iso": "2026-12-09",
+    "karanas": [
+      {
+        "ends": 1796824959755,
+        "index": 0
+      },
+      {
+        "ends": 1796872603505,
+        "index": 1
+      },
+      {
+        "ends": null,
+        "index": 2
+      }
+    ],
+    "moonSign": 7,
+    "moonSignChange": {
+      "at": 1796830247255,
+      "sign": 8
+    },
+    "nakshatras": [
+      {
+        "ends": 1796830247255,
+        "index": 17
+      },
+      {
+        "ends": null,
+        "index": 18
+      }
+    ],
+    "nextSunrise": 1796889290520,
+    "rahuKalam": [
+      1796817163783.5,
+      1796820748384.375
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1796802825380,
+    "sunset": 1796831502187,
+    "tithis": [
+      {
+        "ends": 1796872603505,
+        "index": 1
+      },
+      {
+        "ends": null,
+        "index": 2
+      }
+    ],
+    "weekday": 3,
+    "yamaganda": [
+      1796806409980.875,
+      1796809994581.75
+    ],
+    "yogas": [
+      {
+        "ends": 1796874909755,
+        "index": 8
+      },
+      {
+        "ends": null,
+        "index": 9
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796902638039.2666,
+      1796904544827.7334
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 10,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1796896440976.75,
+      1796900016205.125
+    ],
+    "iso": "2026-12-10",
+    "karanas": [
+      {
+        "ends": 1796920424895,
+        "index": 2
+      },
+      {
+        "ends": 1796968406145,
+        "index": 3
+      },
+      {
+        "ends": null,
+        "index": 4
+      }
+    ],
+    "moonSign": 8,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1796927315520,
+        "index": 18
+      },
+      {
+        "ends": null,
+        "index": 19
+      }
+    ],
+    "nextSunrise": 1796975753082,
+    "rahuKalam": [
+      1796907166661.875,
+      1796910741890.25
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1796889290520,
+    "sunset": 1796917892347,
+    "tithis": [
+      {
+        "ends": 1796968406145,
+        "index": 2
+      },
+      {
+        "ends": null,
+        "index": 3
+      }
+    ],
+    "weekday": 4,
+    "yamaganda": [
+      1796889290520,
+      1796892865748.375
+    ],
+    "yogas": [
+      {
+        "ends": 1796964524895,
+        "index": 9
+      },
+      {
+        "ends": null,
+        "index": 10
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796989068397.5334,
+      1796990970585.4666
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 11,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1796979319684.375,
+      1796982886286.75
+    ],
+    "iso": "2026-12-11",
+    "karanas": [
+      {
+        "ends": 1797016506207,
+        "index": 4
+      },
+      {
+        "ends": null,
+        "index": 5
+      }
+    ],
+    "moonSign": 8,
+    "moonSignChange": {
+      "at": 1797049299957,
+      "sign": 9
+    },
+    "nakshatras": [
+      {
+        "ends": 1797024887457,
+        "index": 19
+      },
+      {
+        "ends": null,
+        "index": 20
+      }
+    ],
+    "nextSunrise": 1797062212986,
+    "rahuKalam": [
+      1796986452889.125,
+      1796990019491.5
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1796975753082,
+    "sunset": 1797004285901,
+    "tithis": [
+      {
+        "ends": null,
+        "index": 3
+      }
+    ],
+    "weekday": 5,
+    "yamaganda": [
+      1796997152696.25,
+      1797000719298.625
+    ],
+    "yogas": [
+      {
+        "ends": 1797054418707,
+        "index": 10
+      },
+      {
+        "ends": null,
+        "index": 11
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797075498925.8,
+      1797077396917.2
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 12,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1797062212986,
+      1797065771719.875
+    ],
+    "iso": "2026-12-12",
+    "karanas": [
+      {
+        "ends": 1797064603611,
+        "index": 5
+      },
+      {
+        "ends": 1797112697361,
+        "index": 6
+      },
+      {
+        "ends": null,
+        "index": 7
+      }
+    ],
+    "moonSign": 9,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1797122569236,
+        "index": 20
+      },
+      {
+        "ends": null,
+        "index": 21
+      }
+    ],
+    "nextSunrise": 1797148670155,
+    "rahuKalam": [
+      1797069330453.75,
+      1797072889187.625
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1797062212986,
+    "sunset": 1797090682857,
+    "tithis": [
+      {
+        "ends": 1797064603611,
+        "index": 3
+      },
+      {
+        "ends": null,
+        "index": 4
+      }
+    ],
+    "weekday": 6,
+    "yamaganda": [
+      1797080006655.375,
+      1797083565389.25
+    ],
+    "yogas": [
+      {
+        "ends": 1797144309861,
+        "index": 11
+      },
+      {
+        "ends": null,
+        "index": 12
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797161929586.2666,
+      1797163823790.7334
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "Rikta (empty) tithi",
+      "inauspicious yoga",
+      "Vishti (Bhadra) karana"
+    ],
+    "date": {
+      "day": 13,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "avoid",
+    "gulika": [
+      1797169979955.25,
+      1797173531588.625
+    ],
+    "iso": "2026-12-13",
+    "karanas": [
+      {
+        "ends": 1797160707655,
+        "index": 7
+      },
+      {
+        "ends": 1797208492030,
+        "index": 8
+      },
+      {
+        "ends": null,
+        "index": 9
+      }
+    ],
+    "moonSign": 9,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1797219742030,
+        "index": 21
+      },
+      {
+        "ends": null,
+        "index": 22
+      }
+    ],
+    "nextSunrise": 1797235124517,
+    "rahuKalam": [
+      1797173531588.625,
+      1797177083222
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1797148670155,
+    "sunset": 1797177083222,
+    "tithis": [
+      {
+        "ends": 1797160707655,
+        "index": 4
+      },
+      {
+        "ends": null,
+        "index": 5
+      }
+    ],
+    "weekday": 0,
+    "yamaganda": [
+      1797162876688.5,
+      1797166428321.875
+    ],
+    "yogas": [
+      {
+        "ends": 1797233692030,
+        "index": 12
+      },
+      {
+        "ends": null,
+        "index": 13
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797248360341.9333,
+      1797250251174.0667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 14,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1797252851068.25,
+      1797256396378.5
+    ],
+    "iso": "2026-12-14",
+    "karanas": [
+      {
+        "ends": 1797255993267,
+        "index": 9
+      },
+      {
+        "ends": 1797303130767,
+        "index": 10
+      },
+      {
+        "ends": null,
+        "index": 11
+      }
+    ],
+    "moonSign": 9,
+    "moonSignChange": {
+      "at": 1797267974517,
+      "sign": 10
+    },
+    "nakshatras": [
+      {
+        "ends": 1797315787017,
+        "index": 22
+      },
+      {
+        "ends": null,
+        "index": 23
+      }
+    ],
+    "nextSunrise": 1797321576003,
+    "rahuKalam": [
+      1797238669827.25,
+      1797242215137.5
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1797235124517,
+    "sunset": 1797263486999,
+    "tithis": [
+      {
+        "ends": 1797255993267,
+        "index": 5
+      },
+      {
+        "ends": null,
+        "index": 6
+      }
+    ],
+    "weekday": 1,
+    "yamaganda": [
+      1797245760447.75,
+      1797249305758
+    ],
+    "yogas": [
+      {
+        "ends": null,
+        "index": 13
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797334791155.0667,
+      1797336679033.9333
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 15,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1797335735094.5,
+      1797339274867.375
+    ],
+    "iso": "2026-12-15",
+    "karanas": [
+      {
+        "ends": 1797349813503,
+        "index": 11
+      },
+      {
+        "ends": 1797395910378,
+        "index": 12
+      },
+      {
+        "ends": null,
+        "index": 13
+      }
+    ],
+    "moonSign": 10,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": null,
+        "index": 23
+      }
+    ],
+    "nextSunrise": 1797408024548,
+    "rahuKalam": [
+      1797342814640.25,
+      1797346354413.125
+    ],
+    "sankranti": {
+      "at": 1797396901784.25,
+      "sign": 8
+    },
+    "special": [
+      "Sankranti"
+    ],
+    "sunSign": 7,
+    "sunrise": 1797321576003,
+    "sunset": 1797349894186,
+    "tithis": [
+      {
+        "ends": 1797349813503,
+        "index": 6
+      },
+      {
+        "ends": null,
+        "index": 7
+      }
+    ],
+    "weekday": 2,
+    "yamaganda": [
+      1797328655548.75,
+      1797332195321.625
+    ],
+    "yogas": [
+      {
+        "ends": 1797322082253,
+        "index": 13
+      },
+      {
+        "ends": null,
+        "index": 14
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797421221989.6,
+      1797423107338.4
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 16,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1797418629635,
+      1797422164664
+    ],
+    "iso": "2026-12-16",
+    "karanas": [
+      {
+        "ends": 1797441380798,
+        "index": 13
+      },
+      {
+        "ends": 1797486155798,
+        "index": 14
+      },
+      {
+        "ends": null,
+        "index": 15
+      }
+    ],
+    "moonSign": 10,
+    "moonSignChange": {
+      "at": 1797479012048,
+      "sign": 11
+    },
+    "nakshatras": [
+      {
+        "ends": 1797409965173,
+        "index": 23
+      },
+      {
+        "ends": null,
+        "index": 24
+      }
+    ],
+    "nextSunrise": 1797494470093,
+    "rahuKalam": [
+      1797422164664,
+      1797425699693
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1797408024548,
+    "sunset": 1797436304780,
+    "tithis": [
+      {
+        "ends": 1797441380798,
+        "index": 7
+      },
+      {
+        "ends": null,
+        "index": 8
+      }
+    ],
+    "weekday": 3,
+    "yamaganda": [
+      1797411559577,
+      1797415094606
+    ],
+    "yogas": [
+      {
+        "ends": 1797408980798,
+        "index": 14
+      },
+      {
+        "ends": 1797493923829.9531,
+        "index": 15
+      },
+      {
+        "ends": null,
+        "index": 16
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797507652809.8667,
+      1797509536055.1333
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 17,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1797501532262.75,
+      1797505063347.625
+    ],
+    "iso": "2026-12-17",
+    "karanas": [
+      {
+        "ends": 1797530188843,
+        "index": 15
+      },
+      {
+        "ends": 1797573445093,
+        "index": 16
+      },
+      {
+        "ends": null,
+        "index": 17
+      }
+    ],
+    "moonSign": 11,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1797501670093,
+        "index": 24
+      },
+      {
+        "ends": null,
+        "index": 25
+      }
+    ],
+    "nextSunrise": 1797580912584,
+    "rahuKalam": [
+      1797512125517.375,
+      1797515656602.25
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1797494470093,
+    "sunset": 1797522718772,
+    "tithis": [
+      {
+        "ends": 1797530188843,
+        "index": 8
+      },
+      {
+        "ends": null,
+        "index": 9
+      }
+    ],
+    "weekday": 4,
+    "yamaganda": [
+      1797494470093,
+      1797498001177.875
+    ],
+    "yogas": [
+      {
+        "ends": 1797576538843,
+        "index": 16
+      },
+      {
+        "ends": null,
+        "index": 17
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797594083581.4666,
+      1797595965152.5334
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "Rikta (empty) tithi"
+    ],
+    "date": {
+      "day": 18,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1797584440529.75,
+      1797587968475.5
+    ],
+    "iso": "2026-12-18",
+    "karanas": [
+      {
+        "ends": 1797615900084,
+        "index": 17
+      },
+      {
+        "ends": 1797657525084,
+        "index": 18
+      },
+      {
+        "ends": null,
+        "index": 19
+      }
+    ],
+    "moonSign": 11,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1797590418834,
+        "index": 25
+      },
+      {
+        "ends": null,
+        "index": 26
+      }
+    ],
+    "nextSunrise": 1797667351971,
+    "rahuKalam": [
+      1797591496421.25,
+      1797595024367
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1797580912584,
+    "sunset": 1797609136150,
+    "tithis": [
+      {
+        "ends": 1797615900084,
+        "index": 9
+      },
+      {
+        "ends": null,
+        "index": 10
+      }
+    ],
+    "weekday": 5,
+    "yamaganda": [
+      1797602080258.5,
+      1797605608204.25
+    ],
+    "yogas": [
+      {
+        "ends": 1797656709459,
+        "index": 17
+      },
+      {
+        "ends": null,
+        "index": 18
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797680514270.2666,
+      1797682394598.7334
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 19,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1797667351971,
+      1797670877586.875
+    ],
+    "iso": "2026-12-19",
+    "karanas": [
+      {
+        "ends": 1797698401971,
+        "index": 19
+      },
+      {
+        "ends": 1797738508221,
+        "index": 20
+      },
+      {
+        "ends": null,
+        "index": 21
+      }
+    ],
+    "moonSign": 11,
+    "moonSignChange": {
+      "at": 1797676098846,
+      "sign": 0
+    },
+    "nakshatras": [
+      {
+        "ends": 1797676098846,
+        "index": 26
+      },
+      {
+        "ends": null,
+        "index": 0
+      }
+    ],
+    "nextSunrise": 1797753788211,
+    "rahuKalam": [
+      1797674403202.75,
+      1797677928818.625
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1797667351971,
+    "sunset": 1797695556898,
+    "tithis": [
+      {
+        "ends": 1797698401971,
+        "index": 10
+      },
+      {
+        "ends": null,
+        "index": 11
+      }
+    ],
+    "weekday": 6,
+    "yamaganda": [
+      1797684980050.375,
+      1797688505666.25
+    ],
+    "yogas": [
+      {
+        "ends": 1797734430096,
+        "index": 18
+      },
+      {
+        "ends": null,
+        "index": 19
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797766944843.5334,
+      1797768824362.4666
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "Vishti (Bhadra) karana"
+    ],
+    "date": {
+      "day": 20,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1797774932799,
+      1797778456897
+    ],
+    "iso": "2026-12-20",
+    "karanas": [
+      {
+        "ends": 1797777919461,
+        "index": 21
+      },
+      {
+        "ends": 1797816647586,
+        "index": 22
+      },
+      {
+        "ends": null,
+        "index": 23
+      }
+    ],
+    "moonSign": 0,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1797758766336,
+        "index": 0
+      },
+      {
+        "ends": 1797838741467.5,
+        "index": 1
+      },
+      {
+        "ends": null,
+        "index": 2
+      }
+    ],
+    "nextSunrise": 1797840221264,
+    "rahuKalam": [
+      1797778456897,
+      1797781980995
+    ],
+    "sankranti": null,
+    "special": [
+      "Ekadashi"
+    ],
+    "sunSign": 8,
+    "sunrise": 1797753788211,
+    "sunset": 1797781980995,
+    "tithis": [
+      {
+        "ends": 1797777919461,
+        "index": 11
+      },
+      {
+        "ends": null,
+        "index": 12
+      }
+    ],
+    "weekday": 0,
+    "yamaganda": [
+      1797767884603,
+      1797771408701
+    ],
+    "yogas": [
+      {
+        "ends": 1797809869461,
+        "index": 19
+      },
+      {
+        "ends": null,
+        "index": 20
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797853375269.6667,
+      1797855254413.3333
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 21,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1797857838235.875,
+      1797861361630.25
+    ],
+    "iso": "2026-12-21",
+    "karanas": [
+      {
+        "ends": 1797854818139,
+        "index": 23
+      },
+      {
+        "ends": 1797892449389,
+        "index": 24
+      },
+      {
+        "ends": null,
+        "index": 25
+      }
+    ],
+    "moonSign": 0,
+    "moonSignChange": {
+      "at": 1797858390014,
+      "sign": 1
+    },
+    "nakshatras": [
+      {
+        "ends": 1797916552514,
+        "index": 2
+      },
+      {
+        "ends": null,
+        "index": 3
+      }
+    ],
+    "nextSunrise": 1797926651095,
+    "rahuKalam": [
+      1797843744658.375,
+      1797847268052.75
+    ],
+    "sankranti": null,
+    "special": [
+      "Pradosha"
+    ],
+    "sunSign": 8,
+    "sunrise": 1797840221264,
+    "sunset": 1797868408419,
+    "tithis": [
+      {
+        "ends": 1797854818139,
+        "index": 12
+      },
+      {
+        "ends": null,
+        "index": 13
+      }
+    ],
+    "weekday": 1,
+    "yamaganda": [
+      1797850791447.125,
+      1797854314841.5
+    ],
+    "yogas": [
+      {
+        "ends": 1797883336889,
+        "index": 20
+      },
+      {
+        "ends": null,
+        "index": 21
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797939805516.9333,
+      1797941684720.0667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 22,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1797940745118.5,
+      1797944268624.375
+    ],
+    "iso": "2026-12-22",
+    "karanas": [
+      {
+        "ends": 1797929660470,
+        "index": 25
+      },
+      {
+        "ends": 1797966504220,
+        "index": 26
+      },
+      {
+        "ends": 1798003066720,
+        "index": 27
+      },
+      {
+        "ends": null,
+        "index": 28
+      }
+    ],
+    "moonSign": 1,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1797992801095,
+        "index": 3
+      },
+      {
+        "ends": null,
+        "index": 4
+      }
+    ],
+    "nextSunrise": 1798013077675,
+    "rahuKalam": [
+      1797947792130.25,
+      1797951315636.125
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1797926651095,
+    "sunset": 1797954839142,
+    "tithis": [
+      {
+        "ends": 1797929660470,
+        "index": 13
+      },
+      {
+        "ends": 1798003066720,
+        "index": 14
+      },
+      {
+        "ends": null,
+        "index": 15
+      }
+    ],
+    "weekday": 2,
+    "yamaganda": [
+      1797933698106.75,
+      1797937221612.625
+    ],
+    "yogas": [
+      {
+        "ends": 1797955338595,
+        "index": 21
+      },
+      {
+        "ends": null,
+        "index": 22
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798026235554.9333,
+      1798028115252.0667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "Vishti (Bhadra) karana"
+    ],
+    "date": {
+      "day": 23,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1798023650971.375,
+      1798027175403.5
+    ],
+    "iso": "2026-12-23",
+    "karanas": [
+      {
+        "ends": 1798039430800,
+        "index": 28
+      },
+      {
+        "ends": 1798075712050,
+        "index": 29
+      },
+      {
+        "ends": null,
+        "index": 30
+      }
+    ],
+    "moonSign": 1,
+    "moonSignChange": {
+      "at": 1798030571425,
+      "sign": 2
+    },
+    "nakshatras": [
+      {
+        "ends": 1798068202675,
+        "index": 4
+      },
+      {
+        "ends": null,
+        "index": 5
+      }
+    ],
+    "nextSunrise": 1798099500975,
+    "rahuKalam": [
+      1798027175403.5,
+      1798030699835.625
+    ],
+    "sankranti": null,
+    "special": [
+      "Purnima"
+    ],
+    "sunSign": 8,
+    "sunrise": 1798013077675,
+    "sunset": 1798041273132,
+    "tithis": [
+      {
+        "ends": 1798075712050,
+        "index": 15
+      },
+      {
+        "ends": null,
+        "index": 16
+      }
+    ],
+    "weekday": 3,
+    "yamaganda": [
+      1798016602107.125,
+      1798020126539.25
+    ],
+    "yogas": [
+      {
+        "ends": 1798026352675,
+        "index": 22
+      },
+      {
+        "ends": 1798096890175,
+        "index": 23
+      },
+      {
+        "ends": null,
+        "index": 24
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798112665353.2666,
+      1798114545978.7334
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 24,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1798106553320.5,
+      1798110079493.25
+    ],
+    "iso": "2026-12-24",
+    "karanas": [
+      {
+        "ends": 1798111960350,
+        "index": 30
+      },
+      {
+        "ends": 1798148269725,
+        "index": 31
+      },
+      {
+        "ends": 1798184708338.2812,
+        "index": 32
+      },
+      {
+        "ends": null,
+        "index": 33
+      }
+    ],
+    "moonSign": 2,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1798143460350,
+        "index": 5
+      },
+      {
+        "ends": null,
+        "index": 6
+      }
+    ],
+    "nextSunrise": 1798185920975,
+    "rahuKalam": [
+      1798117131838.75,
+      1798120658011.5
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1798099500975,
+    "sunset": 1798127710357,
+    "tithis": [
+      {
+        "ends": 1798148269725,
+        "index": 16
+      },
+      {
+        "ends": null,
+        "index": 17
+      }
+    ],
+    "weekday": 4,
+    "yamaganda": [
+      1798099500975,
+      1798103027147.75
+    ],
+    "yogas": [
+      {
+        "ends": 1798167535350,
+        "index": 24
+      },
+      {
+        "ends": null,
+        "index": 25
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798199094882.1333,
+      1798200976868.8667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 25,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1798189449700.125,
+      1798192978425.25
+    ],
+    "iso": "2026-12-25",
+    "karanas": [
+      {
+        "ends": 1798221386600,
+        "index": 33
+      },
+      {
+        "ends": 1798258370975,
+        "index": 34
+      },
+      {
+        "ends": null,
+        "index": 35
+      }
+    ],
+    "moonSign": 2,
+    "moonSignChange": {
+      "at": 1798200180350,
+      "sign": 3
+    },
+    "nakshatras": [
+      {
+        "ends": 1798219220975,
+        "index": 6
+      },
+      {
+        "ends": null,
+        "index": 7
+      }
+    ],
+    "nextSunrise": 1798272337656,
+    "rahuKalam": [
+      1798196507150.375,
+      1798200035875.5
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1798185920975,
+    "sunset": 1798214150776,
+    "tithis": [
+      {
+        "ends": 1798221386600,
+        "index": 17
+      },
+      {
+        "ends": null,
+        "index": 18
+      }
+    ],
+    "weekday": 5,
+    "yamaganda": [
+      1798207093325.75,
+      1798210622050.875
+    ],
+    "yogas": [
+      {
+        "ends": 1798238795975,
+        "index": 25
+      },
+      {
+        "ends": null,
+        "index": 26
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798285524113.6667,
+      1798287407893.3333
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "inauspicious yoga",
+      "Vishti (Bhadra) karana"
+    ],
+    "date": {
+      "day": 26,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "avoid",
+    "gulika": [
+      1798272337656,
+      1798275869742.875
+    ],
+    "iso": "2026-12-26",
+    "karanas": [
+      {
+        "ends": 1798295737656,
+        "index": 35
+      },
+      {
+        "ends": 1798333537656,
+        "index": 36
+      },
+      {
+        "ends": null,
+        "index": 37
+      }
+    ],
+    "moonSign": 3,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1798296187656,
+        "index": 7
+      },
+      {
+        "ends": null,
+        "index": 8
+      }
+    ],
+    "nextSunrise": 1798358751001,
+    "rahuKalam": [
+      1798279401829.75,
+      1798282933916.625
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1798272337656,
+    "sunset": 1798300594351,
+    "tithis": [
+      {
+        "ends": 1798295737656,
+        "index": 18
+      },
+      {
+        "ends": null,
+        "index": 19
+      }
+    ],
+    "weekday": 6,
+    "yamaganda": [
+      1798289998090.375,
+      1798293530177.25
+    ],
+    "yogas": [
+      {
+        "ends": 1798311150156,
+        "index": 26
+      },
+      {
+        "ends": null,
+        "index": 0
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798371953016.4,
+      1798373839018.6
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "Rikta (empty) tithi",
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 27,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "avoid",
+    "gulika": [
+      1798379968525.75,
+      1798383504779.875
+    ],
+    "iso": "2026-12-27",
+    "karanas": [
+      {
+        "ends": 1798371829126,
+        "index": 37
+      },
+      {
+        "ends": 1798410669751,
+        "index": 38
+      },
+      {
+        "ends": null,
+        "index": 39
+      }
+    ],
+    "moonSign": 3,
+    "moonSignChange": {
+      "at": 1798374894751,
+      "sign": 4
+    },
+    "nakshatras": [
+      {
+        "ends": 1798374894751,
+        "index": 8
+      },
+      {
+        "ends": null,
+        "index": 9
+      }
+    ],
+    "nextSunrise": 1798445161000,
+    "rahuKalam": [
+      1798383504779.875,
+      1798387041034
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1798358751001,
+    "sunset": 1798387041034,
+    "tithis": [
+      {
+        "ends": 1798371829126,
+        "index": 19
+      },
+      {
+        "ends": null,
+        "index": 20
+      }
+    ],
+    "weekday": 0,
+    "yamaganda": [
+      1798372896017.5,
+      1798376432271.625
+    ],
+    "yogas": [
+      {
+        "ends": 1798385019751,
+        "index": 0
+      },
+      {
+        "ends": null,
+        "index": 1
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798458381562.6,
+      1798460270214.4
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 28,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1798462867110.625,
+      1798466408332.75
+    ],
+    "iso": "2026-12-28",
+    "karanas": [
+      {
+        "ends": 1798450111000,
+        "index": 39
+      },
+      {
+        "ends": 1798490189125,
+        "index": 40
+      },
+      {
+        "ends": 1798530928489.375,
+        "index": 41
+      },
+      {
+        "ends": null,
+        "index": 42
+      }
+    ],
+    "moonSign": 4,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1798455820375,
+        "index": 9
+      },
+      {
+        "ends": null,
+        "index": 10
+      }
+    ],
+    "nextSunrise": 1798531567645,
+    "rahuKalam": [
+      1798448702222.125,
+      1798452243444.25
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1798445161000,
+    "sunset": 1798473490777,
+    "tithis": [
+      {
+        "ends": 1798450111000,
+        "index": 20
+      },
+      {
+        "ends": 1798530932963.5938,
+        "index": 21
+      },
+      {
+        "ends": null,
+        "index": 22
+      }
+    ],
+    "weekday": 1,
+    "yamaganda": [
+      1798455784666.375,
+      1798459325888.5
+    ],
+    "yogas": [
+      {
+        "ends": 1798460742250,
+        "index": 1
+      },
+      {
+        "ends": null,
+        "index": 2
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798544809723.2666,
+      1798546701448.7334
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "Vishti (Bhadra) karana"
+    ],
+    "date": {
+      "day": 29,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1798545755586,
+      1798549302571.25
+    ],
+    "iso": "2026-12-29",
+    "karanas": [
+      {
+        "ends": 1798572348895,
+        "index": 42
+      },
+      {
+        "ends": 1798614423895,
+        "index": 43
+      },
+      {
+        "ends": null,
+        "index": 44
+      }
+    ],
+    "moonSign": 4,
+    "moonSignChange": {
+      "at": 1798560480145,
+      "sign": 5
+    },
+    "nakshatras": [
+      {
+        "ends": 1798539217645,
+        "index": 10
+      },
+      {
+        "ends": null,
+        "index": 11
+      }
+    ],
+    "nextSunrise": 1798617970931,
+    "rahuKalam": [
+      1798552849556.5,
+      1798556396541.75
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1798531567645,
+    "sunset": 1798559943527,
+    "tithis": [
+      {
+        "ends": 1798614423895,
+        "index": 22
+      },
+      {
+        "ends": null,
+        "index": 23
+      }
+    ],
+    "weekday": 2,
+    "yamaganda": [
+      1798538661615.5,
+      1798542208600.75
+    ],
+    "yogas": [
+      {
+        "ends": 1798538458270,
+        "index": 2
+      },
+      {
+        "ends": null,
+        "index": 3
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798631237468.6667,
+      1798633132688.3333
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 30,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1798628631541.625,
+      1798632185078.5
+    ],
+    "iso": "2026-12-30",
+    "karanas": [
+      {
+        "ends": 1798657177181,
+        "index": 44
+      },
+      {
+        "ends": 1798700574056,
+        "index": 45
+      },
+      {
+        "ends": null,
+        "index": 46
+      }
+    ],
+    "moonSign": 5,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1798625227181,
+        "index": 11
+      },
+      {
+        "ends": null,
+        "index": 12
+      }
+    ],
+    "nextSunrise": 1798704370858,
+    "rahuKalam": [
+      1798632185078.5,
+      1798635738615.375
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1798617970931,
+    "sunset": 1798646399226,
+    "tithis": [
+      {
+        "ends": 1798700574056,
+        "index": 23
+      },
+      {
+        "ends": null,
+        "index": 24
+      }
+    ],
+    "weekday": 3,
+    "yamaganda": [
+      1798621524467.875,
+      1798625078004.75
+    ],
+    "yogas": [
+      {
+        "ends": 1798618308431,
+        "index": 3
+      },
+      {
+        "ends": 1798700208431,
+        "index": 4
+      },
+      {
+        "ends": null,
+        "index": 5
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798717664769.4,
+      1798719563899.6
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "Rikta (empty) tithi",
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 31,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "avoid",
+    "gulika": [
+      1798711492596.25,
+      1798715053465.375
+    ],
+    "iso": "2026-12-31",
+    "karanas": [
+      {
+        "ends": 1798744617733,
+        "index": 46
+      },
+      {
+        "ends": 1798789246492,
+        "index": 47
+      },
+      {
+        "ends": null,
+        "index": 48
+      }
+    ],
+    "moonSign": 5,
+    "moonSignChange": {
+      "at": 1798759045858,
+      "sign": 6
+    },
+    "nakshatras": [
+      {
+        "ends": 1798713820858,
+        "index": 12
+      },
+      {
+        "ends": null,
+        "index": 13
+      }
+    ],
+    "nextSunrise": 1798790767429,
+    "rahuKalam": [
+      1798722175203.625,
+      1798725736072.75
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1798704370858,
+    "sunset": 1798732857811,
+    "tithis": [
+      {
+        "ends": 1798789250125.6094,
+        "index": 24
+      },
+      {
+        "ends": null,
+        "index": 25
+      }
+    ],
+    "weekday": 4,
+    "yamaganda": [
+      1798704370858,
+      1798707931727.125
+    ],
+    "yogas": [
+      {
+        "ends": 1798784048983,
+        "index": 5
+      },
+      {
+        "ends": null,
+        "index": 6
+      }
+    ]
+  }
+]
+
+==================== Birth place of Tokyo 2000, no time ====================
+
+[
+  {
+    "abhijit": [
+      1796091005239.3333,
+      1796093388716.6667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 1,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1796092196978,
+      1796096665998
+    ],
+    "iso": "2026-12-01",
+    "karanas": [
+      {
+        "ends": 1796105342773,
+        "index": 44
+      },
+      {
+        "ends": 1796147080273,
+        "index": 45
+      },
+      {
+        "ends": null,
+        "index": 46
+      }
+    ],
+    "moonSign": 4,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1796095864648,
+        "index": 9
+      },
+      {
+        "ends": null,
+        "index": 10
+      }
+    ],
+    "nextSunrise": 1796160775053,
+    "rahuKalam": [
+      1796101135018,
+      1796105604038
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1796074320898,
+    "sunset": 1796110073058,
+    "tithis": [
+      {
+        "ends": 1796147080273,
+        "index": 23
+      },
+      {
+        "ends": null,
+        "index": 24
+      }
+    ],
+    "weekday": 2,
+    "yamaganda": [
+      1796083258938,
+      1796087727958
+    ],
+    "yogas": [
+      {
+        "ends": 1796107536523,
+        "index": 26
+      },
+      {
+        "ends": null,
+        "index": 0
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796177430151.6,
+      1796179809451.4
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [
+      "Rikta (empty) tithi",
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 2,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "avoid",
+    "gulika": [
+      1796174158614.375,
+      1796178619801.5
+    ],
+    "iso": "2026-12-02",
+    "karanas": [
+      {
+        "ends": 1796189350053,
+        "index": 46
+      },
+      {
+        "ends": 1796232156303,
+        "index": 47
+      },
+      {
+        "ends": null,
+        "index": 48
+      }
+    ],
+    "moonSign": 4,
+    "moonSignChange": {
+      "at": 1796203778178,
+      "sign": 5
+    },
+    "nakshatras": [
+      {
+        "ends": 1796181925053,
+        "index": 10
+      },
+      {
+        "ends": null,
+        "index": 11
+      }
+    ],
+    "nextSunrise": 1796247228501,
+    "rahuKalam": [
+      1796178619801.5,
+      1796183080988.625
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1796160775053,
+    "sunset": 1796196464550,
+    "tithis": [
+      {
+        "ends": 1796232156303,
+        "index": 24
+      },
+      {
+        "ends": null,
+        "index": 25
+      }
+    ],
+    "weekday": 3,
+    "yamaganda": [
+      1796165236240.125,
+      1796169697427.25
+    ],
+    "yogas": [
+      {
+        "ends": 1796187718803,
+        "index": 0
+      },
+      {
+        "ends": null,
+        "index": 1
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796263855625.7334,
+      1796266230929.2666
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [],
+    "date": {
+      "day": 3,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1796256135889.25,
+      1796260589583.375
+    ],
+    "iso": "2026-12-03",
+    "karanas": [
+      {
+        "ends": 1796275466001,
+        "index": 48
+      },
+      {
+        "ends": 1796319256626,
+        "index": 49
+      },
+      {
+        "ends": null,
+        "index": 50
+      }
+    ],
+    "moonSign": 5,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1796270037876,
+        "index": 11
+      },
+      {
+        "ends": null,
+        "index": 12
+      }
+    ],
+    "nextSunrise": 1796333681194,
+    "rahuKalam": [
+      1796269496971.625,
+      1796273950665.75
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1796247228501,
+    "sunset": 1796282858054,
+    "tithis": [
+      {
+        "ends": 1796319256626,
+        "index": 25
+      },
+      {
+        "ends": null,
+        "index": 26
+      }
+    ],
+    "weekday": 4,
+    "yamaganda": [
+      1796247228501,
+      1796251682195.125
+    ],
+    "yogas": [
+      {
+        "ends": 1796269531626,
+        "index": 1
+      },
+      {
+        "ends": null,
+        "index": 2
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796350281638,
+      1796352653130
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [],
+    "date": {
+      "day": 4,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1796338127741.5,
+      1796342574289
+    ],
+    "iso": "2026-12-04",
+    "karanas": [
+      {
+        "ends": 1796363465569,
+        "index": 50
+      },
+      {
+        "ends": 1796408128069,
+        "index": 51
+      },
+      {
+        "ends": null,
+        "index": 52
+      }
+    ],
+    "moonSign": 5,
+    "moonSignChange": {
+      "at": 1796405596819,
+      "sign": 6
+    },
+    "nakshatras": [
+      {
+        "ends": 1796359978069,
+        "index": 12
+      },
+      {
+        "ends": null,
+        "index": 13
+      }
+    ],
+    "nextSunrise": 1796420133081,
+    "rahuKalam": [
+      1796347020836.5,
+      1796351467384
+    ],
+    "sankranti": null,
+    "special": [
+      "Ekadashi"
+    ],
+    "sunSign": 7,
+    "sunrise": 1796333681194,
+    "sunset": 1796369253574,
+    "tithis": [
+      {
+        "ends": 1796408128069,
+        "index": 26
+      },
+      {
+        "ends": null,
+        "index": 27
+      }
+    ],
+    "weekday": 5,
+    "yamaganda": [
+      1796360360479,
+      1796364807026.5
+    ],
+    "yogas": [
+      {
+        "ends": 1796352834319,
+        "index": 2
+      },
+      {
+        "ends": null,
+        "index": 3
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796436708160.2666,
+      1796439076028.7334
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [],
+    "date": {
+      "day": 5,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1796420133081,
+      1796424572834.375
+    ],
+    "iso": "2026-12-05",
+    "karanas": [
+      {
+        "ends": 1796453151831,
+        "index": 52
+      },
+      {
+        "ends": 1796498545581,
+        "index": 53
+      },
+      {
+        "ends": null,
+        "index": 54
+      }
+    ],
+    "moonSign": 6,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1796451548706,
+        "index": 13
+      },
+      {
+        "ends": null,
+        "index": 14
+      }
+    ],
+    "nextSunrise": 1796506584112,
+    "rahuKalam": [
+      1796429012587.75,
+      1796433452341.125
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1796420133081,
+    "sunset": 1796455651108,
+    "tithis": [
+      {
+        "ends": 1796498545581,
+        "index": 27
+      },
+      {
+        "ends": null,
+        "index": 28
+      }
+    ],
+    "weekday": 6,
+    "yamaganda": [
+      1796442331847.875,
+      1796446771601.25
+    ],
+    "yogas": [
+      {
+        "ends": 1796437401831,
+        "index": 3
+      },
+      {
+        "ends": null,
+        "index": 4
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796523135165.4,
+      1796525499601.6
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [],
+    "date": {
+      "day": 6,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1796533184019.25,
+      1796537617337.125
+    ],
+    "iso": "2026-12-06",
+    "karanas": [
+      {
+        "ends": 1796544299737,
+        "index": 54
+      },
+      {
+        "ends": 1796590368487,
+        "index": 55
+      },
+      {
+        "ends": null,
+        "index": 56
+      }
+    ],
+    "moonSign": 6,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1796544524737,
+        "index": 14
+      },
+      {
+        "ends": null,
+        "index": 15
+      }
+    ],
+    "nextSunrise": 1796593034233,
+    "rahuKalam": [
+      1796537617337.125,
+      1796542050655
+    ],
+    "sankranti": null,
+    "special": [
+      "Pradosha"
+    ],
+    "sunSign": 7,
+    "sunrise": 1796506584112,
+    "sunset": 1796542050655,
+    "tithis": [
+      {
+        "ends": 1796590368487,
+        "index": 28
+      },
+      {
+        "ends": null,
+        "index": 29
+      }
+    ],
+    "weekday": 0,
+    "yamaganda": [
+      1796524317383.5,
+      1796528750701.375
+    ],
+    "yogas": [
+      {
+        "ends": 1796523121612,
+        "index": 4
+      },
+      {
+        "ends": null,
+        "index": 5
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796609562621.8,
+      1796611923820.2
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [
+      "Rikta (empty) tithi",
+      "inauspicious yoga",
+      "Vishti (Bhadra) karana"
+    ],
+    "date": {
+      "day": 7,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "avoid",
+    "gulika": [
+      1796615170468,
+      1796619597715
+    ],
+    "iso": "2026-12-07",
+    "karanas": [
+      {
+        "ends": 1796636740483,
+        "index": 56
+      },
+      {
+        "ends": null,
+        "index": 57
+      }
+    ],
+    "moonSign": 6,
+    "moonSignChange": {
+      "at": 1796615056108,
+      "sign": 7
+    },
+    "nakshatras": [
+      {
+        "ends": 1796638709233,
+        "index": 15
+      },
+      {
+        "ends": null,
+        "index": 16
+      }
+    ],
+    "nextSunrise": 1796679483392,
+    "rahuKalam": [
+      1796597461480,
+      1796601888727
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1796593034233,
+    "sunset": 1796628452209,
+    "tithis": [
+      {
+        "ends": null,
+        "index": 29
+      }
+    ],
+    "weekday": 1,
+    "yamaganda": [
+      1796606315974,
+      1796610743221
+    ],
+    "yogas": [
+      {
+        "ends": 1796609824858,
+        "index": 5
+      },
+      {
+        "ends": null,
+        "index": 6
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796695990497.5334,
+      1796698348655.4666
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [
+      "Rikta (empty) tithi"
+    ],
+    "date": {
+      "day": 8,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1796697169576.5,
+      1796701591122.625
+    ],
+    "iso": "2026-12-08",
+    "karanas": [
+      {
+        "ends": 1796683392767,
+        "index": 57
+      },
+      {
+        "ends": 1796730333392,
+        "index": 58
+      },
+      {
+        "ends": null,
+        "index": 59
+      }
+    ],
+    "moonSign": 7,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1796733989642,
+        "index": 16
+      },
+      {
+        "ends": null,
+        "index": 17
+      }
+    ],
+    "nextSunrise": 1796765931536,
+    "rahuKalam": [
+      1796706012668.75,
+      1796710434214.875
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1796679483392,
+    "sunset": 1796714855761,
+    "tithis": [
+      {
+        "ends": 1796683392767,
+        "index": 29
+      },
+      {
+        "ends": null,
+        "index": 30
+      }
+    ],
+    "weekday": 2,
+    "yamaganda": [
+      1796688326484.25,
+      1796692748030.375
+    ],
+    "yogas": [
+      {
+        "ends": 1796697399017,
+        "index": 6
+      },
+      {
+        "ends": null,
+        "index": 7
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796782418760.1333,
+      1796784774077.8667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 7
+    },
+    "cautions": [
+      "Amavasya, the new moon"
+    ],
+    "date": {
+      "day": 9,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1796779180198.25,
+      1796783596419
+    ],
+    "iso": "2026-12-09",
+    "karanas": [
+      {
+        "ends": 1796777519036,
+        "index": 59
+      },
+      {
+        "ends": 1796824965911,
+        "index": 0
+      },
+      {
+        "ends": null,
+        "index": 1
+      }
+    ],
+    "moonSign": 7,
+    "moonSignChange": {
+      "at": 1796830253411,
+      "sign": 8
+    },
+    "nakshatras": [
+      {
+        "ends": 1796830253411,
+        "index": 17
+      },
+      {
+        "ends": null,
+        "index": 18
+      }
+    ],
+    "nextSunrise": 1796852378611,
+    "rahuKalam": [
+      1796783596419,
+      1796788012639.75
+    ],
+    "sankranti": null,
+    "special": [
+      "Amavasya"
+    ],
+    "sunSign": 7,
+    "sunrise": 1796765931536,
+    "sunset": 1796801261302,
+    "tithis": [
+      {
+        "ends": 1796777519036,
+        "index": 30
+      },
+      {
+        "ends": null,
+        "index": 1
+      }
+    ],
+    "weekday": 3,
+    "yamaganda": [
+      1796770347756.75,
+      1796774763977.5
+    ],
+    "yogas": [
+      {
+        "ends": 1796785815911,
+        "index": 7
+      },
+      {
+        "ends": null,
+        "index": 8
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796868847373.8,
+      1796871200054.2
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 10,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1796861201162.5,
+      1796865612438.25
+    ],
+    "iso": "2026-12-10",
+    "karanas": [
+      {
+        "ends": 1796872600486,
+        "index": 1
+      },
+      {
+        "ends": 1796920441111,
+        "index": 2
+      },
+      {
+        "ends": null,
+        "index": 3
+      }
+    ],
+    "moonSign": 8,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1796927303611,
+        "index": 18
+      },
+      {
+        "ends": null,
+        "index": 19
+      }
+    ],
+    "nextSunrise": 1796938824564,
+    "rahuKalam": [
+      1796874434989.75,
+      1796878846265.5
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1796852378611,
+    "sunset": 1796887668817,
+    "tithis": [
+      {
+        "ends": 1796872600486,
+        "index": 1
+      },
+      {
+        "ends": null,
+        "index": 2
+      }
+    ],
+    "weekday": 4,
+    "yamaganda": [
+      1796852378611,
+      1796856789886.75
+    ],
+    "yogas": [
+      {
+        "ends": 1796874906736,
+        "index": 8
+      },
+      {
+        "ends": null,
+        "index": 9
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1796955276304.2,
+      1796957626552.8
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 11,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1796943231280.125,
+      1796947637996.25
+    ],
+    "iso": "2026-12-11",
+    "karanas": [
+      {
+        "ends": 1796968412064,
+        "index": 3
+      },
+      {
+        "ends": 1797016505814,
+        "index": 4
+      },
+      {
+        "ends": null,
+        "index": 5
+      }
+    ],
+    "moonSign": 8,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1797024887064,
+        "index": 19
+      },
+      {
+        "ends": null,
+        "index": 20
+      }
+    ],
+    "nextSunrise": 1797025269343,
+    "rahuKalam": [
+      1796952044712.375,
+      1796956451428.5
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1796938824564,
+    "sunset": 1796974078293,
+    "tithis": [
+      {
+        "ends": 1796968412064,
+        "index": 2
+      },
+      {
+        "ends": null,
+        "index": 3
+      }
+    ],
+    "weekday": 5,
+    "yamaganda": [
+      1796965264860.75,
+      1796969671576.875
+    ],
+    "yogas": [
+      {
+        "ends": 1796964530814,
+        "index": 9
+      },
+      {
+        "ends": null,
+        "index": 10
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797041705515.6667,
+      1797044053540.3333
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 12,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1797025269343,
+      1797029671889.25
+    ],
+    "iso": "2026-12-12",
+    "karanas": [
+      {
+        "ends": 1797064616218,
+        "index": 5
+      },
+      {
+        "ends": null,
+        "index": 6
+      }
+    ],
+    "moonSign": 8,
+    "moonSignChange": {
+      "at": 1797049316218,
+      "sign": 9
+    },
+    "nakshatras": [
+      {
+        "ends": null,
+        "index": 20
+      }
+    ],
+    "nextSunrise": 1797111712895,
+    "rahuKalam": [
+      1797034074435.5,
+      1797038476981.75
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1797025269343,
+    "sunset": 1797060489713,
+    "tithis": [
+      {
+        "ends": 1797064616218,
+        "index": 3
+      },
+      {
+        "ends": null,
+        "index": 4
+      }
+    ],
+    "weekday": 6,
+    "yamaganda": [
+      1797047282074.25,
+      1797051684620.5
+    ],
+    "yogas": [
+      {
+        "ends": 1797054434968,
+        "index": 10
+      },
+      {
+        "ends": null,
+        "index": 11
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797128134971.5334,
+      1797130480982.4666
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "Rikta (empty) tithi"
+    ],
+    "date": {
+      "day": 13,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1797138105518,
+      1797142504288.5
+    ],
+    "iso": "2026-12-13",
+    "karanas": [
+      {
+        "ends": 1797112697270,
+        "index": 6
+      },
+      {
+        "ends": 1797160706645,
+        "index": 7
+      },
+      {
+        "ends": null,
+        "index": 8
+      }
+    ],
+    "moonSign": 9,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1797122569145,
+        "index": 20
+      },
+      {
+        "ends": null,
+        "index": 21
+      }
+    ],
+    "nextSunrise": 1797198155170,
+    "rahuKalam": [
+      1797142504288.5,
+      1797146903059
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1797111712895,
+    "sunset": 1797146903059,
+    "tithis": [
+      {
+        "ends": 1797160706645,
+        "index": 4
+      },
+      {
+        "ends": null,
+        "index": 5
+      }
+    ],
+    "weekday": 0,
+    "yamaganda": [
+      1797129307977,
+      1797133706747.5
+    ],
+    "yogas": [
+      {
+        "ends": 1797144309770,
+        "index": 11
+      },
+      {
+        "ends": null,
+        "index": 12
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797214564636.2666,
+      1797216908845.7334
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 14,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1797220132133.75,
+      1797224527526.5
+    ],
+    "iso": "2026-12-14",
+    "karanas": [
+      {
+        "ends": 1797208477045,
+        "index": 8
+      },
+      {
+        "ends": 1797256008295,
+        "index": 9
+      },
+      {
+        "ends": null,
+        "index": 10
+      }
+    ],
+    "moonSign": 9,
+    "moonSignChange": {
+      "at": 1797267961420,
+      "sign": 10
+    },
+    "nakshatras": [
+      {
+        "ends": 1797219755170,
+        "index": 21
+      },
+      {
+        "ends": null,
+        "index": 22
+      }
+    ],
+    "nextSunrise": 1797284596120,
+    "rahuKalam": [
+      1797202550562.75,
+      1797206945955.5
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1797198155170,
+    "sunset": 1797233318312,
+    "tithis": [
+      {
+        "ends": 1797256008295,
+        "index": 5
+      },
+      {
+        "ends": null,
+        "index": 6
+      }
+    ],
+    "weekday": 1,
+    "yamaganda": [
+      1797211341348.25,
+      1797215736741
+    ],
+    "yogas": [
+      {
+        "ends": 1797233677045,
+        "index": 12
+      },
+      {
+        "ends": null,
+        "index": 13
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797300994474.4666,
+      1797303337096.5334
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 15,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1797302165785.5,
+      1797306558201.875
+    ],
+    "iso": "2026-12-15",
+    "karanas": [
+      {
+        "ends": 1797303130495,
+        "index": 10
+      },
+      {
+        "ends": 1797349789870,
+        "index": 11
+      },
+      {
+        "ends": null,
+        "index": 12
+      }
+    ],
+    "moonSign": 10,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1797315786745,
+        "index": 22
+      },
+      {
+        "ends": null,
+        "index": 23
+      }
+    ],
+    "nextSunrise": 1797371035696,
+    "rahuKalam": [
+      1797310950618.25,
+      1797315343034.625
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 7,
+    "sunrise": 1797284596120,
+    "sunset": 1797319735451,
+    "tithis": [
+      {
+        "ends": 1797349789870,
+        "index": 6
+      },
+      {
+        "ends": null,
+        "index": 7
+      }
+    ],
+    "weekday": 2,
+    "yamaganda": [
+      1797293380952.75,
+      1797297773369.125
+    ],
+    "yogas": [
+      {
+        "ends": 1797322086745,
+        "index": 13
+      },
+      {
+        "ends": null,
+        "index": 14
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797387424449.7334,
+      1797389765700.2666
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 16,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1797384205230.25,
+      1797388595075
+    ],
+    "iso": "2026-12-16",
+    "karanas": [
+      {
+        "ends": 1797395898196,
+        "index": 12
+      },
+      {
+        "ends": 1797441376321,
+        "index": 13
+      },
+      {
+        "ends": null,
+        "index": 14
+      }
+    ],
+    "moonSign": 10,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1797409988821,
+        "index": 23
+      },
+      {
+        "ends": null,
+        "index": 24
+      }
+    ],
+    "nextSunrise": 1797457473855,
+    "rahuKalam": [
+      1797388595075,
+      1797392984919.75
+    ],
+    "sankranti": {
+      "at": 1797396917727.25,
+      "sign": 8
+    },
+    "special": [
+      "Sankranti"
+    ],
+    "sunSign": 7,
+    "sunrise": 1797371035696,
+    "sunset": 1797406154454,
+    "tithis": [
+      {
+        "ends": 1797441376321,
+        "index": 7
+      },
+      {
+        "ends": null,
+        "index": 8
+      }
+    ],
+    "weekday": 3,
+    "yamaganda": [
+      1797375425540.75,
+      1797379815385.5
+    ],
+    "yogas": [
+      {
+        "ends": 1797408976321,
+        "index": 14
+      },
+      {
+        "ends": null,
+        "index": 15
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797473854527.9333,
+      1797476194624.0667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "Vishti (Bhadra) karana"
+    ],
+    "date": {
+      "day": 17,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1797466249215.5,
+      1797470636895.75
+    ],
+    "iso": "2026-12-17",
+    "karanas": [
+      {
+        "ends": 1797486161355,
+        "index": 14
+      },
+      {
+        "ends": 1797530205105,
+        "index": 15
+      },
+      {
+        "ends": null,
+        "index": 16
+      }
+    ],
+    "moonSign": 10,
+    "moonSignChange": {
+      "at": 1797478989480,
+      "sign": 11
+    },
+    "nakshatras": [
+      {
+        "ends": 1797501658230,
+        "index": 24
+      },
+      {
+        "ends": null,
+        "index": 25
+      }
+    ],
+    "nextSunrise": 1797543910553,
+    "rahuKalam": [
+      1797479412256.25,
+      1797483799936.5
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1797457473855,
+    "sunset": 1797492575297,
+    "tithis": [
+      {
+        "ends": 1797530205105,
+        "index": 8
+      },
+      {
+        "ends": null,
+        "index": 9
+      }
+    ],
+    "weekday": 4,
+    "yamaganda": [
+      1797457473855,
+      1797461861535.25
+    ],
+    "yogas": [
+      {
+        "ends": 1797493923855,
+        "index": 15
+      },
+      {
+        "ends": null,
+        "index": 16
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797560284675.3333,
+      1797562623835.6667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "Rikta (empty) tithi",
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 18,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "avoid",
+    "gulika": [
+      1797548296478.625,
+      1797552682404.25
+    ],
+    "iso": "2026-12-18",
+    "karanas": [
+      {
+        "ends": 1797573441803,
+        "index": 16
+      },
+      {
+        "ends": 1797615882428,
+        "index": 17
+      },
+      {
+        "ends": null,
+        "index": 18
+      }
+    ],
+    "moonSign": 11,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1797590429303,
+        "index": 25
+      },
+      {
+        "ends": null,
+        "index": 26
+      }
+    ],
+    "nextSunrise": 1797630345752,
+    "rahuKalam": [
+      1797557068329.875,
+      1797561454255.5
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1797543910553,
+    "sunset": 1797578997958,
+    "tithis": [
+      {
+        "ends": 1797615882428,
+        "index": 9
+      },
+      {
+        "ends": null,
+        "index": 10
+      }
+    ],
+    "weekday": 5,
+    "yamaganda": [
+      1797570226106.75,
+      1797574612032.375
+    ],
+    "yogas": [
+      {
+        "ends": 1797576563678,
+        "index": 16
+      },
+      {
+        "ends": null,
+        "index": 17
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797646714858.1333,
+      1797649053301.8667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 19,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1797630345752,
+      1797634730334
+    ],
+    "iso": "2026-12-19",
+    "karanas": [
+      {
+        "ends": 1797657542627,
+        "index": 18
+      },
+      {
+        "ends": 1797698408252,
+        "index": 19
+      },
+      {
+        "ends": null,
+        "index": 20
+      }
+    ],
+    "moonSign": 11,
+    "moonSignChange": {
+      "at": 1797676105127,
+      "sign": 0
+    },
+    "nakshatras": [
+      {
+        "ends": 1797676105127,
+        "index": 26
+      },
+      {
+        "ends": null,
+        "index": 0
+      }
+    ],
+    "nextSunrise": 1797716779413,
+    "rahuKalam": [
+      1797639114916,
+      1797643499498
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1797630345752,
+    "sunset": 1797665422408,
+    "tithis": [
+      {
+        "ends": 1797698408252,
+        "index": 10
+      },
+      {
+        "ends": null,
+        "index": 11
+      }
+    ],
+    "weekday": 6,
+    "yamaganda": [
+      1797652268662,
+      1797656653244
+    ],
+    "yogas": [
+      {
+        "ends": 1797656727002,
+        "index": 17
+      },
+      {
+        "ends": null,
+        "index": 18
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797733145044.3333,
+      1797735482991.6667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 20,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1797743081320.5,
+      1797747464971.75
+    ],
+    "iso": "2026-12-20",
+    "karanas": [
+      {
+        "ends": 1797738520038,
+        "index": 20
+      },
+      {
+        "ends": 1797777923163,
+        "index": 21
+      },
+      {
+        "ends": null,
+        "index": 22
+      }
+    ],
+    "moonSign": 0,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1797758770038,
+        "index": 0
+      },
+      {
+        "ends": null,
+        "index": 1
+      }
+    ],
+    "nextSunrise": 1797803211502,
+    "rahuKalam": [
+      1797747464971.75,
+      1797751848623
+    ],
+    "sankranti": null,
+    "special": [
+      "Ekadashi"
+    ],
+    "sunSign": 8,
+    "sunrise": 1797716779413,
+    "sunset": 1797751848623,
+    "tithis": [
+      {
+        "ends": 1797777923163,
+        "index": 11
+      },
+      {
+        "ends": null,
+        "index": 12
+      }
+    ],
+    "weekday": 0,
+    "yamaganda": [
+      1797734314018,
+      1797738697669.25
+    ],
+    "yogas": [
+      {
+        "ends": 1797734413788,
+        "index": 18
+      },
+      {
+        "ends": null,
+        "index": 19
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797819575202.7334,
+      1797821912874.2666
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 21,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1797825127172.625,
+      1797829510306.75
+    ],
+    "iso": "2026-12-21",
+    "karanas": [
+      {
+        "ends": 1797816655252,
+        "index": 22
+      },
+      {
+        "ends": 1797854820877,
+        "index": 23
+      },
+      {
+        "ends": null,
+        "index": 24
+      }
+    ],
+    "moonSign": 0,
+    "moonSignChange": {
+      "at": 1797858392752,
+      "sign": 1
+    },
+    "nakshatras": [
+      {
+        "ends": 1797838761502,
+        "index": 1
+      },
+      {
+        "ends": null,
+        "index": 2
+      }
+    ],
+    "nextSunrise": 1797889641984,
+    "rahuKalam": [
+      1797807594636.125,
+      1797811977770.25
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1797803211502,
+    "sunset": 1797838276575,
+    "tithis": [
+      {
+        "ends": 1797854820877,
+        "index": 12
+      },
+      {
+        "ends": null,
+        "index": 13
+      }
+    ],
+    "weekday": 1,
+    "yamaganda": [
+      1797816360904.375,
+      1797820744038.5
+    ],
+    "yogas": [
+      {
+        "ends": 1797809849002,
+        "index": 19
+      },
+      {
+        "ends": 1797883339627,
+        "index": 20
+      },
+      {
+        "ends": null,
+        "index": 21
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797906005300.2,
+      1797908342916.8
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 22,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1797907174108.5,
+      1797911557139.625
+    ],
+    "iso": "2026-12-22",
+    "karanas": [
+      {
+        "ends": 1797892454484,
+        "index": 24
+      },
+      {
+        "ends": 1797929663859,
+        "index": 25
+      },
+      {
+        "ends": 1797966507609,
+        "index": 26
+      },
+      {
+        "ends": null,
+        "index": 27
+      }
+    ],
+    "moonSign": 1,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1797916557609,
+        "index": 2
+      },
+      {
+        "ends": null,
+        "index": 3
+      }
+    ],
+    "nextSunrise": 1797976070829,
+    "rahuKalam": [
+      1797915940170.75,
+      1797920323201.875
+    ],
+    "sankranti": null,
+    "special": [
+      "Pradosha"
+    ],
+    "sunSign": 8,
+    "sunrise": 1797889641984,
+    "sunset": 1797924706233,
+    "tithis": [
+      {
+        "ends": 1797929663859,
+        "index": 13
+      },
+      {
+        "ends": null,
+        "index": 14
+      }
+    ],
+    "weekday": 2,
+    "yamaganda": [
+      1797898408046.25,
+      1797902791077.375
+    ],
+    "yogas": [
+      {
+        "ends": 1797955341984,
+        "index": 21
+      },
+      {
+        "ends": null,
+        "index": 22
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1797992435306.7334,
+      1797994773089.2666
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "Rikta (empty) tithi"
+    ],
+    "date": {
+      "day": 23,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1797989220855.75,
+      1797993604198
+    ],
+    "iso": "2026-12-23",
+    "karanas": [
+      {
+        "ends": 1798003070829,
+        "index": 27
+      },
+      {
+        "ends": 1798039436454,
+        "index": 28
+      },
+      {
+        "ends": null,
+        "index": 29
+      }
+    ],
+    "moonSign": 1,
+    "moonSignChange": {
+      "at": 1798030577079,
+      "sign": 2
+    },
+    "nakshatras": [
+      {
+        "ends": 1797992805204,
+        "index": 3
+      },
+      {
+        "ends": null,
+        "index": 4
+      }
+    ],
+    "nextSunrise": 1798062498008,
+    "rahuKalam": [
+      1797993604198,
+      1797997987540.25
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1797976070829,
+    "sunset": 1798011137567,
+    "tithis": [
+      {
+        "ends": 1798003070829,
+        "index": 14
+      },
+      {
+        "ends": null,
+        "index": 15
+      }
+    ],
+    "weekday": 3,
+    "yamaganda": [
+      1797980454171.25,
+      1797984837513.5
+    ],
+    "yogas": [
+      {
+        "ends": 1798026358329,
+        "index": 22
+      },
+      {
+        "ends": null,
+        "index": 23
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798078865193.3333,
+      1798081203362.6667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 24,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1798071266143,
+      1798075650210.5
+    ],
+    "iso": "2026-12-24",
+    "karanas": [
+      {
+        "ends": 1798075716758,
+        "index": 29
+      },
+      {
+        "ends": 1798111941758,
+        "index": 30
+      },
+      {
+        "ends": 1798148248549.875,
+        "index": 31
+      },
+      {
+        "ends": null,
+        "index": 32
+      }
+    ],
+    "moonSign": 2,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1798068207383,
+        "index": 4
+      },
+      {
+        "ends": 1798143441758,
+        "index": 5
+      },
+      {
+        "ends": null,
+        "index": 6
+      }
+    ],
+    "nextSunrise": 1798148923492,
+    "rahuKalam": [
+      1798084418345.5,
+      1798088802413
+    ],
+    "sankranti": null,
+    "special": [
+      "Purnima"
+    ],
+    "sunSign": 8,
+    "sunrise": 1798062498008,
+    "sunset": 1798097570548,
+    "tithis": [
+      {
+        "ends": 1798075716758,
+        "index": 15
+      },
+      {
+        "ends": 1798148263559.3438,
+        "index": 16
+      },
+      {
+        "ends": null,
+        "index": 17
+      }
+    ],
+    "weekday": 4,
+    "yamaganda": [
+      1798062498008,
+      1798066882075.5
+    ],
+    "yogas": [
+      {
+        "ends": 1798096894883,
+        "index": 23
+      },
+      {
+        "ends": null,
+        "index": 24
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798165294928.6667,
+      1798167633705.3333
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 25,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1798153308698.25,
+      1798157693904.5
+    ],
+    "iso": "2026-12-25",
+    "karanas": [
+      {
+        "ends": 1798184726617,
+        "index": 32
+      },
+      {
+        "ends": 1798221401617,
+        "index": 33
+      },
+      {
+        "ends": null,
+        "index": 34
+      }
+    ],
+    "moonSign": 2,
+    "moonSignChange": {
+      "at": 1798200195367,
+      "sign": 3
+    },
+    "nakshatras": [
+      {
+        "ends": 1798219235992,
+        "index": 6
+      },
+      {
+        "ends": null,
+        "index": 7
+      }
+    ],
+    "nextSunrise": 1798235347255,
+    "rahuKalam": [
+      1798162079110.75,
+      1798166464317
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1798148923492,
+    "sunset": 1798184005142,
+    "tithis": [
+      {
+        "ends": 1798221401617,
+        "index": 17
+      },
+      {
+        "ends": null,
+        "index": 18
+      }
+    ],
+    "weekday": 5,
+    "yamaganda": [
+      1798175234729.5,
+      1798179619935.75
+    ],
+    "yogas": [
+      {
+        "ends": 1798167542242,
+        "index": 24
+      },
+      {
+        "ends": null,
+        "index": 25
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798251724483,
+      1798254064087
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 26,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1798235347255,
+      1798239734012.5
+    ],
+    "iso": "2026-12-26",
+    "karanas": [
+      {
+        "ends": 1798258381630,
+        "index": 34
+      },
+      {
+        "ends": 1798295731630,
+        "index": 35
+      },
+      {
+        "ends": null,
+        "index": 36
+      }
+    ],
+    "moonSign": 3,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1798296181630,
+        "index": 7
+      },
+      {
+        "ends": null,
+        "index": 8
+      }
+    ],
+    "nextSunrise": 1798321769271,
+    "rahuKalam": [
+      1798244120770,
+      1798248507527.5
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1798235347255,
+    "sunset": 1798270441315,
+    "tithis": [
+      {
+        "ends": 1798295731630,
+        "index": 18
+      },
+      {
+        "ends": null,
+        "index": 19
+      }
+    ],
+    "weekday": 6,
+    "yamaganda": [
+      1798257281042.5,
+      1798261667800
+    ],
+    "yogas": [
+      {
+        "ends": 1798238806630,
+        "index": 25
+      },
+      {
+        "ends": 1798311172255,
+        "index": 26
+      },
+      {
+        "ends": null,
+        "index": 0
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798338153826.1333,
+      1798340494476.8667
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [
+      "Rikta (empty) tithi",
+      "inauspicious yoga"
+    ],
+    "date": {
+      "day": 27,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "avoid",
+    "gulika": [
+      1798348101591.75,
+      1798352490311.875
+    ],
+    "iso": "2026-12-27",
+    "karanas": [
+      {
+        "ends": 1798333525521,
+        "index": 36
+      },
+      {
+        "ends": 1798371831771,
+        "index": 37
+      },
+      {
+        "ends": null,
+        "index": 38
+      }
+    ],
+    "moonSign": 3,
+    "moonSignChange": {
+      "at": 1798374897396,
+      "sign": 4
+    },
+    "nakshatras": [
+      {
+        "ends": 1798374897396,
+        "index": 8
+      },
+      {
+        "ends": null,
+        "index": 9
+      }
+    ],
+    "nextSunrise": 1798408189517,
+    "rahuKalam": [
+      1798352490311.875,
+      1798356879032
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1798321769271,
+    "sunset": 1798356879032,
+    "tithis": [
+      {
+        "ends": 1798371831771,
+        "index": 19
+      },
+      {
+        "ends": null,
+        "index": 20
+      }
+    ],
+    "weekday": 0,
+    "yamaganda": [
+      1798339324151.5,
+      1798343712871.625
+    ],
+    "yogas": [
+      {
+        "ends": 1798385022396,
+        "index": 0
+      },
+      {
+        "ends": null,
+        "index": 1
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798424582929.4666,
+      1798426924845.5334
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 28,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1798430144980.125,
+      1798434536072.75
+    ],
+    "iso": "2026-12-28",
+    "karanas": [
+      {
+        "ends": 1798410664517,
+        "index": 38
+      },
+      {
+        "ends": 1798450123892,
+        "index": 39
+      },
+      {
+        "ends": 1798490202017,
+        "index": 40
+      },
+      {
+        "ends": null,
+        "index": 41
+      }
+    ],
+    "moonSign": 4,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1798455805142,
+        "index": 9
+      },
+      {
+        "ends": null,
+        "index": 10
+      }
+    ],
+    "nextSunrise": 1798494607971,
+    "rahuKalam": [
+      1798412580609.625,
+      1798416971702.25
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1798408189517,
+    "sunset": 1798443318258,
+    "tithis": [
+      {
+        "ends": 1798450123892,
+        "index": 20
+      },
+      {
+        "ends": null,
+        "index": 21
+      }
+    ],
+    "weekday": 1,
+    "yamaganda": [
+      1798421362794.875,
+      1798425753887.5
+    ],
+    "yogas": [
+      {
+        "ends": 1798460727017,
+        "index": 1
+      },
+      {
+        "ends": null,
+        "index": 2
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798511011762.6,
+      1798513355161.4
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 29,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1798512183462,
+      1798516577334.75
+    ],
+    "iso": "2026-12-29",
+    "karanas": [
+      {
+        "ends": 1798530945471,
+        "index": 41
+      },
+      {
+        "ends": 1798572345471,
+        "index": 42
+      },
+      {
+        "ends": null,
+        "index": 43
+      }
+    ],
+    "moonSign": 4,
+    "moonSignChange": {
+      "at": 1798560476721,
+      "sign": 5
+    },
+    "nakshatras": [
+      {
+        "ends": 1798539214221,
+        "index": 10
+      },
+      {
+        "ends": null,
+        "index": 11
+      }
+    ],
+    "nextSunrise": 1798581024610,
+    "rahuKalam": [
+      1798520971207.5,
+      1798525365080.25
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1798494607971,
+    "sunset": 1798529758953,
+    "tithis": [
+      {
+        "ends": 1798530945471,
+        "index": 21
+      },
+      {
+        "ends": null,
+        "index": 22
+      }
+    ],
+    "weekday": 2,
+    "yamaganda": [
+      1798503395716.5,
+      1798507789589.25
+    ],
+    "yogas": [
+      {
+        "ends": 1798538454846,
+        "index": 2
+      },
+      {
+        "ends": null,
+        "index": 3
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798597440295.0667,
+      1798599785392.9333
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 30,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "good",
+    "gulika": [
+      1798594215785.5,
+      1798598612844
+    ],
+    "iso": "2026-12-30",
+    "karanas": [
+      {
+        "ends": 1798614437110,
+        "index": 43
+      },
+      {
+        "ends": 1798657187110,
+        "index": 44
+      },
+      {
+        "ends": null,
+        "index": 45
+      }
+    ],
+    "moonSign": 5,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1798625237110,
+        "index": 11
+      },
+      {
+        "ends": null,
+        "index": 12
+      }
+    ],
+    "nextSunrise": 1798667439415,
+    "rahuKalam": [
+      1798598612844,
+      1798603009902.5
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1798581024610,
+    "sunset": 1798616201078,
+    "tithis": [
+      {
+        "ends": 1798614437110,
+        "index": 22
+      },
+      {
+        "ends": null,
+        "index": 23
+      }
+    ],
+    "weekday": 3,
+    "yamaganda": [
+      1798585421668.5,
+      1798589818727
+    ],
+    "yogas": [
+      {
+        "ends": 1798618290235,
+        "index": 3
+      },
+      {
+        "ends": null,
+        "index": 4
+      }
+    ]
+  },
+  {
+    "abhijit": [
+      1798683868496.6667,
+      1798686215508.3333
+    ],
+    "amanta": {
+      "adhika": false,
+      "month": 8
+    },
+    "cautions": [],
+    "date": {
+      "day": 31,
+      "month": 12,
+      "year": 2026
+    },
+    "general": "neutral",
+    "gulika": [
+      1798676240708.75,
+      1798680641355.625
+    ],
+    "iso": "2026-12-31",
+    "karanas": [
+      {
+        "ends": 1798700598790,
+        "index": 45
+      },
+      {
+        "ends": 1798744614415,
+        "index": 46
+      },
+      {
+        "ends": null,
+        "index": 47
+      }
+    ],
+    "moonSign": 5,
+    "moonSignChange": null,
+    "nakshatras": [
+      {
+        "ends": 1798713845665,
+        "index": 12
+      },
+      {
+        "ends": null,
+        "index": 13
+      }
+    ],
+    "nextSunrise": 1798753852368,
+    "rahuKalam": [
+      1798689442649.375,
+      1798693843296.25
+    ],
+    "sankranti": null,
+    "special": [],
+    "sunSign": 8,
+    "sunrise": 1798667439415,
+    "sunset": 1798702644590,
+    "tithis": [
+      {
+        "ends": 1798700598790,
+        "index": 23
+      },
+      {
+        "ends": null,
+        "index": 24
+      }
+    ],
+    "weekday": 4,
+    "yamaganda": [
+      1798667439415,
+      1798671840061.875
+    ],
+    "yogas": [
+      {
+        "ends": 1798700205040,
+        "index": 4
+      },
+      {
+        "ends": null,
+        "index": 5
+      }
+    ]
+  }
+]

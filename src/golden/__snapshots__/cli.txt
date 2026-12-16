@@ -1,0 +1,48 @@
+# Bazi calendar 2027
+
+Times are local clock time, UTC+7. Month pillars change at the exact "jie" solar term moment; the year pillar changes at 立春 (Start of Spring). Day pillars change at 23:00 (the 子 hour starts the new day); the dates below show the pillar from 00:00 to 23:00. No true-solar-time correction.
+
+My natal chart: year 庚午, month 戊寅, day 甲子, hour 丙寅. Day Master 甲 — Jia Zi (Yang Wood Rat).
+
+## Solar terms
+
+| Term | English | Type | Local time |
+|---|---|---|---|
+| 小寒 | Minor Cold | jie, starts 丑 month | 2027-01-05 21:09 |
+| 大寒 | Major Cold | qi | 2027-01-20 14:29 |
+
+## Days
+
+| Date | Wkday | Day | Month | Year | Lunar | Officer | Clash | Solar term (local time) | Day stem god | Day branch god | Interactions with chart |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2027-01-01 | Fri | 庚辰 | 庚子 | 丙午 | 冬月廿四 | 定 | (甲戌)狗 |  | 七杀 Seven Killings | 偏财 Indirect Wealth | 天干冲 day (庚–甲 clash); 半合 day (辰子 half Water frame) |
+| 2027-01-02 | Sat | 辛巳 | 庚子 | 丙午 | 冬月廿五 | 执 | (乙亥)猪 |  | 正官 Direct Officer | 食神 Eating God | 六害 month (巳–寅 harm); 刑 month (巳–寅 punishment (ungrateful)); 天干合 hour (辛–丙 combine (Water)); 六害 hour (巳–寅 harm); 刑 hour (巳–寅 punishment (ungrateful)) |
+| 2027-01-03 | Sun | 壬午 | 庚子 | 丙午 | 冬月廿六 | 破 | (丙子)鼠 |  | 偏印 Indirect Resource | 伤官 Hurting Officer | 自刑 year (午–午 self-punishment); 六冲 day (午–子 clash); 天干冲 hour (壬–丙 clash); 半合 month+hour (午寅 half Fire frame) |
+| 2027-01-04 | Mon | 癸未 | 庚子 | 丙午 | 冬月廿七 | 危 | (丁丑)牛 |  | 正印 Direct Resource | 正财 Direct Wealth | 六合 year (未–午 combine (Fire/Earth)); 天干合 month (癸–戊 combine (Fire)); 六害 day (未–子 harm) |
+| 2027-01-05 | Tue | 甲申 | 庚子→辛丑 @21:09 | 丙午 | 冬月廿八 | 危 | (戊寅)虎 | 小寒 Minor Cold 21:09 | 比肩 Friend | 七杀 Seven Killings | 天干冲 year (甲–庚 clash); 六冲 month (申–寅 clash); 刑 month (申–寅 punishment (ungrateful)); 六冲 hour (申–寅 clash); 刑 hour (申–寅 punishment (ungrateful)); 半合 day (申子 half Water frame) |
+| 2027-01-06 | Wed | 乙酉 | 辛丑 | 丙午 | 冬月廿九 | 成 | (己卯)兔 |  | 劫财 Rob Wealth | 正官 Direct Officer | 天干合 year (乙–庚 combine (Metal)); 六破 day (酉–子 destruction) |
+| 2027-01-07 | Thu | 丙戌 | 辛丑 | 丙午 | 冬月三十 | 收 | (庚辰)龙 |  | 食神 Eating God | 偏财 Indirect Wealth | 三合 month+hour+year (Completes 寅午戌 Fire frame) |
+| 2027-01-08 | Fri | 丁亥 | 辛丑 | 丙午 | 腊月初一 | 开 | (辛巳)蛇 |  | 伤官 Hurting Officer | 偏印 Indirect Resource | 六合 month (亥–寅 combine (Wood)); 六破 month (亥–寅 destruction); 六合 hour (亥–寅 combine (Wood)); 六破 hour (亥–寅 destruction) |
+| 2027-01-09 | Sat | 戊子 | 辛丑 | 丙午 | 腊月初二 | 闭 | (壬午)马 |  | 偏财 Indirect Wealth | 正印 Direct Resource | 六冲 year (子–午 clash) |
+| 2027-01-10 | Sun | 己丑 | 辛丑 | 丙午 | 腊月初三 | 建 | (癸未)羊 |  | 正财 Direct Wealth | 正财 Direct Wealth | 六害 year (丑–午 harm); 天干合 day (己–甲 combine (Earth)); 六合 day (丑–子 combine (Earth)) |
+| 2027-01-11 | Mon | 庚寅 | 辛丑 | 丙午 | 腊月初四 | 除 | (甲申)猴 |  | 七杀 Seven Killings | 比肩 Friend | 天干冲 day (庚–甲 clash); 半合 year (寅午 half Fire frame) |
+| 2027-01-12 | Tue | 辛卯 | 辛丑 | 丙午 | 腊月初五 | 满 | (乙酉)鸡 |  | 正官 Direct Officer | 劫财 Rob Wealth | 六破 year (卯–午 destruction); 刑 day (卯–子 punishment (rude)); 天干合 hour (辛–丙 combine (Water)) |
+| 2027-01-13 | Wed | 壬辰 | 辛丑 | 丙午 | 腊月初六 | 平 | (丙戌)狗 |  | 偏印 Indirect Resource | 偏财 Indirect Wealth | 天干冲 hour (壬–丙 clash); 半合 day (辰子 half Water frame) |
+| 2027-01-14 | Thu | 癸巳 | 辛丑 | 丙午 | 腊月初七 | 定 | (丁亥)猪 |  | 正印 Direct Resource | 食神 Eating God | 天干合 month (癸–戊 combine (Fire)); 六害 month (巳–寅 harm); 刑 month (巳–寅 punishment (ungrateful)); 六害 hour (巳–寅 harm); 刑 hour (巳–寅 punishment (ungrateful)) |
+| 2027-01-15 | Fri | 甲午 | 辛丑 | 丙午 | 腊月初八 | 执 | (戊子)鼠 |  | 比肩 Friend | 伤官 Hurting Officer | 天干冲 year (甲–庚 clash); 自刑 year (午–午 self-punishment); 六冲 day (午–子 clash); 半合 month+hour (午寅 half Fire frame) |
+| 2027-01-16 | Sat | 乙未 | 辛丑 | 丙午 | 腊月初九 | 破 | (己丑)牛 |  | 劫财 Rob Wealth | 正财 Direct Wealth | 天干合 year (乙–庚 combine (Metal)); 六合 year (未–午 combine (Fire/Earth)); 六害 day (未–子 harm) |
+| 2027-01-17 | Sun | 丙申 | 辛丑 | 丙午 | 腊月初十 | 危 | (庚寅)虎 |  | 食神 Eating God | 七杀 Seven Killings | 六冲 month (申–寅 clash); 刑 month (申–寅 punishment (ungrateful)); 六冲 hour (申–寅 clash); 刑 hour (申–寅 punishment (ungrateful)); 半合 day (申子 half Water frame) |
+| 2027-01-18 | Mon | 丁酉 | 辛丑 | 丙午 | 腊月十一 | 成 | (辛卯)兔 |  | 伤官 Hurting Officer | 正官 Direct Officer | 六破 day (酉–子 destruction) |
+| 2027-01-19 | Tue | 戊戌 | 辛丑 | 丙午 | 腊月十二 | 收 | (壬辰)龙 |  | 偏财 Indirect Wealth | 偏财 Indirect Wealth | 三合 month+hour+year (Completes 寅午戌 Fire frame) |
+| 2027-01-20 | Wed | 己亥 | 辛丑 | 丙午 | 腊月十三 | 开 | (癸巳)蛇 | 大寒 Major Cold 14:29 | 正财 Direct Wealth | 偏印 Indirect Resource | 六合 month (亥–寅 combine (Wood)); 六破 month (亥–寅 destruction); 天干合 day (己–甲 combine (Earth)); 六合 hour (亥–寅 combine (Wood)); 六破 hour (亥–寅 destruction) |
+| 2027-01-21 | Thu | 庚子 | 辛丑 | 丙午 | 腊月十四 | 闭 | (甲午)马 |  | 七杀 Seven Killings | 正印 Direct Resource | 六冲 year (子–午 clash); 天干冲 day (庚–甲 clash) |
+| 2027-01-22 | Fri | 辛丑 | 辛丑 | 丙午 | 腊月十五 | 建 | (乙未)羊 |  | 正官 Direct Officer | 正财 Direct Wealth | 六害 year (丑–午 harm); 六合 day (丑–子 combine (Earth)); 天干合 hour (辛–丙 combine (Water)) |
+| 2027-01-23 | Sat | 壬寅 | 辛丑 | 丙午 | 腊月十六 | 除 | (丙申)猴 |  | 偏印 Indirect Resource | 比肩 Friend | 天干冲 hour (壬–丙 clash); 半合 year (寅午 half Fire frame) |
+| 2027-01-24 | Sun | 癸卯 | 辛丑 | 丙午 | 腊月十七 | 满 | (丁酉)鸡 |  | 正印 Direct Resource | 劫财 Rob Wealth | 六破 year (卯–午 destruction); 天干合 month (癸–戊 combine (Fire)); 刑 day (卯–子 punishment (rude)) |
+| 2027-01-25 | Mon | 甲辰 | 辛丑 | 丙午 | 腊月十八 | 平 | (戊戌)狗 |  | 比肩 Friend | 偏财 Indirect Wealth | 天干冲 year (甲–庚 clash); 半合 day (辰子 half Water frame) |
+| 2027-01-26 | Tue | 乙巳 | 辛丑 | 丙午 | 腊月十九 | 定 | (己亥)猪 |  | 劫财 Rob Wealth | 食神 Eating God | 天干合 year (乙–庚 combine (Metal)); 六害 month (巳–寅 harm); 刑 month (巳–寅 punishment (ungrateful)); 六害 hour (巳–寅 harm); 刑 hour (巳–寅 punishment (ungrateful)) |
+| 2027-01-27 | Wed | 丙午 | 辛丑 | 丙午 | 腊月二十 | 执 | (庚子)鼠 |  | 食神 Eating God | 伤官 Hurting Officer | 自刑 year (午–午 self-punishment); 六冲 day (午–子 clash); 半合 month+hour (午寅 half Fire frame) |
+| 2027-01-28 | Thu | 丁未 | 辛丑 | 丙午 | 腊月廿一 | 破 | (辛丑)牛 |  | 伤官 Hurting Officer | 正财 Direct Wealth | 六合 year (未–午 combine (Fire/Earth)); 六害 day (未–子 harm) |
+| 2027-01-29 | Fri | 戊申 | 辛丑 | 丙午 | 腊月廿二 | 危 | (壬寅)虎 |  | 偏财 Indirect Wealth | 七杀 Seven Killings | 六冲 month (申–寅 clash); 刑 month (申–寅 punishment (ungrateful)); 六冲 hour (申–寅 clash); 刑 hour (申–寅 punishment (ungrateful)); 半合 day (申子 half Water frame) |
+| 2027-01-30 | Sat | 己酉 | 辛丑 | 丙午 | 腊月廿三 | 成 | (癸卯)兔 |  | 正财 Direct Wealth | 正官 Direct Officer | 天干合 day (己–甲 combine (Earth)); 六破 day (酉–子 destruction) |
+| 2027-01-31 | Sun | 庚戌 | 辛丑 | 丙午 | 腊月廿四 | 收 | (甲辰)龙 |  | 七杀 Seven Killings | 偏财 Indirect Wealth | 天干冲 day (庚–甲 clash); 三合 month+hour+year (Completes 寅午戌 Fire frame) |

@@ -1,0 +1,2806 @@
+
+==================== Po ====================
+
+[
+  {
+    "art": "thai",
+    "basis": {
+      "en": "Counted from your birth planet, Venus, around the eight planets of ทักษา. Each place has its planet’s colour and number (Sun 1 to Rahu 8).",
+      "th": "นับจากดาวประจำวันเกิดของคุณ คือดาวศุกร์ เวียนไปตามดาวแปดดวงของทักษา แต่ละตำแหน่งใช้สีและเลขของดาวที่อยู่ตรงนั้น (อาทิตย์ 1 ถึงราหู 8)"
+    },
+    "note": {
+      "en": "These hold every day of your life. For the colour to wear on a given day, see the Today tab, which counts from that day’s planet.",
+      "th": "ชุดนี้ใช้ได้ตลอดชีวิต ส่วนสีเสื้อประจำแต่ละวัน ดูได้ที่แท็บวันนี้ ซึ่งนับจากดาวประจำวันนั้น"
+    },
+    "rows": [
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#e8c547",
+            "name": {
+              "en": "yellow",
+              "th": "เหลือง"
+            }
+          }
+        ],
+        "numbers": [
+          2
+        ],
+        "occasion": {
+          "en": "Work, authority and winning (เดช)",
+          "th": "การงาน อำนาจ ชนะคู่แข่ง (เดช)"
+        },
+        "why": {
+          "en": "Moon sits in เดช",
+          "th": "ดาวจันทร์อยู่ตำแหน่งเดช"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#e07fa8",
+            "name": {
+              "en": "pink",
+              "th": "ชมพู"
+            }
+          }
+        ],
+        "numbers": [
+          3
+        ],
+        "occasion": {
+          "en": "Money, luck and charm (ศรี)",
+          "th": "การเงิน โชคลาภ เสน่ห์ (ศรี)"
+        },
+        "why": {
+          "en": "Mars sits in ศรี",
+          "th": "ดาวอังคารอยู่ตำแหน่งศรี"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#e0822b",
+            "name": {
+              "en": "orange",
+              "th": "ส้ม"
+            }
+          }
+        ],
+        "numbers": [
+          5
+        ],
+        "occasion": {
+          "en": "Help from elders and bosses (มนตรี)",
+          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์ (มนตรี)"
+        },
+        "why": {
+          "en": "Jupiter sits in มนตรี",
+          "th": "ดาวพฤหัสบดีอยู่ตำแหน่งมนตรี"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#c8312b",
+            "name": {
+              "en": "red",
+              "th": "แดง"
+            }
+          }
+        ],
+        "numbers": [
+          1
+        ],
+        "occasion": {
+          "en": "Health and long life (อายุ)",
+          "th": "สุขภาพ อายุยืน (อายุ)"
+        },
+        "why": {
+          "en": "Sun sits in อายุ",
+          "th": "ดาวอาทิตย์อยู่ตำแหน่งอายุ"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#5b9bd5",
+            "name": {
+              "en": "light blue",
+              "th": "ฟ้า"
+            }
+          }
+        ],
+        "numbers": [
+          6
+        ],
+        "occasion": {
+          "en": "Family, partner and the people around you (บริวาร)",
+          "th": "ครอบครัว คู่ครอง คนรอบข้าง (บริวาร)"
+        },
+        "why": {
+          "en": "Venus sits in บริวาร",
+          "th": "ดาวศุกร์อยู่ตำแหน่งบริวาร"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#2f8a4f",
+            "name": {
+              "en": "green",
+              "th": "เขียว"
+            }
+          }
+        ],
+        "numbers": [
+          4
+        ],
+        "occasion": {
+          "en": "Property, savings and stability (มูละ)",
+          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง (มูละ)"
+        },
+        "why": {
+          "en": "Mercury sits in มูละ",
+          "th": "ดาวพุธอยู่ตำแหน่งมูละ"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#6b3fa0",
+            "name": {
+              "en": "purple",
+              "th": "ม่วง"
+            }
+          }
+        ],
+        "numbers": [
+          7
+        ],
+        "occasion": {
+          "en": "Hard work and persistence (อุตสาหะ)",
+          "th": "ความขยัน ความพากเพียร (อุตสาหะ)"
+        },
+        "why": {
+          "en": "Saturn sits in อุตสาหะ",
+          "th": "ดาวเสาร์อยู่ตำแหน่งอุตสาหะ"
+        }
+      },
+      {
+        "avoid": true,
+        "colours": [
+          {
+            "hex": "#55565c",
+            "name": {
+              "en": "grey",
+              "th": "เทา"
+            }
+          }
+        ],
+        "numbers": [
+          8
+        ],
+        "occasion": {
+          "en": "Avoid (กาลกิณี)",
+          "th": "ห้ามใช้ (กาลกิณี)"
+        },
+        "why": {
+          "en": "Rahu sits in กาลกิณี",
+          "th": "ดาวราหูอยู่ตำแหน่งกาลกิณี"
+        }
+      }
+    ],
+    "title": {
+      "en": "Thai ทักษา",
+      "th": "ทักษา"
+    }
+  },
+  {
+    "art": "bazi",
+    "basis": {
+      "en": "Your Day Master is Metal. Colours follow the five elements, and numbers the 河圖 pairs (Water 1 and 6, Fire 2 and 7, Wood 3 and 8, Metal 4 and 9, Earth 5 and 0).",
+      "th": "ธาตุประจำตัวของคุณคือธาตุทอง สีเป็นไปตามห้าธาตุ ส่วนเลขเป็นไปตามคู่เลขในแผนภูมิ 河圖 (น้ำ 1 กับ 6 ไฟ 2 กับ 7 ไม้ 3 กับ 8 ทอง 4 กับ 9 ดิน 5 กับ 0)"
+    },
+    "note": {
+      "en": "The favourable elements come from a first reading of chart strength; a full Bazi reading may refine them. Korean Saju uses the same five elements.",
+      "th": "ธาตุที่เป็นคุณมาจากการประเมินกำลังดวงเบื้องต้น การอ่านดวงจีนแบบเต็มอาจปรับได้อีก ดวงเกาหลี (ซาจู) ใช้ห้าธาตุชุดเดียวกัน"
+    },
+    "rows": [
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#2f8a4f",
+            "name": {
+              "en": "green",
+              "th": "เขียว"
+            }
+          },
+          {
+            "hex": "#2c7a7b",
+            "name": {
+              "en": "teal",
+              "th": "เขียวอมฟ้า"
+            }
+          }
+        ],
+        "numbers": [
+          3,
+          8
+        ],
+        "occasion": {
+          "en": "Every day, all-round luck (用神)",
+          "th": "ทุกวัน เสริมดวงโดยรวม (用神)"
+        },
+        "why": {
+          "en": "Wood balances your strong Day Master",
+          "th": "ธาตุไม้ช่วยปรับสมดุลธาตุประจำตัวของคุณ"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#1d1d22",
+            "name": {
+              "en": "black",
+              "th": "ดำ"
+            }
+          },
+          {
+            "hex": "#203a6b",
+            "name": {
+              "en": "navy blue",
+              "th": "น้ำเงินเข้ม"
+            }
+          }
+        ],
+        "numbers": [
+          1,
+          6
+        ],
+        "occasion": {
+          "en": "Every day, second choice",
+          "th": "ทุกวัน ตัวเลือกรอง"
+        },
+        "why": {
+          "en": "Water balances your strong Day Master",
+          "th": "ธาตุน้ำช่วยปรับสมดุลธาตุประจำตัวของคุณ"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#2f8a4f",
+            "name": {
+              "en": "green",
+              "th": "เขียว"
+            }
+          },
+          {
+            "hex": "#2c7a7b",
+            "name": {
+              "en": "teal",
+              "th": "เขียวอมฟ้า"
+            }
+          }
+        ],
+        "numbers": [
+          3,
+          8
+        ],
+        "occasion": {
+          "en": "Money and deals",
+          "th": "การเงิน ค้าขาย"
+        },
+        "why": {
+          "en": "Wood is your Wealth element (財), and it helps your chart",
+          "th": "ธาตุไม้คือธาตุทรัพย์ (財)ของคุณ และเป็นคุณกับดวง"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#2f8a4f",
+            "name": {
+              "en": "green",
+              "th": "เขียว"
+            }
+          },
+          {
+            "hex": "#2c7a7b",
+            "name": {
+              "en": "teal",
+              "th": "เขียวอมฟ้า"
+            }
+          }
+        ],
+        "numbers": [
+          3,
+          8
+        ],
+        "occasion": {
+          "en": "Career, rank and exams of authority",
+          "th": "การงาน ตำแหน่ง ความก้าวหน้า"
+        },
+        "why": {
+          "en": "your Influence element (官) (Fire) is too much for your chart now, so strengthen yourself first with Wood",
+          "th": "ธาตุอำนาจ (官) (ธาตุไฟ) ยังหนักเกินไปสำหรับดวงคุณ จึงควรเสริมตัวเองด้วยธาตุไม้ก่อน"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#2f8a4f",
+            "name": {
+              "en": "green",
+              "th": "เขียว"
+            }
+          },
+          {
+            "hex": "#2c7a7b",
+            "name": {
+              "en": "teal",
+              "th": "เขียวอมฟ้า"
+            }
+          }
+        ],
+        "numbers": [
+          3,
+          8
+        ],
+        "occasion": {
+          "en": "Study, support and health",
+          "th": "การเรียน ผู้อุปถัมภ์ สุขภาพ"
+        },
+        "why": {
+          "en": "your Resource element (印) (Earth) is too much for your chart now, so strengthen yourself first with Wood",
+          "th": "ธาตุอุปถัมภ์ (印) (ธาตุดิน) ยังหนักเกินไปสำหรับดวงคุณ จึงควรเสริมตัวเองด้วยธาตุไม้ก่อน"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#1d1d22",
+            "name": {
+              "en": "black",
+              "th": "ดำ"
+            }
+          },
+          {
+            "hex": "#203a6b",
+            "name": {
+              "en": "navy blue",
+              "th": "น้ำเงินเข้ม"
+            }
+          }
+        ],
+        "numbers": [
+          1,
+          6
+        ],
+        "occasion": {
+          "en": "Speaking, selling and creative work",
+          "th": "การพูด การขาย งานสร้างสรรค์"
+        },
+        "why": {
+          "en": "Water is your Output element (食傷), and it helps your chart",
+          "th": "ธาตุน้ำคือธาตุแสดงออก (食傷)ของคุณ และเป็นคุณกับดวง"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#2f8a4f",
+            "name": {
+              "en": "green",
+              "th": "เขียว"
+            }
+          },
+          {
+            "hex": "#2c7a7b",
+            "name": {
+              "en": "teal",
+              "th": "เขียวอมฟ้า"
+            }
+          }
+        ],
+        "numbers": [
+          3,
+          8
+        ],
+        "occasion": {
+          "en": "Love and marriage",
+          "th": "ความรัก การแต่งงาน"
+        },
+        "why": {
+          "en": "Wood is your spouse star, Wealth (財), and it helps your chart",
+          "th": "ธาตุไม้คือดาวคู่ครอง คือธาตุทรัพย์ (財)ของคุณ และเป็นคุณกับดวง"
+        }
+      },
+      {
+        "avoid": true,
+        "colours": [
+          {
+            "hex": "#d9b13b",
+            "name": {
+              "en": "yellow",
+              "th": "เหลือง"
+            }
+          },
+          {
+            "hex": "#8a5a2b",
+            "name": {
+              "en": "brown",
+              "th": "น้ำตาล"
+            }
+          },
+          {
+            "hex": "#d8c8a8",
+            "name": {
+              "en": "beige",
+              "th": "ครีม"
+            }
+          }
+        ],
+        "numbers": [
+          5,
+          0
+        ],
+        "occasion": {
+          "en": "Avoid in large amounts",
+          "th": "ไม่ควรใช้มาก"
+        },
+        "why": {
+          "en": "Earth tips your chart further out of balance",
+          "th": "ธาตุดินทำให้ดวงเสียสมดุลยิ่งขึ้น"
+        }
+      }
+    ],
+    "title": {
+      "en": "Chinese 五行 colours",
+      "th": "สีตามธาตุจีน 五行"
+    }
+  },
+  {
+    "art": "vedic",
+    "basis": {
+      "en": "From the lords of your houses, counted from the lagna. Numbers are the planets’ numbers in Indian numerology.",
+      "th": "มาจากดาวเจ้าเรือนต่าง ๆ นับจากลัคนา ส่วนเลขคือเลขประจำดาวในเลขศาสตร์อินเดีย"
+    },
+    "rows": [
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#f4f1ea",
+            "name": {
+              "en": "white",
+              "th": "ขาว"
+            }
+          },
+          {
+            "hex": "#e9c8d4",
+            "name": {
+              "en": "pale pink",
+              "th": "ชมพูอ่อน"
+            }
+          }
+        ],
+        "numbers": [
+          6
+        ],
+        "occasion": {
+          "en": "Every day, all-round luck",
+          "th": "ทุกวัน เสริมดวงโดยรวม"
+        },
+        "why": {
+          "en": "Venus (Shukra) rules your first house",
+          "th": "ดาวศุกร์เป็นเจ้าเรือนลัคนา"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#2f8a4f",
+            "name": {
+              "en": "green",
+              "th": "เขียว"
+            }
+          },
+          {
+            "hex": "#1d1d22",
+            "name": {
+              "en": "black",
+              "th": "ดำ"
+            }
+          },
+          {
+            "hex": "#203a6b",
+            "name": {
+              "en": "dark blue",
+              "th": "น้ำเงินเข้ม"
+            }
+          }
+        ],
+        "numbers": [
+          5,
+          8
+        ],
+        "occasion": {
+          "en": "Luck and blessings",
+          "th": "โชค บุญบารมี"
+        },
+        "why": {
+          "en": "Mercury (Budha) and Saturn (Shani), lords of the 5th and 9th houses",
+          "th": "ดาวพุธ และเสาร์ เจ้าเรือนที่ 5 และ 9"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#1d1d22",
+            "name": {
+              "en": "black",
+              "th": "ดำ"
+            }
+          },
+          {
+            "hex": "#203a6b",
+            "name": {
+              "en": "dark blue",
+              "th": "น้ำเงินเข้ม"
+            }
+          }
+        ],
+        "numbers": [
+          8
+        ],
+        "occasion": {
+          "en": "Work and career",
+          "th": "การงาน อาชีพ"
+        },
+        "why": {
+          "en": "Saturn (Shani) rules the 10th house",
+          "th": "ดาวเสาร์เป็นเจ้าเรือนที่ 10"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#2f8a4f",
+            "name": {
+              "en": "green",
+              "th": "เขียว"
+            }
+          },
+          {
+            "hex": "#e8c547",
+            "name": {
+              "en": "yellow",
+              "th": "เหลือง"
+            }
+          }
+        ],
+        "numbers": [
+          5,
+          3
+        ],
+        "occasion": {
+          "en": "Money",
+          "th": "การเงิน"
+        },
+        "why": {
+          "en": "Mercury (Budha) and Jupiter (Guru), lords of the 2nd and 11th houses",
+          "th": "ดาวพุธ และพฤหัสบดี เจ้าเรือนที่ 2 และ 11"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#c8312b",
+            "name": {
+              "en": "red",
+              "th": "แดง"
+            }
+          },
+          {
+            "hex": "#f4f1ea",
+            "name": {
+              "en": "white",
+              "th": "ขาว"
+            }
+          },
+          {
+            "hex": "#e9c8d4",
+            "name": {
+              "en": "pale pink",
+              "th": "ชมพูอ่อน"
+            }
+          }
+        ],
+        "numbers": [
+          9,
+          6
+        ],
+        "occasion": {
+          "en": "Love and marriage",
+          "th": "ความรัก การแต่งงาน"
+        },
+        "why": {
+          "en": "Mars (Mangala) rules the 7th house; Venus stands for love in every chart",
+          "th": "ดาวอังคารเป็นเจ้าเรือนที่ 7 และดาวศุกร์เป็นตัวแทนความรักในทุกดวง"
+        }
+      },
+      {
+        "avoid": true,
+        "colours": [
+          {
+            "hex": "#e8c547",
+            "name": {
+              "en": "yellow",
+              "th": "เหลือง"
+            }
+          },
+          {
+            "hex": "#c8312b",
+            "name": {
+              "en": "red",
+              "th": "แดง"
+            }
+          }
+        ],
+        "numbers": [
+          3,
+          9
+        ],
+        "occasion": {
+          "en": "Avoid",
+          "th": "ไม่ควรใช้"
+        },
+        "why": {
+          "en": "Jupiter (Guru) and Mars (Mangala), lords of the 6th, 8th or 12th house",
+          "th": "ดาวพฤหัสบดี และอังคาร เจ้าเรือนที่ 6 8 หรือ 12"
+        }
+      }
+    ],
+    "title": {
+      "en": "Hindu planet colours",
+      "th": "สีตามดาวแบบฮินดู"
+    }
+  },
+  {
+    "art": "western",
+    "basis": {
+      "en": "From the traditional ruling planets and their colours. Western astrology has no fixed lucky numbers, so none are given.",
+      "th": "มาจากดาวเจ้าราศีแบบดั้งเดิมและสีของดาว โหราศาสตร์ตะวันตกไม่มีเลขมงคลที่ตายตัว จึงไม่ได้ใส่เลขไว้"
+    },
+    "rows": [
+      {
+        "colours": [
+          {
+            "hex": "#c8312b",
+            "name": {
+              "en": "red",
+              "th": "แดง"
+            }
+          }
+        ],
+        "occasion": {
+          "en": "Every day, your Sun sign",
+          "th": "ทุกวัน ตามราศีอาทิตย์"
+        },
+        "why": {
+          "en": "Aries is ruled by Mars",
+          "th": "ราศีเมษมีดาวอังคารเป็นเจ้าราศี"
+        }
+      },
+      {
+        "colours": [
+          {
+            "hex": "#9a9a8e",
+            "name": {
+              "en": "dove grey",
+              "th": "เทานกพิราบ"
+            }
+          },
+          {
+            "hex": "#d9b13b",
+            "name": {
+              "en": "mixed yellow",
+              "th": "เหลืองหม่น"
+            }
+          }
+        ],
+        "occasion": {
+          "en": "First impressions, your rising sign",
+          "th": "ภาพลักษณ์ภายนอก ตามลัคนา"
+        },
+        "why": {
+          "en": "Gemini rising is ruled by Mercury",
+          "th": "ลัคนาราศีเมถุนมีดาวพุธเป็นเจ้าราศี"
+        }
+      },
+      {
+        "colours": [
+          {
+            "hex": "#2f8a4f",
+            "name": {
+              "en": "green",
+              "th": "เขียว"
+            }
+          },
+          {
+            "hex": "#e9c8d4",
+            "name": {
+              "en": "pale pink",
+              "th": "ชมพูอ่อน"
+            }
+          }
+        ],
+        "occasion": {
+          "en": "Love and charm",
+          "th": "ความรัก เสน่ห์"
+        },
+        "why": {
+          "en": "Venus rules love in every chart",
+          "th": "ดาวศุกร์ดูแลเรื่องความรักในทุกดวง"
+        }
+      },
+      {
+        "colours": [
+          {
+            "hex": "#4a3a8a",
+            "name": {
+              "en": "royal purple",
+              "th": "ม่วงเข้ม"
+            }
+          },
+          {
+            "hex": "#2f5fa0",
+            "name": {
+              "en": "blue",
+              "th": "น้ำเงิน"
+            }
+          }
+        ],
+        "occasion": {
+          "en": "Money and growth",
+          "th": "การเงิน การเติบโต"
+        },
+        "why": {
+          "en": "Jupiter, the greater benefic, rules increase",
+          "th": "ดาวพฤหัส ดาวศุภเคราะห์ใหญ่ ดูแลความงอกเงย"
+        }
+      }
+    ],
+    "title": {
+      "en": "Western planet colours",
+      "th": "สีตามดาวแบบตะวันตก"
+    }
+  },
+  {
+    "art": "ninestar",
+    "basis": {
+      "en": "Your main star is 六白金星 (Six White Metal). Its name carries its colour and its number.",
+      "th": "ดาวประจำปีเกิดของคุณคือ 六白金星 (หกขาว ธาตุทอง) ชื่อดาวบอกทั้งสีและเลขของดาว"
+    },
+    "rows": [
+      {
+        "colours": [
+          {
+            "hex": "#f4f1ea",
+            "name": {
+              "en": "white",
+              "th": "ขาว"
+            }
+          }
+        ],
+        "numbers": [
+          6
+        ],
+        "occasion": {
+          "en": "Every day, your own star",
+          "th": "ทุกวัน ดาวของคุณเอง"
+        },
+        "why": {
+          "en": "the colour in your star’s name",
+          "th": "สีในชื่อดาวของคุณ"
+        }
+      },
+      {
+        "colours": [
+          {
+            "hex": "#1d1d22",
+            "name": {
+              "en": "black",
+              "th": "ดำ"
+            }
+          },
+          {
+            "hex": "#d9b13b",
+            "name": {
+              "en": "yellow",
+              "th": "เหลือง"
+            }
+          },
+          {
+            "hex": "#f4f1ea",
+            "name": {
+              "en": "white",
+              "th": "ขาว"
+            }
+          }
+        ],
+        "numbers": [
+          2,
+          5,
+          8
+        ],
+        "occasion": {
+          "en": "Support and recovery",
+          "th": "มีคนหนุน ฟื้นตัว"
+        },
+        "why": {
+          "en": "stars whose element feeds yours (相生)",
+          "th": "ดาวที่ธาตุหนุนธาตุของคุณ (相生)"
+        }
+      }
+    ],
+    "title": {
+      "en": "Nine Star Ki 九星",
+      "th": "เก้าดาว 九星"
+    }
+  },
+  {
+    "art": "numerology",
+    "basis": {
+      "en": "Your Life Path and Birthday numbers are your lucky numbers. The colours are the ones most numerology books give for each number.",
+      "th": "เลขเส้นทางชีวิตและเลขวันเกิดคือเลขมงคลของคุณ ส่วนสีเป็นสีที่หนังสือเลขศาสตร์ส่วนใหญ่ให้ไว้กับแต่ละเลข"
+    },
+    "note": {
+      "en": "Number colours are a modern custom and vary between books.",
+      "th": "สีของเลขเป็นธรรมเนียมสมัยใหม่ และแต่ละตำราให้ไว้ไม่ตรงกัน"
+    },
+    "rows": [
+      {
+        "colours": [
+          {
+            "hex": "#3b3f8a",
+            "name": {
+              "en": "indigo",
+              "th": "คราม"
+            }
+          }
+        ],
+        "numbers": [
+          6
+        ],
+        "occasion": {
+          "en": "Every day, your Life Path",
+          "th": "ทุกวัน เลขเส้นทางชีวิต"
+        },
+        "why": {
+          "en": "the number of your whole life",
+          "th": "เลขของทั้งชีวิต"
+        }
+      },
+      {
+        "colours": [
+          {
+            "hex": "#3b3f8a",
+            "name": {
+              "en": "indigo",
+              "th": "คราม"
+            }
+          }
+        ],
+        "numbers": [
+          6
+        ],
+        "occasion": {
+          "en": "Your natural gift, your Birthday number",
+          "th": "พรสวรรค์ เลขวันเกิด"
+        },
+        "why": {
+          "en": "the day of the month you were born",
+          "th": "วันที่ที่คุณเกิด"
+        }
+      }
+    ],
+    "title": {
+      "en": "Numerology",
+      "th": "เลขศาสตร์"
+    }
+  }
+]
+
+==================== London 1987 ====================
+
+[
+  {
+    "art": "thai",
+    "basis": {
+      "en": "Counted from your birth planet, Mars, around the eight planets of ทักษา. Each place has its planet’s colour and number (Sun 1 to Rahu 8).",
+      "th": "นับจากดาวประจำวันเกิดของคุณ คือดาวอังคาร เวียนไปตามดาวแปดดวงของทักษา แต่ละตำแหน่งใช้สีและเลขของดาวที่อยู่ตรงนั้น (อาทิตย์ 1 ถึงราหู 8)"
+    },
+    "note": {
+      "en": "These hold every day of your life. For the colour to wear on a given day, see the Today tab, which counts from that day’s planet.",
+      "th": "ชุดนี้ใช้ได้ตลอดชีวิต ส่วนสีเสื้อประจำแต่ละวัน ดูได้ที่แท็บวันนี้ ซึ่งนับจากดาวประจำวันนั้น"
+    },
+    "rows": [
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#6b3fa0",
+            "name": {
+              "en": "purple",
+              "th": "ม่วง"
+            }
+          }
+        ],
+        "numbers": [
+          7
+        ],
+        "occasion": {
+          "en": "Work, authority and winning (เดช)",
+          "th": "การงาน อำนาจ ชนะคู่แข่ง (เดช)"
+        },
+        "why": {
+          "en": "Saturn sits in เดช",
+          "th": "ดาวเสาร์อยู่ตำแหน่งเดช"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#e0822b",
+            "name": {
+              "en": "orange",
+              "th": "ส้ม"
+            }
+          }
+        ],
+        "numbers": [
+          5
+        ],
+        "occasion": {
+          "en": "Money, luck and charm (ศรี)",
+          "th": "การเงิน โชคลาภ เสน่ห์ (ศรี)"
+        },
+        "why": {
+          "en": "Jupiter sits in ศรี",
+          "th": "ดาวพฤหัสบดีอยู่ตำแหน่งศรี"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#c8312b",
+            "name": {
+              "en": "red",
+              "th": "แดง"
+            }
+          }
+        ],
+        "numbers": [
+          1
+        ],
+        "occasion": {
+          "en": "Help from elders and bosses (มนตรี)",
+          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์ (มนตรี)"
+        },
+        "why": {
+          "en": "Sun sits in มนตรี",
+          "th": "ดาวอาทิตย์อยู่ตำแหน่งมนตรี"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#2f8a4f",
+            "name": {
+              "en": "green",
+              "th": "เขียว"
+            }
+          }
+        ],
+        "numbers": [
+          4
+        ],
+        "occasion": {
+          "en": "Health and long life (อายุ)",
+          "th": "สุขภาพ อายุยืน (อายุ)"
+        },
+        "why": {
+          "en": "Mercury sits in อายุ",
+          "th": "ดาวพุธอยู่ตำแหน่งอายุ"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#e07fa8",
+            "name": {
+              "en": "pink",
+              "th": "ชมพู"
+            }
+          }
+        ],
+        "numbers": [
+          3
+        ],
+        "occasion": {
+          "en": "Family, partner and the people around you (บริวาร)",
+          "th": "ครอบครัว คู่ครอง คนรอบข้าง (บริวาร)"
+        },
+        "why": {
+          "en": "Mars sits in บริวาร",
+          "th": "ดาวอังคารอยู่ตำแหน่งบริวาร"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#55565c",
+            "name": {
+              "en": "grey",
+              "th": "เทา"
+            }
+          }
+        ],
+        "numbers": [
+          8
+        ],
+        "occasion": {
+          "en": "Property, savings and stability (มูละ)",
+          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง (มูละ)"
+        },
+        "why": {
+          "en": "Rahu sits in มูละ",
+          "th": "ดาวราหูอยู่ตำแหน่งมูละ"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#5b9bd5",
+            "name": {
+              "en": "light blue",
+              "th": "ฟ้า"
+            }
+          }
+        ],
+        "numbers": [
+          6
+        ],
+        "occasion": {
+          "en": "Hard work and persistence (อุตสาหะ)",
+          "th": "ความขยัน ความพากเพียร (อุตสาหะ)"
+        },
+        "why": {
+          "en": "Venus sits in อุตสาหะ",
+          "th": "ดาวศุกร์อยู่ตำแหน่งอุตสาหะ"
+        }
+      },
+      {
+        "avoid": true,
+        "colours": [
+          {
+            "hex": "#e8c547",
+            "name": {
+              "en": "yellow",
+              "th": "เหลือง"
+            }
+          }
+        ],
+        "numbers": [
+          2
+        ],
+        "occasion": {
+          "en": "Avoid (กาลกิณี)",
+          "th": "ห้ามใช้ (กาลกิณี)"
+        },
+        "why": {
+          "en": "Moon sits in กาลกิณี",
+          "th": "ดาวจันทร์อยู่ตำแหน่งกาลกิณี"
+        }
+      }
+    ],
+    "title": {
+      "en": "Thai ทักษา",
+      "th": "ทักษา"
+    }
+  },
+  {
+    "art": "bazi",
+    "basis": {
+      "en": "Your Day Master is Fire. Colours follow the five elements, and numbers the 河圖 pairs (Water 1 and 6, Fire 2 and 7, Wood 3 and 8, Metal 4 and 9, Earth 5 and 0).",
+      "th": "ธาตุประจำตัวของคุณคือธาตุไฟ สีเป็นไปตามห้าธาตุ ส่วนเลขเป็นไปตามคู่เลขในแผนภูมิ 河圖 (น้ำ 1 กับ 6 ไฟ 2 กับ 7 ไม้ 3 กับ 8 ทอง 4 กับ 9 ดิน 5 กับ 0)"
+    },
+    "note": {
+      "en": "The favourable elements come from a first reading of chart strength; a full Bazi reading may refine them. Korean Saju uses the same five elements.",
+      "th": "ธาตุที่เป็นคุณมาจากการประเมินกำลังดวงเบื้องต้น การอ่านดวงจีนแบบเต็มอาจปรับได้อีก ดวงเกาหลี (ซาจู) ใช้ห้าธาตุชุดเดียวกัน"
+    },
+    "rows": [
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#2f8a4f",
+            "name": {
+              "en": "green",
+              "th": "เขียว"
+            }
+          },
+          {
+            "hex": "#2c7a7b",
+            "name": {
+              "en": "teal",
+              "th": "เขียวอมฟ้า"
+            }
+          }
+        ],
+        "numbers": [
+          3,
+          8
+        ],
+        "occasion": {
+          "en": "Every day, all-round luck (用神)",
+          "th": "ทุกวัน เสริมดวงโดยรวม (用神)"
+        },
+        "why": {
+          "en": "Wood balances your weak Day Master",
+          "th": "ธาตุไม้ช่วยปรับสมดุลธาตุประจำตัวของคุณ"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#c8312b",
+            "name": {
+              "en": "red",
+              "th": "แดง"
+            }
+          },
+          {
+            "hex": "#e07fa8",
+            "name": {
+              "en": "pink",
+              "th": "ชมพู"
+            }
+          },
+          {
+            "hex": "#6b3fa0",
+            "name": {
+              "en": "purple",
+              "th": "ม่วง"
+            }
+          }
+        ],
+        "numbers": [
+          2,
+          7
+        ],
+        "occasion": {
+          "en": "Every day, second choice",
+          "th": "ทุกวัน ตัวเลือกรอง"
+        },
+        "why": {
+          "en": "Fire balances your weak Day Master",
+          "th": "ธาตุไฟช่วยปรับสมดุลธาตุประจำตัวของคุณ"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#2f8a4f",
+            "name": {
+              "en": "green",
+              "th": "เขียว"
+            }
+          },
+          {
+            "hex": "#2c7a7b",
+            "name": {
+              "en": "teal",
+              "th": "เขียวอมฟ้า"
+            }
+          }
+        ],
+        "numbers": [
+          3,
+          8
+        ],
+        "occasion": {
+          "en": "Money and deals",
+          "th": "การเงิน ค้าขาย"
+        },
+        "why": {
+          "en": "your Wealth element (財) (Metal) is too much for your chart now, so strengthen yourself first with Wood",
+          "th": "ธาตุทรัพย์ (財) (ธาตุทอง) ยังหนักเกินไปสำหรับดวงคุณ จึงควรเสริมตัวเองด้วยธาตุไม้ก่อน"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#2f8a4f",
+            "name": {
+              "en": "green",
+              "th": "เขียว"
+            }
+          },
+          {
+            "hex": "#2c7a7b",
+            "name": {
+              "en": "teal",
+              "th": "เขียวอมฟ้า"
+            }
+          }
+        ],
+        "numbers": [
+          3,
+          8
+        ],
+        "occasion": {
+          "en": "Career, rank and exams of authority",
+          "th": "การงาน ตำแหน่ง ความก้าวหน้า"
+        },
+        "why": {
+          "en": "your Influence element (官) (Water) is too much for your chart now, so strengthen yourself first with Wood",
+          "th": "ธาตุอำนาจ (官) (ธาตุน้ำ) ยังหนักเกินไปสำหรับดวงคุณ จึงควรเสริมตัวเองด้วยธาตุไม้ก่อน"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#2f8a4f",
+            "name": {
+              "en": "green",
+              "th": "เขียว"
+            }
+          },
+          {
+            "hex": "#2c7a7b",
+            "name": {
+              "en": "teal",
+              "th": "เขียวอมฟ้า"
+            }
+          }
+        ],
+        "numbers": [
+          3,
+          8
+        ],
+        "occasion": {
+          "en": "Study, support and health",
+          "th": "การเรียน ผู้อุปถัมภ์ สุขภาพ"
+        },
+        "why": {
+          "en": "Wood is your Resource element (印), and it helps your chart",
+          "th": "ธาตุไม้คือธาตุอุปถัมภ์ (印)ของคุณ และเป็นคุณกับดวง"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#2f8a4f",
+            "name": {
+              "en": "green",
+              "th": "เขียว"
+            }
+          },
+          {
+            "hex": "#2c7a7b",
+            "name": {
+              "en": "teal",
+              "th": "เขียวอมฟ้า"
+            }
+          }
+        ],
+        "numbers": [
+          3,
+          8
+        ],
+        "occasion": {
+          "en": "Speaking, selling and creative work",
+          "th": "การพูด การขาย งานสร้างสรรค์"
+        },
+        "why": {
+          "en": "your Output element (食傷) (Earth) is too much for your chart now, so strengthen yourself first with Wood",
+          "th": "ธาตุแสดงออก (食傷) (ธาตุดิน) ยังหนักเกินไปสำหรับดวงคุณ จึงควรเสริมตัวเองด้วยธาตุไม้ก่อน"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#2f8a4f",
+            "name": {
+              "en": "green",
+              "th": "เขียว"
+            }
+          },
+          {
+            "hex": "#2c7a7b",
+            "name": {
+              "en": "teal",
+              "th": "เขียวอมฟ้า"
+            }
+          }
+        ],
+        "numbers": [
+          3,
+          8
+        ],
+        "occasion": {
+          "en": "Love and marriage",
+          "th": "ความรัก การแต่งงาน"
+        },
+        "why": {
+          "en": "your spouse star, Influence (官) (Water) is too much for your chart now, so strengthen yourself first with Wood",
+          "th": "ดาวคู่ครอง คือธาตุอำนาจ (官) (ธาตุน้ำ) ยังหนักเกินไปสำหรับดวงคุณ จึงควรเสริมตัวเองด้วยธาตุไม้ก่อน"
+        }
+      },
+      {
+        "avoid": true,
+        "colours": [
+          {
+            "hex": "#d9b13b",
+            "name": {
+              "en": "yellow",
+              "th": "เหลือง"
+            }
+          },
+          {
+            "hex": "#8a5a2b",
+            "name": {
+              "en": "brown",
+              "th": "น้ำตาล"
+            }
+          },
+          {
+            "hex": "#d8c8a8",
+            "name": {
+              "en": "beige",
+              "th": "ครีม"
+            }
+          }
+        ],
+        "numbers": [
+          5,
+          0
+        ],
+        "occasion": {
+          "en": "Avoid in large amounts",
+          "th": "ไม่ควรใช้มาก"
+        },
+        "why": {
+          "en": "Earth tips your chart further out of balance",
+          "th": "ธาตุดินทำให้ดวงเสียสมดุลยิ่งขึ้น"
+        }
+      }
+    ],
+    "title": {
+      "en": "Chinese 五行 colours",
+      "th": "สีตามธาตุจีน 五行"
+    }
+  },
+  {
+    "art": "vedic",
+    "basis": {
+      "en": "From the lords of your houses, counted from the lagna. Numbers are the planets’ numbers in Indian numerology.",
+      "th": "มาจากดาวเจ้าเรือนต่าง ๆ นับจากลัคนา ส่วนเลขคือเลขประจำดาวในเลขศาสตร์อินเดีย"
+    },
+    "rows": [
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#f4f1ea",
+            "name": {
+              "en": "white",
+              "th": "ขาว"
+            }
+          },
+          {
+            "hex": "#b8bcc4",
+            "name": {
+              "en": "silver",
+              "th": "เงิน"
+            }
+          }
+        ],
+        "numbers": [
+          2
+        ],
+        "occasion": {
+          "en": "Every day, all-round luck",
+          "th": "ทุกวัน เสริมดวงโดยรวม"
+        },
+        "why": {
+          "en": "Moon (Chandra) rules your first house",
+          "th": "ดาวจันทร์เป็นเจ้าเรือนลัคนา"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#c8312b",
+            "name": {
+              "en": "red",
+              "th": "แดง"
+            }
+          },
+          {
+            "hex": "#e8c547",
+            "name": {
+              "en": "yellow",
+              "th": "เหลือง"
+            }
+          }
+        ],
+        "numbers": [
+          9,
+          3
+        ],
+        "occasion": {
+          "en": "Luck and blessings",
+          "th": "โชค บุญบารมี"
+        },
+        "why": {
+          "en": "Mars (Mangala) and Jupiter (Guru), lords of the 5th and 9th houses",
+          "th": "ดาวอังคาร และพฤหัสบดี เจ้าเรือนที่ 5 และ 9"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#c8312b",
+            "name": {
+              "en": "red",
+              "th": "แดง"
+            }
+          }
+        ],
+        "numbers": [
+          9
+        ],
+        "occasion": {
+          "en": "Work and career",
+          "th": "การงาน อาชีพ"
+        },
+        "why": {
+          "en": "Mars (Mangala) rules the 10th house",
+          "th": "ดาวอังคารเป็นเจ้าเรือนที่ 10"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#e0822b",
+            "name": {
+              "en": "orange",
+              "th": "ส้ม"
+            }
+          },
+          {
+            "hex": "#c8312b",
+            "name": {
+              "en": "copper red",
+              "th": "แดงอิฐ"
+            }
+          },
+          {
+            "hex": "#f4f1ea",
+            "name": {
+              "en": "white",
+              "th": "ขาว"
+            }
+          },
+          {
+            "hex": "#e9c8d4",
+            "name": {
+              "en": "pale pink",
+              "th": "ชมพูอ่อน"
+            }
+          }
+        ],
+        "numbers": [
+          1,
+          6
+        ],
+        "occasion": {
+          "en": "Money",
+          "th": "การเงิน"
+        },
+        "why": {
+          "en": "Sun (Surya) and Venus (Shukra), lords of the 2nd and 11th houses",
+          "th": "ดาวอาทิตย์ และศุกร์ เจ้าเรือนที่ 2 และ 11"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#1d1d22",
+            "name": {
+              "en": "black",
+              "th": "ดำ"
+            }
+          },
+          {
+            "hex": "#203a6b",
+            "name": {
+              "en": "dark blue",
+              "th": "น้ำเงินเข้ม"
+            }
+          },
+          {
+            "hex": "#f4f1ea",
+            "name": {
+              "en": "white",
+              "th": "ขาว"
+            }
+          },
+          {
+            "hex": "#e9c8d4",
+            "name": {
+              "en": "pale pink",
+              "th": "ชมพูอ่อน"
+            }
+          }
+        ],
+        "numbers": [
+          8,
+          6
+        ],
+        "occasion": {
+          "en": "Love and marriage",
+          "th": "ความรัก การแต่งงาน"
+        },
+        "why": {
+          "en": "Saturn (Shani) rules the 7th house; Venus stands for love in every chart",
+          "th": "ดาวเสาร์เป็นเจ้าเรือนที่ 7 และดาวศุกร์เป็นตัวแทนความรักในทุกดวง"
+        }
+      },
+      {
+        "avoid": true,
+        "colours": [
+          {
+            "hex": "#1d1d22",
+            "name": {
+              "en": "black",
+              "th": "ดำ"
+            }
+          },
+          {
+            "hex": "#203a6b",
+            "name": {
+              "en": "dark blue",
+              "th": "น้ำเงินเข้ม"
+            }
+          },
+          {
+            "hex": "#2f8a4f",
+            "name": {
+              "en": "green",
+              "th": "เขียว"
+            }
+          }
+        ],
+        "numbers": [
+          8,
+          5
+        ],
+        "occasion": {
+          "en": "Avoid",
+          "th": "ไม่ควรใช้"
+        },
+        "why": {
+          "en": "Saturn (Shani) and Mercury (Budha), lords of the 6th, 8th or 12th house",
+          "th": "ดาวเสาร์ และพุธ เจ้าเรือนที่ 6 8 หรือ 12"
+        }
+      }
+    ],
+    "title": {
+      "en": "Hindu planet colours",
+      "th": "สีตามดาวแบบฮินดู"
+    }
+  },
+  {
+    "art": "western",
+    "basis": {
+      "en": "From the traditional ruling planets and their colours. Western astrology has no fixed lucky numbers, so none are given.",
+      "th": "มาจากดาวเจ้าราศีแบบดั้งเดิมและสีของดาว โหราศาสตร์ตะวันตกไม่มีเลขมงคลที่ตายตัว จึงไม่ได้ใส่เลขไว้"
+    },
+    "rows": [
+      {
+        "colours": [
+          {
+            "hex": "#c8312b",
+            "name": {
+              "en": "red",
+              "th": "แดง"
+            }
+          }
+        ],
+        "occasion": {
+          "en": "Every day, your Sun sign",
+          "th": "ทุกวัน ตามราศีอาทิตย์"
+        },
+        "why": {
+          "en": "Scorpio is ruled by Mars",
+          "th": "ราศีพิจิกมีดาวอังคารเป็นเจ้าราศี"
+        }
+      },
+      {
+        "colours": [
+          {
+            "hex": "#e0a52b",
+            "name": {
+              "en": "gold",
+              "th": "ทอง"
+            }
+          },
+          {
+            "hex": "#e0822b",
+            "name": {
+              "en": "orange",
+              "th": "ส้ม"
+            }
+          }
+        ],
+        "occasion": {
+          "en": "First impressions, your rising sign",
+          "th": "ภาพลักษณ์ภายนอก ตามลัคนา"
+        },
+        "why": {
+          "en": "Leo rising is ruled by the Sun",
+          "th": "ลัคนาราศีสิงห์มีดาวอาทิตย์เป็นเจ้าราศี"
+        }
+      },
+      {
+        "colours": [
+          {
+            "hex": "#2f8a4f",
+            "name": {
+              "en": "green",
+              "th": "เขียว"
+            }
+          },
+          {
+            "hex": "#e9c8d4",
+            "name": {
+              "en": "pale pink",
+              "th": "ชมพูอ่อน"
+            }
+          }
+        ],
+        "occasion": {
+          "en": "Love and charm",
+          "th": "ความรัก เสน่ห์"
+        },
+        "why": {
+          "en": "Venus rules love in every chart",
+          "th": "ดาวศุกร์ดูแลเรื่องความรักในทุกดวง"
+        }
+      },
+      {
+        "colours": [
+          {
+            "hex": "#4a3a8a",
+            "name": {
+              "en": "royal purple",
+              "th": "ม่วงเข้ม"
+            }
+          },
+          {
+            "hex": "#2f5fa0",
+            "name": {
+              "en": "blue",
+              "th": "น้ำเงิน"
+            }
+          }
+        ],
+        "occasion": {
+          "en": "Money and growth",
+          "th": "การเงิน การเติบโต"
+        },
+        "why": {
+          "en": "Jupiter, the greater benefic, rules increase",
+          "th": "ดาวพฤหัส ดาวศุภเคราะห์ใหญ่ ดูแลความงอกเงย"
+        }
+      }
+    ],
+    "title": {
+      "en": "Western planet colours",
+      "th": "สีตามดาวแบบตะวันตก"
+    }
+  },
+  {
+    "art": "ninestar",
+    "basis": {
+      "en": "Your main star is 四緑木星 (Four Green Wood). Its name carries its colour and its number.",
+      "th": "ดาวประจำปีเกิดของคุณคือ 四緑木星 (สี่เขียว ธาตุไม้) ชื่อดาวบอกทั้งสีและเลขของดาว"
+    },
+    "rows": [
+      {
+        "colours": [
+          {
+            "hex": "#2f8a4f",
+            "name": {
+              "en": "green",
+              "th": "เขียว"
+            }
+          }
+        ],
+        "numbers": [
+          4
+        ],
+        "occasion": {
+          "en": "Every day, your own star",
+          "th": "ทุกวัน ดาวของคุณเอง"
+        },
+        "why": {
+          "en": "the colour in your star’s name",
+          "th": "สีในชื่อดาวของคุณ"
+        }
+      },
+      {
+        "colours": [
+          {
+            "hex": "#f4f1ea",
+            "name": {
+              "en": "white",
+              "th": "ขาว"
+            }
+          }
+        ],
+        "numbers": [
+          1
+        ],
+        "occasion": {
+          "en": "Support and recovery",
+          "th": "มีคนหนุน ฟื้นตัว"
+        },
+        "why": {
+          "en": "stars whose element feeds yours (相生)",
+          "th": "ดาวที่ธาตุหนุนธาตุของคุณ (相生)"
+        }
+      }
+    ],
+    "title": {
+      "en": "Nine Star Ki 九星",
+      "th": "เก้าดาว 九星"
+    }
+  },
+  {
+    "art": "numerology",
+    "basis": {
+      "en": "Your Life Path and Birthday numbers are your lucky numbers. The colours are the ones most numerology books give for each number.",
+      "th": "เลขเส้นทางชีวิตและเลขวันเกิดคือเลขมงคลของคุณ ส่วนสีเป็นสีที่หนังสือเลขศาสตร์ส่วนใหญ่ให้ไว้กับแต่ละเลข"
+    },
+    "note": {
+      "en": "Number colours are a modern custom and vary between books.",
+      "th": "สีของเลขเป็นธรรมเนียมสมัยใหม่ และแต่ละตำราให้ไว้ไม่ตรงกัน"
+    },
+    "rows": [
+      {
+        "colours": [
+          {
+            "hex": "#e8c547",
+            "name": {
+              "en": "yellow",
+              "th": "เหลือง"
+            }
+          }
+        ],
+        "numbers": [
+          3
+        ],
+        "occasion": {
+          "en": "Every day, your Life Path",
+          "th": "ทุกวัน เลขเส้นทางชีวิต"
+        },
+        "why": {
+          "en": "the number of your whole life",
+          "th": "เลขของทั้งชีวิต"
+        }
+      },
+      {
+        "colours": [
+          {
+            "hex": "#e8c547",
+            "name": {
+              "en": "yellow",
+              "th": "เหลือง"
+            }
+          }
+        ],
+        "numbers": [
+          3
+        ],
+        "occasion": {
+          "en": "Your natural gift, your Birthday number",
+          "th": "พรสวรรค์ เลขวันเกิด"
+        },
+        "why": {
+          "en": "the day of the month you were born",
+          "th": "วันที่ที่คุณเกิด"
+        }
+      }
+    ],
+    "title": {
+      "en": "Numerology",
+      "th": "เลขศาสตร์"
+    }
+  }
+]
+
+==================== Tokyo 2000, no time ====================
+
+[
+  {
+    "art": "thai",
+    "basis": {
+      "en": "Counted from your birth planet, Mars, around the eight planets of ทักษา. Each place has its planet’s colour and number (Sun 1 to Rahu 8).",
+      "th": "นับจากดาวประจำวันเกิดของคุณ คือดาวอังคาร เวียนไปตามดาวแปดดวงของทักษา แต่ละตำแหน่งใช้สีและเลขของดาวที่อยู่ตรงนั้น (อาทิตย์ 1 ถึงราหู 8)"
+    },
+    "note": {
+      "en": "These hold every day of your life. For the colour to wear on a given day, see the Today tab, which counts from that day’s planet.",
+      "th": "ชุดนี้ใช้ได้ตลอดชีวิต ส่วนสีเสื้อประจำแต่ละวัน ดูได้ที่แท็บวันนี้ ซึ่งนับจากดาวประจำวันนั้น"
+    },
+    "rows": [
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#6b3fa0",
+            "name": {
+              "en": "purple",
+              "th": "ม่วง"
+            }
+          }
+        ],
+        "numbers": [
+          7
+        ],
+        "occasion": {
+          "en": "Work, authority and winning (เดช)",
+          "th": "การงาน อำนาจ ชนะคู่แข่ง (เดช)"
+        },
+        "why": {
+          "en": "Saturn sits in เดช",
+          "th": "ดาวเสาร์อยู่ตำแหน่งเดช"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#e0822b",
+            "name": {
+              "en": "orange",
+              "th": "ส้ม"
+            }
+          }
+        ],
+        "numbers": [
+          5
+        ],
+        "occasion": {
+          "en": "Money, luck and charm (ศรี)",
+          "th": "การเงิน โชคลาภ เสน่ห์ (ศรี)"
+        },
+        "why": {
+          "en": "Jupiter sits in ศรี",
+          "th": "ดาวพฤหัสบดีอยู่ตำแหน่งศรี"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#c8312b",
+            "name": {
+              "en": "red",
+              "th": "แดง"
+            }
+          }
+        ],
+        "numbers": [
+          1
+        ],
+        "occasion": {
+          "en": "Help from elders and bosses (มนตรี)",
+          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์ (มนตรี)"
+        },
+        "why": {
+          "en": "Sun sits in มนตรี",
+          "th": "ดาวอาทิตย์อยู่ตำแหน่งมนตรี"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#2f8a4f",
+            "name": {
+              "en": "green",
+              "th": "เขียว"
+            }
+          }
+        ],
+        "numbers": [
+          4
+        ],
+        "occasion": {
+          "en": "Health and long life (อายุ)",
+          "th": "สุขภาพ อายุยืน (อายุ)"
+        },
+        "why": {
+          "en": "Mercury sits in อายุ",
+          "th": "ดาวพุธอยู่ตำแหน่งอายุ"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#e07fa8",
+            "name": {
+              "en": "pink",
+              "th": "ชมพู"
+            }
+          }
+        ],
+        "numbers": [
+          3
+        ],
+        "occasion": {
+          "en": "Family, partner and the people around you (บริวาร)",
+          "th": "ครอบครัว คู่ครอง คนรอบข้าง (บริวาร)"
+        },
+        "why": {
+          "en": "Mars sits in บริวาร",
+          "th": "ดาวอังคารอยู่ตำแหน่งบริวาร"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#55565c",
+            "name": {
+              "en": "grey",
+              "th": "เทา"
+            }
+          }
+        ],
+        "numbers": [
+          8
+        ],
+        "occasion": {
+          "en": "Property, savings and stability (มูละ)",
+          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง (มูละ)"
+        },
+        "why": {
+          "en": "Rahu sits in มูละ",
+          "th": "ดาวราหูอยู่ตำแหน่งมูละ"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#5b9bd5",
+            "name": {
+              "en": "light blue",
+              "th": "ฟ้า"
+            }
+          }
+        ],
+        "numbers": [
+          6
+        ],
+        "occasion": {
+          "en": "Hard work and persistence (อุตสาหะ)",
+          "th": "ความขยัน ความพากเพียร (อุตสาหะ)"
+        },
+        "why": {
+          "en": "Venus sits in อุตสาหะ",
+          "th": "ดาวศุกร์อยู่ตำแหน่งอุตสาหะ"
+        }
+      },
+      {
+        "avoid": true,
+        "colours": [
+          {
+            "hex": "#e8c547",
+            "name": {
+              "en": "yellow",
+              "th": "เหลือง"
+            }
+          }
+        ],
+        "numbers": [
+          2
+        ],
+        "occasion": {
+          "en": "Avoid (กาลกิณี)",
+          "th": "ห้ามใช้ (กาลกิณี)"
+        },
+        "why": {
+          "en": "Moon sits in กาลกิณี",
+          "th": "ดาวจันทร์อยู่ตำแหน่งกาลกิณี"
+        }
+      }
+    ],
+    "title": {
+      "en": "Thai ทักษา",
+      "th": "ทักษา"
+    }
+  },
+  {
+    "art": "bazi",
+    "basis": {
+      "en": "Your Day Master is Fire. Colours follow the five elements, and numbers the 河圖 pairs (Water 1 and 6, Fire 2 and 7, Wood 3 and 8, Metal 4 and 9, Earth 5 and 0).",
+      "th": "ธาตุประจำตัวของคุณคือธาตุไฟ สีเป็นไปตามห้าธาตุ ส่วนเลขเป็นไปตามคู่เลขในแผนภูมิ 河圖 (น้ำ 1 กับ 6 ไฟ 2 กับ 7 ไม้ 3 กับ 8 ทอง 4 กับ 9 ดิน 5 กับ 0)"
+    },
+    "note": {
+      "en": "The favourable elements come from a first reading of chart strength; a full Bazi reading may refine them. Korean Saju uses the same five elements.",
+      "th": "ธาตุที่เป็นคุณมาจากการประเมินกำลังดวงเบื้องต้น การอ่านดวงจีนแบบเต็มอาจปรับได้อีก ดวงเกาหลี (ซาจู) ใช้ห้าธาตุชุดเดียวกัน"
+    },
+    "rows": [
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#1d1d22",
+            "name": {
+              "en": "black",
+              "th": "ดำ"
+            }
+          },
+          {
+            "hex": "#203a6b",
+            "name": {
+              "en": "navy blue",
+              "th": "น้ำเงินเข้ม"
+            }
+          }
+        ],
+        "numbers": [
+          1,
+          6
+        ],
+        "occasion": {
+          "en": "Every day, all-round luck (用神)",
+          "th": "ทุกวัน เสริมดวงโดยรวม (用神)"
+        },
+        "why": {
+          "en": "Water balances your strong Day Master",
+          "th": "ธาตุน้ำช่วยปรับสมดุลธาตุประจำตัวของคุณ"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#d9b13b",
+            "name": {
+              "en": "yellow",
+              "th": "เหลือง"
+            }
+          },
+          {
+            "hex": "#8a5a2b",
+            "name": {
+              "en": "brown",
+              "th": "น้ำตาล"
+            }
+          },
+          {
+            "hex": "#d8c8a8",
+            "name": {
+              "en": "beige",
+              "th": "ครีม"
+            }
+          }
+        ],
+        "numbers": [
+          5,
+          0
+        ],
+        "occasion": {
+          "en": "Every day, second choice",
+          "th": "ทุกวัน ตัวเลือกรอง"
+        },
+        "why": {
+          "en": "Earth balances your strong Day Master",
+          "th": "ธาตุดินช่วยปรับสมดุลธาตุประจำตัวของคุณ"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#f4f1ea",
+            "name": {
+              "en": "white",
+              "th": "ขาว"
+            }
+          },
+          {
+            "hex": "#c9a43b",
+            "name": {
+              "en": "gold",
+              "th": "ทอง"
+            }
+          },
+          {
+            "hex": "#b8bcc4",
+            "name": {
+              "en": "silver",
+              "th": "เงิน"
+            }
+          }
+        ],
+        "numbers": [
+          4,
+          9
+        ],
+        "occasion": {
+          "en": "Money and deals",
+          "th": "การเงิน ค้าขาย"
+        },
+        "why": {
+          "en": "Metal is your Wealth element (財), and it helps your chart",
+          "th": "ธาตุทองคือธาตุทรัพย์ (財)ของคุณ และเป็นคุณกับดวง"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#1d1d22",
+            "name": {
+              "en": "black",
+              "th": "ดำ"
+            }
+          },
+          {
+            "hex": "#203a6b",
+            "name": {
+              "en": "navy blue",
+              "th": "น้ำเงินเข้ม"
+            }
+          }
+        ],
+        "numbers": [
+          1,
+          6
+        ],
+        "occasion": {
+          "en": "Career, rank and exams of authority",
+          "th": "การงาน ตำแหน่ง ความก้าวหน้า"
+        },
+        "why": {
+          "en": "Water is your Influence element (官), and it helps your chart",
+          "th": "ธาตุน้ำคือธาตุอำนาจ (官)ของคุณ และเป็นคุณกับดวง"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#1d1d22",
+            "name": {
+              "en": "black",
+              "th": "ดำ"
+            }
+          },
+          {
+            "hex": "#203a6b",
+            "name": {
+              "en": "navy blue",
+              "th": "น้ำเงินเข้ม"
+            }
+          }
+        ],
+        "numbers": [
+          1,
+          6
+        ],
+        "occasion": {
+          "en": "Study, support and health",
+          "th": "การเรียน ผู้อุปถัมภ์ สุขภาพ"
+        },
+        "why": {
+          "en": "your Resource element (印) (Wood) is too much for your chart now, so strengthen yourself first with Water",
+          "th": "ธาตุอุปถัมภ์ (印) (ธาตุไม้) ยังหนักเกินไปสำหรับดวงคุณ จึงควรเสริมตัวเองด้วยธาตุน้ำก่อน"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#d9b13b",
+            "name": {
+              "en": "yellow",
+              "th": "เหลือง"
+            }
+          },
+          {
+            "hex": "#8a5a2b",
+            "name": {
+              "en": "brown",
+              "th": "น้ำตาล"
+            }
+          },
+          {
+            "hex": "#d8c8a8",
+            "name": {
+              "en": "beige",
+              "th": "ครีม"
+            }
+          }
+        ],
+        "numbers": [
+          5,
+          0
+        ],
+        "occasion": {
+          "en": "Speaking, selling and creative work",
+          "th": "การพูด การขาย งานสร้างสรรค์"
+        },
+        "why": {
+          "en": "Earth is your Output element (食傷), and it helps your chart",
+          "th": "ธาตุดินคือธาตุแสดงออก (食傷)ของคุณ และเป็นคุณกับดวง"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#f4f1ea",
+            "name": {
+              "en": "white",
+              "th": "ขาว"
+            }
+          },
+          {
+            "hex": "#c9a43b",
+            "name": {
+              "en": "gold",
+              "th": "ทอง"
+            }
+          },
+          {
+            "hex": "#b8bcc4",
+            "name": {
+              "en": "silver",
+              "th": "เงิน"
+            }
+          }
+        ],
+        "numbers": [
+          4,
+          9
+        ],
+        "occasion": {
+          "en": "Love and marriage",
+          "th": "ความรัก การแต่งงาน"
+        },
+        "why": {
+          "en": "Metal is your spouse star, Wealth (財), and it helps your chart",
+          "th": "ธาตุทองคือดาวคู่ครอง คือธาตุทรัพย์ (財)ของคุณ และเป็นคุณกับดวง"
+        }
+      },
+      {
+        "avoid": true,
+        "colours": [
+          {
+            "hex": "#c8312b",
+            "name": {
+              "en": "red",
+              "th": "แดง"
+            }
+          },
+          {
+            "hex": "#e07fa8",
+            "name": {
+              "en": "pink",
+              "th": "ชมพู"
+            }
+          },
+          {
+            "hex": "#6b3fa0",
+            "name": {
+              "en": "purple",
+              "th": "ม่วง"
+            }
+          }
+        ],
+        "numbers": [
+          2,
+          7
+        ],
+        "occasion": {
+          "en": "Avoid in large amounts",
+          "th": "ไม่ควรใช้มาก"
+        },
+        "why": {
+          "en": "Fire tips your chart further out of balance",
+          "th": "ธาตุไฟทำให้ดวงเสียสมดุลยิ่งขึ้น"
+        }
+      }
+    ],
+    "title": {
+      "en": "Chinese 五行 colours",
+      "th": "สีตามธาตุจีน 五行"
+    }
+  },
+  {
+    "art": "vedic",
+    "basis": {
+      "en": "Birth time unknown, so the houses are counted from the Moon’s sign. Numbers are the planets’ numbers in Indian numerology.",
+      "th": "ไม่ทราบเวลาเกิด จึงนับเรือนจากราศีที่ดวงจันทร์อยู่ ส่วนเลขคือเลขประจำดาวในเลขศาสตร์อินเดีย"
+    },
+    "rows": [
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#e8c547",
+            "name": {
+              "en": "yellow",
+              "th": "เหลือง"
+            }
+          }
+        ],
+        "numbers": [
+          3
+        ],
+        "occasion": {
+          "en": "Every day, all-round luck",
+          "th": "ทุกวัน เสริมดวงโดยรวม"
+        },
+        "why": {
+          "en": "Jupiter (Guru) rules your first house",
+          "th": "ดาวพฤหัสบดีเป็นเจ้าเรือนลัคนา"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#c8312b",
+            "name": {
+              "en": "red",
+              "th": "แดง"
+            }
+          },
+          {
+            "hex": "#e0822b",
+            "name": {
+              "en": "orange",
+              "th": "ส้ม"
+            }
+          }
+        ],
+        "numbers": [
+          9,
+          1
+        ],
+        "occasion": {
+          "en": "Luck and blessings",
+          "th": "โชค บุญบารมี"
+        },
+        "why": {
+          "en": "Mars (Mangala) and Sun (Surya), lords of the 5th and 9th houses",
+          "th": "ดาวอังคาร และอาทิตย์ เจ้าเรือนที่ 5 และ 9"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#2f8a4f",
+            "name": {
+              "en": "green",
+              "th": "เขียว"
+            }
+          }
+        ],
+        "numbers": [
+          5
+        ],
+        "occasion": {
+          "en": "Work and career",
+          "th": "การงาน อาชีพ"
+        },
+        "why": {
+          "en": "Mercury (Budha) rules the 10th house",
+          "th": "ดาวพุธเป็นเจ้าเรือนที่ 10"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#1d1d22",
+            "name": {
+              "en": "black",
+              "th": "ดำ"
+            }
+          },
+          {
+            "hex": "#203a6b",
+            "name": {
+              "en": "dark blue",
+              "th": "น้ำเงินเข้ม"
+            }
+          },
+          {
+            "hex": "#f4f1ea",
+            "name": {
+              "en": "white",
+              "th": "ขาว"
+            }
+          },
+          {
+            "hex": "#e9c8d4",
+            "name": {
+              "en": "pale pink",
+              "th": "ชมพูอ่อน"
+            }
+          }
+        ],
+        "numbers": [
+          8,
+          6
+        ],
+        "occasion": {
+          "en": "Money",
+          "th": "การเงิน"
+        },
+        "why": {
+          "en": "Saturn (Shani) and Venus (Shukra), lords of the 2nd and 11th houses",
+          "th": "ดาวเสาร์ และศุกร์ เจ้าเรือนที่ 2 และ 11"
+        }
+      },
+      {
+        "avoid": false,
+        "colours": [
+          {
+            "hex": "#2f8a4f",
+            "name": {
+              "en": "green",
+              "th": "เขียว"
+            }
+          },
+          {
+            "hex": "#f4f1ea",
+            "name": {
+              "en": "white",
+              "th": "ขาว"
+            }
+          },
+          {
+            "hex": "#e9c8d4",
+            "name": {
+              "en": "pale pink",
+              "th": "ชมพูอ่อน"
+            }
+          }
+        ],
+        "numbers": [
+          5,
+          6
+        ],
+        "occasion": {
+          "en": "Love and marriage",
+          "th": "ความรัก การแต่งงาน"
+        },
+        "why": {
+          "en": "Mercury (Budha) rules the 7th house; Venus stands for love in every chart",
+          "th": "ดาวพุธเป็นเจ้าเรือนที่ 7 และดาวศุกร์เป็นตัวแทนความรักในทุกดวง"
+        }
+      },
+      {
+        "avoid": true,
+        "colours": [
+          {
+            "hex": "#f4f1ea",
+            "name": {
+              "en": "white",
+              "th": "ขาว"
+            }
+          },
+          {
+            "hex": "#e9c8d4",
+            "name": {
+              "en": "pale pink",
+              "th": "ชมพูอ่อน"
+            }
+          },
+          {
+            "hex": "#b8bcc4",
+            "name": {
+              "en": "silver",
+              "th": "เงิน"
+            }
+          }
+        ],
+        "numbers": [
+          6,
+          2
+        ],
+        "occasion": {
+          "en": "Avoid",
+          "th": "ไม่ควรใช้"
+        },
+        "why": {
+          "en": "Venus (Shukra) and Moon (Chandra), lords of the 6th, 8th or 12th house",
+          "th": "ดาวศุกร์ และจันทร์ เจ้าเรือนที่ 6 8 หรือ 12"
+        }
+      }
+    ],
+    "title": {
+      "en": "Hindu planet colours",
+      "th": "สีตามดาวแบบฮินดู"
+    }
+  },
+  {
+    "art": "western",
+    "basis": {
+      "en": "From the traditional ruling planets and their colours. Western astrology has no fixed lucky numbers, so none are given.",
+      "th": "มาจากดาวเจ้าราศีแบบดั้งเดิมและสีของดาว โหราศาสตร์ตะวันตกไม่มีเลขมงคลที่ตายตัว จึงไม่ได้ใส่เลขไว้"
+    },
+    "rows": [
+      {
+        "colours": [
+          {
+            "hex": "#4a3a8a",
+            "name": {
+              "en": "royal purple",
+              "th": "ม่วงเข้ม"
+            }
+          },
+          {
+            "hex": "#2f5fa0",
+            "name": {
+              "en": "blue",
+              "th": "น้ำเงิน"
+            }
+          }
+        ],
+        "occasion": {
+          "en": "Every day, your Sun sign",
+          "th": "ทุกวัน ตามราศีอาทิตย์"
+        },
+        "why": {
+          "en": "Pisces is ruled by Jupiter",
+          "th": "ราศีมีนมีดาวพฤหัสเป็นเจ้าราศี"
+        }
+      },
+      {
+        "colours": [
+          {
+            "hex": "#2f8a4f",
+            "name": {
+              "en": "green",
+              "th": "เขียว"
+            }
+          },
+          {
+            "hex": "#e9c8d4",
+            "name": {
+              "en": "pale pink",
+              "th": "ชมพูอ่อน"
+            }
+          }
+        ],
+        "occasion": {
+          "en": "Love and charm",
+          "th": "ความรัก เสน่ห์"
+        },
+        "why": {
+          "en": "Venus rules love in every chart",
+          "th": "ดาวศุกร์ดูแลเรื่องความรักในทุกดวง"
+        }
+      },
+      {
+        "colours": [
+          {
+            "hex": "#4a3a8a",
+            "name": {
+              "en": "royal purple",
+              "th": "ม่วงเข้ม"
+            }
+          },
+          {
+            "hex": "#2f5fa0",
+            "name": {
+              "en": "blue",
+              "th": "น้ำเงิน"
+            }
+          }
+        ],
+        "occasion": {
+          "en": "Money and growth",
+          "th": "การเงิน การเติบโต"
+        },
+        "why": {
+          "en": "Jupiter, the greater benefic, rules increase",
+          "th": "ดาวพฤหัส ดาวศุภเคราะห์ใหญ่ ดูแลความงอกเงย"
+        }
+      }
+    ],
+    "title": {
+      "en": "Western planet colours",
+      "th": "สีตามดาวแบบตะวันตก"
+    }
+  },
+  {
+    "art": "ninestar",
+    "basis": {
+      "en": "Your main star is 九紫火星 (Nine Purple Fire). Its name carries its colour and its number.",
+      "th": "ดาวประจำปีเกิดของคุณคือ 九紫火星 (เก้าม่วง ธาตุไฟ) ชื่อดาวบอกทั้งสีและเลขของดาว"
+    },
+    "rows": [
+      {
+        "colours": [
+          {
+            "hex": "#6b3fa0",
+            "name": {
+              "en": "purple",
+              "th": "ม่วง"
+            }
+          }
+        ],
+        "numbers": [
+          9
+        ],
+        "occasion": {
+          "en": "Every day, your own star",
+          "th": "ทุกวัน ดาวของคุณเอง"
+        },
+        "why": {
+          "en": "the colour in your star’s name",
+          "th": "สีในชื่อดาวของคุณ"
+        }
+      },
+      {
+        "colours": [
+          {
+            "hex": "#2c7a7b",
+            "name": {
+              "en": "jade blue",
+              "th": "ฟ้าอมเขียว"
+            }
+          },
+          {
+            "hex": "#2f8a4f",
+            "name": {
+              "en": "green",
+              "th": "เขียว"
+            }
+          }
+        ],
+        "numbers": [
+          3,
+          4
+        ],
+        "occasion": {
+          "en": "Support and recovery",
+          "th": "มีคนหนุน ฟื้นตัว"
+        },
+        "why": {
+          "en": "stars whose element feeds yours (相生)",
+          "th": "ดาวที่ธาตุหนุนธาตุของคุณ (相生)"
+        }
+      }
+    ],
+    "title": {
+      "en": "Nine Star Ki 九星",
+      "th": "เก้าดาว 九星"
+    }
+  },
+  {
+    "art": "numerology",
+    "basis": {
+      "en": "Your Life Path and Birthday numbers are your lucky numbers. The colours are the ones most numerology books give for each number.",
+      "th": "เลขเส้นทางชีวิตและเลขวันเกิดคือเลขมงคลของคุณ ส่วนสีเป็นสีที่หนังสือเลขศาสตร์ส่วนใหญ่ให้ไว้กับแต่ละเลข"
+    },
+    "note": {
+      "en": "Number colours are a modern custom and vary between books.",
+      "th": "สีของเลขเป็นธรรมเนียมสมัยใหม่ และแต่ละตำราให้ไว้ไม่ตรงกัน"
+    },
+    "rows": [
+      {
+        "colours": [
+          {
+            "hex": "#3b3f8a",
+            "name": {
+              "en": "indigo",
+              "th": "คราม"
+            }
+          }
+        ],
+        "numbers": [
+          6
+        ],
+        "occasion": {
+          "en": "Every day, your Life Path",
+          "th": "ทุกวัน เลขเส้นทางชีวิต"
+        },
+        "why": {
+          "en": "the number of your whole life",
+          "th": "เลขของทั้งชีวิต"
+        }
+      },
+      {
+        "colours": [
+          {
+            "hex": "#e0822b",
+            "name": {
+              "en": "orange",
+              "th": "ส้ม"
+            }
+          }
+        ],
+        "numbers": [
+          11,
+          2
+        ],
+        "occasion": {
+          "en": "Your natural gift, your Birthday number",
+          "th": "พรสวรรค์ เลขวันเกิด"
+        },
+        "why": {
+          "en": "the day of the month you were born",
+          "th": "วันที่ที่คุณเกิด"
+        }
+      }
+    ],
+    "title": {
+      "en": "Numerology",
+      "th": "เลขศาสตร์"
+    }
+  }
+]

@@ -1,0 +1,282 @@
+
+==================== Po (en) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "일주 Day pillar",
+          "value": "신미(辛未)"
+        },
+        {
+          "label": "신강/신약 Strength",
+          "value": "신강 (身強)"
+        },
+        {
+          "label": "용신 Useful element",
+          "value": "목(木) by 억부; 희신 수(水), 기신 금(金)"
+        },
+        {
+          "label": "대운 Luck now",
+          "value": "신미(辛未), 2021 to 2030: 주의 (take care)"
+        },
+        {
+          "label": "삼재 Three troubles",
+          "value": "2028 to 2030"
+        }
+      ],
+      "headline": "신미(辛未) 일주, 신강; 용신 목(木); now in 신미(辛未) 대운; 2026 보통 (mixed)",
+      "id": "saju",
+      "name": "Korean Saju",
+      "native": "사주팔자"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "agree",
+      "text": "Saju reads the same eight characters as Bazi. Its 용신 (useful element) is 목(木), found by 억부 (strengthen or weaken). Bazi's useful elements are Wood and Water. The two agree.",
+      "title": "Across traditions: Saju and Chinese Bazi"
+    },
+    {
+      "kind": "agree",
+      "text": "The Korean 대운 신미(辛未) reads as 주의 (take care); the Chinese luck pillar 辛未 reads as challenging. They agree.",
+      "title": "Across traditions: luck now"
+    }
+  ]
+}
+
+==================== Po (th) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "일주 เสาวัน",
+          "value": "신미(辛未)"
+        },
+        {
+          "label": "신강/신약 กำลังของดวง",
+          "value": "신강 (身強)"
+        },
+        {
+          "label": "용신 ธาตุที่เป็นคุณ",
+          "value": "목(木) ได้จาก 억부, 희신 수(水), 기신 금(金)"
+        },
+        {
+          "label": "대운 วัยจรตอนนี้",
+          "value": "신미(辛未) ปี 2021 ถึง 2030: 주의 (ระวัง)"
+        },
+        {
+          "label": "삼재 สามภัย",
+          "value": "ปี 2028 ถึง 2030"
+        }
+      ],
+      "headline": "신미(辛未) 일주 · 신강 · 용신 ไม้ 목(木) · ตอนนี้อยู่ใน 대운 신미(辛未) · 2026 보통 (กลาง ๆ)",
+      "id": "saju",
+      "name": "ซาจู",
+      "native": "사주팔자"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "agree",
+      "text": "ซาจูอ่านแปดตัวอักษรชุดเดียวกับดวงจีน 용신 (ธาตุที่เป็นคุณ) ของซาจูคือ 목(木) ได้จาก 억부 (เสริมหรือลดกำลัง) ส่วนธาตุที่เป็นคุณในดวงจีนคือไม้ และน้ำ สองศาสตร์ตรงกัน",
+      "title": "เทียบกับสายอื่น: ซาจูกับดวงจีน"
+    },
+    {
+      "kind": "agree",
+      "text": "대운 ของเกาหลี 신미(辛未) อ่านว่า 주의 (ระวัง) ส่วนวัยจรของจีน 辛未 อ่านว่าท้าทาย สองศาสตร์ตรงกัน",
+      "title": "เทียบกับสายอื่น: วัยจรตอนนี้"
+    }
+  ]
+}
+
+==================== London 1987 (en) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "일주 Day pillar",
+          "value": "병진(丙辰)"
+        },
+        {
+          "label": "신강/신약 Strength",
+          "value": "신약 (身弱)"
+        },
+        {
+          "label": "용신 Useful element",
+          "value": "목(木) by 억부; 희신 수(水), 기신 금(金)"
+        },
+        {
+          "label": "대운 Luck now",
+          "value": "갑인(甲寅), 2019 to 2028: 좋음 (helpful)"
+        },
+        {
+          "label": "삼재 Three troubles",
+          "value": "2025 to 2027"
+        }
+      ],
+      "headline": "병진(丙辰) 일주, 신약; 용신 목(木); now in 갑인(甲寅) 대운; 2026 보통 (mixed)",
+      "id": "saju",
+      "name": "Korean Saju",
+      "native": "사주팔자"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "agree",
+      "text": "Saju reads the same eight characters as Bazi. Its 용신 (useful element) is 목(木), found by 억부 (strengthen or weaken). Bazi's useful elements are Wood and Fire. The two agree.",
+      "title": "Across traditions: Saju and Chinese Bazi"
+    },
+    {
+      "kind": "agree",
+      "text": "The Korean 대운 갑인(甲寅) reads as 좋음 (helpful); the Chinese luck pillar 甲寅 reads as favourable. They agree.",
+      "title": "Across traditions: luck now"
+    }
+  ]
+}
+
+==================== London 1987 (th) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "일주 เสาวัน",
+          "value": "병진(丙辰)"
+        },
+        {
+          "label": "신강/신약 กำลังของดวง",
+          "value": "신약 (身弱)"
+        },
+        {
+          "label": "용신 ธาตุที่เป็นคุณ",
+          "value": "목(木) ได้จาก 억부, 희신 수(水), 기신 금(金)"
+        },
+        {
+          "label": "대운 วัยจรตอนนี้",
+          "value": "갑인(甲寅) ปี 2019 ถึง 2028: 좋음 (ดี)"
+        },
+        {
+          "label": "삼재 สามภัย",
+          "value": "ปี 2025 ถึง 2027"
+        }
+      ],
+      "headline": "병진(丙辰) 일주 · 신약 · 용신 ไม้ 목(木) · ตอนนี้อยู่ใน 대운 갑인(甲寅) · 2026 보통 (กลาง ๆ)",
+      "id": "saju",
+      "name": "ซาจู",
+      "native": "사주팔자"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "agree",
+      "text": "ซาจูอ่านแปดตัวอักษรชุดเดียวกับดวงจีน 용신 (ธาตุที่เป็นคุณ) ของซาจูคือ 목(木) ได้จาก 억부 (เสริมหรือลดกำลัง) ส่วนธาตุที่เป็นคุณในดวงจีนคือไม้ และไฟ สองศาสตร์ตรงกัน",
+      "title": "เทียบกับสายอื่น: ซาจูกับดวงจีน"
+    },
+    {
+      "kind": "agree",
+      "text": "대운 ของเกาหลี 갑인(甲寅) อ่านว่า 좋음 (ดี) ส่วนวัยจรของจีน 甲寅 อ่านว่าเป็นคุณ สองศาสตร์ตรงกัน",
+      "title": "เทียบกับสายอื่น: วัยจรตอนนี้"
+    }
+  ]
+}
+
+==================== Tokyo 2000, no time (en) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "일주 Day pillar",
+          "value": "정사(丁巳)"
+        },
+        {
+          "label": "신강/신약 Strength",
+          "value": "신강 (身強)"
+        },
+        {
+          "label": "용신 Useful element",
+          "value": "수(水) by 억부; 희신 금(金), 기신 토(土)"
+        },
+        {
+          "label": "대운 Luck now",
+          "value": "신사(辛巳), 2021 to 2030: 보통 (mixed)"
+        },
+        {
+          "label": "삼재 Three troubles",
+          "value": "2034 to 2036"
+        }
+      ],
+      "headline": "정사(丁巳) 일주, 신강; 용신 수(水); now in 신사(辛巳) 대운; 2026 주의 (take care)",
+      "id": "saju",
+      "name": "Korean Saju",
+      "native": "사주팔자"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "agree",
+      "text": "Saju reads the same eight characters as Bazi. Its 용신 (useful element) is 수(水), found by 억부 (strengthen or weaken). Bazi's useful elements are Water, Earth and Metal. The two agree.",
+      "title": "Across traditions: Saju and Chinese Bazi"
+    },
+    {
+      "kind": "agree",
+      "text": "The Korean 대운 신사(辛巳) reads as 보통 (mixed); the Chinese luck pillar 辛巳 reads as mixed. They agree.",
+      "title": "Across traditions: luck now"
+    }
+  ]
+}
+
+==================== Tokyo 2000, no time (th) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "일주 เสาวัน",
+          "value": "정사(丁巳)"
+        },
+        {
+          "label": "신강/신약 กำลังของดวง",
+          "value": "신강 (身強)"
+        },
+        {
+          "label": "용신 ธาตุที่เป็นคุณ",
+          "value": "수(水) ได้จาก 억부, 희신 금(金), 기신 토(土)"
+        },
+        {
+          "label": "대운 วัยจรตอนนี้",
+          "value": "신사(辛巳) ปี 2021 ถึง 2030: 보통 (กลาง ๆ)"
+        },
+        {
+          "label": "삼재 สามภัย",
+          "value": "ปี 2034 ถึง 2036"
+        }
+      ],
+      "headline": "정사(丁巳) 일주 · 신강 · 용신 น้ำ 수(水) · ตอนนี้อยู่ใน 대운 신사(辛巳) · 2026 주의 (ระวัง)",
+      "id": "saju",
+      "name": "ซาจู",
+      "native": "사주팔자"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "agree",
+      "text": "ซาจูอ่านแปดตัวอักษรชุดเดียวกับดวงจีน 용신 (ธาตุที่เป็นคุณ) ของซาจูคือ 수(水) ได้จาก 억부 (เสริมหรือลดกำลัง) ส่วนธาตุที่เป็นคุณในดวงจีนคือน้ำ ดิน และทอง สองศาสตร์ตรงกัน",
+      "title": "เทียบกับสายอื่น: ซาจูกับดวงจีน"
+    },
+    {
+      "kind": "agree",
+      "text": "대운 ของเกาหลี 신사(辛巳) อ่านว่า 보통 (กลาง ๆ) ส่วนวัยจรของจีน 辛巳 อ่านว่ากลางๆ สองศาสตร์ตรงกัน",
+      "title": "เทียบกับสายอื่น: วัยจรตอนนี้"
+    }
+  ]
+}

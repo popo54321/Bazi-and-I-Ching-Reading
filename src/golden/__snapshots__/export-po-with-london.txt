@@ -1,0 +1,664 @@
+# Divination calendar for Po: 2026-12-15 to 2026-12-21
+
+This document was made by Po's divination app (Destiny Atlas), which works out each art in the browser by fixed classical rules. It holds profile chart data, periods (luck pillars, years, months, dashas) in the range for 9 arts. Please treat the charts, pillars, dates and times as correct and do not recalculate them; if something looks inconsistent, say so. Each "Day by day" list has one line per day with the fields in the order given above it; "-" means nothing that day. Readings in the app are rule-based summaries: weigh them, do not just repeat them.
+
+- Made: 2026-12-15
+- Range: 2026-12-15 (Tue) to 2026-12-21 (Mon), 7 days
+- Calendar place and clock: Bangkok (Asia/Bangkok, UTC+07:00). Dates are ISO (YYYY-MM-DD) and times 24-hour local time unless an art says otherwise (the Thai calendar keeps Thai time, the Korean calendar Korean time).
+- Arts: Bazi 八字 with the Chinese almanac 通勝; Zi Wei Dou Shu 紫微斗數; Feng shui Flying Stars 玄空飛星; Nine Star Ki 九星気学 with the Japanese almanac 暦; Korean Saju 사주팔자 with the Korean almanac 만세력; Thai astrology โหราศาสตร์ไทย with the Thai calendar ปฏิทินไทย; Vedic astrology ज्योतिष with the Hindu panchang पञ्चाङ्ग; Western astrology; Numerology
+
+## Person: Po
+
+- Name: Po
+- Born: 1994-04-15 09:31, Asia/Bangkok (UTC+07:00), lat 13.75, long 100.50
+- Gender: male
+- Birth moment (UTC): 1994-04-15 02:31
+- Bazi pillars: year 甲戌, month 戊辰, day 辛未, hour 癸巳; clock time used for the pillars; the day changes at 23:00
+
+## Second person: London 1987
+
+Included for compatibility questions: birth details, profiles and periods below. The day-by-day lines are for the first person only.
+
+- Name: London 1987
+- Born: 1987-11-03 22:10, Europe/London (UTC+00:00), lat 51.50, long -0.13
+- Gender: female
+- Birth moment (UTC): 1987-11-03 22:10
+- Bazi pillars: year 丁卯, month 庚戌, day 丙辰, hour 己亥; clock time used for the pillars; the day changes at 23:00
+
+## School choices
+
+- Bazi 八字 with the Chinese almanac 通勝: Ziping (子平) school; the year starts at 立春 (Start of Spring) and each month at its exact 節 solar term; the day changes at 23:00 (the 子 hour starts the next day); birth pillars from clock time; almanac (宜/忌, officers, gods, mansions) as lunar-typescript gives it.
+- Zi Wei Dou Shu 紫微斗數: This chart follows the 三合 (San He) method used by most modern software: the year starts at Chinese New Year, days 1 to 15 of a leap month count as that month and days 16 onward as the next, and the 庚 stem uses the common 陽武陰同 table (some schools put 化科 on 天府 or 天同 instead). Ages are nominal (虛歲); 流月 by the 斗君 rule; 流日 counted from the month palace.
+- Feng shui Flying Stars 玄空飛星: Shen school (沈氏玄空) for the stars, with replacement charts (替卦) past 4.5° from a mountain's middle; Eight Mansions (八宅) for the Gua number (Gua 5 counts as 2 for men, 8 for women); years from 立春, months from the 節 solar terms; the daily star (日家紫白) switches at the 甲子 day nearest each solstice.
+- Nine Star Ki 九星気学 with the Japanese almanac 暦: Modern Nine Star Ki (九星気学, as set by Sonoda Shinjirō): years from 立春 and months from the 節 solar terms; day stars switch at the 甲子 day nearest each solstice (no special rule for the rare 240-day gap); 六曜 from the lunar date; 天赦日, 一粒万倍日, 不成就日, 寅の日, 巳の日 and 三隣亡 by the usual almanac tables.
+- Korean Saju 사주팔자 with the Korean almanac 만세력: Mainstream 자평 school: 지장간 by 월률분야 days; 용신 by 억부 with 조후 (궁통보감) deciding in 巳午未 and 亥子丑 months; 12신살 from the year and day branch; 삼재 counted from 입춘; Korean lunar dates computed in KST; 손 없는 날 on lunar days ending in 9 or 0.
+- Thai astrology โหราศาสตร์ไทย with the Thai calendar ปฏิทินไทย: Thai traditional astronomy (สุริยยาตร์, sidereal) as the suriyayatra library codes it; day rules (กาลโยค, ดิถี, bans, อัคนิโรธ, เรียงหมอน) from the standard textbook of Luang Wisan Darunkorn; ทักษา from the birth weekday, Wednesday after 18:00 counting as Rahu; มหาทักษา in 360-day years.
+- Vedic astrology ज्योतिष with the Hindu panchang पञ्चाङ्ग: Parashari Jyotish: Lahiri ayanamsa, mean nodes, whole-sign houses, Vimshottari dasha with a 365.25-day year; panchang days run from sunrise to sunrise with the limbs read at sunrise; amanta lunar months (new moon to new moon); Ekadashi by the sunrise (Smarta) rule.
+- Western astrology: Tropical zodiac; Placidus houses; traditional and modern rulers; the Moon is void of course from its last Ptolemaic aspect (conjunction, sextile, square, trine or opposition) to any body from the Sun to Pluto until it leaves the sign; transits listed are Jupiter to Pluto and the North Node within 0.25° of your natal points.
+- Numerology: Pythagorean numerology by Hans Decoz's method: month, day and year reduced separately; masters 11, 22 and 33 kept; karmic debts 13, 14, 16 and 19; the Personal Year runs 1 January to 31 December; Chaldean numbers by Cheiro's table; Thai เลขศาสตร์ by the common letter table.
+
+
+## Bazi 八字 with the Chinese almanac 通勝
+
+Timing: Day pillars and the almanac follow the calendar date. Solar-term times are local time in Asia/Bangkok (UTC+07:00). 黃道 (Yellow Path) hours are given by branch: 子 23–01, 丑 01–03, 寅 03–05, 卯 05–07, 辰 07–09, 巳 09–11, 午 11–13, 未 13–15, 申 15–17, 酉 17–19, 戌 19–21, 亥 21–23.
+
+### Profile chart data (Po)
+
+Name: Po
+Gender: male
+Birth: 1994-04-15T09:31 (Asia/Bangkok)
+Day Master: 辛 Xin (Yin Metal)
+
+| | Hour | Day | Month | Year |
+|---|---|---|---|---|
+| Stem | 癸 Gui (Yin Water) | 辛 Xin (Yin Metal) | 戊 Wu (Yang Earth) | 甲 Jia (Yang Wood) |
+| Branch | 巳 Si (Yin Fire, Snake) | 未 Wei (Yin Earth, Goat) | 辰 Chen (Yang Earth, Dragon) | 戌 Xu (Yang Earth, Dog) |
+| Stem Ten God | Eating God 食神 | Day Master | Direct Resource 正印 | Direct Wealth 正財 |
+| Hidden stems | 丙 Direct Officer 正官, 庚 Rob Wealth 劫財, 戊 Direct Resource 正印 | 己 Indirect Resource 偏印, 丁 Seven Killings 七殺, 乙 Indirect Wealth 偏財 | 戊 Direct Resource 正印, 乙 Indirect Wealth 偏財, 癸 Eating God 食神 | 戊 Direct Resource 正印, 辛 Friend 比肩, 丁 Seven Killings 七殺 |
+
+Element count (visible stems and branches): Wood 1, Fire 1, Earth 4, Metal 1, Water 1
+Element count (including hidden stems, weighted 1 / 0.5 / 0.3): Wood 1.8, Fire 1.8, Earth 4.3, Metal 2, Water 1.3
+Element share (10-point scheme, month branch doubled): Wood 18.89%, Fire 11.11%, Earth 38.89%, Metal 17.78%, Water 13.33%
+Ten Gods share: Direct Resource 32.22%, Friend 14.44%, Eating God 13.33%, Direct Wealth 11.11%, Indirect Wealth 7.78%, Direct Officer 6.67%, Indirect Resource 6.67%, Seven Killings 4.44%, Rob Wealth 3.33%
+
+#### The app's own analysis (check it, do not just repeat it)
+Day Master strength: Strong (56.67% support; month 辰 Earth, 相)
+Favourable elements: Wood, Water. Unfavourable: Earth, Metal, Fire
+Pattern: 正印格 Direct Resource pattern
+Symbolic stars: 天乙貴人 Nobleman in day; 文昌 Intelligence in hour; 羊刃 Sword (Goat Blade) in year; 亡神 Death God in hour; 驛馬 Travelling Horse in hour; 國印貴人 National Seal in hour; 福星貴人 Fortune Star in hour; 國印貴人 National Seal in year; 紅鸞 Red Phoenix in hour; 天羅地網 Heaven and Earth Net in month; 天羅地網 Heaven and Earth Net in hour; 寡宿 Lonesome in day
+Void branches (空亡): by day 戌亥, by year 申酉
+Interactions inside the chart: 六沖 戌辰 clash (year+month); 六破 戌未 destruction (year+day); 刑 戌未 punishment (bullying) (year+day); 天干合 戊癸 combine (Fire) (month+hour)
+Palaces: 胎元 己未 天上火; 胎息 丙午 天河水; 命宮 壬申 剑锋金; 身宮 甲戌 山头火
+Ming Gua: 6 乾 Qian, West group, best direction West
+
+#### Luck pillars
+- Age 7 (2001): 己巳 Ji Si, stem Indirect Resource 偏印
+- Age 17 (2011): 庚午 Geng Wu, stem Rob Wealth 劫財
+- Age 27 (2021): 辛未 Xin Wei, stem Friend 比肩 ← current
+- Age 37 (2031): 壬申 Ren Shen, stem Hurting Officer 傷官
+- Age 47 (2041): 癸酉 Gui You, stem Eating God 食神
+- Age 57 (2051): 甲戌 Jia Xu, stem Direct Wealth 正財
+- Age 67 (2061): 乙亥 Yi Hai, stem Indirect Wealth 偏財
+- Age 77 (2071): 丙子 Bing Zi, stem Direct Officer 正官
+
+Current year 2026 (Bazi year from 立春 Start of Spring): 丙午 Bing Wu, stem Direct Officer 正官
+App's outlook: current luck pillar challenging, current year mixed
+
+Calculation notes:
+- Day pillar changes at 23:00 (early/late Zi hour not split).
+
+### Periods in this range (Po)
+
+- Luck pillar 大運 辛未 from 2021-03-07 to 2031-03-07 (age 27): challenging (比肩 Friend / 偏印 Indirect Resource; 六破 year, 刑 year, 伏吟 day)
+- Year pillar 流年 丙午 in force at the start: mixed (正官 Direct Officer / 七杀 Seven Killings; 天干合 day, 六合 day, 半合 year, 三会 hour+day)
+- Month pillar 流月 庚子 in force at the start: mixed (劫财 Rob Wealth / 食神 Eating God; 天干冲 year, 六害 day, 半合 month)
+
+### Profile chart data (London 1987)
+
+Name: London 1987
+Gender: female
+Birth: 1987-11-03T22:10 (Europe/London)
+Day Master: 丙 Bing (Yang Fire)
+
+| | Hour | Day | Month | Year |
+|---|---|---|---|---|
+| Stem | 己 Ji (Yin Earth) | 丙 Bing (Yang Fire) | 庚 Geng (Yang Metal) | 丁 Ding (Yin Fire) |
+| Branch | 亥 Hai (Yin Water, Pig) | 辰 Chen (Yang Earth, Dragon) | 戌 Xu (Yang Earth, Dog) | 卯 Mao (Yin Wood, Rabbit) |
+| Stem Ten God | Hurting Officer 傷官 | Day Master | Indirect Wealth 偏財 | Rob Wealth 劫財 |
+| Hidden stems | 壬 Seven Killings 七殺, 甲 Indirect Resource 偏印 | 戊 Eating God 食神, 乙 Direct Resource 正印, 癸 Direct Officer 正官 | 戊 Eating God 食神, 辛 Direct Wealth 正財, 丁 Rob Wealth 劫財 | 乙 Direct Resource 正印 |
+
+Element count (visible stems and branches): Wood 1, Fire 2, Earth 3, Metal 1, Water 1
+Element count (including hidden stems, weighted 1 / 0.5 / 0.3): Wood 2, Fire 2.3, Earth 3, Metal 1.5, Water 1.3
+Element share (10-point scheme, month branch doubled): Wood 17.78%, Fire 24.44%, Earth 31.11%, Metal 17.78%, Water 8.89%
+Ten Gods share: Eating God 20%, Direct Resource 14.44%, Rob Wealth 13.33%, Friend 11.11%, Hurting Officer 11.11%, Indirect Wealth 11.11%, Seven Killings 7.78%, Direct Wealth 6.67%, Indirect Resource 3.33%, Direct Officer 1.11%
+
+#### The app's own analysis (check it, do not just repeat it)
+Day Master strength: Weak (42.22% support; month 戌 Earth, 休)
+Favourable elements: Wood, Fire. Unfavourable: Earth, Metal, Water
+Pattern: 食神格 Eating God pattern
+Symbolic stars: 天乙貴人 Nobleman in hour; 太極貴人 Tai Ji Nobleman in year; 天乙貴人 Nobleman in hour; 太極貴人 Tai Ji Nobleman in year; 亡神 Death God in hour; 福星貴人 Fortune Star in month; 天德貴人 Heavenly Virtue in day; 月德貴人 Monthly Virtue in day; 天羅地網 Heaven and Earth Net in month; 天羅地網 Heaven and Earth Net in hour; 日德 Day Virtue in day
+Void branches (空亡): by day 子丑, by year 戌亥
+Interactions inside the chart: 六合 卯戌 combine (Fire) (year+month); 六害 卯辰 harm (year+day); 六沖 戌辰 clash (month+day); 半合 亥卯 half Wood frame (hour+year)
+Palaces: 胎元 辛丑 壁上土; 胎息 辛酉 石榴木; 命宮 戊申 大驿土; 身宮 庚戌 钗钏金
+Ming Gua: 2 坤 Kun, West group, best direction North-east
+
+#### Luck pillars
+- Age 2 (1989): 辛亥 Xin Hai, stem Direct Wealth 正財
+- Age 12 (1999): 壬子 Ren Zi, stem Seven Killings 七殺
+- Age 22 (2009): 癸丑 Gui Chou, stem Direct Officer 正官
+- Age 32 (2019): 甲寅 Jia Yin, stem Indirect Resource 偏印 ← current
+- Age 42 (2029): 乙卯 Yi Mao, stem Direct Resource 正印
+- Age 52 (2039): 丙辰 Bing Chen, stem Friend 比肩
+- Age 62 (2049): 丁巳 Ding Si, stem Rob Wealth 劫財
+- Age 72 (2059): 戊午 Wu Wu, stem Eating God 食神
+
+Current year 2026 (Bazi year from 立春 Start of Spring): 丙午 Bing Wu, stem Friend 比肩
+App's outlook: current luck pillar favourable, current year favourable
+
+Calculation notes:
+- Day pillar changes at 23:00 (early/late Zi hour not split).
+
+### Periods in this range (London 1987)
+
+- Luck pillar 大運 甲寅 from 2019-03-14 to 2029-03-14 (age 32): favourable (偏印 Indirect Resource / 偏印 Indirect Resource; 天干冲 month, 天干合 hour, 六合 hour, 六破 hour, 三会 year+day)
+- Year pillar 流年 丙午 in force at the start: favourable (比肩 Friend / 劫财 Rob Wealth; 六破 year, 半合 month)
+- Month pillar 流月 庚子 in force at the start: challenging (偏财 Indirect Wealth / 正官 Direct Officer; 刑 year, 半合 day)
+
+## Zi Wei Dou Shu 紫微斗數
+
+Timing: Day lines follow the calendar date and the Chinese lunar date (lunar-typescript, Beijing time).
+
+### Profile chart data (Po)
+
+Zi Wei Dou Shu (紫微斗數) chart for Po, 三合 school
+Birth: 1994-04-15 09:31; lunar 甲戌 year, month 3, day 5; hour 巳; male
+命宮 Life palace: 乙亥; 身宮 Body palace: 酉 (夫妻); 五行局: 火六局; 命主 巨門; 身主 文昌
+Birth 四化 (stem 甲): 廉貞化祿 in 遷移, 破軍化權 in 福德, 武曲化科 in 夫妻, 太陽化忌 in 兄弟
+命宮 乙亥 大限 6-15 絕: 天喜 天刑 台輔 孤辰 天空
+兄弟 甲戌 大限 116-125 墓: 太陽不化忌 解神 陰煞 三台 華蓋
+夫妻 癸酉 (身宮) 大限 106-115 死: 武曲利化科 七殺旺 文曲廟 天福 天才 空亡
+子女 壬申 大限 96-105 病: 天同旺 天梁陷 右弼 天馬 鈴星陷 恩光 天哭 截路 旬空
+財帛 辛未 大限 86-95 衰: 天相得 天鉞 封誥 天官 寡宿 天壽 天德
+疾厄 庚午 大限 76-85 帝旺: 巨門旺 左輔 火星廟 地空 天使
+遷移 己巳 大限 66-75 臨官: 廉貞陷化祿 貪狼陷 文昌廟 紅鸞 天廚
+交友 戊辰 大限 56-65 冠帶: 太陰陷 地劫 天月 八座 天虛 天傷
+官祿 丁卯 大限 46-55 沐浴: 天府得 擎羊陷 天姚 咸池 月德
+田宅 丙寅 大限 36-45 長生: 祿存 天巫 龍池
+福德 丁丑 大限 26-35 養: 紫微廟 破軍旺化權 天魁 陀羅廟 破碎
+父母 丙子 大限 16-25 胎: 天機廟 天貴 鳳閣 蜚廉
+Patterns 格局: 府相朝垣
+Lunar year 2026 丙午 (nominal age 33): 流年 palace 疾厄 (午); 大限 in 福德; 小限 in 父母; 流年四化 天同化祿→子女, 天機化權→父母, 文昌化科→遷移, 廉貞化忌→遷移
+Lunar year 2027 丁未 (nominal age 34): 流年 palace 財帛 (未); 大限 in 福德; 小限 in 福德; 流年四化 太陰化祿→交友, 天同化權→子女, 天機化科→父母, 巨門化忌→疾厄
+
+### Periods in this range (Po)
+
+- Lunar year 2026 丙午 (age 33): 大限 福德 Wellbeing (丑) (ages 26–35); 流年 疾厄 Health (午); 小限 父母 Parents (子); year 四化 天同化祿 in 子女, 天機化權 in 父母, 文昌化科 in 遷移, 廉貞化忌 in 遷移
+- 流月 lunar month 11 (in force on 2026-12-15, began 6 days before): 財帛 Wealth (未)
+
+### Profile chart data (London 1987)
+
+Zi Wei Dou Shu (紫微斗數) chart for London 1987, 三合 school
+Birth: 1987-11-03 22:10; lunar 丁卯 year, month 9, day 12; hour 亥; female
+命宮 Life palace: 辛亥; 身宮 Body palace: 酉 (夫妻); 五行局: 金四局; 命主 巨門; 身主 天同
+Birth 四化 (stem 丁): 太陰化祿 in 福德, 天同化權 in 命宮, 天機化科 in 官祿, 巨門化忌 in 官祿
+命宮 辛亥 大限 4-13 病: 天同廟化權 文昌利 天魁 三台 天福 旬空
+兄弟 庚戌 大限 114-123 衰: 破軍旺 地劫 陰煞
+夫妻 己酉 (身宮) 大限 104-113 帝旺: 天鉞 鈴星得 天姚 恩光 天虛
+子女 戊申 大限 94-103 臨官: 廉貞廟 火星陷 月德
+財帛 丁未 大限 84-93 冠帶: 擎羊廟 龍池 鳳閣 華蓋
+疾厄 丙午 大限 74-83 沐浴: 七殺旺 祿存 天喜 天使
+遷移 乙巳 大限 64-73 長生: 天梁陷 陀羅陷 天馬 天刑 天巫 台輔 天廚 孤辰 破碎 蜚廉
+交友 甲辰 大限 54-63 養: 紫微得 天相得 解神 天空 天傷
+官祿 癸卯 大限 44-53 胎: 天機旺化科 巨門廟化忌 文曲旺 八座 天哭 空亡
+田宅 壬寅 大限 34-43 絕: 貪狼平 右弼 天月 天官 天才 截路
+福德 癸丑 大限 24-33 墓: 太陽不 太陰廟化祿 天貴 封誥 寡宿
+父母 壬子 大限 14-23 死: 武曲旺 天府廟 左輔 地空 紅鸞 咸池 天壽 天德
+Patterns 格局: 空劫夾命
+Lunar year 2026 丙午 (nominal age 40): 流年 palace 疾厄 (午); 大限 in 田宅; 小限 in 兄弟; 流年四化 天同化祿→命宮, 天機化權→官祿, 文昌化科→命宮, 廉貞化忌→子女
+Lunar year 2027 丁未 (nominal age 41): 流年 palace 財帛 (未); 大限 in 田宅; 小限 in 夫妻; 流年四化 太陰化祿→福德, 天同化權→命宮, 天機化科→官祿, 巨門化忌→官祿
+
+### Periods in this range (London 1987)
+
+- Lunar year 2026 丙午 (age 40): 大限 田宅 Property (寅) (ages 34–43); 流年 疾厄 Health (午); 小限 兄弟 Siblings (戌); year 四化 天同化祿 in 命宮, 天機化權 in 官祿, 文昌化科 in 命宮, 廉貞化忌 in 子女
+- 流月 lunar month 11 (in force on 2026-12-15, began 6 days before): 財帛 Wealth (未)
+
+## Feng shui Flying Stars 玄空飛星
+
+Timing: Day lines follow the calendar date; year and month charts change at the 節 solar terms (around the 4th to 8th of each month).
+
+### Profile chart data (Po)
+
+Feng shui Flying Stars (玄空飛星) and Eight Mansions (八宅) for Po
+Ming Gua 命卦: 6 乾 Qian, Heaven, West group (solar year 1994, male)
+Good: 生氣 west, 天醫 north-east, 延年 south-west, 伏位 north-west
+Bad: 禍害 south-east, 六煞 north, 五鬼 east, 絕命 south
+
+Home "Family house": facing 52°, 坤山艮向 (sitting SW2 Kun, facing NE2 Gen), Period 7, 替卦 replacement chart
+On a void line (小空亡)
+Formations: none
+Grid rows (south at top: SE S SW / E C W / NE N NW):
+  Base 運星: 6 2 4 / 5 7 9 / 1 3 8
+  Mountain 山星: 5 1 3 / 4 6 8 / 9 2 7
+  Facing 向星: 2 6 4 / 3 1 8 / 7 5 9
+  Year 2026 年星: 9 5 7 / 8 1 3 / 4 6 2
+  Month 子 月星: 6 2 4 / 5 7 9 / 1 3 8
+
+Year from 4 Feb 2026: 太歲 午, 歲破 子, 三煞 north, 五黃 south, 二黑 north-west
+Month 子: centre 7 七赤, 五黃 east, 二黑 south, 月破 午, 三煞 south
+
+### Periods in this range (Po)
+
+- Year from 立春 2026 (午, Horse): centre 1 一白貪狼; 五黃 south, 二黑 north-west; 太歲 午, 歲破 子; 三煞 north (亥子丑)
+- Month 子 (in force on 2026-12-15): centre 7 七赤破軍; 五黃 east, 二黑 south; 月破 午; 三煞 south (巳午未); your good Gua directions free of the year and month afflictions: 生氣 west, 天醫 north-east, 延年 south-west, 伏位 north-west
+  - Home "Family house": yearly 5 at south (natal 1/6), monthly 5 at east (natal 4/3), monthly 2 at south (natal 1/6)
+- Your Gua 6 directions: good 生氣 west, 天醫 north-east, 延年 south-west, 伏位 north-west; bad 禍害 south-east, 六煞 north, 五鬼 east, 絕命 south
+
+### Profile chart data (London 1987)
+
+Feng shui Flying Stars (玄空飛星) and Eight Mansions (八宅) for London 1987
+Ming Gua 命卦: 2 坤 Kun, Earth, West group (solar year 1987, female)
+Good: 生氣 north-east, 天醫 west, 延年 north-west, 伏位 south-west
+Bad: 禍害 east, 六煞 south, 五鬼 south-east, 絕命 north
+
+Home "Family house": facing 52°, 坤山艮向 (sitting SW2 Kun, facing NE2 Gen), Period 7, 替卦 replacement chart
+On a void line (小空亡)
+Formations: none
+Grid rows (south at top: SE S SW / E C W / NE N NW):
+  Base 運星: 6 2 4 / 5 7 9 / 1 3 8
+  Mountain 山星: 5 1 3 / 4 6 8 / 9 2 7
+  Facing 向星: 2 6 4 / 3 1 8 / 7 5 9
+  Year 2026 年星: 9 5 7 / 8 1 3 / 4 6 2
+  Month 子 月星: 6 2 4 / 5 7 9 / 1 3 8
+
+Year from 4 Feb 2026: 太歲 午, 歲破 子, 三煞 north, 五黃 south, 二黑 north-west
+Month 子: centre 7 七赤, 五黃 east, 二黑 south, 月破 午, 三煞 south
+
+### Periods in this range (London 1987)
+
+- Year from 立春 2026 (午, Horse): centre 1 一白貪狼; 五黃 south, 二黑 north-west; 太歲 午, 歲破 子; 三煞 north (亥子丑)
+- Month 子 (in force on 2026-12-15): centre 7 七赤破軍; 五黃 east, 二黑 south; 月破 午; 三煞 south (巳午未); your good Gua directions free of the year and month afflictions: 生氣 north-east, 天醫 west, 延年 north-west, 伏位 south-west
+  - Home "Family house": yearly 5 at south (natal 1/6), monthly 5 at east (natal 4/3), monthly 2 at south (natal 1/6)
+- Your Gua 2 directions: good 生氣 north-east, 天醫 west, 延年 north-west, 伏位 south-west; bad 禍害 east, 六煞 south, 五鬼 south-east, 絕命 north
+
+## Nine Star Ki 九星気学 with the Japanese almanac 暦
+
+Timing: Day lines follow the calendar date (Japanese almanac days, midnight to midnight). Year and month boards change at the 節 solar terms.
+
+### Profile chart data (Po)
+
+Nine Star Ki (九星気学) profile for Po
+Main star 本命星: 六白金星 (Six White Metal) (birth solar year 1994)
+Month star 月命星: 三碧木星 (Three Jade Wood)
+Day star 日命星: 二黒土星 (Two Black Earth)
+Tilt palace 傾斜宮: 艮宮 (north-east)
+Birth month board: C 3, NW 4, W 5, NE 6, S 7, N 8, SW 9, E 1, SE 2
+Year from 4 Feb 2026: centre 一白水星, my star in north; best none; good north-west, south-west and east; avoid south (五黄殺, 本命的殺) and north (暗剣殺, 本命殺, 歳破)
+Year from 4 Feb 2027: centre 九紫火星, my star in south-west; best north-west; good west, east and south-east; avoid north-east (本命的殺, 歳破), south (暗剣殺), north (五黄殺) and south-west (本命殺)
+Month 子 (from 7 Dec): centre 七赤金星, my star in south-east; best north-east; avoid north-west (本命的殺), west (暗剣殺), south (月破), east (五黄殺) and south-east (本命殺)
+Month 丑 (from 6 Jan): centre 六白金星, my star in centre; best south; avoid north-west (暗剣殺), south-west (月破) and south-east (五黄殺)
+Month 寅 (from 4 Feb): centre 五黄土星, my star in north-west; best north; avoid north-west (本命殺), south-west (月破) and south-east (本命的殺)
+Month 卯 (from 6 Mar): centre 四緑木星, my star in west; best south-west; avoid north-west (五黄殺), west (本命殺, 月破), east (本命的殺) and south-east (暗剣殺)
+Month 辰 (from 5 Apr): centre 三碧木星, my star in north-east; best none; avoid north-west (月破), west (五黄殺), north-east (本命殺), south-west (本命的殺) and east (暗剣殺)
+Month 巳 (from 5 May): centre 二黒土星, my star in south; best south-east; avoid north-west (月破), north-east (五黄殺), south (本命殺), north (本命的殺) and south-west (暗剣殺)
+
+### Periods in this range (Po)
+
+- Year from 立春 2026 (午): centre 一白水星 (One White Water); your star in North (坎宮); directions: best -; good north-west, south-west, east; avoid south, north
+- Month 子 (in force on 2026-12-15): centre 七赤金星 (Seven Red Metal); your star in South-east (巽宮); directions: best north-east; good -; avoid north-west, west, south, east, south-east
+
+### Profile chart data (London 1987)
+
+Nine Star Ki (九星気学) profile for London 1987
+Main star 本命星: 四緑木星 (Four Green Wood) (birth solar year 1987)
+Month star 月命星: 九紫火星 (Nine Purple Fire)
+Day star 日命星: 五黄土星 (Five Yellow Earth)
+Tilt palace 傾斜宮: 離宮 (south)
+Birth month board: C 9, NW 1, W 2, NE 3, S 4, N 5, SW 6, E 7, SE 8
+Year from 4 Feb 2026: centre 一白水星, my star in north-east; best west and south-east; good none; avoid north-east (本命殺), south (五黄殺), north (暗剣殺, 歳破) and south-west (本命的殺)
+Year from 4 Feb 2027: centre 九紫火星, my star in south; best none; good north-west; avoid north-east (歳破), south (暗剣殺, 本命殺) and north (五黄殺, 本命的殺)
+Month 子 (from 7 Dec): centre 七赤金星, my star in south-west; best north; avoid west (暗剣殺), north-east (本命的殺), south (月破), south-west (本命殺) and east (五黄殺)
+Month 丑 (from 6 Jan): centre 六白金星, my star in east; best north-east; avoid north-west (暗剣殺), west (本命的殺), south-west (月破), east (本命殺) and south-east (五黄殺)
+Month 寅 (from 4 Feb): centre 五黄土星, my star in south-east; best south and east; avoid north-west (本命的殺), south-west (月破) and south-east (本命殺)
+Month 卯 (from 6 Mar): centre 四緑木星, my star in centre; best north; avoid north-west (五黄殺), west (月破) and south-east (暗剣殺)
+Month 辰 (from 5 Apr): centre 三碧木星, my star in north-west; best south-west; avoid north-west (本命殺, 月破), west (五黄殺), east (暗剣殺) and south-east (本命的殺)
+Month 巳 (from 5 May): centre 二黒土星, my star in west; best none; avoid north-west (月破), west (本命殺), north-east (五黄殺), south-west (暗剣殺) and east (本命的殺)
+
+### Periods in this range (London 1987)
+
+- Year from 立春 2026 (午): centre 一白水星 (One White Water); your star in North-east (艮宮); directions: best west, south-east; good -; avoid north-east, south, north, south-west
+- Month 子 (in force on 2026-12-15): centre 七赤金星 (Seven Red Metal); your star in South-west (坤宮); directions: best north; good -; avoid west, north-east, south, south-west, east
+
+## Korean Saju 사주팔자 with the Korean almanac 만세력
+
+Timing: Korean lunar dates, 절기 times and the 12직 month are in Korean time (KST, UTC+09:00); day lines follow the calendar date.
+
+### Profile chart data (Po)
+
+Korean Saju (사주팔자) chart for Po
+Birth: 1994-04-15 09:31 Asia/Bangkok, male, clock time
+시주 계사(癸巳): 천간 식신, 지지 정관; 지장간 여기 무(戊) 7일 정인, 중기 경(庚) 7일 겁재, 정기 병(丙) 16일 정관; 12운성 사 (자좌 태); 12신살 망신살 (년지) / 역마살 (일지); 납음 长流水
+일주 신미(辛未): 천간 일간, 지지 편인; 지장간 여기 정(丁) 9일 편관, 중기 을(乙) 3일 편재, 정기 기(己) 18일 편인; 12운성 쇠 (자좌 쇠); 12신살 반안살 (년지) / 화개살 (일지); 납음 路旁土
+월주 무진(戊辰): 천간 정인, 지지 정인; 지장간 여기 을(乙) 9일 편재, 중기 계(癸) 3일 식신, 정기 무(戊) 18일 정인; 12운성 묘 (자좌 관대); 12신살 월살 (년지) / 반안살 (일지); 납음 大林木
+년주 갑술(甲戌): 천간 정재, 지지 정인; 지장간 여기 신(辛) 9일 비견, 중기 정(丁) 3일 편관, 정기 무(戊) 18일 정인; 12운성 관대 (자좌 양); 12신살 화개살 (년지) / 천살 (일지); 납음 山头火
+사령: 계(癸) 중기 (청명 후 11일째)
+오행: 목(木) 1개 18.89%, 화(火) 1개 11.11%, 토(土) 4개 38.89%, 금(金) 1개 17.78%, 수(水) 1개 13.33%
+신강신약: 신강 (56.67%); 득령 O, 득지 O, 득세 X (2/5)
+용신 (억부): 목(木); 희신 수(水), 기신 금(金), 구신 토(土), 한신 화(火); 억부 목(木); 조후 壬 甲
+합충형파해: 충 戌辰 clash (년주-월주); 형 戌未 punishment: 지세지형 (持勢之刑, power) (년주-일주); 파 戌未 break (년주-일주); 원진 戌巳 resentment (년주-시주); 천간합 戊癸 combine towards Fire (월주-시주)
+신살: 천을귀인 (일주); 양인살 (년주); 백호살 (월주); 귀문관살 (년주, 시주); 원진살 (년주, 시주); 현침살 (년주, 일주)
+공망: 일주 戌亥, 년주 申酉
+대운 순행, 대운수 7:
+  2001-2010 만7/세는8 기사(己巳) 편인/정관 사 보통 (mixed)
+  2011-2020 만17/세는18 경오(庚午) 겁재/편관 병 보통 (mixed)
+  2021-2030 만27/세는28 신미(辛未) 비견/편인 쇠 주의 (take care)
+  2031-2040 만37/세는38 임신(壬申) 상관/겁재 제왕 보통 (mixed)
+  2041-2050 만47/세는48 계유(癸酉) 식신/비견 건록 보통 (mixed)
+  2051-2060 만57/세는58 갑술(甲戌) 정재/정인 관대 주의 (take care)
+  2061-2070 만67/세는68 을해(乙亥) 편재/상관 목욕 보통 (mixed)
+  2071-2080 만77/세는78 병자(丙子) 정관/식신 장생 보통 (mixed)
+세운:
+  2026 병오(丙午) 정관/편관 병 장성살 보통 (mixed)
+  2027 정미(丁未) 편관/편인 쇠 반안살 주의 (take care)
+  2028 무신(戊申) 정인/겁재 제왕 역마살 들삼재 주의 (take care)
+  2029 기유(己酉) 편인/비견 건록 육해살 눌삼재 주의 (take care)
+  2030 경술(庚戌) 겁재/정인 관대 화개살 날삼재 주의 (take care)
+
+### Periods in this range (Po)
+
+- 대운 신미(辛未) 2021–2030 (만 27세 from 3/7): 비견 over 편인, 12운성 쇠; 주의 (take care); 파: 未–戌 destruction with your 년주; 형: 未–戌 punishment (bullying) with your 년주; 복음 (伏吟, same pillar): Same pillar as your day pillar (辛未) with your 일주
+- 세운 (from 입춘) 2026 병오(丙午), 말 year (세는나이 33): 정관(正官) over 편관(偏官), so post, title, rules and reputation; and pressure, challenge, power and risk. 12운성 병(病); 12신살 장성살 (by year branch). Overall 보통 (mixed). 천간합: 丙–辛 combine (Water) with your 일주; 육합: 午–未 combine (Fire/Earth) with your 일주; 반합: 午戌 half Fire frame with your 년주; 방합: Completes 巳午未 Fire frame with your 시주 and 일주.
+
+### Profile chart data (London 1987)
+
+Korean Saju (사주팔자) chart for London 1987
+Birth: 1987-11-03 22:10 Europe/London, female, clock time
+시주 기해(己亥): 천간 상관, 지지 편관; 지장간 여기 무(戊) 7일 식신, 중기 갑(甲) 7일 편인, 정기 임(壬) 16일 편관; 12운성 절 (자좌 태); 12신살 지살 (년지) / 망신살 (일지); 납음 平地木
+일주 병진(丙辰): 천간 일간, 지지 식신; 지장간 여기 을(乙) 9일 정인, 중기 계(癸) 3일 정관, 정기 무(戊) 18일 식신; 12운성 관대 (자좌 관대); 12신살 반안살 (년지) / 화개살 (일지); 납음 沙中土
+월주 경술(庚戌): 천간 편재, 지지 식신; 지장간 여기 신(辛) 9일 정재, 중기 정(丁) 3일 겁재, 정기 무(戊) 18일 식신; 12운성 묘 (자좌 쇠); 12신살 천살 (년지) / 월살 (일지); 납음 钗钏金
+년주 정묘(丁卯): 천간 겁재, 지지 정인; 지장간 여기 갑(甲) 10일 편인, 정기 을(乙) 20일 정인; 12운성 목욕 (자좌 병); 12신살 장성살 (년지) / 육해살 (일지); 납음 炉中火
+사령: 무(戊) 정기 (한로 후 27일째)
+오행: 목(木) 1개 17.78%, 화(火) 2개 24.44%, 토(土) 3개 31.11%, 금(金) 1개 17.78%, 수(水) 1개 8.89%
+신강신약: 신약 (42.22%); 득령 X, 득지 X, 득세 X (2/5)
+용신 (억부): 목(木); 희신 수(水), 기신 금(金), 구신 토(土), 한신 화(火); 억부 목(木); 조후 甲 壬
+합충형파해: 육합 卯戌 combine towards Fire (년주-월주); 해 卯辰 harm (년주-일주); 충 戌辰 clash (월주-일주); 원진 辰亥 resentment (일주-시주); 반합 亥卯 half Wood frame (시주-년주)
+신살: 천을귀인 (시주); 천을귀인 (시주); 귀문관살 (일주, 시주); 원진살 (일주, 시주)
+공망: 일주 子丑, 년주 戌亥
+대운 순행, 대운수 1:
+  1989-1998 만1/세는3 신해(辛亥) 정재/편관 절 보통 (mixed)
+  1999-2008 만11/세는13 임자(壬子) 편관/정관 태 좋음 (helpful)
+  2009-2018 만21/세는23 계축(癸丑) 정관/상관 양 주의 (take care)
+  2019-2028 만31/세는33 갑인(甲寅) 편인/편인 장생 좋음 (helpful)
+  2029-2038 만41/세는43 을묘(乙卯) 정인/정인 목욕 좋음 (helpful)
+  2039-2048 만51/세는53 병진(丙辰) 비견/식신 관대 주의 (take care)
+  2049-2058 만61/세는63 정사(丁巳) 겁재/비견 건록 보통 (mixed)
+  2059-2068 만71/세는73 무오(戊午) 식신/겁재 제왕 보통 (mixed)
+세운:
+  2026 병오(丙午) 비견/겁재 제왕 육해살 눌삼재 보통 (mixed)
+  2027 정미(丁未) 겁재/상관 쇠 화개살 날삼재 주의 (take care)
+  2028 무신(戊申) 식신/편재 병 겁살 주의 (take care)
+  2029 기유(己酉) 상관/정재 사 재살 주의 (take care)
+  2030 경술(庚戌) 편재/식신 묘 천살 주의 (take care)
+
+### Periods in this range (London 1987)
+
+- 대운 갑인(甲寅) 2019–2028 (만 31세 from 3/14): 편인 over 편인, 12운성 장생; 좋음 (helpful); 천간충: 甲–庚 clash with your 월주; 천간합: 甲–己 combine (Earth) with your 시주; 육합: 寅–亥 combine (Wood) with your 시주; 파: 寅–亥 destruction with your 시주; 방합: Completes 寅卯辰 Wood frame with your 년주 and 일주
+- 세운 (from 입춘) 2026 병오(丙午), 말 year (세는나이 40): 비견(比肩) over 겁재(劫財), so self, peers, independence and equal partners; and rivals, bold moves, competition and money that comes and goes. 12운성 제왕(帝旺); 12신살 육해살 (by year branch). Overall 보통 (mixed). It is your 눌삼재 (三災) year. 파: 午–卯 destruction with your 년주; 반합: 午戌 half Fire frame with your 월주.
+
+## Thai astrology โหราศาสตร์ไทย with the Thai calendar ปฏิทินไทย
+
+Timing: The Thai calendar always runs on Thai time (UTC+07:00), whatever place is chosen. Moon ฤกษ์ change times are Thai time; ยามอัฐกาล watches are 1½ hours from 06:00 (day) and 18:00 (night).
+
+### Profile chart data (Po)
+
+Thai astrology chart (สุริยยาตร์, sidereal) for Po
+Born 15 Apr 1994, ศุกร์ (Friday), ขึ้น 5 ค่ำ เดือน 5, ปีจอ, BE 2537, CS 1356
+ลัคนา (rising): 28°06′ Taurus (พฤษภ), มฤคศิระ
+1 อาทิตย์ (Sun): 1°12′ Aries (เมษ), house 12 วินาศ, อุจ, อัศวินี
+2 จันทร์ (Moon): 18°58′ Taurus (พฤษภ), house 1 ตนุ, อุจ, โรหิณี
+3 อังคาร (Mars): 6°10′ Pisces (มีน), house 11 ลาภะ, จุลจักร, อุตตรภัททะ
+4 พุธ (Mercury): 26°35′ Pisces (มีน), house 11 ลาภะ, ประ/นิจ, เรวตี
+5 พฤหัสบดี (Jupiter): 20°18′ Libra (ตุลย์), house 6 อริ, เทวีโชค, พักร์, วิสาขะ
+6 ศุกร์ (Venus): 19°36′ Aries (เมษ), house 12 วินาศ, ประ/อุจจาภิมุข, ภรณี
+7 เสาร์ (Saturn): 10°05′ Aquarius (กุมภ์), house 10 กัมมะ, เกษตร, สตภิสะ
+8 ราหู (Rahu): 1°10′ Scorpio (พิจิก), house 7 ปัตนิ, อุจ, วิสาขะ
+9 เกตุ (Ketu): 23°40′ Aries (เมษ), house 12 วินาศ, ภรณี
+0 มฤตยู (Uranus): 26°51′ Sagittarius (ธนู), house 8 มรณะ, อุตตราสาฬหะ
+ตนุเศษ: 4 พุธ
+ทักษา: บริวาร ศุกร์, อายุ อาทิตย์, เดช จันทร์, ศรี อังคาร, มูละ พุธ, อุตสาหะ เสาร์, มนตรี พฤหัสบดี, กาลกิณี ราหู
+มหาทักษา now: จันทร์ (15 Apr 2021 to 15 Apr 2036), sub เสาร์ (4 Nov 2026 to 25 Mar 2028)
+
+### Periods in this range (Po)
+
+- มหาทักษา on 2026-12-15: ruling Moon จันทร์ 2021-04-15 to 2036-04-15, within it Saturn เสาร์ 2026-11-04 to 2028-03-25
+- ทักษาจร for running age 33: the count lands on Mercury พุธ; places this year: บริวาร Mercury, อายุ Saturn, เดช Jupiter, ศรี Rahu, มูละ Venus, อุตสาหะ Sun, มนตรี Moon, กาลกิณี Mars
+- กาลโยค for CS 1388 (from 2026-12-15 in this range): วันธงชัย Victory day = Mon, วันอธิบดี Lordship day = Sat, วันอุบาทว์ Misfortune day = Sun, วันโลกาวินาศ Ruin day = Mon
+
+### Profile chart data (London 1987)
+
+Thai astrology chart (สุริยยาตร์, sidereal) for London 1987
+Born 3 Nov 1987, อังคาร (Tuesday), ขึ้น 13 ค่ำ เดือน 12, ปีเถาะ, BE 2530, CS 1349
+ลัคนา (rising): 27°37′ Gemini (มิถุน), ปุนัพสุ
+1 อาทิตย์ (Sun): 16°46′ Libra (ตุลย์), house 5 ปุตตะ, นิจ, สวาตี
+2 จันทร์ (Moon): 26°02′ Pisces (มีน), house 10 กัมมะ, เทวีโชค, เรวตี
+3 อังคาร (Mars): 23°23′ Virgo (กันย์), house 4 พันธุ, มหาจักร, จิตรา
+4 พุธ (Mercury): 28°13′ Virgo (กันย์), house 4 พันธุ, เกษตร/อุจ, จิตรา
+5 พฤหัสบดี (Jupiter): 29°54′ Pisces (มีน), house 10 กัมมะ, เกษตร, พักร์, เรวตี
+6 ศุกร์ (Venus): 3°05′ Scorpio (พิจิก), house 6 อริ, ประ, วิสาขะ
+7 เสาร์ (Saturn): 21°45′ Scorpio (พิจิก), house 6 อริ, จุลจักร/ราชาโชค/อุจจาภิมุข, เชษฐะ
+8 ราหู (Rahu): 5°55′ Pisces (มีน), house 10 กัมมะ, อุตตรภัททะ
+9 เกตุ (Ketu): 11°50′ Libra (ตุลย์), house 5 ปุตตะ, สวาตี
+0 มฤตยู (Uranus): 25°55′ Scorpio (พิจิก), house 6 อริ, เชษฐะ
+ตนุเศษ: 4 พุธ
+ทักษา: บริวาร อังคาร, อายุ พุธ, เดช เสาร์, ศรี พฤหัสบดี, มูละ ราหู, อุตสาหะ ศุกร์, มนตรี อาทิตย์, กาลกิณี จันทร์
+มหาทักษา now: พฤหัสบดี (3 Nov 2022 to 3 Nov 2041), sub ราหู (6 Mar 2026 to 16 Apr 2028)
+
+### Periods in this range (London 1987)
+
+- มหาทักษา on 2026-12-15: ruling Jupiter พฤหัสบดี 2022-11-03 to 2041-11-03, within it Rahu ราหู 2026-03-06 to 2028-04-16
+- ทักษาจร for running age 40: the count lands on Jupiter พฤหัสบดี; places this year: บริวาร Jupiter, อายุ Rahu, เดช Venus, ศรี Sun, มูละ Moon, อุตสาหะ Mars, มนตรี Mercury, กาลกิณี Saturn
+- กาลโยค for CS 1388 (from 2026-12-15 in this range): วันธงชัย Victory day = Mon, วันอธิบดี Lordship day = Sat, วันอุบาทว์ Misfortune day = Sun, วันโลกาวินาศ Ruin day = Mon
+
+## Vedic astrology ज्योतिष with the Hindu panchang पञ्चाङ्ग
+
+Timing: Panchang times are local time in Bangkok (Asia/Bangkok, UTC+07:00); a time with a date in front falls after midnight.
+
+### Profile chart data (Po)
+
+Vedic astrology (Jyotish, Parashari) chart for Po
+Birth: 15 Apr 1994 09:31 (Asia/Bangkok), lat 13.75, long 100.50
+Ayanamsa: Lahiri (Chitrapaksha) 23°46′51″; whole-sign houses; mean nodes; dasha year 365.25 days
+Lagna: 24°27′ Taurus (Vrishabha), Mrigashira pada 1; D9 Leo; D10 Virgo
+Sun: 1°07′ Aries (Mesha), house 12, Ashwini pada 1 (lord Ketu), exalted, vargottama; D9 Aries, D10 Aries
+Moon: 15°29′ Taurus (Vrishabha), house 1, Rohini pada 2 (lord Moon), moolatrikona, vargottama; D9 Taurus, D10 Gemini
+Mars: 6°29′ Pisces (Meena), house 11, Uttara Bhadrapada pada 1 (lord Saturn), neutral; D9 Leo, D10 Capricorn
+Mercury: 15°34′ Pisces (Meena), house 11, Uttara Bhadrapada pada 4 (lord Saturn), debilitated; D9 Scorpio, D10 Aries
+Jupiter: 17°53′ Libra (Tula), house 6, Swati pada 4 (lord Rahu), great enemy, R; D9 Pisces, D10 Pisces
+Venus: 22°34′ Aries (Mesha), house 12, Bharani pada 3 (lord Venus), friend; D9 Libra, D10 Scorpio
+Saturn: 14°59′ Aquarius (Kumbha), house 10, Shatabhisha pada 3 (lord Rahu), moolatrikona, vargottama; D9 Aquarius, D10 Gemini
+Rahu: 1°48′ Scorpio (Vrishchika), house 7, Vishakha pada 4 (lord Jupiter), debilitated; D9 Cancer, D10 Cancer
+Ketu: 1°48′ Taurus (Vrishabha), house 1, Krittika pada 2 (lord Sun), debilitated; D9 Capricorn, D10 Capricorn
+Houses: 1 Taurus (lord Venus in 12); 2 Gemini (lord Mercury in 11); 3 Cancer (lord Moon in 1); 4 Leo (lord Sun in 12); 5 Virgo (lord Mercury in 11); 6 Libra (lord Venus in 12); 7 Scorpio (lord Mars in 11); 8 Sagittarius (lord Jupiter in 6); 9 Capricorn (lord Saturn in 10); 10 Aquarius (lord Saturn in 10); 11 Pisces (lord Jupiter in 6); 12 Aries (lord Mars in 11)
+Birth panchang: Shukla Chaturthi, Shukravara, Rohini, yoga Saubhagya, karana Vishti
+Dasha balance at birth: Moon 5.88 years
+Mahadashas: Moon 1 Mar 1990 to 29 Feb 2000; Mars 29 Feb 2000 to 1 Mar 2007; Rahu 1 Mar 2007 to 1 Mar 2025; Jupiter 1 Mar 2025 to 1 Mar 2041; Saturn 1 Mar 2041 to 29 Feb 2060; Mercury 29 Feb 2060 to 1 Mar 2077; Ketu 1 Mar 2077 to 29 Feb 2084; Venus 29 Feb 2084 to 1 Mar 2104; Sun 1 Mar 2104 to 2 Mar 2110
+Now: Jupiter mahadasha, Jupiter antardasha (1 Mar 2025 to 19 Apr 2027), Mars pratyantardasha
+Antardashas of Jupiter: Jupiter 1 Mar 2025 to 19 Apr 2027; Saturn 19 Apr 2027 to 30 Oct 2029; Mercury 30 Oct 2029 to 5 Feb 2032; Ketu 5 Feb 2032 to 11 Jan 2033; Venus 11 Jan 2033 to 12 Sep 2035; Sun 12 Sep 2035 to 30 Jun 2036; Moon 30 Jun 2036 to 30 Oct 2037; Mars 30 Oct 2037 to 6 Oct 2038; Rahu 6 Oct 2038 to 1 Mar 2041
+Yogas: Sasa yoga (Saturn in its own or exaltation sign in a kendra); Yogakaraka (Saturn, lord of the 9th and 10th houses); Raja yoga (Sun (lord of the 4th) and Venus (lord of the 1st), together in one sign); Raja yoga (Mars (lord of the 7th) and Mercury (lord of the 5th), together in one sign); Dhana yoga (Jupiter (lord of the 11th) and Venus (lord of the 1st), in mutual aspect)
+Doshas: Kuja (Mangal) dosha absent; Kaal Sarp absent; Kemadruma absent
+Saturn now in Pisces, 11th from the Moon. Sade Sati from 3 Jun 2027 to 13 Jul 2034 (rising from 3 Jun 2027, peak from 8 Aug 2029, setting from 31 May 2032); Kantaka Shani (Saturn 4th from the Moon) from 27 Aug 2036 to 13 Jul 2039; Ashtama Shani (Saturn 8th from the Moon) from 8 Dec 2046 to 4 Dec 2049
+
+### Periods in this range (Po)
+
+- Mahadasha Jupiter: 2025-03-01 04:35 to 2041-03-01 04:35
+  - Antardasha Jupiter–Jupiter: 2025-03-01 04:35 to 2027-04-19 09:23
+    - Pratyantar Jupiter–Jupiter–Mars: 2026-11-08 01:23 to 2026-12-23 12:16
+
+### Profile chart data (London 1987)
+
+Vedic astrology (Jyotish, Parashari) chart for London 1987
+Birth: 3 Nov 1987 22:10 (Europe/London), lat 51.50, long -0.13
+Ayanamsa: Lahiri (Chitrapaksha) 23°41′12″; whole-sign houses; mean nodes; dasha year 365.25 days
+Lagna: 13°40′ Cancer (Karka), Pushya pada 4; D9 Scorpio; D10 Cancer
+Sun: 17°15′ Libra (Tula), house 4, Swati pada 4 (lord Rahu), debilitated; D9 Pisces, D10 Pisces
+Moon: 25°01′ Pisces (Meena), house 9, Revati pada 3 (lord Mercury), enemy; D9 Aquarius, D10 Cancer
+Mars: 23°09′ Virgo (Kanya), house 3, Hasta pada 4 (lord Moon), neutral; D9 Cancer, D10 Sagittarius
+Mercury: 4°15′ Libra (Tula), house 4, Chitra pada 4 (lord Mars), great friend, R; D9 Scorpio, D10 Scorpio
+Jupiter: 28°51′ Pisces (Meena), house 9, Revati pada 4 (lord Mercury), own sign, R, vargottama; D9 Pisces, D10 Leo
+Venus: 6°15′ Scorpio (Vrishchika), house 5, Anuradha pada 1 (lord Saturn), friend; D9 Leo, D10 Virgo
+Saturn: 25°09′ Scorpio (Vrishchika), house 5, Jyeshtha pada 3 (lord Mercury), neutral; D9 Aquarius, D10 Pisces
+Rahu: 6°33′ Pisces (Meena), house 9, Uttara Bhadrapada pada 1 (lord Saturn), neutral; D9 Leo, D10 Capricorn
+Ketu: 6°33′ Virgo (Kanya), house 3, Uttara Phalguni pada 3 (lord Sun), neutral; D9 Aquarius, D10 Cancer
+Houses: 1 Cancer (lord Moon in 9); 2 Leo (lord Sun in 4); 3 Virgo (lord Mercury in 4); 4 Libra (lord Venus in 5); 5 Scorpio (lord Mars in 3); 6 Sagittarius (lord Jupiter in 9); 7 Capricorn (lord Saturn in 5); 8 Aquarius (lord Saturn in 5); 9 Pisces (lord Jupiter in 9); 10 Aries (lord Mars in 3); 11 Taurus (lord Venus in 5); 12 Gemini (lord Mercury in 4)
+Birth panchang: Shukla Chaturdashi, Mangalavara, Revati, yoga Vajra, karana Garaja
+Dasha balance at birth: Mercury 6.34 years
+Mahadashas: Mercury 6 Mar 1977 to 6 Mar 1994; Ketu 6 Mar 1994 to 6 Mar 2001; Venus 6 Mar 2001 to 6 Mar 2021; Sun 6 Mar 2021 to 6 Mar 2027; Moon 6 Mar 2027 to 6 Mar 2037; Mars 6 Mar 2037 to 5 Mar 2044; Rahu 5 Mar 2044 to 6 Mar 2062; Jupiter 6 Mar 2062 to 6 Mar 2078; Saturn 6 Mar 2078 to 6 Mar 2097
+Now: Sun mahadasha, Venus antardasha (6 Mar 2026 to 6 Mar 2027), Saturn pratyantardasha
+Antardashas of Sun: Sun 6 Mar 2021 to 23 Jun 2021; Moon 23 Jun 2021 to 23 Dec 2021; Mars 23 Dec 2021 to 30 Apr 2022; Rahu 30 Apr 2022 to 24 Mar 2023; Jupiter 24 Mar 2023 to 11 Jan 2024; Saturn 11 Jan 2024 to 23 Dec 2024; Mercury 23 Dec 2024 to 29 Oct 2025; Ketu 29 Oct 2025 to 6 Mar 2026; Venus 6 Mar 2026 to 6 Mar 2027
+Yogas: Gajakesari yoga (Jupiter in a kendra (1st, 4th, 7th or 10th) from the Moon); Budhaditya yoga (the Sun and Mercury together in the 4th house); Yogakaraka (Mars, lord of the 5th and 10th houses); Raja yoga (Moon (lord of the 1st) and Mars (lord of the 5th and 10th), in mutual aspect); Raja yoga (Moon (lord of the 1st) and Jupiter (lord of the 9th), together in one sign); Raja yoga (Mars (lord of the 5th and 10th) and Jupiter (lord of the 9th), in mutual aspect); Neecha Bhanga (Sun, debilitated, is rescued because Mars, lord of Sun's exaltation sign, is in a kendra from the Moon)
+Doshas: Kuja (Mangal) dosha absent; Kaal Sarp absent; Kemadruma cancelled
+Saturn now in Pisces, 1st from the Moon. Sade Sati from 29 Apr 2022 to 17 Apr 2030 (rising from 29 Apr 2022, peak from 29 Mar 2025, setting from 3 Jun 2027); Kantaka Shani (Saturn 4th from the Moon) from 30 May 2032 to 13 Jul 2034; Ashtama Shani (Saturn 8th from the Moon) from 27 Jan 2041 to 30 Aug 2044
+
+### Periods in this range (London 1987)
+
+- Mahadasha Sun: 2021-03-06 08:58 to 2027-03-06 20:58
+  - Antardasha Sun–Venus: 2026-03-06 14:58 to 2027-03-06 20:58
+    - Pratyantar Sun–Venus–Saturn: 2026-10-26 23:49 to 2026-12-23 19:46
+- Sade Sati (Saturn 12th, 1st and 2nd from the Moon): 2022-04-29 09:51 to 2030-04-17 10:47
+
+## Western astrology
+
+Timing: Times are local time in Bangkok (Asia/Bangkok, UTC+07:00); the Moon's sign and phase are at local noon. Planetary hours are not listed: the first hour after sunrise belongs to the weekday's ruler.
+
+### Profile chart data (Po)
+
+Western natal chart (tropical, placidus houses) for Po
+Birth (UTC): 1994-04-15 02:31
+Ascendant 18°14′ Gemini; Midheaven 9°44′ Pisces
+Sun: 24°54′ Aries, house 11, exaltation
+Moon: 9°17′ Gemini, house 12
+Mercury: 9°22′ Aries, house 10
+Venus: 16°21′ Taurus, house 11, domicile
+Mars: 0°16′ Aries, house 10, domicile
+Jupiter: 11°41′ Scorpio R, house 5
+Saturn: 8°46′ Pisces, house 9
+Uranus: 26°14′ Capricorn, house 8
+Neptune: 23°19′ Capricorn, house 8
+Pluto: 27°32′ Scorpio R, house 6, domicile
+North Node: 25°35′ Scorpio, house 6
+Lilith: 0°49′ Scorpio, house 5
+House cusps: 1 18° Gem, 2 13° Can, 3 10° Leo, 4 9° Vir, 5 12° Lib, 6 16° Sco, 7 18° Sag, 8 13° Cap, 9 10° Aqu, 10 9° Pis, 11 12° Ari, 12 16° Tau
+Aspects: Moon Sextile Mercury (0.08°); Moon Square Midheaven (0.45°); Moon Square Saturn (0.51°); Mars Quincunx Lilith (0.54°); Uranus Sextile North Node (0.66°); Sun Quincunx North Node (0.68°); Saturn Conjunction Midheaven (0.95°); Uranus Sextile Pluto (1.3°); Sun Square Uranus (1.33°); Sun Square Neptune (1.58°); Jupiter Trine Midheaven (1.95°); Pluto Conjunction North Node (1.96°); Neptune Sextile North Node (2.26°); Mercury Quincunx Jupiter (2.32°); Moon Quincunx Jupiter (2.4°); Sun Quincunx Pluto (2.64°); Mars Trine Pluto (2.74°); Jupiter Trine Saturn (2.91°); Uranus Conjunction Neptune (2.92°); Mars Sextile Uranus (4.04°); Neptune Sextile Pluto (4.22°); Venus Opposition Jupiter (4.68°); Sun Sextile Ascendant (6.66°); Venus Trine Neptune (6.96°); Moon Conjunction Ascendant (8.96°)
+
+### Periods in this range (Po)
+
+- Slow planets on 2026-12-15: Jupiter 27°01′ Leo R, Saturn 7°57′ Aries, Uranus 2°53′ Gemini R, Neptune 1°37′ Aries, Pluto 3°53′ Aquarius, North Node 23°44′ Aquarius
+
+### Profile chart data (London 1987)
+
+Western natal chart (tropical, placidus houses) for London 1987
+Birth (UTC): 1987-11-03 22:10
+Ascendant 7°22′ Leo; Midheaven 16°17′ Aries
+Sun: 10°57′ Scorpio, house 4
+Moon: 18°43′ Aries, house 10
+Mercury: 27°57′ Libra R, house 4
+Venus: 29°57′ Scorpio, house 5, detriment
+Mars: 16°51′ Libra, house 4, detriment
+Jupiter: 22°33′ Aries R, house 10
+Saturn: 18°51′ Sagittarius, house 5
+Uranus: 24°20′ Sagittarius, house 5
+Neptune: 5°50′ Capricorn, house 5
+Pluto: 9°57′ Scorpio, house 4, domicile
+North Node: 0°15′ Aries, house 9
+Lilith: 8°33′ Aquarius, house 7
+House cusps: 1 7° Leo, 2 24° Leo, 3 16° Vir, 4 16° Lib, 5 26° Sco, 6 6° Cap, 7 7° Aqu, 8 24° Aqu, 9 16° Pis, 10 16° Ari, 11 26° Tau, 12 6° Can
+Aspects: Moon Trine Saturn (0.13°); Venus Trine North Node (0.29°); Mars Opposition Midheaven (0.56°); Sun Conjunction Pluto (1.01°); Lilith Opposition Ascendant (1.18°); Pluto Square Lilith (1.4°); Neptune Quincunx Ascendant (1.53°); Jupiter Trine Uranus (1.79°); Moon Opposition Mars (1.87°); Mars Sextile Saturn (2°); Mercury Quincunx North Node (2.29°); Sun Square Lilith (2.41°); Moon Conjunction Midheaven (2.43°); Saturn Trine Midheaven (2.56°); Pluto Square Ascendant (2.58°); Sun Square Ascendant (3.59°); Mercury Sextile Uranus (3.61°); Jupiter Trine Saturn (3.7°); Moon Conjunction Jupiter (3.83°); Neptune Sextile Pluto (4.11°); Sun Sextile Neptune (5.11°); Mercury Opposition Jupiter (5.41°); Saturn Conjunction Uranus (5.49°); Moon Trine Uranus (5.62°); Mars Opposition Jupiter (5.7°); Jupiter Conjunction Midheaven (6.26°); Moon Opposition Mercury (9.23°)
+
+### Periods in this range (London 1987)
+
+- Slow planets on 2026-12-15: Jupiter 27°01′ Leo R, Saturn 7°57′ Aries, Uranus 2°53′ Gemini R, Neptune 1°37′ Aries, Pluto 3°53′ Aquarius, North Node 23°44′ Aquarius
+
+## Numerology
+
+Timing: Calendar dates only: numerology has no time of day.
+
+### Profile chart data (Po)
+
+Numerology chart for Po
+Born 15 April 1994; today 15 December 2026 (age 32)
+Full name at birth: Somchai Jaidee
+
+Pythagorean (Decoz method; masters 11/22/33 kept; month, day, year reduced separately)
+Life Path: 15/6 (month 4, day 15/6, year 23/5)
+Birthday: 15/6; Attitude: 19/1
+Expression: 12/3 (SOMCHAI 32/5, JAIDEE 25/7)
+Soul Urge: 9; Personality: 12/3; Maturity: 9
+Y counted as: no Y (rule: auto)
+Balance: 2; Cornerstone S, Capstone I, First vowel O
+Karmic Lessons: 2, 7; Hidden Passion: 1; Subconscious Self: 7
+Inclusion (count of 1-9): 1:4 2:0 3:1 4:2 5:2 6:1 7:0 8:1 9:2
+Karmic debts: none
+Pinnacles / Challenges:
+  birth to age 30: Pinnacle 10/1, Challenge 2
+  age 30 to 39: Pinnacle 11/2, Challenge 1  <- now
+  age 39 to 48: Pinnacle 12/3, Challenge 1
+  from age 48: Pinnacle 9, Challenge 1
+Universal Year 2026: 1
+Personal Year 2026: 11/2
+Personal Year 2027: 3
+Personal Year 2028: 4
+Personal Month December 2026: 5
+Transits (Physical/Mental/Spiritual) and Essence by age:
+  age 32: SII = 19/1
+  age 33: OII = 24/6
+  age 34: OII = 24/6
+  age 35: OII = 24/6
+  age 36: ODD = 14/5
+  age 37: ODD = 14/5
+
+Chaldean (Cheiro)
+Birth number 6; birth date 33/6
+Name "SOMCHAI JAIDEE": 41 / 5
+
+### Periods in this range (Po)
+
+- At age 32: Pinnacle 2 = 11/2 (ages 30–39), Challenge 2 = 1
+- 2026: Personal Year 11/2 (A year of patience and partnership); Universal Year 1
+- 2026-12: Personal Month 5 (expect change, movement and new contacts); Universal Month 4
+
+### Profile chart data (London 1987)
+
+Numerology chart for London 1987
+Born 3 November 1987; today 15 December 2026 (age 39)
+Full name at birth: Eleanor Mary Whitfield
+
+Pythagorean (Decoz method; masters 11/22/33 kept; month, day, year reduced separately)
+Life Path: 21/3 (month 11/2, day 3, year 25/7)
+Birthday: 3; Attitude: 14/5
+Expression: 16/7 (ELEANOR 34/7, MARY 21/3, WHITFIELD 51/6)
+Soul Urge: 21/3; Personality: 13/4; Maturity: 10/1
+Y counted as: MARY:vowel (rule: auto)
+Balance: 14/5; Cornerstone E, Capstone R, First vowel E
+Karmic Lessons: none; Hidden Passion: 5; Subconscious Self: 9
+Inclusion (count of 1-9): 1:2 2:1 3:2 4:2 5:5 6:2 7:1 8:1 9:4
+Karmic debts: 16 (Expression), 13 (Personality)
+Pinnacles / Challenges:
+  birth to age 33: Pinnacle 5, Challenge 1
+  age 33 to 42: Pinnacle 10/1, Challenge 4  <- now
+  age 42 to 51: Pinnacle 6, Challenge 3
+  from age 51: Pinnacle 9, Challenge 5
+Universal Year 2026: 1
+Personal Year 2026: 6
+Personal Year 2027: 7
+Personal Year 2028: 8
+Personal Month December 2026: 9
+Transits (Physical/Mental/Spiritual) and Essence by age:
+  age 39: LYE = 15/6
+  age 40: LYE = 15/6
+  age 41: LYE = 15/6
+  age 42: EME = 14/5
+  age 43: EME = 14/5
+  age 44: EML = 12/3
+
+Chaldean (Cheiro)
+Birth number 3; birth date 30/3
+Name "ELEANOR MARY WHITFIELD": 73 (read as 10) / 1
+
+### Periods in this range (London 1987)
+
+- At age 39: Pinnacle 2 = 10/1 (ages 33–42), Challenge 2 = 4
+- 2026: Personal Year 6 (A year of home, love and responsibility); Universal Year 1
+- 2026-12: Personal Month 9 (finish things and clear the decks); Universal Month 4
+
+## Suggested prompt (edit before sending)
+
+```text
+I am Po.
+1. Read this calendar against my profile charts above for 2026-12-15 to 2026-12-21. Treat every chart, date and time as correct.
+2. Start with the overall tone of the period for me, art by art, then where the arts agree and where they differ.
+3. Pick the best days (and times where given) for important starts, meetings, money and travel, and the hardest days to keep quiet, with the reasons each art gives.
+4. Point out any period that changes inside the range (luck pillar, year or month pillar, 大運/대운, 大限/流年, dasha, Personal Year or Month, Nine Star or Flying Star boards) and what it means for me.
+5. Compare London 1987's charts with mine: where we help each other, where we clash, and good days for us to do things together.
+6. Write in plain British English, explain each term the first time you use it, and keep it reflective rather than fatalistic.
+
+My question: (write it here)
+```

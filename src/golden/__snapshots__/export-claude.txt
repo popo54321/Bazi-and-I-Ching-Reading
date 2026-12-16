@@ -1,0 +1,990 @@
+
+==================== Po, reply in en ====================
+
+You are an experienced Bazi (Four Pillars of Destiny) reader. Below is my chart, calculated by my Bazi app.
+
+How to read it:
+- Treat the pillars as correct. Do not recalculate them from the birth date. If something looks inconsistent, point it out instead.
+- If the hour pillar is unknown, say which conclusions depend on it.
+- Start with the Day Master and judge its strength (season, roots, support), then name the useful and unfavourable elements and why.
+- Explain the main Ten Gods patterns and any notable clashes, combinations or punishments between branches.
+- Cover character, career and money, relationships, and health tendencies in practical terms.
+- Then read the current 10-year luck pillar and the current year against the natal chart.
+- Be clear about what is traditional interpretation and what is your judgement. Avoid fatalistic statements.
+- Keep this chart in mind for the rest of our conversation; I will ask follow-up questions and use it for planning.
+- Reply in British English, in plain language, explaining any Bazi term the first time you use it.
+
+My question or current situation:
+What does 2027 hold?
+
+## My Bazi chart
+
+Name: Po
+Gender: male
+Birth: 1994-04-15T09:31 (Asia/Bangkok)
+Day Master: 辛 Xin (Yin Metal)
+
+| | Hour | Day | Month | Year |
+|---|---|---|---|---|
+| Stem | 癸 Gui (Yin Water) | 辛 Xin (Yin Metal) | 戊 Wu (Yang Earth) | 甲 Jia (Yang Wood) |
+| Branch | 巳 Si (Yin Fire, Snake) | 未 Wei (Yin Earth, Goat) | 辰 Chen (Yang Earth, Dragon) | 戌 Xu (Yang Earth, Dog) |
+| Stem Ten God | Eating God 食神 | Day Master | Direct Resource 正印 | Direct Wealth 正財 |
+| Hidden stems | 丙 Direct Officer 正官, 庚 Rob Wealth 劫財, 戊 Direct Resource 正印 | 己 Indirect Resource 偏印, 丁 Seven Killings 七殺, 乙 Indirect Wealth 偏財 | 戊 Direct Resource 正印, 乙 Indirect Wealth 偏財, 癸 Eating God 食神 | 戊 Direct Resource 正印, 辛 Friend 比肩, 丁 Seven Killings 七殺 |
+
+Element count (visible stems and branches): Wood 1, Fire 1, Earth 4, Metal 1, Water 1
+Element count (including hidden stems, weighted 1 / 0.5 / 0.3): Wood 1.8, Fire 1.8, Earth 4.3, Metal 2, Water 1.3
+Element share (10-point scheme, month branch doubled): Wood 18.89%, Fire 11.11%, Earth 38.89%, Metal 17.78%, Water 13.33%
+Ten Gods share: Direct Resource 32.22%, Friend 14.44%, Eating God 13.33%, Direct Wealth 11.11%, Indirect Wealth 7.78%, Direct Officer 6.67%, Indirect Resource 6.67%, Seven Killings 4.44%, Rob Wealth 3.33%
+
+### The app's own analysis (check it, do not just repeat it)
+Day Master strength: Strong (56.67% support; month 辰 Earth, 相)
+Favourable elements: Wood, Water. Unfavourable: Earth, Metal, Fire
+Pattern: 正印格 Direct Resource pattern
+Symbolic stars: 天乙貴人 Nobleman in day; 文昌 Intelligence in hour; 羊刃 Sword (Goat Blade) in year; 亡神 Death God in hour; 驛馬 Travelling Horse in hour; 國印貴人 National Seal in hour; 福星貴人 Fortune Star in hour; 國印貴人 National Seal in year; 紅鸞 Red Phoenix in hour; 天羅地網 Heaven and Earth Net in month; 天羅地網 Heaven and Earth Net in hour; 寡宿 Lonesome in day
+Void branches (空亡): by day 戌亥, by year 申酉
+Interactions inside the chart: 六沖 戌辰 clash (year+month); 六破 戌未 destruction (year+day); 刑 戌未 punishment (bullying) (year+day); 天干合 戊癸 combine (Fire) (month+hour)
+Palaces: 胎元 己未 天上火; 胎息 丙午 天河水; 命宮 壬申 剑锋金; 身宮 甲戌 山头火
+Ming Gua: 6 乾 Qian, West group, best direction West
+
+### Luck pillars
+- Age 7 (2001): 己巳 Ji Si, stem Indirect Resource 偏印
+- Age 17 (2011): 庚午 Geng Wu, stem Rob Wealth 劫財
+- Age 27 (2021): 辛未 Xin Wei, stem Friend 比肩 ← current
+- Age 37 (2031): 壬申 Ren Shen, stem Hurting Officer 傷官
+- Age 47 (2041): 癸酉 Gui You, stem Eating God 食神
+- Age 57 (2051): 甲戌 Jia Xu, stem Direct Wealth 正財
+- Age 67 (2061): 乙亥 Yi Hai, stem Indirect Wealth 偏財
+- Age 77 (2071): 丙子 Bing Zi, stem Direct Officer 正官
+
+Current year 2026 (Bazi year from 立春 Start of Spring): 丙午 Bing Wu, stem Direct Officer 正官
+App's outlook: current luck pillar challenging, current year mixed
+
+Calculation notes:
+- Day pillar changes at 23:00 (early/late Zi hour not split).
+
+### Machine-readable data
+```json
+{
+  "schema": "bazi-chart/v1",
+  "generatedAt": "2026-12-15T05:00:00.000Z",
+  "subject": {
+    "name": "Po",
+    "gender": "male",
+    "birth": {
+      "localDateTime": "1994-04-15T09:31",
+      "timezone": "Asia/Bangkok",
+      "location": {
+        "longitude": 100.5
+      },
+      "hourKnown": true,
+      "solarTimeCorrected": false
+    }
+  },
+  "input": {
+    "pillars": {
+      "year": {
+        "stem": "甲",
+        "branch": "戌"
+      },
+      "month": {
+        "stem": "戊",
+        "branch": "辰"
+      },
+      "day": {
+        "stem": "辛",
+        "branch": "未"
+      },
+      "hour": {
+        "stem": "癸",
+        "branch": "巳"
+      }
+    },
+    "luckPillars": [
+      {
+        "startAge": 7,
+        "startYear": 2001,
+        "startDate": "2001-03-07",
+        "stem": "己",
+        "branch": "巳"
+      },
+      {
+        "startAge": 17,
+        "startYear": 2011,
+        "startDate": "2011-03-07",
+        "stem": "庚",
+        "branch": "午"
+      },
+      {
+        "startAge": 27,
+        "startYear": 2021,
+        "startDate": "2021-03-07",
+        "stem": "辛",
+        "branch": "未"
+      },
+      {
+        "startAge": 37,
+        "startYear": 2031,
+        "startDate": "2031-03-07",
+        "stem": "壬",
+        "branch": "申"
+      },
+      {
+        "startAge": 47,
+        "startYear": 2041,
+        "startDate": "2041-03-07",
+        "stem": "癸",
+        "branch": "酉"
+      },
+      {
+        "startAge": 57,
+        "startYear": 2051,
+        "startDate": "2051-03-07",
+        "stem": "甲",
+        "branch": "戌"
+      },
+      {
+        "startAge": 67,
+        "startYear": 2061,
+        "startDate": "2061-03-07",
+        "stem": "乙",
+        "branch": "亥"
+      },
+      {
+        "startAge": 77,
+        "startYear": 2071,
+        "startDate": "2071-03-07",
+        "stem": "丙",
+        "branch": "子"
+      }
+    ]
+  },
+  "notes": [
+    "Day pillar changes at 23:00 (early/late Zi hour not split)."
+  ]
+}
+```
+
+==================== Po, reply in th ====================
+
+You are an experienced Bazi (Four Pillars of Destiny) reader. Below is my chart, calculated by my Bazi app.
+
+How to read it:
+- Treat the pillars as correct. Do not recalculate them from the birth date. If something looks inconsistent, point it out instead.
+- If the hour pillar is unknown, say which conclusions depend on it.
+- Start with the Day Master and judge its strength (season, roots, support), then name the useful and unfavourable elements and why.
+- Explain the main Ten Gods patterns and any notable clashes, combinations or punishments between branches.
+- Cover character, career and money, relationships, and health tendencies in practical terms.
+- Then read the current 10-year luck pillar and the current year against the natal chart.
+- Be clear about what is traditional interpretation and what is your judgement. Avoid fatalistic statements.
+- Keep this chart in mind for the rest of our conversation; I will ask follow-up questions and use it for planning.
+- Reply in Thai, in plain language, explaining any Bazi term the first time you use it.
+
+My question or current situation:
+What does 2027 hold?
+
+## My Bazi chart
+
+Name: Po
+Gender: male
+Birth: 1994-04-15T09:31 (Asia/Bangkok)
+Day Master: 辛 Xin (Yin Metal)
+
+| | Hour | Day | Month | Year |
+|---|---|---|---|---|
+| Stem | 癸 Gui (Yin Water) | 辛 Xin (Yin Metal) | 戊 Wu (Yang Earth) | 甲 Jia (Yang Wood) |
+| Branch | 巳 Si (Yin Fire, Snake) | 未 Wei (Yin Earth, Goat) | 辰 Chen (Yang Earth, Dragon) | 戌 Xu (Yang Earth, Dog) |
+| Stem Ten God | Eating God 食神 | Day Master | Direct Resource 正印 | Direct Wealth 正財 |
+| Hidden stems | 丙 Direct Officer 正官, 庚 Rob Wealth 劫財, 戊 Direct Resource 正印 | 己 Indirect Resource 偏印, 丁 Seven Killings 七殺, 乙 Indirect Wealth 偏財 | 戊 Direct Resource 正印, 乙 Indirect Wealth 偏財, 癸 Eating God 食神 | 戊 Direct Resource 正印, 辛 Friend 比肩, 丁 Seven Killings 七殺 |
+
+Element count (visible stems and branches): Wood 1, Fire 1, Earth 4, Metal 1, Water 1
+Element count (including hidden stems, weighted 1 / 0.5 / 0.3): Wood 1.8, Fire 1.8, Earth 4.3, Metal 2, Water 1.3
+Element share (10-point scheme, month branch doubled): Wood 18.89%, Fire 11.11%, Earth 38.89%, Metal 17.78%, Water 13.33%
+Ten Gods share: Direct Resource 32.22%, Friend 14.44%, Eating God 13.33%, Direct Wealth 11.11%, Indirect Wealth 7.78%, Direct Officer 6.67%, Indirect Resource 6.67%, Seven Killings 4.44%, Rob Wealth 3.33%
+
+### The app's own analysis (check it, do not just repeat it)
+Day Master strength: Strong (56.67% support; month 辰 Earth, 相)
+Favourable elements: Wood, Water. Unfavourable: Earth, Metal, Fire
+Pattern: 正印格 Direct Resource pattern
+Symbolic stars: 天乙貴人 Nobleman in day; 文昌 Intelligence in hour; 羊刃 Sword (Goat Blade) in year; 亡神 Death God in hour; 驛馬 Travelling Horse in hour; 國印貴人 National Seal in hour; 福星貴人 Fortune Star in hour; 國印貴人 National Seal in year; 紅鸞 Red Phoenix in hour; 天羅地網 Heaven and Earth Net in month; 天羅地網 Heaven and Earth Net in hour; 寡宿 Lonesome in day
+Void branches (空亡): by day 戌亥, by year 申酉
+Interactions inside the chart: 六沖 戌辰 clash (year+month); 六破 戌未 destruction (year+day); 刑 戌未 punishment (bullying) (year+day); 天干合 戊癸 combine (Fire) (month+hour)
+Palaces: 胎元 己未 天上火; 胎息 丙午 天河水; 命宮 壬申 剑锋金; 身宮 甲戌 山头火
+Ming Gua: 6 乾 Qian, West group, best direction West
+
+### Luck pillars
+- Age 7 (2001): 己巳 Ji Si, stem Indirect Resource 偏印
+- Age 17 (2011): 庚午 Geng Wu, stem Rob Wealth 劫財
+- Age 27 (2021): 辛未 Xin Wei, stem Friend 比肩 ← current
+- Age 37 (2031): 壬申 Ren Shen, stem Hurting Officer 傷官
+- Age 47 (2041): 癸酉 Gui You, stem Eating God 食神
+- Age 57 (2051): 甲戌 Jia Xu, stem Direct Wealth 正財
+- Age 67 (2061): 乙亥 Yi Hai, stem Indirect Wealth 偏財
+- Age 77 (2071): 丙子 Bing Zi, stem Direct Officer 正官
+
+Current year 2026 (Bazi year from 立春 Start of Spring): 丙午 Bing Wu, stem Direct Officer 正官
+App's outlook: current luck pillar challenging, current year mixed
+
+Calculation notes:
+- Day pillar changes at 23:00 (early/late Zi hour not split).
+
+### Machine-readable data
+```json
+{
+  "schema": "bazi-chart/v1",
+  "generatedAt": "2026-12-15T05:00:00.000Z",
+  "subject": {
+    "name": "Po",
+    "gender": "male",
+    "birth": {
+      "localDateTime": "1994-04-15T09:31",
+      "timezone": "Asia/Bangkok",
+      "location": {
+        "longitude": 100.5
+      },
+      "hourKnown": true,
+      "solarTimeCorrected": false
+    }
+  },
+  "input": {
+    "pillars": {
+      "year": {
+        "stem": "甲",
+        "branch": "戌"
+      },
+      "month": {
+        "stem": "戊",
+        "branch": "辰"
+      },
+      "day": {
+        "stem": "辛",
+        "branch": "未"
+      },
+      "hour": {
+        "stem": "癸",
+        "branch": "巳"
+      }
+    },
+    "luckPillars": [
+      {
+        "startAge": 7,
+        "startYear": 2001,
+        "startDate": "2001-03-07",
+        "stem": "己",
+        "branch": "巳"
+      },
+      {
+        "startAge": 17,
+        "startYear": 2011,
+        "startDate": "2011-03-07",
+        "stem": "庚",
+        "branch": "午"
+      },
+      {
+        "startAge": 27,
+        "startYear": 2021,
+        "startDate": "2021-03-07",
+        "stem": "辛",
+        "branch": "未"
+      },
+      {
+        "startAge": 37,
+        "startYear": 2031,
+        "startDate": "2031-03-07",
+        "stem": "壬",
+        "branch": "申"
+      },
+      {
+        "startAge": 47,
+        "startYear": 2041,
+        "startDate": "2041-03-07",
+        "stem": "癸",
+        "branch": "酉"
+      },
+      {
+        "startAge": 57,
+        "startYear": 2051,
+        "startDate": "2051-03-07",
+        "stem": "甲",
+        "branch": "戌"
+      },
+      {
+        "startAge": 67,
+        "startYear": 2061,
+        "startDate": "2061-03-07",
+        "stem": "乙",
+        "branch": "亥"
+      },
+      {
+        "startAge": 77,
+        "startYear": 2071,
+        "startDate": "2071-03-07",
+        "stem": "丙",
+        "branch": "子"
+      }
+    ]
+  },
+  "notes": [
+    "Day pillar changes at 23:00 (early/late Zi hour not split)."
+  ]
+}
+```
+
+==================== London 1987, reply in en ====================
+
+You are an experienced Bazi (Four Pillars of Destiny) reader. Below is my chart, calculated by my Bazi app.
+
+How to read it:
+- Treat the pillars as correct. Do not recalculate them from the birth date. If something looks inconsistent, point it out instead.
+- If the hour pillar is unknown, say which conclusions depend on it.
+- Start with the Day Master and judge its strength (season, roots, support), then name the useful and unfavourable elements and why.
+- Explain the main Ten Gods patterns and any notable clashes, combinations or punishments between branches.
+- Cover character, career and money, relationships, and health tendencies in practical terms.
+- Then read the current 10-year luck pillar and the current year against the natal chart.
+- Be clear about what is traditional interpretation and what is your judgement. Avoid fatalistic statements.
+- Keep this chart in mind for the rest of our conversation; I will ask follow-up questions and use it for planning.
+- Reply in British English, in plain language, explaining any Bazi term the first time you use it.
+
+My question or current situation:
+What does 2027 hold?
+
+## My Bazi chart
+
+Name: London 1987
+Gender: female
+Birth: 1987-11-03T22:10 (Europe/London)
+Day Master: 丙 Bing (Yang Fire)
+
+| | Hour | Day | Month | Year |
+|---|---|---|---|---|
+| Stem | 己 Ji (Yin Earth) | 丙 Bing (Yang Fire) | 庚 Geng (Yang Metal) | 丁 Ding (Yin Fire) |
+| Branch | 亥 Hai (Yin Water, Pig) | 辰 Chen (Yang Earth, Dragon) | 戌 Xu (Yang Earth, Dog) | 卯 Mao (Yin Wood, Rabbit) |
+| Stem Ten God | Hurting Officer 傷官 | Day Master | Indirect Wealth 偏財 | Rob Wealth 劫財 |
+| Hidden stems | 壬 Seven Killings 七殺, 甲 Indirect Resource 偏印 | 戊 Eating God 食神, 乙 Direct Resource 正印, 癸 Direct Officer 正官 | 戊 Eating God 食神, 辛 Direct Wealth 正財, 丁 Rob Wealth 劫財 | 乙 Direct Resource 正印 |
+
+Element count (visible stems and branches): Wood 1, Fire 2, Earth 3, Metal 1, Water 1
+Element count (including hidden stems, weighted 1 / 0.5 / 0.3): Wood 2, Fire 2.3, Earth 3, Metal 1.5, Water 1.3
+Element share (10-point scheme, month branch doubled): Wood 17.78%, Fire 24.44%, Earth 31.11%, Metal 17.78%, Water 8.89%
+Ten Gods share: Eating God 20%, Direct Resource 14.44%, Rob Wealth 13.33%, Friend 11.11%, Hurting Officer 11.11%, Indirect Wealth 11.11%, Seven Killings 7.78%, Direct Wealth 6.67%, Indirect Resource 3.33%, Direct Officer 1.11%
+
+### The app's own analysis (check it, do not just repeat it)
+Day Master strength: Weak (42.22% support; month 戌 Earth, 休)
+Favourable elements: Wood, Fire. Unfavourable: Earth, Metal, Water
+Pattern: 食神格 Eating God pattern
+Symbolic stars: 天乙貴人 Nobleman in hour; 太極貴人 Tai Ji Nobleman in year; 天乙貴人 Nobleman in hour; 太極貴人 Tai Ji Nobleman in year; 亡神 Death God in hour; 福星貴人 Fortune Star in month; 天德貴人 Heavenly Virtue in day; 月德貴人 Monthly Virtue in day; 天羅地網 Heaven and Earth Net in month; 天羅地網 Heaven and Earth Net in hour; 日德 Day Virtue in day
+Void branches (空亡): by day 子丑, by year 戌亥
+Interactions inside the chart: 六合 卯戌 combine (Fire) (year+month); 六害 卯辰 harm (year+day); 六沖 戌辰 clash (month+day); 半合 亥卯 half Wood frame (hour+year)
+Palaces: 胎元 辛丑 壁上土; 胎息 辛酉 石榴木; 命宮 戊申 大驿土; 身宮 庚戌 钗钏金
+Ming Gua: 2 坤 Kun, West group, best direction North-east
+
+### Luck pillars
+- Age 2 (1989): 辛亥 Xin Hai, stem Direct Wealth 正財
+- Age 12 (1999): 壬子 Ren Zi, stem Seven Killings 七殺
+- Age 22 (2009): 癸丑 Gui Chou, stem Direct Officer 正官
+- Age 32 (2019): 甲寅 Jia Yin, stem Indirect Resource 偏印 ← current
+- Age 42 (2029): 乙卯 Yi Mao, stem Direct Resource 正印
+- Age 52 (2039): 丙辰 Bing Chen, stem Friend 比肩
+- Age 62 (2049): 丁巳 Ding Si, stem Rob Wealth 劫財
+- Age 72 (2059): 戊午 Wu Wu, stem Eating God 食神
+
+Current year 2026 (Bazi year from 立春 Start of Spring): 丙午 Bing Wu, stem Friend 比肩
+App's outlook: current luck pillar favourable, current year favourable
+
+Calculation notes:
+- Day pillar changes at 23:00 (early/late Zi hour not split).
+
+### Machine-readable data
+```json
+{
+  "schema": "bazi-chart/v1",
+  "generatedAt": "2026-12-15T05:00:00.000Z",
+  "subject": {
+    "name": "London 1987",
+    "gender": "female",
+    "birth": {
+      "localDateTime": "1987-11-03T22:10",
+      "timezone": "Europe/London",
+      "location": {
+        "longitude": -0.13
+      },
+      "hourKnown": true,
+      "solarTimeCorrected": false
+    }
+  },
+  "input": {
+    "pillars": {
+      "year": {
+        "stem": "丁",
+        "branch": "卯"
+      },
+      "month": {
+        "stem": "庚",
+        "branch": "戌"
+      },
+      "day": {
+        "stem": "丙",
+        "branch": "辰"
+      },
+      "hour": {
+        "stem": "己",
+        "branch": "亥"
+      }
+    },
+    "luckPillars": [
+      {
+        "startAge": 2,
+        "startYear": 1989,
+        "startDate": "1989-03-14",
+        "stem": "辛",
+        "branch": "亥"
+      },
+      {
+        "startAge": 12,
+        "startYear": 1999,
+        "startDate": "1999-03-14",
+        "stem": "壬",
+        "branch": "子"
+      },
+      {
+        "startAge": 22,
+        "startYear": 2009,
+        "startDate": "2009-03-14",
+        "stem": "癸",
+        "branch": "丑"
+      },
+      {
+        "startAge": 32,
+        "startYear": 2019,
+        "startDate": "2019-03-14",
+        "stem": "甲",
+        "branch": "寅"
+      },
+      {
+        "startAge": 42,
+        "startYear": 2029,
+        "startDate": "2029-03-14",
+        "stem": "乙",
+        "branch": "卯"
+      },
+      {
+        "startAge": 52,
+        "startYear": 2039,
+        "startDate": "2039-03-14",
+        "stem": "丙",
+        "branch": "辰"
+      },
+      {
+        "startAge": 62,
+        "startYear": 2049,
+        "startDate": "2049-03-14",
+        "stem": "丁",
+        "branch": "巳"
+      },
+      {
+        "startAge": 72,
+        "startYear": 2059,
+        "startDate": "2059-03-14",
+        "stem": "戊",
+        "branch": "午"
+      }
+    ]
+  },
+  "notes": [
+    "Day pillar changes at 23:00 (early/late Zi hour not split)."
+  ]
+}
+```
+
+==================== London 1987, reply in th ====================
+
+You are an experienced Bazi (Four Pillars of Destiny) reader. Below is my chart, calculated by my Bazi app.
+
+How to read it:
+- Treat the pillars as correct. Do not recalculate them from the birth date. If something looks inconsistent, point it out instead.
+- If the hour pillar is unknown, say which conclusions depend on it.
+- Start with the Day Master and judge its strength (season, roots, support), then name the useful and unfavourable elements and why.
+- Explain the main Ten Gods patterns and any notable clashes, combinations or punishments between branches.
+- Cover character, career and money, relationships, and health tendencies in practical terms.
+- Then read the current 10-year luck pillar and the current year against the natal chart.
+- Be clear about what is traditional interpretation and what is your judgement. Avoid fatalistic statements.
+- Keep this chart in mind for the rest of our conversation; I will ask follow-up questions and use it for planning.
+- Reply in Thai, in plain language, explaining any Bazi term the first time you use it.
+
+My question or current situation:
+What does 2027 hold?
+
+## My Bazi chart
+
+Name: London 1987
+Gender: female
+Birth: 1987-11-03T22:10 (Europe/London)
+Day Master: 丙 Bing (Yang Fire)
+
+| | Hour | Day | Month | Year |
+|---|---|---|---|---|
+| Stem | 己 Ji (Yin Earth) | 丙 Bing (Yang Fire) | 庚 Geng (Yang Metal) | 丁 Ding (Yin Fire) |
+| Branch | 亥 Hai (Yin Water, Pig) | 辰 Chen (Yang Earth, Dragon) | 戌 Xu (Yang Earth, Dog) | 卯 Mao (Yin Wood, Rabbit) |
+| Stem Ten God | Hurting Officer 傷官 | Day Master | Indirect Wealth 偏財 | Rob Wealth 劫財 |
+| Hidden stems | 壬 Seven Killings 七殺, 甲 Indirect Resource 偏印 | 戊 Eating God 食神, 乙 Direct Resource 正印, 癸 Direct Officer 正官 | 戊 Eating God 食神, 辛 Direct Wealth 正財, 丁 Rob Wealth 劫財 | 乙 Direct Resource 正印 |
+
+Element count (visible stems and branches): Wood 1, Fire 2, Earth 3, Metal 1, Water 1
+Element count (including hidden stems, weighted 1 / 0.5 / 0.3): Wood 2, Fire 2.3, Earth 3, Metal 1.5, Water 1.3
+Element share (10-point scheme, month branch doubled): Wood 17.78%, Fire 24.44%, Earth 31.11%, Metal 17.78%, Water 8.89%
+Ten Gods share: Eating God 20%, Direct Resource 14.44%, Rob Wealth 13.33%, Friend 11.11%, Hurting Officer 11.11%, Indirect Wealth 11.11%, Seven Killings 7.78%, Direct Wealth 6.67%, Indirect Resource 3.33%, Direct Officer 1.11%
+
+### The app's own analysis (check it, do not just repeat it)
+Day Master strength: Weak (42.22% support; month 戌 Earth, 休)
+Favourable elements: Wood, Fire. Unfavourable: Earth, Metal, Water
+Pattern: 食神格 Eating God pattern
+Symbolic stars: 天乙貴人 Nobleman in hour; 太極貴人 Tai Ji Nobleman in year; 天乙貴人 Nobleman in hour; 太極貴人 Tai Ji Nobleman in year; 亡神 Death God in hour; 福星貴人 Fortune Star in month; 天德貴人 Heavenly Virtue in day; 月德貴人 Monthly Virtue in day; 天羅地網 Heaven and Earth Net in month; 天羅地網 Heaven and Earth Net in hour; 日德 Day Virtue in day
+Void branches (空亡): by day 子丑, by year 戌亥
+Interactions inside the chart: 六合 卯戌 combine (Fire) (year+month); 六害 卯辰 harm (year+day); 六沖 戌辰 clash (month+day); 半合 亥卯 half Wood frame (hour+year)
+Palaces: 胎元 辛丑 壁上土; 胎息 辛酉 石榴木; 命宮 戊申 大驿土; 身宮 庚戌 钗钏金
+Ming Gua: 2 坤 Kun, West group, best direction North-east
+
+### Luck pillars
+- Age 2 (1989): 辛亥 Xin Hai, stem Direct Wealth 正財
+- Age 12 (1999): 壬子 Ren Zi, stem Seven Killings 七殺
+- Age 22 (2009): 癸丑 Gui Chou, stem Direct Officer 正官
+- Age 32 (2019): 甲寅 Jia Yin, stem Indirect Resource 偏印 ← current
+- Age 42 (2029): 乙卯 Yi Mao, stem Direct Resource 正印
+- Age 52 (2039): 丙辰 Bing Chen, stem Friend 比肩
+- Age 62 (2049): 丁巳 Ding Si, stem Rob Wealth 劫財
+- Age 72 (2059): 戊午 Wu Wu, stem Eating God 食神
+
+Current year 2026 (Bazi year from 立春 Start of Spring): 丙午 Bing Wu, stem Friend 比肩
+App's outlook: current luck pillar favourable, current year favourable
+
+Calculation notes:
+- Day pillar changes at 23:00 (early/late Zi hour not split).
+
+### Machine-readable data
+```json
+{
+  "schema": "bazi-chart/v1",
+  "generatedAt": "2026-12-15T05:00:00.000Z",
+  "subject": {
+    "name": "London 1987",
+    "gender": "female",
+    "birth": {
+      "localDateTime": "1987-11-03T22:10",
+      "timezone": "Europe/London",
+      "location": {
+        "longitude": -0.13
+      },
+      "hourKnown": true,
+      "solarTimeCorrected": false
+    }
+  },
+  "input": {
+    "pillars": {
+      "year": {
+        "stem": "丁",
+        "branch": "卯"
+      },
+      "month": {
+        "stem": "庚",
+        "branch": "戌"
+      },
+      "day": {
+        "stem": "丙",
+        "branch": "辰"
+      },
+      "hour": {
+        "stem": "己",
+        "branch": "亥"
+      }
+    },
+    "luckPillars": [
+      {
+        "startAge": 2,
+        "startYear": 1989,
+        "startDate": "1989-03-14",
+        "stem": "辛",
+        "branch": "亥"
+      },
+      {
+        "startAge": 12,
+        "startYear": 1999,
+        "startDate": "1999-03-14",
+        "stem": "壬",
+        "branch": "子"
+      },
+      {
+        "startAge": 22,
+        "startYear": 2009,
+        "startDate": "2009-03-14",
+        "stem": "癸",
+        "branch": "丑"
+      },
+      {
+        "startAge": 32,
+        "startYear": 2019,
+        "startDate": "2019-03-14",
+        "stem": "甲",
+        "branch": "寅"
+      },
+      {
+        "startAge": 42,
+        "startYear": 2029,
+        "startDate": "2029-03-14",
+        "stem": "乙",
+        "branch": "卯"
+      },
+      {
+        "startAge": 52,
+        "startYear": 2039,
+        "startDate": "2039-03-14",
+        "stem": "丙",
+        "branch": "辰"
+      },
+      {
+        "startAge": 62,
+        "startYear": 2049,
+        "startDate": "2049-03-14",
+        "stem": "丁",
+        "branch": "巳"
+      },
+      {
+        "startAge": 72,
+        "startYear": 2059,
+        "startDate": "2059-03-14",
+        "stem": "戊",
+        "branch": "午"
+      }
+    ]
+  },
+  "notes": [
+    "Day pillar changes at 23:00 (early/late Zi hour not split)."
+  ]
+}
+```
+
+==================== Tokyo 2000, no time, reply in en ====================
+
+You are an experienced Bazi (Four Pillars of Destiny) reader. Below is my chart, calculated by my Bazi app.
+
+How to read it:
+- Treat the pillars as correct. Do not recalculate them from the birth date. If something looks inconsistent, point it out instead.
+- If the hour pillar is unknown, say which conclusions depend on it.
+- Start with the Day Master and judge its strength (season, roots, support), then name the useful and unfavourable elements and why.
+- Explain the main Ten Gods patterns and any notable clashes, combinations or punishments between branches.
+- Cover character, career and money, relationships, and health tendencies in practical terms.
+- Then read the current 10-year luck pillar and the current year against the natal chart.
+- Be clear about what is traditional interpretation and what is your judgement. Avoid fatalistic statements.
+- Keep this chart in mind for the rest of our conversation; I will ask follow-up questions and use it for planning.
+- Reply in British English, in plain language, explaining any Bazi term the first time you use it.
+
+My question or current situation:
+What does 2027 hold?
+
+## My Bazi chart
+
+Name: Tokyo 2000, no time
+Gender: male
+Birth: 2000-02-29T12:00 (Asia/Tokyo)
+Day Master: 丁 Ding (Yin Fire)
+
+| | Hour | Day | Month | Year |
+|---|---|---|---|---|
+| Stem | 丙 Bing (Yang Fire) | 丁 Ding (Yin Fire) | 戊 Wu (Yang Earth) | 庚 Geng (Yang Metal) |
+| Branch | 午 Wu (Yang Fire, Horse) | 巳 Si (Yin Fire, Snake) | 寅 Yin (Yang Wood, Tiger) | 辰 Chen (Yang Earth, Dragon) |
+| Stem Ten God | Rob Wealth 劫財 | Day Master | Hurting Officer 傷官 | Direct Wealth 正財 |
+| Hidden stems | 丁 Friend 比肩, 己 Eating God 食神 | 丙 Rob Wealth 劫財, 庚 Direct Wealth 正財, 戊 Hurting Officer 傷官 | 甲 Direct Resource 正印, 丙 Rob Wealth 劫財, 戊 Hurting Officer 傷官 | 戊 Hurting Officer 傷官, 乙 Indirect Resource 偏印, 癸 Seven Killings 七殺 |
+
+Element count (visible stems and branches): Wood 1, Fire 4, Earth 2, Metal 1, Water 0
+Element count (including hidden stems, weighted 1 / 0.5 / 0.3): Wood 1.5, Fire 4.5, Earth 3.1, Metal 1.5, Water 0.3
+Element share (10-point scheme, month branch doubled): Wood 16.67%, Fire 43.33%, Earth 24.44%, Metal 14.44%, Water 1.11%
+Ten Gods share: Rob Wealth 24.44%, Hurting Officer 21.11%, Friend 18.89%, Direct Wealth 14.44%, Direct Resource 13.33%, Eating God 3.33%, Indirect Resource 3.33%, Seven Killings 1.11%
+
+### The app's own analysis (check it, do not just repeat it)
+Day Master strength: Strong (60% support; month 寅 Wood, 相)
+Favourable elements: Water, Earth, Metal. Unfavourable: Fire, Wood
+Pattern: 傷官格 Hurting Officer pattern
+Symbolic stars: 太極貴人 Tai Ji Nobleman in month; 祿神 Prosperity in hour; 驛馬 Travelling Horse in month; 劫煞 Robbing in day; 桃花 Peach Blossom in hour; 劫煞 Robbing in month; 國印貴人 National Seal in month; 國印貴人 National Seal in year; 福星貴人 Fortune Star in hour; 天德貴人 Heavenly Virtue in day; 月德貴人 Monthly Virtue in hour; 天喜 Heavenly Happiness in day; 災煞 Disaster in hour; 天羅地網 Heaven and Earth Net in year; 天羅地網 Heaven and Earth Net in day; 孤鸞 Lonely Phoenix in day; 孤辰 Solitary in day
+Void branches (空亡): by day 子丑, by year 申酉
+Interactions inside the chart: 六害 寅巳 harm (month+day); 刑 寅巳 punishment (ungrateful) (month+day); 半合 寅午 half Fire frame (month+hour)
+Palaces: 胎元 己巳 大林木; 胎息 壬申 剑锋金; 命宮 乙酉 泉中水; 身宮 乙酉 泉中水
+Ming Gua: 9 離 Li, East group, best direction East
+
+### Luck pillars
+- Age 1 (2001): 己卯 Ji Mao, stem Eating God 食神
+- Age 11 (2011): 庚辰 Geng Chen, stem Direct Wealth 正財
+- Age 21 (2021): 辛巳 Xin Si, stem Indirect Wealth 偏財 ← current
+- Age 31 (2031): 壬午 Ren Wu, stem Direct Officer 正官
+- Age 41 (2041): 癸未 Gui Wei, stem Seven Killings 七殺
+- Age 51 (2051): 甲申 Jia Shen, stem Direct Resource 正印
+- Age 61 (2061): 乙酉 Yi You, stem Indirect Resource 偏印
+- Age 71 (2071): 丙戌 Bing Xu, stem Rob Wealth 劫財
+
+Current year 2026 (Bazi year from 立春 Start of Spring): 丙午 Bing Wu, stem Rob Wealth 劫財
+App's outlook: current luck pillar mixed, current year challenging
+
+Calculation notes:
+- Day pillar changes at 23:00 (early/late Zi hour not split).
+
+### Machine-readable data
+```json
+{
+  "schema": "bazi-chart/v1",
+  "generatedAt": "2026-12-15T05:00:00.000Z",
+  "subject": {
+    "name": "Tokyo 2000, no time",
+    "gender": "male",
+    "birth": {
+      "localDateTime": "2000-02-29T12:00",
+      "timezone": "Asia/Tokyo",
+      "location": {
+        "longitude": 139.7
+      },
+      "hourKnown": true,
+      "solarTimeCorrected": false
+    }
+  },
+  "input": {
+    "pillars": {
+      "year": {
+        "stem": "庚",
+        "branch": "辰"
+      },
+      "month": {
+        "stem": "戊",
+        "branch": "寅"
+      },
+      "day": {
+        "stem": "丁",
+        "branch": "巳"
+      },
+      "hour": {
+        "stem": "丙",
+        "branch": "午"
+      }
+    },
+    "luckPillars": [
+      {
+        "startAge": 1,
+        "startYear": 2001,
+        "startDate": "2001-11-07",
+        "stem": "己",
+        "branch": "卯"
+      },
+      {
+        "startAge": 11,
+        "startYear": 2011,
+        "startDate": "2011-11-07",
+        "stem": "庚",
+        "branch": "辰"
+      },
+      {
+        "startAge": 21,
+        "startYear": 2021,
+        "startDate": "2021-11-07",
+        "stem": "辛",
+        "branch": "巳"
+      },
+      {
+        "startAge": 31,
+        "startYear": 2031,
+        "startDate": "2031-11-07",
+        "stem": "壬",
+        "branch": "午"
+      },
+      {
+        "startAge": 41,
+        "startYear": 2041,
+        "startDate": "2041-11-07",
+        "stem": "癸",
+        "branch": "未"
+      },
+      {
+        "startAge": 51,
+        "startYear": 2051,
+        "startDate": "2051-11-07",
+        "stem": "甲",
+        "branch": "申"
+      },
+      {
+        "startAge": 61,
+        "startYear": 2061,
+        "startDate": "2061-11-07",
+        "stem": "乙",
+        "branch": "酉"
+      },
+      {
+        "startAge": 71,
+        "startYear": 2071,
+        "startDate": "2071-11-07",
+        "stem": "丙",
+        "branch": "戌"
+      }
+    ]
+  },
+  "notes": [
+    "Day pillar changes at 23:00 (early/late Zi hour not split)."
+  ]
+}
+```
+
+==================== Tokyo 2000, no time, reply in th ====================
+
+You are an experienced Bazi (Four Pillars of Destiny) reader. Below is my chart, calculated by my Bazi app.
+
+How to read it:
+- Treat the pillars as correct. Do not recalculate them from the birth date. If something looks inconsistent, point it out instead.
+- If the hour pillar is unknown, say which conclusions depend on it.
+- Start with the Day Master and judge its strength (season, roots, support), then name the useful and unfavourable elements and why.
+- Explain the main Ten Gods patterns and any notable clashes, combinations or punishments between branches.
+- Cover character, career and money, relationships, and health tendencies in practical terms.
+- Then read the current 10-year luck pillar and the current year against the natal chart.
+- Be clear about what is traditional interpretation and what is your judgement. Avoid fatalistic statements.
+- Keep this chart in mind for the rest of our conversation; I will ask follow-up questions and use it for planning.
+- Reply in Thai, in plain language, explaining any Bazi term the first time you use it.
+
+My question or current situation:
+What does 2027 hold?
+
+## My Bazi chart
+
+Name: Tokyo 2000, no time
+Gender: male
+Birth: 2000-02-29T12:00 (Asia/Tokyo)
+Day Master: 丁 Ding (Yin Fire)
+
+| | Hour | Day | Month | Year |
+|---|---|---|---|---|
+| Stem | 丙 Bing (Yang Fire) | 丁 Ding (Yin Fire) | 戊 Wu (Yang Earth) | 庚 Geng (Yang Metal) |
+| Branch | 午 Wu (Yang Fire, Horse) | 巳 Si (Yin Fire, Snake) | 寅 Yin (Yang Wood, Tiger) | 辰 Chen (Yang Earth, Dragon) |
+| Stem Ten God | Rob Wealth 劫財 | Day Master | Hurting Officer 傷官 | Direct Wealth 正財 |
+| Hidden stems | 丁 Friend 比肩, 己 Eating God 食神 | 丙 Rob Wealth 劫財, 庚 Direct Wealth 正財, 戊 Hurting Officer 傷官 | 甲 Direct Resource 正印, 丙 Rob Wealth 劫財, 戊 Hurting Officer 傷官 | 戊 Hurting Officer 傷官, 乙 Indirect Resource 偏印, 癸 Seven Killings 七殺 |
+
+Element count (visible stems and branches): Wood 1, Fire 4, Earth 2, Metal 1, Water 0
+Element count (including hidden stems, weighted 1 / 0.5 / 0.3): Wood 1.5, Fire 4.5, Earth 3.1, Metal 1.5, Water 0.3
+Element share (10-point scheme, month branch doubled): Wood 16.67%, Fire 43.33%, Earth 24.44%, Metal 14.44%, Water 1.11%
+Ten Gods share: Rob Wealth 24.44%, Hurting Officer 21.11%, Friend 18.89%, Direct Wealth 14.44%, Direct Resource 13.33%, Eating God 3.33%, Indirect Resource 3.33%, Seven Killings 1.11%
+
+### The app's own analysis (check it, do not just repeat it)
+Day Master strength: Strong (60% support; month 寅 Wood, 相)
+Favourable elements: Water, Earth, Metal. Unfavourable: Fire, Wood
+Pattern: 傷官格 Hurting Officer pattern
+Symbolic stars: 太極貴人 Tai Ji Nobleman in month; 祿神 Prosperity in hour; 驛馬 Travelling Horse in month; 劫煞 Robbing in day; 桃花 Peach Blossom in hour; 劫煞 Robbing in month; 國印貴人 National Seal in month; 國印貴人 National Seal in year; 福星貴人 Fortune Star in hour; 天德貴人 Heavenly Virtue in day; 月德貴人 Monthly Virtue in hour; 天喜 Heavenly Happiness in day; 災煞 Disaster in hour; 天羅地網 Heaven and Earth Net in year; 天羅地網 Heaven and Earth Net in day; 孤鸞 Lonely Phoenix in day; 孤辰 Solitary in day
+Void branches (空亡): by day 子丑, by year 申酉
+Interactions inside the chart: 六害 寅巳 harm (month+day); 刑 寅巳 punishment (ungrateful) (month+day); 半合 寅午 half Fire frame (month+hour)
+Palaces: 胎元 己巳 大林木; 胎息 壬申 剑锋金; 命宮 乙酉 泉中水; 身宮 乙酉 泉中水
+Ming Gua: 9 離 Li, East group, best direction East
+
+### Luck pillars
+- Age 1 (2001): 己卯 Ji Mao, stem Eating God 食神
+- Age 11 (2011): 庚辰 Geng Chen, stem Direct Wealth 正財
+- Age 21 (2021): 辛巳 Xin Si, stem Indirect Wealth 偏財 ← current
+- Age 31 (2031): 壬午 Ren Wu, stem Direct Officer 正官
+- Age 41 (2041): 癸未 Gui Wei, stem Seven Killings 七殺
+- Age 51 (2051): 甲申 Jia Shen, stem Direct Resource 正印
+- Age 61 (2061): 乙酉 Yi You, stem Indirect Resource 偏印
+- Age 71 (2071): 丙戌 Bing Xu, stem Rob Wealth 劫財
+
+Current year 2026 (Bazi year from 立春 Start of Spring): 丙午 Bing Wu, stem Rob Wealth 劫財
+App's outlook: current luck pillar mixed, current year challenging
+
+Calculation notes:
+- Day pillar changes at 23:00 (early/late Zi hour not split).
+
+### Machine-readable data
+```json
+{
+  "schema": "bazi-chart/v1",
+  "generatedAt": "2026-12-15T05:00:00.000Z",
+  "subject": {
+    "name": "Tokyo 2000, no time",
+    "gender": "male",
+    "birth": {
+      "localDateTime": "2000-02-29T12:00",
+      "timezone": "Asia/Tokyo",
+      "location": {
+        "longitude": 139.7
+      },
+      "hourKnown": true,
+      "solarTimeCorrected": false
+    }
+  },
+  "input": {
+    "pillars": {
+      "year": {
+        "stem": "庚",
+        "branch": "辰"
+      },
+      "month": {
+        "stem": "戊",
+        "branch": "寅"
+      },
+      "day": {
+        "stem": "丁",
+        "branch": "巳"
+      },
+      "hour": {
+        "stem": "丙",
+        "branch": "午"
+      }
+    },
+    "luckPillars": [
+      {
+        "startAge": 1,
+        "startYear": 2001,
+        "startDate": "2001-11-07",
+        "stem": "己",
+        "branch": "卯"
+      },
+      {
+        "startAge": 11,
+        "startYear": 2011,
+        "startDate": "2011-11-07",
+        "stem": "庚",
+        "branch": "辰"
+      },
+      {
+        "startAge": 21,
+        "startYear": 2021,
+        "startDate": "2021-11-07",
+        "stem": "辛",
+        "branch": "巳"
+      },
+      {
+        "startAge": 31,
+        "startYear": 2031,
+        "startDate": "2031-11-07",
+        "stem": "壬",
+        "branch": "午"
+      },
+      {
+        "startAge": 41,
+        "startYear": 2041,
+        "startDate": "2041-11-07",
+        "stem": "癸",
+        "branch": "未"
+      },
+      {
+        "startAge": 51,
+        "startYear": 2051,
+        "startDate": "2051-11-07",
+        "stem": "甲",
+        "branch": "申"
+      },
+      {
+        "startAge": 61,
+        "startYear": 2061,
+        "startDate": "2061-11-07",
+        "stem": "乙",
+        "branch": "酉"
+      },
+      {
+        "startAge": 71,
+        "startYear": 2071,
+        "startDate": "2071-11-07",
+        "stem": "丙",
+        "branch": "戌"
+      }
+    ]
+  },
+  "notes": [
+    "Day pillar changes at 23:00 (early/late Zi hour not split)."
+  ]
+}
+```

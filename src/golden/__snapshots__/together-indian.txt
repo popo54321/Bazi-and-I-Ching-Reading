@@ -1,0 +1,248 @@
+
+==================== Po (en) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "Lagna (rising sign)",
+          "value": "Vrishabha (Taurus)"
+        },
+        {
+          "label": "Moon nakshatra",
+          "value": "Rohini, in Vrishabha"
+        },
+        {
+          "label": "Dasha now",
+          "value": "Jupiter–Jupiter, until 2027-04-19"
+        },
+        {
+          "label": "Sade Sati",
+          "value": "next from 2027-06 to 2034-07"
+        }
+      ],
+      "headline": "Vrishabha lagna, Moon in Vrishabha in Rohini; Jupiter–Jupiter period now",
+      "id": "vedic",
+      "name": "Vedic astrology",
+      "native": "ज्योतिष"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "agree",
+      "text": "Thai astrology puts your ลัคนา in Taurus; Vedic astrology puts your lagna in Taurus. The Thai chart agrees.",
+      "title": "Across traditions: rising sign"
+    },
+    {
+      "kind": "agree",
+      "text": "Your Moon is in Taurus in the Thai chart and Taurus in the Vedic chart, so both read your feelings the same way.",
+      "title": "Across traditions: Moon sign"
+    }
+  ]
+}
+
+==================== Po (th) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "ลัคนา",
+          "value": "ราศีพฤษภ"
+        },
+        {
+          "label": "ฤกษ์ของดาวจันทร์",
+          "value": "ฤกษ์โรหิณี ในราศีพฤษภ"
+        },
+        {
+          "label": "ทศาตอนนี้",
+          "value": "พฤหัสบดี–พฤหัสบดี ถึง 19 เม.ย. 2027"
+        },
+        {
+          "label": "สาเฑสาตี (เสาร์เจ็ดปีครึ่ง)",
+          "value": "รอบหน้า มิ.ย. 2027 ถึง ก.ค. 2034"
+        }
+      ],
+      "headline": "ลัคนาราศีพฤษภ · ดาวจันทร์ราศีพฤษภ ฤกษ์โรหิณี · ตอนนี้อยู่ในทศาดาวพฤหัสบดี–ดาวพฤหัสบดี",
+      "id": "vedic",
+      "name": "โหราศาสตร์ฮินดู",
+      "native": "ज्योतिष"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "agree",
+      "text": "โหราศาสตร์ไทยให้ลัคนาของคุณอยู่ราศีพฤษภ โหราศาสตร์ฮินดูให้ลัคนาอยู่ราศีพฤษภ ดวงแบบไทยก็ตรงกัน",
+      "title": "เทียบกับสายอื่น: ลัคนา"
+    },
+    {
+      "kind": "agree",
+      "text": "ดาวจันทร์ของคุณอยู่ราศีพฤษภในดวงแบบไทย และอยู่ราศีพฤษภในดวงแบบฮินดู ทั้งสองแบบจึงอ่านเรื่องจิตใจของคุณเหมือนกัน",
+      "title": "เทียบกับสายอื่น: ราศีของดาวจันทร์"
+    }
+  ]
+}
+
+==================== London 1987 (en) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "Lagna (rising sign)",
+          "value": "Karka (Cancer)"
+        },
+        {
+          "label": "Moon nakshatra",
+          "value": "Revati, in Meena"
+        },
+        {
+          "label": "Dasha now",
+          "value": "Sun–Venus, until 2027-03-06"
+        },
+        {
+          "label": "Sade Sati",
+          "value": "running until 2030-04-17"
+        }
+      ],
+      "headline": "Karka lagna, Moon in Meena in Revati; Sun–Venus period now; Sade Sati running",
+      "id": "vedic",
+      "name": "Vedic astrology",
+      "native": "ज्योतिष"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "differ",
+      "text": "Thai astrology puts your ลัคนา in Gemini; Vedic astrology puts your lagna in Cancer. They differ because Thai astrology uses the สุริยยาตร์ star positions and Vedic the Lahiri ayanamsa, a few degrees apart, which matters near a sign edge.",
+      "title": "Across traditions: rising sign"
+    },
+    {
+      "kind": "agree",
+      "text": "Your Moon is in Pisces in the Thai chart and Pisces in the Vedic chart, so both read your feelings the same way.",
+      "title": "Across traditions: Moon sign"
+    }
+  ]
+}
+
+==================== London 1987 (th) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "ลัคนา",
+          "value": "ราศีกรกฎ"
+        },
+        {
+          "label": "ฤกษ์ของดาวจันทร์",
+          "value": "ฤกษ์เรวตี ในราศีมีน"
+        },
+        {
+          "label": "ทศาตอนนี้",
+          "value": "อาทิตย์–ศุกร์ ถึง 6 มี.ค. 2027"
+        },
+        {
+          "label": "สาเฑสาตี (เสาร์เจ็ดปีครึ่ง)",
+          "value": "กำลังเกิดอยู่ ถึง 17 เม.ย. 2030"
+        }
+      ],
+      "headline": "ลัคนาราศีกรกฎ · ดาวจันทร์ราศีมีน ฤกษ์เรวตี · ตอนนี้อยู่ในทศาดาวอาทิตย์–ดาวศุกร์ · อยู่ในสาเฑสาตี",
+      "id": "vedic",
+      "name": "โหราศาสตร์ฮินดู",
+      "native": "ज्योतिष"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "differ",
+      "text": "โหราศาสตร์ไทยให้ลัคนาของคุณอยู่ราศีมิถุน โหราศาสตร์ฮินดูให้ลัคนาอยู่ราศีกรกฎ ที่ต่างกันเพราะโหราศาสตร์ไทยใช้ตำแหน่งดาวแบบสุริยยาตร์ ส่วนโหราศาสตร์ฮินดูใช้อายนางศะลาหิรี ต่างกันไม่กี่องศา แต่มีผลเมื่อดาวอยู่ใกล้ขอบราศี",
+      "title": "เทียบกับสายอื่น: ลัคนา"
+    },
+    {
+      "kind": "agree",
+      "text": "ดาวจันทร์ของคุณอยู่ราศีมีนในดวงแบบไทย และอยู่ราศีมีนในดวงแบบฮินดู ทั้งสองแบบจึงอ่านเรื่องจิตใจของคุณเหมือนกัน",
+      "title": "เทียบกับสายอื่น: ราศีของดาวจันทร์"
+    }
+  ]
+}
+
+==================== Tokyo 2000, no time (en) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "Chandra lagna (Moon as first house)",
+          "value": "Dhanu (Sagittarius)"
+        },
+        {
+          "label": "Moon nakshatra",
+          "value": "Mula, in Dhanu"
+        },
+        {
+          "label": "Dasha now",
+          "value": "Sun–Saturn, until 2027-02-26"
+        },
+        {
+          "label": "Sade Sati",
+          "value": "next from 2043-12 to 2052-02"
+        }
+      ],
+      "headline": "Dhanu Moon (no lagna), Moon in Dhanu in Mula; Sun–Saturn period now",
+      "id": "vedic",
+      "name": "Vedic astrology",
+      "native": "ज्योतिष"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "agree",
+      "text": "Your Moon is in Sagittarius in the Thai chart and Sagittarius in the Vedic chart, so both read your feelings the same way.",
+      "title": "Across traditions: Moon sign"
+    }
+  ]
+}
+
+==================== Tokyo 2000, no time (th) ====================
+
+{
+  "arts": [
+    {
+      "facts": [
+        {
+          "label": "จันทรลัคนา (ใช้ดาวจันทร์เป็นภพแรก)",
+          "value": "ราศีธนู"
+        },
+        {
+          "label": "ฤกษ์ของดาวจันทร์",
+          "value": "ฤกษ์มูละ ในราศีธนู"
+        },
+        {
+          "label": "ทศาตอนนี้",
+          "value": "อาทิตย์–เสาร์ ถึง 26 ก.พ. 2027"
+        },
+        {
+          "label": "สาเฑสาตี (เสาร์เจ็ดปีครึ่ง)",
+          "value": "รอบหน้า ธ.ค. 2043 ถึง ก.พ. 2052"
+        }
+      ],
+      "headline": "จันทรลัคนาราศีธนู · ดาวจันทร์ราศีธนู ฤกษ์มูละ · ตอนนี้อยู่ในทศาดาวอาทิตย์–ดาวเสาร์",
+      "id": "vedic",
+      "name": "โหราศาสตร์ฮินดู",
+      "native": "ज्योतिष"
+    }
+  ],
+  "notes": [
+    {
+      "kind": "agree",
+      "text": "ดาวจันทร์ของคุณอยู่ราศีธนูในดวงแบบไทย และอยู่ราศีธนูในดวงแบบฮินดู ทั้งสองแบบจึงอ่านเรื่องจิตใจของคุณเหมือนกัน",
+      "title": "เทียบกับสายอื่น: ราศีของดาวจันทร์"
+    }
+  ]
+}

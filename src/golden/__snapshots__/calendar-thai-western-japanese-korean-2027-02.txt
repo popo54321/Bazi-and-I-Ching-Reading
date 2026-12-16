@@ -1,0 +1,3369 @@
+
+==================== Thai: thaiMonth ====================
+
+[
+  {
+    "date": {
+      "day": 1,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-01",
+    "lunar": {
+      "cs": 1388,
+      "day": 10,
+      "holyDay": false,
+      "label": "แรม 10 ค่ำ เดือนยี่",
+      "month": 2,
+      "monthDays": 30,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 2,
+    "rules": {
+      "akkhaniroth": "เรือ",
+      "bad": [
+        "ทินศูร",
+        "พิลา"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [
+        "thongchai",
+        "lokawinat"
+      ],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": true
+    },
+    "weekday": 1
+  },
+  {
+    "date": {
+      "day": 2,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-02",
+    "lunar": {
+      "cs": 1388,
+      "day": 11,
+      "holyDay": false,
+      "label": "แรม 11 ค่ำ เดือนยี่",
+      "month": 2,
+      "monthDays": 30,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 3,
+    "rules": {
+      "akkhaniroth": "เพาะปลูก",
+      "bad": [],
+      "bans": [],
+      "cs": 1388,
+      "good": [
+        "chai"
+      ],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 2
+  },
+  {
+    "date": {
+      "day": 3,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-03",
+    "lunar": {
+      "cs": 1388,
+      "day": 12,
+      "holyDay": false,
+      "label": "แรม 12 ค่ำ เดือนยี่",
+      "month": 2,
+      "monthDays": 30,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 4,
+    "rules": {
+      "akkhaniroth": "เรื่องคู่ครอง",
+      "bad": [],
+      "bans": [
+        {
+          "key": "mahasun",
+          "th": "ดิถีมหาสูญ"
+        }
+      ],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": true,
+      "riangmon": false
+    },
+    "weekday": 3
+  },
+  {
+    "date": {
+      "day": 4,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-04",
+    "lunar": {
+      "cs": 1388,
+      "day": 13,
+      "holyDay": false,
+      "label": "แรม 13 ค่ำ เดือนยี่",
+      "month": 2,
+      "monthDays": 30,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 5,
+    "rules": {
+      "akkhaniroth": "เรื่องคู่ครอง",
+      "bad": [],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 4
+  },
+  {
+    "date": {
+      "day": 5,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-05",
+    "lunar": {
+      "cs": 1388,
+      "day": 14,
+      "holyDay": false,
+      "label": "แรม 14 ค่ำ เดือนยี่",
+      "month": 2,
+      "monthDays": 30,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 6,
+    "rules": {
+      "akkhaniroth": "บวช",
+      "bad": [
+        "บอด"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": true
+    },
+    "weekday": 5
+  },
+  {
+    "date": {
+      "day": 6,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-06",
+    "lunar": {
+      "cs": 1388,
+      "day": 15,
+      "holyDay": true,
+      "label": "แรม 15 ค่ำ เดือนยี่",
+      "month": 2,
+      "monthDays": 30,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 7,
+    "rules": {
+      "akkhaniroth": "บวงสรวง",
+      "bad": [],
+      "bans": [
+        {
+          "key": "dab",
+          "th": "วันดับ"
+        }
+      ],
+      "cs": 1388,
+      "good": [
+        "mahasitthi"
+      ],
+      "kala": [
+        "athibodi"
+      ],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 6
+  },
+  {
+    "date": {
+      "day": 7,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-07",
+    "lunar": {
+      "cs": 1388,
+      "day": 1,
+      "holyDay": false,
+      "label": "ขึ้น 1 ค่ำ เดือน 3",
+      "month": 3,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 1,
+    "rules": {
+      "akkhaniroth": "ซื้อสัตว์เลี้ยงใหญ่",
+      "bad": [
+        "ทักทิน",
+        "ทินกาล",
+        "กระทิงวัน"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [
+        "ubat"
+      ],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 0
+  },
+  {
+    "date": {
+      "day": 8,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-08",
+    "lunar": {
+      "cs": 1388,
+      "day": 2,
+      "holyDay": false,
+      "label": "ขึ้น 2 ค่ำ เดือน 3",
+      "month": 3,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 2,
+    "rules": {
+      "akkhaniroth": "เข้าป่า",
+      "bad": [
+        "ทินกาล",
+        "กาลสูร",
+        "ทินสูรย์",
+        "กระทิงวัน"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [
+        "thongchai",
+        "lokawinat"
+      ],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 1
+  },
+  {
+    "date": {
+      "day": 9,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-09",
+    "lunar": {
+      "cs": 1388,
+      "day": 3,
+      "holyDay": false,
+      "label": "ขึ้น 3 ค่ำ เดือน 3",
+      "month": 3,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 3,
+    "rules": {
+      "akkhaniroth": "เดินทางทางน้ำ",
+      "bad": [],
+      "bans": [
+        {
+          "key": "krathing",
+          "th": "กระทิงวัน"
+        }
+      ],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 2
+  },
+  {
+    "date": {
+      "day": 10,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-10",
+    "lunar": {
+      "cs": 1388,
+      "day": 4,
+      "holyDay": false,
+      "label": "ขึ้น 4 ค่ำ เดือน 3",
+      "month": 3,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 4,
+    "rules": {
+      "akkhaniroth": "ขึ้นเขา",
+      "bad": [
+        "อายกรรมพลาย (ปฐม)",
+        "กระทิงวัน"
+      ],
+      "bans": [
+        {
+          "key": "trathuek",
+          "th": "วันทรธึก"
+        }
+      ],
+      "cs": 1388,
+      "good": [
+        "mahasitthi"
+      ],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": true,
+      "riangmon": false
+    },
+    "weekday": 3
+  },
+  {
+    "date": {
+      "day": 11,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-11",
+    "lunar": {
+      "cs": 1388,
+      "day": 5,
+      "holyDay": false,
+      "label": "ขึ้น 5 ค่ำ เดือน 3",
+      "month": 3,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 5,
+    "rules": {
+      "akkhaniroth": "แบ่งเขตที่ดิน",
+      "bad": [
+        "ทักทิน",
+        "ทินศูร",
+        "อายกรรมพลาย (ทุติยะ)",
+        "กระทิงวัน"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 4
+  },
+  {
+    "date": {
+      "day": 12,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-12",
+    "lunar": {
+      "cs": 1388,
+      "day": 6,
+      "holyDay": false,
+      "label": "ขึ้น 6 ค่ำ เดือน 3",
+      "month": 3,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 6,
+    "rules": {
+      "akkhaniroth": "ปลูกบ้าน ขึ้นบ้านใหม่",
+      "bad": [
+        "ทินกาล",
+        "กระทิงวัน"
+      ],
+      "bans": [
+        {
+          "key": "ayakam",
+          "th": "อายกรรมพลาย (ตติยะ)"
+        }
+      ],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 5
+  },
+  {
+    "date": {
+      "day": 13,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-13",
+    "lunar": {
+      "cs": 1388,
+      "day": 7,
+      "holyDay": false,
+      "label": "ขึ้น 7 ค่ำ เดือน 3",
+      "month": 3,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 7,
+    "rules": {
+      "akkhaniroth": "พิธีใหญ่",
+      "bad": [
+        "ทักทิน",
+        "กาลทิน",
+        "กระทิงวัน"
+      ],
+      "bans": [
+        {
+          "key": "sun",
+          "th": "วันศูนย์"
+        }
+      ],
+      "cs": 1388,
+      "good": [],
+      "kala": [
+        "athibodi"
+      ],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": true
+    },
+    "weekday": 6
+  },
+  {
+    "date": {
+      "day": 14,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-14",
+    "lunar": {
+      "cs": 1388,
+      "day": 8,
+      "holyDay": true,
+      "label": "ขึ้น 8 ค่ำ เดือน 3",
+      "month": 3,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 1,
+    "rules": {
+      "akkhaniroth": "ออกรถ ซื้อพาหนะ",
+      "bad": [
+        "กระทิงวัน"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [
+        "amrit",
+        "chai"
+      ],
+      "kala": [
+        "ubat"
+      ],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 0
+  },
+  {
+    "date": {
+      "day": 15,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-15",
+    "lunar": {
+      "cs": 1388,
+      "day": 9,
+      "holyDay": false,
+      "label": "ขึ้น 9 ค่ำ เดือน 3",
+      "month": 3,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 2,
+    "rules": {
+      "akkhaniroth": "ขุดหลุมลงเสา",
+      "bad": [
+        "กระทิงวัน"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [
+        "thongchai",
+        "lokawinat"
+      ],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 1
+  },
+  {
+    "date": {
+      "day": 16,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-16",
+    "lunar": {
+      "cs": 1388,
+      "day": 10,
+      "holyDay": false,
+      "label": "ขึ้น 10 ค่ำ เดือน 3",
+      "month": 3,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 3,
+    "rules": {
+      "akkhaniroth": "เรือ",
+      "bad": [
+        "ทัคธทิน",
+        "ทินกาล",
+        "กาลทัณฑ์",
+        "โลกาวินาศ",
+        "มฤตยู",
+        "กาลทิน",
+        "กระทิงวัน"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": true
+    },
+    "weekday": 2
+  },
+  {
+    "date": {
+      "day": 17,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-17",
+    "lunar": {
+      "cs": 1388,
+      "day": 11,
+      "holyDay": false,
+      "label": "ขึ้น 11 ค่ำ เดือน 3",
+      "month": 3,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 4,
+    "rules": {
+      "akkhaniroth": "เพาะปลูก",
+      "bad": [
+        "กระทิงวัน"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 3
+  },
+  {
+    "date": {
+      "day": 18,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-18",
+    "lunar": {
+      "cs": 1388,
+      "day": 12,
+      "holyDay": false,
+      "label": "ขึ้น 12 ค่ำ เดือน 3",
+      "month": 3,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 5,
+    "rules": {
+      "akkhaniroth": "เรื่องคู่ครอง",
+      "bad": [
+        "พิลา",
+        "กระทิงวัน"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 4
+  },
+  {
+    "date": {
+      "day": 19,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-19",
+    "lunar": {
+      "cs": 1388,
+      "day": 13,
+      "holyDay": false,
+      "label": "ขึ้น 13 ค่ำ เดือน 3",
+      "month": 3,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 6,
+    "rules": {
+      "akkhaniroth": "เรื่องคู่ครอง",
+      "bad": [],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": true
+    },
+    "weekday": 5
+  },
+  {
+    "date": {
+      "day": 20,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-20",
+    "lunar": {
+      "cs": 1388,
+      "day": 14,
+      "holyDay": false,
+      "label": "ขึ้น 14 ค่ำ เดือน 3",
+      "month": 3,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 7,
+    "rules": {
+      "akkhaniroth": "บวช",
+      "bad": [],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [
+        "athibodi"
+      ],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 6
+  },
+  {
+    "date": {
+      "day": 21,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-21",
+    "lunar": {
+      "cs": 1388,
+      "day": 15,
+      "holyDay": true,
+      "label": "ขึ้น 15 ค่ำ เดือน 3",
+      "month": 3,
+      "monthDays": 29,
+      "phase": "waxing",
+      "secondEighth": false
+    },
+    "planet": 1,
+    "rules": {
+      "akkhaniroth": "บวงสรวง",
+      "bad": [],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [
+        "ubat"
+      ],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 0
+  },
+  {
+    "date": {
+      "day": 22,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-22",
+    "lunar": {
+      "cs": 1388,
+      "day": 1,
+      "holyDay": false,
+      "label": "แรม 1 ค่ำ เดือน 3",
+      "month": 3,
+      "monthDays": 29,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 2,
+    "rules": {
+      "akkhaniroth": "ซื้อสัตว์เลี้ยงใหญ่",
+      "bad": [
+        "มฤตยู"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [
+        "thongchai",
+        "lokawinat"
+      ],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 1
+  },
+  {
+    "date": {
+      "day": 23,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-23",
+    "lunar": {
+      "cs": 1388,
+      "day": 2,
+      "holyDay": false,
+      "label": "แรม 2 ค่ำ เดือน 3",
+      "month": 3,
+      "monthDays": 29,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 3,
+    "rules": {
+      "akkhaniroth": "เข้าป่า",
+      "bad": [],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 2
+  },
+  {
+    "date": {
+      "day": 24,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-24",
+    "lunar": {
+      "cs": 1388,
+      "day": 3,
+      "holyDay": false,
+      "label": "แรม 3 ค่ำ เดือน 3",
+      "month": 3,
+      "monthDays": 29,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 4,
+    "rules": {
+      "akkhaniroth": "เดินทางทางน้ำ",
+      "bad": [
+        "ทรธึก",
+        "ยมขันธ์",
+        "อัคนิโรธ",
+        "ทินกาล",
+        "กาลโชค",
+        "พิฆาต",
+        "ทินสูรย์",
+        "กระทิงวัน"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 3
+  },
+  {
+    "date": {
+      "day": 25,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-25",
+    "lunar": {
+      "cs": 1388,
+      "day": 4,
+      "holyDay": false,
+      "label": "แรม 4 ค่ำ เดือน 3",
+      "month": 3,
+      "monthDays": 29,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 5,
+    "rules": {
+      "akkhaniroth": "ขึ้นเขา",
+      "bad": [
+        "อายกรรมพลาย (ปฐม)"
+      ],
+      "bans": [
+        {
+          "key": "mahasun",
+          "th": "ดิถีมหาสูญ"
+        },
+        {
+          "key": "trathuek",
+          "th": "วันทรธึก"
+        }
+      ],
+      "cs": 1388,
+      "good": [
+        "amrit",
+        "chai"
+      ],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": true,
+      "riangmon": true
+    },
+    "weekday": 4
+  },
+  {
+    "date": {
+      "day": 26,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-26",
+    "lunar": {
+      "cs": 1388,
+      "day": 5,
+      "holyDay": false,
+      "label": "แรม 5 ค่ำ เดือน 3",
+      "month": 3,
+      "monthDays": 29,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 6,
+    "rules": {
+      "akkhaniroth": "แบ่งเขตที่ดิน",
+      "bad": [
+        "กาลทิน",
+        "อายกรรมพลาย (ทุติยะ)"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 5
+  },
+  {
+    "date": {
+      "day": 27,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-27",
+    "lunar": {
+      "cs": 1388,
+      "day": 6,
+      "holyDay": false,
+      "label": "แรม 6 ค่ำ เดือน 3",
+      "month": 3,
+      "monthDays": 29,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 7,
+    "rules": {
+      "akkhaniroth": "ปลูกบ้าน ขึ้นบ้านใหม่",
+      "bad": [
+        "ทัคธทิน",
+        "ทินกาล",
+        "กาลสูร",
+        "กาลทัณฑ์",
+        "มฤตยู"
+      ],
+      "bans": [
+        {
+          "key": "ayakam",
+          "th": "อายกรรมพลาย (ตติยะ)"
+        }
+      ],
+      "cs": 1388,
+      "good": [],
+      "kala": [
+        "athibodi"
+      ],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 6
+  },
+  {
+    "date": {
+      "day": 28,
+      "month": 2,
+      "year": 2027
+    },
+    "iso": "2027-02-28",
+    "lunar": {
+      "cs": 1388,
+      "day": 7,
+      "holyDay": false,
+      "label": "แรม 7 ค่ำ เดือน 3",
+      "month": 3,
+      "monthDays": 29,
+      "phase": "waning",
+      "secondEighth": false
+    },
+    "planet": 1,
+    "rules": {
+      "akkhaniroth": "พิธีใหญ่",
+      "bad": [
+        "บอด"
+      ],
+      "bans": [],
+      "cs": 1388,
+      "good": [],
+      "kala": [
+        "ubat"
+      ],
+      "kalayok": {
+        "athibodi": 6,
+        "lokawinat": 1,
+        "thongchai": 1,
+        "ubat": 0
+      },
+      "mahasunMonth": false,
+      "riangmon": false
+    },
+    "weekday": 0
+  }
+]
+
+==================== Thai: ยามอัฐกาล on the 1st and 15th ====================
+
+[
+  [
+    {
+      "from": "06:00",
+      "index": 1,
+      "night": false,
+      "planet": 2,
+      "to": "07:30"
+    },
+    {
+      "from": "07:30",
+      "index": 2,
+      "night": false,
+      "planet": 7,
+      "to": "09:00"
+    },
+    {
+      "from": "09:00",
+      "index": 3,
+      "night": false,
+      "planet": 5,
+      "to": "10:30"
+    },
+    {
+      "from": "10:30",
+      "index": 4,
+      "night": false,
+      "planet": 3,
+      "to": "12:00"
+    },
+    {
+      "from": "12:00",
+      "index": 5,
+      "night": false,
+      "planet": 1,
+      "to": "13:30"
+    },
+    {
+      "from": "13:30",
+      "index": 6,
+      "night": false,
+      "planet": 6,
+      "to": "15:00"
+    },
+    {
+      "from": "15:00",
+      "index": 7,
+      "night": false,
+      "planet": 4,
+      "to": "16:30"
+    },
+    {
+      "from": "16:30",
+      "index": 8,
+      "night": false,
+      "planet": 2,
+      "to": "18:00"
+    },
+    {
+      "from": "18:00",
+      "index": 1,
+      "night": true,
+      "planet": 2,
+      "to": "19:30"
+    },
+    {
+      "from": "19:30",
+      "index": 2,
+      "night": true,
+      "planet": 6,
+      "to": "21:00"
+    },
+    {
+      "from": "21:00",
+      "index": 3,
+      "night": true,
+      "planet": 3,
+      "to": "22:30"
+    },
+    {
+      "from": "22:30",
+      "index": 4,
+      "night": true,
+      "planet": 7,
+      "to": "00:00"
+    },
+    {
+      "from": "00:00",
+      "index": 5,
+      "night": true,
+      "planet": 4,
+      "to": "01:30"
+    },
+    {
+      "from": "01:30",
+      "index": 6,
+      "night": true,
+      "planet": 1,
+      "to": "03:00"
+    },
+    {
+      "from": "03:00",
+      "index": 7,
+      "night": true,
+      "planet": 5,
+      "to": "04:30"
+    },
+    {
+      "from": "04:30",
+      "index": 8,
+      "night": true,
+      "planet": 2,
+      "to": "06:00"
+    }
+  ],
+  [
+    {
+      "from": "06:00",
+      "index": 1,
+      "night": false,
+      "planet": 2,
+      "to": "07:30"
+    },
+    {
+      "from": "07:30",
+      "index": 2,
+      "night": false,
+      "planet": 7,
+      "to": "09:00"
+    },
+    {
+      "from": "09:00",
+      "index": 3,
+      "night": false,
+      "planet": 5,
+      "to": "10:30"
+    },
+    {
+      "from": "10:30",
+      "index": 4,
+      "night": false,
+      "planet": 3,
+      "to": "12:00"
+    },
+    {
+      "from": "12:00",
+      "index": 5,
+      "night": false,
+      "planet": 1,
+      "to": "13:30"
+    },
+    {
+      "from": "13:30",
+      "index": 6,
+      "night": false,
+      "planet": 6,
+      "to": "15:00"
+    },
+    {
+      "from": "15:00",
+      "index": 7,
+      "night": false,
+      "planet": 4,
+      "to": "16:30"
+    },
+    {
+      "from": "16:30",
+      "index": 8,
+      "night": false,
+      "planet": 2,
+      "to": "18:00"
+    },
+    {
+      "from": "18:00",
+      "index": 1,
+      "night": true,
+      "planet": 2,
+      "to": "19:30"
+    },
+    {
+      "from": "19:30",
+      "index": 2,
+      "night": true,
+      "planet": 6,
+      "to": "21:00"
+    },
+    {
+      "from": "21:00",
+      "index": 3,
+      "night": true,
+      "planet": 3,
+      "to": "22:30"
+    },
+    {
+      "from": "22:30",
+      "index": 4,
+      "night": true,
+      "planet": 7,
+      "to": "00:00"
+    },
+    {
+      "from": "00:00",
+      "index": 5,
+      "night": true,
+      "planet": 4,
+      "to": "01:30"
+    },
+    {
+      "from": "01:30",
+      "index": 6,
+      "night": true,
+      "planet": 1,
+      "to": "03:00"
+    },
+    {
+      "from": "03:00",
+      "index": 7,
+      "night": true,
+      "planet": 5,
+      "to": "04:30"
+    },
+    {
+      "from": "04:30",
+      "index": 8,
+      "night": true,
+      "planet": 2,
+      "to": "06:00"
+    }
+  ]
+]
+
+==================== Western: westernMonth ====================
+
+[
+  {
+    "date": "2027-02-01T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2027-02-01T01:27:11.250Z",
+        "body": "Mercury",
+        "kind": "ingress",
+        "to": "Pisces"
+      }
+    ],
+    "iso": "2027-02-01",
+    "moonSign": "Sagittarius",
+    "phase": 303.998393
+  },
+  {
+    "date": "2027-02-02T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2027-02-02T15:33:45.000Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Capricorn"
+      }
+    ],
+    "iso": "2027-02-02",
+    "moonSign": "Sagittarius",
+    "phase": 314.843865
+  },
+  {
+    "date": "2027-02-03T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2027-02-03T14:31:10.312Z",
+        "body": "Venus",
+        "kind": "ingress",
+        "to": "Capricorn"
+      }
+    ],
+    "iso": "2027-02-03",
+    "moonSign": "Capricorn",
+    "phase": 325.637443
+  },
+  {
+    "date": "2027-02-04T00:00:00.000Z",
+    "events": [],
+    "iso": "2027-02-04",
+    "moonSign": "Capricorn",
+    "phase": 336.431751
+  },
+  {
+    "date": "2027-02-05T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2027-02-05T04:29:03.750Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Aquarius"
+      }
+    ],
+    "iso": "2027-02-05",
+    "moonSign": "Aquarius",
+    "phase": 347.271364
+  },
+  {
+    "date": "2027-02-06T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2027-02-06T15:56:47.415Z",
+        "kind": "phase",
+        "quarter": 0
+      },
+      {
+        "at": "2027-02-06T15:59:32.957Z",
+        "kind": "eclipse",
+        "solar": true,
+        "type": "annular"
+      }
+    ],
+    "iso": "2027-02-06",
+    "moonSign": "Aquarius",
+    "phase": 358.193748
+  },
+  {
+    "date": "2027-02-07T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2027-02-07T16:31:52.500Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Pisces"
+      }
+    ],
+    "iso": "2027-02-07",
+    "moonSign": "Aquarius",
+    "phase": 9.231016
+  },
+  {
+    "date": "2027-02-08T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2027-02-08T12:23:12.187Z",
+        "body": "Uranus",
+        "direct": true,
+        "kind": "station"
+      }
+    ],
+    "iso": "2027-02-08",
+    "moonSign": "Pisces",
+    "phase": 20.412132
+  },
+  {
+    "date": "2027-02-09T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2027-02-09T17:35:23.437Z",
+        "body": "Mercury",
+        "direct": false,
+        "kind": "station"
+      }
+    ],
+    "iso": "2027-02-09",
+    "moonSign": "Pisces",
+    "phase": 31.765083
+  },
+  {
+    "date": "2027-02-10T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2027-02-10T02:48:45.000Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Aries"
+      }
+    ],
+    "iso": "2027-02-10",
+    "moonSign": "Aries",
+    "phase": 43.318578
+  },
+  {
+    "date": "2027-02-11T00:00:00.000Z",
+    "events": [],
+    "iso": "2027-02-11",
+    "moonSign": "Aries",
+    "phase": 55.102878
+  },
+  {
+    "date": "2027-02-12T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2027-02-12T10:45:00.000Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Taurus"
+      }
+    ],
+    "iso": "2027-02-12",
+    "moonSign": "Taurus",
+    "phase": 67.1492
+  },
+  {
+    "date": "2027-02-13T00:00:00.000Z",
+    "events": [],
+    "iso": "2027-02-13",
+    "moonSign": "Taurus",
+    "phase": 79.487141
+  },
+  {
+    "date": "2027-02-14T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2027-02-14T07:59:02.102Z",
+        "kind": "phase",
+        "quarter": 1
+      },
+      {
+        "at": "2027-02-14T15:59:03.750Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Gemini"
+      }
+    ],
+    "iso": "2027-02-14",
+    "moonSign": "Taurus",
+    "phase": 92.139825
+  },
+  {
+    "date": "2027-02-15T00:00:00.000Z",
+    "events": [],
+    "iso": "2027-02-15",
+    "moonSign": "Gemini",
+    "phase": 105.117114
+  },
+  {
+    "date": "2027-02-16T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2027-02-16T18:38:26.250Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Cancer"
+      }
+    ],
+    "iso": "2027-02-16",
+    "moonSign": "Gemini",
+    "phase": 118.407885
+  },
+  {
+    "date": "2027-02-17T00:00:00.000Z",
+    "events": [],
+    "iso": "2027-02-17",
+    "moonSign": "Cancer",
+    "phase": 131.973068
+  },
+  {
+    "date": "2027-02-18T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2027-02-18T12:17:34.687Z",
+        "body": "Mercury",
+        "kind": "ingress",
+        "to": "Aquarius"
+      },
+      {
+        "at": "2027-02-18T19:31:52.500Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Leo"
+      },
+      {
+        "at": "2027-02-18T21:33:45.000Z",
+        "body": "Sun",
+        "kind": "ingress",
+        "to": "Pisces"
+      }
+    ],
+    "iso": "2027-02-18",
+    "moonSign": "Cancer",
+    "phase": 145.741759
+  },
+  {
+    "date": "2027-02-19T00:00:00.000Z",
+    "events": [],
+    "iso": "2027-02-19",
+    "moonSign": "Leo",
+    "phase": 159.612896
+  },
+  {
+    "date": "2027-02-20T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2027-02-20T19:59:03.750Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Virgo"
+      },
+      {
+        "at": "2027-02-20T23:12:44.142Z",
+        "kind": "eclipse",
+        "solar": false,
+        "type": "penumbral"
+      },
+      {
+        "at": "2027-02-20T23:24:07.298Z",
+        "kind": "phase",
+        "quarter": 2
+      }
+    ],
+    "iso": "2027-02-20",
+    "moonSign": "Leo",
+    "phase": 173.464027
+  },
+  {
+    "date": "2027-02-21T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2027-02-21T14:16:24.375Z",
+        "body": "Mars",
+        "kind": "ingress",
+        "to": "Leo"
+      }
+    ],
+    "iso": "2027-02-21",
+    "moonSign": "Virgo",
+    "phase": 187.166313
+  },
+  {
+    "date": "2027-02-22T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2027-02-22T21:45:00.000Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Libra"
+      }
+    ],
+    "iso": "2027-02-22",
+    "moonSign": "Virgo",
+    "phase": 200.602294
+  },
+  {
+    "date": "2027-02-23T00:00:00.000Z",
+    "events": [],
+    "iso": "2027-02-23",
+    "moonSign": "Libra",
+    "phase": 213.681536
+  },
+  {
+    "date": "2027-02-24T00:00:00.000Z",
+    "events": [],
+    "iso": "2027-02-24",
+    "moonSign": "Libra",
+    "phase": 226.350296
+  },
+  {
+    "date": "2027-02-25T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2027-02-25T02:24:22.500Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Scorpio"
+      }
+    ],
+    "iso": "2027-02-25",
+    "moonSign": "Scorpio",
+    "phase": 238.593831
+  },
+  {
+    "date": "2027-02-26T00:00:00.000Z",
+    "events": [],
+    "iso": "2027-02-26",
+    "moonSign": "Scorpio",
+    "phase": 250.432546
+  },
+  {
+    "date": "2027-02-27T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2027-02-27T10:52:30.000Z",
+        "body": "Moon",
+        "kind": "ingress",
+        "to": "Sagittarius"
+      }
+    ],
+    "iso": "2027-02-27",
+    "moonSign": "Sagittarius",
+    "phase": 261.914447
+  },
+  {
+    "date": "2027-02-28T00:00:00.000Z",
+    "events": [
+      {
+        "at": "2027-02-28T05:17:07.361Z",
+        "kind": "phase",
+        "quarter": 3
+      }
+    ],
+    "iso": "2027-02-28",
+    "moonSign": "Sagittarius",
+    "phase": 273.106365
+  }
+]
+
+==================== Western: retrograde periods of the year ====================
+
+[
+  {
+    "body": "Mars",
+    "from": "2027-01-10T13:01:10.312Z",
+    "to": "2027-04-01T14:11:29.062Z"
+  },
+  {
+    "body": "Mercury",
+    "from": "2027-02-09T17:35:23.437Z",
+    "to": "2027-03-03T12:37:58.125Z"
+  },
+  {
+    "body": "Mercury",
+    "from": "2027-06-10T18:20:23.437Z",
+    "to": "2027-07-04T19:39:08.437Z"
+  },
+  {
+    "body": "Mercury",
+    "from": "2027-10-07T14:36:47.812Z",
+    "to": "2027-10-28T14:12:53.437Z"
+  }
+]
+
+==================== Western: planetary hours on the 15th, Bangkok ====================
+
+[
+  {
+    "from": "2027-02-15T23:40:59.217Z",
+    "index": 1,
+    "night": false,
+    "ruler": "Moon",
+    "to": "2027-02-16T00:39:30.853Z"
+  },
+  {
+    "from": "2027-02-16T00:39:30.853Z",
+    "index": 2,
+    "night": false,
+    "ruler": "Saturn",
+    "to": "2027-02-16T01:38:02.490Z"
+  },
+  {
+    "from": "2027-02-16T01:38:02.490Z",
+    "index": 3,
+    "night": false,
+    "ruler": "Jupiter",
+    "to": "2027-02-16T02:36:34.127Z"
+  },
+  {
+    "from": "2027-02-16T02:36:34.127Z",
+    "index": 4,
+    "night": false,
+    "ruler": "Mars",
+    "to": "2027-02-16T03:35:05.764Z"
+  },
+  {
+    "from": "2027-02-16T03:35:05.764Z",
+    "index": 5,
+    "night": false,
+    "ruler": "Sun",
+    "to": "2027-02-16T04:33:37.401Z"
+  },
+  {
+    "from": "2027-02-16T04:33:37.401Z",
+    "index": 6,
+    "night": false,
+    "ruler": "Venus",
+    "to": "2027-02-16T05:32:09.038Z"
+  },
+  {
+    "from": "2027-02-16T05:32:09.038Z",
+    "index": 7,
+    "night": false,
+    "ruler": "Mercury",
+    "to": "2027-02-16T06:30:40.675Z"
+  },
+  {
+    "from": "2027-02-16T06:30:40.675Z",
+    "index": 8,
+    "night": false,
+    "ruler": "Moon",
+    "to": "2027-02-16T07:29:12.312Z"
+  },
+  {
+    "from": "2027-02-16T07:29:12.312Z",
+    "index": 9,
+    "night": false,
+    "ruler": "Saturn",
+    "to": "2027-02-16T08:27:43.949Z"
+  },
+  {
+    "from": "2027-02-16T08:27:43.949Z",
+    "index": 10,
+    "night": false,
+    "ruler": "Jupiter",
+    "to": "2027-02-16T09:26:15.586Z"
+  },
+  {
+    "from": "2027-02-16T09:26:15.586Z",
+    "index": 11,
+    "night": false,
+    "ruler": "Mars",
+    "to": "2027-02-16T10:24:47.223Z"
+  },
+  {
+    "from": "2027-02-16T10:24:47.223Z",
+    "index": 12,
+    "night": false,
+    "ruler": "Sun",
+    "to": "2027-02-16T11:23:18.860Z"
+  },
+  {
+    "from": "2027-02-16T11:23:18.860Z",
+    "index": 1,
+    "night": true,
+    "ruler": "Venus",
+    "to": "2027-02-16T12:24:45.163Z"
+  },
+  {
+    "from": "2027-02-16T12:24:45.163Z",
+    "index": 2,
+    "night": true,
+    "ruler": "Mercury",
+    "to": "2027-02-16T13:26:11.466Z"
+  },
+  {
+    "from": "2027-02-16T13:26:11.466Z",
+    "index": 3,
+    "night": true,
+    "ruler": "Moon",
+    "to": "2027-02-16T14:27:37.770Z"
+  },
+  {
+    "from": "2027-02-16T14:27:37.770Z",
+    "index": 4,
+    "night": true,
+    "ruler": "Saturn",
+    "to": "2027-02-16T15:29:04.073Z"
+  },
+  {
+    "from": "2027-02-16T15:29:04.073Z",
+    "index": 5,
+    "night": true,
+    "ruler": "Jupiter",
+    "to": "2027-02-16T16:30:30.377Z"
+  },
+  {
+    "from": "2027-02-16T16:30:30.377Z",
+    "index": 6,
+    "night": true,
+    "ruler": "Mars",
+    "to": "2027-02-16T17:31:56.680Z"
+  },
+  {
+    "from": "2027-02-16T17:31:56.680Z",
+    "index": 7,
+    "night": true,
+    "ruler": "Sun",
+    "to": "2027-02-16T18:33:22.983Z"
+  },
+  {
+    "from": "2027-02-16T18:33:22.983Z",
+    "index": 8,
+    "night": true,
+    "ruler": "Venus",
+    "to": "2027-02-16T19:34:49.287Z"
+  },
+  {
+    "from": "2027-02-16T19:34:49.287Z",
+    "index": 9,
+    "night": true,
+    "ruler": "Mercury",
+    "to": "2027-02-16T20:36:15.590Z"
+  },
+  {
+    "from": "2027-02-16T20:36:15.590Z",
+    "index": 10,
+    "night": true,
+    "ruler": "Moon",
+    "to": "2027-02-16T21:37:41.894Z"
+  },
+  {
+    "from": "2027-02-16T21:37:41.894Z",
+    "index": 11,
+    "night": true,
+    "ruler": "Saturn",
+    "to": "2027-02-16T22:39:08.197Z"
+  },
+  {
+    "from": "2027-02-16T22:39:08.197Z",
+    "index": 12,
+    "night": true,
+    "ruler": "Jupiter",
+    "to": "2027-02-16T23:40:34.501Z"
+  }
+]
+
+==================== Japanese: nineStarMonth ====================
+
+[
+  {
+    "date": {
+      "day": 1,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "辛亥",
+    "lunar": {
+      "day": 25,
+      "month": 12
+    },
+    "marks": [],
+    "monthBranch": "丑",
+    "rokuyo": "赤口",
+    "star": 3
+  },
+  {
+    "date": {
+      "day": 2,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "壬子",
+    "lunar": {
+      "day": 26,
+      "month": 12
+    },
+    "marks": [
+      "一粒万倍日"
+    ],
+    "monthBranch": "丑",
+    "rokuyo": "先勝",
+    "star": 4
+  },
+  {
+    "date": {
+      "day": 3,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "癸丑",
+    "lunar": {
+      "day": 27,
+      "month": 12
+    },
+    "marks": [],
+    "monthBranch": "丑",
+    "rokuyo": "友引",
+    "star": 5
+  },
+  {
+    "date": {
+      "day": 4,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "甲寅",
+    "lunar": {
+      "day": 28,
+      "month": 12
+    },
+    "marks": [
+      "寅の日"
+    ],
+    "monthBranch": "寅",
+    "rokuyo": "先負",
+    "star": 6
+  },
+  {
+    "date": {
+      "day": 5,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "乙卯",
+    "lunar": {
+      "day": 29,
+      "month": 12
+    },
+    "marks": [],
+    "monthBranch": "寅",
+    "rokuyo": "仏滅",
+    "star": 7
+  },
+  {
+    "date": {
+      "day": 6,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "丙辰",
+    "lunar": {
+      "day": 1,
+      "month": 1
+    },
+    "marks": [],
+    "monthBranch": "寅",
+    "rokuyo": "先勝",
+    "star": 8
+  },
+  {
+    "date": {
+      "day": 7,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "丁巳",
+    "lunar": {
+      "day": 2,
+      "month": 1
+    },
+    "marks": [
+      "巳の日"
+    ],
+    "monthBranch": "寅",
+    "rokuyo": "友引",
+    "star": 9
+  },
+  {
+    "date": {
+      "day": 8,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "戊午",
+    "lunar": {
+      "day": 3,
+      "month": 1
+    },
+    "marks": [
+      "一粒万倍日",
+      "不成就日"
+    ],
+    "monthBranch": "寅",
+    "rokuyo": "先負",
+    "star": 1
+  },
+  {
+    "date": {
+      "day": 9,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "己未",
+    "lunar": {
+      "day": 4,
+      "month": 1
+    },
+    "marks": [],
+    "monthBranch": "寅",
+    "rokuyo": "仏滅",
+    "star": 2
+  },
+  {
+    "date": {
+      "day": 10,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "庚申",
+    "lunar": {
+      "day": 5,
+      "month": 1
+    },
+    "marks": [],
+    "monthBranch": "寅",
+    "rokuyo": "大安",
+    "star": 3
+  },
+  {
+    "date": {
+      "day": 11,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "辛酉",
+    "lunar": {
+      "day": 6,
+      "month": 1
+    },
+    "marks": [],
+    "monthBranch": "寅",
+    "rokuyo": "赤口",
+    "star": 4
+  },
+  {
+    "date": {
+      "day": 12,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "壬戌",
+    "lunar": {
+      "day": 7,
+      "month": 1
+    },
+    "marks": [],
+    "monthBranch": "寅",
+    "rokuyo": "先勝",
+    "star": 5
+  },
+  {
+    "date": {
+      "day": 13,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "癸亥",
+    "lunar": {
+      "day": 8,
+      "month": 1
+    },
+    "marks": [
+      "三隣亡"
+    ],
+    "monthBranch": "寅",
+    "rokuyo": "友引",
+    "star": 6
+  },
+  {
+    "date": {
+      "day": 14,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "甲子",
+    "lunar": {
+      "day": 9,
+      "month": 1
+    },
+    "marks": [],
+    "monthBranch": "寅",
+    "rokuyo": "先負",
+    "star": 7
+  },
+  {
+    "date": {
+      "day": 15,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "乙丑",
+    "lunar": {
+      "day": 10,
+      "month": 1
+    },
+    "marks": [
+      "一粒万倍日"
+    ],
+    "monthBranch": "寅",
+    "rokuyo": "仏滅",
+    "star": 8
+  },
+  {
+    "date": {
+      "day": 16,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "丙寅",
+    "lunar": {
+      "day": 11,
+      "month": 1
+    },
+    "marks": [
+      "寅の日",
+      "不成就日"
+    ],
+    "monthBranch": "寅",
+    "rokuyo": "大安",
+    "star": 9
+  },
+  {
+    "date": {
+      "day": 17,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "丁卯",
+    "lunar": {
+      "day": 12,
+      "month": 1
+    },
+    "marks": [],
+    "monthBranch": "寅",
+    "rokuyo": "赤口",
+    "star": 1
+  },
+  {
+    "date": {
+      "day": 18,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "戊辰",
+    "lunar": {
+      "day": 13,
+      "month": 1
+    },
+    "marks": [],
+    "monthBranch": "寅",
+    "rokuyo": "先勝",
+    "star": 2
+  },
+  {
+    "date": {
+      "day": 19,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "己巳",
+    "lunar": {
+      "day": 14,
+      "month": 1
+    },
+    "marks": [
+      "己巳の日"
+    ],
+    "monthBranch": "寅",
+    "rokuyo": "友引",
+    "star": 3
+  },
+  {
+    "date": {
+      "day": 20,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "庚午",
+    "lunar": {
+      "day": 15,
+      "month": 1
+    },
+    "marks": [
+      "一粒万倍日"
+    ],
+    "monthBranch": "寅",
+    "rokuyo": "先負",
+    "star": 4
+  },
+  {
+    "date": {
+      "day": 21,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "辛未",
+    "lunar": {
+      "day": 16,
+      "month": 1
+    },
+    "marks": [],
+    "monthBranch": "寅",
+    "rokuyo": "仏滅",
+    "star": 5
+  },
+  {
+    "date": {
+      "day": 22,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "壬申",
+    "lunar": {
+      "day": 17,
+      "month": 1
+    },
+    "marks": [],
+    "monthBranch": "寅",
+    "rokuyo": "大安",
+    "star": 6
+  },
+  {
+    "date": {
+      "day": 23,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "癸酉",
+    "lunar": {
+      "day": 18,
+      "month": 1
+    },
+    "marks": [],
+    "monthBranch": "寅",
+    "rokuyo": "赤口",
+    "star": 7
+  },
+  {
+    "date": {
+      "day": 24,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "甲戌",
+    "lunar": {
+      "day": 19,
+      "month": 1
+    },
+    "marks": [
+      "不成就日"
+    ],
+    "monthBranch": "寅",
+    "rokuyo": "先勝",
+    "star": 8
+  },
+  {
+    "date": {
+      "day": 25,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "乙亥",
+    "lunar": {
+      "day": 20,
+      "month": 1
+    },
+    "marks": [
+      "三隣亡"
+    ],
+    "monthBranch": "寅",
+    "rokuyo": "友引",
+    "star": 9
+  },
+  {
+    "date": {
+      "day": 26,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "丙子",
+    "lunar": {
+      "day": 21,
+      "month": 1
+    },
+    "marks": [],
+    "monthBranch": "寅",
+    "rokuyo": "先負",
+    "star": 1
+  },
+  {
+    "date": {
+      "day": 27,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "丁丑",
+    "lunar": {
+      "day": 22,
+      "month": 1
+    },
+    "marks": [
+      "一粒万倍日"
+    ],
+    "monthBranch": "寅",
+    "rokuyo": "仏滅",
+    "star": 2
+  },
+  {
+    "date": {
+      "day": 28,
+      "month": 2,
+      "year": 2027
+    },
+    "ganzhi": "戊寅",
+    "lunar": {
+      "day": 23,
+      "month": 1
+    },
+    "marks": [
+      "天赦日",
+      "寅の日"
+    ],
+    "monthBranch": "寅",
+    "rokuyo": "大安",
+    "star": 3
+  }
+]
+
+==================== Korean: koreanMonth ====================
+
+[
+  {
+    "date": {
+      "day": 1,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "亥",
+      "stem": "辛"
+    },
+    "lunar": {
+      "big": true,
+      "day": 25,
+      "leap": false,
+      "month": 12,
+      "year": 2026
+    },
+    "monthBranch": "丑",
+    "officer": {
+      "avoid": "burials",
+      "en": "Open",
+      "goodFor": "openings, weddings, starting school or work, moving in, building",
+      "hanja": "開",
+      "ko": "개",
+      "tone": "good"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 1
+  },
+  {
+    "date": {
+      "day": 2,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "子",
+      "stem": "壬"
+    },
+    "lunar": {
+      "big": true,
+      "day": 26,
+      "leap": false,
+      "month": 12,
+      "year": 2026
+    },
+    "monthBranch": "丑",
+    "officer": {
+      "avoid": "openings, travel and starting treatment",
+      "en": "Close",
+      "goodFor": "burials, saving, building walls and dykes, closing things off",
+      "hanja": "閉",
+      "ko": "폐",
+      "tone": "bad"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 2
+  },
+  {
+    "date": {
+      "day": 3,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "丑",
+      "stem": "癸"
+    },
+    "lunar": {
+      "big": true,
+      "day": 27,
+      "leap": false,
+      "month": 12,
+      "year": 2026
+    },
+    "monthBranch": "丑",
+    "officer": {
+      "avoid": "digging, breaking ground and boat trips",
+      "en": "Establish",
+      "goodFor": "starting things, applying, meeting superiors, setting out on a trip",
+      "hanja": "建",
+      "ko": "건",
+      "tone": "plain"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 3
+  },
+  {
+    "date": {
+      "day": 4,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "寅",
+      "stem": "甲"
+    },
+    "lunar": {
+      "big": true,
+      "day": 28,
+      "leap": false,
+      "month": 12,
+      "year": 2026
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "digging, breaking ground and boat trips",
+      "en": "Establish",
+      "goodFor": "starting things, applying, meeting superiors, setting out on a trip",
+      "hanja": "建",
+      "ko": "건",
+      "tone": "plain"
+    },
+    "sonEomneun": false,
+    "terms": [
+      {
+        "day": 20853,
+        "en": "Start of Spring",
+        "hanja": "立春",
+        "jie": true,
+        "ko": "입춘",
+        "monthBranch": "寅",
+        "time": "10:46",
+        "utcMs": 1801705584431
+      }
+    ],
+    "weekday": 4
+  },
+  {
+    "date": {
+      "day": 5,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "卯",
+      "stem": "乙"
+    },
+    "lunar": {
+      "big": true,
+      "day": 29,
+      "leap": false,
+      "month": 12,
+      "year": 2026
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "weddings and lending money",
+      "en": "Remove",
+      "goodFor": "cleaning out, clearing debts and clutter, medical treatment, ancestral rites",
+      "hanja": "除",
+      "ko": "제",
+      "tone": "good"
+    },
+    "sonEomneun": true,
+    "terms": [],
+    "weekday": 5
+  },
+  {
+    "date": {
+      "day": 6,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [
+      {
+        "en": "Lunar New Year’s Eve (holiday)",
+        "ko": "섣달그믐",
+        "publicHoliday": true,
+        "traditional": true
+      }
+    ],
+    "ilJin": {
+      "branch": "辰",
+      "stem": "丙"
+    },
+    "lunar": {
+      "big": true,
+      "day": 30,
+      "leap": false,
+      "month": 12,
+      "year": 2026
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "taking up a new post, lawsuits and burials",
+      "en": "Full",
+      "goodFor": "prayer, offerings, stocking up and storing",
+      "hanja": "滿",
+      "ko": "만",
+      "tone": "plain"
+    },
+    "sonEomneun": true,
+    "terms": [],
+    "weekday": 6
+  },
+  {
+    "date": {
+      "day": 7,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [
+      {
+        "en": "Lunar New Year",
+        "ko": "설날",
+        "publicHoliday": true,
+        "traditional": true
+      }
+    ],
+    "ilJin": {
+      "branch": "巳",
+      "stem": "丁"
+    },
+    "lunar": {
+      "big": false,
+      "day": 1,
+      "leap": false,
+      "month": 1,
+      "year": 2027
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "planting and big openings",
+      "en": "Level",
+      "goodFor": "repairs, painting, levelling ground and road work",
+      "hanja": "平",
+      "ko": "평",
+      "tone": "plain"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 0
+  },
+  {
+    "date": {
+      "day": 8,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [
+      {
+        "en": "New Year holiday",
+        "ko": "설날 연휴",
+        "publicHoliday": true,
+        "traditional": false
+      }
+    ],
+    "ilJin": {
+      "branch": "午",
+      "stem": "戊"
+    },
+    "lunar": {
+      "big": false,
+      "day": 2,
+      "leap": false,
+      "month": 1,
+      "year": 2027
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "lawsuits and long journeys",
+      "en": "Settle",
+      "goodFor": "contracts, engagements and weddings, hiring, buying animals",
+      "hanja": "定",
+      "ko": "정",
+      "tone": "good"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 1
+  },
+  {
+    "date": {
+      "day": 9,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "未",
+      "stem": "己"
+    },
+    "lunar": {
+      "big": false,
+      "day": 3,
+      "leap": false,
+      "month": 1,
+      "year": 2027
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "moving house, opening a shop and taking money out",
+      "en": "Hold",
+      "goodFor": "building work, planting, catching pests, firming up plans",
+      "hanja": "執",
+      "ko": "집",
+      "tone": "good"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 2
+  },
+  {
+    "date": {
+      "day": 10,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "申",
+      "stem": "庚"
+    },
+    "lunar": {
+      "big": false,
+      "day": 4,
+      "leap": false,
+      "month": 1,
+      "year": 2027
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "almost everything: weddings, moves, contracts and openings",
+      "en": "Break",
+      "goodFor": "demolition and breaking up old things only",
+      "hanja": "破",
+      "ko": "파",
+      "tone": "bad"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 3
+  },
+  {
+    "date": {
+      "day": 11,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "酉",
+      "stem": "辛"
+    },
+    "lunar": {
+      "big": false,
+      "day": 5,
+      "leap": false,
+      "month": 1,
+      "year": 2027
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "climbing, boats and risky ventures",
+      "en": "Danger",
+      "goodFor": "rites and prayer, quiet careful work",
+      "hanja": "危",
+      "ko": "위",
+      "tone": "good"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 4
+  },
+  {
+    "date": {
+      "day": 12,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "戌",
+      "stem": "壬"
+    },
+    "lunar": {
+      "big": false,
+      "day": 6,
+      "leap": false,
+      "month": 1,
+      "year": 2027
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "lawsuits",
+      "en": "Achieve",
+      "goodFor": "almost everything: weddings, moving, opening a business, starting school",
+      "hanja": "成",
+      "ko": "성",
+      "tone": "good"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 5
+  },
+  {
+    "date": {
+      "day": 13,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "亥",
+      "stem": "癸"
+    },
+    "lunar": {
+      "big": false,
+      "day": 7,
+      "leap": false,
+      "month": 1,
+      "year": 2027
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "funerals and starting medical treatment",
+      "en": "Receive",
+      "goodFor": "harvest, collecting money owed, storing, buying",
+      "hanja": "收",
+      "ko": "수",
+      "tone": "plain"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 6
+  },
+  {
+    "date": {
+      "day": 14,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "子",
+      "stem": "甲"
+    },
+    "lunar": {
+      "big": false,
+      "day": 8,
+      "leap": false,
+      "month": 1,
+      "year": 2027
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "burials",
+      "en": "Open",
+      "goodFor": "openings, weddings, starting school or work, moving in, building",
+      "hanja": "開",
+      "ko": "개",
+      "tone": "good"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 0
+  },
+  {
+    "date": {
+      "day": 15,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "丑",
+      "stem": "乙"
+    },
+    "lunar": {
+      "big": false,
+      "day": 9,
+      "leap": false,
+      "month": 1,
+      "year": 2027
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "openings, travel and starting treatment",
+      "en": "Close",
+      "goodFor": "burials, saving, building walls and dykes, closing things off",
+      "hanja": "閉",
+      "ko": "폐",
+      "tone": "bad"
+    },
+    "sonEomneun": true,
+    "terms": [],
+    "weekday": 1
+  },
+  {
+    "date": {
+      "day": 16,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "寅",
+      "stem": "丙"
+    },
+    "lunar": {
+      "big": false,
+      "day": 10,
+      "leap": false,
+      "month": 1,
+      "year": 2027
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "digging, breaking ground and boat trips",
+      "en": "Establish",
+      "goodFor": "starting things, applying, meeting superiors, setting out on a trip",
+      "hanja": "建",
+      "ko": "건",
+      "tone": "plain"
+    },
+    "sonEomneun": true,
+    "terms": [],
+    "weekday": 2
+  },
+  {
+    "date": {
+      "day": 17,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "卯",
+      "stem": "丁"
+    },
+    "lunar": {
+      "big": false,
+      "day": 11,
+      "leap": false,
+      "month": 1,
+      "year": 2027
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "weddings and lending money",
+      "en": "Remove",
+      "goodFor": "cleaning out, clearing debts and clutter, medical treatment, ancestral rites",
+      "hanja": "除",
+      "ko": "제",
+      "tone": "good"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 3
+  },
+  {
+    "date": {
+      "day": 18,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "辰",
+      "stem": "戊"
+    },
+    "lunar": {
+      "big": false,
+      "day": 12,
+      "leap": false,
+      "month": 1,
+      "year": 2027
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "taking up a new post, lawsuits and burials",
+      "en": "Full",
+      "goodFor": "prayer, offerings, stocking up and storing",
+      "hanja": "滿",
+      "ko": "만",
+      "tone": "plain"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 4
+  },
+  {
+    "date": {
+      "day": 19,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "巳",
+      "stem": "己"
+    },
+    "lunar": {
+      "big": false,
+      "day": 13,
+      "leap": false,
+      "month": 1,
+      "year": 2027
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "planting and big openings",
+      "en": "Level",
+      "goodFor": "repairs, painting, levelling ground and road work",
+      "hanja": "平",
+      "ko": "평",
+      "tone": "plain"
+    },
+    "sonEomneun": false,
+    "terms": [
+      {
+        "day": 20868,
+        "en": "Rain Water",
+        "hanja": "雨水",
+        "jie": false,
+        "ko": "우수",
+        "time": "06:34",
+        "utcMs": 1802986422190
+      }
+    ],
+    "weekday": 5
+  },
+  {
+    "date": {
+      "day": 20,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "午",
+      "stem": "庚"
+    },
+    "lunar": {
+      "big": false,
+      "day": 14,
+      "leap": false,
+      "month": 1,
+      "year": 2027
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "lawsuits and long journeys",
+      "en": "Settle",
+      "goodFor": "contracts, engagements and weddings, hiring, buying animals",
+      "hanja": "定",
+      "ko": "정",
+      "tone": "good"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 6
+  },
+  {
+    "date": {
+      "day": 21,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [
+      {
+        "en": "First Full Moon",
+        "hanja": "正月大보름",
+        "ko": "정월대보름",
+        "publicHoliday": false,
+        "traditional": true
+      }
+    ],
+    "ilJin": {
+      "branch": "未",
+      "stem": "辛"
+    },
+    "lunar": {
+      "big": false,
+      "day": 15,
+      "leap": false,
+      "month": 1,
+      "year": 2027
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "moving house, opening a shop and taking money out",
+      "en": "Hold",
+      "goodFor": "building work, planting, catching pests, firming up plans",
+      "hanja": "執",
+      "ko": "집",
+      "tone": "good"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 0
+  },
+  {
+    "date": {
+      "day": 22,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "申",
+      "stem": "壬"
+    },
+    "lunar": {
+      "big": false,
+      "day": 16,
+      "leap": false,
+      "month": 1,
+      "year": 2027
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "almost everything: weddings, moves, contracts and openings",
+      "en": "Break",
+      "goodFor": "demolition and breaking up old things only",
+      "hanja": "破",
+      "ko": "파",
+      "tone": "bad"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 1
+  },
+  {
+    "date": {
+      "day": 23,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "酉",
+      "stem": "癸"
+    },
+    "lunar": {
+      "big": false,
+      "day": 17,
+      "leap": false,
+      "month": 1,
+      "year": 2027
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "climbing, boats and risky ventures",
+      "en": "Danger",
+      "goodFor": "rites and prayer, quiet careful work",
+      "hanja": "危",
+      "ko": "위",
+      "tone": "good"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 2
+  },
+  {
+    "date": {
+      "day": 24,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "戌",
+      "stem": "甲"
+    },
+    "lunar": {
+      "big": false,
+      "day": 18,
+      "leap": false,
+      "month": 1,
+      "year": 2027
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "lawsuits",
+      "en": "Achieve",
+      "goodFor": "almost everything: weddings, moving, opening a business, starting school",
+      "hanja": "成",
+      "ko": "성",
+      "tone": "good"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 3
+  },
+  {
+    "date": {
+      "day": 25,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "亥",
+      "stem": "乙"
+    },
+    "lunar": {
+      "big": false,
+      "day": 19,
+      "leap": false,
+      "month": 1,
+      "year": 2027
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "funerals and starting medical treatment",
+      "en": "Receive",
+      "goodFor": "harvest, collecting money owed, storing, buying",
+      "hanja": "收",
+      "ko": "수",
+      "tone": "plain"
+    },
+    "sonEomneun": true,
+    "terms": [],
+    "weekday": 4
+  },
+  {
+    "date": {
+      "day": 26,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "子",
+      "stem": "丙"
+    },
+    "lunar": {
+      "big": false,
+      "day": 20,
+      "leap": false,
+      "month": 1,
+      "year": 2027
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "burials",
+      "en": "Open",
+      "goodFor": "openings, weddings, starting school or work, moving in, building",
+      "hanja": "開",
+      "ko": "개",
+      "tone": "good"
+    },
+    "sonEomneun": true,
+    "terms": [],
+    "weekday": 5
+  },
+  {
+    "date": {
+      "day": 27,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "丑",
+      "stem": "丁"
+    },
+    "lunar": {
+      "big": false,
+      "day": 21,
+      "leap": false,
+      "month": 1,
+      "year": 2027
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "openings, travel and starting treatment",
+      "en": "Close",
+      "goodFor": "burials, saving, building walls and dykes, closing things off",
+      "hanja": "閉",
+      "ko": "폐",
+      "tone": "bad"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 6
+  },
+  {
+    "date": {
+      "day": 28,
+      "month": 2,
+      "year": 2027
+    },
+    "holidays": [],
+    "ilJin": {
+      "branch": "寅",
+      "stem": "戊"
+    },
+    "lunar": {
+      "big": false,
+      "day": 22,
+      "leap": false,
+      "month": 1,
+      "year": 2027
+    },
+    "monthBranch": "寅",
+    "officer": {
+      "avoid": "digging, breaking ground and boat trips",
+      "en": "Establish",
+      "goodFor": "starting things, applying, meeting superiors, setting out on a trip",
+      "hanja": "建",
+      "ko": "건",
+      "tone": "plain"
+    },
+    "sonEomneun": false,
+    "terms": [],
+    "weekday": 0
+  }
+]
