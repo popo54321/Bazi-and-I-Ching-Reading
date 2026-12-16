@@ -3,7 +3,7 @@ import { computeChart, type ChartInput } from '../../chart/engine/chart'
 import { plainProblems } from '../../reading/plainCheck'
 import { BRANCHES } from '../../core/ganzhi'
 import { ziweiReading } from './reading'
-import { buildZiwei, ziweiChart, type ZiweiChart } from './ziwei'
+import { buildZiwei, ziweiChart, type ZiweiChart } from './chart'
 
 const BANNED = [
   'palace', 'palaces', 'star', 'stars', 'trine', 'trines', 'bureau', 'transformation', 'transformations',

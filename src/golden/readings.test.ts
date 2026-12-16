@@ -36,8 +36,8 @@ import { readTogether } from '../systems/together'
 import { vedicExtras, vedicFromChart, vedicReading } from '../arts/vedic/reading'
 import { westernReading } from '../arts/western/reading'
 import { westernChart } from '../arts/western/western'
-import { ziweiReading } from '../systems/ziwei/reading'
-import { ziweiChart } from '../systems/ziwei/ziwei'
+import { ziweiReading } from '../arts/ziwei/reading'
+import { ziweiChart } from '../arts/ziwei/chart'
 import { LANGS, PEOPLE, TODAY, chartOf, head, inLang, readingText, stable, type GoldenPerson } from './fixtures'
 
 const HOME: Home = { id: 'h', name: 'Family house', facing: 52, period: 7, year: 1998 }

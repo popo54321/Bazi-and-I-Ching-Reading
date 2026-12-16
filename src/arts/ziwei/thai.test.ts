@@ -6,7 +6,9 @@ import { ziweiReading } from './reading'
 import { EN } from './words'
 import { TH } from './words.th'
 import { PATTERN_TH } from './plainTexts.th'
-import { flowMonth, ziweiChart, type MainStar, type PalaceName } from './ziwei'
+import { ziweiChart, type PalaceName } from './chart'
+import type { MainStar } from './stars'
+import { flowMonth } from './flow'
 
 /** Art words a Thai newcomer would not know; plain mode must not use them. */
 const BANNED_TH = ['ตำหนัก', 'ดาวแปร', 'ดาวหลัก', 'จื่อเวย', 'ก้านฟ้า', 'กิ่งดิน', 'ธาตุประจำดวง', 'อายุแบบจีน', 'ผังดวง', 'ดาว']

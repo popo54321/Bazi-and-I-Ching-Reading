@@ -2,7 +2,8 @@
 // No art terms, no Chinese script: these are read by people who have never heard of Zi Wei.
 import type { Pattern } from './patterns'
 import { MAIN_STAR_TEXT, PALACE_TEXT } from './texts'
-import type { MainStar, PalaceName } from './ziwei'
+import type { PalaceName } from './chart'
+import type { MainStar } from './stars'
 
 export interface PlainStar {
   /** A short picture of the person, used after "you're" ("a natural leader"). */

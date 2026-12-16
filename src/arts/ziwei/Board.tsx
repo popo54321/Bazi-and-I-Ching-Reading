@@ -2,7 +2,8 @@ import type { ReactNode } from 'react'
 import { BRANCHES } from '../../core/ganzhi'
 import { pick, tr, useLang } from '../../i18n/lang'
 import { ZIWEI_WORDS } from './words'
-import type { StarPlacement, ZiweiChart } from './ziwei'
+import type { ZiweiChart } from './chart'
+import type { StarPlacement } from './stars'
 import { brightMark, starPlain, ZIWEI_VIEW } from './plainView'
 
 /** The standard ring layout: 巳午未申 on top, 寅丑子亥 at the bottom. */

@@ -10,12 +10,12 @@ import { elKo } from '../systems/saju/korean'
 import { PALACE_TH as DIR_TH } from '../core/luoshu'
 import { TH as FS } from '../systems/flyingstars/words.th'
 import type { MansionStar } from '../systems/flyingstars/flyingstars'
-import { HUA_TH, PALACE_TH } from '../systems/ziwei/texts.th'
 import type { Aspect } from '../arts/western/western'
 import type { MatchWords } from './words'
 import { NUMEROLOGY_MATCH_TH } from '../arts/numerology/matchWords.th'
 import { THAI_MATCH_TH } from '../arts/thai/matchWords.th'
 import { VEDIC_MATCH_TH } from '../arts/vedic/matchWords.th'
+import { ZIWEI_MATCH_TH } from '../arts/ziwei/matchWords.th'
 import { NINESTAR_MATCH_TH } from '../arts/ninestar/matchWords.th'
 
 const list = thaiList
@@ -143,14 +143,7 @@ export const TH: MatchWords = {
   innerStem: (x, y) => `속궁합 (ดวงคู่ภายใน ดูจากเสาวัน) ก้านวัน ${x} กับ ${y} เป็น 천간합 (天干合) ผูกพันกันใกล้ชิดโดยธรรมชาติ`,
   innerBranch: (love, x, y, g) => `속궁합 กิ่งวัน (${love ? 'ตำแหน่งคู่ครอง 배우자궁' : 'ตัวตนส่วนตัว'}) ${x} กับ ${y} เป็น ${g}`,
 
-  palaceGloss: (p) => PALACE_TH[p].en,
-  hua: { 祿: `${HUA_TH.祿.short}และเงินทอง`, 權: HUA_TH.權.short, 科: HUA_TH.科.short, 忌: `${HUA_TH.忌.short}และความกังวล` },
-  where: (me, p) => `ตำหนัก${p} (${PALACE_TH[p].en}) ของ ${me}`,
-  fly: (o, stem, star, hua, word, where) => `ก้านปีเกิด ${stem} ของ ${o} ทำให้ดาว ${star} เป็น 化${hua} (${word}) ใน${where}`,
-  jiMing: (o, me) => `${o} เป็นภาระทางใจของ ${me} โดยตรง`,
-  luKey: (o, me) => `${o} นำโชคมาให้ ${me} ในเรื่องที่สำคัญ`,
-  mingOn: (o, me, p) => `命宮 ของ ${o} ตกที่ตำหนัก${p} (${PALACE_TH[p].en}) ของ ${me} ${o} เป็นคนแบบที่ดวงของ ${me} มองหาในเรื่องนี้`,
-  oneWay: (name) => `รู้เวลาเกิดของ ${name} คนเดียว จึงอ่านดาวได้ทางเดียว`,
+  ...ZIWEI_MATCH_TH,
 
   mansionMeet: (a, ka, b, kb, m) => `${a} เป็นกัว ${ka} และ ${b} เป็นกัว ${kb} เจอกันเป็น ${FS.mansion[m].zh} (${FS.mansion[m].en}) ดาวแห่ง${MANSION_ABOUT[m]}`,
   sameGroup: (g) => `ทั้งคู่อยู่กลุ่ม${FS.group[g]} ทิศที่เหมาะจึงเป็นชุดเดียวกัน`,

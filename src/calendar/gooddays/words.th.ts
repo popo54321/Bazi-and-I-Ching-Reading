@@ -7,7 +7,8 @@
 // กิ่งดิน from Bazi, the 12직 and holidays from src/systems/saju/almanac.th.ts.
 import { thActivity } from '../almanac'
 import { thaiList } from '../../i18n/thai'
-import type { Branch, Element, PillarName } from '../../core/ganzhi'
+import { ANIMAL, hourName } from './hours.th'
+import type { Element, PillarName } from '../../core/ganzhi'
 import type { Role } from '../purposes'
 import { THAI_GD_TH } from '../../arts/thai/goodDaysWords.th'
 import { TH as FS } from '../../systems/flyingstars/words.th'
@@ -15,11 +16,10 @@ import { PALACE_TH as DIR_TH, STARS, type Palace, type Star } from '../../core/l
 import { NINESTAR_GD_TH } from '../../arts/ninestar/goodDaysWords.th'
 import { HOLIDAY_TH, OFFICER_TH } from '../../systems/saju/almanac.th'
 import { NUMEROLOGY_GD_TH } from '../../arts/numerology/goodDaysWords.th'
-import { PALACE_TH } from '../../systems/ziwei/texts.th'
-import type { Hua, PalaceName } from '../../systems/ziwei/ziwei'
 import type { GoodDaysWords } from './words'
 import { WESTERN_GD_TH } from '../../arts/western/goodDaysWords.th'
 import { VEDIC_GD_TH } from '../../arts/vedic/goodDaysWords.th'
+import { ZIWEI_GD_TH } from '../../arts/ziwei/goodDaysWords.th'
 
 export const list = thaiList
 export const semi = (xs: string[]) => xs.join(' · ')
@@ -35,8 +35,6 @@ export const GOD_TH: Record<string, string> = {
   司命: 'ผู้คุมชะตา', 天刑: 'โทษสวรรค์', 朱雀: 'หงส์แดง', 白虎: 'เสือขาว', 天牢: 'คุกสวรรค์', 玄武: 'เต่าดำ', 勾陳: 'ตะขอเกี่ยว', 勾陈: 'ตะขอเกี่ยว',
 }
 export const god = (g: string) => (GOD_TH[g] ? `${g} (${GOD_TH[g]})` : g)
-/** The twelve animals by branch, as Thai names them. */
-export const ANIMAL: Record<Branch, string> = { 子: 'ชวด', 丑: 'ฉลู', 寅: 'ขาล', 卯: 'เถาะ', 辰: 'มะโรง', 巳: 'มะเส็ง', 午: 'มะเมีย', 未: 'มะแม', 申: 'วอก', 酉: 'ระกา', 戌: 'จอ', 亥: 'กุน' }
 export const ANIMAL_LIST = Object.values(ANIMAL)
 export const EL: Record<Element, string> = { Wood: 'ไม้', Fire: 'ไฟ', Earth: 'ดิน', Metal: 'ทอง', Water: 'น้ำ' }
 export const PILLAR: Record<PillarName, string> = { year: 'ปี', month: 'เดือน', day: 'วัน', hour: 'ยาม' }
@@ -45,11 +43,8 @@ export const ROLE: Record<Role, string> = { Wealth: 'ธาตุทรัพย
 export const OFFICER: Record<string, string> = { 建: 'ตั้ง', 除: 'ขจัด', 满: 'เต็ม', 平: 'ราบ', 定: 'มั่น', 执: 'ยึด', 破: 'แตก', 危: 'ภัย', 成: 'สำเร็จ', 收: 'เก็บ', 开: 'เปิด', 闭: 'ปิด' }
 export const officer = (zh: string) => (OFFICER[zh] ? `${zh} (${OFFICER[zh]})` : zh)
 
-/** "ยาม 甲子 (ชวด)", with the 子 hour's two halves named. */
-export const hourName = (gz: string, branch: Branch, part: -1 | 0 | 1, late: string) =>
-  `ยาม ${gz} (${ANIMAL[branch]})${part === 1 ? ` ${late}` : branch === '子' ? ' ยาม 子 ช่วงต้น' : ''}`
-
 export { DAY_TH as DAY } from './weekdays'
+export { ANIMAL, hourName } from './hours.th'
 
 
 export const dir = (p: Palace) => `ทิศ${DIR_TH[p]}`
@@ -73,8 +68,6 @@ const FS_WHY = {
   five: 'ห้าเหลือง',
 }
 
-export const tam = (n: PalaceName) => `ตำหนัก${PALACE_TH[n].en}`
-export const HUA: Record<Hua, string> = { 祿: 'ลาภ', 權: 'อำนาจ', 科: 'ชื่อเสียง', 忌: 'อุปสรรค' }
 
 export const TH: GoodDaysWords = {
   comma: list,
@@ -200,27 +193,7 @@ export const TH: GoodDaysWords = {
     hourLabel: (o) => `ยาม ${o.branch} (${ANIMAL[o.branch]}) ดาว ${o.star} ${ja2(o.star)}${o.late ? ' ยาม 子 ช่วงดึก นับเป็นของวันถัดไป' : o.branch === '子' ? ' ยาม 子 ช่วงต้น' : ''}`,
   },
 
-  ziwei: {
-    palace: (n) => `${tam(n)} (${n})`,
-    dayIn: (p) => `วันนี้ตกใน${p}ของคุณ (流日) ซึ่งเป็นตำหนักของเรื่องนี้`,
-    dayNear: (p, main) => `วันนี้ตกใน${p}ของคุณ ซึ่งหันหน้าเข้าหาหรือหนุน${main}`,
-    hua: (stem, star, h) => `ก้านวัน ${stem} ทำให้ ${star} เป็น 化${h} (${HUA[h]})`,
-    jiMain: (label, main) => `${label} ใน${main}ของคุณ อุปสรรคตกตรงเรื่องนี้พอดี`,
-    jiIn: (label, p) => `${label} ใน${p}ของคุณ`,
-    jiNear: (label, main, from) => `${label} กดดัน${main}จาก${from}`,
-    huaIn: (label, p) => `${label} ใน${p}ของคุณ`,
-    luNear: (label, main) => `${label} หนุน${main}`,
-    generalGood: (reasons) => `โดยรวมเป็นวันดี: ${semi(reasons)}`,
-    generalCaution: (reasons) => `โดยรวมเป็นวันที่ต้องระวัง: ${semi(reasons)}`,
-    hourJi: (star, palace) => `${star} 化忌 ที่${tam(palace)}ของคุณ`,
-    hourHua: (star, h) => `${star} 化${h}`,
-    hourPalace: (palace) => `ยามนี้อยู่ที่${tam(palace)}`,
-    best: (range, gz, why) => `${range} (ยาม ${gz}: ${list(why)})`,
-    noTouch: 'ไม่มีดาวแปรตัวไหนแตะเรื่องนี้',
-    hourLabel: (gz, branch, palace, part) => `${hourName(gz, branch, part, 'ยาม 子 ช่วงดึก เป็นยามแรกของวันถัดไป')} ใน${palace}ของคุณ`,
-    slotsNote: (palaces) =>
-      `流時 ยามคู่ทั้งสิบสองของวันตามเวลานาฬิกา ให้คะแนนจากก้านของยามว่านำ 化祿 化權 หรือ 化科 มาที่${list(palaces)}ของคุณ หรือนำ 化忌 มาทับ และยามนั้นตกในตำหนักนั้นหรือไม่`,
-  },
+  ziwei: ZIWEI_GD_TH,
 
   vedic: VEDIC_GD_TH,
 }

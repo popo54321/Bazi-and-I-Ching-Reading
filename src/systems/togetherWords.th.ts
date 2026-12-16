@@ -17,10 +17,10 @@ import { TH as SJ } from './saju/words.th'
 import { THAI_TOGETHER_TH } from '../arts/thai/togetherWords.th'
 import { VEDIC_TOGETHER_TH } from '../arts/vedic/togetherWords.th'
 import { TH as WT } from '../arts/western/words.th'
-import { MAIN_STAR_TH, PALACE_TH } from './ziwei/texts.th'
-import { TH as ZW } from './ziwei/words.th'
-import type { MainStar, PalaceName } from './ziwei/ziwei'
-import type { DirEl, TogetherWords, ZwMains } from './togetherWords'
+import { ZIWEI_TOGETHER_TH, tam, zwStars } from '../arts/ziwei/togetherWords.th'
+import { MAIN_STAR_TH, PALACE_TH } from '../arts/ziwei/texts.th'
+import type { MainStar } from '../arts/ziwei/stars'
+import type { DirEl, TogetherWords } from './togetherWords'
 import { NUMEROLOGY_TOGETHER_TH } from '../arts/numerology/togetherWords.th'
 
 const list = thaiList
@@ -32,8 +32,6 @@ const VERDICT: Record<Verdict, string> = { favourable: 'เป็นคุณ', 
 const dir = (p: Palace) => (p === 'C' ? 'ตรงกลาง' : `ทิศ${DIR_TH[p]}`)
 const dirs = (ps: Palace[]) => list(ps.map(dir))
 const describe = (ds: DirEl[]) => list(ds.map((d) => `${dir(d.p)} (ธาตุ${E[d.e]})`))
-const zwStars = (m: ZwMains) => (m.stars.length ? `${m.stars.join(' ')}${m.borrowed ? ' (ยืมจากตำหนักตรงข้าม)' : ''}` : 'ไม่มีดาวหลัก')
-const tam = (p: PalaceName) => ZW.palaceLabel(p)
 const thSign = (s: number) => `ราศี${SIGN_TH[s]}`
 const wSign = (s: Sign) => WT.sign[s]
 const wPoint = (p: Point) => WT.point[p]
@@ -52,20 +50,7 @@ export const TH: TogetherWords = {
     luck: 'วัยจรตอนนี้ 大運',
     luckValue: (o) => `${o.gz} ปี ${o.start} ถึง ${o.end}: ${VERDICT[o.verdict]}`,
   },
-  ziwei: {
-    noTime: 'จื่อเวยโต้วซู่ต้องใช้เวลาเกิด',
-    stars: zwStars,
-    life: ZW.palaceLabel('命宮'),
-    lifeValue: (gz, m) => `${gz}: ${zwStars(m)}`,
-    body: '身宮 ตำหนักกาย',
-    palace: tam,
-    bureau: '五行局 ธาตุประจำดวง',
-    bureauValue: (b) => `${b.name} (ธาตุ${ZW.bureau[b.n]})`,
-    decade: '大限 รอบสิบปีตอนนี้',
-    decadeValue: (o) => `${tam(o.palace)}${o.start ? ` อายุ ${o.start} ถึง ${o.end}` : ' (ใช้กฎวัยเด็ก)'}: ${zwStars(o.m)}`,
-    year: '流年 ปีนี้',
-    yearValue: (gz, p) => `ปี ${gz} อยู่ที่${tam(p)}`,
-  },
+  ziwei: ZIWEI_TOGETHER_TH,
   flyingstars: {
     gua: '命卦 เลขกั้ว',
     guaValue: (kua, group) => `${kua} ลักษณ์ ${FS.kua[kua].trigram} กลุ่ม${FS.group[group]}`,

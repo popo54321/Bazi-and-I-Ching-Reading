@@ -1,5 +1,6 @@
 // Recognised chart patterns (格局). Each one is reported only when the chart meets its conditions.
-import { mod, sanFang, type Hua, type ZiweiChart } from './ziwei'
+import { sanFang, type ZiweiChart } from './chart'
+import { mod, type Hua } from './stars'
 
 export interface Pattern {
   id: string

@@ -10,7 +10,7 @@ import SajuView from '../systems/saju/SajuView'
 import ThaiView from './thai/ThaiView'
 import VedicView from './vedic/VedicView'
 import WesternView from './western/WesternView'
-import ZiweiView from '../systems/ziwei/ZiweiView'
+import ZiweiView from './ziwei/ZiweiView'
 import type { ArtId, ArtView } from './types'
 
 export const ART_VIEWS: Record<ArtId, ArtView> = {

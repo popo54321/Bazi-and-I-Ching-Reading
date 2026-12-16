@@ -4,22 +4,9 @@ import type { Reading, ReadingSection } from '../../reading/types'
 import { findPatterns } from './patterns'
 import { NOTABLE_MINOR } from './texts'
 import { EN, ZIWEI_WORDS, type ZiweiWords } from './words'
-import {
-  HUAS,
-  MAIN_STARS,
-  PALACE_NAMES,
-  huaOf,
-  lunarOf,
-  mod,
-  periodFor,
-  sanFang,
-  type HuaPlace,
-  type MainStar,
-  type Period,
-  type StarPlacement,
-  type ZiweiChart,
-  type ZiweiPalace,
-} from './ziwei'
+import { PALACE_NAMES, lunarOf, sanFang, type ZiweiChart, type ZiweiPalace } from './chart'
+import { HUAS, MAIN_STARS, mod, type MainStar, type StarPlacement } from './stars'
+import { huaOf, periodFor, type HuaPlace, type Period } from './flow'
 
 const isMain = (s: StarPlacement): s is StarPlacement & { name: MainStar } => s.kind === 'main'
 

@@ -12,8 +12,7 @@
 import { chineseDay } from '../calendar/gooddays/chinese'
 import { flyingStarsDay } from '../calendar/gooddays/flyingstars'
 import { koreanDay } from '../calendar/gooddays/korean'
-import { ziweiDay } from '../calendar/gooddays/ziwei'
-import { baziExport, flyingStarsExport, ziweiExport } from '../export/calendar/arts/chinese'
+import { baziExport, flyingStarsExport } from '../export/calendar/arts/chinese'
 import { sajuExport } from '../export/calendar/arts/eastAsia'
 import { bazi as baziArticle } from '../learn/articles/bazi'
 import { bazi as baziArticleTh } from '../learn/articles/bazi.th'
@@ -21,10 +20,8 @@ import { flyingstars as flyingstarsArticle } from '../learn/articles/flyingstars
 import { flyingstars as flyingstarsArticleTh } from '../learn/articles/flyingstars.th'
 import { saju as sajuArticle } from '../learn/articles/saju'
 import { saju as sajuArticleTh } from '../learn/articles/saju.th'
-import { ziwei as ziweiArticle } from '../learn/articles/ziwei'
-import { ziwei as ziweiArticleTh } from '../learn/articles/ziwei.th'
 import * as luck from '../lucky/byArt'
-import { baziMatch, fengShuiMatch, sajuMatch, ziweiMatch } from '../match/east'
+import { baziMatch, fengShuiMatch, sajuMatch } from '../match/east'
 import { systemInfo } from '../systems/systems'
 import { SYSTEMS_TH } from '../systems/systems.th'
 import { ART_BASE } from './base'
@@ -34,6 +31,7 @@ import { thai } from './thai'
 import type { ArtBase, ArtId, ArtModule } from './types'
 import { vedic } from './vedic'
 import { western } from './western'
+import { ziwei } from './ziwei'
 
 export { ART_BASE, ART_IDS, ORDER } from './base'
 
@@ -52,13 +50,7 @@ export const ARTS: Record<ArtId, ArtModule> = {
     lucky: { person: luck.baziPerson, day: luck.baziDay },
     article: { en: baziArticle, th: baziArticleTh },
   }),
-  ziwei: entry('ziwei', {
-    goodDays: ziweiDay,
-    match: { read: (a, b, purpose, { lang }) => ziweiMatch(a, b, purpose, lang), skip: 'needsTime' },
-    export: ziweiExport,
-    exportSize: { perDay: 190, profile: 1200 },
-    article: { en: ziweiArticle, th: ziweiArticleTh },
-  }),
+  ziwei,
   flyingstars: entry('flyingstars', {
     goodDays: flyingStarsDay,
     match: { read: (a, b, purpose, { lang }) => fengShuiMatch(a, b, purpose, lang), skip: 'unread' },

@@ -7,7 +7,7 @@ import NineStarCalendar from './ninestar/NineStarCalendar'
 import SajuCalendar from '../systems/saju/SajuCalendar'
 import NumerologyCalendar from './numerology/NumerologyCalendar'
 import FlyingStarsCalendar from '../systems/flyingstars/FlyingStarsCalendar'
-import ZiweiCalendar from '../systems/ziwei/ZiweiCalendar'
+import ZiweiCalendar from './ziwei/ZiweiCalendar'
 import VedicCalendar from './vedic/VedicCalendar'
 import type { ArtCalendar, ArtId } from './types'
 

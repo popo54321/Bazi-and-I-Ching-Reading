@@ -3,7 +3,8 @@
 // The `in`, palace `hua` and `period` lines are also used in plain mode, so
 // they carry no art terms (only the 疾厄 lines, which plain mode replaces).
 import type { AuxText, MainStarText, PalaceText } from './texts'
-import type { Brightness, Hua, MainStar, PalaceName } from './ziwei'
+import type { PalaceName } from './chart'
+import type { Brightness, Hua, MainStar } from './stars'
 
 export const MAIN_STAR_TH: Record<MainStar, MainStarText> = {
   紫微: {

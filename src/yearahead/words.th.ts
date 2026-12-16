@@ -9,10 +9,10 @@ import { thaiList } from '../i18n/thai'
 import { TH as BAZI_TH } from '../reading/baziWords.th'
 import { PLAIN_LUCK, type PlainFacts } from '../chart/plainLuck'
 import { NINESTAR_YA_TH } from '../arts/ninestar/yearAheadWords.th'
-import { PALACE_TH } from '../systems/ziwei/texts.th'
 import { NUMEROLOGY_YA_TH } from '../arts/numerology/yearAheadWords.th'
 import { THAI_YA_TH } from '../arts/thai/yearAheadWords.th'
 import { VEDIC_YA_TH } from '../arts/vedic/yearAheadWords.th'
+import { ZIWEI_YA_TH } from '../arts/ziwei/yearAheadWords.th'
 import { TH as WESTERN_TH } from '../arts/western/words.th'
 import type { Samjae, YaWords } from './words'
 import { areasOf } from './areas'
@@ -105,14 +105,7 @@ export const TH: YaWords = {
     retroTerm: 'ดาวพุธพักร์ (ดูเหมือนเดินถอยหลัง)',
   },
   ninestar: NINESTAR_YA_TH,
-  ziwei: {
-    monthTitle: (name) => `เดือนนี้${PALACE_TH[name].period}`,
-    monthText: (good, caution) => `${good ? `มีวันดี ${good} วัน` : 'ไม่มีวันดี'} ${caution ? `และมีวันที่ต้องระวัง ${caution} วัน` : 'และไม่มีวันที่ต้องระวัง'}`,
-    monthTerm: (name) => `ตำหนักประจำเดือน (流月) ${name} ตำหนัก${PALACE_TH[name].en} นับตามเดือนจันทรคติ`,
-    yearTitle: (name) => `ตรุษจีน: ปีนี้${PALACE_TH[name].period}`,
-    yearText: (name) => `ด้านนี้ของชีวิตคือ${PALACE_TH[name].theme}`,
-    yearTerm: (name) => `ตำหนักประจำปี (流年) ${name} ตำหนัก${PALACE_TH[name].en}`,
-  },
+  ziwei: ZIWEI_YA_TH,
   numerology: NUMEROLOGY_YA_TH,
   saju: {
     title: (kind) => SAMJAE_TITLE[kind],
