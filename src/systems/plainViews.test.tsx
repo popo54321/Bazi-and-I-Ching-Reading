@@ -6,7 +6,7 @@ import { computeChart } from '../chart/engine/chart'
 import type { Lang } from '../i18n/lang'
 import NineStarView from './ninestar/NineStarView'
 import FlyingStarsView from './flyingstars/FlyingStarsView'
-import NumerologyView from './numerology/NumerologyView'
+import NumerologyView from '../arts/numerology/NumerologyView'
 import { saveHomes } from './flyingstars/home'
 import { activePerson, getPeople } from '../people/people'
 

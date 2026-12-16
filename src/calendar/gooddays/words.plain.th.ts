@@ -8,7 +8,7 @@ import { DAY_PLANET_TH, S } from '../../systems/thai/thai'
 import { TH as THAI } from '../../systems/thai/words.th'
 import type { Rokuyo, Star } from '../../systems/ninestar/ninestar'
 import { HOLIDAY_TH, OFFICER_TH } from '../../systems/saju/almanac.th'
-import { DAY_SUITS_TH } from '../../systems/numerology/texts.th'
+import { NUMEROLOGY_GD_PLAIN_TH } from '../../arts/numerology/goodDaysWords.th'
 import type { Hua, PalaceName } from '../../systems/ziwei/ziwei'
 import { KARANA_NAME_TH, LUNAR_MONTH_TH, TARA_TH, WEEKDAY_TH, YOGA_NAME_TH, tithiNameTh } from '../../systems/vedic/texts.th'
 import { karanaName } from '../../systems/vedic/vedic'
@@ -255,20 +255,7 @@ export const PLAIN_TH: GoodDaysWords = {
       withTerm(`ยาม${ANIMAL_LIST[i]}${branch === '子' ? (part === 1 ? ' ช่วงดึก' : ' ช่วงเช้ามืด') : ''}`, `${branch === '子' ? (part === 1 ? '야자시 夜子時 ' : '조자시 朝子時 ') : ''}${['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'][i]}시 ${gz}時`),
   },
 
-  numerology: {
-    ...TH.numerology,
-    name: (who, label) => withTerm(who === 'Personal' ? `เลขประจำวันของคุณ ${label}` : `เลขประจำวันของทุกคน ${label}`, who === 'Personal' ? 'เลขวันส่วนตัว' : 'เลขวันสากล'),
-    master: (name, master) => addTerm(pt`${name}: เลขคู่พิเศษที่เหมาะกับเรื่องนี้${master === 11 ? ' (แรงบันดาลใจและการหยั่งรู้)' : ' (สร้างสิ่งที่อยู่ได้นาน)'}`, 'เลขมาสเตอร์'),
-    best: (name, n) => pt`${name}: เหมาะกับ${DAY_SUITS_TH[n].suits} เป็นเลขที่ดีที่สุดสำหรับเรื่องนี้`,
-    good: (name, n) => pt`${name}: เหมาะกับ${DAY_SUITS_TH[n].suits}`,
-    poor: (name, n) => pt`${name}: ไม่ค่อยเข้ากับเรื่องนี้ เลขนี้เหมาะกับ${DAY_SUITS_TH[n].suits}มากกว่า และเตือนเรื่อง${DAY_SUITS_TH[n].avoid}`,
-    mine: (lp) => withTerm(`เลขประจำวันตรงกับเลขชีวิตของคุณ (${lp}) วันนี้จะรู้สึกเป็นวันของตัวเอง`, 'เลขวันส่วนตัว = เลขเส้นทางชีวิต'),
-    test: (ch) => withTerm(`เลขประจำวันตรงกับบทเรียนที่คุณกำลังเจอ (${ch}) บทเรียนนั้นมักโผล่มาวันนี้`, 'เลขบททดสอบ'),
-    year9: withTerm('คุณอยู่ในปีสุดท้ายของรอบเก้าปี เป็นปีของการปิดงานมากกว่าตั้งต้น เรื่องใหม่ให้ทำแต่เล็ก ๆ ไปจนถึงมกราคม', 'ปีส่วนตัว 9'),
-    year1: withTerm('คุณอยู่ในปีแรกของรอบเก้าปีใหม่ ดีกับการเริ่มต้น', 'ปีส่วนตัว 1'),
-    month: (label) => withTerm(`เลขประจำเดือนนี้ของคุณ (${label}) ก็เหมาะกับเรื่องนี้`, 'เลขเดือนส่วนตัว'),
-    slotsNote: withTerm('ศาสตร์ตัวเลขดูทั้งวัน ไม่แบ่งเป็นชั่วโมง เลขประจำวันใช้ได้ตั้งแต่เที่ยงคืนถึงเที่ยงคืน', 'เลขวันส่วนตัว เลขวันสากล'),
-  },
+  numerology: NUMEROLOGY_GD_PLAIN_TH,
 
   flyingstars: {
     ...TH.flyingstars,

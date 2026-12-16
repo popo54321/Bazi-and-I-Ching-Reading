@@ -7,7 +7,7 @@ import { MANSION_TEXT } from '../systems/flyingstars/texts'
 import { PALACE_EN, STARS, type Palace, type Relation, type Star } from '../systems/ninestar/ninestar'
 import { PALACE_TEXT } from '../systems/ziwei/texts'
 import type { PalaceName } from '../systems/ziwei/ziwei'
-import { THEME } from '../systems/numerology/texts'
+import { NUMEROLOGY_MATCH_EN, type NumerologyMatchWords } from '../arts/numerology/matchWords'
 import { BRANCH_INFO, ELEMENT_CN, TEN_GOD_EN, type Branch, type Element, type TenGod } from '../core/ganzhi'
 import { DAY_PLANET_EN, DAY_PLANET_TH, SIGN_EN as THAI_SIGN_EN, S } from '../systems/thai/thai'
 import { NAKSHATRAS, RASHI, SIGN_EN as V_SIGN_EN, type Graha } from '../systems/vedic/vedic'
@@ -35,7 +35,7 @@ export const GANA = ['Deva', 'Manushya', 'Rakshasa'] as const
 const GANA_EN = ['divine', 'human', 'fierce'] as const
 export const NADI = ['Adi', 'Madhya', 'Antya'] as const
 
-export interface MatchWords {
+export interface MatchWords extends NumerologyMatchWords {
   list: (xs: string[]) => string
   /** The art's name on the page and in "left out". */
   artName: Record<ArtId, string>
@@ -143,16 +143,6 @@ export interface MatchWords {
   complement: (body: 'Sun' | 'Moon', x: string, y: string) => string
   fewContacts: string
   noTimes: string
-
-  // Numerology
-  numberHead: (what: string, a: string, na: string, b: string, nb: string) => string
-  sameNumber: (head: string) => string
-  sameFamily: (head: string, family: string) => string
-  diffFamily: (head: string, x: number, y: number) => string
-  numberLabel: { lifePath: string; birthday: string; expression: string; soul: string }
-  addNames: (names: string[]) => string
-  sameYear: (n: number, y: number) => string
-  yearNote: (y: number, a: string, pa: number, b: string, pb: number) => string
 }
 
 export const EN: MatchWords = {
@@ -337,14 +327,7 @@ export const EN: MatchWords = {
   fewContacts: 'Few close contacts between the two charts: the bond depends more on shared aims than on chemistry.',
   noTimes: 'Without both birth times the Moon can be a few degrees out and the rising sign is left out.',
 
-  numberHead: (what, a, na, b, nb) => `${what}: ${a} ${na}, ${b} ${nb}`,
-  sameNumber: (h) => `${h}. The same number: you see the world alike, and share the same weak spots.`,
-  sameFamily: (h, fam) => `${h}. The same number family (${fam}): a natural fit.`,
-  diffFamily: (h, x, y) => `${h}. Different number families: ${x} is about ${THEME[x]}, ${y} about ${THEME[y]}. You learn from the difference, but it takes give and take.`,
-  numberLabel: { lifePath: 'Life Path', birthday: 'Birthday number', expression: 'Expression (from the full name)', soul: 'Soul Urge (what the heart wants)' },
-  addNames: (names) => `To compare name numbers too, add the full birth name of ${list(names)} on the Numerology page.`,
-  sameYear: (n, y) => `Both are in Personal Year ${n} in ${y}, a year of ${THEME[n]}: you are in step.`,
-  yearNote: (y, a, pa, b, pb) => `In ${y}, ${a} is in Personal Year ${pa} (${THEME[pa]}) and ${b} in ${pb} (${THEME[pb]}).`,
+  ...NUMEROLOGY_MATCH_EN,
 }
 
 export const MATCH_WORDS: Record<Lang, MatchWords> = { en: EN, th: TH }

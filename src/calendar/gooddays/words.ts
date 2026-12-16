@@ -11,7 +11,7 @@ import { DAY_PLANET_EN, DAY_PLANET_TH, S, type DayPlanet } from '../../systems/t
 import { REUK_TEXT, TAKSA_TEXT } from '../../systems/thai/texts'
 import { PALACE_EN, STARS, type Palace, type Rokuyo, type Star } from '../../systems/ninestar/ninestar'
 import type { Holiday, Officer } from '../../systems/saju/almanac'
-import { DAY_SUITS } from '../../systems/numerology/texts'
+import { NUMEROLOGY_GD_EN, type NumerologyGdWords } from '../../arts/numerology/goodDaysWords'
 import { PALACE_TEXT } from '../../systems/ziwei/texts'
 import type { Hua, PalaceName } from '../../systems/ziwei/ziwei'
 import { LUNAR_MONTHS, TARAS } from '../../systems/vedic/panchang'
@@ -223,19 +223,7 @@ export interface GoodDaysWords {
     hourLabel: (i: number, gz: string, branch: Branch, part: -1 | 0 | 1) => string
   }
 
-  numerology: {
-    name: (who: 'Personal' | 'Universal', label: string) => string
-    master: (name: string, master: number) => string
-    best: (name: string, n: number) => string
-    good: (name: string, n: number) => string
-    poor: (name: string, n: number) => string
-    mine: (lifePath: number) => string
-    test: (challenge: number) => string
-    year9: string
-    year1: string
-    month: (label: string) => string
-    slotsNote: string
-  }
+  numerology: NumerologyGdWords
 
   flyingstars: {
     star: (s: Star) => string
@@ -576,19 +564,7 @@ export const EN: GoodDaysWords = {
     },
   },
 
-  numerology: {
-    name: (who, label) => `${who} Day ${label}`,
-    master: (name, master) => `${name}: a master day that suits this purpose${master === 11 ? ' (inspiration and insight)' : ' (building something that lasts)'}.`,
-    best: (name, n) => `${name}: ${DAY_SUITS[n].suits}. The best number for this.`,
-    good: (name, n) => `${name}: ${DAY_SUITS[n].suits}.`,
-    poor: (name, n) => `${name}: a poor fit; this number is better for ${DAY_SUITS[n].suits}, and warns against ${DAY_SUITS[n].avoid}.`,
-    mine: (lp) => `The Personal Day equals your Life Path ${lp}: a day that feels like your own.`,
-    test: (ch) => `The Personal Day equals your current Challenge number ${ch}: that lesson tends to show up today.`,
-    year9: 'You are in a Personal Year 9, a year for finishing rather than founding; keep new ventures small until January.',
-    year1: 'You are in a Personal Year 1, the start of a new nine-year cycle: good for beginnings.',
-    month: (label) => `Your Personal Month ${label} also suits this.`,
-    slotsNote: 'Numerology rates whole days, not hours: the Personal and Universal Day numbers hold from midnight to midnight.',
-  },
+  numerology: NUMEROLOGY_GD_EN,
 
   flyingstars: {
     star: (s) => `${STARS[s].ja.slice(0, 2)} ${STARS[s].en.replace(/ (Water|Earth|Wood|Metal|Fire)$/, '')}`,

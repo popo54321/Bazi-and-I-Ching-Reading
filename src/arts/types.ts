@@ -12,6 +12,8 @@ import type { ArtMatch, MatchPerson, Purpose } from '../match/types'
 import type { SystemInfo } from '../systems/systems'
 import type { SystemText } from '../systems/systems.th'
 import type { ArtTheme } from '../systems/themes'
+import type { ArtMonth, YaEvent } from '../yearahead/yearAhead'
+import type { YaWords } from '../yearahead/words'
 
 /** The nine chart arts. The one name for an art everywhere in the app. */
 export type ArtId = 'bazi' | 'thai' | 'western' | 'ninestar' | 'saju' | 'numerology' | 'flyingstars' | 'ziwei' | 'vedic'
@@ -64,6 +66,15 @@ export interface ArtModule extends ArtBase {
   lucky?: {
     person?: (p: GdPerson) => ArtLuck | null
     day?: (date: YMD, weekday: number, p: GdPerson | null) => ArtLuck | null
+  }
+  /**
+   * Year ahead: the art's word on one month and its turning dates between two times, for
+   * arts whose readers live in their own folder (the others are still in yearAhead.ts).
+   * The page reads them in ORDER.yearAhead.
+   */
+  yearAhead?: {
+    month?: (p: GdPerson, ym: { year: number; month: number }, w: YaWords) => ArtMonth | null
+    keyDates?: (p: GdPerson, from: number, to: number, w: YaWords) => YaEvent[]
   }
   /** About the arts: the article in English and Thai. */
   article: { en: Article; th: Article }

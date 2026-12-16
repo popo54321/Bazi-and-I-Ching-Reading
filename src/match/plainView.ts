@@ -9,7 +9,7 @@ import { TEN_GOD_EN } from '../core/ganzhi'
 import type { MansionStar } from '../systems/flyingstars/flyingstars'
 import { MANSION_TEXT } from '../systems/flyingstars/texts'
 import type { Relation } from '../systems/ninestar/ninestar'
-import { THEME } from '../systems/numerology/texts'
+import { NUMEROLOGY_MATCH_PLAIN_EN, type NumerologyMatchPlainWords } from '../arts/numerology/matchWords'
 import { elKo } from '../systems/saju/korean'
 import { DAY_PLANET_TH, SIGN_EN as THAI_SIGN_EN, S } from '../systems/thai/thai'
 import { TARAS } from '../systems/vedic/panchang'
@@ -24,7 +24,7 @@ import type { ArtId } from '../arts/types'
 type Hua = '祿' | '權' | '科' | '忌'
 export type SajuNeed = '용신' | '희신' | '기신' | '구신'
 
-export interface MatchPlainWords {
+export interface MatchPlainWords extends NumerologyMatchPlainWords {
   // The page
   looksAt: (method: string) => string
   details: (art: string) => string
@@ -126,16 +126,6 @@ export interface MatchPlainWords {
   sameElement: Record<'Sun' | 'Moon', string>
   complement: Record<'Sun' | 'Moon', string>
   elementTerm: (body: 'Sun' | 'Moon', x: string, y?: string) => string
-
-  // Numerology
-  numberLabel: { lifePath: string; birthday: string; expression: string; soul: string }
-  sameNumber: (label: string) => string
-  sameFamily: (label: string) => string
-  diffFamily: (label: string, a: string, x: number, b: string, y: number) => string
-  numberTerm: (what: string, na: string, nb: string, family?: string) => string
-  sameYear: (n: number) => string
-  yearNote: (a: string, pa: number, b: string, pb: number) => string
-  phaseTerm: (y: number, pa: number, pb?: number) => string
 }
 
 const WEEKDAY: Record<S.DayPlanet, string> = { 1: 'Sunday', 2: 'Monday', 3: 'Tuesday', 4: 'Wednesday', 5: 'Thursday', 6: 'Friday', 7: 'Saturday', 8: 'Wednesday night' }
@@ -340,14 +330,7 @@ const EN: MatchPlainWords = {
   complement: { Sun: 'Your kinds of drive suit each other.', Moon: 'Your emotional needs suit each other.' },
   elementTerm: (body, x, y) => `${body} signs: ${y ? `${ELEMENT_SIGN[x] ?? x} and ${ELEMENT_SIGN[y] ?? y}` : `both ${ELEMENT_SIGN[x] ?? x}`}`,
 
-  numberLabel: { lifePath: 'Your paths in life', birthday: 'Your birthdays', expression: 'Your names', soul: 'What your hearts want' },
-  sameNumber: (l) => `${l}: the same number, so you see things alike and share the same weak spots.`,
-  sameFamily: (l) => `${l}: a natural fit.`,
-  diffFamily: (l, a, x, b, y) => `${l}: different. ${a}'s is about ${THEME[x]}, ${b}'s about ${THEME[y]}. You learn from the difference, but it takes give and take.`,
-  numberTerm: (what, na, nb, fam) => `${what} ${na} + ${nb}${fam ? `, ${fam} family` : ''}`,
-  sameYear: (n) => `This year you are both in the same phase, a time of ${THEME[n]}, so you are in step.`,
-  yearNote: (a, pa, b, pb) => `This year ${a} is in a time of ${THEME[pa]}, and ${b} in a time of ${THEME[pb]}.`,
-  phaseTerm: (y, pa, pb) => `Personal Year ${pa}${pb === undefined ? '' : ` and ${pb}`} in ${y}`,
+  ...NUMEROLOGY_MATCH_PLAIN_EN,
 }
 
 /** What each Eight Mansions star brings to a pair, to follow "a good pair for" or "stir up". */

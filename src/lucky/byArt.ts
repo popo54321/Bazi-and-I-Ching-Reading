@@ -8,8 +8,7 @@ import type { YMD } from '../core/time'
 import { STARS } from '../systems/ninestar/ninestar'
 import { TH as NINESTAR_TH } from '../systems/ninestar/words.th'
 import { vedicFromChart } from '../systems/vedic/reading'
-import { chineseDayLuck, chineseLuck, nineStarLuck, numerologyDayLuck, numerologyLuck, thaiDayLuck, thaiPersonDayLuck, thaiPersonLuck, vedicDayLuck, vedicLuck, vedicPersonDayLuck, westernLuck, type ArtLuck, type ThaiPlanet } from './lucky'
-import { personalDay } from '../systems/numerology/numerology'
+import { chineseDayLuck, chineseLuck, nineStarLuck, thaiDayLuck, thaiPersonDayLuck, thaiPersonLuck, vedicDayLuck, vedicLuck, vedicPersonDayLuck, westernLuck, type ArtLuck, type ThaiPlanet } from './lucky'
 import { safe } from '../core/text'
 
 // ---------- For a person ----------
@@ -37,10 +36,6 @@ export function nineStarPerson(p: GdPerson): ArtLuck | null {
   if (!p.nineStar) return null
   const s = STARS[p.nineStar.honmei]
   return nineStarLuck(p.nineStar.honmei, { en: `${s.ja} (${s.en})`, th: `${s.ja} (${NINESTAR_TH.starEn[p.nineStar.honmei]})` })
-}
-
-export function numerologyPerson(p: GdPerson): ArtLuck | null {
-  return p.numerology ? numerologyLuck(p.numerology.lifePath.value, p.numerology.birthday.value) : null
 }
 
 // ---------- For a day ----------
@@ -71,8 +66,4 @@ export function baziDay(date: YMD, _weekday: number, person: GdPerson | null): A
 export function vedicDay(_date: YMD, weekday: number, person: GdPerson | null): ArtLuck {
   const v = person ? vedicStart(person.chart) : null
   return v ? vedicPersonDayLuck(weekday, v.firstSign, v.lagnaKnown) : vedicDayLuck(weekday)
-}
-
-export function numerologyDay(date: YMD, _weekday: number, person: GdPerson | null): ArtLuck | null {
-  return person ? numerologyDayLuck(personalDay(person.birth, date.year, date.month, date.day).value) : null
 }

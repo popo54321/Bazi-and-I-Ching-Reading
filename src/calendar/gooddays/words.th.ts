@@ -16,7 +16,7 @@ import { TH as NS } from '../../systems/ninestar/words.th'
 import { TH as FS } from '../../systems/flyingstars/words.th'
 import { STARS, type Palace, type Rokuyo, type Star } from '../../systems/ninestar/ninestar'
 import { HOLIDAY_TH, OFFICER_TH } from '../../systems/saju/almanac.th'
-import { DAY_SUITS_TH } from '../../systems/numerology/texts.th'
+import { NUMEROLOGY_GD_TH } from '../../arts/numerology/goodDaysWords.th'
 import { PALACE_TH } from '../../systems/ziwei/texts.th'
 import type { Hua, PalaceName } from '../../systems/ziwei/ziwei'
 import { KARANA_NAME_TH, LUNAR_MONTH_TH, TARA_TH, VARA_TH, WEEKDAY_TH, YOGA_NAME_TH, tithiNameTh } from '../../systems/vedic/texts.th'
@@ -337,19 +337,7 @@ export const TH: GoodDaysWords = {
     },
   },
 
-  numerology: {
-    name: (who, label) => `เลข${who === 'Personal' ? 'วันส่วนตัว' : 'วันสากล'} ${label}`,
-    master: (name, master) => `${name}: วันเลขมาสเตอร์ที่เหมาะกับเรื่องนี้${master === 11 ? ' (แรงบันดาลใจและการหยั่งรู้)' : ' (สร้างสิ่งที่อยู่ได้นาน)'}`,
-    best: (name, n) => `${name}: เหมาะกับ${DAY_SUITS_TH[n].suits} เป็นเลขที่ดีที่สุดสำหรับเรื่องนี้`,
-    good: (name, n) => `${name}: เหมาะกับ${DAY_SUITS_TH[n].suits}`,
-    poor: (name, n) => `${name}: ไม่ค่อยเข้ากับเรื่องนี้ เลขนี้เหมาะกับ${DAY_SUITS_TH[n].suits}มากกว่า และเตือนเรื่อง${DAY_SUITS_TH[n].avoid}`,
-    mine: (lp) => `เลขวันส่วนตัวตรงกับเลขเส้นทางชีวิต ${lp} ของคุณ วันนี้จะรู้สึกเป็นวันของตัวเอง`,
-    test: (ch) => `เลขวันส่วนตัวตรงกับเลขบททดสอบ ${ch} ที่คุณกำลังเจออยู่ บทเรียนนั้นมักโผล่มาวันนี้`,
-    year9: 'คุณอยู่ในปีส่วนตัว 9 ปีของการปิดงานมากกว่าการตั้งต้น เรื่องใหม่ให้ทำแต่เล็ก ๆ ไปจนถึงมกราคม',
-    year1: 'คุณอยู่ในปีส่วนตัว 1 จุดเริ่มของรอบเก้าปีใหม่ ดีสำหรับการเริ่มต้น',
-    month: (label) => `เลขเดือนส่วนตัว ${label} ของคุณก็เหมาะกับเรื่องนี้`,
-    slotsNote: 'ศาสตร์ตัวเลขดูทั้งวัน ไม่แบ่งเป็นชั่วโมง เลขวันส่วนตัวและเลขวันสากลใช้ได้ตั้งแต่เที่ยงคืนถึงเที่ยงคืน',
-  },
+  numerology: NUMEROLOGY_GD_TH,
 
   flyingstars: {
     star: (s) => `${ja2(s)} (${FS_NAME[s]})`,

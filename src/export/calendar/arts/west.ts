@@ -1,19 +1,15 @@
-// Calendar export for Western astrology and numerology.
+// Calendar export for Western astrology (numerology's is in arts/numerology/export.ts).
 import { A, SIGNS, fmtDeg, placePoint, pointLon, type Body } from '../../../astro/ephemeris'
 import { localToUtc } from '../../../chart/engine/time'
 import { vocPeriods } from '../../../calendar/gooddays/western'
-import { numerologyMonth, type NumDay } from '../../../systems/numerology/calendarDays'
-import { ageOn, cycleAt, cycleLabel, dateNumbers, label, personalMonth, personalYear, universalMonth, universalYear, type DateNumbers } from '../../../systems/numerology/numerology'
-import { numerologyChart, numerologyReading, numerologyText } from '../../../systems/numerology/reading'
-import { DAY_SUITS, PERSONAL_MONTH, PERSONAL_YEAR, THEME } from '../../../systems/numerology/texts'
 import { transits, westernChart, type WesternChart } from '../../../systems/western/western'
 import { westernReading } from '../../../systems/western/reading'
 import { westernText } from '../../../systems/western/text'
 import { QUARTER, eventsBetween, retroPeriods, type WEvent } from '../../../systems/western/westernDays'
 import type { HouseSystem } from '../../../astro/ephemeris'
-import { byMonths, cached, dateTimeIn, offsetLabel, timeOn, type ExportCtx, type ExportPerson } from '../context'
+import { cached, dateTimeIn, offsetLabel, timeOn, type ExportCtx, type ExportPerson } from '../context'
 import { dashList as list } from '../../../core/text'
-import { WEEKDAY, monthsOf, type DayRef } from '../range'
+import { WEEKDAY, type DayRef } from '../range'
 import { isoOf } from '../../../core/time'
 import { KEYS, read } from '../../../core/store'
 import type { ArtExport } from './types'
@@ -105,51 +101,6 @@ export const westernExport: ArtExport = {
         list(rx),
         list(tr, '; '),
       ].join(' | ')
-    })
-  },
-}
-
-// ---------- Numerology ----------
-
-const nums = (p: ExportPerson): DateNumbers => cached(p.chart, 'numerology', () => dateNumbers(p.chart.input.date))
-const numChart = (p: ExportPerson, today: Date) => numerologyChart(p.chart, { ...p.names, birth: p.names?.birth ?? p.name }, today)
-
-export const numerologyExport: ArtExport = {
-  id: 'numerology',
-  title: 'Numerology',
-  school: () => 'Pythagorean numerology by Hans Decoz\'s method: month, day and year reduced separately; masters 11, 22 and 33 kept; karmic debts 13, 14, 16 and 19; the Personal Year runs 1 January to 31 December; Chaldean numbers by Cheiro\'s table; Thai เลขศาสตร์ by the common letter table.',
-  timing: () => 'Calendar dates only: numerology has no time of day.',
-  profile: (p, today) => numerologyText(numChart(p, today), p.name),
-  reading: (p, today) => numerologyReading(numChart(p, today)),
-  periods: (ctx) => {
-    const dn = nums(ctx.person)
-    const birth = dn.birth
-    const out: string[] = []
-    const ages = new Set([ageOn(birth, ctx.from), ageOn(birth, ctx.to)])
-    for (const age of ages) {
-      const pi = cycleAt(dn.pinnacles, age)
-      const ci = cycleAt(dn.challenges, age)
-      const p = dn.pinnacles[pi]
-      out.push(`At age ${age}: Pinnacle ${pi + 1} = ${label(p.number)} (ages ${p.from}${p.to === null ? ' on' : `–${p.to}`}), Challenge ${ci + 1} = ${dn.challenges[ci].number.value}`)
-    }
-    for (let y = ctx.from.year; y <= ctx.to.year; y++) {
-      const py = personalYear(birth, y)
-      out.push(`${y}: Personal Year ${cycleLabel(py)} (${PERSONAL_YEAR[py.value].theme}); Universal Year ${cycleLabel(universalYear(y))}`)
-    }
-    for (const { year, month } of monthsOf(ctx.from, ctx.to)) {
-      const pm = personalMonth(birth, year, month)
-      out.push(`${year}-${String(month).padStart(2, '0')}: Personal Month ${cycleLabel(pm)} (${PERSONAL_MONTH[pm.value]}); Universal Month ${cycleLabel(universalMonth(year, month))}`)
-    }
-    return out
-  },
-  dayFields: 'date weekday | Universal Day | Personal Day | how the day meets your Life Path (mine = your own number, good = same family, test = your current Challenge, neutral) | Personal Day theme | suits / less good for',
-  days: (ctx) => {
-    const dn = nums(ctx.person)
-    const all: Map<string, NumDay> = byMonths(ctx, (y, m) => numerologyMonth(y, m, { birth: dn.birth, date: dn }), (x) => isoOf(x.date))
-    return ctx.days.map((d) => {
-      const x = all.get(d.iso)!
-      const pd = x.pd!
-      return [wd(d), cycleLabel(x.ud), cycleLabel(pd), x.feel, THEME[pd.value], `suits ${DAY_SUITS[pd.value].suits}; less good for ${DAY_SUITS[pd.value].avoid}`].join(' | ')
     })
   },
 }
