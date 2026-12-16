@@ -13,5 +13,3 @@ export const ANIMAL_TH: Record<Branch, string> = {
 
 export type Kin = '父母' | '兄弟' | '子孫' | '妻財' | '官鬼'
 export const KIN_TH: Record<Kin, string> = { 父母: 'ธาตุอุปถัมภ์', 兄弟: 'ธาตุเพื่อน', 子孫: 'ธาตุแสดงออก', 妻財: 'ธาตุทรัพย์', 官鬼: 'ธาตุอำนาจ' }
-
-export const TONE_TH = { good: 'ค่อนข้างดี', mixed: 'ก้ำกึ่ง', poor: 'ค่อนข้างร้าย' }

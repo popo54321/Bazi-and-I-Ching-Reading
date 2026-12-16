@@ -2,8 +2,9 @@
 // Used by the luck and annual tables, the reading and the good-day finder.
 import { BRANCH_INFO, BRANCHES, STEMS, STEM_INFO, TEN_GOD_EN, tenGod, type Branch, type Element, type Stem, type TenGod, interact, type Relation } from '../core/ganzhi'
 import type { PillarKey, SimplePillar, StrengthResult } from './analysis'
+import type { ReadingTone } from '../core/tone'
 
-export type Verdict = 'favourable' | 'mixed' | 'challenging'
+export type Verdict = ReadingTone
 
 export interface FlowAssessment {
   stem: Stem

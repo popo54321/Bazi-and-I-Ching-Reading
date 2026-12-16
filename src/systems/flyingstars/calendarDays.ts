@@ -6,9 +6,10 @@ import { pick, type Lang } from '../../i18n/lang'
 import { BRANCHES } from './flyingstars'
 import { EN, FLYINGSTARS_WORDS, type Activity, type FlyingStarsWords } from './words'
 import { daysInMonth } from '../../core/time'
+import type { AlmanacVerdict } from '../../core/tone'
 
 export type { Activity }
-export type Verdict = 'good' | 'neutral' | 'bad'
+export type Verdict = AlmanacVerdict
 
 export const ACTIVITY_EN: Record<Activity, string> = EN.calendar.activity
 export const ACTIVITY_SHORT: Record<Activity, string> = EN.calendar.activityShort

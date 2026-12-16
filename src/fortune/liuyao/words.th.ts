@@ -3,7 +3,8 @@
 // everyday Thai, with the line names from plainWords.th.ts.
 import type { Relative } from './liuyao'
 import type { KeyName, LiuyaoWords } from './words'
-import { ELEMENT_TH, KIN_TH, TONE_TH } from '../terms.th'
+import { ELEMENT_TH, KIN_TH } from '../terms.th'
+import { ORACLE_TONE_WORD, wordsIn } from '../../core/tone'
 import { REL_TH } from './plainWords.th'
 
 const name = (k: KeyName) => (k.world ? 'เส้นของตัวคุณ' : `เส้นที่หมายถึง${REL_TH[k.relative as Relative]}`)
@@ -39,7 +40,7 @@ export const TH: LiuyaoWords = {
     dispute: { label: 'ข้อพิพาทหรือคดีความ', why: 'เส้นเจ้าตัว 世 คือฝั่งคุณ และเส้นอีกฝ่าย 應 คือฝั่งตรงข้าม' },
     travel: { label: 'การเดินทาง', why: 'เส้นเจ้าตัว 世 คือคนเดินทาง' },
   },
-  tone: TONE_TH,
+  tone: wordsIn(ORACLE_TONE_WORD, 'th'),
   // The judgement is shown on screen only (the copied text stays English), so it is in
   // everyday Thai with no Chinese terms (ROADMAP 8e).
   season: { 旺: 'มีแรงเต็มที่', 相: 'กำลังมีแรงขึ้น', 休: 'กำลังพัก', 囚: 'ถูกกดไว้', 死: 'อ่อนที่สุด' },

@@ -4,13 +4,12 @@ import type { Purpose } from '../goodDays'
 import type { Almanac } from '../almanac'
 import type { GdPerson } from './person'
 import { WAKING, pad2, type Place, type YMD } from '../../core/time'
+import type { Grade, SlotRating } from '../../core/tone'
 
 export type { Place, YMD } from '../../core/time'
 
 export type ArtId = 'bazi' | 'thai' | 'western' | 'ninestar' | 'saju' | 'numerology' | 'flyingstars' | 'ziwei' | 'vedic'
-export type Grade = 'Excellent' | 'Good' | 'Fair' | 'Avoid'
-
-export type SlotRating = 'good' | 'fair' | 'poor'
+export type { Grade, SlotRating } from '../../core/tone'
 
 /** One stretch of the day in an art's own hour system, rated for the purpose. */
 export interface TimeSlot {

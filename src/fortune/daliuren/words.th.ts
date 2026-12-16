@@ -3,7 +3,8 @@
 // 四課 สี่บท, 三傳 สามทอด (ทอดแรก ทอดกลาง ทอดท้าย), 天盤 จานฟ้า, 地盤 จานดิน,
 // 月將 แม่ทัพเดือน, 天將 สิบสองเทพ, 貴人 ผู้ใหญ่อุปถัมภ์, day stem ก้านของวัน, branch กิ่ง.
 import type { LiurenWords } from './words'
-import { ELEMENT_TH, KIN_TH, TONE_TH } from '../terms.th'
+import { ELEMENT_TH, KIN_TH } from '../terms.th'
+import { ORACLE_TONE_WORD, wordsIn } from '../../core/tone'
 import { GENERAL_NAME } from './daliuren'
 import { STAGE_TH } from './plainWords.th'
 
@@ -47,7 +48,7 @@ export const TH: LiurenWords = {
   kin: KIN,
   kinName: { 兄弟: `兄弟 ${KIN_TH.兄弟}`, 父母: `父母 ${KIN_TH.父母}`, 子孫: `子孫 ${KIN_TH.子孫}`, 妻財: `妻財 ${KIN_TH.妻財}`, 官鬼: `官鬼 ${KIN_TH.官鬼}` },
   rel: { 下賊上: '下賊上 ล่างทำร้ายบน', 上剋下: '上剋下 บนข่มล่าง', 比和: '比和 ธาตุเดียวกัน', 下生上: '下生上 ล่างหนุนบน', 上生下: '上生下 บนหนุนล่าง' },
-  tone: TONE_TH,
+  tone: wordsIn(ORACLE_TONE_WORD, 'th'),
   label: (c) =>
     `${c.day.stem}${c.day.branch}日 ${c.hour}時 · แม่ทัพเดือน ${GENERAL_NAME[c.general]} ${c.general}${c.qi ? ` (หลัง ${c.qi})` : ''}`,
   // The leaning is shown on screen only (the copied text stays English), so it is in

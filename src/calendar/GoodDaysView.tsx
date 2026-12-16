@@ -20,7 +20,8 @@ import { FAMILIES, familyInfo, familyOf, groupOfArt, type FamilyId } from '../sy
 import { tr, useLang, type Lang, type Tr } from '../i18n/lang'
 import { tFor } from '../core/text'
 import { thaiList } from '../i18n/thai'
-import { GRADE_TH, WEEKDAY_TH } from './words.th'
+import { WEEKDAY_TH } from './words.th'
+import { GOOD_DAYS_IN_GROUP, GRADE_WORD, type Grade } from '../core/tone'
 import { GROUP_THEME } from '../systems/themes'
 import SlotTimeline from './gooddays/SlotTimeline'
 import { usePerson } from '../people/usePerson'
@@ -45,10 +46,10 @@ const isChoice = (v: string): v is Choice =>
   v === 'all' || (ART_ORDER as string[]).includes(v) || GD_GROUPS.some((g) => `group:${g.id}` === v)
 const artsOf = (c: Choice): ArtId[] => (c === 'all' ? ART_ORDER : c.startsWith('group:') ? groupArts(c.slice(6) as FamilyId) : [c as ArtId])
 /** The name of an art inside its culture's row (the Chinese almanac row would otherwise just say "Chinese"). */
-const IN_GROUP: Partial<Record<ArtId, Tr>> = { bazi: { en: 'Almanac and Bazi', th: 'ปฏิทินจีนและดวงจีน' } }
+const IN_GROUP: Partial<Record<ArtId, Tr>> = GOOD_DAYS_IN_GROUP
 const artName = (a: ArtId, lang: Lang) => artNameIn(a, lang)
 const artInGroup = (a: ArtId, lang: Lang) => (IN_GROUP[a] ? tr(IN_GROUP[a], lang) : artName(a, lang))
-const gradeWord = (g: string, lang: Lang) => (lang === 'th' ? (GRADE_TH[g] ?? g) : g)
+const gradeWord = (g: Grade, lang: Lang) => tr(GRADE_WORD[g], lang)
 
 const today = () => {
   const d = new Date()

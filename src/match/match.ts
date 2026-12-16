@@ -7,6 +7,7 @@ import { pick, type Lang } from '../i18n/lang'
 import { MATCH_WORDS } from './words'
 import type { ArtMatch, MatchPerson, MatchPoint, MatchTone, Purpose } from './types'
 import { safeOr } from '../core/text'
+import { MATCH_TONE_WORD, matchNetTone } from '../core/tone'
 
 export interface Highlight extends MatchPoint {
   art: string
@@ -30,9 +31,7 @@ export interface Match {
 export function overallTone(arts: ArtMatch[]): Pick<Match, 'tone' | 'good' | 'hard'> {
   const good = arts.filter((a) => a.tone === 'good').length
   const hard = arts.filter((a) => a.tone === 'hard').length
-  const bar = Math.max(1, Math.ceil(arts.length / 3))
-  const net = good - hard
-  return { tone: net >= bar ? 'good' : net <= -bar ? 'hard' : 'mixed', good, hard }
+  return { tone: matchNetTone(good, hard, arts.length), good, hard }
 }
 
 /** The first point of each art, up to four: the summary shows the strongest from different arts. */
@@ -73,7 +72,8 @@ export function compare(a: MatchPerson, b: MatchPerson, purpose: Purpose, today 
 }
 
 const PURPOSE_EN: Record<Purpose, string> = { love: 'partner', business: 'business partners', coworker: 'coworkers', friend: 'friends', parent: 'parent and child', siblings: 'siblings' }
-const TONE_WORD: Record<MatchTone, string> = { good: 'good', mixed: 'mixed', hard: 'hard' }
+/** The tone in the copied text: the English word in lower case. */
+const toneText = (t: MatchTone) => MATCH_TONE_WORD[t].en.toLowerCase()
 
 /** The whole comparison as plain text, to paste into an AI chat. Always English: pass a match built with lang 'en'. */
 export function matchText(m: Match, a: MatchPerson, b: MatchPerson, advice: string[] = []): string {
@@ -86,11 +86,11 @@ export function matchText(m: Match, a: MatchPerson, b: MatchPerson, advice: stri
     `Compatibility (${PURPOSE_EN[m.purpose]}): ${a.name} and ${b.name}`,
     `${a.name}: born ${born(a)}`,
     `${b.name}: born ${born(b)}`,
-    `Overall: ${TONE_WORD[m.tone]} (${m.good} of ${m.arts.length} arts say good, ${m.hard} hard; average score ${m.score} of 100)`,
+    `Overall: ${toneText(m.tone)} (${m.good} of ${m.arts.length} arts say good, ${m.hard} hard; average score ${m.score} of 100)`,
     ...advice,
   ]
   for (const art of m.arts) {
-    lines.push('', `${art.name} ${art.native}: ${art.headline} (${TONE_WORD[art.tone]}, ${art.score} of 100). Compared: ${art.method}.`)
+    lines.push('', `${art.name} ${art.native}: ${art.headline} (${toneText(art.tone)}, ${art.score} of 100). Compared: ${art.method}.`)
     for (const p of art.points) lines.push(`- ${p.tone === 'good' ? '+' : p.tone === 'hard' ? '−' : '·'} ${p.text}`)
   }
   for (const s of m.skipped) lines.push('', `${s.name}: left out (${s.why}).`)

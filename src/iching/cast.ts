@@ -6,6 +6,7 @@ import { Solar } from 'lunar-typescript'
 import { BRANCHES, BRANCH_INFO, ELEMENT_CN, type Branch, type Element } from '../core/ganzhi'
 import { hexagramByLines, hexagramOf, trigramByLines, trigramByNum, type Hexagram, type Line, type Trigram } from './data'
 import { DIRECTIONS, SIGN_GROUPS, splitWords } from './signs'
+import type { OracleTone } from '../core/tone'
 
 export type CastMethod = CastInput['method']
 
@@ -230,7 +231,7 @@ export function relationToBody(body: Element, other: Element): Relation {
   return 'other-controls-body'
 }
 
-export type Tone = 'good' | 'mixed' | 'poor'
+export type Tone = OracleTone
 
 export const RELATION_INFO: Record<Relation, { zh: string; en: string; th: string; tone: Tone; meaning: string }> = {
   same: { zh: '比和', en: 'Same element', th: 'ธาตุเดียวกัน', tone: 'good', meaning: 'Support and agreement; things go smoothly with help from peers.' },

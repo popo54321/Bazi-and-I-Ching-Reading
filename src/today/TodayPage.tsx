@@ -9,7 +9,7 @@ import { PurposeOptions } from '../calendar/PurposeOptions'
 import { combine, findDays } from '../calendar/gooddays/finder'
 import TodayTimeline from './TodayTimeline'
 import { HOUR_ADVICE, artDayLine, dayAdvice, slotWords, splitBest } from './plainToday'
-import { ART_NAMES, ART_ORDER, artNameIn, hm, type ArtDay, type ArtId, type Grade, type Place, type SlotRating } from '../calendar/gooddays/types'
+import { ART_NAMES, ART_ORDER, artNameIn, hm, type ArtDay, type ArtId, type Place, type SlotRating } from '../calendar/gooddays/types'
 import type { GdPerson } from '../calendar/gooddays/person'
 import { usePerson } from '../people/usePerson'
 import { FAMILIES, familyOf, groupOfArt } from '../systems/groups'
@@ -23,6 +23,7 @@ import { LuckList } from '../lucky/LuckView'
 import { tr, useLang, type Lang, type Tr } from '../i18n/lang'
 import { thaiList } from '../i18n/thai'
 import { KEYS, readJson, writeJson } from '../core/store'
+import { GRADE_WORD, TODAY_IN_GROUP } from '../core/tone'
 
 const WEEK: Tr[] = [
   { en: 'Sunday', th: 'วันอาทิตย์' },
@@ -34,8 +35,7 @@ const WEEK: Tr[] = [
   { en: 'Saturday', th: 'วันเสาร์' },
 ]
 const WORD: Record<SlotRating, Tr> = { good: { en: 'Good', th: 'ดี' }, fair: { en: 'Fair', th: 'พอใช้' }, poor: { en: 'Poor', th: 'ไม่ดี' } }
-const GRADE: Record<Grade, Tr> = { Excellent: { en: 'Excellent', th: 'ดีมาก' }, Good: { en: 'Good', th: 'ดี' }, Fair: { en: 'Fair', th: 'พอใช้' }, Avoid: { en: 'Avoid', th: 'ควรเลี่ยง' } }
-const IN_GROUP: Partial<Record<ArtId, Tr>> = { bazi: { en: 'Almanac and Bazi', th: 'ปฏิทินและดวงจีน' } }
+const IN_GROUP: Partial<Record<ArtId, Tr>> = TODAY_IN_GROUP
 const end = (m: number) => (m >= 1440 ? '24:00' : hm(m))
 
 interface Saved {
@@ -185,7 +185,7 @@ export default function TodayPage() {
       {verdict && (
         <div className={`today-now card grade-${verdict.grade.toLowerCase()}`}>
           <div className="today-day">
-            {tr({ en: 'Today overall:', th: 'ภาพรวมวันนี้:' })} <span className={`grade ${verdict.grade.toLowerCase()}`}>{tr(GRADE[verdict.grade])}</span>{' '}
+            {tr({ en: 'Today overall:', th: 'ภาพรวมวันนี้:' })} <span className={`grade ${verdict.grade.toLowerCase()}`}>{tr(GRADE_WORD[verdict.grade])}</span>{' '}
             <span className="small muted">
               {tr({
                 en: `${verdict.agree} of ${arts.length} arts say good${verdict.against ? `, ${verdict.against} say avoid` : ''}`,
@@ -271,7 +271,7 @@ export default function TodayPage() {
                 </>
               ) : (
                 <>
-                  <span className={`grade ${a.grade.toLowerCase()}`}>{tr(GRADE[a.grade])}</span>
+                  <span className={`grade ${a.grade.toLowerCase()}`}>{tr(GRADE_WORD[a.grade])}</span>
                   <span className="small muted">{tr({ en: 'for the whole day; this art has no hours', th: 'ทั้งวัน ศาสตร์นี้ไม่ได้แบ่งเป็นชั่วโมง' })}</span>
                 </>
               )}
@@ -332,7 +332,7 @@ function TodayArt({ a, aim, waking, now }: { a: ArtDay; aim: Tr; waking: boolean
     <div className="gd-art">
       <div className="gd-art-head">
         <b>{artName(a.art)}</b> <span className="today-term">{ART_NAMES[a.art].native}</span>{' '}
-        <span className={`grade ${a.grade.toLowerCase()}`}>{tr(GRADE[a.grade])}</span>
+        <span className={`grade ${a.grade.toLowerCase()}`}>{tr(GRADE_WORD[a.grade])}</span>
       </div>
       <div className="small">{tr(artDayLine(a.grade, aim))}</div>
       {best && (

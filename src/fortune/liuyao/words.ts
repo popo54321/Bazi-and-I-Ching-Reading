@@ -4,7 +4,7 @@
 import type { Lang } from '../../i18n/lang'
 import type { Element } from '../../core/ganzhi'
 import { RELATIVE_EN, SPIRIT_EN, YAO_TOPICS, type Relative, type Spirit, type YaoTone, type YaoTopic } from './liuyao'
-import { TONE_WORD } from './text'
+import { ORACLE_TONE_WORD, wordsIn } from '../../core/tone'
 import { TH } from './words.th'
 
 /** How the month treats the key line's element. */
@@ -67,9 +67,7 @@ export const EN: LiuyaoWords = {
   get topic() {
     return Object.fromEntries(YAO_TOPICS.map((t) => [t.id, { label: t.en, why: t.why }])) as LiuyaoWords['topic']
   },
-  get tone() {
-    return TONE_WORD
-  },
+  tone: wordsIn(ORACLE_TONE_WORD, 'en'),
   season: { 旺: 'in season (旺)', 相: 'fed by the month (相)', 休: 'resting (休)', 囚: 'trapped (囚)', 死: 'out of season (死)' },
   point: {
     name: (k) => `${k.world ? 'The world line' : k.relative} (${k.stem}${k.branch} ${k.element}, line ${k.pos})`,
