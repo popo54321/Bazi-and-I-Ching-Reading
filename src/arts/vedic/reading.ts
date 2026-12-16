@@ -37,7 +37,6 @@ import { vedicPlain } from './plainTexts.ts'
 import { EN, VEDIC_WORDS } from './words.ts'
 import type { VedicWords } from './words.types.ts'
 
-
 /** Build the Vedic chart from the shared birth chart. */
 export function vedicFromChart(base: ChartResult): VedicChart {
   const { input } = base

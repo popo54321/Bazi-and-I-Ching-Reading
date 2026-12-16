@@ -2,7 +2,6 @@
 import type { SajuCalendarWords } from './calendarWords.types.ts'
 import { TH } from './calendarWords.th.ts'
 
-
 const EN: SajuCalendarWords = {
   your: 'your',
   s: (name) => `${name}'s`,

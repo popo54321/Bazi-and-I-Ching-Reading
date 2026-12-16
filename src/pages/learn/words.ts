@@ -2,7 +2,6 @@
 import type { LearnPageWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
-
 const EN: LearnPageWords = {
   sections: 'Sections',
   onThisPage: 'On this page',

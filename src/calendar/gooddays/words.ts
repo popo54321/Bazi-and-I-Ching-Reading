@@ -17,7 +17,6 @@ export type { GoodDaysWords } from './words.types.ts'
 
 // ---------- English ----------
 
-
 export const EN: GoodDaysWords = {
   comma: (xs) => xs.join(', '),
   semi: (xs) => xs.join('; '),

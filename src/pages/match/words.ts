@@ -2,7 +2,6 @@
 import type { MatchPageWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
-
 const EN: MatchPageWords = {
   partnerOrMarriage: 'Partner or marriage',
   businessPartners: 'Business partners',

@@ -2,7 +2,6 @@
 import type { VedicViewWords } from './viewWords.types.ts'
 import { TH } from './viewWords.th.ts'
 
-
 const EN: VedicViewWords = {
   lagna: 'Lagna',
   yourReading: 'Your reading',

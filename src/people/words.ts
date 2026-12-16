@@ -2,7 +2,6 @@
 import type { PeopleWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
-
 const EN: PeopleWords = {
   me: 'me',
   locked: 'Locked',

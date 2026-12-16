@@ -2,7 +2,6 @@
 import type { BaziViewWords } from './viewWords.types.ts'
 import { TH } from './viewWords.th.ts'
 
-
 const EN: BaziViewWords = {
   fourPillars: 'Four pillars',
   dayMaster: 'Day Master',

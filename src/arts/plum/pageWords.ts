@@ -2,7 +2,6 @@
 import type { PlumPageWords } from './pageWords.types.ts'
 import { TH } from './pageWords.th.ts'
 
-
 const EN: PlumPageWords = {
   situation: 'Situation',
   unfolding: 'Unfolding',

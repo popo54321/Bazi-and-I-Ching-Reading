@@ -2,7 +2,6 @@
 import type { NumerologyCalendarWords } from './calendarWords.types.ts'
 import { TH } from './calendarWords.th.ts'
 
-
 const EN: NumerologyCalendarWords = {
   you: 'you',
   numerologyCalendar: 'Numerology calendar',

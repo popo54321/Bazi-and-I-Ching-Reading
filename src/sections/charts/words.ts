@@ -2,7 +2,6 @@
 import type { ChartsSectionWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
-
 const EN: ChartsSectionWords = {
   birthCharts: 'Birth charts',
   today: 'Today',

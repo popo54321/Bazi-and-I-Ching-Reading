@@ -2,7 +2,6 @@
 import type { ReadingViewWords } from './viewWords.types.ts'
 import { TH } from './viewWords.th.ts'
 
-
 const EN: ReadingViewWords = {
   howToShow: 'How to show the reading',
   plainEnglish: 'Plain English',

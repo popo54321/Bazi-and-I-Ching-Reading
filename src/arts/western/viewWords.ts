@@ -2,7 +2,6 @@
 import type { WesternViewWords } from './viewWords.types.ts'
 import { TH } from './viewWords.th.ts'
 
-
 const EN: WesternViewWords = {
   birthChartWheel: 'Birth chart wheel',
   rising: 'Rising',

@@ -2,7 +2,6 @@
 import type { NinestarViewWords } from './viewWords.types.ts'
 import { TH } from './viewWords.th.ts'
 
-
 const EN: NinestarViewWords = {
   nineStarKi: 'Nine Star Ki',
   profileReading: 'Profile reading',

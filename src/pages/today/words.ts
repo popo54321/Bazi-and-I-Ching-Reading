@@ -2,7 +2,6 @@
 import type { TodayPageWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
-
 const EN: TodayPageWords = {
   todayOverall: 'Today overall:',
   theDayOverall: 'The day overall:',

@@ -2,7 +2,6 @@
 import type { CopyWords } from './copyWords.types.ts'
 import { TH } from './copyWords.th.ts'
 
-
 const EN: CopyWords = {
   copied: 'Copied',
   copyChartData: 'Copy chart data',

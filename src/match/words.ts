@@ -16,7 +16,6 @@ import type { MatchWords } from './words.types.ts'
 
 export type { MatchWords } from './words.types.ts'
 
-
 export const EN: MatchWords = {
   list,
   artName: { bazi: 'Bazi', ziwei: 'Zi Wei', flyingstars: 'Feng shui', ninestar: 'Nine Star Ki', saju: 'Korean', thai: 'Thai', vedic: 'Hindu', western: 'Western', numerology: 'Numerology' },

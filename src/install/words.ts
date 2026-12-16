@@ -2,7 +2,6 @@
 import type { InstallWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
-
 const EN: InstallWords = {
   installedAsAnApp: 'Installed as an app on this device. It works with no connection.',
   installTheApp: 'Install the app',

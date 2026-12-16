@@ -2,7 +2,6 @@
 import type { ProfileWords } from './profileWords.types.ts'
 import { TH } from './profileWords.th.ts'
 
-
 const EN: ProfileWords = {
   loadedFrom: (n, x, name) => `Loaded ${n} ${x} from ${name}.`,
   addPerson: '+ Add person',

@@ -2,7 +2,6 @@
 import type { XiaoliurenPageWords } from './pageWords.types.ts'
 import { TH } from './pageWords.th.ts'
 
-
 const EN: XiaoliurenPageWords = {
   countedTo: (name) => `Counted to ${name}`,
   oldVerseIntro: 'The old verse, as commonly printed (the wording varies a little between books):',

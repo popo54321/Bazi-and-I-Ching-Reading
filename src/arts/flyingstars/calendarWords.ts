@@ -2,7 +2,6 @@
 import type { FlyingstarsCalendarWords } from './calendarWords.types.ts'
 import { TH } from './calendarWords.th.ts'
 
-
 const EN: FlyingstarsCalendarWords = {
   flyingStarCalendar: 'Flying Star calendar',
   year: 'Year',

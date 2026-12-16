@@ -2,7 +2,6 @@
 import type { FormWords } from './formWords.types.ts'
 import { TH } from './formWords.th.ts'
 
-
 const EN: FormWords = {
   name: 'Name',
   optional: '(optional)',

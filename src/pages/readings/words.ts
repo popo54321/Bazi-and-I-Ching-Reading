@@ -2,7 +2,6 @@
 import type { ReadingsPageWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
-
 const EN: ReadingsPageWords = {
   chooseATradition: 'Choose a tradition',
   theArtsAreGrouped: 'The arts are grouped by where they came from: the East Asian family (China, Korea, Japan), the Indian and Thai family, and the West. Arts of one tradition share their roots and often read the same thing in different ways, so each family opens on one page with a summary of where they agree.',

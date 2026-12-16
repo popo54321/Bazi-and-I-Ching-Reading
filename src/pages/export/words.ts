@@ -2,7 +2,6 @@
 import type { ExportPageWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
-
 const EN: ExportPageWords = {
   enterBothDates: 'Enter both dates.',
   copyFailed: 'Copying failed. Select the preview text and copy it by hand, or download the file.',

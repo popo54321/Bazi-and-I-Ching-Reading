@@ -2,7 +2,6 @@
 import type { FortunePageWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
-
 const EN: FortunePageWords = {
   fortuneTellingArts: 'Fortune-telling arts',
 }

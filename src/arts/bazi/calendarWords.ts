@@ -2,7 +2,6 @@
 import type { BaziCalendarWords } from './calendarWords.types.ts'
 import { TH } from './calendarWords.th.ts'
 
-
 const EN: BaziCalendarWords = {
   enterAtLeastYear: 'Enter at least year, month and day pillars, e.g. 庚午 戊寅 甲子 丙寅',
   forYou: (v) => `For you: ${v}`,

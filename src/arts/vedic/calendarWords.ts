@@ -2,7 +2,6 @@
 import type { VedicCalendarWords } from './calendarWords.types.ts'
 import { TH } from './calendarWords.th.ts'
 
-
 const EN: VedicCalendarWords = {
   hinduCalendarPanchang: 'Hindu calendar पञ्चाङ्ग · Panchang',
   year: 'Year',

@@ -2,7 +2,6 @@
 import type { PlaceWords } from './placeWords.types.ts'
 import { TH } from './placeWords.th.ts'
 
-
 const EN: PlaceWords = {
   searching: 'Searching…',
 }

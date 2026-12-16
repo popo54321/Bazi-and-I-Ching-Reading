@@ -9,7 +9,6 @@ import type { Sector, VisitKind } from './home.ts'
 /** What a square of the home is good for, decided from its two stars. */
 export type CellKind = 'both' | 'money' | 'rest' | 'weak' | 'everyday' | 'centre'
 
-
 export interface PlainFlyingStarsView {
   intro: string
   number: [string, string]

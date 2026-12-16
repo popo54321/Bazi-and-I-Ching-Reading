@@ -2,7 +2,6 @@
 import type { DaliurenPageWords } from './pageWords.types.ts'
 import { TH } from './pageWords.th.ts'
 
-
 const EN: DaliurenPageWords = {
   heavenPlateOverEarth: 'Heaven plate over earth plate',
   boardHelp: 'Each square shows the general on top, the heaven branch in the middle and the earth branch below it. Highlighted squares hold the three transmissions (三傳). The four lessons above run left to right from lesson 1; the manuals write them right to left.',

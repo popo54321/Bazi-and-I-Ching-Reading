@@ -2,7 +2,6 @@
 import type { GooddaysPageWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
-
 const EN: GooddaysPageWords = {
   whatFor: 'What for',
   from: 'From',

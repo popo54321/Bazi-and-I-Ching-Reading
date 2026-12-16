@@ -130,7 +130,6 @@ export function houseFit(k: KuaProfile, c: NatalChart): { houseGua: Star; houseG
   return { houseGua: hg, houseGroup: groupOf(hg), fits: groupOf(hg) === k.group, sittingMansion: find(c.sitting.palace), facingMansion: find(c.facing.palace) }
 }
 
-
 // ---------- Saved homes (per person) ----------
 
 export function loadHomes(personId: string): Home[] {

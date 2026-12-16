@@ -2,7 +2,6 @@
 import type { AppWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
-
 const EN: AppWords = {
   backToMap: 'Destiny Atlas: back to the map',
   tagline: 'Your chart and your good days, from six traditions',

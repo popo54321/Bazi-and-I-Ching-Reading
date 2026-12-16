@@ -2,7 +2,6 @@
 import type { LiuyaoPageWords } from './pageWords.types.ts'
 import { TH } from './pageWords.th.ts'
 
-
 const EN: LiuyaoPageWords = {
   noHeads: 'no heads',
   n1Head: '1 head',

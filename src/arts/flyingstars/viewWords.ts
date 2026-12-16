@@ -2,7 +2,6 @@
 import type { FlyingstarsViewWords } from './viewWords.types.ts'
 import { TH } from './viewWords.th.ts'
 
-
 const EN: FlyingstarsViewWords = {
   fengShuiFlyingStars: 'Feng shui Flying Stars',
   yourHomes: 'Your homes',
