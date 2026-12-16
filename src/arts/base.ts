@@ -3,6 +3,7 @@
 // types, the themes, the groups) can read it without pulling in the arts.
 // registry.ts adds each art's code and re-exports everything here.
 import type { ArtBase, ArtId } from './types'
+import { flyingstarsBase } from './flyingstars/base'
 import { ninestarBase } from './ninestar/base'
 import { numerologyBase } from './numerology/base'
 import { thaiBase } from './thai/base'
@@ -59,30 +60,7 @@ export const ART_BASE: Record<ArtId, ArtBase> = {
     },
   },
   ziwei: ziweiBase,
-  flyingstars: {
-    id: 'flyingstars',
-    culture: 'chinese',
-    names: {
-      short: { en: 'Feng shui', th: 'ฮวงจุ้ย' },
-      native: '玄空飛星',
-      method: 'daily Flying Star, officer and afflicted directions',
-      seal: '飛星',
-      calendar: { name: { en: 'Feng shui', th: 'ฮวงจุ้ย' }, native: '玄空飛星' },
-      exportLabel: ['Feng shui', '飛星'],
-      exportTh: 'ฮวงจุ้ย',
-    },
-    theme: {
-      accent: '#1f6b52',
-      accent2: '#8a682c',
-      accent3: '#8a682c',
-      paper: '#edf2ea',
-      card: '#fafcf7',
-      border: '#c2d2bd',
-      heading: '#195843',
-      font: "'Hoefler Text', Georgia, 'Kaiti TC', 'STKaiti', 'KaiTi', 'BiauKai', 'Noto Serif TC', serif",
-      look: 'Jade green and the bronze of a luopan compass.',
-    },
-  },
+  flyingstars: flyingstarsBase,
   ninestar: ninestarBase,
   saju: {
     id: 'saju',

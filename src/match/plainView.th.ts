@@ -4,8 +4,6 @@
 // นาฑี and กุชโทษ), so a term has the same name on the Readings page.
 import type { Element } from '../core/ganzhi'
 import { ELEMENT as E, TEN_GOD } from '../reading/baziWords.th'
-import { TH as FS } from '../systems/flyingstars/words.th'
-import type { MansionStar } from '../systems/flyingstars/flyingstars'
 import { elKo } from '../systems/saju/korean'
 import type { Aspect } from '../arts/western/western'
 import type { MatchPlainWords } from './plainView'
@@ -15,6 +13,7 @@ import { THAI_MATCH_PLAIN_TH } from '../arts/thai/matchWords.th'
 import { VEDIC_MATCH_PLAIN_TH } from '../arts/vedic/matchWords.th'
 import { ZIWEI_MATCH_PLAIN_TH } from '../arts/ziwei/matchWords.th'
 import { NINESTAR_MATCH_PLAIN_TH } from '../arts/ninestar/matchWords.th'
+import { FLYINGSTARS_MATCH_PLAIN_TH } from '../arts/flyingstars/matchWords.th'
 
 const W_ELEMENT: Record<string, string> = { Fire: 'ไฟ', Earth: 'ดิน', Air: 'ลม', Water: 'น้ำ' }
 
@@ -31,16 +30,6 @@ const BRANCH_FRAG: Record<BranchKind, string> = {
 }
 const BRANCH_TERM: Record<BranchKind, string> = { same: 'กิ่งเดียวกัน', combine: '六合', trine: '三合', clash: '六沖', harm: '六害', punish: '刑', destroy: '破', wonjin: '원진 怨嗔', none: 'ไม่มีความสัมพันธ์พิเศษ' }
 
-const MANSION_PLAIN: Record<MansionStar, string> = {
-  shengQi: 'ความสำเร็จ เงิน และแรงผลักดัน',
-  tianYi: 'สุขภาพและความช่วยเหลือจากคนใจดี',
-  yanNian: 'ความรัก ความกลมเกลียวในบ้าน และการอยู่ด้วยกันยืนยาว',
-  fuWei: 'ความสงบและการเติบโตอย่างมั่นคง',
-  huoHai: 'เรื่องติดขัดเล็กน้อยและการทะเลาะเรื่องจุกจิก',
-  liuSha: 'ข่าวลือ แรงที่เสียเปล่า และเรื่องบาดหมางระหว่างกัน',
-  wuGui: 'การหักหลังและอุบัติเหตุ',
-  jueMing: 'ความสูญเสีย ความเจ็บป่วย และแผนพัง',
-}
 const sajuEl = (e: Element) => `ธาตุ${E[e]} ${elKo(e)}`
 
 export const TH: MatchPlainWords = {
@@ -95,11 +84,7 @@ export const TH: MatchPlainWords = {
 
   ...ZIWEI_MATCH_PLAIN_TH,
 
-  mansion: (m, good) => (good ? `เลขฮวงจุ้ยประจำตัวของทั้งคู่เป็นคู่ที่ดี หนุนเรื่อง${MANSION_PLAIN[m]}` : `เลขฮวงจุ้ยประจำตัวของทั้งคู่เป็นคู่ที่ไม่ดี อาจนำ${MANSION_PLAIN[m]}มาให้`),
-  mansionTerm: (ka, kb, m) => `กัว ${ka} กับ ${kb} เป็น ${FS.mansion[m].zh} (${FS.mansion[m].en}) 八宅`,
-  sameGroup: 'ทิศที่เหมาะกับทั้งคู่เป็นชุดเดียวกัน จัดบ้านหรือโต๊ะทำงานร่วมกันได้ง่าย',
-  diffGroup: 'ทิศที่ดีกับคนหนึ่งมักไม่ดีกับอีกคน ให้แต่ละคนมีมุมของตัวเอง',
-  groupTerm: (a, ga, b, gb) => (ga === gb ? `ทั้งคู่อยู่กลุ่ม${FS.group[ga]} (${ga === 'East' ? '東四命' : '西四命'})` : `${a} กลุ่ม${FS.group[ga]} ${b} กลุ่ม${FS.group[gb]} (東四命 กับ 西四命)`),
+  ...FLYINGSTARS_MATCH_PLAIN_TH,
 
   ...THAI_MATCH_PLAIN_TH,
 

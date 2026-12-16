@@ -7,8 +7,8 @@ import { enActivity } from '../almanac'
 import { BRANCH_INFO, type Branch, type Element, type Stem, type PillarName } from '../../core/ganzhi'
 import type { Role } from '../purposes'
 import { THAI_GD_EN, type ThaiGdWords } from '../../arts/thai/goodDaysWords'
-import { PALACE_EN, STARS, type Palace, type Star } from '../../core/luoshu'
 import { NINESTAR_GD_EN, type NineStarGdWords } from '../../arts/ninestar/goodDaysWords'
+import { FLYINGSTARS_GD_EN, type FlyingStarsGdWords } from '../../arts/flyingstars/goodDaysWords'
 import type { Holiday, Officer } from '../../systems/saju/almanac'
 import { NUMEROLOGY_GD_EN, type NumerologyGdWords } from '../../arts/numerology/goodDaysWords'
 import { TH } from './words.th'
@@ -49,10 +49,6 @@ export interface ChineseHourWhy {
   fits: string[]
   el?: Element
 }
-
-export type FsStarWhy = 'ruling' | 'white' | 'scholarGood' | 'scholar' | 'quarrel' | 'robbery' | 'sickness' | 'five'
-export type FsAffliction = 'y5' | 'y2' | 'ySanSha' | 'yBreak' | 'm5' | 'm2' | 'mBreak'
-export type FsMansion = 'shengQi' | 'tianYi' | 'yanNian' | 'fuWei'
 
 export interface GoodDaysWords {
   /** "a, b, c": items inside a sentence. */
@@ -118,38 +114,7 @@ export interface GoodDaysWords {
 
   numerology: NumerologyGdWords
 
-  flyingstars: {
-    star: (s: Star) => string
-    s9: (name: string) => string
-    white: (name: string) => string
-    s4Good: (name: string) => string
-    s4: (name: string) => string
-    s3: (name: string) => string
-    s7: (name: string) => string
-    s2: (name: string) => string
-    s5Block: (name: string) => string
-    s5: (name: string) => string
-    officer: (zh: string) => string
-    breaker: (off: string) => string
-    verdict: (off: string, reasons: string[]) => string
-    goodOfficer: (off: string) => string
-    closeOfficer: (off: string) => string
-    nothing: string
-    yearBreaker: (b: string, yb: string) => string
-    clashBirth: (b: string) => string
-    affliction: Record<FsAffliction, string>
-    afflicted: (p: Palace, what: string[]) => string
-    travelAvoid: (list: string[]) => string
-    houseAvoid: (list: string[]) => string
-    kuaClear: (kua: number, dirs: { p: Palace; m: FsMansion }[]) => string
-    kuaNone: (kua: number) => string
-    slotsNote: string
-    hourWhy: Record<FsStarWhy, string>
-    hourStar: (s: Star, why: FsStarWhy) => string
-    hourBreaker: (b: string) => string
-    hourClashBirth: (b: string) => string
-    hourLabel: (o: { branch: Branch; star: Star; late: boolean }) => string
-  }
+  flyingstars: FlyingStarsGdWords
 
   ziwei: ZiweiGdWords
 
@@ -164,8 +129,6 @@ export const HOUR_GOD_EN: Record<string, string> = {
   天刑: 'Heavenly Punishment', 朱雀: 'Red Bird', 白虎: 'White Tiger', 天牢: 'Heavenly Prison', 玄武: 'Black Tortoise', 勾陈: 'Hooked Array',
 }
 export { DAY_NAME } from './weekdays'
-export const OFFICER_EN: Record<string, string> = { 建: 'Establish', 除: 'Remove', 满: 'Full', 平: 'Balance', 定: 'Stable', 执: 'Initiate', 破: 'Destruction', 危: 'Danger', 成: 'Success', 收: 'Receive', 开: 'Open', 闭: 'Close' }
-export const MANSION_EN: Record<FsMansion, string> = { shengQi: '生氣 Life energy', tianYi: '天醫 Heavenly doctor', yanNian: '延年 Longevity', fuWei: '伏位 Stability' }
 export const SI_KO = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해']
 export const ANIMAL = ['Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig']
 const lowerActs = (terms: string[]) => terms.map(enActivity).join(', ').toLowerCase()
@@ -238,51 +201,7 @@ export const EN: GoodDaysWords = {
 
   numerology: NUMEROLOGY_GD_EN,
 
-  flyingstars: {
-    star: (s) => `${STARS[s].ja.slice(0, 2)} ${STARS[s].en.replace(/ (Water|Earth|Wood|Metal|Fire)$/, '')}`,
-    s9: (name) => `Day star ${name}: the ruling star of Period 9 (2024–2043), bright and celebratory.`,
-    white: (name) => `Day star ${name}: one of the three white stars, auspicious for most matters.`,
-    s4Good: (name) => `Day star ${name}: the scholar and romance star, good for this.`,
-    s4: (name) => `Day star ${name}: gentle, favours study and romance.`,
-    s3: (name) => `Day star ${name}: the quarrel star; disputes and gossip come easily.`,
-    s7: (name) => `Day star ${name}: the robbery star; guard money and agreements.`,
-    s2: (name) => `Day star ${name}: the sickness star.`,
-    s5Block: (name) => `Day star ${name}: the Five Yellow in the centre; never move in or break ground today.`,
-    s5: (name) => `Day star ${name}: the Five Yellow, the heaviest misfortune star.`,
-    officer: (zh) => `${zh} ${OFFICER_EN[zh] ?? ''} day`,
-    breaker: (off) => `${off} (月破, the month breaker): avoid important starts.`,
-    verdict: (off, reasons) => `${off}: ${reasons.join('; ')}.`,
-    goodOfficer: (off) => `${off}: a good officer.`,
-    closeOfficer: (off) => `${off}: poor for new starts.`,
-    nothing: 'The almanac says nothing is suitable today.',
-    yearBreaker: (b, yb) => `歲破日 Year breaker day: the day branch ${b} clashes the year's ${yb}, the worst kind of day in the year.`,
-    clashBirth: (b) => `The day clashes your birth-year branch ${b}.`,
-    affliction: { y5: 'year 五黃', y2: 'year 二黑', ySanSha: 'year 三煞', yBreak: '歲破', m5: 'month 五黃', m2: 'month 二黑', mBreak: '月破' },
-    afflicted: (p, what) => `${PALACE_EN[p]} (${what.join(', ')})`,
-    travelAvoid: (list) => `Afflicted directions to avoid heading towards: ${list.join('; ')}.`,
-    houseAvoid: (list) => `Do not break ground, renovate or move towards: ${list.join('; ')}.`,
-    kuaClear: (kua, ds) => `Your good Ming Gua ${kua} directions that are clear this month: ${ds.map((d) => `${PALACE_EN[d.p]} (${MANSION_EN[d.m]})`).join(', ')}.`,
-    kuaNone: (kua) => `All your good Ming Gua ${kua} directions are afflicted this month.`,
-    slotsNote:
-      'The day\'s twelve double hours (clock time) with their hourly flying star (時家紫白, rising after the winter solstice and falling after the summer one), rated by that star for this purpose, by the hour breaker (the hour that clashes the day branch) and by any clash with your birth year. There is no reliable hourly officer, so none is used.',
-    hourWhy: {
-      ruling: 'ruling star of Period 9',
-      white: 'a white star',
-      scholarGood: 'scholar and romance star, good for this',
-      scholar: 'gentle scholar star',
-      quarrel: 'quarrel star',
-      robbery: 'robbery star',
-      sickness: 'sickness star',
-      five: 'the Five Yellow',
-    },
-    hourStar: (s, why) => `${STARS[s].ja.slice(0, 2)} ${EN.flyingstars.hourWhy[why]}`,
-    hourBreaker: (b) => `hour breaker, clashes the day ${b}`,
-    hourClashBirth: (b) => `clashes your birth year ${b}`,
-    hourLabel: (o) => {
-      const name = `${o.branch} ${BRANCH_INFO[o.branch].animal} hour, star ${o.star} ${STARS[o.star].ja.slice(0, 2)}`
-      return o.late ? `${name} (late 子, the next day's)` : o.branch === '子' ? `${name} (early 子)` : name
-    },
-  },
+  flyingstars: FLYINGSTARS_GD_EN,
 
   ziwei: ZIWEI_GD_EN,
 

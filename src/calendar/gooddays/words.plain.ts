@@ -7,11 +7,11 @@ import { enActivity } from '../almanac'
 import { BRANCH_INFO, type Branch, type Element, type PillarName } from '../../core/ganzhi'
 import type { Role } from '../purposes'
 import { THAI_GD_PLAIN_EN } from '../../arts/thai/goodDaysWords'
-import { PALACE_EN, STARS, type Star } from '../../core/luoshu'
 import { NINESTAR_GD_PLAIN_EN } from '../../arts/ninestar/goodDaysWords'
+import { FLYINGSTARS_GD_PLAIN_EN } from '../../arts/flyingstars/goodDaysWords'
 import { NUMEROLOGY_GD_PLAIN_EN } from '../../arts/numerology/goodDaysWords'
-import { ANIMAL, EN, HOUR_GOD_EN, SI_KO, type FsMansion, type GoodDaysWords } from './words'
-import { addTerm, cap, joinTermed, pt, termOf, textOf, withTerm } from './term'
+import { ANIMAL, EN, HOUR_GOD_EN, SI_KO, type GoodDaysWords } from './words'
+import { joinTermed, pt, termOf, textOf, withTerm } from './term'
 import { WESTERN_GD_PLAIN_EN } from '../../arts/western/goodDaysWords.plain'
 import { VEDIC_GD_PLAIN_EN } from '../../arts/vedic/goodDaysWords.plain'
 import { ZIWEI_GD_PLAIN_EN } from '../../arts/ziwei/goodDaysWords.plain'
@@ -25,20 +25,6 @@ const ziPart = (branch: Branch, part: -1 | 0 | 1, late: string) => (part === 1 ?
 /** What each Ten Gods role brings, in everyday words. */
 const ROLE: Record<Role, string> = { Wealth: 'money', Output: 'ideas and results', Influence: 'standing and authority', Resource: 'support and learning', Companion: 'friends and allies' }
 const PILLAR: Record<PillarName, string> = { year: 'birth year', month: 'birth month', day: 'birth day', hour: 'birth hour' }
-/** Each Ming Gua direction's gift, in everyday words. */
-const MANSION: Record<FsMansion, string> = { shengQi: 'success', tianYi: 'health', yanNian: 'relationships', fuWei: 'calm' }
-const MANSION_ZH: Record<FsMansion, string> = { shengQi: '生氣', tianYi: '天醫', yanNian: '延年', fuWei: '伏位' }
-const FS_STAR_SHORT = (s: Star) => `${STARS[s].ja.slice(0, 2)} ${STARS[s].en.replace(/ (Water|Earth|Wood|Metal|Fire)$/, '')}`
-const FS_WHY = {
-  ruling: 'the brightest star of this era',
-  white: 'a lucky white star',
-  scholarGood: 'favours study and romance, good for this',
-  scholar: 'a gentle star for study',
-  quarrel: 'brings arguments',
-  robbery: 'brings loss and theft',
-  sickness: 'brings illness',
-  five: 'the worst star',
-}
 const elWord = (el: Element) => el.toLowerCase()
 
 export const PLAIN_EN: GoodDaysWords = {
@@ -138,53 +124,9 @@ export const PLAIN_EN: GoodDaysWords = {
 
   numerology: NUMEROLOGY_GD_PLAIN_EN,
 
-  flyingstars: {
-    ...EN.flyingstars,
-    star: FS_STAR_SHORT,
-    s9: (name) => withTerm('The day’s star is the brightest one of this 20-year era: good for celebrations.', `day star ${name}, Period 9 (2024–2043)`),
-    white: (name) => withTerm('The day’s star is one of the three lucky white stars: good for most things.', `day star ${name}`),
-    s4Good: (name) => withTerm('The day’s star favours study and romance: good for this.', `day star ${name}`),
-    s4: (name) => withTerm('The day’s star is a gentle one that favours study and romance.', `day star ${name}`),
-    s3: (name) => withTerm('The day’s star brings arguments: quarrels and gossip come easily.', `day star ${name}`),
-    s7: (name) => withTerm('The day’s star brings loss and theft: guard your money and agreements.', `day star ${name}`),
-    s2: (name) => withTerm('The day’s star brings illness.', `day star ${name}`),
-    s5Block: (name) => withTerm('The day’s star is the worst one, and it sits in the centre: never move in or break ground today.', `day star ${name}`),
-    s5: (name) => withTerm('The day’s star is the heaviest bad-luck star.', `day star ${name}`),
-    breaker: (off) => withTerm('The month’s breaking day: avoid important starts.', off, '月破 month breaker'),
-    verdict: (off, reasons) => addTerm(cap(pt`${joinTermed(reasons.map(fsPlain), '; ')}.`), off),
-    goodOfficer: (off) => withTerm('A good day in the almanac’s 12-day cycle.', off),
-    closeOfficer: (off) => withTerm('A “closing” day in the almanac’s 12-day cycle: poor for new starts.', off),
-    yearBreaker: (b, yb) => withTerm('The worst kind of day in the year: today clashes with the year itself.', `歲破日 year breaker, ${b} 冲 ${yb}`),
-    clashBirth: (b) => withTerm('Today clashes with your birth year.', `冲 ${b}`),
-    affliction: { y5: "this year's worst star", y2: "this year's sickness star", ySanSha: "this year's danger side", yBreak: 'clashes with the year', m5: "this month's worst star", m2: "this month's sickness star", mBreak: 'clashes with the month' },
-    travelAvoid: (list) => withTerm(`Directions not to head towards: ${list.join('; ')}.`, 'afflicted directions: 五黃 二黑 三煞 歲破 月破'),
-    houseAvoid: (list) => withTerm(`Don't break ground, renovate or move towards: ${list.join('; ')}.`, 'afflicted directions: 五黃 二黑 三煞 歲破 月破'),
-    kuaClear: (kua, ds) =>
-      withTerm(`Your own lucky directions that are clear this month: ${ds.map((d) => `${PALACE_EN[d.p]} (${MANSION[d.m]})`).join(', ')}.`, `Ming Gua ${kua}: ${ds.map((d) => MANSION_ZH[d.m]).join(' ')}`),
-    kuaNone: (kua) => withTerm('All your own lucky directions have a bad star on them this month.', `Ming Gua ${kua}`),
-    slotsNote: withTerm(
-      'The day in two-hour blocks, each with its own star. Each block is rated by what its star means for this, by whether the hour clashes with the day and by any clash with your birth year.',
-      '時家紫白 hourly flying stars',
-    ),
-    hourWhy: FS_WHY,
-    hourStar: (s, why) => withTerm(FS_WHY[why], `star ${STARS[s].ja.slice(0, 2)}`),
-    hourBreaker: (b) => withTerm('clashes with the day', `hour breaker, ${b}`),
-    hourClashBirth: (b) => withTerm('clashes with your birth year', `冲 ${b}`),
-    hourLabel: (o) => withTerm(`${animal(o.branch)} hour${ziPart(o.branch, o.late ? 1 : 0, "late part, the next day's")}`, `${o.branch}, star ${o.star} ${STARS[o.star].ja.slice(0, 2)}`),
-  },
+  flyingstars: FLYINGSTARS_GD_PLAIN_EN,
 
   ziwei: ZIWEI_GD_PLAIN_EN,
 
   vedic: VEDIC_GD_PLAIN_EN,
-}
-
-/** The Flying Stars almanac verdicts (systems/flyingstars/words.ts) with their Chinese terms taken out. */
-function fsPlain(s: string): string {
-  return s
-    .replace(/, though it is a 閉 Close day, so keep it simple/, ', but it is a “closing” day, so keep it simple')
-    .replace(/^閉 Close day: /, 'a “closing” day: ')
-    .replace(/^破 Destruction day \(月破\): /, 'the month’s breaking day: ')
-    .replace(/a good officer, but/, 'a good day in the 12-day cycle, but')
-    .replace(/^the almanac lists (.+) as suitable(.*)$/, (_, ws: string, rest: string) => withTerm(`the almanac marks today good for ${ws.split(', ').map((w) => enActivity(w).toLowerCase()).join(', ')}${rest}`, `宜 ${ws.split(', ').join(' ')}`))
-    .replace(/the almanac says avoid (.+)$/, (_, ws: string) => withTerm(`the almanac says avoid ${ws.split(', ').map((w) => enActivity(w).toLowerCase()).join(', ')}`, `忌 ${ws.split(', ').join(' ')}`))
 }

@@ -3,7 +3,7 @@
 // the registry without loading every view. The calendars are in calendars.ts, so
 // each page loads only its own parts (and the style sheets keep their order).
 import BaziView from '../systems/bazi/BaziView'
-import FlyingStarsView from '../systems/flyingstars/FlyingStarsView'
+import FlyingStarsView from './flyingstars/FlyingStarsView'
 import NineStarView from './ninestar/NineStarView'
 import NumerologyView from './numerology/NumerologyView'
 import SajuView from '../systems/saju/SajuView'
