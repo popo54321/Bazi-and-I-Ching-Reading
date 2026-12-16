@@ -1,0 +1,55 @@
+import { describe, expect, it } from 'vitest'
+import { computeChart, type ChartInput } from '../chart/engine/chart'
+import { chineseLuck, thaiDayLuck, thaiPersonLuck, vedicLuck } from './lucky'
+import { dayLuck, personLuck } from './forPerson'
+import { gdPerson } from '../calendar/gooddays/person'
+
+const row = (rows: { occasion: { en: string }; colours: { name: { en: string } }[] }[], start: string) => rows.find((r) => r.occasion.en.startsWith(start))!.colours.map((c) => c.name.en)
+
+describe('lucky colours', () => {
+  it('matches the Thai newspaper chart of the day', () => {
+    const mon = thaiDayLuck(2).rows
+    expect(row(mon, 'Work')).toEqual(['green'])
+    expect(row(mon, 'Money')).toEqual(['purple'])
+    expect(row(mon, 'Avoid')).toEqual(['red'])
+    expect(row(thaiDayLuck(1).rows, 'Avoid')).toEqual(['light blue'])
+    expect(row(thaiDayLuck(7).rows, 'Avoid')).toEqual(['green'])
+  })
+
+  it('adds the person’s own กาลกิณี colour to the day', () => {
+    const r = thaiDayLuck(2, 3).rows.at(-1)!
+    expect(r.avoid).toBe(true)
+    expect(r.numbers).toEqual([2]) // Tuesday-born: the Moon is กาลกิณี, so no yellow
+    expect(thaiPersonLuck(3).rows).toHaveLength(8)
+  })
+
+  it('takes Chinese colours from the favourable elements', () => {
+    const l = chineseLuck('Wood', { label: 'Weak', supportPercent: 30, season: { branch: '酉', element: 'Metal', supports: false, state: '死' }, favourable: ['Water', 'Wood'], unfavourable: ['Metal', 'Earth'], reasoning: [] }, 'male')
+    expect(l.rows[0].numbers).toEqual([1, 6])
+    // Wealth (Earth) is unfavourable for a weak Wood, so money points back to Water first.
+    expect(l.rows.find((r) => r.occasion.en.startsWith('Money'))!.numbers).toEqual([1, 6])
+    expect(l.rows.at(-1)!.avoid).toBe(true)
+  })
+
+  it('reads Hindu colours from the house lords and never avoids the lagna lord', () => {
+    const aries = vedicLuck(0, true)
+    expect(aries.rows[0].numbers).toEqual([9]) // Mars
+    const avoid = aries.rows.find((r) => r.avoid)
+    expect(avoid?.numbers).not.toContain(9)
+  })
+
+  it('builds every art for a person and for a day without gaps', () => {
+    const chart = computeChart({ date: { year: 1994, month: 4, day: 15 }, time: { hour: 9, minute: 31 }, timeZone: 'Asia/Bangkok', longitude: 100.5, latitude: 13.75, gender: 'male', useTrueSolarTime: false, ziHourRule: 'next-day' } as ChartInput)
+    const list = personLuck(chart)
+    expect(list.map((l) => l.art)).toEqual(['thai', 'bazi', 'vedic', 'western', 'ninestar', 'numerology'])
+    for (const l of list) for (const r of l.rows) {
+      expect(r.colours.length, `${l.art} ${r.occasion.en}`).toBeGreaterThan(0)
+      for (const t of [r.occasion, ...r.colours.map((c) => c.name), ...(r.why ? [r.why] : [])]) {
+        expect(t.th, t.en).toBeTruthy()
+        expect(`${t.en} ${t.th}`).not.toMatch(/undefined|NaN/)
+      }
+    }
+    const day = dayLuck({ year: 2026, month: 12, day: 16 }, 3, gdPerson(chart))
+    expect(day.map((l) => l.art)).toEqual(['thai', 'bazi', 'vedic'])
+  })
+})

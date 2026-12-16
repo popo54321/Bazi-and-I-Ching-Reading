@@ -1,0 +1,49 @@
+import { tr } from '../i18n/lang'
+import type { ArtLuck } from './lucky'
+import './lucky.css'
+
+/** One art’s lucky colours and numbers, occasion by occasion. */
+export function LuckCard({ luck }: { luck: ArtLuck }) {
+  return (
+    <section className="card luck-card">
+      <h3>{tr(luck.title)}</h3>
+      <p className="small muted">{tr(luck.basis)}</p>
+      <table className="luck-table">
+        <tbody>
+          {luck.rows.map((r) => (
+            <tr key={r.occasion.en} className={r.avoid ? 'avoid' : undefined}>
+              <th scope="row">{tr(r.occasion)}</th>
+              <td>
+                <span className="luck-swatches">
+                  {r.colours.map((c) => (
+                    <span key={c.hex + c.name.en} className="luck-swatch">
+                      <span className="luck-dot" style={{ background: c.hex }} aria-hidden="true" />
+                      {tr(c.name)}
+                    </span>
+                  ))}
+                </span>
+                {r.numbers && r.numbers.length > 0 && (
+                  <span className="luck-numbers">
+                    {r.numbers.length === 1 ? tr({ en: 'Number', th: 'เลข' }) : tr({ en: 'Numbers', th: 'เลข' })} {r.numbers.join(', ')}
+                  </span>
+                )}
+                {r.why && <span className="small muted luck-why">{tr(r.why)}</span>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {luck.note && <p className="small muted">{tr(luck.note)}</p>}
+    </section>
+  )
+}
+
+export function LuckList({ list }: { list: ArtLuck[] }) {
+  return (
+    <>
+      {list.map((l) => (
+        <LuckCard key={l.art + l.title.en} luck={l} />
+      ))}
+    </>
+  )
+}
