@@ -13,3 +13,6 @@
   .luck-table th, .luck-table td { display: block; width: auto; padding: 0.15rem 0; }
   .luck-table th { padding-top: 0.5rem; }
 }
+/* The art's own word beside a plain label (ROADMAP 8e). */
+.luck-term { font-size: 0.78rem; font-weight: 400; color: var(--muted); }
+.luck-lead { margin: 0 0 0.4rem; }

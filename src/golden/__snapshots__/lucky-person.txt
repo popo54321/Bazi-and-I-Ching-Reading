@@ -28,9 +28,10 @@
           2
         ],
         "occasion": {
-          "en": "Work, authority and winning (เดช)",
-          "th": "การงาน อำนาจ ชนะคู่แข่ง (เดช)"
+          "en": "Work, authority and winning",
+          "th": "การงาน อำนาจ ชนะคู่แข่ง"
         },
+        "term": "เดช",
         "why": {
           "en": "Moon sits in เดช",
           "th": "ดาวจันทร์อยู่ตำแหน่งเดช"
@@ -51,9 +52,10 @@
           3
         ],
         "occasion": {
-          "en": "Money, luck and charm (ศรี)",
-          "th": "การเงิน โชคลาภ เสน่ห์ (ศรี)"
+          "en": "Money, luck and charm",
+          "th": "การเงิน โชคลาภ เสน่ห์"
         },
+        "term": "ศรี",
         "why": {
           "en": "Mars sits in ศรี",
           "th": "ดาวอังคารอยู่ตำแหน่งศรี"
@@ -74,9 +76,10 @@
           5
         ],
         "occasion": {
-          "en": "Help from elders and bosses (มนตรี)",
-          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์ (มนตรี)"
+          "en": "Help from elders and bosses",
+          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์"
         },
+        "term": "มนตรี",
         "why": {
           "en": "Jupiter sits in มนตรี",
           "th": "ดาวพฤหัสบดีอยู่ตำแหน่งมนตรี"
@@ -97,9 +100,10 @@
           1
         ],
         "occasion": {
-          "en": "Health and long life (อายุ)",
-          "th": "สุขภาพ อายุยืน (อายุ)"
+          "en": "Health and long life",
+          "th": "สุขภาพ อายุยืน"
         },
+        "term": "อายุ",
         "why": {
           "en": "Sun sits in อายุ",
           "th": "ดาวอาทิตย์อยู่ตำแหน่งอายุ"
@@ -120,9 +124,10 @@
           6
         ],
         "occasion": {
-          "en": "Family, partner and the people around you (บริวาร)",
-          "th": "ครอบครัว คู่ครอง คนรอบข้าง (บริวาร)"
+          "en": "Family, partner and the people around you",
+          "th": "ครอบครัว คู่ครอง คนรอบข้าง"
         },
+        "term": "บริวาร",
         "why": {
           "en": "Venus sits in บริวาร",
           "th": "ดาวศุกร์อยู่ตำแหน่งบริวาร"
@@ -143,9 +148,10 @@
           4
         ],
         "occasion": {
-          "en": "Property, savings and stability (มูละ)",
-          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง (มูละ)"
+          "en": "Property, savings and stability",
+          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง"
         },
+        "term": "มูละ",
         "why": {
           "en": "Mercury sits in มูละ",
           "th": "ดาวพุธอยู่ตำแหน่งมูละ"
@@ -166,9 +172,10 @@
           7
         ],
         "occasion": {
-          "en": "Hard work and persistence (อุตสาหะ)",
-          "th": "ความขยัน ความพากเพียร (อุตสาหะ)"
+          "en": "Hard work and persistence",
+          "th": "ความขยัน ความพากเพียร"
         },
+        "term": "อุตสาหะ",
         "why": {
           "en": "Saturn sits in อุตสาหะ",
           "th": "ดาวเสาร์อยู่ตำแหน่งอุตสาหะ"
@@ -189,9 +196,10 @@
           8
         ],
         "occasion": {
-          "en": "Avoid (กาลกิณี)",
-          "th": "ห้ามใช้ (กาลกิณี)"
+          "en": "Avoid",
+          "th": "ห้ามใช้"
         },
+        "term": "กาลกิณี",
         "why": {
           "en": "Rahu sits in กาลกิณี",
           "th": "ดาวราหูอยู่ตำแหน่งกาลกิณี"
@@ -961,9 +969,10 @@
           7
         ],
         "occasion": {
-          "en": "Work, authority and winning (เดช)",
-          "th": "การงาน อำนาจ ชนะคู่แข่ง (เดช)"
+          "en": "Work, authority and winning",
+          "th": "การงาน อำนาจ ชนะคู่แข่ง"
         },
+        "term": "เดช",
         "why": {
           "en": "Saturn sits in เดช",
           "th": "ดาวเสาร์อยู่ตำแหน่งเดช"
@@ -984,9 +993,10 @@
           5
         ],
         "occasion": {
-          "en": "Money, luck and charm (ศรี)",
-          "th": "การเงิน โชคลาภ เสน่ห์ (ศรี)"
+          "en": "Money, luck and charm",
+          "th": "การเงิน โชคลาภ เสน่ห์"
         },
+        "term": "ศรี",
         "why": {
           "en": "Jupiter sits in ศรี",
           "th": "ดาวพฤหัสบดีอยู่ตำแหน่งศรี"
@@ -1007,9 +1017,10 @@
           1
         ],
         "occasion": {
-          "en": "Help from elders and bosses (มนตรี)",
-          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์ (มนตรี)"
+          "en": "Help from elders and bosses",
+          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์"
         },
+        "term": "มนตรี",
         "why": {
           "en": "Sun sits in มนตรี",
           "th": "ดาวอาทิตย์อยู่ตำแหน่งมนตรี"
@@ -1030,9 +1041,10 @@
           4
         ],
         "occasion": {
-          "en": "Health and long life (อายุ)",
-          "th": "สุขภาพ อายุยืน (อายุ)"
+          "en": "Health and long life",
+          "th": "สุขภาพ อายุยืน"
         },
+        "term": "อายุ",
         "why": {
           "en": "Mercury sits in อายุ",
           "th": "ดาวพุธอยู่ตำแหน่งอายุ"
@@ -1053,9 +1065,10 @@
           3
         ],
         "occasion": {
-          "en": "Family, partner and the people around you (บริวาร)",
-          "th": "ครอบครัว คู่ครอง คนรอบข้าง (บริวาร)"
+          "en": "Family, partner and the people around you",
+          "th": "ครอบครัว คู่ครอง คนรอบข้าง"
         },
+        "term": "บริวาร",
         "why": {
           "en": "Mars sits in บริวาร",
           "th": "ดาวอังคารอยู่ตำแหน่งบริวาร"
@@ -1076,9 +1089,10 @@
           8
         ],
         "occasion": {
-          "en": "Property, savings and stability (มูละ)",
-          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง (มูละ)"
+          "en": "Property, savings and stability",
+          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง"
         },
+        "term": "มูละ",
         "why": {
           "en": "Rahu sits in มูละ",
           "th": "ดาวราหูอยู่ตำแหน่งมูละ"
@@ -1099,9 +1113,10 @@
           6
         ],
         "occasion": {
-          "en": "Hard work and persistence (อุตสาหะ)",
-          "th": "ความขยัน ความพากเพียร (อุตสาหะ)"
+          "en": "Hard work and persistence",
+          "th": "ความขยัน ความพากเพียร"
         },
+        "term": "อุตสาหะ",
         "why": {
           "en": "Venus sits in อุตสาหะ",
           "th": "ดาวศุกร์อยู่ตำแหน่งอุตสาหะ"
@@ -1122,9 +1137,10 @@
           2
         ],
         "occasion": {
-          "en": "Avoid (กาลกิณี)",
-          "th": "ห้ามใช้ (กาลกิณี)"
+          "en": "Avoid",
+          "th": "ห้ามใช้"
         },
+        "term": "กาลกิณี",
         "why": {
           "en": "Moon sits in กาลกิณี",
           "th": "ดาวจันทร์อยู่ตำแหน่งกาลกิณี"
@@ -1899,9 +1915,10 @@
           7
         ],
         "occasion": {
-          "en": "Work, authority and winning (เดช)",
-          "th": "การงาน อำนาจ ชนะคู่แข่ง (เดช)"
+          "en": "Work, authority and winning",
+          "th": "การงาน อำนาจ ชนะคู่แข่ง"
         },
+        "term": "เดช",
         "why": {
           "en": "Saturn sits in เดช",
           "th": "ดาวเสาร์อยู่ตำแหน่งเดช"
@@ -1922,9 +1939,10 @@
           5
         ],
         "occasion": {
-          "en": "Money, luck and charm (ศรี)",
-          "th": "การเงิน โชคลาภ เสน่ห์ (ศรี)"
+          "en": "Money, luck and charm",
+          "th": "การเงิน โชคลาภ เสน่ห์"
         },
+        "term": "ศรี",
         "why": {
           "en": "Jupiter sits in ศรี",
           "th": "ดาวพฤหัสบดีอยู่ตำแหน่งศรี"
@@ -1945,9 +1963,10 @@
           1
         ],
         "occasion": {
-          "en": "Help from elders and bosses (มนตรี)",
-          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์ (มนตรี)"
+          "en": "Help from elders and bosses",
+          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์"
         },
+        "term": "มนตรี",
         "why": {
           "en": "Sun sits in มนตรี",
           "th": "ดาวอาทิตย์อยู่ตำแหน่งมนตรี"
@@ -1968,9 +1987,10 @@
           4
         ],
         "occasion": {
-          "en": "Health and long life (อายุ)",
-          "th": "สุขภาพ อายุยืน (อายุ)"
+          "en": "Health and long life",
+          "th": "สุขภาพ อายุยืน"
         },
+        "term": "อายุ",
         "why": {
           "en": "Mercury sits in อายุ",
           "th": "ดาวพุธอยู่ตำแหน่งอายุ"
@@ -1991,9 +2011,10 @@
           3
         ],
         "occasion": {
-          "en": "Family, partner and the people around you (บริวาร)",
-          "th": "ครอบครัว คู่ครอง คนรอบข้าง (บริวาร)"
+          "en": "Family, partner and the people around you",
+          "th": "ครอบครัว คู่ครอง คนรอบข้าง"
         },
+        "term": "บริวาร",
         "why": {
           "en": "Mars sits in บริวาร",
           "th": "ดาวอังคารอยู่ตำแหน่งบริวาร"
@@ -2014,9 +2035,10 @@
           8
         ],
         "occasion": {
-          "en": "Property, savings and stability (มูละ)",
-          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง (มูละ)"
+          "en": "Property, savings and stability",
+          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง"
         },
+        "term": "มูละ",
         "why": {
           "en": "Rahu sits in มูละ",
           "th": "ดาวราหูอยู่ตำแหน่งมูละ"
@@ -2037,9 +2059,10 @@
           6
         ],
         "occasion": {
-          "en": "Hard work and persistence (อุตสาหะ)",
-          "th": "ความขยัน ความพากเพียร (อุตสาหะ)"
+          "en": "Hard work and persistence",
+          "th": "ความขยัน ความพากเพียร"
         },
+        "term": "อุตสาหะ",
         "why": {
           "en": "Venus sits in อุตสาหะ",
           "th": "ดาวศุกร์อยู่ตำแหน่งอุตสาหะ"
@@ -2060,9 +2083,10 @@
           2
         ],
         "occasion": {
-          "en": "Avoid (กาลกิณี)",
-          "th": "ห้ามใช้ (กาลกิณี)"
+          "en": "Avoid",
+          "th": "ห้ามใช้"
         },
+        "term": "กาลกิณี",
         "why": {
           "en": "Moon sits in กาลกิณี",
           "th": "ดาวจันทร์อยู่ตำแหน่งกาลกิณี"

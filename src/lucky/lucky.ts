@@ -8,6 +8,8 @@ import type { Element } from '../core/ganzhi'
 import { CONTROLS, GENERATES } from '../core/ganzhi'
 import type { StrengthResult } from '../shared/analysis'
 import * as S from 'suriyayatra'
+import { DAY_SUITS } from '../systems/numerology/texts'
+import { DAY_SUITS_TH } from '../systems/numerology/texts.th'
 
 export interface Swatch {
   hex: string
@@ -18,6 +20,8 @@ export interface LuckRow {
   occasion: Tr
   colours: Swatch[]
   numbers?: number[]
+  /** The art's own word for the occasion (ศรี, กาลกิณี), shown in small grey type. */
+  term?: string
   /** A short why, in the art's own terms. */
   why?: Tr
   /** True for colours and numbers to avoid. */
@@ -29,12 +33,18 @@ export type LuckArt = 'thai' | 'bazi' | 'vedic' | 'western' | 'ninestar' | 'nume
 export interface ArtLuck {
   art: LuckArt
   title: Tr
+  /** The art's own name for this chart (ทักษา, 五行), shown in small grey type beside the title. */
+  term?: string
+  /** What the day means for the person and what to do, in everyday words. Shown before the basis. */
+  lead?: Tr
   /** What the colours rest on, in one sentence. */
   basis: Tr
   rows: LuckRow[]
   note?: Tr
 }
 
+/** The first letter in capitals, to start a sentence. */
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
 const sw = (hex: string, en: string, th: string): Swatch => ({ hex, name: { en, th } })
 
 // ---------- Thai: the eight planets of ทักษา ----------
@@ -59,14 +69,14 @@ const THAI_PLANET: Record<ThaiPlanet, Tr> = {
 
 /** The ทักษา places in the order the occasions are shown, with what each is worn for. */
 const THAI_PLACES: { place: S.TaksaPlace; occasion: Tr }[] = [
-  { place: 'เดช', occasion: { en: 'Work, authority and winning (เดช)', th: 'การงาน อำนาจ ชนะคู่แข่ง (เดช)' } },
-  { place: 'ศรี', occasion: { en: 'Money, luck and charm (ศรี)', th: 'การเงิน โชคลาภ เสน่ห์ (ศรี)' } },
-  { place: 'มนตรี', occasion: { en: 'Help from elders and bosses (มนตรี)', th: 'ผู้ใหญ่เมตตา มีคนอุปถัมภ์ (มนตรี)' } },
-  { place: 'อายุ', occasion: { en: 'Health and long life (อายุ)', th: 'สุขภาพ อายุยืน (อายุ)' } },
-  { place: 'บริวาร', occasion: { en: 'Family, partner and the people around you (บริวาร)', th: 'ครอบครัว คู่ครอง คนรอบข้าง (บริวาร)' } },
-  { place: 'มูละ', occasion: { en: 'Property, savings and stability (มูละ)', th: 'ทรัพย์สิน เงินเก็บ ความมั่นคง (มูละ)' } },
-  { place: 'อุตสาหะ', occasion: { en: 'Hard work and persistence (อุตสาหะ)', th: 'ความขยัน ความพากเพียร (อุตสาหะ)' } },
-  { place: 'กาลกิณี', occasion: { en: 'Avoid (กาลกิณี)', th: 'ห้ามใช้ (กาลกิณี)' } },
+  { place: 'เดช', occasion: { en: 'Work, authority and winning', th: 'การงาน อำนาจ ชนะคู่แข่ง' } },
+  { place: 'ศรี', occasion: { en: 'Money, luck and charm', th: 'การเงิน โชคลาภ เสน่ห์' } },
+  { place: 'มนตรี', occasion: { en: 'Help from elders and bosses', th: 'ผู้ใหญ่เมตตา มีคนอุปถัมภ์' } },
+  { place: 'อายุ', occasion: { en: 'Health and long life', th: 'สุขภาพ อายุยืน' } },
+  { place: 'บริวาร', occasion: { en: 'Family, partner and the people around you', th: 'ครอบครัว คู่ครอง คนรอบข้าง' } },
+  { place: 'มูละ', occasion: { en: 'Property, savings and stability', th: 'ทรัพย์สิน เงินเก็บ ความมั่นคง' } },
+  { place: 'อุตสาหะ', occasion: { en: 'Hard work and persistence', th: 'ความขยัน ความพากเพียร' } },
+  { place: 'กาลกิณี', occasion: { en: 'Avoid', th: 'ห้ามใช้' } },
 ]
 
 function thaiRows(from: ThaiPlanet): LuckRow[] {
@@ -75,6 +85,7 @@ function thaiRows(from: ThaiPlanet): LuckRow[] {
     const p = t[place]
     return {
       occasion,
+      term: place,
       colours: [THAI_COLOUR[p]],
       numbers: [p],
       why: { en: `${THAI_PLANET[p].en} sits in ${place}`, th: `ดาว${THAI_PLANET[p].th}อยู่ตำแหน่ง${place}` },
@@ -106,7 +117,8 @@ export function thaiDayLuck(dayPlanet: ThaiPlanet, birthPlanet?: ThaiPlanet): Ar
   if (birthPlanet) {
     const bad = (S.taksa(birthPlanet) as Record<S.TaksaPlace, ThaiPlanet>)['กาลกิณี']
     rows.push({
-      occasion: { en: 'Your own colour to avoid, every day', th: 'สีกาลกิณีของคุณเอง ห้ามใช้ทุกวัน' },
+      occasion: { en: 'Your own colour to avoid, every day', th: 'สีอับของคุณเอง ห้ามใช้ทุกวัน' },
+      term: 'กาลกิณี',
       colours: [THAI_COLOUR[bad]],
       numbers: [bad],
       why: { en: `born on a ${THAI_PLANET[birthPlanet].en} day`, th: `คนเกิดวัน${THAI_PLANET[birthPlanet].th}` },
@@ -116,6 +128,11 @@ export function thaiDayLuck(dayPlanet: ThaiPlanet, birthPlanet?: ThaiPlanet): Ar
   return {
     art: 'thai',
     title: { en: 'Thai colours of the day', th: 'สีมงคลประจำวัน' },
+    term: 'ทักษา',
+    lead: {
+      en: 'The colour to wear today for each kind of matter. Pick the row for what matters most to you today, and skip the colour to avoid.',
+      th: 'สีที่ควรใส่วันนี้ แยกตามเรื่อง เลือกแถวของเรื่องที่สำคัญกับคุณที่สุดวันนี้ และเลี่ยงสีที่ห้ามใช้',
+    },
     basis: {
       en: `Today is ruled by ${THAI_PLANET[dayPlanet].en}. Counting the ทักษา from it gives the colour for each occasion; this is the chart printed in Thai newspapers.`,
       th: `วันนี้ดาว${THAI_PLANET[dayPlanet].th}เป็นเจ้าวัน นับทักษาจากดาวนี้ได้สีสำหรับแต่ละเรื่อง แบบเดียวกับตารางสีเสื้อมงคลที่ลงในหนังสือพิมพ์`,
@@ -133,7 +150,7 @@ const PLACE_TODAY: Record<S.TaksaPlace, Tr> = {
   มูละ: { en: 'a day for property, savings and laying foundations', th: 'วันนี้เด่นเรื่องทรัพย์สิน เงินเก็บ และการวางรากฐาน' },
   อุตสาหะ: { en: 'a day that rewards hard work', th: 'วันนี้ความขยันจะได้ผล' },
   มนตรี: { en: 'a day when elders and bosses are on your side', th: 'วันนี้ผู้ใหญ่และหัวหน้าเมตตา' },
-  กาลกิณี: { en: 'your กาลกิณี day: go carefully and put off big starts', th: 'วันนี้เป็นวันกาลกิณีของคุณ ควรระวัง และเลื่อนการเริ่มเรื่องใหญ่ออกไป' },
+  กาลกิณี: { en: 'your unlucky day: go carefully and put off big starts', th: 'วันนี้เป็นวันอับของคุณ ควรระวัง และเลื่อนการเริ่มเรื่องใหญ่ออกไป' },
 }
 
 /**
@@ -150,25 +167,31 @@ export function thaiPersonDayLuck(dayPlanet: ThaiPlanet, birthPlanet: ThaiPlanet
     .filter((r) => !r.avoid)
     .map((r) =>
       r.numbers![0] === todayBad
-        ? { ...r, avoid: true, why: { en: `not today: ${THAI_PLANET[todayBad].en} is the day's กาลกิณี`, th: `วันนี้งดไว้ก่อน ดาว${THAI_PLANET[todayBad].th}เป็นกาลกิณีของวันนี้` } }
+        ? { ...r, avoid: true, why: { en: `skip it today: ${THAI_PLANET[todayBad].en} is the day's unlucky planet (กาลกิณี)`, th: `วันนี้งดไว้ก่อน ดาว${THAI_PLANET[todayBad].th}เป็นดาวอับของวันนี้ (กาลกิณี)` } }
         : r,
     )
   rows.push({
     occasion: { en: 'Avoid today', th: 'ห้ามใช้วันนี้' },
+    term: 'กาลกิณี',
     colours: [...new Map([myBad, todayBad].map((p) => [THAI_COLOUR[p].hex, THAI_COLOUR[p]])).values()],
     numbers: [...new Set([myBad, todayBad])],
     why: {
-      en: myBad === todayBad ? `${THAI_PLANET[myBad].en} is both your กาลกิณี and the day's` : `${THAI_PLANET[myBad].en} is your own กาลกิณี; ${THAI_PLANET[todayBad].en} is the day's`,
-      th: myBad === todayBad ? `ดาว${THAI_PLANET[myBad].th}เป็นทั้งกาลกิณีของคุณและของวันนี้` : `ดาว${THAI_PLANET[myBad].th}เป็นกาลกิณีของคุณ ส่วนดาว${THAI_PLANET[todayBad].th}เป็นกาลกิณีของวันนี้`,
+      en: myBad === todayBad ? `${THAI_PLANET[myBad].en} is the unlucky planet (กาลกิณี) both for you and for today` : `${THAI_PLANET[myBad].en} is your own unlucky planet (กาลกิณี); ${THAI_PLANET[todayBad].en} is today's`,
+      th: myBad === todayBad ? `ดาว${THAI_PLANET[myBad].th}เป็นดาวอับ (กาลกิณี) ทั้งของคุณและของวันนี้` : `ดาว${THAI_PLANET[myBad].th}เป็นดาวอับ (กาลกิณี) ของคุณ ส่วนดาว${THAI_PLANET[todayBad].th}เป็นดาวอับของวันนี้`,
     },
     avoid: true,
   })
   return {
     art: 'thai',
-    title: { en: 'Thai ทักษา for you today', th: 'ทักษาของคุณวันนี้' },
+    title: { en: 'Thai colours for you today', th: 'สีมงคลแบบไทยของคุณวันนี้' },
+    term: 'ทักษา',
+    lead: {
+      en: `${cap(PLACE_TODAY[where].en)}. Wear the colour for what you want help with today, and skip the colours marked to avoid.`,
+      th: `${PLACE_TODAY[where].th} ใส่สีของเรื่องที่อยากให้หนุนวันนี้ และเลี่ยงสีที่ขึ้นว่าห้ามใช้`,
+    },
     basis: {
-      en: `You were born on a ${THAI_PLANET[birthPlanet].en} day. Today's planet, ${THAI_PLANET[dayPlanet].en}, sits in your ${where}: ${PLACE_TODAY[where].en}. The colours below are your own ทักษา, with today's กาลกิณี taken out.`,
-      th: `คุณเกิดวัน${THAI_PLANET[birthPlanet].th} ดาวประจำวันนี้คือดาว${THAI_PLANET[dayPlanet].th} ซึ่งอยู่ตำแหน่ง${where}ในทักษาของคุณ ${PLACE_TODAY[where].th} สีด้านล่างนับจากทักษาของคุณเอง โดยตัดสีกาลกิณีของวันนี้ออกแล้ว`,
+      en: `You were born on a ${THAI_PLANET[birthPlanet].en} day. Today's planet, ${THAI_PLANET[dayPlanet].en}, sits in your ${where}. The colours below are your own ทักษา, with today's กาลกิณี taken out.`,
+      th: `คุณเกิดวัน${THAI_PLANET[birthPlanet].th} ดาวประจำวันนี้คือดาว${THAI_PLANET[dayPlanet].th} ซึ่งอยู่ตำแหน่ง${where}ในทักษาของคุณ สีด้านล่างนับจากทักษาของคุณเอง โดยตัดสีกาลกิณีของวันนี้ออกแล้ว`,
     },
     rows,
   }
@@ -250,12 +273,22 @@ export function chineseDayLuck(dayStemElement: Element, dayGanZhi: string, stren
   const good = strength.favourable.includes(dayStemElement)
   const bad = strength.unfavourable.includes(dayStemElement)
   const best = strength.favourable[0]
+  const el = ELEMENT_NAME[dayStemElement]
   return {
     art: 'bazi',
     title: { en: 'Chinese colour for today', th: 'สีตามธาตุจีนวันนี้' },
+    term: '五行',
+    lead: good
+      ? { en: `Today's element is ${el.en}, and it suits you, so the day is on your side. Wear its colours.`, th: `ธาตุของวันนี้คือธาตุ${el.th} ซึ่งเข้ากับคุณ วันนี้จึงหนุนคุณ ใส่สีของธาตุนี้ได้เลย` }
+      : bad
+        ? {
+            en: `Today's element is ${el.en}, and it works against you. Wear your own lucky colours to balance it, and go easy on the day's colours.`,
+            th: `ธาตุของวันนี้คือธาตุ${el.th} ซึ่งไม่เข้ากับคุณ ใส่สีมงคลของคุณเองช่วยถ่วง และอย่าใส่สีของวันมากนัก`,
+          }
+        : { en: `Today's element is ${el.en}, neither good nor bad for you. Wear your own lucky colours.`, th: `ธาตุของวันนี้คือธาตุ${el.th} ไม่ดีไม่ร้ายกับคุณ ใส่สีมงคลของคุณเองได้` },
     basis: {
-      en: `Today is ${dayGanZhi}, a ${ELEMENT_NAME[dayStemElement].en} day. ${good ? 'That element helps your chart, so the day is on your side.' : bad ? 'That element works against your chart, so balance it with your own lucky colour.' : 'That element is neutral for your chart.'}`,
-      th: `วันนี้คือวัน ${dayGanZhi} เป็นวันธาตุ${ELEMENT_NAME[dayStemElement].th} ${good ? 'ธาตุนี้เป็นคุณกับดวงคุณ วันนี้จึงหนุนคุณ' : bad ? 'ธาตุนี้ไม่เป็นคุณกับดวงคุณ ควรใช้สีมงคลของคุณเองช่วยถ่วง' : 'ธาตุนี้เป็นกลางกับดวงคุณ'}`,
+      en: `Today in the Chinese calendar is ${dayGanZhi} (the day pillar, 日柱). Its first character, ${dayGanZhi.charAt(0)}, gives the day's element, which is weighed against the favourable elements (用神) of your Bazi chart.`,
+      th: `วันนี้ในปฏิทินจีนคือวัน ${dayGanZhi} (เสาวัน 日柱) อักษรตัวแรก ${dayGanZhi.charAt(0)} บอกธาตุของวัน แล้วนำไปเทียบกับธาตุที่เป็นคุณ (用神) ในดวงปาจื้อของคุณ`,
     },
     rows: [
       elRow({ en: 'Wear today', th: 'ควรใส่วันนี้' }, good ? dayStemElement : best, good ? { en: 'goes with the day and with you', th: 'เข้ากับวันและเข้ากับคุณ' } : { en: 'your most helpful element', th: 'ธาตุที่เป็นคุณที่สุดของคุณ' }),
@@ -362,9 +395,16 @@ export function vedicPersonDayLuck(weekday: number, firstSign: number, lagnaKnow
       : grahaRow({ en: 'Wear today', th: 'ควรใส่วันนี้' }, [l1], { en: `${GRAHA_NAME[l1].en}, the lord of ${from.en}`, th: `ดาว${GRAHA_NAME[l1].th} เจ้าเรือนของ${from.th}` }),
   ]
   if (bad) rows.push(grahaRow({ en: 'Leave aside today', th: 'วันนี้ไม่ควรใช้' }, [p], { en: `${GRAHA_NAME[p].en}, today's planet, ${ruled.en}`, th: `ดาว${GRAHA_NAME[p].th} เจ้าวันนี้ ${ruled.th}` }, true))
+  const pn = { en: GRAHA_NAME[p].en.replace(/ \(.*\)$/, ''), th: GRAHA_NAME[p].th }
+  const ln = { en: GRAHA_NAME[l1].en.replace(/ \(.*\)$/, ''), th: GRAHA_NAME[l1].th }
   return {
     art: 'vedic',
     title: { en: 'Hindu colour for you today', th: 'สีตามดาวแบบฮินดูของคุณวันนี้' },
+    lead: good
+      ? { en: `Today's planet, ${pn.en}, is on your side. Wear its colour.`, th: `ดาวประจำวันนี้คือดาว${pn.th} ซึ่งหนุนคุณ ใส่สีของดาวนี้ได้เลย` }
+      : bad
+        ? { en: `Today's planet, ${pn.en}, does not suit you. Wear the colour of ${ln.en} instead, and leave ${pn.en}'s colour aside.`, th: `ดาวประจำวันนี้คือดาว${pn.th} ซึ่งไม่เข้ากับคุณ ใส่สีของดาว${ln.th}แทน และงดสีของดาว${pn.th}ไว้ก่อน` }
+        : { en: `Today's planet, ${pn.en}, is neither good nor bad for you, so wear the colour of your own planet, ${ln.en}.`, th: `ดาวประจำวันนี้คือดาว${pn.th} ไม่ดีไม่ร้ายกับคุณ จึงใส่สีของดาวประจำตัวคุณ คือดาว${ln.th}` },
     basis: {
       en: `Today is ${GRAHA_NAME[p].en}'s day. Counted from ${from.en}, it ${ruled.en}, so ${good ? 'the day is on your side' : bad ? 'its colour does not suit you today' : 'it is neutral for you'}.`,
       th: `วันนี้เป็นวันของดาว${GRAHA_NAME[p].th} นับจาก${from.th} ดาวนี้${ruled.th} ${good ? 'วันนี้จึงหนุนคุณ' : bad ? 'สีของดาวนี้จึงไม่เหมาะกับคุณวันนี้' : 'จึงเป็นกลางกับคุณ'}`,
@@ -475,6 +515,7 @@ export function numerologyDayLuck(personalDayValue: number): ArtLuck {
   return {
     art: 'numerology',
     title: { en: 'Numerology for you today', th: 'เลขศาสตร์ของคุณวันนี้' },
+    lead: { en: `Today suits ${DAY_SUITS[n].suits}. It is less good for ${DAY_SUITS[n].avoid}.`, th: `วันนี้เหมาะกับ${DAY_SUITS_TH[n].suits} ไม่ค่อยเหมาะกับ${DAY_SUITS_TH[n].avoid}` },
     basis: { en: `Your personal day number today is ${n}, worked out from your birth date and today's date.`, th: `เลขวันส่วนตัวของคุณวันนี้คือ ${n} คิดจากวันเกิดของคุณกับวันที่วันนี้` },
     rows: [{ occasion: { en: 'Wear today', th: 'ควรใส่วันนี้' }, colours: [NUM_COLOUR[n]], numbers: [n], why: { en: `the colour of ${n}`, th: `สีของเลข ${n}` } }],
     note: { en: 'Number colours are a modern custom and vary between books.', th: 'สีของเลขเป็นธรรมเนียมสมัยใหม่ และแต่ละตำราให้ไว้ไม่ตรงกัน' },

@@ -69,7 +69,7 @@ describe('Today maths', () => {
 describe('Today page', () => {
   it('renders for nobody saved, with every art', () => {
     const html = renderToString(<TodayPage />)
-    expect(html).toContain('Today 今日')
+    expect(html).toContain('今日')
     expect(html).toContain('Right now in each art')
     expect(html).toContain('Today overall')
   })

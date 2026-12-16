@@ -1900,8 +1900,12 @@ colours:
   {
     "art": "thai",
     "basis": {
-      "en": "You were born on a Venus day. Today's planet, Mars, sits in your ศรี: a lucky day for money and charm. The colours below are your own ทักษา, with today's กาลกิณี taken out.",
-      "th": "คุณเกิดวันศุกร์ ดาวประจำวันนี้คือดาวอังคาร ซึ่งอยู่ตำแหน่งศรีในทักษาของคุณ วันนี้เด่นเรื่องเงิน โชคลาภ และเสน่ห์ สีด้านล่างนับจากทักษาของคุณเอง โดยตัดสีกาลกิณีของวันนี้ออกแล้ว"
+      "en": "You were born on a Venus day. Today's planet, Mars, sits in your ศรี. The colours below are your own ทักษา, with today's กาลกิณี taken out.",
+      "th": "คุณเกิดวันศุกร์ ดาวประจำวันนี้คือดาวอังคาร ซึ่งอยู่ตำแหน่งศรีในทักษาของคุณ สีด้านล่างนับจากทักษาของคุณเอง โดยตัดสีกาลกิณีของวันนี้ออกแล้ว"
+    },
+    "lead": {
+      "en": "A lucky day for money and charm. Wear the colour for what you want help with today, and skip the colours marked to avoid.",
+      "th": "วันนี้เด่นเรื่องเงิน โชคลาภ และเสน่ห์ ใส่สีของเรื่องที่อยากให้หนุนวันนี้ และเลี่ยงสีที่ขึ้นว่าห้ามใช้"
     },
     "rows": [
       {
@@ -1919,12 +1923,13 @@ colours:
           2
         ],
         "occasion": {
-          "en": "Work, authority and winning (เดช)",
-          "th": "การงาน อำนาจ ชนะคู่แข่ง (เดช)"
+          "en": "Work, authority and winning",
+          "th": "การงาน อำนาจ ชนะคู่แข่ง"
         },
+        "term": "เดช",
         "why": {
-          "en": "not today: Moon is the day's กาลกิณี",
-          "th": "วันนี้งดไว้ก่อน ดาวจันทร์เป็นกาลกิณีของวันนี้"
+          "en": "skip it today: Moon is the day's unlucky planet (กาลกิณี)",
+          "th": "วันนี้งดไว้ก่อน ดาวจันทร์เป็นดาวอับของวันนี้ (กาลกิณี)"
         }
       },
       {
@@ -1942,9 +1947,10 @@ colours:
           3
         ],
         "occasion": {
-          "en": "Money, luck and charm (ศรี)",
-          "th": "การเงิน โชคลาภ เสน่ห์ (ศรี)"
+          "en": "Money, luck and charm",
+          "th": "การเงิน โชคลาภ เสน่ห์"
         },
+        "term": "ศรี",
         "why": {
           "en": "Mars sits in ศรี",
           "th": "ดาวอังคารอยู่ตำแหน่งศรี"
@@ -1965,9 +1971,10 @@ colours:
           5
         ],
         "occasion": {
-          "en": "Help from elders and bosses (มนตรี)",
-          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์ (มนตรี)"
+          "en": "Help from elders and bosses",
+          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์"
         },
+        "term": "มนตรี",
         "why": {
           "en": "Jupiter sits in มนตรี",
           "th": "ดาวพฤหัสบดีอยู่ตำแหน่งมนตรี"
@@ -1988,9 +1995,10 @@ colours:
           1
         ],
         "occasion": {
-          "en": "Health and long life (อายุ)",
-          "th": "สุขภาพ อายุยืน (อายุ)"
+          "en": "Health and long life",
+          "th": "สุขภาพ อายุยืน"
         },
+        "term": "อายุ",
         "why": {
           "en": "Sun sits in อายุ",
           "th": "ดาวอาทิตย์อยู่ตำแหน่งอายุ"
@@ -2011,9 +2019,10 @@ colours:
           6
         ],
         "occasion": {
-          "en": "Family, partner and the people around you (บริวาร)",
-          "th": "ครอบครัว คู่ครอง คนรอบข้าง (บริวาร)"
+          "en": "Family, partner and the people around you",
+          "th": "ครอบครัว คู่ครอง คนรอบข้าง"
         },
+        "term": "บริวาร",
         "why": {
           "en": "Venus sits in บริวาร",
           "th": "ดาวศุกร์อยู่ตำแหน่งบริวาร"
@@ -2034,9 +2043,10 @@ colours:
           4
         ],
         "occasion": {
-          "en": "Property, savings and stability (มูละ)",
-          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง (มูละ)"
+          "en": "Property, savings and stability",
+          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง"
         },
+        "term": "มูละ",
         "why": {
           "en": "Mercury sits in มูละ",
           "th": "ดาวพุธอยู่ตำแหน่งมูละ"
@@ -2057,9 +2067,10 @@ colours:
           7
         ],
         "occasion": {
-          "en": "Hard work and persistence (อุตสาหะ)",
-          "th": "ความขยัน ความพากเพียร (อุตสาหะ)"
+          "en": "Hard work and persistence",
+          "th": "ความขยัน ความพากเพียร"
         },
+        "term": "อุตสาหะ",
         "why": {
           "en": "Saturn sits in อุตสาหะ",
           "th": "ดาวเสาร์อยู่ตำแหน่งอุตสาหะ"
@@ -2091,22 +2102,28 @@ colours:
           "en": "Avoid today",
           "th": "ห้ามใช้วันนี้"
         },
+        "term": "กาลกิณี",
         "why": {
-          "en": "Rahu is your own กาลกิณี; Moon is the day's",
-          "th": "ดาวราหูเป็นกาลกิณีของคุณ ส่วนดาวจันทร์เป็นกาลกิณีของวันนี้"
+          "en": "Rahu is your own unlucky planet (กาลกิณี); Moon is today's",
+          "th": "ดาวราหูเป็นดาวอับ (กาลกิณี) ของคุณ ส่วนดาวจันทร์เป็นดาวอับของวันนี้"
         }
       }
     ],
+    "term": "ทักษา",
     "title": {
-      "en": "Thai ทักษา for you today",
-      "th": "ทักษาของคุณวันนี้"
+      "en": "Thai colours for you today",
+      "th": "สีมงคลแบบไทยของคุณวันนี้"
     }
   },
   {
     "art": "bazi",
     "basis": {
-      "en": "Today is 癸亥, a Water day. That element helps your chart, so the day is on your side.",
-      "th": "วันนี้คือวัน 癸亥 เป็นวันธาตุน้ำ ธาตุนี้เป็นคุณกับดวงคุณ วันนี้จึงหนุนคุณ"
+      "en": "Today in the Chinese calendar is 癸亥 (the day pillar, 日柱). Its first character, 癸, gives the day's element, which is weighed against the favourable elements (用神) of your Bazi chart.",
+      "th": "วันนี้ในปฏิทินจีนคือวัน 癸亥 (เสาวัน 日柱) อักษรตัวแรก 癸 บอกธาตุของวัน แล้วนำไปเทียบกับธาตุที่เป็นคุณ (用神) ในดวงปาจื้อของคุณ"
+    },
+    "lead": {
+      "en": "Today's element is Water, and it suits you, so the day is on your side. Wear its colours.",
+      "th": "ธาตุของวันนี้คือธาตุน้ำ ซึ่งเข้ากับคุณ วันนี้จึงหนุนคุณ ใส่สีของธาตุนี้ได้เลย"
     },
     "rows": [
       {
@@ -2141,6 +2158,7 @@ colours:
         }
       }
     ],
+    "term": "五行",
     "title": {
       "en": "Chinese colour for today",
       "th": "สีตามธาตุจีนวันนี้"
@@ -2151,6 +2169,10 @@ colours:
     "basis": {
       "en": "Today is Mars (Mangala)'s day. Counted from your lagna, it rules your 7th and 12th houses, so it is neutral for you.",
       "th": "วันนี้เป็นวันของดาวอังคาร นับจากลัคนาของคุณ ดาวนี้เป็นเจ้าเรือนที่ 7 และ 12 ของคุณ จึงเป็นกลางกับคุณ"
+    },
+    "lead": {
+      "en": "Today's planet, Mars, is neither good nor bad for you, so wear the colour of your own planet, Venus.",
+      "th": "ดาวประจำวันนี้คือดาวอังคาร ไม่ดีไม่ร้ายกับคุณ จึงใส่สีของดาวประจำตัวคุณ คือดาวศุกร์"
     },
     "rows": [
       {
@@ -2194,6 +2216,10 @@ colours:
     "basis": {
       "en": "Your personal day number today is 2, worked out from your birth date and today's date.",
       "th": "เลขวันส่วนตัวของคุณวันนี้คือ 2 คิดจากวันเกิดของคุณกับวันที่วันนี้"
+    },
+    "lead": {
+      "en": "Today suits teamwork, negotiation, listening, detail work, quiet talks with a partner. It is less good for confrontation and rushing decisions.",
+      "th": "วันนี้เหมาะกับทำงานเป็นทีม เจรจา รับฟัง งานละเอียด และคุยเงียบ ๆ กับคู่ ไม่ค่อยเหมาะกับการปะทะและการรีบตัดสินใจ"
     },
     "note": {
       "en": "Number colours are a modern custom and vary between books.",
@@ -4222,8 +4248,12 @@ colours:
   {
     "art": "thai",
     "basis": {
-      "en": "You were born on a Venus day. Today's planet, Mars, sits in your ศรี: a lucky day for money and charm. The colours below are your own ทักษา, with today's กาลกิณี taken out.",
-      "th": "คุณเกิดวันศุกร์ ดาวประจำวันนี้คือดาวอังคาร ซึ่งอยู่ตำแหน่งศรีในทักษาของคุณ วันนี้เด่นเรื่องเงิน โชคลาภ และเสน่ห์ สีด้านล่างนับจากทักษาของคุณเอง โดยตัดสีกาลกิณีของวันนี้ออกแล้ว"
+      "en": "You were born on a Venus day. Today's planet, Mars, sits in your ศรี. The colours below are your own ทักษา, with today's กาลกิณี taken out.",
+      "th": "คุณเกิดวันศุกร์ ดาวประจำวันนี้คือดาวอังคาร ซึ่งอยู่ตำแหน่งศรีในทักษาของคุณ สีด้านล่างนับจากทักษาของคุณเอง โดยตัดสีกาลกิณีของวันนี้ออกแล้ว"
+    },
+    "lead": {
+      "en": "A lucky day for money and charm. Wear the colour for what you want help with today, and skip the colours marked to avoid.",
+      "th": "วันนี้เด่นเรื่องเงิน โชคลาภ และเสน่ห์ ใส่สีของเรื่องที่อยากให้หนุนวันนี้ และเลี่ยงสีที่ขึ้นว่าห้ามใช้"
     },
     "rows": [
       {
@@ -4241,12 +4271,13 @@ colours:
           2
         ],
         "occasion": {
-          "en": "Work, authority and winning (เดช)",
-          "th": "การงาน อำนาจ ชนะคู่แข่ง (เดช)"
+          "en": "Work, authority and winning",
+          "th": "การงาน อำนาจ ชนะคู่แข่ง"
         },
+        "term": "เดช",
         "why": {
-          "en": "not today: Moon is the day's กาลกิณี",
-          "th": "วันนี้งดไว้ก่อน ดาวจันทร์เป็นกาลกิณีของวันนี้"
+          "en": "skip it today: Moon is the day's unlucky planet (กาลกิณี)",
+          "th": "วันนี้งดไว้ก่อน ดาวจันทร์เป็นดาวอับของวันนี้ (กาลกิณี)"
         }
       },
       {
@@ -4264,9 +4295,10 @@ colours:
           3
         ],
         "occasion": {
-          "en": "Money, luck and charm (ศรี)",
-          "th": "การเงิน โชคลาภ เสน่ห์ (ศรี)"
+          "en": "Money, luck and charm",
+          "th": "การเงิน โชคลาภ เสน่ห์"
         },
+        "term": "ศรี",
         "why": {
           "en": "Mars sits in ศรี",
           "th": "ดาวอังคารอยู่ตำแหน่งศรี"
@@ -4287,9 +4319,10 @@ colours:
           5
         ],
         "occasion": {
-          "en": "Help from elders and bosses (มนตรี)",
-          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์ (มนตรี)"
+          "en": "Help from elders and bosses",
+          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์"
         },
+        "term": "มนตรี",
         "why": {
           "en": "Jupiter sits in มนตรี",
           "th": "ดาวพฤหัสบดีอยู่ตำแหน่งมนตรี"
@@ -4310,9 +4343,10 @@ colours:
           1
         ],
         "occasion": {
-          "en": "Health and long life (อายุ)",
-          "th": "สุขภาพ อายุยืน (อายุ)"
+          "en": "Health and long life",
+          "th": "สุขภาพ อายุยืน"
         },
+        "term": "อายุ",
         "why": {
           "en": "Sun sits in อายุ",
           "th": "ดาวอาทิตย์อยู่ตำแหน่งอายุ"
@@ -4333,9 +4367,10 @@ colours:
           6
         ],
         "occasion": {
-          "en": "Family, partner and the people around you (บริวาร)",
-          "th": "ครอบครัว คู่ครอง คนรอบข้าง (บริวาร)"
+          "en": "Family, partner and the people around you",
+          "th": "ครอบครัว คู่ครอง คนรอบข้าง"
         },
+        "term": "บริวาร",
         "why": {
           "en": "Venus sits in บริวาร",
           "th": "ดาวศุกร์อยู่ตำแหน่งบริวาร"
@@ -4356,9 +4391,10 @@ colours:
           4
         ],
         "occasion": {
-          "en": "Property, savings and stability (มูละ)",
-          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง (มูละ)"
+          "en": "Property, savings and stability",
+          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง"
         },
+        "term": "มูละ",
         "why": {
           "en": "Mercury sits in มูละ",
           "th": "ดาวพุธอยู่ตำแหน่งมูละ"
@@ -4379,9 +4415,10 @@ colours:
           7
         ],
         "occasion": {
-          "en": "Hard work and persistence (อุตสาหะ)",
-          "th": "ความขยัน ความพากเพียร (อุตสาหะ)"
+          "en": "Hard work and persistence",
+          "th": "ความขยัน ความพากเพียร"
         },
+        "term": "อุตสาหะ",
         "why": {
           "en": "Saturn sits in อุตสาหะ",
           "th": "ดาวเสาร์อยู่ตำแหน่งอุตสาหะ"
@@ -4413,22 +4450,28 @@ colours:
           "en": "Avoid today",
           "th": "ห้ามใช้วันนี้"
         },
+        "term": "กาลกิณี",
         "why": {
-          "en": "Rahu is your own กาลกิณี; Moon is the day's",
-          "th": "ดาวราหูเป็นกาลกิณีของคุณ ส่วนดาวจันทร์เป็นกาลกิณีของวันนี้"
+          "en": "Rahu is your own unlucky planet (กาลกิณี); Moon is today's",
+          "th": "ดาวราหูเป็นดาวอับ (กาลกิณี) ของคุณ ส่วนดาวจันทร์เป็นดาวอับของวันนี้"
         }
       }
     ],
+    "term": "ทักษา",
     "title": {
-      "en": "Thai ทักษา for you today",
-      "th": "ทักษาของคุณวันนี้"
+      "en": "Thai colours for you today",
+      "th": "สีมงคลแบบไทยของคุณวันนี้"
     }
   },
   {
     "art": "bazi",
     "basis": {
-      "en": "Today is 癸亥, a Water day. That element helps your chart, so the day is on your side.",
-      "th": "วันนี้คือวัน 癸亥 เป็นวันธาตุน้ำ ธาตุนี้เป็นคุณกับดวงคุณ วันนี้จึงหนุนคุณ"
+      "en": "Today in the Chinese calendar is 癸亥 (the day pillar, 日柱). Its first character, 癸, gives the day's element, which is weighed against the favourable elements (用神) of your Bazi chart.",
+      "th": "วันนี้ในปฏิทินจีนคือวัน 癸亥 (เสาวัน 日柱) อักษรตัวแรก 癸 บอกธาตุของวัน แล้วนำไปเทียบกับธาตุที่เป็นคุณ (用神) ในดวงปาจื้อของคุณ"
+    },
+    "lead": {
+      "en": "Today's element is Water, and it suits you, so the day is on your side. Wear its colours.",
+      "th": "ธาตุของวันนี้คือธาตุน้ำ ซึ่งเข้ากับคุณ วันนี้จึงหนุนคุณ ใส่สีของธาตุนี้ได้เลย"
     },
     "rows": [
       {
@@ -4463,6 +4506,7 @@ colours:
         }
       }
     ],
+    "term": "五行",
     "title": {
       "en": "Chinese colour for today",
       "th": "สีตามธาตุจีนวันนี้"
@@ -4473,6 +4517,10 @@ colours:
     "basis": {
       "en": "Today is Mars (Mangala)'s day. Counted from your lagna, it rules your 7th and 12th houses, so it is neutral for you.",
       "th": "วันนี้เป็นวันของดาวอังคาร นับจากลัคนาของคุณ ดาวนี้เป็นเจ้าเรือนที่ 7 และ 12 ของคุณ จึงเป็นกลางกับคุณ"
+    },
+    "lead": {
+      "en": "Today's planet, Mars, is neither good nor bad for you, so wear the colour of your own planet, Venus.",
+      "th": "ดาวประจำวันนี้คือดาวอังคาร ไม่ดีไม่ร้ายกับคุณ จึงใส่สีของดาวประจำตัวคุณ คือดาวศุกร์"
     },
     "rows": [
       {
@@ -4516,6 +4564,10 @@ colours:
     "basis": {
       "en": "Your personal day number today is 2, worked out from your birth date and today's date.",
       "th": "เลขวันส่วนตัวของคุณวันนี้คือ 2 คิดจากวันเกิดของคุณกับวันที่วันนี้"
+    },
+    "lead": {
+      "en": "Today suits teamwork, negotiation, listening, detail work, quiet talks with a partner. It is less good for confrontation and rushing decisions.",
+      "th": "วันนี้เหมาะกับทำงานเป็นทีม เจรจา รับฟัง งานละเอียด และคุยเงียบ ๆ กับคู่ ไม่ค่อยเหมาะกับการปะทะและการรีบตัดสินใจ"
     },
     "note": {
       "en": "Number colours are a modern custom and vary between books.",
@@ -6460,8 +6512,12 @@ colours:
   {
     "art": "thai",
     "basis": {
-      "en": "You were born on a Venus day. Today's planet, Mars, sits in your ศรี: a lucky day for money and charm. The colours below are your own ทักษา, with today's กาลกิณี taken out.",
-      "th": "คุณเกิดวันศุกร์ ดาวประจำวันนี้คือดาวอังคาร ซึ่งอยู่ตำแหน่งศรีในทักษาของคุณ วันนี้เด่นเรื่องเงิน โชคลาภ และเสน่ห์ สีด้านล่างนับจากทักษาของคุณเอง โดยตัดสีกาลกิณีของวันนี้ออกแล้ว"
+      "en": "You were born on a Venus day. Today's planet, Mars, sits in your ศรี. The colours below are your own ทักษา, with today's กาลกิณี taken out.",
+      "th": "คุณเกิดวันศุกร์ ดาวประจำวันนี้คือดาวอังคาร ซึ่งอยู่ตำแหน่งศรีในทักษาของคุณ สีด้านล่างนับจากทักษาของคุณเอง โดยตัดสีกาลกิณีของวันนี้ออกแล้ว"
+    },
+    "lead": {
+      "en": "A lucky day for money and charm. Wear the colour for what you want help with today, and skip the colours marked to avoid.",
+      "th": "วันนี้เด่นเรื่องเงิน โชคลาภ และเสน่ห์ ใส่สีของเรื่องที่อยากให้หนุนวันนี้ และเลี่ยงสีที่ขึ้นว่าห้ามใช้"
     },
     "rows": [
       {
@@ -6479,12 +6535,13 @@ colours:
           2
         ],
         "occasion": {
-          "en": "Work, authority and winning (เดช)",
-          "th": "การงาน อำนาจ ชนะคู่แข่ง (เดช)"
+          "en": "Work, authority and winning",
+          "th": "การงาน อำนาจ ชนะคู่แข่ง"
         },
+        "term": "เดช",
         "why": {
-          "en": "not today: Moon is the day's กาลกิณี",
-          "th": "วันนี้งดไว้ก่อน ดาวจันทร์เป็นกาลกิณีของวันนี้"
+          "en": "skip it today: Moon is the day's unlucky planet (กาลกิณี)",
+          "th": "วันนี้งดไว้ก่อน ดาวจันทร์เป็นดาวอับของวันนี้ (กาลกิณี)"
         }
       },
       {
@@ -6502,9 +6559,10 @@ colours:
           3
         ],
         "occasion": {
-          "en": "Money, luck and charm (ศรี)",
-          "th": "การเงิน โชคลาภ เสน่ห์ (ศรี)"
+          "en": "Money, luck and charm",
+          "th": "การเงิน โชคลาภ เสน่ห์"
         },
+        "term": "ศรี",
         "why": {
           "en": "Mars sits in ศรี",
           "th": "ดาวอังคารอยู่ตำแหน่งศรี"
@@ -6525,9 +6583,10 @@ colours:
           5
         ],
         "occasion": {
-          "en": "Help from elders and bosses (มนตรี)",
-          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์ (มนตรี)"
+          "en": "Help from elders and bosses",
+          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์"
         },
+        "term": "มนตรี",
         "why": {
           "en": "Jupiter sits in มนตรี",
           "th": "ดาวพฤหัสบดีอยู่ตำแหน่งมนตรี"
@@ -6548,9 +6607,10 @@ colours:
           1
         ],
         "occasion": {
-          "en": "Health and long life (อายุ)",
-          "th": "สุขภาพ อายุยืน (อายุ)"
+          "en": "Health and long life",
+          "th": "สุขภาพ อายุยืน"
         },
+        "term": "อายุ",
         "why": {
           "en": "Sun sits in อายุ",
           "th": "ดาวอาทิตย์อยู่ตำแหน่งอายุ"
@@ -6571,9 +6631,10 @@ colours:
           6
         ],
         "occasion": {
-          "en": "Family, partner and the people around you (บริวาร)",
-          "th": "ครอบครัว คู่ครอง คนรอบข้าง (บริวาร)"
+          "en": "Family, partner and the people around you",
+          "th": "ครอบครัว คู่ครอง คนรอบข้าง"
         },
+        "term": "บริวาร",
         "why": {
           "en": "Venus sits in บริวาร",
           "th": "ดาวศุกร์อยู่ตำแหน่งบริวาร"
@@ -6594,9 +6655,10 @@ colours:
           4
         ],
         "occasion": {
-          "en": "Property, savings and stability (มูละ)",
-          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง (มูละ)"
+          "en": "Property, savings and stability",
+          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง"
         },
+        "term": "มูละ",
         "why": {
           "en": "Mercury sits in มูละ",
           "th": "ดาวพุธอยู่ตำแหน่งมูละ"
@@ -6617,9 +6679,10 @@ colours:
           7
         ],
         "occasion": {
-          "en": "Hard work and persistence (อุตสาหะ)",
-          "th": "ความขยัน ความพากเพียร (อุตสาหะ)"
+          "en": "Hard work and persistence",
+          "th": "ความขยัน ความพากเพียร"
         },
+        "term": "อุตสาหะ",
         "why": {
           "en": "Saturn sits in อุตสาหะ",
           "th": "ดาวเสาร์อยู่ตำแหน่งอุตสาหะ"
@@ -6651,22 +6714,28 @@ colours:
           "en": "Avoid today",
           "th": "ห้ามใช้วันนี้"
         },
+        "term": "กาลกิณี",
         "why": {
-          "en": "Rahu is your own กาลกิณี; Moon is the day's",
-          "th": "ดาวราหูเป็นกาลกิณีของคุณ ส่วนดาวจันทร์เป็นกาลกิณีของวันนี้"
+          "en": "Rahu is your own unlucky planet (กาลกิณี); Moon is today's",
+          "th": "ดาวราหูเป็นดาวอับ (กาลกิณี) ของคุณ ส่วนดาวจันทร์เป็นดาวอับของวันนี้"
         }
       }
     ],
+    "term": "ทักษา",
     "title": {
-      "en": "Thai ทักษา for you today",
-      "th": "ทักษาของคุณวันนี้"
+      "en": "Thai colours for you today",
+      "th": "สีมงคลแบบไทยของคุณวันนี้"
     }
   },
   {
     "art": "bazi",
     "basis": {
-      "en": "Today is 癸亥, a Water day. That element helps your chart, so the day is on your side.",
-      "th": "วันนี้คือวัน 癸亥 เป็นวันธาตุน้ำ ธาตุนี้เป็นคุณกับดวงคุณ วันนี้จึงหนุนคุณ"
+      "en": "Today in the Chinese calendar is 癸亥 (the day pillar, 日柱). Its first character, 癸, gives the day's element, which is weighed against the favourable elements (用神) of your Bazi chart.",
+      "th": "วันนี้ในปฏิทินจีนคือวัน 癸亥 (เสาวัน 日柱) อักษรตัวแรก 癸 บอกธาตุของวัน แล้วนำไปเทียบกับธาตุที่เป็นคุณ (用神) ในดวงปาจื้อของคุณ"
+    },
+    "lead": {
+      "en": "Today's element is Water, and it suits you, so the day is on your side. Wear its colours.",
+      "th": "ธาตุของวันนี้คือธาตุน้ำ ซึ่งเข้ากับคุณ วันนี้จึงหนุนคุณ ใส่สีของธาตุนี้ได้เลย"
     },
     "rows": [
       {
@@ -6701,6 +6770,7 @@ colours:
         }
       }
     ],
+    "term": "五行",
     "title": {
       "en": "Chinese colour for today",
       "th": "สีตามธาตุจีนวันนี้"
@@ -6711,6 +6781,10 @@ colours:
     "basis": {
       "en": "Today is Mars (Mangala)'s day. Counted from your lagna, it rules your 7th and 12th houses, so it is neutral for you.",
       "th": "วันนี้เป็นวันของดาวอังคาร นับจากลัคนาของคุณ ดาวนี้เป็นเจ้าเรือนที่ 7 และ 12 ของคุณ จึงเป็นกลางกับคุณ"
+    },
+    "lead": {
+      "en": "Today's planet, Mars, is neither good nor bad for you, so wear the colour of your own planet, Venus.",
+      "th": "ดาวประจำวันนี้คือดาวอังคาร ไม่ดีไม่ร้ายกับคุณ จึงใส่สีของดาวประจำตัวคุณ คือดาวศุกร์"
     },
     "rows": [
       {
@@ -6754,6 +6828,10 @@ colours:
     "basis": {
       "en": "Your personal day number today is 2, worked out from your birth date and today's date.",
       "th": "เลขวันส่วนตัวของคุณวันนี้คือ 2 คิดจากวันเกิดของคุณกับวันที่วันนี้"
+    },
+    "lead": {
+      "en": "Today suits teamwork, negotiation, listening, detail work, quiet talks with a partner. It is less good for confrontation and rushing decisions.",
+      "th": "วันนี้เหมาะกับทำงานเป็นทีม เจรจา รับฟัง งานละเอียด และคุยเงียบ ๆ กับคู่ ไม่ค่อยเหมาะกับการปะทะและการรีบตัดสินใจ"
     },
     "note": {
       "en": "Number colours are a modern custom and vary between books.",
@@ -8848,8 +8926,12 @@ colours:
   {
     "art": "thai",
     "basis": {
-      "en": "You were born on a Venus day. Today's planet, Mars, sits in your ศรี: a lucky day for money and charm. The colours below are your own ทักษา, with today's กาลกิณี taken out.",
-      "th": "คุณเกิดวันศุกร์ ดาวประจำวันนี้คือดาวอังคาร ซึ่งอยู่ตำแหน่งศรีในทักษาของคุณ วันนี้เด่นเรื่องเงิน โชคลาภ และเสน่ห์ สีด้านล่างนับจากทักษาของคุณเอง โดยตัดสีกาลกิณีของวันนี้ออกแล้ว"
+      "en": "You were born on a Venus day. Today's planet, Mars, sits in your ศรี. The colours below are your own ทักษา, with today's กาลกิณี taken out.",
+      "th": "คุณเกิดวันศุกร์ ดาวประจำวันนี้คือดาวอังคาร ซึ่งอยู่ตำแหน่งศรีในทักษาของคุณ สีด้านล่างนับจากทักษาของคุณเอง โดยตัดสีกาลกิณีของวันนี้ออกแล้ว"
+    },
+    "lead": {
+      "en": "A lucky day for money and charm. Wear the colour for what you want help with today, and skip the colours marked to avoid.",
+      "th": "วันนี้เด่นเรื่องเงิน โชคลาภ และเสน่ห์ ใส่สีของเรื่องที่อยากให้หนุนวันนี้ และเลี่ยงสีที่ขึ้นว่าห้ามใช้"
     },
     "rows": [
       {
@@ -8867,12 +8949,13 @@ colours:
           2
         ],
         "occasion": {
-          "en": "Work, authority and winning (เดช)",
-          "th": "การงาน อำนาจ ชนะคู่แข่ง (เดช)"
+          "en": "Work, authority and winning",
+          "th": "การงาน อำนาจ ชนะคู่แข่ง"
         },
+        "term": "เดช",
         "why": {
-          "en": "not today: Moon is the day's กาลกิณี",
-          "th": "วันนี้งดไว้ก่อน ดาวจันทร์เป็นกาลกิณีของวันนี้"
+          "en": "skip it today: Moon is the day's unlucky planet (กาลกิณี)",
+          "th": "วันนี้งดไว้ก่อน ดาวจันทร์เป็นดาวอับของวันนี้ (กาลกิณี)"
         }
       },
       {
@@ -8890,9 +8973,10 @@ colours:
           3
         ],
         "occasion": {
-          "en": "Money, luck and charm (ศรี)",
-          "th": "การเงิน โชคลาภ เสน่ห์ (ศรี)"
+          "en": "Money, luck and charm",
+          "th": "การเงิน โชคลาภ เสน่ห์"
         },
+        "term": "ศรี",
         "why": {
           "en": "Mars sits in ศรี",
           "th": "ดาวอังคารอยู่ตำแหน่งศรี"
@@ -8913,9 +8997,10 @@ colours:
           5
         ],
         "occasion": {
-          "en": "Help from elders and bosses (มนตรี)",
-          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์ (มนตรี)"
+          "en": "Help from elders and bosses",
+          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์"
         },
+        "term": "มนตรี",
         "why": {
           "en": "Jupiter sits in มนตรี",
           "th": "ดาวพฤหัสบดีอยู่ตำแหน่งมนตรี"
@@ -8936,9 +9021,10 @@ colours:
           1
         ],
         "occasion": {
-          "en": "Health and long life (อายุ)",
-          "th": "สุขภาพ อายุยืน (อายุ)"
+          "en": "Health and long life",
+          "th": "สุขภาพ อายุยืน"
         },
+        "term": "อายุ",
         "why": {
           "en": "Sun sits in อายุ",
           "th": "ดาวอาทิตย์อยู่ตำแหน่งอายุ"
@@ -8959,9 +9045,10 @@ colours:
           6
         ],
         "occasion": {
-          "en": "Family, partner and the people around you (บริวาร)",
-          "th": "ครอบครัว คู่ครอง คนรอบข้าง (บริวาร)"
+          "en": "Family, partner and the people around you",
+          "th": "ครอบครัว คู่ครอง คนรอบข้าง"
         },
+        "term": "บริวาร",
         "why": {
           "en": "Venus sits in บริวาร",
           "th": "ดาวศุกร์อยู่ตำแหน่งบริวาร"
@@ -8982,9 +9069,10 @@ colours:
           4
         ],
         "occasion": {
-          "en": "Property, savings and stability (มูละ)",
-          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง (มูละ)"
+          "en": "Property, savings and stability",
+          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง"
         },
+        "term": "มูละ",
         "why": {
           "en": "Mercury sits in มูละ",
           "th": "ดาวพุธอยู่ตำแหน่งมูละ"
@@ -9005,9 +9093,10 @@ colours:
           7
         ],
         "occasion": {
-          "en": "Hard work and persistence (อุตสาหะ)",
-          "th": "ความขยัน ความพากเพียร (อุตสาหะ)"
+          "en": "Hard work and persistence",
+          "th": "ความขยัน ความพากเพียร"
         },
+        "term": "อุตสาหะ",
         "why": {
           "en": "Saturn sits in อุตสาหะ",
           "th": "ดาวเสาร์อยู่ตำแหน่งอุตสาหะ"
@@ -9039,22 +9128,28 @@ colours:
           "en": "Avoid today",
           "th": "ห้ามใช้วันนี้"
         },
+        "term": "กาลกิณี",
         "why": {
-          "en": "Rahu is your own กาลกิณี; Moon is the day's",
-          "th": "ดาวราหูเป็นกาลกิณีของคุณ ส่วนดาวจันทร์เป็นกาลกิณีของวันนี้"
+          "en": "Rahu is your own unlucky planet (กาลกิณี); Moon is today's",
+          "th": "ดาวราหูเป็นดาวอับ (กาลกิณี) ของคุณ ส่วนดาวจันทร์เป็นดาวอับของวันนี้"
         }
       }
     ],
+    "term": "ทักษา",
     "title": {
-      "en": "Thai ทักษา for you today",
-      "th": "ทักษาของคุณวันนี้"
+      "en": "Thai colours for you today",
+      "th": "สีมงคลแบบไทยของคุณวันนี้"
     }
   },
   {
     "art": "bazi",
     "basis": {
-      "en": "Today is 癸亥, a Water day. That element helps your chart, so the day is on your side.",
-      "th": "วันนี้คือวัน 癸亥 เป็นวันธาตุน้ำ ธาตุนี้เป็นคุณกับดวงคุณ วันนี้จึงหนุนคุณ"
+      "en": "Today in the Chinese calendar is 癸亥 (the day pillar, 日柱). Its first character, 癸, gives the day's element, which is weighed against the favourable elements (用神) of your Bazi chart.",
+      "th": "วันนี้ในปฏิทินจีนคือวัน 癸亥 (เสาวัน 日柱) อักษรตัวแรก 癸 บอกธาตุของวัน แล้วนำไปเทียบกับธาตุที่เป็นคุณ (用神) ในดวงปาจื้อของคุณ"
+    },
+    "lead": {
+      "en": "Today's element is Water, and it suits you, so the day is on your side. Wear its colours.",
+      "th": "ธาตุของวันนี้คือธาตุน้ำ ซึ่งเข้ากับคุณ วันนี้จึงหนุนคุณ ใส่สีของธาตุนี้ได้เลย"
     },
     "rows": [
       {
@@ -9089,6 +9184,7 @@ colours:
         }
       }
     ],
+    "term": "五行",
     "title": {
       "en": "Chinese colour for today",
       "th": "สีตามธาตุจีนวันนี้"
@@ -9099,6 +9195,10 @@ colours:
     "basis": {
       "en": "Today is Mars (Mangala)'s day. Counted from your lagna, it rules your 7th and 12th houses, so it is neutral for you.",
       "th": "วันนี้เป็นวันของดาวอังคาร นับจากลัคนาของคุณ ดาวนี้เป็นเจ้าเรือนที่ 7 และ 12 ของคุณ จึงเป็นกลางกับคุณ"
+    },
+    "lead": {
+      "en": "Today's planet, Mars, is neither good nor bad for you, so wear the colour of your own planet, Venus.",
+      "th": "ดาวประจำวันนี้คือดาวอังคาร ไม่ดีไม่ร้ายกับคุณ จึงใส่สีของดาวประจำตัวคุณ คือดาวศุกร์"
     },
     "rows": [
       {
@@ -9142,6 +9242,10 @@ colours:
     "basis": {
       "en": "Your personal day number today is 2, worked out from your birth date and today's date.",
       "th": "เลขวันส่วนตัวของคุณวันนี้คือ 2 คิดจากวันเกิดของคุณกับวันที่วันนี้"
+    },
+    "lead": {
+      "en": "Today suits teamwork, negotiation, listening, detail work, quiet talks with a partner. It is less good for confrontation and rushing decisions.",
+      "th": "วันนี้เหมาะกับทำงานเป็นทีม เจรจา รับฟัง งานละเอียด และคุยเงียบ ๆ กับคู่ ไม่ค่อยเหมาะกับการปะทะและการรีบตัดสินใจ"
     },
     "note": {
       "en": "Number colours are a modern custom and vary between books.",
@@ -11085,8 +11189,12 @@ colours:
   {
     "art": "thai",
     "basis": {
-      "en": "You were born on a Mars day. Today's planet, Mars, sits in your บริวาร: a day for family, your partner and the people around you. The colours below are your own ทักษา, with today's กาลกิณี taken out.",
-      "th": "คุณเกิดวันอังคาร ดาวประจำวันนี้คือดาวอังคาร ซึ่งอยู่ตำแหน่งบริวารในทักษาของคุณ วันนี้เด่นเรื่องครอบครัว คู่ครอง และคนรอบข้าง สีด้านล่างนับจากทักษาของคุณเอง โดยตัดสีกาลกิณีของวันนี้ออกแล้ว"
+      "en": "You were born on a Mars day. Today's planet, Mars, sits in your บริวาร. The colours below are your own ทักษา, with today's กาลกิณี taken out.",
+      "th": "คุณเกิดวันอังคาร ดาวประจำวันนี้คือดาวอังคาร ซึ่งอยู่ตำแหน่งบริวารในทักษาของคุณ สีด้านล่างนับจากทักษาของคุณเอง โดยตัดสีกาลกิณีของวันนี้ออกแล้ว"
+    },
+    "lead": {
+      "en": "A day for family, your partner and the people around you. Wear the colour for what you want help with today, and skip the colours marked to avoid.",
+      "th": "วันนี้เด่นเรื่องครอบครัว คู่ครอง และคนรอบข้าง ใส่สีของเรื่องที่อยากให้หนุนวันนี้ และเลี่ยงสีที่ขึ้นว่าห้ามใช้"
     },
     "rows": [
       {
@@ -11104,9 +11212,10 @@ colours:
           7
         ],
         "occasion": {
-          "en": "Work, authority and winning (เดช)",
-          "th": "การงาน อำนาจ ชนะคู่แข่ง (เดช)"
+          "en": "Work, authority and winning",
+          "th": "การงาน อำนาจ ชนะคู่แข่ง"
         },
+        "term": "เดช",
         "why": {
           "en": "Saturn sits in เดช",
           "th": "ดาวเสาร์อยู่ตำแหน่งเดช"
@@ -11127,9 +11236,10 @@ colours:
           5
         ],
         "occasion": {
-          "en": "Money, luck and charm (ศรี)",
-          "th": "การเงิน โชคลาภ เสน่ห์ (ศรี)"
+          "en": "Money, luck and charm",
+          "th": "การเงิน โชคลาภ เสน่ห์"
         },
+        "term": "ศรี",
         "why": {
           "en": "Jupiter sits in ศรี",
           "th": "ดาวพฤหัสบดีอยู่ตำแหน่งศรี"
@@ -11150,9 +11260,10 @@ colours:
           1
         ],
         "occasion": {
-          "en": "Help from elders and bosses (มนตรี)",
-          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์ (มนตรี)"
+          "en": "Help from elders and bosses",
+          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์"
         },
+        "term": "มนตรี",
         "why": {
           "en": "Sun sits in มนตรี",
           "th": "ดาวอาทิตย์อยู่ตำแหน่งมนตรี"
@@ -11173,9 +11284,10 @@ colours:
           4
         ],
         "occasion": {
-          "en": "Health and long life (อายุ)",
-          "th": "สุขภาพ อายุยืน (อายุ)"
+          "en": "Health and long life",
+          "th": "สุขภาพ อายุยืน"
         },
+        "term": "อายุ",
         "why": {
           "en": "Mercury sits in อายุ",
           "th": "ดาวพุธอยู่ตำแหน่งอายุ"
@@ -11196,9 +11308,10 @@ colours:
           3
         ],
         "occasion": {
-          "en": "Family, partner and the people around you (บริวาร)",
-          "th": "ครอบครัว คู่ครอง คนรอบข้าง (บริวาร)"
+          "en": "Family, partner and the people around you",
+          "th": "ครอบครัว คู่ครอง คนรอบข้าง"
         },
+        "term": "บริวาร",
         "why": {
           "en": "Mars sits in บริวาร",
           "th": "ดาวอังคารอยู่ตำแหน่งบริวาร"
@@ -11219,9 +11332,10 @@ colours:
           8
         ],
         "occasion": {
-          "en": "Property, savings and stability (มูละ)",
-          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง (มูละ)"
+          "en": "Property, savings and stability",
+          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง"
         },
+        "term": "มูละ",
         "why": {
           "en": "Rahu sits in มูละ",
           "th": "ดาวราหูอยู่ตำแหน่งมูละ"
@@ -11242,9 +11356,10 @@ colours:
           6
         ],
         "occasion": {
-          "en": "Hard work and persistence (อุตสาหะ)",
-          "th": "ความขยัน ความพากเพียร (อุตสาหะ)"
+          "en": "Hard work and persistence",
+          "th": "ความขยัน ความพากเพียร"
         },
+        "term": "อุตสาหะ",
         "why": {
           "en": "Venus sits in อุตสาหะ",
           "th": "ดาวศุกร์อยู่ตำแหน่งอุตสาหะ"
@@ -11268,22 +11383,28 @@ colours:
           "en": "Avoid today",
           "th": "ห้ามใช้วันนี้"
         },
+        "term": "กาลกิณี",
         "why": {
-          "en": "Moon is both your กาลกิณี and the day's",
-          "th": "ดาวจันทร์เป็นทั้งกาลกิณีของคุณและของวันนี้"
+          "en": "Moon is the unlucky planet (กาลกิณี) both for you and for today",
+          "th": "ดาวจันทร์เป็นดาวอับ (กาลกิณี) ทั้งของคุณและของวันนี้"
         }
       }
     ],
+    "term": "ทักษา",
     "title": {
-      "en": "Thai ทักษา for you today",
-      "th": "ทักษาของคุณวันนี้"
+      "en": "Thai colours for you today",
+      "th": "สีมงคลแบบไทยของคุณวันนี้"
     }
   },
   {
     "art": "bazi",
     "basis": {
-      "en": "Today is 癸亥, a Water day. That element works against your chart, so balance it with your own lucky colour.",
-      "th": "วันนี้คือวัน 癸亥 เป็นวันธาตุน้ำ ธาตุนี้ไม่เป็นคุณกับดวงคุณ ควรใช้สีมงคลของคุณเองช่วยถ่วง"
+      "en": "Today in the Chinese calendar is 癸亥 (the day pillar, 日柱). Its first character, 癸, gives the day's element, which is weighed against the favourable elements (用神) of your Bazi chart.",
+      "th": "วันนี้ในปฏิทินจีนคือวัน 癸亥 (เสาวัน 日柱) อักษรตัวแรก 癸 บอกธาตุของวัน แล้วนำไปเทียบกับธาตุที่เป็นคุณ (用神) ในดวงปาจื้อของคุณ"
+    },
+    "lead": {
+      "en": "Today's element is Water, and it works against you. Wear your own lucky colours to balance it, and go easy on the day's colours.",
+      "th": "ธาตุของวันนี้คือธาตุน้ำ ซึ่งไม่เข้ากับคุณ ใส่สีมงคลของคุณเองช่วยถ่วง และอย่าใส่สีของวันมากนัก"
     },
     "rows": [
       {
@@ -11349,6 +11470,7 @@ colours:
         }
       }
     ],
+    "term": "五行",
     "title": {
       "en": "Chinese colour for today",
       "th": "สีตามธาตุจีนวันนี้"
@@ -11359,6 +11481,10 @@ colours:
     "basis": {
       "en": "Today is Mars (Mangala)'s day. Counted from your lagna, it rules your 5th and 10th houses, so the day is on your side.",
       "th": "วันนี้เป็นวันของดาวอังคาร นับจากลัคนาของคุณ ดาวนี้เป็นเจ้าเรือนที่ 5 และ 10 ของคุณ วันนี้จึงหนุนคุณ"
+    },
+    "lead": {
+      "en": "Today's planet, Mars, is on your side. Wear its colour.",
+      "th": "ดาวประจำวันนี้คือดาวอังคาร ซึ่งหนุนคุณ ใส่สีของดาวนี้ได้เลย"
     },
     "rows": [
       {
@@ -11395,6 +11521,10 @@ colours:
     "basis": {
       "en": "Your personal day number today is 6, worked out from your birth date and today's date.",
       "th": "เลขวันส่วนตัวของคุณวันนี้คือ 6 คิดจากวันเกิดของคุณกับวันที่วันนี้"
+    },
+    "lead": {
+      "en": "Today suits home, family, caring, beauty, fixing relationships, hosting. It is less good for interfering in other people’s business.",
+      "th": "วันนี้เหมาะกับเรื่องบ้าน ครอบครัว การดูแล ความงาม ปรับความสัมพันธ์ และเลี้ยงรับรอง ไม่ค่อยเหมาะกับยุ่งเรื่องของคนอื่น"
     },
     "note": {
       "en": "Number colours are a modern custom and vary between books.",
@@ -13488,8 +13618,12 @@ colours:
   {
     "art": "thai",
     "basis": {
-      "en": "You were born on a Mars day. Today's planet, Mars, sits in your บริวาร: a day for family, your partner and the people around you. The colours below are your own ทักษา, with today's กาลกิณี taken out.",
-      "th": "คุณเกิดวันอังคาร ดาวประจำวันนี้คือดาวอังคาร ซึ่งอยู่ตำแหน่งบริวารในทักษาของคุณ วันนี้เด่นเรื่องครอบครัว คู่ครอง และคนรอบข้าง สีด้านล่างนับจากทักษาของคุณเอง โดยตัดสีกาลกิณีของวันนี้ออกแล้ว"
+      "en": "You were born on a Mars day. Today's planet, Mars, sits in your บริวาร. The colours below are your own ทักษา, with today's กาลกิณี taken out.",
+      "th": "คุณเกิดวันอังคาร ดาวประจำวันนี้คือดาวอังคาร ซึ่งอยู่ตำแหน่งบริวารในทักษาของคุณ สีด้านล่างนับจากทักษาของคุณเอง โดยตัดสีกาลกิณีของวันนี้ออกแล้ว"
+    },
+    "lead": {
+      "en": "A day for family, your partner and the people around you. Wear the colour for what you want help with today, and skip the colours marked to avoid.",
+      "th": "วันนี้เด่นเรื่องครอบครัว คู่ครอง และคนรอบข้าง ใส่สีของเรื่องที่อยากให้หนุนวันนี้ และเลี่ยงสีที่ขึ้นว่าห้ามใช้"
     },
     "rows": [
       {
@@ -13507,9 +13641,10 @@ colours:
           7
         ],
         "occasion": {
-          "en": "Work, authority and winning (เดช)",
-          "th": "การงาน อำนาจ ชนะคู่แข่ง (เดช)"
+          "en": "Work, authority and winning",
+          "th": "การงาน อำนาจ ชนะคู่แข่ง"
         },
+        "term": "เดช",
         "why": {
           "en": "Saturn sits in เดช",
           "th": "ดาวเสาร์อยู่ตำแหน่งเดช"
@@ -13530,9 +13665,10 @@ colours:
           5
         ],
         "occasion": {
-          "en": "Money, luck and charm (ศรี)",
-          "th": "การเงิน โชคลาภ เสน่ห์ (ศรี)"
+          "en": "Money, luck and charm",
+          "th": "การเงิน โชคลาภ เสน่ห์"
         },
+        "term": "ศรี",
         "why": {
           "en": "Jupiter sits in ศรี",
           "th": "ดาวพฤหัสบดีอยู่ตำแหน่งศรี"
@@ -13553,9 +13689,10 @@ colours:
           1
         ],
         "occasion": {
-          "en": "Help from elders and bosses (มนตรี)",
-          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์ (มนตรี)"
+          "en": "Help from elders and bosses",
+          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์"
         },
+        "term": "มนตรี",
         "why": {
           "en": "Sun sits in มนตรี",
           "th": "ดาวอาทิตย์อยู่ตำแหน่งมนตรี"
@@ -13576,9 +13713,10 @@ colours:
           4
         ],
         "occasion": {
-          "en": "Health and long life (อายุ)",
-          "th": "สุขภาพ อายุยืน (อายุ)"
+          "en": "Health and long life",
+          "th": "สุขภาพ อายุยืน"
         },
+        "term": "อายุ",
         "why": {
           "en": "Mercury sits in อายุ",
           "th": "ดาวพุธอยู่ตำแหน่งอายุ"
@@ -13599,9 +13737,10 @@ colours:
           3
         ],
         "occasion": {
-          "en": "Family, partner and the people around you (บริวาร)",
-          "th": "ครอบครัว คู่ครอง คนรอบข้าง (บริวาร)"
+          "en": "Family, partner and the people around you",
+          "th": "ครอบครัว คู่ครอง คนรอบข้าง"
         },
+        "term": "บริวาร",
         "why": {
           "en": "Mars sits in บริวาร",
           "th": "ดาวอังคารอยู่ตำแหน่งบริวาร"
@@ -13622,9 +13761,10 @@ colours:
           8
         ],
         "occasion": {
-          "en": "Property, savings and stability (มูละ)",
-          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง (มูละ)"
+          "en": "Property, savings and stability",
+          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง"
         },
+        "term": "มูละ",
         "why": {
           "en": "Rahu sits in มูละ",
           "th": "ดาวราหูอยู่ตำแหน่งมูละ"
@@ -13645,9 +13785,10 @@ colours:
           6
         ],
         "occasion": {
-          "en": "Hard work and persistence (อุตสาหะ)",
-          "th": "ความขยัน ความพากเพียร (อุตสาหะ)"
+          "en": "Hard work and persistence",
+          "th": "ความขยัน ความพากเพียร"
         },
+        "term": "อุตสาหะ",
         "why": {
           "en": "Venus sits in อุตสาหะ",
           "th": "ดาวศุกร์อยู่ตำแหน่งอุตสาหะ"
@@ -13671,22 +13812,28 @@ colours:
           "en": "Avoid today",
           "th": "ห้ามใช้วันนี้"
         },
+        "term": "กาลกิณี",
         "why": {
-          "en": "Moon is both your กาลกิณี and the day's",
-          "th": "ดาวจันทร์เป็นทั้งกาลกิณีของคุณและของวันนี้"
+          "en": "Moon is the unlucky planet (กาลกิณี) both for you and for today",
+          "th": "ดาวจันทร์เป็นดาวอับ (กาลกิณี) ทั้งของคุณและของวันนี้"
         }
       }
     ],
+    "term": "ทักษา",
     "title": {
-      "en": "Thai ทักษา for you today",
-      "th": "ทักษาของคุณวันนี้"
+      "en": "Thai colours for you today",
+      "th": "สีมงคลแบบไทยของคุณวันนี้"
     }
   },
   {
     "art": "bazi",
     "basis": {
-      "en": "Today is 癸亥, a Water day. That element works against your chart, so balance it with your own lucky colour.",
-      "th": "วันนี้คือวัน 癸亥 เป็นวันธาตุน้ำ ธาตุนี้ไม่เป็นคุณกับดวงคุณ ควรใช้สีมงคลของคุณเองช่วยถ่วง"
+      "en": "Today in the Chinese calendar is 癸亥 (the day pillar, 日柱). Its first character, 癸, gives the day's element, which is weighed against the favourable elements (用神) of your Bazi chart.",
+      "th": "วันนี้ในปฏิทินจีนคือวัน 癸亥 (เสาวัน 日柱) อักษรตัวแรก 癸 บอกธาตุของวัน แล้วนำไปเทียบกับธาตุที่เป็นคุณ (用神) ในดวงปาจื้อของคุณ"
+    },
+    "lead": {
+      "en": "Today's element is Water, and it works against you. Wear your own lucky colours to balance it, and go easy on the day's colours.",
+      "th": "ธาตุของวันนี้คือธาตุน้ำ ซึ่งไม่เข้ากับคุณ ใส่สีมงคลของคุณเองช่วยถ่วง และอย่าใส่สีของวันมากนัก"
     },
     "rows": [
       {
@@ -13752,6 +13899,7 @@ colours:
         }
       }
     ],
+    "term": "五行",
     "title": {
       "en": "Chinese colour for today",
       "th": "สีตามธาตุจีนวันนี้"
@@ -13762,6 +13910,10 @@ colours:
     "basis": {
       "en": "Today is Mars (Mangala)'s day. Counted from your lagna, it rules your 5th and 10th houses, so the day is on your side.",
       "th": "วันนี้เป็นวันของดาวอังคาร นับจากลัคนาของคุณ ดาวนี้เป็นเจ้าเรือนที่ 5 และ 10 ของคุณ วันนี้จึงหนุนคุณ"
+    },
+    "lead": {
+      "en": "Today's planet, Mars, is on your side. Wear its colour.",
+      "th": "ดาวประจำวันนี้คือดาวอังคาร ซึ่งหนุนคุณ ใส่สีของดาวนี้ได้เลย"
     },
     "rows": [
       {
@@ -13798,6 +13950,10 @@ colours:
     "basis": {
       "en": "Your personal day number today is 6, worked out from your birth date and today's date.",
       "th": "เลขวันส่วนตัวของคุณวันนี้คือ 6 คิดจากวันเกิดของคุณกับวันที่วันนี้"
+    },
+    "lead": {
+      "en": "Today suits home, family, caring, beauty, fixing relationships, hosting. It is less good for interfering in other people’s business.",
+      "th": "วันนี้เหมาะกับเรื่องบ้าน ครอบครัว การดูแล ความงาม ปรับความสัมพันธ์ และเลี้ยงรับรอง ไม่ค่อยเหมาะกับยุ่งเรื่องของคนอื่น"
     },
     "note": {
       "en": "Number colours are a modern custom and vary between books.",
@@ -15587,8 +15743,12 @@ colours:
   {
     "art": "thai",
     "basis": {
-      "en": "You were born on a Mars day. Today's planet, Mars, sits in your บริวาร: a day for family, your partner and the people around you. The colours below are your own ทักษา, with today's กาลกิณี taken out.",
-      "th": "คุณเกิดวันอังคาร ดาวประจำวันนี้คือดาวอังคาร ซึ่งอยู่ตำแหน่งบริวารในทักษาของคุณ วันนี้เด่นเรื่องครอบครัว คู่ครอง และคนรอบข้าง สีด้านล่างนับจากทักษาของคุณเอง โดยตัดสีกาลกิณีของวันนี้ออกแล้ว"
+      "en": "You were born on a Mars day. Today's planet, Mars, sits in your บริวาร. The colours below are your own ทักษา, with today's กาลกิณี taken out.",
+      "th": "คุณเกิดวันอังคาร ดาวประจำวันนี้คือดาวอังคาร ซึ่งอยู่ตำแหน่งบริวารในทักษาของคุณ สีด้านล่างนับจากทักษาของคุณเอง โดยตัดสีกาลกิณีของวันนี้ออกแล้ว"
+    },
+    "lead": {
+      "en": "A day for family, your partner and the people around you. Wear the colour for what you want help with today, and skip the colours marked to avoid.",
+      "th": "วันนี้เด่นเรื่องครอบครัว คู่ครอง และคนรอบข้าง ใส่สีของเรื่องที่อยากให้หนุนวันนี้ และเลี่ยงสีที่ขึ้นว่าห้ามใช้"
     },
     "rows": [
       {
@@ -15606,9 +15766,10 @@ colours:
           7
         ],
         "occasion": {
-          "en": "Work, authority and winning (เดช)",
-          "th": "การงาน อำนาจ ชนะคู่แข่ง (เดช)"
+          "en": "Work, authority and winning",
+          "th": "การงาน อำนาจ ชนะคู่แข่ง"
         },
+        "term": "เดช",
         "why": {
           "en": "Saturn sits in เดช",
           "th": "ดาวเสาร์อยู่ตำแหน่งเดช"
@@ -15629,9 +15790,10 @@ colours:
           5
         ],
         "occasion": {
-          "en": "Money, luck and charm (ศรี)",
-          "th": "การเงิน โชคลาภ เสน่ห์ (ศรี)"
+          "en": "Money, luck and charm",
+          "th": "การเงิน โชคลาภ เสน่ห์"
         },
+        "term": "ศรี",
         "why": {
           "en": "Jupiter sits in ศรี",
           "th": "ดาวพฤหัสบดีอยู่ตำแหน่งศรี"
@@ -15652,9 +15814,10 @@ colours:
           1
         ],
         "occasion": {
-          "en": "Help from elders and bosses (มนตรี)",
-          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์ (มนตรี)"
+          "en": "Help from elders and bosses",
+          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์"
         },
+        "term": "มนตรี",
         "why": {
           "en": "Sun sits in มนตรี",
           "th": "ดาวอาทิตย์อยู่ตำแหน่งมนตรี"
@@ -15675,9 +15838,10 @@ colours:
           4
         ],
         "occasion": {
-          "en": "Health and long life (อายุ)",
-          "th": "สุขภาพ อายุยืน (อายุ)"
+          "en": "Health and long life",
+          "th": "สุขภาพ อายุยืน"
         },
+        "term": "อายุ",
         "why": {
           "en": "Mercury sits in อายุ",
           "th": "ดาวพุธอยู่ตำแหน่งอายุ"
@@ -15698,9 +15862,10 @@ colours:
           3
         ],
         "occasion": {
-          "en": "Family, partner and the people around you (บริวาร)",
-          "th": "ครอบครัว คู่ครอง คนรอบข้าง (บริวาร)"
+          "en": "Family, partner and the people around you",
+          "th": "ครอบครัว คู่ครอง คนรอบข้าง"
         },
+        "term": "บริวาร",
         "why": {
           "en": "Mars sits in บริวาร",
           "th": "ดาวอังคารอยู่ตำแหน่งบริวาร"
@@ -15721,9 +15886,10 @@ colours:
           8
         ],
         "occasion": {
-          "en": "Property, savings and stability (มูละ)",
-          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง (มูละ)"
+          "en": "Property, savings and stability",
+          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง"
         },
+        "term": "มูละ",
         "why": {
           "en": "Rahu sits in มูละ",
           "th": "ดาวราหูอยู่ตำแหน่งมูละ"
@@ -15744,9 +15910,10 @@ colours:
           6
         ],
         "occasion": {
-          "en": "Hard work and persistence (อุตสาหะ)",
-          "th": "ความขยัน ความพากเพียร (อุตสาหะ)"
+          "en": "Hard work and persistence",
+          "th": "ความขยัน ความพากเพียร"
         },
+        "term": "อุตสาหะ",
         "why": {
           "en": "Venus sits in อุตสาหะ",
           "th": "ดาวศุกร์อยู่ตำแหน่งอุตสาหะ"
@@ -15770,22 +15937,28 @@ colours:
           "en": "Avoid today",
           "th": "ห้ามใช้วันนี้"
         },
+        "term": "กาลกิณี",
         "why": {
-          "en": "Moon is both your กาลกิณี and the day's",
-          "th": "ดาวจันทร์เป็นทั้งกาลกิณีของคุณและของวันนี้"
+          "en": "Moon is the unlucky planet (กาลกิณี) both for you and for today",
+          "th": "ดาวจันทร์เป็นดาวอับ (กาลกิณี) ทั้งของคุณและของวันนี้"
         }
       }
     ],
+    "term": "ทักษา",
     "title": {
-      "en": "Thai ทักษา for you today",
-      "th": "ทักษาของคุณวันนี้"
+      "en": "Thai colours for you today",
+      "th": "สีมงคลแบบไทยของคุณวันนี้"
     }
   },
   {
     "art": "bazi",
     "basis": {
-      "en": "Today is 癸亥, a Water day. That element helps your chart, so the day is on your side.",
-      "th": "วันนี้คือวัน 癸亥 เป็นวันธาตุน้ำ ธาตุนี้เป็นคุณกับดวงคุณ วันนี้จึงหนุนคุณ"
+      "en": "Today in the Chinese calendar is 癸亥 (the day pillar, 日柱). Its first character, 癸, gives the day's element, which is weighed against the favourable elements (用神) of your Bazi chart.",
+      "th": "วันนี้ในปฏิทินจีนคือวัน 癸亥 (เสาวัน 日柱) อักษรตัวแรก 癸 บอกธาตุของวัน แล้วนำไปเทียบกับธาตุที่เป็นคุณ (用神) ในดวงปาจื้อของคุณ"
+    },
+    "lead": {
+      "en": "Today's element is Water, and it suits you, so the day is on your side. Wear its colours.",
+      "th": "ธาตุของวันนี้คือธาตุน้ำ ซึ่งเข้ากับคุณ วันนี้จึงหนุนคุณ ใส่สีของธาตุนี้ได้เลย"
     },
     "rows": [
       {
@@ -15820,6 +15993,7 @@ colours:
         }
       }
     ],
+    "term": "五行",
     "title": {
       "en": "Chinese colour for today",
       "th": "สีตามธาตุจีนวันนี้"
@@ -15830,6 +16004,10 @@ colours:
     "basis": {
       "en": "Today is Mars (Mangala)'s day. Counted from your Moon sign (birth time unknown), it rules your 5th and 12th houses, so the day is on your side.",
       "th": "วันนี้เป็นวันของดาวอังคาร นับจากราศีจันทร์ของคุณ (ไม่ทราบเวลาเกิด) ดาวนี้เป็นเจ้าเรือนที่ 5 และ 12 ของคุณ วันนี้จึงหนุนคุณ"
+    },
+    "lead": {
+      "en": "Today's planet, Mars, is on your side. Wear its colour.",
+      "th": "ดาวประจำวันนี้คือดาวอังคาร ซึ่งหนุนคุณ ใส่สีของดาวนี้ได้เลย"
     },
     "rows": [
       {
@@ -15866,6 +16044,10 @@ colours:
     "basis": {
       "en": "Your personal day number today is 5, worked out from your birth date and today's date.",
       "th": "เลขวันส่วนตัวของคุณวันนี้คือ 5 คิดจากวันเกิดของคุณกับวันที่วันนี้"
+    },
+    "lead": {
+      "en": "Today suits travel, change, marketing, meeting new people, trying something new. It is less good for signing long-term commitments on impulse.",
+      "th": "วันนี้เหมาะกับเดินทาง เปลี่ยนแปลง การตลาด พบคนใหม่ และลองอะไรใหม่ ไม่ค่อยเหมาะกับเซ็นสัญญาระยะยาวตามอารมณ์"
     },
     "note": {
       "en": "Number colours are a modern custom and vary between books.",
@@ -17783,8 +17965,12 @@ colours:
   {
     "art": "thai",
     "basis": {
-      "en": "You were born on a Mars day. Today's planet, Mars, sits in your บริวาร: a day for family, your partner and the people around you. The colours below are your own ทักษา, with today's กาลกิณี taken out.",
-      "th": "คุณเกิดวันอังคาร ดาวประจำวันนี้คือดาวอังคาร ซึ่งอยู่ตำแหน่งบริวารในทักษาของคุณ วันนี้เด่นเรื่องครอบครัว คู่ครอง และคนรอบข้าง สีด้านล่างนับจากทักษาของคุณเอง โดยตัดสีกาลกิณีของวันนี้ออกแล้ว"
+      "en": "You were born on a Mars day. Today's planet, Mars, sits in your บริวาร. The colours below are your own ทักษา, with today's กาลกิณี taken out.",
+      "th": "คุณเกิดวันอังคาร ดาวประจำวันนี้คือดาวอังคาร ซึ่งอยู่ตำแหน่งบริวารในทักษาของคุณ สีด้านล่างนับจากทักษาของคุณเอง โดยตัดสีกาลกิณีของวันนี้ออกแล้ว"
+    },
+    "lead": {
+      "en": "A day for family, your partner and the people around you. Wear the colour for what you want help with today, and skip the colours marked to avoid.",
+      "th": "วันนี้เด่นเรื่องครอบครัว คู่ครอง และคนรอบข้าง ใส่สีของเรื่องที่อยากให้หนุนวันนี้ และเลี่ยงสีที่ขึ้นว่าห้ามใช้"
     },
     "rows": [
       {
@@ -17802,9 +17988,10 @@ colours:
           7
         ],
         "occasion": {
-          "en": "Work, authority and winning (เดช)",
-          "th": "การงาน อำนาจ ชนะคู่แข่ง (เดช)"
+          "en": "Work, authority and winning",
+          "th": "การงาน อำนาจ ชนะคู่แข่ง"
         },
+        "term": "เดช",
         "why": {
           "en": "Saturn sits in เดช",
           "th": "ดาวเสาร์อยู่ตำแหน่งเดช"
@@ -17825,9 +18012,10 @@ colours:
           5
         ],
         "occasion": {
-          "en": "Money, luck and charm (ศรี)",
-          "th": "การเงิน โชคลาภ เสน่ห์ (ศรี)"
+          "en": "Money, luck and charm",
+          "th": "การเงิน โชคลาภ เสน่ห์"
         },
+        "term": "ศรี",
         "why": {
           "en": "Jupiter sits in ศรี",
           "th": "ดาวพฤหัสบดีอยู่ตำแหน่งศรี"
@@ -17848,9 +18036,10 @@ colours:
           1
         ],
         "occasion": {
-          "en": "Help from elders and bosses (มนตรี)",
-          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์ (มนตรี)"
+          "en": "Help from elders and bosses",
+          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์"
         },
+        "term": "มนตรี",
         "why": {
           "en": "Sun sits in มนตรี",
           "th": "ดาวอาทิตย์อยู่ตำแหน่งมนตรี"
@@ -17871,9 +18060,10 @@ colours:
           4
         ],
         "occasion": {
-          "en": "Health and long life (อายุ)",
-          "th": "สุขภาพ อายุยืน (อายุ)"
+          "en": "Health and long life",
+          "th": "สุขภาพ อายุยืน"
         },
+        "term": "อายุ",
         "why": {
           "en": "Mercury sits in อายุ",
           "th": "ดาวพุธอยู่ตำแหน่งอายุ"
@@ -17894,9 +18084,10 @@ colours:
           3
         ],
         "occasion": {
-          "en": "Family, partner and the people around you (บริวาร)",
-          "th": "ครอบครัว คู่ครอง คนรอบข้าง (บริวาร)"
+          "en": "Family, partner and the people around you",
+          "th": "ครอบครัว คู่ครอง คนรอบข้าง"
         },
+        "term": "บริวาร",
         "why": {
           "en": "Mars sits in บริวาร",
           "th": "ดาวอังคารอยู่ตำแหน่งบริวาร"
@@ -17917,9 +18108,10 @@ colours:
           8
         ],
         "occasion": {
-          "en": "Property, savings and stability (มูละ)",
-          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง (มูละ)"
+          "en": "Property, savings and stability",
+          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง"
         },
+        "term": "มูละ",
         "why": {
           "en": "Rahu sits in มูละ",
           "th": "ดาวราหูอยู่ตำแหน่งมูละ"
@@ -17940,9 +18132,10 @@ colours:
           6
         ],
         "occasion": {
-          "en": "Hard work and persistence (อุตสาหะ)",
-          "th": "ความขยัน ความพากเพียร (อุตสาหะ)"
+          "en": "Hard work and persistence",
+          "th": "ความขยัน ความพากเพียร"
         },
+        "term": "อุตสาหะ",
         "why": {
           "en": "Venus sits in อุตสาหะ",
           "th": "ดาวศุกร์อยู่ตำแหน่งอุตสาหะ"
@@ -17966,22 +18159,28 @@ colours:
           "en": "Avoid today",
           "th": "ห้ามใช้วันนี้"
         },
+        "term": "กาลกิณี",
         "why": {
-          "en": "Moon is both your กาลกิณี and the day's",
-          "th": "ดาวจันทร์เป็นทั้งกาลกิณีของคุณและของวันนี้"
+          "en": "Moon is the unlucky planet (กาลกิณี) both for you and for today",
+          "th": "ดาวจันทร์เป็นดาวอับ (กาลกิณี) ทั้งของคุณและของวันนี้"
         }
       }
     ],
+    "term": "ทักษา",
     "title": {
-      "en": "Thai ทักษา for you today",
-      "th": "ทักษาของคุณวันนี้"
+      "en": "Thai colours for you today",
+      "th": "สีมงคลแบบไทยของคุณวันนี้"
     }
   },
   {
     "art": "bazi",
     "basis": {
-      "en": "Today is 癸亥, a Water day. That element helps your chart, so the day is on your side.",
-      "th": "วันนี้คือวัน 癸亥 เป็นวันธาตุน้ำ ธาตุนี้เป็นคุณกับดวงคุณ วันนี้จึงหนุนคุณ"
+      "en": "Today in the Chinese calendar is 癸亥 (the day pillar, 日柱). Its first character, 癸, gives the day's element, which is weighed against the favourable elements (用神) of your Bazi chart.",
+      "th": "วันนี้ในปฏิทินจีนคือวัน 癸亥 (เสาวัน 日柱) อักษรตัวแรก 癸 บอกธาตุของวัน แล้วนำไปเทียบกับธาตุที่เป็นคุณ (用神) ในดวงปาจื้อของคุณ"
+    },
+    "lead": {
+      "en": "Today's element is Water, and it suits you, so the day is on your side. Wear its colours.",
+      "th": "ธาตุของวันนี้คือธาตุน้ำ ซึ่งเข้ากับคุณ วันนี้จึงหนุนคุณ ใส่สีของธาตุนี้ได้เลย"
     },
     "rows": [
       {
@@ -18016,6 +18215,7 @@ colours:
         }
       }
     ],
+    "term": "五行",
     "title": {
       "en": "Chinese colour for today",
       "th": "สีตามธาตุจีนวันนี้"
@@ -18026,6 +18226,10 @@ colours:
     "basis": {
       "en": "Today is Mars (Mangala)'s day. Counted from your Moon sign (birth time unknown), it rules your 5th and 12th houses, so the day is on your side.",
       "th": "วันนี้เป็นวันของดาวอังคาร นับจากราศีจันทร์ของคุณ (ไม่ทราบเวลาเกิด) ดาวนี้เป็นเจ้าเรือนที่ 5 และ 12 ของคุณ วันนี้จึงหนุนคุณ"
+    },
+    "lead": {
+      "en": "Today's planet, Mars, is on your side. Wear its colour.",
+      "th": "ดาวประจำวันนี้คือดาวอังคาร ซึ่งหนุนคุณ ใส่สีของดาวนี้ได้เลย"
     },
     "rows": [
       {
@@ -18062,6 +18266,10 @@ colours:
     "basis": {
       "en": "Your personal day number today is 5, worked out from your birth date and today's date.",
       "th": "เลขวันส่วนตัวของคุณวันนี้คือ 5 คิดจากวันเกิดของคุณกับวันที่วันนี้"
+    },
+    "lead": {
+      "en": "Today suits travel, change, marketing, meeting new people, trying something new. It is less good for signing long-term commitments on impulse.",
+      "th": "วันนี้เหมาะกับเดินทาง เปลี่ยนแปลง การตลาด พบคนใหม่ และลองอะไรใหม่ ไม่ค่อยเหมาะกับเซ็นสัญญาระยะยาวตามอารมณ์"
     },
     "note": {
       "en": "Number colours are a modern custom and vary between books.",
@@ -19842,6 +20050,10 @@ colours:
       "en": "Today is ruled by Mars. Counting the ทักษา from it gives the colour for each occasion; this is the chart printed in Thai newspapers.",
       "th": "วันนี้ดาวอังคารเป็นเจ้าวัน นับทักษาจากดาวนี้ได้สีสำหรับแต่ละเรื่อง แบบเดียวกับตารางสีเสื้อมงคลที่ลงในหนังสือพิมพ์"
     },
+    "lead": {
+      "en": "The colour to wear today for each kind of matter. Pick the row for what matters most to you today, and skip the colour to avoid.",
+      "th": "สีที่ควรใส่วันนี้ แยกตามเรื่อง เลือกแถวของเรื่องที่สำคัญกับคุณที่สุดวันนี้ และเลี่ยงสีที่ห้ามใช้"
+    },
     "rows": [
       {
         "avoid": false,
@@ -19858,9 +20070,10 @@ colours:
           7
         ],
         "occasion": {
-          "en": "Work, authority and winning (เดช)",
-          "th": "การงาน อำนาจ ชนะคู่แข่ง (เดช)"
+          "en": "Work, authority and winning",
+          "th": "การงาน อำนาจ ชนะคู่แข่ง"
         },
+        "term": "เดช",
         "why": {
           "en": "Saturn sits in เดช",
           "th": "ดาวเสาร์อยู่ตำแหน่งเดช"
@@ -19881,9 +20094,10 @@ colours:
           5
         ],
         "occasion": {
-          "en": "Money, luck and charm (ศรี)",
-          "th": "การเงิน โชคลาภ เสน่ห์ (ศรี)"
+          "en": "Money, luck and charm",
+          "th": "การเงิน โชคลาภ เสน่ห์"
         },
+        "term": "ศรี",
         "why": {
           "en": "Jupiter sits in ศรี",
           "th": "ดาวพฤหัสบดีอยู่ตำแหน่งศรี"
@@ -19904,9 +20118,10 @@ colours:
           1
         ],
         "occasion": {
-          "en": "Help from elders and bosses (มนตรี)",
-          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์ (มนตรี)"
+          "en": "Help from elders and bosses",
+          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์"
         },
+        "term": "มนตรี",
         "why": {
           "en": "Sun sits in มนตรี",
           "th": "ดาวอาทิตย์อยู่ตำแหน่งมนตรี"
@@ -19927,9 +20142,10 @@ colours:
           4
         ],
         "occasion": {
-          "en": "Health and long life (อายุ)",
-          "th": "สุขภาพ อายุยืน (อายุ)"
+          "en": "Health and long life",
+          "th": "สุขภาพ อายุยืน"
         },
+        "term": "อายุ",
         "why": {
           "en": "Mercury sits in อายุ",
           "th": "ดาวพุธอยู่ตำแหน่งอายุ"
@@ -19950,9 +20166,10 @@ colours:
           3
         ],
         "occasion": {
-          "en": "Family, partner and the people around you (บริวาร)",
-          "th": "ครอบครัว คู่ครอง คนรอบข้าง (บริวาร)"
+          "en": "Family, partner and the people around you",
+          "th": "ครอบครัว คู่ครอง คนรอบข้าง"
         },
+        "term": "บริวาร",
         "why": {
           "en": "Mars sits in บริวาร",
           "th": "ดาวอังคารอยู่ตำแหน่งบริวาร"
@@ -19973,9 +20190,10 @@ colours:
           8
         ],
         "occasion": {
-          "en": "Property, savings and stability (มูละ)",
-          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง (มูละ)"
+          "en": "Property, savings and stability",
+          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง"
         },
+        "term": "มูละ",
         "why": {
           "en": "Rahu sits in มูละ",
           "th": "ดาวราหูอยู่ตำแหน่งมูละ"
@@ -19996,9 +20214,10 @@ colours:
           6
         ],
         "occasion": {
-          "en": "Hard work and persistence (อุตสาหะ)",
-          "th": "ความขยัน ความพากเพียร (อุตสาหะ)"
+          "en": "Hard work and persistence",
+          "th": "ความขยัน ความพากเพียร"
         },
+        "term": "อุตสาหะ",
         "why": {
           "en": "Venus sits in อุตสาหะ",
           "th": "ดาวศุกร์อยู่ตำแหน่งอุตสาหะ"
@@ -20019,15 +20238,17 @@ colours:
           2
         ],
         "occasion": {
-          "en": "Avoid (กาลกิณี)",
-          "th": "ห้ามใช้ (กาลกิณี)"
+          "en": "Avoid",
+          "th": "ห้ามใช้"
         },
+        "term": "กาลกิณี",
         "why": {
           "en": "Moon sits in กาลกิณี",
           "th": "ดาวจันทร์อยู่ตำแหน่งกาลกิณี"
         }
       }
     ],
+    "term": "ทักษา",
     "title": {
       "en": "Thai colours of the day",
       "th": "สีมงคลประจำวัน"
@@ -21926,6 +22147,10 @@ colours:
       "en": "Today is ruled by Mars. Counting the ทักษา from it gives the colour for each occasion; this is the chart printed in Thai newspapers.",
       "th": "วันนี้ดาวอังคารเป็นเจ้าวัน นับทักษาจากดาวนี้ได้สีสำหรับแต่ละเรื่อง แบบเดียวกับตารางสีเสื้อมงคลที่ลงในหนังสือพิมพ์"
     },
+    "lead": {
+      "en": "The colour to wear today for each kind of matter. Pick the row for what matters most to you today, and skip the colour to avoid.",
+      "th": "สีที่ควรใส่วันนี้ แยกตามเรื่อง เลือกแถวของเรื่องที่สำคัญกับคุณที่สุดวันนี้ และเลี่ยงสีที่ห้ามใช้"
+    },
     "rows": [
       {
         "avoid": false,
@@ -21942,9 +22167,10 @@ colours:
           7
         ],
         "occasion": {
-          "en": "Work, authority and winning (เดช)",
-          "th": "การงาน อำนาจ ชนะคู่แข่ง (เดช)"
+          "en": "Work, authority and winning",
+          "th": "การงาน อำนาจ ชนะคู่แข่ง"
         },
+        "term": "เดช",
         "why": {
           "en": "Saturn sits in เดช",
           "th": "ดาวเสาร์อยู่ตำแหน่งเดช"
@@ -21965,9 +22191,10 @@ colours:
           5
         ],
         "occasion": {
-          "en": "Money, luck and charm (ศรี)",
-          "th": "การเงิน โชคลาภ เสน่ห์ (ศรี)"
+          "en": "Money, luck and charm",
+          "th": "การเงิน โชคลาภ เสน่ห์"
         },
+        "term": "ศรี",
         "why": {
           "en": "Jupiter sits in ศรี",
           "th": "ดาวพฤหัสบดีอยู่ตำแหน่งศรี"
@@ -21988,9 +22215,10 @@ colours:
           1
         ],
         "occasion": {
-          "en": "Help from elders and bosses (มนตรี)",
-          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์ (มนตรี)"
+          "en": "Help from elders and bosses",
+          "th": "ผู้ใหญ่เมตตา มีคนอุปถัมภ์"
         },
+        "term": "มนตรี",
         "why": {
           "en": "Sun sits in มนตรี",
           "th": "ดาวอาทิตย์อยู่ตำแหน่งมนตรี"
@@ -22011,9 +22239,10 @@ colours:
           4
         ],
         "occasion": {
-          "en": "Health and long life (อายุ)",
-          "th": "สุขภาพ อายุยืน (อายุ)"
+          "en": "Health and long life",
+          "th": "สุขภาพ อายุยืน"
         },
+        "term": "อายุ",
         "why": {
           "en": "Mercury sits in อายุ",
           "th": "ดาวพุธอยู่ตำแหน่งอายุ"
@@ -22034,9 +22263,10 @@ colours:
           3
         ],
         "occasion": {
-          "en": "Family, partner and the people around you (บริวาร)",
-          "th": "ครอบครัว คู่ครอง คนรอบข้าง (บริวาร)"
+          "en": "Family, partner and the people around you",
+          "th": "ครอบครัว คู่ครอง คนรอบข้าง"
         },
+        "term": "บริวาร",
         "why": {
           "en": "Mars sits in บริวาร",
           "th": "ดาวอังคารอยู่ตำแหน่งบริวาร"
@@ -22057,9 +22287,10 @@ colours:
           8
         ],
         "occasion": {
-          "en": "Property, savings and stability (มูละ)",
-          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง (มูละ)"
+          "en": "Property, savings and stability",
+          "th": "ทรัพย์สิน เงินเก็บ ความมั่นคง"
         },
+        "term": "มูละ",
         "why": {
           "en": "Rahu sits in มูละ",
           "th": "ดาวราหูอยู่ตำแหน่งมูละ"
@@ -22080,9 +22311,10 @@ colours:
           6
         ],
         "occasion": {
-          "en": "Hard work and persistence (อุตสาหะ)",
-          "th": "ความขยัน ความพากเพียร (อุตสาหะ)"
+          "en": "Hard work and persistence",
+          "th": "ความขยัน ความพากเพียร"
         },
+        "term": "อุตสาหะ",
         "why": {
           "en": "Venus sits in อุตสาหะ",
           "th": "ดาวศุกร์อยู่ตำแหน่งอุตสาหะ"
@@ -22103,15 +22335,17 @@ colours:
           2
         ],
         "occasion": {
-          "en": "Avoid (กาลกิณี)",
-          "th": "ห้ามใช้ (กาลกิณี)"
+          "en": "Avoid",
+          "th": "ห้ามใช้"
         },
+        "term": "กาลกิณี",
         "why": {
           "en": "Moon sits in กาลกิณี",
           "th": "ดาวจันทร์อยู่ตำแหน่งกาลกิณี"
         }
       }
     ],
+    "term": "ทักษา",
     "title": {
       "en": "Thai colours of the day",
       "th": "สีมงคลประจำวัน"
