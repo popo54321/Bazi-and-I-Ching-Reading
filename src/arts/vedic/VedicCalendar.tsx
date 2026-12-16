@@ -16,6 +16,7 @@ import Tech from '../../calendar/Tech'
 import { NAKSHATRAS, RASHI, SIGN_EN, VARA, YOGAS, fmtTime, karanaName, nakLord, ordinal, tithiName } from './vedic'
 import '../../calendar/calendar.css'
 import './vedic.css'
+import type { CalendarDayHook } from '../types'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
@@ -51,7 +52,7 @@ function useMe() {
 
 const localIso = (ms: number, tz: string) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms))
 
-export default function VedicCalendar() {
+export default function VedicCalendar({ day: hook }: { day?: CalendarDayHook }) {
   const [ym, setYm] = useMonthState(KEYS.vedicCalendar)
   const [usePersonPlace, setUsePersonPlace] = useState(() => read(KEYS.vedicCalendarPlace) !== 'bangkok')
   const [selected, setSelected] = useState<string>()
@@ -131,7 +132,7 @@ export default function VedicCalendar() {
             <button
               key={d.iso}
               className={`day ${d.iso === todayIso ? 'today' : ''} ${d.iso === selected ? 'selected' : ''} feel-${pd?.feel ?? 'neutral'} ${d.general === 'good' ? 'v-favourable' : d.general === 'avoid' ? 'v-challenging' : ''}`}
-              onClick={() => setSelected(d.iso)}
+              onClick={() => { setSelected(d.iso); hook?.onPick(d.iso) }}
             >
               <span className="date">{d.date.day}</span>
               {d.general !== 'neutral' && <span className={`plain-word ${d.general === 'good' ? 'good' : 'bad'}`}>{d.general === 'good' ? vc.cell.good : vc.cell.avoid}</span>}
@@ -146,6 +147,7 @@ export default function VedicCalendar() {
         })}
       </div>
       {sel && (th ? <DayDetailTh d={sel} place={place} me={me} /> : <DayDetail d={sel} place={place} me={me} />)}
+      {sel && hook?.panel(sel.iso)}
       {th ? (
         <section>
           <h3>วิธีอ่านปฏิทินนี้</h3>

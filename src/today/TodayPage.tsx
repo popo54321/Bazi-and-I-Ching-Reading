@@ -1,6 +1,7 @@
 // The Today page: today's verdict from every art, which hours are good or poor,
-// and where right now falls, for the person marked "me".
-import { useEffect, useState } from 'react'
+// and where right now falls, for the person chosen in the header. The reading
+// itself is DayReading, which the Calendar tab also shows for a tapped day.
+import { useEffect, useState, type ReactNode } from 'react'
 import type { ArtId } from '../arts/types'
 import '../calendar/calendar.css'
 import '../calendar/gooddays/gooddays.css'
@@ -10,7 +11,7 @@ import { PurposeOptions } from '../calendar/PurposeOptions'
 import { combine, findDays } from '../calendar/gooddays/finder'
 import TodayTimeline from './TodayTimeline'
 import { HOUR_ADVICE, artDayLine, dayAdvice, slotWords, splitBest } from './plainToday'
-import { ART_NAMES, ART_ORDER, artNameIn, hm, type ArtDay, type Place, type SlotRating } from '../calendar/gooddays/types'
+import { ART_NAMES, ART_ORDER, artNameIn, hm, wakingSlots, type ArtDay, type Place, type SlotRating } from '../calendar/gooddays/types'
 import type { GdPerson } from '../calendar/gooddays/person'
 import { usePerson } from '../people/usePerson'
 import { FAMILIES, familyOf, groupOfArt } from '../systems/groups'
@@ -83,6 +84,28 @@ function artsFor(iso: string, purposeId: string, place: Place, waking: boolean, 
 
 export default function TodayPage() {
   usePageArt(null)
+  return (
+    <DayReading
+      head={
+        <h2>
+          {tr({ en: 'Today', th: 'วันนี้' })} <span className="today-term">今日</span>
+        </h2>
+      }
+    />
+  )
+}
+
+/** The weekday (0 = Sunday) of an ISO date. */
+const weekdayOf = (d: { year: number; month: number; day: number }) => new Date(Date.UTC(d.year, d.month - 1, d.day)).getUTCDay()
+
+/**
+ * The person's reading for one day: every art's verdict, the hours, lucky
+ * colours and numbers. With no `iso` it reads today and follows the clock (the
+ * Today tab). With an `iso` (the Calendar tab's tapped day) it reads that day;
+ * if that day is today at the chosen place it still shows "right now", and on
+ * any other day the parts about the present moment are left out.
+ */
+export function DayReading({ iso: day, head }: { iso?: string; head?: ReactNode }) {
   const who = usePerson()
   const [lang] = useLang()
   const [saved, setSaved] = useState(load)
@@ -96,7 +119,15 @@ export default function TodayPage() {
   const aim: Tr = { en: purpose.en, th: purpose.th }
   const clock = useClock()
   const now = nowIn(place.timeZone, clock)
-  const iso = now.iso
+  const iso = day ?? now.iso
+  /** The day read is today at the chosen place, so "right now" means something. */
+  const live = iso === now.iso
+  const [year, month, dd] = iso.split('-').map(Number)
+  const date = live ? now.date : { year, month, day: dd }
+  const weekday = live ? now.weekday : weekdayOf(date)
+  /** The minute of the day for the "now" marks: none on any day but today. */
+  const minute = live ? now.minute : undefined
+  const pick = (today: Tr, other: Tr) => tr(live ? today : other)
   const { purpose: purposeId, place: placeChoice, waking } = saved
   const birthPlace = who?.birthPlace ?? null
   const person = who?.views ?? null
@@ -109,24 +140,25 @@ export default function TodayPage() {
   const toggle = (a: ArtId) => set({ hidden: saved.hidden.includes(a) ? saved.hidden.filter((x) => x !== a) : [...saved.hidden, a] })
   const verdict = arts.length ? combine(arts) : null
   const together = combinedSlots(arts, lang)
-  const here = slotAt(together, now.minute)
-  const next = nextGood(together, now.minute)
+  const here = live ? slotAt(together, now.minute) : undefined
+  const next = live ? nextGood(together, now.minute) : undefined
+  const goodStretches = (waking ? wakingSlots(together) : together).filter((s) => s.rating === 'good')
   const byGroup = FAMILIES.map((g) => ({ g, arts: arts.filter((a) => familyOf(groupOfArt(a.art)).id === g.id) })).filter((x) => x.arts.length)
   const noSlots = arts.filter((a) => !a.slots?.length)
   // The calendar file stays in English, like Export, so it is built from an English run.
   const fileArts = lang === 'en' ? arts : shownArts(artsFor(iso, purposeId, atPlace, waking, person))
-  const events = todayEvents(now.date, lang === 'en' ? together : combinedSlots(fileArts), now.minute, fileArts, { purpose, place, name: who && person ? who.name : undefined, waking })
+  // A day already gone has no good times left to add; a day ahead keeps all of them.
+  const fileFrom = live ? now.minute : iso > now.iso ? -1 : 1440
+  const events = todayEvents(date, lang === 'en' ? together : combinedSlots(fileArts), fileFrom, fileArts, { purpose, place, name: who && person ? who.name : undefined, waking })
 
   return (
     <div className="calendar good-days today-page">
-      <h2>
-        {tr({ en: 'Today', th: 'วันนี้' })} <span className="today-term">今日</span>
-      </h2>
+      {head}
       <p className="today-when">
         <b>
-          {tr(WEEK[now.weekday])} {now.iso}
+          {tr(WEEK[weekday])} {iso}
         </b>{' '}
-        · {tr({ en: `${hm(now.minute)} in ${place.name}`, th: `${hm(now.minute)} น. ที่${placeName(place)}` })}
+        · {pick({ en: `${hm(now.minute)} in ${place.name}`, th: `${hm(now.minute)} น. ที่${placeName(place)}` }, { en: `times are for ${place.name}`, th: `เวลาตาม${placeName(place)}` })}
         {who ? (
           <span className="muted"> · {tr({ en: `for ${who.name}`, th: `ของ${who.name}` })}</span>
         ) : (
@@ -186,7 +218,7 @@ export default function TodayPage() {
       {verdict && (
         <div className={`today-now card grade-${verdict.grade.toLowerCase()}`}>
           <div className="today-day">
-            {tr({ en: 'Today overall:', th: 'ภาพรวมวันนี้:' })} <span className={`grade ${verdict.grade.toLowerCase()}`}>{tr(GRADE_WORD[verdict.grade])}</span>{' '}
+            {pick({ en: 'Today overall:', th: 'ภาพรวมวันนี้:' }, { en: 'The day overall:', th: 'ภาพรวมของวัน:' })} <span className={`grade ${verdict.grade.toLowerCase()}`}>{tr(GRADE_WORD[verdict.grade])}</span>{' '}
             <span className="small muted">
               {tr({
                 en: `${verdict.agree} of ${arts.length} arts say good${verdict.against ? `, ${verdict.against} say avoid` : ''}`,
@@ -194,7 +226,7 @@ export default function TodayPage() {
               })}
             </span>
           </div>
-          <p className="today-advice">{tr(dayAdvice(verdict.grade, aim))}</p>
+          <p className="today-advice">{tr(dayAdvice(verdict.grade, aim, live))}</p>
           {here && (
             <div className="today-right-now">
               <span className="today-label">{tr({ en: 'Right now', th: 'ตอนนี้' })}</span> <span className={`gd-slot-rate ${here.rating}`}>{tr(WORD[here.rating])}</span>{' '}
@@ -205,7 +237,17 @@ export default function TodayPage() {
             </div>
           )}
           <div className="small">
-            {next
+            {!live
+              ? goodStretches.length
+                ? tr({
+                    en: `Good ${goodStretches.length === 1 ? 'stretch' : 'stretches'}: ${goodStretches.map((s) => `${hm(s.from)}–${end(s.to)}`).join(', ')}.`,
+                    th: `ช่วงดี: ${thaiList(goodStretches.map((s) => `${hm(s.from)}–${end(s.to)} น.`))}`,
+                  })
+                : tr({
+                    en: 'No stretch of this day is good across the arts. The Good days tab can find a better day.',
+                    th: 'วันนั้นไม่มีช่วงไหนที่ศาสตร์ส่วนใหญ่ว่าดี หาวันที่ดีกว่าได้ที่แท็บวันดี',
+                  })
+              : next
               ? next.from <= now.minute
                 ? tr({ en: `This is a good stretch, until ${end(next.to)}.`, th: `ตอนนี้อยู่ในช่วงดี ไปจนถึง ${end(next.to)} น.` })
                 : tr({ en: `Next good stretch: ${hm(next.from)}–${end(next.to)}.`, th: `ช่วงดีถัดไป: ${hm(next.from)}–${end(next.to)} น.` })
@@ -217,10 +259,16 @@ export default function TodayPage() {
           {events.length > 0 && (
             <div className="small today-ics">
               <button className="btn secondary" onClick={() => downloadIcs(`good-times-${iso}.ics`, toIcs(events, `Good times: ${purpose.en}`))}>
-                {tr({
-                  en: `Add today’s ${events.length === 1 ? 'good stretch' : `${events.length} good stretches`} to my calendar`,
-                  th: events.length === 1 ? 'เพิ่มช่วงดีของวันนี้ลงปฏิทิน' : `เพิ่มช่วงดี ${events.length} ช่วงของวันนี้ลงปฏิทิน`,
-                })}
+                {pick(
+                  {
+                    en: `Add today’s ${events.length === 1 ? 'good stretch' : `${events.length} good stretches`} to my calendar`,
+                    th: events.length === 1 ? 'เพิ่มช่วงดีของวันนี้ลงปฏิทิน' : `เพิ่มช่วงดี ${events.length} ช่วงของวันนี้ลงปฏิทิน`,
+                  },
+                  {
+                    en: `Add this day’s ${events.length === 1 ? 'good stretch' : `${events.length} good stretches`} to my calendar`,
+                    th: events.length === 1 ? 'เพิ่มช่วงดีของวันนั้นลงปฏิทิน' : `เพิ่มช่วงดี ${events.length} ช่วงของวันนั้นลงปฏิทิน`,
+                  },
+                )}
               </button>{' '}
               <span className="muted">{tr({ en: 'Downloads a calendar file (.ics) that a phone calendar can open.', th: 'ดาวน์โหลดไฟล์ปฏิทิน (.ics) ที่เปิดในปฏิทินมือถือได้' })}</span>
             </div>
@@ -230,7 +278,7 @@ export default function TodayPage() {
             plainLabel
             slots={together}
             waking={saved.waking}
-            now={now.minute}
+            now={minute}
             note={tr({ en: 'Each stretch counts the arts that rate it good, less those that rate it poor.', th: 'แต่ละช่วงนับศาสตร์ที่ให้ดี แล้วหักศาสตร์ที่ให้ไม่ดีออก' })}
           />
         </div>
@@ -238,14 +286,20 @@ export default function TodayPage() {
 
       <details className="today-luck" open>
         <summary>
-          <h3>{tr({ en: 'Lucky colours and numbers today', th: 'สีมงคลและเลขมงคลวันนี้' })}</h3>
+          <h3>{pick({ en: 'Lucky colours and numbers today', th: 'สีมงคลและเลขมงคลวันนี้' }, { en: 'Lucky colours and numbers for the day', th: 'สีมงคลและเลขมงคลของวันนั้น' })}</h3>
         </summary>
         <p className="small">
           {person
-            ? tr({ en: `Worked out for ${who?.name ?? 'you'}: each art weighs today against this person’s own chart.`, th: `คำนวณสำหรับ ${who?.name ?? 'คุณ'} โดยเฉพาะ ทุกศาสตร์เทียบวันนี้กับดวงของคนนี้` })
-            : tr({ en: 'No one is chosen, so these are the general colours of the day. Add birth details to make them yours.', th: 'ยังไม่ได้เลือกใคร จึงเป็นสีทั่วไปของวันนี้ ใส่ข้อมูลวันเกิดเพื่อให้เป็นของคุณเอง' })}
+            ? pick(
+                { en: `Worked out for ${who?.name ?? 'you'}: each art weighs today against this person’s own chart.`, th: `คำนวณสำหรับ ${who?.name ?? 'คุณ'} โดยเฉพาะ ทุกศาสตร์เทียบวันนี้กับดวงของคนนี้` },
+                { en: `Worked out for ${who?.name ?? 'you'}: each art weighs the day against this person’s own chart.`, th: `คำนวณสำหรับ ${who?.name ?? 'คุณ'} โดยเฉพาะ ทุกศาสตร์เทียบวันนั้นกับดวงของคนนี้` },
+              )
+            : pick(
+                { en: 'No one is chosen, so these are the general colours of the day. Add birth details to make them yours.', th: 'ยังไม่ได้เลือกใคร จึงเป็นสีทั่วไปของวันนี้ ใส่ข้อมูลวันเกิดเพื่อให้เป็นของคุณเอง' },
+                { en: 'No one is chosen, so these are the general colours of the day. Add birth details to make them yours.', th: 'ยังไม่ได้เลือกใคร จึงเป็นสีทั่วไปของวันนั้น ใส่ข้อมูลวันเกิดเพื่อให้เป็นของคุณเอง' },
+              )}
         </p>
-        <LuckList list={dayLuck(now.date, now.weekday, person)} />
+        <LuckList list={dayLuck(date, weekday, person)} />
         <p className="small muted">
           {tr({
             en: 'Your lifelong lucky colours, art by art, are in the Readings tab under “Lucky colours and numbers”.',
@@ -254,32 +308,36 @@ export default function TodayPage() {
         </p>
       </details>
 
-      <h3>{tr({ en: 'Right now in each art', th: 'ตอนนี้ในแต่ละศาสตร์' })}</h3>
-      <ul className="today-arts">
-        {arts.map((a) => {
-          const s = slotAt(a.slots, now.minute)
-          const w = s ? slotWords(s) : null
-          return (
-            <li key={a.art}>
-              <span className="today-art-name">{artName(a.art)}</span>
-              {s ? (
-                <>
-                  <span className={`gd-slot-rate ${s.rating}`}>{tr(WORD[s.rating])}</span>
-                  <span className="small">
-                    <b>{w!.lead}</b>
-                    {w!.term && <span className="today-term">{w!.term}</span>}
-                  </span>
-                </>
-              ) : (
-                <>
-                  <span className={`grade ${a.grade.toLowerCase()}`}>{tr(GRADE_WORD[a.grade])}</span>
-                  <span className="small muted">{tr({ en: 'for the whole day; this art has no hours', th: 'ทั้งวัน ศาสตร์นี้ไม่ได้แบ่งเป็นชั่วโมง' })}</span>
-                </>
-              )}
-            </li>
-          )
-        })}
-      </ul>
+      {live && (
+        <>
+          <h3>{tr({ en: 'Right now in each art', th: 'ตอนนี้ในแต่ละศาสตร์' })}</h3>
+          <ul className="today-arts">
+            {arts.map((a) => {
+              const s = slotAt(a.slots, now.minute)
+              const w = s ? slotWords(s) : null
+              return (
+                <li key={a.art}>
+                  <span className="today-art-name">{artName(a.art)}</span>
+                  {s ? (
+                    <>
+                      <span className={`gd-slot-rate ${s.rating}`}>{tr(WORD[s.rating])}</span>
+                      <span className="small">
+                        <b>{w!.lead}</b>
+                        {w!.term && <span className="today-term">{w!.term}</span>}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <span className={`grade ${a.grade.toLowerCase()}`}>{tr(GRADE_WORD[a.grade])}</span>
+                      <span className="small muted">{tr({ en: 'for the whole day; this art has no hours', th: 'ทั้งวัน ศาสตร์นี้ไม่ได้แบ่งเป็นชั่วโมง' })}</span>
+                    </>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        </>
+      )}
       {noSlots.length > 0 && (
         <p className="small muted">
           {tr({
@@ -302,7 +360,7 @@ export default function TodayPage() {
             {tr(g.name)} <span className="today-term">{g.native}</span>
           </h4>
           {list.map((a) => (
-            <TodayArt key={a.art} a={a} aim={aim} waking={saved.waking} now={now.minute} />
+            <TodayArt key={a.art} a={a} aim={aim} waking={saved.waking} now={minute} today={live} />
           ))}
         </div>
       ))}
@@ -325,7 +383,7 @@ export default function TodayPage() {
   )
 }
 
-function TodayArt({ a, aim, waking, now }: { a: ArtDay; aim: Tr; waking: boolean; now: number }) {
+function TodayArt({ a, aim, waking, now, today }: { a: ArtDay; aim: Tr; waking: boolean; now?: number; today: boolean }) {
   const [open, setOpen] = useState(false)
   const best = a.best ? splitBest(a.best) : null
   const hasSlots = !!a.slots?.length
@@ -335,7 +393,7 @@ function TodayArt({ a, aim, waking, now }: { a: ArtDay; aim: Tr; waking: boolean
         <b>{artName(a.art)}</b> <span className="today-term">{ART_NAMES[a.art].native}</span>{' '}
         <span className={`grade ${a.grade.toLowerCase()}`}>{tr(GRADE_WORD[a.grade])}</span>
       </div>
-      <div className="small">{tr(artDayLine(a.grade, aim))}</div>
+      <div className="small">{tr(artDayLine(a.grade, aim, today))}</div>
       {best && (
         <div className="small">
           {tr({ en: 'Best time:', th: 'เวลาดีที่สุด:' })} {best.times}

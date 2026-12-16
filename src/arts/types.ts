@@ -1,6 +1,6 @@
 // The shape of one art in the registry (docs/architecture.md, section 8).
 // Types only: every file may import this without pulling in any art's code.
-import type { ComponentType } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 import type { ChartResult } from '../chart/engine/chart'
 import type { ArtDay, DayCtx, YMD } from '../calendar/gooddays/types'
 import type { GdPerson } from '../calendar/gooddays/person'
@@ -83,8 +83,18 @@ export interface ArtModule extends ArtBase {
 /** An art's full reading on the Readings page (views.ts; React, so kept out of the registry). */
 export type ArtView = ComponentType<{ chart: ChartResult; name?: string; personId: string }>
 
+/**
+ * What the Calendar tab adds to a tapped day: `onPick` hears which day (ISO
+ * date) was tapped, and `panel` is drawn under the calendar's own day detail
+ * (the person's Today-style reading for that day).
+ */
+export interface CalendarDayHook {
+  onPick: (iso: string) => void
+  panel: (iso: string) => ReactNode
+}
+
 /** An art's calendar on the Calendar tab (calendars.ts). */
-export type ArtCalendar = ComponentType
+export type ArtCalendar = ComponentType<{ day?: CalendarDayHook }>
 
 /** The four fortune-telling arts (oracles) on the Fortune telling tab, apart from the chart arts' ArtId. */
 export type OracleId = 'plum' | 'liuyao' | 'xiaoliuren' | 'daliuren'

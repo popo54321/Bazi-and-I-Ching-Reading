@@ -13,6 +13,7 @@ import Tech from '../../calendar/Tech'
 import { THAI_WATCH_USE } from '../../calendar/gooddays/hourUse'
 import '../../calendar/calendar.css'
 import './thai.css'
+import type { CalendarDayHook } from '../types'
 
 const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const MONTHS_TH = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม']
@@ -61,7 +62,7 @@ function shortLunar(d: ThaiDay) {
   return `${l.phase === 'waxing' ? 'ขึ้น' : 'แรม'} ${l.day}${head}`
 }
 
-export default function ThaiCalendar() {
+export default function ThaiCalendar({ day: hook }: { day?: CalendarDayHook }) {
   const [ym, setYm] = useMonthState(KEYS.thaiCalendar)
   const [selected, setSelected] = useState<string>()
   const me = useMe()
@@ -130,7 +131,7 @@ export default function ThaiCalendar() {
           const sc = dayScore(d)
           const cellWord = d.rules.bans.length ? { tone: 'bad', text: pc.cell.noCeremony } : sc >= 1 ? { tone: 'good', text: pc.cell.good } : sc <= -2 ? { tone: 'bad', text: pc.cell.bad } : null
           return (
-            <button key={d.iso} className={`day thai-day feel-${feel} ${sc >= 2 ? 'v-favourable' : sc <= -2 ? 'v-challenging' : ''} ${d.iso === selected ? 'selected' : ''}`} onClick={() => setSelected(d.iso)}>
+            <button key={d.iso} className={`day thai-day feel-${feel} ${sc >= 2 ? 'v-favourable' : sc <= -2 ? 'v-challenging' : ''} ${d.iso === selected ? 'selected' : ''}`} onClick={() => { setSelected(d.iso); hook?.onPick(d.iso) }}>
               <span className="date">{d.date.day}</span>
               {cellWord && <span className={`plain-word ${cellWord.tone}`}>{cellWord.text}</span>}
               {feel !== 'neutral' && <span className={`plain-word ${feel}`}>{feel === 'good' ? CAL_WORDS[lang].cellYou.good : CAL_WORDS[lang].cellYou.bad}</span>}
@@ -144,6 +145,7 @@ export default function ThaiCalendar() {
         })}
       </div>
       {sel && <ThaiDayDetail d={sel} mePlanet={me?.planet} lang={lang} />}
+      {sel && hook?.panel(sel.iso)}
       <section>
         <h3>{th ? `วันสำคัญทางพุทธศาสนา พ.ศ. ${be}` : `Buddhist holy days, BE ${be}`}</h3>
         <ul className="small">

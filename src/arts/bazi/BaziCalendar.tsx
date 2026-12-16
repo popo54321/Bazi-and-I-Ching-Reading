@@ -40,6 +40,7 @@ import { BAZI_WORDS } from './words';
 import { godUse } from '../../calendar/gooddays/hourUse';
 import { OFFICERS } from '../saju/almanac';
 import { OFFICER_TH as OFFICER_TH_KO } from '../saju/almanac.th';
+import type { CalendarDayHook } from '../types';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -228,7 +229,7 @@ export function DayDetail({ d, chart, personal, rule, lang }: { d: CalendarDay; 
   );
 }
 
-export function CalendarView() {
+export function CalendarView({ day: hook }: { day?: CalendarDayHook }) {
   const [s, setS] = useState<Settings>(loadSettings);
   const [ziHourRule, setZiHourRule] = useZiHourRule();
   const [selected, setSelected] = useState<string>();
@@ -368,10 +369,11 @@ export function CalendarView() {
         ))}
         {Array.from({ length: lead }, (_, k) => <div key={`x${k}`} />)}
         {days.map((d) => (
-          <DayCell key={d.date} d={d} chart={chart} personal={personal} selected={d.date === selected} onSelect={() => setSelected(d.date)} lang={lang} />
+          <DayCell key={d.date} d={d} chart={chart} personal={personal} selected={d.date === selected} onSelect={() => { setSelected(d.date); hook?.onPick(d.date); }} lang={lang} />
         ))}
       </div>
       {sel && <DayDetail d={sel} chart={chart} personal={personal} rule={ziHourRule} lang={lang} />}
+      {sel && hook?.panel(sel.date)}
 
       <div className="export">
         <button onClick={() => copy(false)}>{tr({ en: 'Copy month for Claude', th: 'คัดลอกเดือนนี้ไปให้ Claude' }, lang)}</button>

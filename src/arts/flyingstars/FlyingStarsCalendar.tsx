@@ -15,6 +15,8 @@ import { officerTone, officerWord } from '../../calendar/plainDay'
 import Tech from '../../calendar/Tech'
 import '../../calendar/calendar.css'
 import './flyingstars.css'
+import type { CalendarDayHook } from '../types'
+import { isoOf } from '../../core/time'
 
 const WEEK: Record<Lang, string[]> = { en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], th: ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'] }
 const ACTS: Activity[] = ['move', 'renovate', 'start']
@@ -39,7 +41,7 @@ function marks(o: Overlay, year?: Overlay): Partial<Record<Palace, string[]>> {
   return m
 }
 
-export default function FlyingStarsCalendar() {
+export default function FlyingStarsCalendar({ day: hook }: { day?: CalendarDayHook }) {
   const [lang] = useLang()
   const w = pick(FLYINGSTARS_WORDS, lang)
   const th = lang === 'th'
@@ -102,7 +104,7 @@ export default function FlyingStarsCalendar() {
         {days.map((d) => {
           const clash = me ? clashesPerson(d, me.yearBranch) : false
           return (
-            <button key={d.date.day} className={`day fs-day${isToday(d) ? ' fs-today' : ''}${clash ? ' fs-clash' : ''}${selected === d.date.day ? ' selected' : ''}${d.officer === '破' ? ' fs-po' : ''}`} onClick={() => setSelected(d.date.day)}>
+            <button key={d.date.day} className={`day fs-day${isToday(d) ? ' fs-today' : ''}${clash ? ' fs-clash' : ''}${selected === d.date.day ? ' selected' : ''}${d.officer === '破' ? ' fs-po' : ''}`} onClick={() => { setSelected(d.date.day); hook?.onPick(isoOf(d.date)) }}>
               <span className="date">{d.date.day}</span>
               <span className={`plain-word ${officerTone(d.officer) ?? ''}`} title={w.officer[d.officer]?.text}>{officerWord(d.officer, lang)}</span>
               <span className="fs-acts">
@@ -122,6 +124,7 @@ export default function FlyingStarsCalendar() {
         })}
       </div>
       {sel && <DayDetail d={sel} clash={me ? clashesPerson(sel, me.yearBranch) : false} w={w} lang={lang} />}
+      {sel && hook?.panel(isoOf(sel.date))}
       {periods.length > 0 && (
         <section>
           <h3>{tr({ en: 'Where the bad stars sit this month', th: 'ดาวร้ายเดือนนี้อยู่ตรงไหน' }, lang)}</h3>

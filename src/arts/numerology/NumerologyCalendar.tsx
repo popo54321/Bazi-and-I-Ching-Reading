@@ -9,6 +9,8 @@ import { NUMEROLOGY_WORDS, type NumerologyWords } from './words'
 import { NU_CAL } from './plainCalendar'
 import '../../calendar/calendar.css'
 import './numerology.css'
+import type { CalendarDayHook } from '../types'
+import { isoOf } from '../../core/time'
 
 const WEEK = { en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], th: ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'] }
 
@@ -29,7 +31,7 @@ function useMe(): Me | null {
   }, [me])
 }
 
-export default function NumerologyCalendar() {
+export default function NumerologyCalendar({ day: hook }: { day?: CalendarDayHook }) {
   const [ym, setYm] = useMonthState(KEYS.numerologyCalendar)
   const [selected, setSelected] = useState<number>()
   const me = useMe()
@@ -104,7 +106,7 @@ export default function NumerologyCalendar() {
           <div key={`x${k}`} />
         ))}
         {days.map((d) => (
-          <button key={d.date.day} className={`day nu-day feel-${d.feel}${selected === d.date.day ? ' selected' : ''}${isToday(d.date) ? ' today' : ''}`} onClick={() => setSelected(d.date.day)}>
+          <button key={d.date.day} className={`day nu-day feel-${d.feel}${selected === d.date.day ? ' selected' : ''}${isToday(d.date) ? ' today' : ''}`} onClick={() => { setSelected(d.date.day); hook?.onPick(isoOf(d.date)) }}>
             <span className="date">{d.date.day}</span>
             {d.pd && <span className="nu-pd" title={pc.personal}>{d.pd.value}</span>}
             <span className="plain-word">{pc.short[(d.pd ?? d.ud).value]}</span>
@@ -114,6 +116,7 @@ export default function NumerologyCalendar() {
         ))}
       </div>
       {sel && <DayDetail d={sel} me={me} w={w} />}
+      {sel && hook?.panel(isoOf(sel.date))}
     </div>
   )
 }

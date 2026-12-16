@@ -12,6 +12,8 @@ import { ZW_CAL } from './plainCalendar'
 import Tech from '../../calendar/Tech'
 import '../../calendar/calendar.css'
 import './ziwei.css'
+import type { CalendarDayHook } from '../types'
+import { isoOf } from '../../core/time'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
@@ -29,7 +31,7 @@ function useWho() {
   }, [who])
 }
 
-export default function ZiweiCalendar() {
+export default function ZiweiCalendar({ day: hook }: { day?: CalendarDayHook }) {
   const [ym, setYm] = useMonthState(KEYS.ziweiCalendar)
   const [selected, setSelected] = useState<number>()
   const [todayKey] = useState(() => {
@@ -92,7 +94,7 @@ export default function ZiweiCalendar() {
             const isToday = `${d.date.year}-${d.date.month}-${d.date.day}` === todayKey
             const monthStart = d.lunar.day === 1
             return (
-              <button key={d.date.day} className={`day feel-${d.feel === 'good' ? 'good' : d.feel === 'caution' ? 'bad' : 'neutral'}${isToday ? ' today' : ''}${selected === d.date.day ? ' selected' : ''}`} onClick={() => setSelected(d.date.day)}>
+              <button key={d.date.day} className={`day feel-${d.feel === 'good' ? 'good' : d.feel === 'caution' ? 'bad' : 'neutral'}${isToday ? ' today' : ''}${selected === d.date.day ? ' selected' : ''}`} onClick={() => { setSelected(d.date.day); hook?.onPick(isoOf(d.date)) }}>
                 <span className="date">{d.date.day}</span>
                 {d.feel !== 'neutral' && <span className={`plain-word ${d.feel === 'good' ? 'good' : 'bad'}`}>{d.feel === 'good' ? zc.feel.good : zc.feel.caution}</span>}
                 <span className="zw-day-palace plain-word" title={c.palaces[d.dayPos].name}>{w.palace[c.palaces[d.dayPos].name].en}</span>
@@ -115,6 +117,7 @@ export default function ZiweiCalendar() {
         </p>
       )}
       {sel && c && <DayDetail d={sel} c={c} lang={lang} />}
+      {sel && hook?.panel(isoOf(sel.date))}
     </div>
   )
 }
