@@ -6,7 +6,8 @@ import { MATCH_WORDS } from '../../match/words.ts'
 import type { MatchWords } from '../../match/words.types.ts'
 import { MATCH_PLAIN } from '../../match/plainView.ts'
 import type { MatchPlainWords } from '../../match/plainView.types.ts'
-import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint } from '../../match/types.ts'
+import type { MatchTopic } from '../../core/agree/types.ts'
+import { finish, good, hard, note, on, say, type ArtMatch, type MatchPerson, type MatchPoint } from '../../match/types.ts'
 import type { Purpose } from '../../match/kinds.ts'
 import { lunarOf, type PalaceName, type ZiweiChart } from './chart.ts'
 import { huaOf } from './flow.ts'
@@ -19,6 +20,22 @@ const KEY_PALACES: Record<Purpose, PalaceName[]> = {
   parent: ['命宮', '父母', '子女', '福德'],
   siblings: ['命宮', '兄弟', '福德', '田宅'],
 }
+/** What each palace is about between two people; 命宮 (the self) touches everything. */
+const PALACE_ABOUT: Record<PalaceName, MatchTopic[]> = {
+  命宮: ['talking', 'money', 'family', 'passion'],
+  兄弟: ['family'],
+  夫妻: ['passion', 'family'],
+  子女: ['family'],
+  財帛: ['money'],
+  疾厄: ['family'],
+  遷移: ['talking'],
+  交友: ['talking'],
+  官祿: ['money'],
+  田宅: ['family'],
+  福德: ['passion'],
+  父母: ['family'],
+}
+
 /** Where one person's 命宮 lands in the other's board that counts as a close tie, for each bond. */
 const MING_TARGETS: Record<Purpose, PalaceName[]> = {
   love: ['夫妻'],
@@ -43,12 +60,13 @@ function flyIn(purpose: Purpose, me: MatchPerson, c: ZiweiChart, other: MatchPer
     const text = w.fly(other.name, stem, h.star, h.hua, w.hua[h.hua], w.where(me.name, name))
     const plain = p.hua[h.hua](other.name, me.name, p.area[name])
     const term = p.huaTerm(stem, h.star, h.hua, me.name, name)
+    const about = PALACE_ABOUT[name]
     if (h.hua === '忌') {
-      if (name === '命宮') out.push(say(hard(`${text} ${w.jiMing(other.name, me.name)}`, 10, 'worry'), p.jiMing(other.name, me.name), term))
-      else if (inKey) out.push(say(hard(text, 8, 'worry'), plain, term))
-      else out.push(say(hard(text, 2, 'worry'), plain, term))
-    } else if (h.hua === '祿') out.push(say(good(inKey ? `${text} ${w.luKey(other.name, me.name)}` : text, inKey ? 10 : 3), inKey ? `${plain} ${p.luKey}` : plain, term))
-    else if (inKey) out.push(say(good(text, 4), plain, term))
+      if (name === '命宮') out.push(say(on(hard(`${text} ${w.jiMing(other.name, me.name)}`, 10, 'worry'), ...about), p.jiMing(other.name, me.name), term))
+      else if (inKey) out.push(say(on(hard(text, 8, 'worry'), ...about), plain, term))
+      else out.push(say(on(hard(text, 2, 'worry'), ...about), plain, term))
+    } else if (h.hua === '祿') out.push(say(on(good(inKey ? `${text} ${w.luKey(other.name, me.name)}` : text, inKey ? 10 : 3), ...about), inKey ? `${plain} ${p.luKey}` : plain, term))
+    else if (inKey) out.push(say(on(good(text, 4), ...about), plain, term))
   }
   return out
 }
@@ -67,7 +85,7 @@ export function ziweiMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, lan
       const theirMing = theirs.palaces[theirs.ming].branch
       const targets = MING_TARGETS[purpose]
       const hit = mine.palaces.find((p) => p.branch === theirMing && targets.includes(p.name))
-      if (hit) points.push(say(good(w.mingOn(other.name, me.name, hit.name), purpose === 'love' ? 8 : 5), pw.mingOn(other.name, me.name, purpose === 'love', pw.area[hit.name]), pw.mingTerm(other.name, me.name, hit.name)))
+      if (hit) points.push(say(on(good(w.mingOn(other.name, me.name, hit.name), purpose === 'love' ? 8 : 5), ...PALACE_ABOUT[hit.name]), pw.mingOn(other.name, me.name, purpose === 'love', pw.area[hit.name]), pw.mingTerm(other.name, me.name, hit.name)))
     }
   } else {
     const one = w.oneWay(ca ? a.name : b.name)

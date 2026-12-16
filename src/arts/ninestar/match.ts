@@ -25,5 +25,6 @@ export function nineStarMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, 
     starPoint(w.mainStars, a, a.nineStar.honmei, b, b.nineStar.honmei, 1, w, pw, true),
     starPoint(w.monthStars, a, a.nineStar.getsumei, b, b.nineStar.getsumei, byPurpose(purpose, 0.6, 0.4), w, pw, false),
   ]
-  return finish({ art: 'ninestar', name: w.artName.ninestar, native: '相性', method: w.method.ninestar, points, purpose }, w)
+  // The element bond of the two stars colours everything alike: one mood, counted half in every topic.
+  return finish({ art: 'ninestar', name: w.artName.ninestar, native: '相性', method: w.method.ninestar, points, purpose, mood: true }, w)
 }

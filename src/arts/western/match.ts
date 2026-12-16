@@ -3,7 +3,8 @@ import { findAspects, SIGN_ELEMENT, type Aspect, type WesternChart } from './wes
 import { pick, type Lang } from '../../i18n/lang.ts'
 import { MATCH_WORDS } from '../../match/words.ts'
 import { MATCH_PLAIN } from '../../match/plainView.ts'
-import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, bondOf } from '../../match/types.ts'
+import type { MatchTopic } from '../../core/agree/types.ts'
+import { finish, good, hard, note, on, say, type ArtMatch, type MatchPerson, type MatchPoint, bondOf } from '../../match/types.ts'
 import type { Purpose, Topic } from '../../match/kinds.ts'
 
 type Key = Aspect['a']
@@ -71,6 +72,13 @@ function contactTopic(x: Aspect): Topic {
   return 'pace'
 }
 
+/**
+ * What a contact is about, by the bodies in it: Mercury talking, Venus and Mars passion, the Moon
+ * family and passion, the Sun family, Jupiter and the Midheaven money, Saturn family (commitment).
+ */
+const BODY_ABOUT: Partial<Record<string, MatchTopic[]>> = { Mercury: ['talking'], Venus: ['passion'], Mars: ['passion'], Moon: ['family', 'passion'], Sun: ['family'], Jupiter: ['money'], Midheaven: ['money'], Saturn: ['family'] }
+const contactAbout = (x: Aspect): MatchTopic[] => [...new Set([x.a, x.b].flatMap((k) => BODY_ABOUT[k] ?? []))]
+
 function items(c: WesternChart) {
   const out = c.planets.filter((p) => PERSONAL.includes(p.key)).map((p) => ({ key: p.key as Key, lon: p.lon, speed: 0 }))
   if (c.asc) out.push({ key: 'Ascendant', lon: c.asc.lon, speed: 0 })
@@ -96,7 +104,7 @@ export function westernMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, l
     const t = w.contact(a.name, w.point(x.a), w.aspectVerb[x.name], b.name, w.point(x.b), w.aspectName(x.name), orb)
     const r = Math.round(v * 1.2)
     const plain = pw.contact(a.name, pw.point[x.a], pw.verb[x.name], b.name, pw.point[x.b])
-    points.push(say(v >= 0 ? good(t, r) : hard(t, -r, contactTopic(x)), plain, pw.contactTerm(w.point(x.a), w.aspectName(x.name), w.point(x.b), orb)))
+    points.push(say(on(v >= 0 ? good(t, r) : hard(t, -r, contactTopic(x)), ...contactAbout(x)), plain, pw.contactTerm(w.point(x.a), w.aspectName(x.name), w.point(x.b), orb)))
   }
   const rest = contacts.slice(8).reduce((s, c) => s + c.v, 0)
   if (contacts.length > 8)
@@ -104,8 +112,9 @@ export function westernMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, l
   for (const body of ['Sun', 'Moon'] as const) {
     const ea = SIGN_ELEMENT[a.western.planets.find((p) => p.key === body)!.sign]
     const eb = SIGN_ELEMENT[b.western.planets.find((p) => p.key === body)!.sign]
-    if (ea === eb) points.push(say(good(w.sameElement(body, ea), 4), pw.sameElement[body], pw.elementTerm(body, ea)))
-    else if (COMPLEMENT[ea] === eb) points.push(say(good(w.complement(body, ea, eb), 3), pw.complement[body], pw.elementTerm(body, ea, eb)))
+    // Sun and Moon elements: temperament, so how the two talk.
+    if (ea === eb) points.push(say(on(good(w.sameElement(body, ea), 4), 'talking'), pw.sameElement[body], pw.elementTerm(body, ea)))
+    else if (COMPLEMENT[ea] === eb) points.push(say(on(good(w.complement(body, ea, eb), 3), 'talking'), pw.complement[body], pw.elementTerm(body, ea, eb)))
   }
   if (!contacts.length) points.push(say(note(w.fewContacts), w.fewContacts))
   if (!a.timeKnown || !b.timeKnown) points.push(say(note(w.noTimes), pw.noTimes))

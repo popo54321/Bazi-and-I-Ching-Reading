@@ -8,6 +8,20 @@ import type { ArtMonth, YaEvent } from '../../yearahead/types.ts'
 import type { YaWords } from '../../yearahead/words.types.ts'
 import { returns, transits, type Aspect } from './western.ts'
 import { retroPeriods } from './westernDays.ts'
+import type { DayTopic } from '../../core/agree/types.ts'
+
+/**
+ * The topics each personal point stands for: the Sun work, the Moon home and health, Mercury study
+ * and travel, Venus love and money, Mars health and work, the Ascendant health, the Midheaven work.
+ */
+const POINT_TOPICS: Record<string, DayTopic[]> = { Sun: ['work'], Moon: ['home', 'health'], Mercury: ['study', 'travel'], Venus: ['love', 'money'], Mars: ['health', 'work'], Ascendant: ['health'], Midheaven: ['work'] }
+
+/** The month's topics: each slow transit adds +1 (harmony) or −1 (tension) to its point's topics, within ±2; other topics have no view. */
+export function westernMonthTopics(hits: { b: string; tone: 'good' | 'hard' | 'mixed' }[]): Partial<Record<DayTopic, number>> {
+  const out: Partial<Record<DayTopic, number>> = {}
+  for (const h of hits) for (const t of POINT_TOPICS[h.b] ?? []) out[t] = Math.max(-2, Math.min(2, (out[t] ?? 0) + (h.tone === 'good' ? 1 : h.tone === 'hard' ? -1 : 0)))
+  return out
+}
 
 const PERSONAL = new Set(['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Ascendant', 'Midheaven'])
 const SLOW = new Set(['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'])
@@ -35,6 +49,7 @@ export function yearMonth(p: GdPerson, { mid: t }: { mid: number }, w: YaWords):
     title: hits.length ? w.western.title(top) : w.western.noneTitle,
     text: hits.length ? w.western.text(top, more) : w.western.noneText,
     term: hits.length ? w.western.term(top, more) : w.western.noneTerm,
+    topics: westernMonthTopics(hits.map((h) => ({ b: h.b, tone: aspectTone(h) }))),
   }
 }
 

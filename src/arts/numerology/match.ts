@@ -45,5 +45,6 @@ export function numerologyMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose
   const pb = personalYear(b.birth, y)
   if (pa.value === pb.value) points.push(say(good(w.sameYear(pa.value, y), bondOf(purpose) === 'work' ? 5 : 3), pw.sameYear(pa.value), pw.phaseTerm(y, pa.value)))
   else points.push(say(note(w.yearNote(y, a.name, pa.value, b.name, pb.value)), pw.yearNote(a.name, pa.value, b.name, pb.value), pw.phaseTerm(y, pa.value, pb.value)))
-  return finish({ art: 'numerology', name: w.artName.numerology, native: '1–9', method: w.method.numerology, points, purpose }, w)
+  // Number families colour everything alike: one mood, counted half in every topic.
+  return finish({ art: 'numerology', name: w.artName.numerology, native: '1–9', method: w.method.numerology, points, purpose, mood: true }, w)
 }
