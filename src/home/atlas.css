@@ -12,7 +12,8 @@
 .atlas-land path { fill: var(--map-land); stroke: var(--ink-brown); stroke-width: 2.2; stroke-linejoin: round; }
 .atlas-coast path { fill: none; stroke: var(--ink-brown); stroke-opacity: 0.22; stroke-width: 1.2; }
 .atlas-mountains path { fill: none; stroke: var(--ink-brown); stroke-width: 2; stroke-linejoin: round; opacity: 0.55; }
-.atlas-sea { font-family: 'IM Fell English', var(--serif) !important; font-style: italic; font-size: 22px; opacity: 0.55; letter-spacing: 0.08em; }
+.atlas-sea { font-family: 'IM Fell English', var(--serif) !important; font-style: italic; font-size: 22px; letter-spacing: 0.08em; }
+.atlas-map .atlas-sea { fill: #5e4126; }
 .atlas-sea.small { font-size: 16px; }
 
 .atlas-route { fill: none; stroke: var(--map-red); stroke-width: 4; stroke-dasharray: 10 9; stroke-linecap: round; opacity: 0.85; animation: atlas-march 2.6s linear infinite; }
@@ -25,7 +26,7 @@
 .atlas-x { stroke: var(--map-red); stroke-width: 5; stroke-linecap: round; }
 .atlas-banner { fill: #f8ecd0; stroke: var(--ink-brown); stroke-width: 1.6; filter: drop-shadow(0 2px 1px rgb(60 30 5 / 0.3)); transition: fill 0.2s; }
 .atlas-label-title { font-size: 19px; font-weight: 400; }
-.atlas-label-native { font-family: var(--sans) !important; font-size: 12.5px; opacity: 0.85; }
+.atlas-label-native { font-family: var(--sans) !important; font-size: 12.5px; }
 .atlas-place:hover .atlas-banner, .atlas-place:focus-visible .atlas-banner { fill: #fff6df; stroke: var(--map-red); stroke-width: 2.6; }
 .atlas-place:hover .atlas-x, .atlas-place:focus-visible .atlas-x { stroke-width: 7; }
 .atlas-island { fill: var(--map-land); stroke: var(--ink-brown); stroke-width: 2.2; }
@@ -54,7 +55,7 @@
 .atlas-places { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.5rem; }
 .atlas-place-btn { display: grid; gap: 0.1rem; padding: 0.55rem 0.7rem; border: 1px solid #b08a52; border-radius: 8px; background: #f8ecd0; text-align: left; color: #4a2a12; }
 .atlas-place-btn strong { font-family: 'IM Fell English SC', var(--serif); font-weight: 400; font-size: 1.05rem; }
-.atlas-place-btn span { font-size: 0.8rem; opacity: 0.85; }
+.atlas-place-btn span { font-size: 0.8rem; }
 .atlas-place-btn:hover { border-color: #a8281e; }
 
 .atlas-h { font-family: 'IM Fell English SC', var(--serif); font-weight: 400; color: #4a2a12; margin-top: 0.5rem; }

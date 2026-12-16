@@ -12,7 +12,7 @@
 .yao-key { color: var(--accent); }
 .yao-classic { font-family: var(--cjk); }
 .yao-tech-lines { font-family: var(--cjk); padding-left: 1.2rem; }
-.yao-moving { color: var(--gold); }
+.yao-moving { color: color-mix(in srgb, var(--gold) 70%, #000); }
 .yao-throws { display: grid; gap: 0.3rem; margin: 0.4rem 0; }
 .yao-throw { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
 .yao-throw > span:first-child { min-width: 7rem; }

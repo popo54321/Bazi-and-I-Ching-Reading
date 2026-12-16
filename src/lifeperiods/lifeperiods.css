@@ -16,8 +16,8 @@
 .lp-ninestar .lp-span { border-radius: 0; padding: 0; }
 .lp-span.now { border: 2px solid var(--ink); font-weight: 700; z-index: 1; }
 .lp-missing { position: absolute; left: 0.4rem; top: 0.2rem; }
-.lp-now { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid #b8860b; z-index: 2; pointer-events: none; }
-.lp-now span { position: absolute; bottom: 0; left: 2px; white-space: nowrap; font-size: 0.6rem; background: #b8860b; color: #fff; padding: 0 0.2rem; border-radius: 2px; }
+.lp-now { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid #8a6508; z-index: 2; pointer-events: none; }
+.lp-now span { position: absolute; bottom: 0; left: 2px; white-space: nowrap; font-size: 0.6rem; background: #8a6508; color: #fff; padding: 0 0.2rem; border-radius: 2px; }
 .lp-list { list-style: none; padding: 0; margin: 0.8rem 0 0; }
 .lp-item { padding: 0.45rem 0; border-top: 1px solid var(--border); overflow-wrap: break-word; }
 .lp-tone { display: inline-block; margin-left: 0.4rem; font-size: 0.68rem; padding: 0 0.3rem; border-radius: 3px; }

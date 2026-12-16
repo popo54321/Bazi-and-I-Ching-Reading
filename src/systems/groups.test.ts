@@ -32,7 +32,7 @@ describe('groups', () => {
 
 describe('themes meet WCAG AA on light paper', () => {
   const TEXT = '#231d18'
-  const MUTED = '#74685a'
+  const MUTED = '#665a4d' // --muted in index.css
   for (const [id, t] of Object.entries(THEMES)) {
     it(id, () => {
       for (const bg of [t.paper, t.card]) {

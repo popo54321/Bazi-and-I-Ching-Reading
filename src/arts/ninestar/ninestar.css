@@ -3,8 +3,10 @@
 .ns-board figcaption { font-size: 0.85rem; margin-bottom: 0.3rem; color: var(--muted, #6b5d4f); }
 .ns-grid { display: grid; grid-template-columns: repeat(3, 4.2rem); grid-template-rows: repeat(3, 4.2rem); border: 2px solid var(--board-line); background: var(--card); }
 .ns-cell { border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; font-size: 1rem; }
-.ns-cell .ns-dir { position: absolute; top: 2px; left: 3px; font-size: 0.6rem; color: #8b7a66; }
-.ns-cell .ns-num { font-size: 0.7rem; color: #8b7a66; }
+.ns-cell .ns-dir { position: absolute; top: 2px; left: 3px; font-size: 0.6rem; color: #665846; }
+.ns-cell .ns-num { font-size: 0.7rem; color: #665846; }
+/* The stars' own colours, darker so they read as text (see flyingstars.css). */
+[data-art='ninestar'] [style^='color'] { filter: brightness(0.6); }
 .ns-cell.mine { outline: 3px solid #b8860b; outline-offset: -3px; }
 .ns-cell.best { background: #e3f1df; }
 .ns-cell.good { background: #f1f7ec; }

@@ -7,7 +7,7 @@
 
 .fs-sgrid { display: grid; grid-template-columns: repeat(3, 4rem); grid-template-rows: repeat(3, 4rem); border: 2px solid var(--board-line); background: var(--card); }
 .fs-scell { border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; font-size: 1.05rem; }
-.fs-scell .fs-dir { position: absolute; top: 2px; left: 3px; font-size: 0.58rem; color: #8b7a66; }
+.fs-scell .fs-dir { position: absolute; top: 2px; left: 3px; font-size: 0.58rem; color: #665846; }
 .fs-scell.good { background: #e3f1df; }
 .fs-scell.bad { background: #f8e1dd; }
 .fs-scell.five { background: #f7e9b5; }
@@ -24,15 +24,19 @@
 .fs-cell.sitting { box-shadow: inset 0 0 0 2px #b9a789; }
 .fs-cell.v-favourable { background: #e7f2e1; }
 .fs-cell.v-challenging { background: #f8e4df; }
-.fs-cell .fs-dir { position: absolute; top: 2px; left: 4px; font-size: 0.58rem; color: #8b7a66; }
+.fs-cell .fs-dir { position: absolute; top: 2px; left: 4px; font-size: 0.58rem; color: #665846; }
 .fs-top { display: flex; gap: 1.3rem; font-size: 1.05rem; font-family: var(--serif); line-height: 1.1; margin-top: 0.5rem; }
-.fs-base { position: absolute; bottom: 2px; left: 4px; font-size: 0.66rem; color: #8b7a66; }
+.fs-base { position: absolute; bottom: 2px; left: 4px; font-size: 0.66rem; color: #665846; }
 .fs-word { font-size: 0.64rem; line-height: 1.15; font-weight: 600; text-align: center; padding: 0 2px; margin-top: 0.15rem; }
 .fs-term { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 400; font-family: inherit; }
 .fs-big .fs-term b { font-size: inherit; color: inherit; }
 .fs-kword { font-size: 0.72rem; text-align: center; line-height: 1.1; }
 .fs-kzh { font-size: 0.58rem; color: var(--muted); }
-.fs-tag-zh { font-size: 0.85em; opacity: 0.75; }
+.fs-tag-zh { font-size: 0.85em; }
+/* The stars' own colours (一白 white, 五黄 yellow and the rest, set inline from
+   core/luoshu/board.ts) are too pale for text on light paper. Drawn 40% darker,
+   each keeps its hue and reaches 4.5:1 on every cell colour. */
+[data-art='flyingstars'] [style^='color'] { filter: brightness(0.6); }
 details.fs-tech { margin-top: 0.4rem; color: var(--muted); }
 details.fs-tech summary { cursor: pointer; color: var(--accent); font-size: 0.85em; }
 .fs-visit { position: absolute; bottom: 2px; right: 4px; display: flex; gap: 0.3rem; font-size: 0.66rem; color: var(--accent); }
@@ -56,10 +60,10 @@ details.fs-tech summary { cursor: pointer; color: var(--accent); font-size: 0.85
 .fs-ring .mt { font-family: var(--cjk); font-size: 10px; }
 .fs-ring .mt.yang { fill: var(--fire); }
 .fs-ring .mt.yin { fill: #3a332c; }
-.fs-ring .pal { font-size: 9px; fill: #8b7a66; }
+.fs-ring .pal { font-size: 9px; fill: #665846; }
 .fs-ring .axis { stroke: var(--accent); stroke-width: 2; }
 .fs-ring .face-dot { fill: var(--accent); }
-.fs-ring .sit-dot { fill: #8b7a66; }
+.fs-ring .sit-dot { fill: #665846; }
 
 .fs-cal .fs-dstar { font-size: 0.85rem; font-weight: 600; }
 .fs-cal .fs-off { font-size: 0.7rem; color: var(--muted); }

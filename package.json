@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
+    "contrast": "node scripts/contrast.ts",
     "calendar": "node scripts/calendar.ts"
   },
   "dependencies": {
@@ -25,6 +26,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "happy-dom": "^21.0.4",
     "oxlint": "^1.97.0",
+    "playwright": "1.63.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.3",
     "vitest": "^5.1.2"

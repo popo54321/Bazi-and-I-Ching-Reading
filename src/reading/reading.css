@@ -4,7 +4,7 @@
 .reading-toc { display: flex; flex-wrap: wrap; gap: 0.35rem 0.75rem; }
 .reading-toc a { color: var(--accent, #9c2a1f); text-decoration: none; border-bottom: 1px dotted currentColor; }
 .reading-section h3 { margin: 0 0 0.5rem; display: flex; gap: 0.5rem; align-items: baseline; flex-wrap: wrap; }
-.reading-section h3 .native { font-weight: 400; opacity: 0.7; font-size: 0.9em; }
+.reading-section h3 .native { font-weight: 400; font-size: 0.9em; }
 .reading-section p { margin: 0.4rem 0; line-height: 1.55; }
 .reading-section ul { margin: 0.4rem 0 0; padding-left: 1.2rem; line-height: 1.5; }
 .reading-section li { margin: 0.2rem 0; }

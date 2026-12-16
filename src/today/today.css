@@ -12,7 +12,7 @@
 @media (max-width: 520px) { .today-arts li { grid-template-columns: 7rem 2.8rem minmax(0, 1fr); } }
 .today-ics { margin: 0.4rem 0; }
 .today-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; margin: 0 0 0.8rem; }
-.today-filter .person-chip:not(.active) { opacity: 0.55; }
+.today-filter .person-chip:not(.active) { border-style: dashed; color: var(--muted); text-decoration: line-through; }
 .today-use { display: block; }
 .today-luck { margin: 1rem 0; }
 .today-luck > summary { cursor: pointer; list-style: revert; }

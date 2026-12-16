@@ -26,11 +26,11 @@
 .zw-foot { display: grid; grid-template-columns: 1fr auto; font-size: 0.68rem; align-items: end; gap: 0 0.3rem; }
 .zw-tags { grid-column: 1 / -1; display: flex; gap: 2px; flex-wrap: wrap; }
 .zw-tag { font-size: 0.6rem; padding: 0 3px; border-radius: 3px; color: #fff; }
-.t-decade { background: #1f4f8a; } .t-year { background: #2f7a4f; } .t-minor { background: #7d7f86; } .t-month { background: #a87a1f; } .t-day { background: #a8281e; }
+.t-decade { background: #1f4f8a; } .t-year { background: var(--wood); } .t-minor { background: var(--metal); } .t-month { background: #85601d; } .t-day { background: #a8281e; }
 .zw-life { grid-column: 1 / -1; color: var(--muted); font-size: 0.6rem; }
 .zw-name b { color: var(--accent); font-size: 0.8rem; }
 .zw-en { font-family: var(--sans); color: var(--muted); font-size: 0.6rem; }
-.zw-body { display: inline-block; margin-left: 2px; padding: 0 2px; background: var(--gold); color: #fff; border-radius: 2px; font-size: 0.62rem; }
+.zw-body { display: inline-block; margin-left: 2px; padding: 0 2px; background: color-mix(in srgb, var(--gold) 70%, #000); color: #fff; border-radius: 2px; font-size: 0.62rem; }
 .zw-gz { text-align: right; color: var(--muted); }
 .zw-dec { font-family: var(--sans); }
 .zw-centre { grid-row: 2 / 4; grid-column: 2 / 4; border: 1px solid var(--border); padding: 0.5rem 0.7rem; font-size: 0.8rem; font-family: var(--sans); display: flex; flex-direction: column; justify-content: center; gap: 2px; background: var(--card); }
@@ -39,7 +39,7 @@
 .zw-detail { border-left: 4px solid var(--gold); padding: 0.3rem 0.7rem; margin: 0.4rem 0; background: var(--card); }
 .zw-cal .day .zw-day-palace { font-size: 0.7rem; color: var(--accent); }
 .zw-cal .day .zw-day-gz { font-size: 0.62rem; color: var(--muted); font-family: var(--cjk); }
-.zw-newmonth { color: var(--gold); }
+.zw-newmonth { color: color-mix(in srgb, var(--gold) 70%, #000); }
 .zw-cal .day.feel-good { border-left: 4px solid var(--wood); }
 .zw-cal .day.feel-bad { border-left: 4px solid var(--fire); }
 .zw-cal .day.today { background: #fff3cf; border-color: var(--gold); }
