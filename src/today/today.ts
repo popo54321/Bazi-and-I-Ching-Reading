@@ -1,6 +1,7 @@
 // The maths behind the Today page: what day and minute it is at a place, and
 // how every art's rated time slots add up across the day.
-import type { ArtDay, SlotRating, TimeSlot } from '../calendar/gooddays/types'
+import type { ArtDay, TimeSlot } from '../calendar/gooddays/types'
+import { slotNetRating } from '../core/tone'
 import { tr, type Lang } from '../i18n/lang'
 
 export { nowIn } from '../core/time'
@@ -52,8 +53,7 @@ export function combinedSlots(arts: ArtDay[], lang: Lang = 'en'): (TimeSlot & Ta
       if (r === 'good') good++
       else if (r === 'poor') poor++
     }
-    const net = (good - poor) / n
-    const rating: SlotRating = net >= 1 / 3 ? 'good' : net <= -1 / 3 ? 'poor' : 'fair'
+    const rating = slotNetRating(good, poor, n)
     const last = out[out.length - 1]
     if (last && last.rating === rating) {
       last.to = to

@@ -1,3 +1,5 @@
+import type { ReadingTone } from '../core/tone'
+
 export interface ReadingSection {
   id: string
   title: string
@@ -6,7 +8,7 @@ export interface ReadingSection {
   paragraphs: string[]
   bullets?: string[]
   /** Optional tone for colouring the card. */
-  tone?: 'favourable' | 'mixed' | 'challenging'
+  tone?: ReadingTone
   /**
    * Plain-English mode: the section's title in everyday words, for someone who
    * knows nothing about the art (no jargon, no foreign script).

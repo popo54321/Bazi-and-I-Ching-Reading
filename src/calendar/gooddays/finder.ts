@@ -11,6 +11,7 @@ import { thaiDay } from './thai'
 import { ART_ORDER, GRADE_POINTS, round1, type ArtDay, type ArtId, type DayCtx, type Grade, type Place, type YMD } from './types'
 import { vedicDay } from './vedic'
 import { isoOf } from '../../core/time'
+import { dayNetGrade } from '../../core/tone'
 import { westernDay } from './western'
 import { ziweiDay } from './ziwei'
 
@@ -73,9 +74,7 @@ export function combine(arts: ArtDay[]): Pick<DayResult, 'agree' | 'against' | '
   const agree = arts.filter((a) => a.grade === 'Good' || a.grade === 'Excellent').length
   const against = arts.filter((a) => a.grade === 'Avoid').length
   const points = arts.reduce((s, a) => s + GRADE_POINTS[a.grade], 0)
-  const net = agree - against
-  const grade: Grade = agree >= Math.ceil((2 * n) / 3) && against <= 1 ? 'Excellent' : net >= n / 3 ? 'Good' : net >= 0 ? 'Fair' : 'Avoid'
-  return { agree, against, score: round1(net + points / 100), grade }
+  return { agree, against, score: round1(agree - against + points / 100), grade: dayNetGrade(agree, against, n) }
 }
 
 export function findDays(arts: ArtId[], opts: FinderOptions): DayResult[] {

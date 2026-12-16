@@ -23,8 +23,9 @@ import { EN, YA_WORDS, type ThaiPoint, type ThaiTrigger, type YaWords } from './
 import { PLAIN_LUCK, plainFacts } from '../chart/plainLuck'
 import { safeOr } from '../core/text'
 import { dateAtOffset } from '../core/time'
+import { monthNetTone, type Tone } from '../core/tone'
 
-export type Tone = 'good' | 'mixed' | 'hard' | 'neutral'
+export type { Tone } from '../core/tone'
 
 /** One art's word on a month: a title and text in everyday words, and the art's own term for it. */
 export interface ArtMonth {
@@ -328,10 +329,7 @@ export function monthTone(arts: ArtMonth[]): Pick<YaMonth, 'tone' | 'good' | 'ha
   const good = arts.filter((a) => a.tone === 'good').length
   const hard = arts.filter((a) => a.tone === 'hard').length
   const n = arts.filter((a) => a.tone !== 'neutral').length
-  if (!n) return { tone: 'neutral', good, hard }
-  const bar = Math.max(1, Math.ceil(n / 3))
-  const net = good - hard
-  return { tone: net >= bar ? 'good' : net <= -bar ? 'hard' : 'mixed', good, hard }
+  return { tone: monthNetTone(good, hard, n), good, hard }
 }
 
 export function yearAhead(p: GdPerson, start: { year: number; month: number }, count = 12, lang: Lang = 'en'): YearAhead {

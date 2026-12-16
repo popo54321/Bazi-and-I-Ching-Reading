@@ -5,8 +5,9 @@ import { ACTIVITY_EN, ACTIVITY_TH, activityWord, almanacFor, DIRECTION_TH, OFFIC
 import { PURPOSES, PURPOSE_GROUPS } from './purposes'
 import { SOLAR_TERMS } from './solarTerms'
 import { interact, parseChart, BRANCHES, STEMS } from '../core/ganzhi'
-import { GRADE_TH, MONTHS_SHORT_TH, MONTHS_TH, SOLAR_TERM_TH, WEEKDAY_TH } from './words.th'
+import { MONTHS_SHORT_TH, MONTHS_TH, SOLAR_TERM_TH, WEEKDAY_TH } from './words.th'
 import { TH as BAZI_TH } from '../reading/baziWords.th'
+import { GRADE_WORD } from '../core/tone'
 
 const LATIN = /[A-Za-z]/
 
@@ -45,8 +46,9 @@ describe('calendar words in Thai', () => {
     for (const w of ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']) expect(WEEKDAY_TH[w]).toBeTruthy()
     expect(MONTHS_TH).toHaveLength(12)
     expect(MONTHS_SHORT_TH).toHaveLength(12)
-    for (const g of ['Excellent', 'Good', 'Fair', 'Avoid']) expect(GRADE_TH[g]).toBeTruthy()
-    const all = [...Object.values(OFFICER_TH), ...Object.values(DIRECTION_TH), ...Object.values(SOLAR_TERM_TH), ...Object.values(GRADE_TH)]
+    const gradeTh = Object.values(GRADE_WORD).map((g) => g.th ?? '')
+    for (const g of gradeTh) expect(g).toBeTruthy()
+    const all = [...Object.values(OFFICER_TH), ...Object.values(DIRECTION_TH), ...Object.values(SOLAR_TERM_TH), ...gradeTh]
     for (const t of all) expect(t, t).not.toMatch(LATIN)
   })
 

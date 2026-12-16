@@ -19,6 +19,7 @@ import { MATCH_PLAIN } from './plainView'
 import { MATCH_WORDS } from './words'
 import { bondOf, isPurpose, PURPOSES, type ArtMatch, type MatchPerson, type MatchTone, type Purpose } from './types'
 import { KEYS, readJson, writeJson } from '../core/store'
+import { MATCH_TONE_WORD } from '../core/tone'
 
 const PURPOSE_LABEL: Record<Purpose, { en: string; th: string }> = {
   love: { en: 'Partner or marriage', th: 'คู่ครองหรือคู่แต่งงาน' },
@@ -38,7 +39,6 @@ const loadSaved = (): Saved => {
   return readJson<Saved | null>(KEYS.match, {}) ?? {}
 }
 
-const TONE_WORD: Record<MatchTone, { en: string; th: string }> = { good: { en: 'Good', th: 'ดี' }, mixed: { en: 'Mixed', th: 'กลาง ๆ' }, hard: { en: 'Hard', th: 'ยาก' } }
 const OVERALL: Record<MatchTone, Record<Purpose, { en: string; th: string }>> = {
   good: {
     love: { en: 'On the whole, the arts favour this match.', th: 'โดยรวมแล้ว ศาสตร์ส่วนใหญ่เห็นว่าคู่นี้เข้ากันดี' },
@@ -82,7 +82,7 @@ function ArtCard({ m, purpose, lang }: { m: ArtMatch; purpose: Purpose; lang: La
   return (
     <div className={`card mt-art mt-${m.tone}`}>
       <h3>
-        {m.name} <span className="muted">{m.native}</span> <span className={`mt-tone ${m.tone}`}>{tr(TONE_WORD[m.tone], lang)}</span>
+        {m.name} <span className="muted">{m.native}</span> <span className={`mt-tone ${m.tone}`}>{tr(MATCH_TONE_WORD[m.tone], lang)}</span>
         <span className="mt-score small muted"> {t(`${m.score} of 100`, `${m.score} จาก 100`)}</span>
       </h3>
       <p className="mt-headline">
@@ -182,7 +182,7 @@ function Summary({ m, v, a, b, lang }: { m: Match; v: Advice; a: string; b: stri
   return (
     <div className={`card mt-summary mt-${m.tone}`}>
       <h3>
-        {t(`${a} and ${b}:`, `${a} กับ ${b}`)} <span className={`mt-tone ${m.tone}`}>{tr(TONE_WORD[m.tone], lang)}</span>
+        {t(`${a} and ${b}:`, `${a} กับ ${b}`)} <span className={`mt-tone ${m.tone}`}>{tr(MATCH_TONE_WORD[m.tone], lang)}</span>
       </h3>
       <p>
         {tr(OVERALL[m.tone][m.purpose], lang)}{' '}

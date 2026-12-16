@@ -6,9 +6,10 @@
 // day and hour.
 import { Solar } from 'lunar-typescript'
 import { BRANCHES, type Branch } from '../../core/ganzhi'
+import type { OracleTone } from '../../core/tone'
 
 export type PalaceName = '大安' | '留連' | '速喜' | '赤口' | '小吉' | '空亡'
-export type XlrTone = 'good' | 'mixed' | 'poor'
+export type XlrTone = OracleTone
 
 export interface XlrPalace {
   name: PalaceName

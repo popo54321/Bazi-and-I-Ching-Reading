@@ -4,7 +4,7 @@
 import type { Lang } from '../../i18n/lang'
 import type { Branch, Element } from '../../core/ganzhi'
 import { GENERAL_EN, KIN_EN, METHOD_EN, type GeneralName, type Kin, type LiurenChart, type LrTone, type Method, type Rel } from './daliuren'
-import { LR_TONE } from './text'
+import { ORACLE_TONE_WORD, wordsIn } from '../../core/tone'
 import { TH } from './words.th'
 
 export interface LiurenWords {
@@ -48,9 +48,7 @@ export const EN: LiurenWords = {
   },
   kinName: { 兄弟: '兄弟', 父母: '父母', 子孫: '子孫', 妻財: '妻財', 官鬼: '官鬼' },
   rel: { 下賊上: '下賊上', 上剋下: '上剋下', 比和: '比和', 下生上: '下生上', 上生下: '上生下' },
-  get tone() {
-    return LR_TONE
-  },
+  tone: wordsIn(ORACLE_TONE_WORD, 'en'),
   label: (c) => c.label,
   point: {
     transmission: ({ stage, branch, general, kin }) => `${STAGE_EN[stage]}, ${branch} with ${general} (${GENERAL_EN[general].en}): ${GENERAL_EN[general].means}; as ${kin}, ${KIN_EN[kin]}.`,

@@ -3,6 +3,7 @@ import type { GdPerson } from '../calendar/gooddays/person'
 import type { ArtId } from '../calendar/gooddays/types'
 import type { NameEntry } from '../systems/numerology/names'
 import { EN, type MatchWords } from './words'
+import type { MatchTone } from '../core/tone'
 
 /**
  * What the two people are to each other. Each art weighs its rules differently for each.
@@ -15,7 +16,7 @@ export const PURPOSES: Purpose[] = ['love', 'business', 'coworker', 'friend', 'p
 export type Bond = 'love' | 'work' | 'kin'
 export const bondOf = (p: Purpose): Bond => (p === 'love' ? 'love' : p === 'business' || p === 'coworker' ? 'work' : 'kin')
 export const isPurpose = (x: unknown): x is Purpose => PURPOSES.includes(x as Purpose)
-export type MatchTone = 'good' | 'mixed' | 'hard'
+export type { MatchTone } from '../core/tone'
 /** What a hard point is about, so the advice can group the arts' warnings and say what to do. */
 export type Topic = 'talk' | 'money' | 'pressure' | 'temper' | 'change' | 'plans' | 'space' | 'worry' | 'home' | 'luck' | 'health' | 'pace' | 'feelings'
 

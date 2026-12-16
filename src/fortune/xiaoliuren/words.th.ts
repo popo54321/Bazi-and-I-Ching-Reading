@@ -3,6 +3,7 @@
 import type { XlrWords } from './words'
 import type { PalaceName } from './xiaoliuren'
 import { ANIMAL_TH } from '../terms.th'
+import { XLR_TONE_WORD, wordsIn } from '../../core/tone'
 
 export const TH: XlrWords = {
   palace: {
@@ -93,7 +94,7 @@ export const TH: XlrWords = {
     health: 'อาการป่วย',
     dispute: 'การทะเลาะหรือเรื่องความ',
   },
-  tone: { good: 'ดี', mixed: 'ช้า', poor: 'ร้าย' },
+  tone: wordsIn(XLR_TONE_WORD, 'th'),
   timeLabel: (r) => (r.hourBranch ? `เดือน ${r.month} วันที่ ${r.day} ตามจันทรคติจีน ยาม${ANIMAL_TH[r.hourBranch]} (${r.hourBranch})` : ''),
   steps: (r) => {
     const at = (n: PalaceName) => `${TH.palace[n].en} (${n})`

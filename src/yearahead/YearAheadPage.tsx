@@ -5,21 +5,16 @@ import '../calendar/calendar.css'
 import './yearahead.css'
 import { usePerson } from '../people/usePerson'
 import { usePageArt } from '../systems/pageTheme'
-import { filterYear, fmtYmd, yearAhead, yearArts, type Tone, type YaMonth } from './yearAhead'
+import { filterYear, fmtYmd, yearAhead, yearArts, type YaMonth } from './yearAhead'
 import type { ArtId } from '../calendar/gooddays/types'
 import { YA_WORDS } from './words'
-import { pick, tr, useLang, type Lang, type Tr } from '../i18n/lang'
+import { pick, tr, useLang, type Lang } from '../i18n/lang'
 import { dateAtOffset } from '../core/time'
 import { KEYS, readJson, writeJson } from '../core/store'
+import { YEAR_TONE_WORD, type Tone } from '../core/tone'
 import { Head } from '../systems/PlainTerm'
 
-const TONE: Record<Tone, Tr> = {
-  good: { en: 'Good', th: 'ดี' },
-  mixed: { en: 'Mixed', th: 'กลาง ๆ' },
-  hard: { en: 'Hard', th: 'หนัก' },
-  neutral: { en: 'Not rated', th: 'ไม่ให้คะแนน' },
-}
-const toneWord = (t: Tone) => tr(TONE[t])
+const toneWord = (t: Tone) => tr(YEAR_TONE_WORD[t])
 
 /** Arts switched off with the filter, kept between visits. */
 function loadHidden(): ArtId[] {

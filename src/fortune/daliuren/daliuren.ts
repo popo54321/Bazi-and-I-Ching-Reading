@@ -9,6 +9,7 @@ import { Solar } from 'lunar-typescript'
 import { BRANCHES, BRANCH_INFO, CONTROLS, GENERATES, STEMS, STEM_INFO, type Branch, type Element, type Stem } from '../../core/ganzhi'
 import { pick, type Lang } from '../../i18n/lang'
 import { LIUREN_WORDS, type LiurenWords } from './words'
+import type { OracleTone } from '../../core/tone'
 
 const bi = (b: Branch) => BRANCHES.indexOf(b)
 const br = (n: number) => BRANCHES[((n % 12) + 12) % 12]
@@ -259,7 +260,7 @@ export function castLiuren(t: Moment): LiurenChart {
   return { ...buildChart(gz[0] as Stem, gz[1] as Branch, hour, general, `${gz}日 ${hour}時, ${GENERAL_NAME[general]} ${general} general (after ${qi.getName()})`), qi: qi.getName() }
 }
 
-export type LrTone = 'good' | 'mixed' | 'poor'
+export type LrTone = OracleTone
 
 export interface LrPoint {
   text: string

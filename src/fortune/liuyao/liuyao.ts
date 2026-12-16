@@ -9,6 +9,7 @@ import { BRANCHES, BRANCH_INFO, CONTROLS, GENERATES, SIX_COMBINE, STEMS, pairKey
 import { hexagramByLines, trigramByLines, type Hexagram, type Line, type Trigram } from '../../iching/data'
 import { pick, type Lang } from '../../i18n/lang'
 import { LIUYAO_WORDS, type LiuyaoWords, type Season } from './words'
+import type { OracleTone } from '../../core/tone'
 
 /** A coin throw: how many of the three coins landed heads (heads count 3, tails 2). */
 export type Throw = 0 | 1 | 2 | 3
@@ -232,7 +233,7 @@ function secureRandom(): number {
 
 // ---------- Judging the question ----------
 
-export type YaoTone = 'good' | 'mixed' | 'poor'
+export type YaoTone = OracleTone
 
 export interface YaoJudgement {
   topic: (typeof YAO_TOPICS)[number]

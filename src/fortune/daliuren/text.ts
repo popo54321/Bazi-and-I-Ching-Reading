@@ -1,7 +1,6 @@
 // The 大六壬 board as plain text, for copying into a chat.
 import { GENERAL_EN, METHOD_EN, leaning, type LiurenChart } from './daliuren'
-
-export const LR_TONE = { good: 'Leans good', mixed: 'Mixed', poor: 'Leans poor' }
+import { ORACLE_TONE_WORD } from '../../core/tone'
 
 export function liurenText(c: LiurenChart, question?: string): string {
   const l = leaning(c)
@@ -13,6 +12,6 @@ export function liurenText(c: LiurenChart, question?: string): string {
     `Method: ${c.method}${c.also.length ? ` (also ${c.also.join(', ')})` : ''}. ${METHOD_EN[c.method]}`,
     `Three transmissions: ${c.transmissions.map((t) => `${t.stem ?? '–'}${t.branch} ${t.general} ${GENERAL_EN[t.general].en} ${t.kin}${t.void ? ' void' : ''}`).join(' → ')}`,
     ...l.points.map((p) => `${p.weight > 0 ? '+' : p.weight < 0 ? '−' : '·'} ${p.text}`),
-    `Overall: ${LR_TONE[l.tone]}.`,
+    `Overall: ${ORACLE_TONE_WORD[l.tone].en}.`,
   ].join('\n')
 }
