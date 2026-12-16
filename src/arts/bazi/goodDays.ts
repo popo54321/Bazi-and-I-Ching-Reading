@@ -4,7 +4,7 @@
 import { CLASH_USE, godUse } from '../../calendar/gooddays/hourUse'
 import type { Tr } from '../../i18n/lang'
 import { Solar, type Lunar } from 'lunar-typescript'
-import { almanacFor, type Almanac, type AlmanacHour } from '../../calendar/almanac'
+import { almanacFor, type Almanac, type AlmanacHour } from '../../core/almanac/almanac'
 import { rateDay, type FindOptions } from './rateDay'
 import type { Purpose, Role } from '../../calendar/purposes'
 import { doubleHours } from '../../calendar/gooddays/doubleHours'

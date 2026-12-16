@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { computeChart, type ChartInput } from '../chart/engine/chart'
 import type { Lang } from '../i18n/lang'
-import BaziView from './bazi/BaziView'
+import BaziView from '../arts/bazi/BaziView'
 import SajuView from '../arts/saju/SajuView'
 import ZiweiView from '../arts/ziwei/ZiweiView'
 

@@ -2,8 +2,8 @@
 // suitable and unsuitable activities, the day's guardian god (Yellow or Black Path),
 // the 12 Officers, the 28 Mansions, good and bad spirits, and the hours.
 import { Solar } from 'lunar-typescript'
-import type { Branch, Stem } from '../core/ganzhi'
-import type { Lang } from '../i18n/lang'
+import type { Branch, Stem } from '../ganzhi'
+import type { Lang } from '../../i18n/lang'
 
 /** English for the almanac's activity words (simplified Chinese, as the library returns them). */
 export const ACTIVITY_EN: Record<string, string> = {

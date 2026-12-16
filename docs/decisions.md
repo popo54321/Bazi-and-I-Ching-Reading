@@ -18,4 +18,4 @@ Po gave Claude full authority to decide the open questions on 15 December 2026. 
 | 11 | Symbolic stars | Nobleman, Tai Ji, Intelligence, National Seal and Fortune Star from the Day and Year stems; Prosperity, Sword, Red Blossom, Golden Carriage and Study Hall from the Day stem; branch stars (Peach Blossom, Travelling Horse, Canopy, General, Robbing, Death God, Disaster) from the Year and Day branches; virtues and Heavenly Doctor from the month; Red Phoenix, Heavenly Happiness, Solitary and Lonesome from the Year branch; day-pillar stars (Kui Gang and others). | Classical references. Some sites also look up from the Month and Hour stems, so they list more stars. |
 | 12 | Palaces | Conception (胎元), Breath (胎息), Life (命宮) and Body (身宮) palaces, tested against lunar-typescript. | Standard extras for a complete chart. |
 
-The smaller calendar choices in `src/calendar/README.md` stay as they are.
+The smaller calendar choices in `src/core/almanac/README.md` stay as they are.

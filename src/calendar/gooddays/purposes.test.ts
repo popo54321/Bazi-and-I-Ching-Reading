@@ -2,7 +2,7 @@
 // own rules for the narrower purposes fire on the right days.
 import { describe, expect, it } from 'vitest'
 import { computeChart } from '../../chart/engine/chart'
-import { ACTIVITY_EN } from '../almanac'
+import { ACTIVITY_EN } from '../../core/almanac/almanac'
 import { PURPOSES, PURPOSE_GROUPS, forPurpose, purposeById, ruleId } from '../purposes'
 import { BANGKOK } from '../../arts/vedic/panchang'
 import { artDay } from './finder'

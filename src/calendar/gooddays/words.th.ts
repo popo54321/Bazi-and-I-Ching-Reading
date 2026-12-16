@@ -22,7 +22,7 @@ export const list = thaiList
 export const semi = (xs: string[]) => xs.join(' · ')
 
 // The almanac's own Thai activity words, so Good days and the almanac card say the same thing.
-export { ACTIVITY_TH } from '../almanac'
+export { ACTIVITY_TH } from '../../core/almanac/almanac'
 
 export { DAY_TH as DAY } from './weekdays'
 export { ANIMAL, GOD_TH, hourName } from './hours.th'

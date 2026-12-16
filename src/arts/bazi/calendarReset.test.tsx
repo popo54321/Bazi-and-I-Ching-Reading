@@ -13,8 +13,8 @@ vi.mock('../../i18n/lang', async (orig) => {
 })
 import { renderToString } from 'react-dom/server'
 import { inLang } from '../../golden/fixtures'
-import { CalendarView } from '../CalendarView'
-import { atDefaults, defaultSettings, resetCalendar, resetLoses } from '../calendarSettings'
+import { CalendarView } from './BaziCalendar'
+import { atDefaults, defaultSettings, resetCalendar, resetLoses } from './calendarSettings'
 import { browserUtcOffset, getSharedSettings, setSharedSettings } from '../../shared/settings'
 
 const SETTINGS = 'bazi-calendar-settings'

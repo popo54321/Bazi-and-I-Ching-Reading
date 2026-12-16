@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react'
-import ChartView from '../../chart/ChartView'
+import ChartView from './ChartView'
 import type { ChartResult } from '../../chart/engine/chart'
 import { toExportChart } from '../../chart/engine/toExport'
-import { CopyForClaudeButton } from '../../components/CopyForClaudeButton'
-import { baziReading } from '../../arts/bazi/reading'
+import { CopyForClaudeButton } from './CopyForClaudeButton'
+import { baziReading } from './reading'
 import { tr, useLang } from '../../i18n/lang'
 import ReadingView from '../../reading/ReadingView'
 

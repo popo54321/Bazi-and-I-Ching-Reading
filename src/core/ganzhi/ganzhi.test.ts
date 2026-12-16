@@ -4,7 +4,7 @@ import { natalInteractions } from '../../arts/bazi/natal'
 import type { PillarKey, SimplePillar } from '../../arts/bazi/pillars'
 import { relationsOf } from '../../arts/saju/relations'
 import { combines } from '../../arts/liuyao/liuyao'
-import { tenGod as exportTenGod } from '../../export/derive'
+import { tenGod as exportTenGod } from '../../arts/bazi/claude/derive'
 
 const P = (gz: string): Pillar => parsePillar(gz)
 const chart = (year: string, month: string, day: string, hour: string): SimplePillar[] =>

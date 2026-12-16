@@ -6,7 +6,7 @@ import { BRANCH_INFO, STEM_INFO, type Branch, type Stem, SIX_CLASH, pairKey } fr
 import type { SimplePillar } from './pillars'
 import type { StrengthResult } from './strength'
 import { assessPillar, type Verdict } from './flow'
-import { almanacFor, enActivity, type Almanac, type AlmanacHour } from '../../calendar/almanac'
+import { almanacFor, enActivity, type Almanac, type AlmanacHour } from '../../core/almanac/almanac'
 import type { Purpose } from '../../calendar/purposes'
 
 export interface HourPick {

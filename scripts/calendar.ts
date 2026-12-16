@@ -1,6 +1,6 @@
 // Usage: node scripts/calendar.ts <year> [--month 3] [--tz 7] [--chart "庚午 戊寅 甲子 丙寅"] [--format md|csv|json]
 // Chart order: year month day [hour]. Output goes to stdout.
-import { getCalendar, getSolarTerms, parseChart, toCsv, toJson, toMarkdown } from '../src/calendar/index.ts';
+import { getCalendar, getSolarTerms, parseChart, toCsv, toJson, toMarkdown } from '../src/core/almanac/index.ts';
 
 const args = process.argv.slice(2);
 const flag = (name: string) => {

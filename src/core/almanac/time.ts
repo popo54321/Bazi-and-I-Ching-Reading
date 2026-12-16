@@ -48,7 +48,7 @@ export const formatDate = (t: Pick<LocalDateTime, 'year' | 'month' | 'day'>) => 
 export const formatTime = (t: LocalDateTime) => `${pad(t.hour)}:${pad(t.minute)}`;
 export const formatDateTime = (t: LocalDateTime) => `${formatDate(t)} ${formatTime(t)}`;
 
-export { daysInMonth } from '../core/time/date.ts';
+export { daysInMonth } from '../time/date.ts';
 
 export function formatOffset(offset: number): string {
   const sign = offset < 0 ? '-' : '+';

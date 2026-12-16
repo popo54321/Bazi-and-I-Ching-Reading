@@ -1,6 +1,6 @@
 // Flying Stars feng shui's Good days words in Thai (see goodDaysWords.ts). Chinese terms stay
 // in Chinese; directions and animals use the art's own Thai names.
-import { OFFICER_TH, thActivity as act } from '../../calendar/almanac'
+import { OFFICER_TH, thActivity as act } from '../../core/almanac/almanac'
 import { addTerm, joinTermed, withTerm } from '../../calendar/gooddays/term'
 import { ANIMAL } from '../../calendar/gooddays/hours.th'
 import type { Branch } from '../../core/ganzhi'

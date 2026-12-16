@@ -18,10 +18,11 @@ npm run build    # production build
 ## Layout
 
 - `src/shared/ganzhi.ts` – stems, branches, elements, hidden stems, ten gods (shared by all features)
-- `src/arts/bazi/` – Bazi: analysis, reading and words, Good days, Year ahead, Compatibility, Export section and lucky colours
-- `src/chart/` – Bazi chart page; maths in `src/chart/engine/`
-- `src/calendar/` – Bazi calendar for any year
-- `src/export/` – Bazi chart text export; `src/export/calendar/` – the Export tab: one Markdown document for Claude with any arts' profiles and day-by-day calendar over a chosen period
+- `src/arts/bazi/` – Bazi: chart page, almanac calendar page, analysis, reading and words, Good days, Year ahead, Compatibility, Export section, lucky colours and the chart text export for Claude (`claude/`)
+- `src/core/almanac/` – the Chinese almanac and day-by-day Bazi calendar for any year (no React; the command-line calendar `scripts/calendar.ts` uses it)
+- `src/chart/` – the birth details form; maths in `src/chart/engine/`
+- `src/calendar/` – the Calendar and Good days tabs
+- `src/export/calendar/` – the Export tab: one Markdown document for Claude with any arts' profiles and day-by-day calendar over a chosen period
 - `src/people/` – saved people, download and load
 - `src/systems/` – each art in its own folder, the groups by tradition (`groups.ts`), the group page with its "Read together" summary (`GroupPage.tsx`, `together.ts`) and the per-art themes (`themes.ts`)
 - `src/astro/` – Western planet positions and houses

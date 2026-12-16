@@ -2,7 +2,7 @@
 // natal palace that governs the purpose (夫妻 for a wedding, 財帛 for money, 遷移 for travel, 官祿
 // for work…), then the hour (流時) whose stem brings 化祿 to that palace.
 import { ZIWEI_USE } from '../../calendar/gooddays/hourUse'
-import { HOUR_RANGES } from '../../calendar/almanac'
+import { HOUR_RANGES } from '../../core/almanac/almanac'
 import { BRANCHES, STEMS, type Branch, type Stem } from '../../core/ganzhi'
 import { palaceOf, sanFang, type PalaceName, type ZiweiChart } from './chart'
 import { mod } from './stars'

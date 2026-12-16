@@ -1,6 +1,6 @@
 // The Flying Star calendar: daily star, Tong Shu officer and good or bad days
 // for moving, renovating and starting work.
-import { almanacFor } from '../../calendar/almanac'
+import { almanacFor } from '../../core/almanac/almanac'
 import { dayStar, type Star, type YMD } from '../../core/luoshu'
 import { pick, type Lang } from '../../i18n/lang'
 import { BRANCHES } from './flyingstars'

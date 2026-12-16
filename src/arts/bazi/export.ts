@@ -1,13 +1,13 @@
 // Bazi's section of the calendar export: the Bazi chart with the Chinese almanac. Zi Wei Dou Shu's
 // section is in src/arts/ziwei/export.ts and Flying Stars' in src/arts/flyingstars/export.ts.
-import { almanacFor, enActivity, OFFICER_EN } from '../../calendar/almanac'
-import { getCalendar, type CalendarDay } from '../../calendar/days'
+import { almanacFor, enActivity, OFFICER_EN } from '../../core/almanac/almanac'
+import { getCalendar, type CalendarDay } from '../../core/almanac/days'
 import { zoneOffsetMinutes } from '../../chart/engine/time'
 import { toExportChart } from '../../chart/engine/toExport'
 import { baziReading } from './reading'
 import { assessPillar, type FlowAssessment } from './flow'
 import { TEN_GOD_EN, pillarText } from '../../core/ganzhi'
-import { formatChartForClaude } from '../../export/formatForClaude'
+import { formatChartForClaude } from './claude/formatForClaude'
 import { byMonths, offsetLabel, type ExportCtx, type ExportPerson } from '../../export/calendar/context'
 import { dashList as list } from '../../core/text'
 import { WEEKDAY, type DayRef } from '../../export/calendar/range'
