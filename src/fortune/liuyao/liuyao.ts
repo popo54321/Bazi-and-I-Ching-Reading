@@ -7,6 +7,8 @@
 import { Solar } from 'lunar-typescript'
 import { BRANCHES, BRANCH_INFO, CONTROLS, GENERATES, STEMS, type Branch, type Element, type Stem } from '../../shared/ganzhi'
 import { hexagramByLines, trigramByLines, type Hexagram, type Line, type Trigram } from '../../iching/data'
+import { pick, type Lang } from '../../i18n/lang'
+import { LIUYAO_WORDS, type Season } from './words'
 
 /** A coin throw: how many of the three coins landed heads (heads count 3, tails 2). */
 export type Throw = 0 | 1 | 2 | 3
@@ -242,12 +244,12 @@ export interface YaoJudgement {
 }
 
 /** How the month treats an element: 旺 same, 相 fed by it, 休 feeding it, 囚 fighting it, 死 controlled by it. */
-function monthStrength(e: Element, month: Element): { word: string; weight: number } {
-  if (e === month) return { word: 'in season (旺)', weight: 2 }
-  if (GENERATES[month] === e) return { word: 'fed by the month (相)', weight: 1 }
-  if (GENERATES[e] === month) return { word: 'resting (休)', weight: 0 }
-  if (CONTROLS[e] === month) return { word: 'trapped (囚)', weight: -1 }
-  return { word: 'out of season (死)', weight: -2 }
+function monthStrength(e: Element, month: Element): { season: Season; weight: number } {
+  if (e === month) return { season: '旺', weight: 2 }
+  if (GENERATES[month] === e) return { season: '相', weight: 1 }
+  if (GENERATES[e] === month) return { season: '休', weight: 0 }
+  if (CONTROLS[e] === month) return { season: '囚', weight: -1 }
+  return { season: '死', weight: -2 }
 }
 
 /** The hidden line (伏神): the relative at the same place in the palace's pure hexagram, when the cast lacks it. */
@@ -259,7 +261,9 @@ function hiddenLine(c: YaoCast, rel: Relative): YaoLine | null {
   return { ...c.lines[i], stem: nj[i].stem, branch: nj[i].branch, element: el(nj[i].branch), relative: rel, moving: false, changed: undefined, void: c.voids.includes(nj[i].branch), world: false, response: false }
 }
 
-export function judge(c: YaoCast, topicId: YaoTopic): YaoJudgement {
+export function judge(c: YaoCast, topicId: YaoTopic, lang: Lang = 'en'): YaoJudgement {
+  const w = pick(LIUYAO_WORDS, lang)
+  const p = w.point
   const topic = YAO_TOPICS.find((t) => t.id === topicId) ?? YAO_TOPICS[0]
   const points: YaoJudgement['points'] = []
   const add = (text: string, weight: number) => points.push({ text, weight })
@@ -268,8 +272,8 @@ export function judge(c: YaoCast, topicId: YaoTopic): YaoJudgement {
   else {
     const found = c.lines.filter((l) => l.relative === topic.use)
     // Prefer a moving one, then the one on the world or response line, then the first.
-    const pick = found.find((l) => l.moving) ?? found.find((l) => l.world || l.response) ?? found[0]
-    if (pick) use = { line: pick, hidden: false }
+    const chosen = found.find((l) => l.moving) ?? found.find((l) => l.world || l.response) ?? found[0]
+    if (chosen) use = { line: chosen, hidden: false }
     else {
       const h = hiddenLine(c, topic.use)
       if (h) use = { line: h, hidden: true }
@@ -277,47 +281,48 @@ export function judge(c: YaoCast, topicId: YaoTopic): YaoJudgement {
   }
   if (!use) return { topic, use, points, score: 0, tone: 'mixed' }
   const u = use.line
-  const name = `${topic.use === '世' ? 'The world line' : topic.use} (${u.stem}${u.branch} ${u.element}, line ${u.pos})`
-  if (use.hidden) add(`${topic.use} does not show in the hexagram, so it is read hidden (伏神) under line ${u.pos}: the matter is not yet in plain view.`, -1)
+  const name = p.name({ world: topic.use === '世', relative: topic.use, stem: u.stem, branch: u.branch, element: u.element, pos: u.pos })
+  if (use.hidden) add(p.hidden(topic.use, u.pos), -1)
 
   const m = monthStrength(u.element, el(c.month))
-  add(`${name} is ${m.word} in the ${c.month} month.`, m.weight)
-  if (clashes(u.branch, c.month)) add(`The ${c.month} month clashes ${u.branch}: broken by the month (月破), so it has little strength now.`, -2)
+  add(p.month(name, w.season[m.season], c.month), m.weight)
+  if (clashes(u.branch, c.month)) add(p.monthBreak(c.month, u.branch), -2)
   const d = el(c.day.branch)
-  if (d === u.element) add(`The ${c.day.stem}${c.day.branch} day has the same element and props it up.`, 1)
-  else if (GENERATES[d] === u.element) add(`The ${c.day.stem}${c.day.branch} day feeds it.`, 1)
-  else if (CONTROLS[d] === u.element) add(`The ${c.day.stem}${c.day.branch} day controls it.`, -1)
+  const dayGz = `${c.day.stem}${c.day.branch}`
+  if (d === u.element) add(p.daySame(dayGz), 1)
+  else if (GENERATES[d] === u.element) add(p.dayFeeds(dayGz), 1)
+  else if (CONTROLS[d] === u.element) add(p.dayControls(dayGz), -1)
   if (clashes(u.branch, c.day.branch)) {
-    if (m.weight > 0 && !u.moving) add(`The day clashes it; as it is strong this stirs it into action (暗動).`, 0.5)
-    else if (!u.moving) add(`The day clashes it while it is weak: broken by the day (日破).`, -1)
+    if (m.weight > 0 && !u.moving) add(p.dayStirs, 0.5)
+    else if (!u.moving) add(p.dayBreaks, -1)
   }
-  if (u.void) add(`It is void (旬空) this ten-day week (${c.voids.join('')} are void): what you ask about is not there yet. It fills when the week turns or its branch is clashed.`, -1)
+  if (u.void) add(p.void(c.voids.join('')), -1)
 
   if (u.moving && u.changed) {
     const ce = u.changed.element
-    if (GENERATES[ce] === u.element) add(`It moves and turns into ${u.changed.branch}, which feeds it back (回頭生): it gains as it changes.`, 1.5)
-    else if (CONTROLS[ce] === u.element) add(`It moves and turns into ${u.changed.branch}, which controls it (回頭克): it is undone as it changes.`, -2)
-    else if (clashes(u.branch, u.changed.branch)) add(`It moves and turns into ${u.changed.branch}, which clashes it (化沖): the matter shifts and may break off.`, -1)
-    else add(`It moves (to ${u.changed.branch}): the matter is under way.`, 0.5)
+    if (GENERATES[ce] === u.element) add(p.turnFeeds(u.changed.branch), 1.5)
+    else if (CONTROLS[ce] === u.element) add(p.turnControls(u.changed.branch), -2)
+    else if (clashes(u.branch, u.changed.branch)) add(p.turnClashes(u.changed.branch), -1)
+    else add(p.turnMoves(u.changed.branch), 0.5)
   }
   for (const l of c.lines) {
     if (!l.moving || l.pos === u.pos) continue
-    if (GENERATES[l.element] === u.element) add(`Line ${l.pos}, ${l.relative} ${l.branch}, moves and feeds it (元神動): help is coming.`, 1)
-    else if (CONTROLS[l.element] === u.element) add(`Line ${l.pos}, ${l.relative} ${l.branch}, moves and attacks it (忌神動): something works against you.`, -1.5)
+    if (GENERATES[l.element] === u.element) add(p.lineFeeds(l.pos, l.relative, l.branch), 1)
+    else if (CONTROLS[l.element] === u.element) add(p.lineAttacks(l.pos, l.relative, l.branch), -1.5)
   }
   if (topic.id === 'dispute' || topic.id === 'love-woman' || topic.id === 'love-man' || topic.id === 'money') {
-    const w = c.lines.find((l) => l.world)!
+    const wl = c.lines.find((l) => l.world)!
     const r = c.lines.find((l) => l.response)!
-    if (GENERATES[r.element] === w.element) add(`The response line 應 (the other side) feeds the world line 世 (you): they lean towards you.`, 1)
-    else if (CONTROLS[r.element] === w.element) add(`The response line 應 (the other side) controls the world line 世 (you): they hold the upper hand.`, -1)
-    else if (combines(w.branch, r.branch)) add(`The world and response lines combine (六合): the two sides can come together.`, 1)
-    else if (clashes(w.branch, r.branch)) add(`The world and response lines clash: the two sides pull apart.`, -1)
+    if (GENERATES[r.element] === wl.element) add(p.responseFeeds, 1)
+    else if (CONTROLS[r.element] === wl.element) add(p.responseControls, -1)
+    else if (combines(wl.branch, r.branch)) add(p.combine, 1)
+    else if (clashes(wl.branch, r.branch)) add(p.clash, -1)
   }
   if (topic.id === 'health') {
     const ghost = c.lines.find((l) => l.relative === '官鬼' && l.moving)
     const cure = c.lines.find((l) => l.relative === '子孫' && l.moving)
-    if (ghost) add(`官鬼, the illness, moves on line ${ghost.pos}: the trouble is active.`, -1)
-    if (cure) add(`子孫, the cure, moves on line ${cure.pos}: treatment works.`, 1)
+    if (ghost) add(p.illness(ghost.pos), -1)
+    if (cure) add(p.cure(cure.pos), 1)
   }
   const score = points.reduce((s, p) => s + p.weight, 0)
   return { topic, use, points, score, tone: score >= 2 ? 'good' : score <= -2 ? 'poor' : 'mixed' }

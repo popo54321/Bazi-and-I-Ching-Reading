@@ -1,7 +1,9 @@
 // The 小六壬 page: count the lunar month, day and hour round six places on the hand.
 import { useMemo, useState } from 'react'
 import CopyText from '../../systems/CopyText'
+import { pick, tr, useLang } from '../../i18n/lang'
 import { castByTime, countPalaces, PALACES, XLR_TOPICS, type Moment, type XlrResult, type XlrTopic } from './xiaoliuren'
+import { EN, XLR_WORDS } from './words'
 import '../../iching/plum.css'
 import '../../people/people.css'
 import './xiaoliuren.css'
@@ -16,7 +18,7 @@ function fromLocal(s: string): Moment | null {
   const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(s)
   return m ? { year: +m[1], month: +m[2], day: +m[3], hour: +m[4], minute: +m[5] } : null
 }
-const TONE = { good: 'Good', mixed: 'Slow', poor: 'Poor' }
+const TONE = EN.tone
 
 /**
  * The six places as they sit on the left hand: 大安 at the base of the index finger, 留連 its tip,
@@ -34,7 +36,7 @@ const SPOTS: [number, number][] = [
 
 function Hand({ r }: { r: XlrResult }) {
   return (
-    <svg viewBox="0 0 200 210" className="xlr-hand" role="img" aria-label={`Counted to ${r.palace.name}`}>
+    <svg viewBox="0 0 200 210" className="xlr-hand" role="img" aria-label={tr({ en: `Counted to ${r.palace.name}`, th: `นับมาหยุดที่ ${r.palace.name}` })}>
       {SPOTS.map(([x, y], i) => {
         const p = PALACES[i]
         const stop = r.steps.indexOf(p.name)
@@ -70,6 +72,8 @@ function resultText(r: XlrResult, topic: XlrTopic, question: string): string {
 }
 
 export default function XiaoLiuRenPage() {
+  const [lang] = useLang()
+  const w = pick(XLR_WORDS, lang)
   const [question, setQuestion] = useState('')
   const [topic, setTopic] = useState<XlrTopic>('general')
   const [method, setMethod] = useState<'time' | 'numbers'>('time')
@@ -82,11 +86,11 @@ export default function XiaoLiuRenPage() {
     setError('')
     if (method === 'time') {
       const m = fromLocal(when)
-      if (!m) return setError('Pick a date and time.')
+      if (!m) return setError(tr({ en: 'Pick a date and time.', th: 'เลือกวันและเวลาก่อน' }))
       return setShown({ r: castByTime(m), topic, question: question.trim() })
     }
     const n = [nums.a, nums.b, nums.c].map((x) => Math.trunc(Number(x)))
-    if (!n.every((x) => x > 0)) return setError('Enter three whole numbers above 0.')
+    if (!n.every((x) => x > 0)) return setError(tr({ en: 'Enter three whole numbers above 0.', th: 'ใส่จำนวนเต็มที่มากกว่า 0 สามตัว' }))
     setShown({ r: countPalaces(n[0], n[1], n[2]), topic, question: question.trim() })
   }
   const r = shown?.r
@@ -95,45 +99,46 @@ export default function XiaoLiuRenPage() {
   return (
     <div className="plum-page">
       <section className="card">
-        <h2>小六壬 · Small Six Ren (finger reckoning)</h2>
+        <h2>{tr({ en: '小六壬 · Small Six Ren (finger reckoning)', th: '小六壬 · เสี่ยวลิ่วเหริน (นับนิ้ว)' })}</h2>
         <p>
-          A quick answer counted on the fingers, credited by tradition to Li Chunfeng 李淳風 of the Tang dynasty and also called 馬前課, “the reading before
-          the horse”, because it can be done in the saddle. Six places on the hand each give an answer; the lunar month, day and hour decide where the count
-          stops.
+          {tr({
+            en: 'A quick answer counted on the fingers, credited by tradition to Li Chunfeng 李淳風 of the Tang dynasty and also called 馬前課, “the reading before the horse”, because it can be done in the saddle. Six places on the hand each give an answer; the lunar month, day and hour decide where the count stops.',
+            th: 'คำตอบเร็วที่นับเอาบนนิ้วมือ ตำนานว่าเป็นของหลี่ฉุนเฟิง 李淳風 สมัยราชวงศ์ถัง อีกชื่อคือ 馬前課 “ดูหน้าม้า” เพราะนั่งบนหลังม้าก็นับได้ บนมือมีหกจุด แต่ละจุดให้คำตอบต่างกัน เดือน วัน และยามตามจันทรคติเป็นตัวกำหนดว่าจะนับไปหยุดที่จุดไหน',
+          })}
         </p>
         <div className="plum-form">
           <label>
-            Your question (optional, not saved)
-            <input type="text" className="question" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Will the parcel arrive this week?" />
+            {tr({ en: 'Your question (optional, not saved)', th: 'คำถามของคุณ (ไม่ใส่ก็ได้ ไม่มีการบันทึก)' })}
+            <input type="text" className="question" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={tr({ en: 'Will the parcel arrive this week?', th: 'พัสดุจะมาถึงในสัปดาห์นี้ไหม' })} />
           </label>
           <div className="row">
             <label>
-              Kind of question
+              {tr({ en: 'Kind of question', th: 'เรื่องที่ถาม' })}
               <select value={topic} onChange={(e) => setTopic(e.target.value as XlrTopic)}>
                 {XLR_TOPICS.map((t) => (
                   <option key={t.id} value={t.id}>
-                    {t.en}
+                    {w.topic[t.id]}
                   </option>
                 ))}
               </select>
             </label>
           </div>
           <div className="methods">
-            <span className="small muted">Count by:</span>
+            <span className="small muted">{tr({ en: 'Count by:', th: 'นับจาก:' })}</span>
             <button className={`person-chip${method === 'time' ? ' active' : ''}`} onClick={() => setMethod('time')}>
-              the time you ask
+              {tr({ en: 'the time you ask', th: 'เวลาที่ถาม' })}
             </button>
             <button className={`person-chip${method === 'numbers' ? ' active' : ''}`} onClick={() => setMethod('numbers')}>
-              three numbers
+              {tr({ en: 'three numbers', th: 'ตัวเลขสามตัว' })}
             </button>
           </div>
           {method === 'time' ? (
             <label>
-              Time you ask
+              {tr({ en: 'Time you ask', th: 'เวลาที่ถาม' })}
               <span>
                 <input type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} />{' '}
                 <button className="link" onClick={() => setWhen(toLocal(nowMoment()))}>
-                  now
+                  {tr({ en: 'now', th: 'ตอนนี้' })}
                 </button>
               </span>
             </label>
@@ -141,7 +146,7 @@ export default function XiaoLiuRenPage() {
             <div className="row">
               {(['a', 'b', 'c'] as const).map((k, i) => (
                 <label key={k}>
-                  {['First', 'Second', 'Third'][i]} number
+                  {tr({ en: `${['First', 'Second', 'Third'][i]} number`, th: `ตัวเลขตัวที่ ${i + 1}` })}
                   <input type="text" inputMode="numeric" size={6} value={nums[k]} onChange={(e) => setNums({ ...nums, [k]: e.target.value.replace(/\D/g, '') })} />
                 </label>
               ))}
@@ -149,13 +154,19 @@ export default function XiaoLiuRenPage() {
           )}
           <p className="small muted">
             {method === 'time'
-              ? 'The first lunar month starts at 大安. Count on to the month, then count the lunar day starting from that place, then the double hour (子 is 1, 丑 2 and so on).'
-              : 'Three numbers that come to mind stand in for the month, the day and the hour, and are counted the same way.'}
+              ? tr({
+                  en: 'The first lunar month starts at 大安. Count on to the month, then count the lunar day starting from that place, then the double hour (子 is 1, 丑 2 and so on).',
+                  th: 'เดือนอ้าย (เดือนแรกตามจันทรคติ) เริ่มที่ 大安 นับต่อไปจนถึงเดือนที่ถาม จากจุดนั้นนับวันตามจันทรคติ แล้วนับยามต่อ (ยามชวด 子 เป็น 1 ยามฉลู 丑 เป็น 2 ไล่ไปเรื่อย ๆ)',
+                })
+              : tr({
+                  en: 'Three numbers that come to mind stand in for the month, the day and the hour, and are counted the same way.',
+                  th: 'ตัวเลขสามตัวที่นึกขึ้นมาใช้แทนเดือน วัน และยาม แล้วนับแบบเดียวกัน',
+                })}
           </p>
           {error && <p className="error">{error}</p>}
           <div>
             <button className="btn" onClick={cast}>
-              Count
+              {tr({ en: 'Count', th: 'นับ' })}
             </button>
           </div>
         </div>
@@ -168,23 +179,23 @@ export default function XiaoLiuRenPage() {
               <Hand r={r} />
               <div>
                 <h3>
-                  {r.palace.name} <span className="small muted">{r.palace.pinyin}, {r.palace.en}</span>{' '}
-                  <span className={`xlr-tone ${r.palace.tone}`}>{TONE[r.palace.tone]}</span>
+                  {r.palace.name} <span className="small muted">{w.palace[r.palace.name].sound}, {w.palace[r.palace.name].en}</span>{' '}
+                  <span className={`xlr-tone ${r.palace.tone}`}>{w.tone[r.palace.tone]}</span>
                 </h3>
-                <p>{r.palace.plain}</p>
+                <p>{w.palace[r.palace.name].plain}</p>
                 <p>
-                  <b>{XLR_TOPICS.find((t) => t.id === shown.topic)?.en}:</b> {r.palace.answers[shown.topic]}
+                  <b>{w.topic[shown.topic]}:</b> {w.palace[r.palace.name].answers[shown.topic]}
                 </p>
               </div>
             </div>
             <p className="small muted">
-              {r.label ? `${r.label}. ` : ''}Month {r.month} stops at {r.steps[0]}, day {r.day} at {r.steps[1]}, hour {r.hour} at {r.steps[2]}. The small
-              numbers on the hand mark each stop.
+              {r.label ? `${w.timeLabel(r)}${lang === 'th' ? ' · ' : '. '}` : ''}
+              {w.steps(r)}
             </p>
             <p className="small xlr-verse">{r.palace.verse}</p>
-            <p className="small muted">The verse as commonly printed; the wording varies a little between books.</p>
+            <p className="small muted">{tr({ en: 'The verse as commonly printed; the wording varies a little between books.', th: 'บทกลอนตามที่พิมพ์กันทั่วไป ถ้อยคำในแต่ละเล่มต่างกันเล็กน้อย' })}</p>
           </section>
-          <CopyText text={text} label="Copy the answer" />
+          <CopyText text={text} label={tr({ en: 'Copy the answer', th: 'คัดลอกคำตอบ' })} />
         </>
       )}
     </div>

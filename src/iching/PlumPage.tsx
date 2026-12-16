@@ -5,7 +5,9 @@ import HexagramFigure from './HexagramFigure'
 import { readPlumBlossom, type CastInput, type CastMethod, type Moment } from './cast'
 import { DIRECTIONS, SIGN_GROUPS, splitWords } from './signs'
 import { plumReading, plumText } from './reading'
-import { TOPICS, TOPIC_EN, type Topic } from './texts'
+import { TOPICS, type Topic } from './texts'
+import { pick, tr, useLang } from '../i18n/lang'
+import { PLUM_WORDS } from './words'
 import './plum.css'
 import '../people/people.css'
 
@@ -51,30 +53,32 @@ export default function PlumPage() {
   const [cast, setCast] = useState<Saved | null>(null)
   const [history, setHistory] = useState<Saved[]>(loadHistory)
   const [error, setError] = useState('')
+  const [lang] = useLang()
+  const w = pick(PLUM_WORDS, lang)
 
   const result = useMemo(() => (cast ? readPlumBlossom(cast.input, cast.when) : null), [cast])
-  const reading = useMemo(() => (result && cast ? plumReading(result, cast.topic, cast.question || undefined) : null), [result, cast])
+  const reading = useMemo(() => (result && cast ? plumReading(result, cast.topic, cast.question || undefined, lang) : null), [result, cast, lang])
 
   const doCast = () => {
     setError('')
     const m = fromLocal(when)
-    if (!m) return setError('Pick a date and time.')
+    if (!m) return setError(tr({ en: 'Pick a date and time.', th: 'เลือกวันและเวลา' }))
     let input: CastInput
     const n = (x: string) => Math.trunc(Number(x))
     if (method === 'time') input = { method: 'time', ...m }
     else if (method === 'numbers') {
-      if (!(n(nums.a) > 0 && n(nums.b) > 0)) return setError('Enter two whole numbers above 0.')
+      if (!(n(nums.a) > 0 && n(nums.b) > 0)) return setError(tr({ en: 'Enter two whole numbers above 0.', th: 'ใส่จำนวนเต็มที่มากกว่า 0 สองตัว' }))
       input = { method: 'numbers', a: n(nums.a), b: n(nums.b), addHour: m }
     } else if (method === 'three-numbers') {
-      if (!(n(nums.a) > 0 && n(nums.b) > 0 && n(nums.c) > 0)) return setError('Enter three whole numbers above 0.')
+      if (!(n(nums.a) > 0 && n(nums.b) > 0 && n(nums.c) > 0)) return setError(tr({ en: 'Enter three whole numbers above 0.', th: 'ใส่จำนวนเต็มที่มากกว่า 0 สามตัว' }))
       input = { method: 'three-numbers', a: n(nums.a), b: n(nums.b), c: n(nums.c) }
     } else if (method === 'count') {
-      if (!(n(count) > 0)) return setError('Enter how many you counted, a whole number above 0.')
+      if (!(n(count) > 0)) return setError(tr({ en: 'Enter how many you counted, a whole number above 0.', th: 'ใส่จำนวนที่นับได้ เป็นจำนวนเต็มที่มากกว่า 0' }))
       input = { method: 'count', n: n(count), addHour: m }
     } else if (method === 'sign') {
       input = { method: 'sign', sign, direction, addHour: m }
     } else {
-      if (!splitWords(word)) return setError('Enter a word or name with at least two letters.')
+      if (!splitWords(word)) return setError(tr({ en: 'Enter a word or name with at least two letters.', th: 'ใส่คำหรือชื่อที่มีอย่างน้อยสองตัวอักษร' }))
       input = { method: 'word', text: word.trim() }
     }
     const s: Saved = { at: new Date().toISOString(), question: question.trim(), topic, input, when: m }
@@ -87,45 +91,51 @@ export default function PlumPage() {
   return (
     <div className="plum-page">
       <section className="card">
-        <h2>梅花易數 · Plum Blossom I Ching</h2>
+        <h2>梅花易數 · {tr({ en: 'Plum Blossom I Ching', th: 'เหมยฮัวอี้ชู่' })}</h2>
         <p>
-          Hold one clear question in mind, then cast. Plum Blossom I Ching was set down by the Song dynasty sage Shao Yong (邵雍). Instead of coins or yarrow stalks it uses the moment you ask, or numbers that come to you, to build a hexagram from the I Ching (易經), then reads it through the five elements.
+          {tr({
+            en: 'Hold one clear question in mind, then cast. Plum Blossom I Ching was set down by the Song dynasty sage Shao Yong (邵雍). Instead of coins or yarrow stalks it uses the moment you ask, or numbers that come to you, to build a hexagram from the I Ching (易經), then reads it through the five elements.',
+            th: 'ตั้งคำถามให้ชัดไว้ในใจหนึ่งข้อ แล้วกดเสี่ยงทาย เหมยฮัวอี้ชู่เป็นวิชาของเซ่าหยง (邵雍) ปราชญ์สมัยราชวงศ์ซ่ง แทนที่จะโยนเหรียญหรือใช้ก้านหญ้า วิชานี้ใช้เวลาที่คุณถาม หรือตัวเลขที่ผุดขึ้นมา สร้างเป็นกว้าจากคัมภีร์อี้จิง (易經) แล้วอ่านผ่านธาตุทั้งห้า',
+          })}
         </p>
         <p className="small muted">
-          Good at: quick, specific answers about one matter, with a likely outcome and timing. Limits: it answers the question asked, not your whole life; ask once and do not keep recasting the same question, as the classic itself warns.
+          {tr({
+            en: 'Good at: quick, specific answers about one matter, with a likely outcome and timing. Limits: it answers the question asked, not your whole life; ask once and do not keep recasting the same question, as the classic itself warns.',
+            th: 'เก่งเรื่อง: ตอบเรื่องใดเรื่องหนึ่งได้เร็วและตรงจุด บอกผลที่น่าจะเกิดและช่วงเวลา ข้อจำกัด: ตอบเฉพาะคำถามที่ถาม ไม่ใช่ทั้งชีวิต ถามครั้งเดียวพอ อย่าเสี่ยงซ้ำในคำถามเดิม ตำราเองก็เตือนไว้อย่างนั้น',
+          })}
         </p>
         <div className="plum-form">
           <label>
-            Your question (optional, kept only in this browser)
-            <input type="text" className="question" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Will the new job offer work out?" />
+            {tr({ en: 'Your question (optional, kept only in this browser)', th: 'คำถามของคุณ (ไม่ใส่ก็ได้ เก็บไว้ในเบราว์เซอร์นี้เท่านั้น)' })}
+            <input type="text" className="question" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={tr({ en: 'Will the new job offer work out?', th: 'งานใหม่ที่เขาเสนอมาจะไปได้ดีไหม' })} />
           </label>
           <div className="row">
             <label>
-              Kind of question
+              {tr({ en: 'Kind of question', th: 'หมวดคำถาม' })}
               <select value={topic} onChange={(e) => setTopic(e.target.value as Topic)}>
                 {TOPICS.map((t) => (
-                  <option key={t} value={t}>{TOPIC_EN[t]}</option>
+                  <option key={t} value={t}>{w.topic[t]}</option>
                 ))}
               </select>
             </label>
             <label>
-              Time you ask
+              {tr({ en: 'Time you ask', th: 'เวลาที่ถาม' })}
               <span>
                 <input type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} />{' '}
-                <button className="link" onClick={() => setWhen(toLocal(nowMoment()))}>now</button>
+                <button className="link" onClick={() => setWhen(toLocal(nowMoment()))}>{tr({ en: 'now', th: 'ตอนนี้' })}</button>
               </span>
             </label>
           </div>
           <div className="methods">
-            <span className="small muted">Cast by:</span>
+            <span className="small muted">{tr({ en: 'Cast by:', th: 'เสี่ยงจาก:' })}</span>
             {(
               [
-                ['time', 'the time you ask'],
-                ['sign', 'a sign you notice'],
-                ['count', 'a count of things or sounds'],
-                ['word', 'a word or name'],
-                ['numbers', 'two numbers'],
-                ['three-numbers', 'three numbers'],
+                ['time', tr({ en: 'the time you ask', th: 'เวลาที่ถาม' })],
+                ['sign', tr({ en: 'a sign you notice', th: 'สิ่งที่สังเกตเห็น' })],
+                ['count', tr({ en: 'a count of things or sounds', th: 'นับสิ่งของหรือเสียง' })],
+                ['word', tr({ en: 'a word or name', th: 'คำหรือชื่อ' })],
+                ['numbers', tr({ en: 'two numbers', th: 'ตัวเลขสองตัว' })],
+                ['three-numbers', tr({ en: 'three numbers', th: 'ตัวเลขสามตัว' })],
               ] as [Method, string][]
             ).map(([m, l]) => (
               <button key={m} className={`person-chip${method === m ? ' active' : ''}`} onClick={() => setMethod(m)}>
@@ -136,7 +146,7 @@ export default function PlumPage() {
           {method === 'count' && (
             <div className="row">
               <label>
-                How many
+                {tr({ en: 'How many', th: 'นับได้เท่าไร' })}
                 <input type="text" inputMode="numeric" size={6} value={count} onChange={(e) => setCount(e.target.value.replace(/\D/g, ''))} />
               </label>
             </div>
@@ -144,13 +154,13 @@ export default function PlumPage() {
           {method === 'sign' && (
             <div className="row">
               <label>
-                What you noticed
+                {tr({ en: 'What you noticed', th: 'สิ่งที่เห็น' })}
                 <select value={sign} onChange={(e) => setSign(e.target.value)}>
                   {SIGN_GROUPS.map((g) => (
-                    <optgroup key={g.id} label={g.name}>
+                    <optgroup key={g.id} label={w.signGroup[g.id]}>
                       {g.signs.map((x, i) => (
                         <option key={i} value={`${g.id}:${i}`}>
-                          {x.en} {x.zh}
+                          {w.sign[g.id][i]} {x.zh}
                         </option>
                       ))}
                     </optgroup>
@@ -158,11 +168,11 @@ export default function PlumPage() {
                 </select>
               </label>
               <label>
-                Where it was, or where it came from
+                {tr({ en: 'Where it was, or where it came from', th: 'เห็นที่ทิศไหน หรือมาจากทิศไหน' })}
                 <select value={direction} onChange={(e) => setDirection(e.target.value)}>
                   {DIRECTIONS.map((d) => (
                     <option key={d.id} value={d.id}>
-                      {d.en}
+                      {w.direction[d.id]}
                     </option>
                   ))}
                 </select>
@@ -172,43 +182,52 @@ export default function PlumPage() {
           {method === 'word' && (
             <div className="row">
               <label>
-                Word, name or phrase
-                <input type="text" className="question" value={word} onChange={(e) => setWord(e.target.value)} placeholder="The first words you hear or read" />
+                {tr({ en: 'Word, name or phrase', th: 'คำ ชื่อ หรือวลี' })}
+                <input type="text" className="question" value={word} onChange={(e) => setWord(e.target.value)} placeholder={tr({ en: 'The first words you hear or read', th: 'คำแรกที่ได้ยินหรือได้อ่าน' })} />
               </label>
             </div>
           )}
           {(method === 'numbers' || method === 'three-numbers') && (
             <div className="row">
               <label>
-                First number
+                {tr({ en: 'First number', th: 'ตัวเลขตัวที่หนึ่ง' })}
                 <input type="text" inputMode="numeric" size={6} value={nums.a} onChange={(e) => setNums({ ...nums, a: e.target.value.replace(/\D/g, '') })} />
               </label>
               <label>
-                Second number
+                {tr({ en: 'Second number', th: 'ตัวเลขตัวที่สอง' })}
                 <input type="text" inputMode="numeric" size={6} value={nums.b} onChange={(e) => setNums({ ...nums, b: e.target.value.replace(/\D/g, '') })} />
               </label>
               {method === 'three-numbers' && (
                 <label>
-                  Third number
+                  {tr({ en: 'Third number', th: 'ตัวเลขตัวที่สาม' })}
                   <input type="text" inputMode="numeric" size={6} value={nums.c} onChange={(e) => setNums({ ...nums, c: e.target.value.replace(/\D/g, '') })} />
                 </label>
               )}
             </div>
           )}
           <p className="small muted">
-            {method === 'time' && 'The traditional way: the year animal, lunar month, lunar day and two-hour period of the moment you ask make the hexagram.'}
-            {method === 'numbers' && 'Think of two numbers, or use ones you notice (a house number, a count of things you see). The first makes the upper trigram, the second the lower, and the hour is added for the moving line.'}
-            {method === 'three-numbers' && 'Three numbers: upper trigram, lower trigram and moving line, with nothing added.'}
+            {method === 'time' && tr({ en: 'The traditional way: the year animal, lunar month, lunar day and two-hour period of the moment you ask make the hexagram.', th: 'วิธีดั้งเดิม: นักษัตรของปี เดือนจันทรคติ วันจันทรคติ และยาม (ช่วงสองชั่วโมง) ของเวลาที่คุณถาม รวมกันเป็นกว้า' })}
+            {method === 'numbers' && tr({ en: 'Think of two numbers, or use ones you notice (a house number, a count of things you see). The first makes the upper trigram, the second the lower, and the hour is added for the moving line.', th: 'นึกตัวเลขสองตัว หรือใช้ตัวเลขที่เห็นรอบตัว (บ้านเลขที่ หรือจำนวนของที่เห็น) ตัวแรกเป็นลักษณ์บน ตัวที่สองเป็นลักษณ์ล่าง แล้วบวกยามเข้าไปเพื่อหาเส้นเคลื่อน' })}
+            {method === 'three-numbers' && tr({ en: 'Three numbers: upper trigram, lower trigram and moving line, with nothing added.', th: 'ตัวเลขสามตัว: ลักษณ์บน ลักษณ์ล่าง และเส้นเคลื่อน ไม่บวกอะไรเพิ่ม' })}
             {method === 'count' &&
-              'The classic counting method (物數占, 聲音占): count something that catches your attention as you think of the question, such as birds on a wire, knocks at the door or a bell’s strokes. The count makes the upper trigram; the count plus the hour makes the lower trigram and the moving line.'}
+              tr({
+                en: 'The classic counting method (物數占, 聲音占): count something that catches your attention as you think of the question, such as birds on a wire, knocks at the door or a bell’s strokes. The count makes the upper trigram; the count plus the hour makes the lower trigram and the moving line.',
+                th: 'วิธีนับแบบในตำรา (物數占, 聲音占): ระหว่างนึกถึงคำถาม ให้นับสิ่งที่สะดุดตาหรือสะดุดหู เช่น นกที่เกาะสายไฟ เสียงเคาะประตู หรือเสียงระฆัง จำนวนที่นับได้เป็นลักษณ์บน จำนวนนั้นบวกยามเป็นลักษณ์ล่างและเส้นเคลื่อน',
+              })}
             {method === 'sign' &&
-              'Reading the signs around you (外應): Shao Yong cast from what happened in front of him, such as two sparrows fighting on a plum branch. Pick what caught your eye and where it was. The thing gives the upper trigram, by the images of the 說卦傳; the direction gives the lower trigram, by the Later Heaven (後天) compass; the hour joins the moving-line sum.'}
+              tr({
+                en: 'Reading the signs around you (外應): Shao Yong cast from what happened in front of him, such as two sparrows fighting on a plum branch. Pick what caught your eye and where it was. The thing gives the upper trigram, by the images of the 說卦傳; the direction gives the lower trigram, by the Later Heaven (後天) compass; the hour joins the moving-line sum.',
+                th: 'อ่านลางรอบตัว (外應): เซ่าหยงตั้งกว้าจากสิ่งที่เกิดตรงหน้า เช่น นกกระจอกสองตัวตีกันบนกิ่งเหมย เลือกสิ่งที่สะดุดตาและทิศที่เห็น สิ่งนั้นให้ลักษณ์บนตามภาพใน 說卦傳 ทิศให้ลักษณ์ล่างตามผังฟ้าหลัง (後天) และยามบวกเข้าไปในผลรวมของเส้นเคลื่อน',
+              })}
             {method === 'word' &&
-              'The word method (字占): the classic splits a phrase in two, the smaller part on top, and counts the strokes of the Chinese characters. For other scripts this counts letters instead: the words are split in two (fewer words on top), or a single word down the middle. For Chinese, you can count the strokes yourself and use “two numbers”.'}
+              tr({
+                en: 'The word method (字占): the classic splits a phrase in two, the smaller part on top, and counts the strokes of the Chinese characters. For other scripts this counts letters instead: the words are split in two (fewer words on top), or a single word down the middle. For Chinese, you can count the strokes yourself and use “two numbers”.',
+                th: 'วิธีใช้คำ (字占): ตำราแบ่งวลีเป็นสองส่วน ส่วนที่น้อยกว่าอยู่บน แล้วนับขีดของตัวอักษรจีน สำหรับภาษาอื่น แอปนับตัวอักษรแทน ถ้ามีหลายคำจะแบ่งคำเป็นสองกลุ่ม (กลุ่มที่น้อยกว่าอยู่บน) ถ้ามีคำเดียวจะผ่ากลางคำ ถ้าเป็นภาษาจีน นับขีดเองแล้วใช้ “ตัวเลขสองตัว” ได้',
+              })}
           </p>
           {error && <p className="error">{error}</p>}
           <div>
-            <button className="btn" onClick={doCast}>Cast the hexagram 起卦</button>
+            <button className="btn" onClick={doCast}>{tr({ en: 'Cast the hexagram', th: 'ตั้งกว้า' })} 起卦</button>
           </div>
         </div>
       </section>
@@ -217,31 +236,31 @@ export default function PlumPage() {
         <>
           <section className="card">
             <div className="hex-row">
-              <HexagramFigure hex={result.main} title="Situation 本卦" moving={result.movingLine} bodyPosition={result.bodyPosition} />
+              <HexagramFigure hex={result.main} title={`${tr({ en: 'Situation', th: 'สถานการณ์' })} 本卦`} moving={result.movingLine} bodyPosition={result.bodyPosition} />
               <span className="hex-arrow">→</span>
-              <HexagramFigure hex={result.mutual} title="Unfolding 互卦" />
+              <HexagramFigure hex={result.mutual} title={`${tr({ en: 'Unfolding', th: 'ระหว่างทาง' })} 互卦`} />
               <span className="hex-arrow">→</span>
-              <HexagramFigure hex={result.changed} title="Outcome 變卦" />
+              <HexagramFigure hex={result.changed} title={`${tr({ en: 'Outcome', th: 'ผลลัพธ์' })} 變卦`} />
             </div>
             <p className="small muted" style={{ textAlign: 'center' }}>
-              Red lines are the body (you); the mark beside a line shows the moving line.
+              {tr({ en: 'Red lines are the body (you); the mark beside a line shows the moving line.', th: 'เส้นสีแดงคือตัว (คุณ) เครื่องหมายข้างเส้นบอกว่าเส้นไหนเป็นเส้นเคลื่อน' })}
             </p>
           </section>
-          <ReadingView reading={reading} title="Reading" />
-          <CopyText text={plumText(result, cast.topic, cast.question || undefined)} label="Copy reading data" />
+          <ReadingView reading={reading} title={tr({ en: 'Reading', th: 'คำทำนาย' })} />
+          <CopyText text={plumText(result, cast.topic, cast.question || undefined)} label={tr({ en: 'Copy reading data', th: 'คัดลอกข้อมูลคำทำนาย' })} />
         </>
       )}
 
       {history.length > 0 && (
         <section className="card plum-history">
-          <h3>Past casts in this browser</h3>
+          <h3>{tr({ en: 'Past casts in this browser', th: 'ที่เคยเสี่ยงไว้ในเบราว์เซอร์นี้' })}</h3>
           <ul className="small">
             {history.map((h) => {
               const r = readPlumBlossom(h.input, h.when)
               return (
                 <li key={h.at}>
                   <button className="link" onClick={() => setCast(h)}>
-                    {new Date(h.at).toLocaleString()}: {h.question || TOPIC_EN[h.topic]}, {r.main.fullZh} → {r.changed.fullZh}
+                    {new Date(h.at).toLocaleString()}: {h.question || w.topic[h.topic]}, {r.main.fullZh} → {r.changed.fullZh}
                   </button>
                 </li>
               )
@@ -254,7 +273,7 @@ export default function PlumPage() {
               localStorage.removeItem(KEY)
             }}
           >
-            Clear history
+            {tr({ en: 'Clear history', th: 'ล้างประวัติ' })}
           </button>
         </section>
       )}

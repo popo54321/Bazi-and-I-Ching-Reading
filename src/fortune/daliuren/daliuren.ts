@@ -7,6 +7,8 @@
 // rather than by counting each step of harm.
 import { Solar } from 'lunar-typescript'
 import { BRANCHES, BRANCH_INFO, CONTROLS, GENERATES, STEMS, STEM_INFO, type Branch, type Element, type Stem } from '../../shared/ganzhi'
+import { pick, type Lang } from '../../i18n/lang'
+import { LIUREN_WORDS } from './words'
 
 const bi = (b: Branch) => BRANCHES.indexOf(b)
 const br = (n: number) => BRANCHES[((n % 12) + 12) % 12]
@@ -137,6 +139,8 @@ export interface LiurenChart {
   transmissions: [Transmission, Transmission, Transmission]
   voids: [Branch, Branch]
   label: string
+  /** The 中氣 solar term that set the monthly general, for a board cast from a moment. */
+  qi?: string
 }
 
 /** The three transmissions as branches and the method that chose them. */
@@ -252,27 +256,34 @@ export function castLiuren(t: Moment): LiurenChart {
   const hour = lunar.getTimeZhi() as Branch
   const qi = lunar.getPrevQi()
   const general = GENERAL_BY_QI[qi.getName()]
-  return buildChart(gz[0] as Stem, gz[1] as Branch, hour, general, `${gz}日 ${hour}時, ${GENERAL_NAME[general]} ${general} general (after ${qi.getName()})`)
+  return { ...buildChart(gz[0] as Stem, gz[1] as Branch, hour, general, `${gz}日 ${hour}時, ${GENERAL_NAME[general]} ${general} general (after ${qi.getName()})`), qi: qi.getName() }
 }
 
 export type LrTone = 'good' | 'mixed' | 'poor'
 
+export interface LrPoint {
+  text: string
+  weight: number
+  /** Set on the point that describes a transmission: 0 start, 1 middle, 2 end. */
+  stage?: 0 | 1 | 2
+}
+
 /** A rough leaning from the three transmissions: their generals, the void, and how the last one meets the day stem. */
-export function leaning(c: LiurenChart): { tone: LrTone; points: { text: string; weight: number }[] } {
-  const points: { text: string; weight: number }[] = []
-  const names = ['The start', 'The middle', 'The end']
+export function leaning(c: LiurenChart, lang: Lang = 'en'): { tone: LrTone; points: LrPoint[] } {
+  const p = pick(LIUREN_WORDS, lang).point
+  const points: LrPoint[] = []
   c.transmissions.forEach((t, i) => {
-    const g = GENERAL_EN[t.general]
-    points.push({ text: `${names[i]}, ${t.branch} with ${t.general} (${g.en}): ${g.means}; as ${t.kin}, ${KIN_EN[t.kin]}.`, weight: g.good ? 0.5 : -0.5 })
-    if (t.void) points.push({ text: `${t.branch} is void this ten-day week, so that stage comes to little.`, weight: -0.5 })
+    const stage = i as 0 | 1 | 2
+    points.push({ text: p.transmission({ stage, branch: t.branch, general: t.general, kin: t.kin }), weight: GENERAL_EN[t.general].good ? 0.5 : -0.5, stage })
+    if (t.void) points.push({ text: p.void(t.branch), weight: -0.5 })
   })
   const end = c.transmissions[2]
   const dayEl = STEM_INFO[c.day.stem].element
-  if (GENERATES[elB(end.branch)] === dayEl) points.push({ text: 'The end feeds the day stem (you): the outcome supports you.', weight: 1.5 })
-  else if (CONTROLS[elB(end.branch)] === dayEl) points.push({ text: 'The end controls the day stem (you): the outcome presses on you.', weight: -1.5 })
-  else if (CONTROLS[dayEl] === elB(end.branch)) points.push({ text: 'The day stem (you) controls the end: you can take hold of the result, with effort.', weight: 0.5 })
-  if (c.method === '伏吟') points.push({ text: 'Hidden groan: things are stuck; waiting suits better than moving.', weight: -0.5 })
-  if (c.method === '返吟' || c.also.includes('返吟')) points.push({ text: 'Returning groan: things go back and forth; expect reversals.', weight: -0.5 })
+  if (GENERATES[elB(end.branch)] === dayEl) points.push({ text: p.endFeeds, weight: 1.5 })
+  else if (CONTROLS[elB(end.branch)] === dayEl) points.push({ text: p.endControls, weight: -1.5 })
+  else if (CONTROLS[dayEl] === elB(end.branch)) points.push({ text: p.youControl, weight: 0.5 })
+  if (c.method === '伏吟') points.push({ text: p.fuyin, weight: -0.5 })
+  if (c.method === '返吟' || c.also.includes('返吟')) points.push({ text: p.fanyin, weight: -0.5 })
   const score = points.reduce((s, p) => s + p.weight, 0)
   return { tone: score >= 1.5 ? 'good' : score <= -1.5 ? 'poor' : 'mixed', points }
 }
