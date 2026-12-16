@@ -1,78 +1,869 @@
-// The herbs and remedies, East to West. Each needs its sources and its safety
-// notes (ROADMAP step 13). Add an entry only when the facts are checked.
-import type { Herb, Remedy } from './types.ts'
+// The herbs and remedies, East to West (ROADMAP step 13). Each herb keeps what
+// tradition uses it for (goodFor) apart from what studies in people have found
+// (known), and has safety notes and sources. Add an entry only when the facts
+// are checked against a named source; leave a herb out when unsure.
+import type { Both } from '../content.types.ts'
+import { AYURVEDIC_PHARMACOPOEIA, CHINESE_PHARMACOPOEIA, NLEM, WHO_MONOGRAPHS_2, ema, medline, nccih, wiki } from './sources.ts'
+import type { Herb } from './types.ts'
+
+export { REMEDIES } from './remedies.ts'
+
+/** Said of many herbs: fine in food, but larger amounts are untested in pregnancy. */
+const FOOD_AMOUNTS: Both = {
+  en: 'Fine in food. Little is known about larger amounts while pregnant or breastfeeding, so keep to food amounts.',
+  th: 'กินในอาหารได้ แต่ยังไม่รู้ว่าปริมาณที่มากกว่านั้นปลอดภัยไหมตอนตั้งครรภ์หรือให้นมลูก จึงควรใช้แค่เท่าที่ใส่ในอาหาร',
+}
+
+/** For herbs with little research in people. */
+const LITTLE_KNOWN: Both = {
+  en: 'There is very little research in people, so no one can say whether it helps.',
+  th: 'แทบไม่มีงานวิจัยในคน จึงยังบอกไม่ได้ว่าช่วยได้จริงหรือไม่',
+}
+
+const ASK_IF_MEDICINE: Both = {
+  en: 'If you take any medicine, ask a doctor or pharmacist before using it as a remedy.',
+  th: 'ถ้ากินยาอยู่ ถามแพทย์หรือเภสัชกรก่อนใช้เป็นยา',
+}
+
+const DAISY_FAMILY: Both = {
+  en: 'People allergic to plants in the daisy family, such as ragweed, marigolds or chrysanthemums, may react to it.',
+  th: 'คนที่แพ้พืชตระกูลเดซี่ เช่น ดาวเรือง เบญจมาศ หรือเก๊กฮวย อาจแพ้ด้วย',
+}
+
+const MINT_FAMILY: Both = {
+  en: 'Not for people allergic to plants in the mint family, such as thyme, sage or basil.',
+  th: 'ไม่ควรใช้ถ้าแพ้พืชตระกูลมินต์ เช่น ไทม์ เสจ หรือโหระพา',
+}
+
+const CHINESE = { en: 'Chinese', th: 'จีน' }
+const HINDI = { en: 'Hindi', th: 'ฮินดี' }
+const SANSKRIT = { en: 'Sanskrit', th: 'สันสกฤต' }
+const JAPANESE = { en: 'Japanese', th: 'ญี่ปุ่น' }
+const KOREAN = { en: 'Korean', th: 'เกาหลี' }
+const ARABIC = { en: 'Arabic', th: 'อาหรับ' }
 
 export const HERBS: readonly Herb[] = [
+  // ---------- Thailand ----------
   {
     id: 'turmeric',
-    names: {
-      en: 'Turmeric',
-      th: 'ขมิ้นชัน',
-      local: [
-        { lang: { en: 'Chinese', th: 'จีน' }, text: '姜黄' },
-        { lang: { en: 'Hindi', th: 'ฮินดี' }, text: 'हल्दी' },
-      ],
-    },
+    names: { en: 'Turmeric', th: 'ขมิ้นชัน', local: [{ lang: CHINESE, text: '姜黄' }, { lang: HINDI, text: 'हल्दी' }] },
     latin: 'Curcuma longa',
     regions: ['thailand', 'india', 'china', 'southeast-asia'],
     parts: ['rhizome'],
     goodFor: [
       { use: 'digestion', text: { en: 'Thai medicine uses it for an upset stomach, wind and bloating.', th: 'แพทย์แผนไทยใช้แก้ท้องอืด ท้องเฟ้อ และอาหารไม่ย่อย' } },
-      { use: 'skin', text: { en: 'In India and Thailand it is put on the skin as a paste.', th: 'ในอินเดียและไทยใช้บดเป็นเนื้อครีมพอกผิว' } },
+      { use: 'skin', text: { en: 'In India and Thailand it is put on the skin as a paste.', th: 'ในอินเดียและไทยใช้บดพอกผิว' } },
       { use: 'cooking', text: { en: 'The yellow in curry powder and in Thai yellow curry.', th: 'ให้สีเหลืองในผงกะหรี่และแกงเหลือง' } },
     ],
     howUsed: [
       { en: 'Dried and ground, in food.', th: 'ตากแห้งแล้วบดใส่อาหาร' },
-      { en: 'As capsules of the dried powder, which Thai hospitals give for indigestion.', th: 'เป็นแคปซูลผงขมิ้นชัน โรงพยาบาลในไทยจ่ายให้แก้อาหารไม่ย่อย' },
+      { en: 'As capsules of the dried powder, which Thai hospitals give for indigestion.', th: 'เป็นแคปซูลผงขมิ้นชัน ที่โรงพยาบาลในไทยจ่ายแก้อาหารไม่ย่อย' },
     ],
-    note: {
-      en: 'Turmeric capsules are on Thailand’s National List of Essential Medicines for indigestion. Studies of turmeric for other illnesses have not found clear proof that it works.',
-      th: 'แคปซูลขมิ้นชันอยู่ในบัญชียาหลักแห่งชาติ ใช้รักษาอาการอาหารไม่ย่อย ส่วนโรคอื่นยังไม่มีงานวิจัยที่ยืนยันได้ชัด',
+    known: {
+      en: 'Turmeric capsules are on Thailand’s list of essential medicines for indigestion. Early studies for knee pain from wear-and-tear arthritis look hopeful, but better studies are needed. No one knows yet whether it helps any illness.',
+      th: 'แคปซูลขมิ้นชันอยู่ในบัญชียาหลักแห่งชาติสำหรับอาการอาหารไม่ย่อย งานวิจัยช่วงแรกเรื่องปวดเข่าจากข้อเสื่อมดูมีหวัง แต่ยังต้องมีงานวิจัยที่ดีกว่านี้ ยังไม่มีใครรู้แน่ว่าช่วยรักษาโรคใดได้',
     },
     safety: {
-      pregnancy: { en: 'Fine in food. Do not take capsules or large amounts while pregnant or breastfeeding without asking a doctor.', th: 'กินในอาหารได้ แต่ถ้าตั้งครรภ์หรือให้นมลูก อย่ากินแบบแคปซูลหรือปริมาณมากโดยไม่ถามแพทย์' },
-      medicines: { en: 'Large amounts may add to the effect of blood thinners such as warfarin. Ask a doctor or pharmacist first.', th: 'ถ้ากินมากอาจเสริมฤทธิ์ยาละลายลิ่มเลือด เช่น วาร์ฟาริน ถามแพทย์หรือเภสัชกรก่อน' },
-      other: { en: 'Not for people with gallstones or a blocked bile duct. Large doses have been linked to liver injury in a few people.', th: 'ไม่ควรใช้ถ้ามีนิ่วในถุงน้ำดีหรือท่อน้ำดีอุดตัน และมีรายงานว่าปริมาณสูงทำให้ตับอักเสบในบางคน' },
+      pregnancy: { en: 'Fine in food. Turmeric supplements may be unsafe while pregnant.', th: 'กินในอาหารได้ แต่ขมิ้นชันแบบอาหารเสริมอาจไม่ปลอดภัยตอนตั้งครรภ์' },
+      medicines: ASK_IF_MEDICINE,
+      other: {
+        en: 'Can upset the stomach. Liver damage has been reported with some strong curcumin products; stop and see a doctor if you get tired, sick, dark urine or yellow skin.',
+        th: 'อาจทำให้ปวดท้องหรือท้องเสีย มีรายงานตับอักเสบจากผลิตภัณฑ์เคอร์คูมินแบบเข้มข้นบางชนิด ถ้าอ่อนเพลีย คลื่นไส้ ปัสสาวะสีเข้ม หรือตัวเหลือง ให้หยุดแล้วไปพบแพทย์',
+      },
     },
-    sources: [
-      { title: 'Turmeric', by: 'National Center for Complementary and Integrative Health (NCCIH), USA', url: 'https://www.nccih.nih.gov/health/turmeric' },
-      { title: 'บัญชียาหลักแห่งชาติ ด้านยาจากสมุนไพร (National List of Essential Medicines: herbal medicines)', by: 'Ministry of Public Health, Thailand' },
-    ],
+    sources: [nccih('Turmeric', 'turmeric'), NLEM],
   },
   {
     id: 'ginger',
-    names: {
-      en: 'Ginger',
-      th: 'ขิง',
-      local: [{ lang: { en: 'Chinese', th: 'จีน' }, text: '生姜' }],
-    },
+    names: { en: 'Ginger', th: 'ขิง', local: [{ lang: CHINESE, text: '生姜' }, { lang: HINDI, text: 'अदरक' }] },
     latin: 'Zingiber officinale',
     regions: ['thailand', 'china', 'india', 'southeast-asia', 'europe'],
     parts: ['rhizome'],
     goodFor: [
-      { use: 'digestion', text: { en: 'For feeling sick, and for wind and bloating.', th: 'แก้คลื่นไส้ ท้องอืด ท้องเฟ้อ' } },
+      { use: 'digestion', text: { en: 'For feeling sick, wind and bloating.', th: 'แก้คลื่นไส้ ท้องอืด ท้องเฟ้อ' } },
       { use: 'colds', text: { en: 'A hot ginger drink is a home remedy for colds in Thailand and China.', th: 'น้ำขิงร้อนเป็นยาบ้านแก้หวัดทั้งในไทยและจีน' } },
+      { use: 'women', text: { en: 'Taken for period pain.', th: 'ใช้บรรเทาปวดประจำเดือน' } },
       { use: 'cooking', text: { en: 'Used fresh in cooking across Asia.', th: 'ใช้ขิงสดทำอาหารทั่วเอเชีย' } },
     ],
     howUsed: [
       { en: 'Fresh slices boiled in water as a drink.', th: 'หั่นขิงสดต้มน้ำดื่ม' },
       { en: 'Fresh or dried, in food.', th: 'ใส่อาหาร ทั้งขิงสดและขิงแห้ง' },
     ],
-    note: {
-      en: 'Some studies found that ginger may ease feeling sick, including in pregnancy. It is less clear for other uses.',
-      th: 'งานวิจัยบางชิ้นพบว่าขิงอาจช่วยลดอาการคลื่นไส้ได้ รวมถึงตอนตั้งครรภ์ ส่วนเรื่องอื่นยังไม่ชัด',
+    known: {
+      en: 'Ginger may help with feeling sick in pregnancy, and may ease period pain. Most studies found it does not help with travel sickness. Europe’s medicines agency accepts ginger powder to prevent travel sickness.',
+      th: 'ขิงอาจช่วยลดอาการคลื่นไส้ตอนตั้งครรภ์ และอาจช่วยลดปวดประจำเดือน งานวิจัยส่วนใหญ่พบว่าไม่ช่วยเรื่องเมารถเมาเรือ แต่หน่วยงานยาของยุโรปยอมรับผงขิงสำหรับป้องกันอาการเมารถ',
     },
     safety: {
-      pregnancy: { en: 'Ask a doctor before taking ginger as a remedy while pregnant, even for morning sickness.', th: 'ถ้าตั้งครรภ์ ถามแพทย์ก่อนใช้ขิงเป็นยา แม้จะใช้แก้แพ้ท้องก็ตาม' },
-      medicines: { en: 'May add to the effect of blood thinners. Ask a doctor or pharmacist first.', th: 'อาจเสริมฤทธิ์ยาละลายลิ่มเลือด ถามแพทย์หรือเภสัชกรก่อน' },
-      other: { en: 'Can cause heartburn or an upset stomach in some people.', th: 'บางคนกินแล้วแสบร้อนกลางอกหรือปวดท้อง' },
+      pregnancy: { en: 'Ginger supplements may be safe in pregnancy, but ask your doctor first.', th: 'ขิงแบบอาหารเสริมอาจปลอดภัยตอนตั้งครรภ์ แต่ควรถามแพทย์ก่อน' },
+      medicines: ASK_IF_MEDICINE,
+      other: { en: 'Can cause heartburn, stomach ache or diarrhoea.', th: 'อาจทำให้แสบร้อนกลางอก ปวดท้อง หรือท้องเสีย' },
     },
-    sources: [
-      { title: 'Ginger', by: 'National Center for Complementary and Integrative Health (NCCIH), USA', url: 'https://www.nccih.nih.gov/health/ginger' },
-      { title: 'บัญชียาหลักแห่งชาติ ด้านยาจากสมุนไพร (National List of Essential Medicines: herbal medicines)', by: 'Ministry of Public Health, Thailand' },
+    sources: [nccih('Ginger', 'ginger'), ema('Zingiberis rhizoma (ginger)', 'zingiberis-rhizoma'), NLEM],
+  },
+  {
+    id: 'andrographis',
+    names: { en: 'Andrographis', th: 'ฟ้าทะลายโจร', local: [{ lang: CHINESE, text: '穿心莲' }, { lang: HINDI, text: 'कालमेघ' }] },
+    latin: 'Andrographis paniculata',
+    regions: ['thailand', 'china', 'india', 'southeast-asia'],
+    parts: ['leaf', 'stem'],
+    goodFor: [
+      { use: 'colds', text: { en: 'For a sore throat and the aches of a cold.', th: 'แก้เจ็บคอ และปวดเมื่อยจากไข้หวัด' } },
+      { use: 'digestion', text: { en: 'For diarrhoea.', th: 'แก้ท้องเสีย' } },
     ],
+    howUsed: [{ en: 'As capsules of the dried, ground plant. It is very bitter.', th: 'เป็นแคปซูลผงฟ้าทะลายโจร ซึ่งขมมาก' }],
+    known: {
+      en: 'It is on Thailand’s list of essential medicines for sore throat, colds and diarrhoea. Some small studies suggest it may shorten a cold, but the research is not strong.',
+      th: 'อยู่ในบัญชียาหลักแห่งชาติสำหรับเจ็บคอ หวัด และท้องเสีย งานวิจัยเล็กๆ บางชิ้นบอกว่าอาจช่วยให้หวัดหายเร็วขึ้น แต่หลักฐานยังไม่หนักแน่น',
+    },
+    safety: {
+      pregnancy: { en: 'Do not use while pregnant or breastfeeding.', th: 'ห้ามใช้ตอนตั้งครรภ์หรือให้นมลูก' },
+      medicines: { en: 'Ask a doctor or pharmacist first if you take medicine for blood pressure or to thin the blood.', th: 'ถ้ากินยาลดความดันหรือยาละลายลิ่มเลือด ถามแพทย์หรือเภสัชกรก่อน' },
+      allergies: { en: 'Some people have had allergic reactions, a few of them serious. Stop and get help if you get a rash, swelling or trouble breathing.', th: 'บางคนแพ้ และบางรายแพ้รุนแรง ถ้ามีผื่น บวม หรือหายใจลำบาก ให้หยุดแล้วรีบไปพบแพทย์' },
+      other: { en: 'For a few days only. See a doctor if you are not better.', th: 'ใช้แค่ไม่กี่วัน ถ้าไม่ดีขึ้นให้ไปพบแพทย์' },
+    },
+    sources: [NLEM, WHO_MONOGRAPHS_2],
+  },
+  {
+    id: 'aloe-vera',
+    names: { en: 'Aloe vera', th: 'ว่านหางจระเข้', local: [{ lang: CHINESE, text: '芦荟' }] },
+    latin: 'Aloe vera',
+    regions: ['thailand', 'india', 'middle-east', 'africa', 'americas'],
+    parts: ['leaf'],
+    goodFor: [{ use: 'skin', text: { en: 'The clear gel inside the leaf is put on small burns, sunburn and wounds.', th: 'ใช้วุ้นใสในใบทาแผลไฟไหม้เล็กๆ ผิวไหม้แดด และแผล' } }],
+    howUsed: [{ en: 'Wash the leaf, cut it open and put the clear gel on the skin. Rinse off the yellow sap first.', th: 'ล้างใบ ผ่าเอาวุ้นใสมาทา ล้างยางสีเหลืองออกก่อน' }],
+    known: {
+      en: 'Some research suggests the gel may help burns heal and hurt less. It is on Thailand’s list of essential medicines for burns. Taken by mouth, the evidence is weak.',
+      th: 'งานวิจัยบางชิ้นพบว่าวุ้นว่านหางจระเข้อาจช่วยให้แผลไฟไหม้หายเร็วขึ้นและเจ็บน้อยลง อยู่ในบัญชียาหลักแห่งชาติสำหรับแผลไฟไหม้ ส่วนการกินยังมีหลักฐานน้อย',
+    },
+    safety: {
+      pregnancy: { en: 'Do not take it by mouth while pregnant or breastfeeding.', th: 'ห้ามกินตอนตั้งครรภ์หรือให้นมลูก' },
+      medicines: { en: 'The yellow sap is a strong laxative and can upset heart medicines such as digoxin.', th: 'ยางสีเหลืองเป็นยาถ่ายแรง และอาจตีกับยาหัวใจ เช่น ดิจอกซิน' },
+      allergies: { en: 'On the skin it can sometimes burn, itch or cause a rash.', th: 'ทาแล้วบางคนแสบ คัน หรือเป็นผื่น' },
+      other: { en: 'Some aloe leaf drinks and pills have been linked to liver inflammation. Large or deep burns need a doctor.', th: 'มีรายงานตับอักเสบจากเครื่องดื่มและยาเม็ดสารสกัดใบว่านหางจระเข้บางชนิด แผลไฟไหม้ที่กว้างหรือลึกต้องไปพบแพทย์' },
+    },
+    sources: [nccih('Aloe vera', 'aloe-vera'), NLEM],
+  },
+  {
+    id: 'plai',
+    names: { en: 'Plai (cassumunar ginger)', th: 'ไพล' },
+    latin: 'Zingiber montanum (Z. cassumunar)',
+    regions: ['thailand', 'southeast-asia', 'india'],
+    parts: ['rhizome'],
+    goodFor: [{ use: 'pain', text: { en: 'For sprains, bruises and sore muscles, rubbed on as a cream or in a hot herbal compress.', th: 'แก้ข้อเคล็ด ฟกช้ำ และปวดเมื่อยกล้ามเนื้อ ใช้เป็นครีมทาหรือใส่ในลูกประคบ' } }],
+    howUsed: [
+      { en: 'As a cream or oil rubbed on the sore place.', th: 'ใช้ครีมหรือน้ำมันไพลทาบริเวณที่ปวด' },
+      { en: 'Chopped into a Thai herbal compress (ลูกประคบ).', th: 'หั่นใส่ลูกประคบ' },
+    ],
+    known: {
+      en: 'Plai cream is on Thailand’s list of essential medicines for sprains and muscle pain. There are only a few small studies.',
+      th: 'ครีมไพลอยู่ในบัญชียาหลักแห่งชาติสำหรับข้อเคล็ดและปวดกล้ามเนื้อ แต่มีงานวิจัยเพียงไม่กี่ชิ้นและเป็นงานเล็ก',
+    },
+    safety: {
+      allergies: { en: 'Try a little on the skin first: some people get a rash.', th: 'ลองทาน้อยๆ ก่อน บางคนเป็นผื่น' },
+      other: { en: 'For the skin only. Not on broken skin or near the eyes.', th: 'ใช้ทาภายนอกเท่านั้น ห้ามทาบนแผลเปิดหรือใกล้ตา' },
+    },
+    sources: [NLEM, wiki('Zingiber montanum', 'Zingiber_montanum')],
+  },
+  {
+    id: 'lemongrass',
+    names: { en: 'Lemongrass', th: 'ตะไคร้', local: [{ lang: CHINESE, text: '香茅' }] },
+    latin: 'Cymbopogon citratus',
+    regions: ['thailand', 'southeast-asia', 'india', 'americas', 'africa'],
+    parts: ['stem', 'leaf'],
+    goodFor: [
+      { use: 'digestion', text: { en: 'Thai folk medicine uses it for wind and bloating.', th: 'ยาพื้นบ้านไทยใช้แก้ท้องอืดท้องเฟ้อ' } },
+      { use: 'cooking', text: { en: 'A base of tom yam and many Thai curries.', th: 'เครื่องหลักของต้มยำและแกงไทยหลายอย่าง' } },
+    ],
+    howUsed: [{ en: 'Stalks bruised and boiled as a drink, or cooked in food.', th: 'ทุบต้นแล้วต้มน้ำดื่ม หรือใส่ในอาหาร' }],
+    known: LITTLE_KNOWN,
+    safety: {
+      pregnancy: FOOD_AMOUNTS,
+      other: { en: 'The essential oil can irritate the skin; do not swallow it.', th: 'น้ำมันหอมระเหยตะไคร้อาจระคายผิว ห้ามกิน' },
+    },
+    sources: [wiki('Cymbopogon citratus', 'Cymbopogon_citratus')],
+  },
+  {
+    id: 'holy-basil',
+    names: { en: 'Holy basil (tulsi)', th: 'กะเพรา', local: [{ lang: HINDI, text: 'तुलसी' }] },
+    latin: 'Ocimum tenuiflorum',
+    regions: ['thailand', 'india', 'southeast-asia'],
+    parts: ['leaf'],
+    goodFor: [
+      { use: 'digestion', text: { en: 'In Thailand, for wind and stomach ache.', th: 'ในไทยใช้แก้ท้องอืด ปวดท้อง' } },
+      { use: 'calm', text: { en: 'In Ayurveda, tulsi tea is drunk for stress and to keep well.', th: 'ในอายุรเวท ดื่มชาตุลสีเพื่อคลายเครียดและบำรุงร่างกาย' } },
+      { use: 'cooking', text: { en: 'The basil in phat kaphrao.', th: 'ใบที่ใช้ทำผัดกะเพรา' } },
+    ],
+    howUsed: [
+      { en: 'Fresh leaves in food.', th: 'ใบสดใส่อาหาร' },
+      { en: 'Fresh or dried leaves steeped as a tea.', th: 'ชงใบสดหรือใบแห้งเป็นชา' },
+    ],
+    known: {
+      en: 'A few small studies have looked at tulsi for stress and blood sugar, but they are too small to be sure of anything.',
+      th: 'มีงานวิจัยเล็กๆ ไม่กี่ชิ้นเรื่องความเครียดและน้ำตาลในเลือด แต่เล็กเกินกว่าจะสรุปอะไรได้',
+    },
+    safety: { pregnancy: FOOD_AMOUNTS, medicines: ASK_IF_MEDICINE },
+    sources: [wiki('Ocimum tenuiflorum', 'Ocimum_tenuiflorum'), AYURVEDIC_PHARMACOPOEIA],
+  },
+  {
+    id: 'fingerroot',
+    names: { en: 'Fingerroot', th: 'กระชาย' },
+    latin: 'Boesenbergia rotunda',
+    regions: ['thailand', 'southeast-asia', 'china'],
+    parts: ['rhizome'],
+    goodFor: [
+      { use: 'digestion', text: { en: 'Thai folk medicine uses it for wind and stomach ache.', th: 'ยาพื้นบ้านไทยใช้แก้ท้องอืด ปวดท้อง' } },
+      { use: 'cooking', text: { en: 'Used in Thai curries such as kaeng tai pla, and in fish dishes.', th: 'ใส่ในแกงไตปลาและอาหารปลา' } },
+    ],
+    howUsed: [{ en: 'Fresh, in food, or blended into a drink.', th: 'ใช้สดใส่อาหาร หรือปั่นเป็นน้ำดื่ม' }],
+    known: LITTLE_KNOWN,
+    safety: { pregnancy: FOOD_AMOUNTS, medicines: ASK_IF_MEDICINE },
+    sources: [wiki('Boesenbergia rotunda', 'Boesenbergia_rotunda')],
+  },
+  {
+    id: 'butterfly-pea',
+    names: { en: 'Butterfly pea', th: 'อัญชัน', local: [{ lang: HINDI, text: 'अपराजिता' }] },
+    latin: 'Clitoria ternatea',
+    regions: ['thailand', 'southeast-asia', 'india'],
+    parts: ['flower'],
+    goodFor: [
+      { use: 'cooking', text: { en: 'Gives blue colour to rice, cakes and drinks. Lime juice turns it purple.', th: 'ให้สีฟ้าในข้าว ขนม และเครื่องดื่ม บีบมะนาวลงไปแล้วจะกลายเป็นสีม่วง' } },
+      { use: 'skin', text: { en: 'Rubbed on the scalp and eyebrows in the belief that it makes hair grow dark.', th: 'คนสมัยก่อนเชื่อว่าทาคิ้วและหนังศีรษะแล้วผมจะดกดำ' } },
+    ],
+    howUsed: [{ en: 'Fresh or dried flowers steeped in hot water.', th: 'แช่ดอกสดหรือดอกแห้งในน้ำร้อน' }],
+    known: { en: 'No studies in people have tested it as a medicine.', th: 'ยังไม่มีการวิจัยในคนว่าใช้เป็นยาได้' },
+    safety: { pregnancy: FOOD_AMOUNTS },
+    sources: [wiki('Clitoria ternatea', 'Clitoria_ternatea')],
+  },
+  {
+    id: 'pandan',
+    names: { en: 'Pandan', th: 'ใบเตย' },
+    latin: 'Pandanus amaryllifolius',
+    regions: ['thailand', 'southeast-asia'],
+    parts: ['leaf'],
+    goodFor: [
+      { use: 'cooking', text: { en: 'Gives a sweet, nutty smell and green colour to Thai desserts and drinks.', th: 'ให้กลิ่นหอมและสีเขียวในขนมและเครื่องดื่มไทย' } },
+      { use: 'calm', text: { en: 'Drunk cold as a refreshing drink on hot days.', th: 'ดื่มเย็นๆ แก้กระหายในวันที่อากาศร้อน' } },
+    ],
+    howUsed: [{ en: 'Leaves boiled in water, or wrapped round food.', th: 'ต้มใบเป็นน้ำใบเตย หรือใช้ห่ออาหาร' }],
+    known: LITTLE_KNOWN,
+    safety: { pregnancy: FOOD_AMOUNTS },
+    sources: [wiki('Pandanus amaryllifolius', 'Pandanus_amaryllifolius')],
+  },
+  {
+    id: 'roselle',
+    names: { en: 'Roselle (hibiscus)', th: 'กระเจี๊ยบแดง', local: [{ lang: CHINESE, text: '洛神花' }, { lang: ARABIC, text: 'كركديه' }] },
+    latin: 'Hibiscus sabdariffa',
+    regions: ['thailand', 'middle-east', 'africa', 'americas'],
+    parts: ['flower'],
+    goodFor: [
+      { use: 'heart', text: { en: 'Drunk to bring down blood pressure.', th: 'ดื่มเพื่อช่วยลดความดันโลหิต' } },
+      { use: 'cooking', text: { en: 'A sour red drink, served cold in Thailand, Egypt and the Caribbean.', th: 'น้ำกระเจี๊ยบรสเปรี้ยวสีแดง ดื่มเย็นๆ ทั้งในไทย อียิปต์ และแถบแคริบเบียน' } },
+    ],
+    howUsed: [{ en: 'Dried red calyces boiled or steeped as a drink.', th: 'ต้มหรือชงกลีบเลี้ยงแห้งสีแดงเป็นน้ำดื่ม' }],
+    known: {
+      en: 'Hibiscus tea seems to lower blood pressure by a small amount. For other uses there is not enough evidence.',
+      th: 'ชากระเจี๊ยบดูเหมือนจะลดความดันโลหิตได้เล็กน้อย เรื่องอื่นยังมีหลักฐานไม่พอ',
+    },
+    safety: {
+      pregnancy: { en: 'Avoid it as a remedy while pregnant or breastfeeding.', th: 'อย่าใช้เป็นยาตอนตั้งครรภ์หรือให้นมลูก' },
+      medicines: { en: 'Ask first if you take blood pressure or diabetes medicine. It can weaken the malaria drug chloroquine.', th: 'ถ้ากินยาลดความดันหรือยาเบาหวาน ถามก่อน และอาจทำให้ยามาลาเรียคลอโรควินได้ผลน้อยลง' },
+      other: { en: 'Stop two weeks before surgery.', th: 'หยุดดื่มสองสัปดาห์ก่อนผ่าตัด' },
+    },
+    sources: [medline('Hibiscus sabdariffa', 211)],
+  },
+  {
+    id: 'amla',
+    names: { en: 'Amla (Indian gooseberry)', th: 'มะขามป้อม', local: [{ lang: HINDI, text: 'आंवला' }, { lang: SANSKRIT, text: 'आमलकी' }] },
+    latin: 'Phyllanthus emblica',
+    regions: ['thailand', 'india', 'southeast-asia'],
+    parts: ['fruit'],
+    goodFor: [
+      { use: 'colds', text: { en: 'In Thailand, chewed or boiled to soothe a cough and sore throat.', th: 'ในไทยใช้อมหรือต้มน้ำ แก้ไอ เจ็บคอ' } },
+      { use: 'digestion', text: { en: 'One of the three fruits in the Ayurvedic and Thai mix triphala (ตรีผลา).', th: 'เป็นหนึ่งในสามผลไม้ของตำรับตรีผลา ทั้งในอายุรเวทและแพทย์แผนไทย' } },
+    ],
+    howUsed: [
+      { en: 'Eaten fresh, pickled or dried.', th: 'กินสด ดอง หรือตากแห้ง' },
+      { en: 'Boiled as a sour drink.', th: 'ต้มเป็นน้ำดื่มรสเปรี้ยว' },
+    ],
+    known: LITTLE_KNOWN,
+    safety: { pregnancy: FOOD_AMOUNTS, medicines: ASK_IF_MEDICINE },
+    sources: [wiki('Phyllanthus emblica', 'Phyllanthus_emblica'), AYURVEDIC_PHARMACOPOEIA],
+  },
+  {
+    id: 'senna',
+    names: { en: 'Senna', th: 'มะขามแขก' },
+    latin: 'Senna alexandrina',
+    regions: ['thailand', 'india', 'middle-east', 'africa', 'europe'],
+    parts: ['leaf', 'fruit'],
+    goodFor: [{ use: 'digestion', text: { en: 'A laxative for constipation.', th: 'ยาระบายแก้ท้องผูก' } }],
+    howUsed: [{ en: 'Leaves or pods steeped as a tea, or as tablets, taken at bedtime.', th: 'ชงใบหรือฝักเป็นชา หรือกินแบบเม็ด ก่อนนอน' }],
+    known: {
+      en: 'Senna works as a laxative and is sold as a constipation medicine in many countries, including on Thailand’s list of essential medicines. It usually works in 6 to 12 hours.',
+      th: 'มะขามแขกเป็นยาระบายที่ได้ผล หลายประเทศขายเป็นยาแก้ท้องผูก รวมทั้งอยู่ในบัญชียาหลักแห่งชาติของไทย มักออกฤทธิ์ใน 6 ถึง 12 ชั่วโมง',
+    },
+    safety: {
+      pregnancy: { en: 'Possibly safe for up to a week in pregnancy. Ask your doctor first.', th: 'ตอนตั้งครรภ์อาจใช้ได้ไม่เกินหนึ่งสัปดาห์ ควรถามแพทย์ก่อน' },
+      medicines: ASK_IF_MEDICINE,
+      other: { en: 'Not for more than a week without a doctor: long use can make the bowel stop working on its own and harm the liver. It can cause cramps and diarrhoea.', th: 'ห้ามใช้เกินหนึ่งสัปดาห์โดยไม่ปรึกษาแพทย์ ใช้นานแล้วลำไส้อาจไม่ทำงานเอง และอาจทำร้ายตับ อาจทำให้ปวดบิดและท้องเสีย' },
+    },
+    sources: [medline('Senna', 652), NLEM],
+  },
+  {
+    id: 'neem',
+    names: { en: 'Neem', th: 'สะเดา', local: [{ lang: HINDI, text: 'नीम' }, { lang: SANSKRIT, text: 'निम्ब' }] },
+    latin: 'Azadirachta indica',
+    regions: ['india', 'thailand', 'southeast-asia'],
+    parts: ['leaf', 'flower', 'bark', 'seed'],
+    goodFor: [
+      { use: 'skin', text: { en: 'In India, leaf pastes and neem oil are used on the skin.', th: 'ในอินเดียใช้ใบบดและน้ำมันสะเดาทาผิว' } },
+      { use: 'cooking', text: { en: 'In Thailand the bitter young shoots and flowers are eaten, blanched, with sweet fish sauce.', th: 'ในไทยกินยอดและดอกสะเดาลวก จิ้มน้ำปลาหวาน' } },
+    ],
+    howUsed: [
+      { en: 'Twigs chewed to clean the teeth in India.', th: 'ในอินเดียใช้กิ่งเคี้ยวทำความสะอาดฟัน' },
+      { en: 'Young shoots and flowers as a vegetable.', th: 'กินยอดและดอกเป็นผัก' },
+    ],
+    known: { en: 'Neem has been used in Indian medicine for centuries, but there is not enough evidence that it helps as a medicine.', th: 'อินเดียใช้สะเดาเป็นยามาหลายร้อยปี แต่ยังมีหลักฐานไม่พอว่าใช้เป็นยาได้ผล' },
+    safety: {
+      pregnancy: { en: 'Do not use it as a remedy while pregnant or trying to get pregnant.', th: 'ห้ามใช้เป็นยาตอนตั้งครรภ์หรือตอนอยากมีลูก' },
+      other: { en: 'Neem oil is poisonous to small children and has killed some. Keep it away from them.', th: 'น้ำมันสะเดาเป็นพิษต่อเด็กเล็ก และมีเด็กเสียชีวิตแล้ว เก็บให้พ้นมือเด็ก' },
+    },
+    sources: [wiki('Azadirachta indica', 'Azadirachta_indica'), AYURVEDIC_PHARMACOPOEIA],
+  },
+  // ---------- China, Japan and Korea ----------
+  {
+    id: 'ginseng',
+    names: { en: 'Asian ginseng (and Korean red ginseng)', th: 'โสม', local: [{ lang: CHINESE, text: '人参' }, { lang: KOREAN, text: '인삼 · 홍삼' }] },
+    latin: 'Panax ginseng',
+    regions: ['china', 'japan-korea'],
+    parts: ['root'],
+    goodFor: [
+      { use: 'energy', text: { en: 'A tonic for tiredness, weakness and old age.', th: 'ยาบำรุงแก้อ่อนเพลีย ร่างกายอ่อนแอ และบำรุงผู้สูงอายุ' } },
+      { use: 'calm', text: { en: 'Taken to think more clearly.', th: 'กินเพื่อให้สมองแจ่มใส' } },
+    ],
+    howUsed: [
+      { en: 'Root slices boiled as tea or in soup.', th: 'ต้มรากเป็นชาหรือใส่ในซุป' },
+      { en: 'Korean red ginseng is the same root, steamed and dried; it is sold as extract and tea.', th: 'โสมแดงเกาหลีคือรากเดียวกันที่นำไปนึ่งแล้วตากแห้ง ขายเป็นสารสกัดและชา' },
+    ],
+    known: {
+      en: 'Small studies suggest it may help thinking in middle-aged people and ease general tiredness a little. Most studies were small and short.',
+      th: 'งานวิจัยเล็กๆ บอกว่าอาจช่วยเรื่องความคิดในคนวัยกลางคน และลดความเหนื่อยล้าได้เล็กน้อย แต่งานวิจัยส่วนใหญ่เล็กและสั้น',
+    },
+    safety: {
+      pregnancy: { en: 'Do not use while pregnant or breastfeeding. Not for babies or children.', th: 'ห้ามใช้ตอนตั้งครรภ์หรือให้นมลูก และห้ามให้ทารกหรือเด็ก' },
+      medicines: { en: 'May lower blood sugar and affect blood clotting. Ask first if you take diabetes medicine or blood thinners.', th: 'อาจลดน้ำตาลในเลือดและมีผลต่อการแข็งตัวของเลือด ถ้ากินยาเบาหวานหรือยาละลายลิ่มเลือด ถามก่อน' },
+      other: { en: 'Can cause trouble sleeping. Not for people with autoimmune illnesses. Up to six months is thought safe.', th: 'อาจทำให้นอนไม่หลับ ไม่ควรใช้ถ้าเป็นโรคภูมิต้านตนเอง เชื่อว่าใช้ได้ไม่เกินหกเดือน' },
+    },
+    sources: [nccih('Asian ginseng', 'asian-ginseng'), medline('Panax ginseng', 1000)],
+  },
+  {
+    id: 'goji',
+    names: { en: 'Goji berry', th: 'เก๋ากี้', local: [{ lang: CHINESE, text: '枸杞' }] },
+    latin: 'Lycium barbarum',
+    regions: ['china'],
+    parts: ['fruit'],
+    goodFor: [
+      { use: 'energy', text: { en: 'In Chinese medicine, to nourish the body, the liver and the eyes.', th: 'ในแพทย์แผนจีน ใช้บำรุงร่างกาย ตับ และสายตา' } },
+      { use: 'cooking', text: { en: 'Added to soups and teas.', th: 'ใส่ในซุปและชา' } },
+    ],
+    howUsed: [{ en: 'Dried berries in tea, soup or eaten as a snack.', th: 'ใส่ผลแห้งในชา ซุป หรือกินเล่น' }],
+    known: { en: 'There is no good evidence that it helps any illness.', th: 'ยังไม่มีหลักฐานที่ดีว่าช่วยรักษาโรคใดได้' },
+    safety: {
+      pregnancy: { en: 'Avoid it while pregnant or breastfeeding: there is some worry it can make the womb contract.', th: 'เลี่ยงตอนตั้งครรภ์หรือให้นมลูก เพราะมีข้อกังวลว่าอาจทำให้มดลูกบีบตัว' },
+      medicines: { en: 'Do not take it with warfarin: it can raise the risk of bleeding.', th: 'ห้ามกินคู่กับยาวาร์ฟาริน อาจเพิ่มความเสี่ยงเลือดออก' },
+      allergies: { en: 'Rarely causes allergy, more likely in people allergic to tobacco, peaches, tomatoes or nuts.', th: 'แพ้ได้แต่ไม่บ่อย พบมากกว่าในคนที่แพ้ยาสูบ ลูกพีช มะเขือเทศ หรือถั่ว' },
+    },
+    sources: [medline('Goji', 1025), CHINESE_PHARMACOPOEIA],
+  },
+  {
+    id: 'astragalus',
+    names: { en: 'Astragalus', th: 'ปักคี้ (หวงฉี)', local: [{ lang: CHINESE, text: '黄芪' }] },
+    latin: 'Astragalus mongholicus (A. membranaceus)',
+    regions: ['china'],
+    parts: ['root'],
+    goodFor: [{ use: 'energy', text: { en: 'In Chinese medicine, to build strength and help the body fight illness.', th: 'ในแพทย์แผนจีน ใช้บำรุงกำลังและช่วยให้ร่างกายสู้โรค' } }],
+    howUsed: [{ en: 'Dried root slices boiled in soups and teas.', th: 'ต้มแผ่นรากแห้งในซุปหรือชา' }],
+    known: { en: 'There is not enough reliable evidence to know whether it helps any illness. Some low-quality studies look at blood sugar.', th: 'ยังมีหลักฐานที่เชื่อถือได้ไม่พอว่าช่วยรักษาโรคใด มีงานวิจัยคุณภาพต่ำบางชิ้นเรื่องน้ำตาลในเลือด' },
+    safety: {
+      pregnancy: { en: 'Little is known in pregnancy, and animal studies suggest harm to the baby. Avoid it.', th: 'ยังไม่รู้ว่าปลอดภัยตอนตั้งครรภ์ไหม และการทดลองในสัตว์พบว่าอาจเป็นอันตรายต่อทารก ควรเลี่ยง' },
+      medicines: { en: 'May interfere with medicines that calm the immune system, such as after a transplant.', th: 'อาจตีกับยากดภูมิคุ้มกัน เช่น ยาหลังปลูกถ่ายอวัยวะ' },
+      other: { en: 'Not for people with autoimmune illnesses.', th: 'ไม่ควรใช้ถ้าเป็นโรคภูมิต้านตนเอง' },
+    },
+    sources: [nccih('Astragalus', 'astragalus'), CHINESE_PHARMACOPOEIA],
+  },
+  {
+    id: 'chrysanthemum',
+    names: { en: 'Chrysanthemum flower', th: 'เก๊กฮวย', local: [{ lang: CHINESE, text: '菊花' }] },
+    latin: 'Chrysanthemum morifolium',
+    regions: ['china', 'southeast-asia', 'thailand'],
+    parts: ['flower'],
+    goodFor: [
+      { use: 'calm', text: { en: 'In Chinese medicine, to “clear heat”: drunk to cool down on hot days.', th: 'ในแพทย์แผนจีนใช้ “ขับร้อน” ดื่มแก้ร้อนใน' } },
+      { use: 'energy', text: { en: 'For tired, sore eyes, often with goji.', th: 'บำรุงสายตาที่ล้า มักชงคู่กับเก๋ากี้' } },
+    ],
+    howUsed: [{ en: 'Dried flowers steeped as tea, hot or cold.', th: 'ชงดอกแห้งเป็นชา ดื่มร้อนหรือเย็น' }],
+    known: LITTLE_KNOWN,
+    safety: { pregnancy: FOOD_AMOUNTS, allergies: DAISY_FAMILY },
+    sources: [CHINESE_PHARMACOPOEIA, wiki('Chrysanthemum morifolium', 'Chrysanthemum_morifolium')],
+  },
+  {
+    id: 'dang-gui',
+    names: { en: 'Dang gui (dong quai)', th: 'ตังกุย', local: [{ lang: CHINESE, text: '当归' }] },
+    latin: 'Angelica sinensis',
+    regions: ['china', 'japan-korea'],
+    parts: ['root'],
+    goodFor: [{ use: 'women', text: { en: 'The best-known Chinese herb for women: periods, period pain and menopause.', th: 'สมุนไพรจีนที่ใช้กับผู้หญิงมากที่สุด เรื่องประจำเดือน ปวดประจำเดือน และวัยทอง' } }],
+    howUsed: [{ en: 'Dried root in soups, teas and mixed Chinese remedies.', th: 'ใส่รากแห้งในซุป ชา และยาจีนตำรับ' }],
+    known: { en: 'There is no good evidence that it helps with menopause, period pain or anything else.', th: 'ยังไม่มีหลักฐานที่ดีว่าช่วยเรื่องวัยทอง ปวดประจำเดือน หรือเรื่องอื่น' },
+    safety: {
+      pregnancy: { en: 'Do not use while pregnant or breastfeeding: it affects the womb.', th: 'ห้ามใช้ตอนตั้งครรภ์หรือให้นมลูก เพราะมีผลต่อมดลูก' },
+      medicines: { en: 'Do not take it with warfarin or other blood thinners: it may slow clotting.', th: 'ห้ามกินคู่กับวาร์ฟารินหรือยาละลายลิ่มเลือดอื่น เพราะอาจทำให้เลือดแข็งตัวช้า' },
+      other: { en: 'May act like oestrogen, so not for breast, womb or ovarian cancer, endometriosis or fibroids. Can make the skin burn more easily in the sun. Stop two weeks before surgery.', th: 'อาจออกฤทธิ์คล้ายเอสโตรเจน จึงไม่ควรใช้ถ้าเป็นมะเร็งเต้านม มดลูก รังไข่ เยื่อบุโพรงมดลูกเจริญผิดที่ หรือเนื้องอกมดลูก ผิวอาจไหม้แดดง่ายขึ้น หยุดสองสัปดาห์ก่อนผ่าตัด' },
+    },
+    sources: [medline('Dong quai', 936), CHINESE_PHARMACOPOEIA],
+  },
+  {
+    id: 'licorice',
+    names: { en: 'Licorice root', th: 'ชะเอมเทศ', local: [{ lang: CHINESE, text: '甘草' }] },
+    latin: 'Glycyrrhiza glabra, G. uralensis',
+    regions: ['china', 'middle-east', 'europe'],
+    parts: ['root'],
+    goodFor: [
+      { use: 'colds', text: { en: 'For coughs and sore throats.', th: 'แก้ไอและเจ็บคอ' } },
+      { use: 'digestion', text: { en: 'For stomach ulcers and an upset stomach.', th: 'แก้แผลในกระเพาะและท้องไส้ไม่ดี' } },
+    ],
+    howUsed: [{ en: 'In Chinese medicine it goes into many mixed remedies to “harmonise” them.', th: 'ในแพทย์แผนจีนใส่ในยาตำรับหลายขนาน เพื่อ “ประสาน” ยาให้เข้ากัน' }],
+    known: { en: 'There is not enough good evidence for any use.', th: 'ยังมีหลักฐานที่ดีไม่พอสำหรับการใช้รักษาเรื่องใด' },
+    safety: {
+      pregnancy: { en: 'Large amounts in pregnancy are unsafe and linked to early birth.', th: 'กินปริมาณมากตอนตั้งครรภ์ไม่ปลอดภัย และสัมพันธ์กับการคลอดก่อนกำหนด' },
+      medicines: { en: 'Can interact with steroid medicines. Ask first if you take any medicine.', th: 'อาจตีกับยาสเตียรอยด์ ถ้ากินยาอยู่ ถามก่อน' },
+      other: { en: 'Large amounts or long use can raise blood pressure and cause a dangerous heartbeat. Not for people with high blood pressure, heart or kidney disease, or who eat a lot of salt.', th: 'กินมากหรือนานอาจทำให้ความดันขึ้นและหัวใจเต้นผิดจังหวะอย่างอันตราย ไม่ควรใช้ถ้าความดันสูง เป็นโรคหัวใจ โรคไต หรือกินเค็มมาก' },
+    },
+    sources: [nccih('Licorice root', 'licorice-root'), CHINESE_PHARMACOPOEIA],
+  },
+  {
+    id: 'jujube',
+    names: { en: 'Jujube (red date)', th: 'พุทราจีน', local: [{ lang: CHINESE, text: '大枣' }, { lang: KOREAN, text: '대추' }] },
+    latin: 'Ziziphus jujuba',
+    regions: ['china', 'japan-korea'],
+    parts: ['fruit'],
+    goodFor: [
+      { use: 'sleep', text: { en: 'In Chinese medicine, to calm the mind and help sleep.', th: 'ในแพทย์แผนจีน ใช้ให้ใจสงบและช่วยนอนหลับ' } },
+      { use: 'cooking', text: { en: 'A sweet fruit in soups, teas and desserts.', th: 'ผลไม้รสหวาน ใส่ในซุป ชา และของหวาน' } },
+    ],
+    howUsed: [{ en: 'Dried fruit boiled in soups and teas, or eaten as a snack.', th: 'ต้มผลแห้งในซุปหรือชา หรือกินเล่น' }],
+    known: LITTLE_KNOWN,
+    safety: { pregnancy: FOOD_AMOUNTS },
+    sources: [CHINESE_PHARMACOPOEIA, wiki('Jujube', 'Jujube')],
+  },
+  {
+    id: 'green-tea',
+    names: { en: 'Green tea', th: 'ชาเขียว', local: [{ lang: CHINESE, text: '绿茶' }, { lang: JAPANESE, text: '緑茶' }] },
+    latin: 'Camellia sinensis',
+    regions: ['china', 'japan-korea'],
+    parts: ['leaf'],
+    goodFor: [
+      { use: 'energy', text: { en: 'Drunk every day to stay alert.', th: 'ดื่มทุกวันเพื่อให้ตื่นตัว' } },
+      { use: 'heart', text: { en: 'Believed to keep the heart healthy.', th: 'เชื่อกันว่าช่วยบำรุงหัวใจ' } },
+    ],
+    howUsed: [{ en: 'Leaves steeped in hot water that is not boiling.', th: 'ชงใบชากับน้ำร้อนที่ไม่เดือดจัด' }],
+    known: {
+      en: 'In Asian studies, people who drink green tea had less heart disease, but this was not seen in Western studies. Studies on cancer disagree.',
+      th: 'งานวิจัยในเอเชียพบว่าคนที่ดื่มชาเขียวเป็นโรคหัวใจน้อยกว่า แต่งานวิจัยในประเทศตะวันตกไม่พบแบบนั้น งานวิจัยเรื่องมะเร็งยังขัดแย้งกัน',
+    },
+    safety: {
+      pregnancy: { en: 'It has caffeine: keep it moderate while pregnant or breastfeeding.', th: 'มีคาเฟอีน ตอนตั้งครรภ์หรือให้นมลูกควรดื่มพอประมาณ' },
+      medicines: { en: 'Large amounts can weaken some heart and cholesterol medicines (nadolol, atorvastatin).', th: 'ดื่มมากอาจทำให้ยาหัวใจและยาลดไขมันบางตัว (นาโดลอล อะทอร์วาสแตติน) ได้ผลน้อยลง' },
+      other: { en: 'As a drink it is safe. Green tea extract pills have been linked to liver damage in a few people.', th: 'ดื่มเป็นชาปลอดภัย แต่สารสกัดชาเขียวแบบเม็ดมีรายงานทำร้ายตับในบางคน' },
+    },
+    sources: [nccih('Green tea', 'green-tea')],
+  },
+  {
+    id: 'ginkgo',
+    names: { en: 'Ginkgo leaf', th: 'ใบแป๊ะก๊วย', local: [{ lang: CHINESE, text: '银杏' }] },
+    latin: 'Ginkgo biloba',
+    regions: ['china', 'europe'],
+    parts: ['leaf', 'seed'],
+    goodFor: [{ use: 'calm', text: { en: 'Taken for memory, and in Europe for poor blood flow in the legs.', th: 'กินบำรุงความจำ และในยุโรปใช้กับเลือดไปเลี้ยงขาไม่ดี' } }],
+    howUsed: [{ en: 'As a leaf extract in tablets. The seeds are cooked and eaten in China.', th: 'กินเป็นเม็ดสารสกัดจากใบ ส่วนเมล็ดคนจีนนำไปปรุงสุกกิน' }],
+    known: { en: 'Large studies found it does not prevent or slow memory loss or dementia. There is no clear evidence for any use.', th: 'งานวิจัยขนาดใหญ่พบว่าไม่ช่วยป้องกันหรือชะลอความจำเสื่อม และยังไม่มีหลักฐานชัดว่าช่วยเรื่องใด' },
+    safety: {
+      pregnancy: { en: 'May be unsafe in pregnancy: it might bring early labour or extra bleeding at birth.', th: 'อาจไม่ปลอดภัยตอนตั้งครรภ์ อาจทำให้คลอดก่อนกำหนดหรือเลือดออกมากตอนคลอด' },
+      medicines: { en: 'May raise the risk of bleeding with blood thinners such as warfarin.', th: 'อาจเพิ่มความเสี่ยงเลือดออกเมื่อกินคู่กับยาละลายลิ่มเลือด เช่น วาร์ฟาริน' },
+      other: { en: 'Raw seeds are poisonous. Eat seeds only cooked, and only a few.', th: 'เมล็ดดิบเป็นพิษ กินได้เฉพาะเมล็ดที่ปรุงสุกแล้ว และกินน้อยๆ' },
+    },
+    sources: [nccih('Ginkgo', 'ginkgo')],
+  },
+  {
+    id: 'shiso',
+    names: { en: 'Shiso (perilla leaf)', th: 'ชิโสะ', local: [{ lang: JAPANESE, text: '紫蘇' }, { lang: CHINESE, text: '紫苏叶' }] },
+    latin: 'Perilla frutescens var. crispa',
+    regions: ['japan-korea', 'china'],
+    parts: ['leaf'],
+    goodFor: [
+      { use: 'colds', text: { en: 'In Chinese medicine, the leaf is used for the start of a cold.', th: 'ในแพทย์แผนจีนใช้ใบแก้หวัดช่วงเริ่มเป็น' } },
+      { use: 'cooking', text: { en: 'Served with sashimi in Japan, and colours umeboshi pickled plums red.', th: 'ในญี่ปุ่นกินคู่ซาชิมิ และใช้ย้อมบ๊วยดองอุเมะโบชิให้เป็นสีแดง' } },
+    ],
+    howUsed: [{ en: 'Fresh leaves in food; dried leaves in tea.', th: 'ใบสดใส่อาหาร ใบแห้งชงเป็นชา' }],
+    known: LITTLE_KNOWN,
+    safety: { pregnancy: FOOD_AMOUNTS, allergies: MINT_FAMILY },
+    sources: [CHINESE_PHARMACOPOEIA, wiki('Shiso', 'Perilla_frutescens_var._crispa')],
+  },
+  {
+    id: 'yuzu',
+    names: { en: 'Yuzu', th: 'ยูซุ', local: [{ lang: JAPANESE, text: '柚子' }, { lang: KOREAN, text: '유자' }] },
+    latin: 'Citrus junos',
+    regions: ['japan-korea', 'china'],
+    parts: ['fruit'],
+    goodFor: [
+      { use: 'colds', text: { en: 'Yuzu tea with honey is drunk in Korea and Japan when you have a cold.', th: 'ในเกาหลีและญี่ปุ่นดื่มชายูซุกับน้ำผึ้งตอนเป็นหวัด' } },
+      { use: 'calm', text: { en: 'In Japan, people bathe with whole yuzu on the winter solstice, a custom said to keep colds away.', th: 'ในญี่ปุ่นคนลอยผลยูซุในน้ำอาบวันเหมายัน เชื่อกันว่ากันหวัด' } },
+    ],
+    howUsed: [{ en: 'As yuzu marmalade stirred into hot water (yuja-cha), or whole fruit in a bath.', th: 'ใช้แยมยูซุผสมน้ำร้อน (ชายูจา) หรือลอยผลในอ่างอาบน้ำ' }],
+    known: LITTLE_KNOWN,
+    safety: { pregnancy: FOOD_AMOUNTS, allergies: { en: 'The peel oil can irritate sensitive skin in the bath.', th: 'น้ำมันจากเปลือกอาจระคายผิวที่แพ้ง่ายตอนอาบน้ำ' } },
+    sources: [wiki('Yuzu', 'Yuzu')],
+  },
+  // ---------- India ----------
+  {
+    id: 'ashwagandha',
+    names: { en: 'Ashwagandha', th: 'โสมอินเดีย (อัศวคันธา)', local: [{ lang: SANSKRIT, text: 'अश्वगन्धा' }] },
+    latin: 'Withania somnifera',
+    regions: ['india'],
+    parts: ['root'],
+    goodFor: [
+      { use: 'calm', text: { en: 'In Ayurveda, for stress and to build strength.', th: 'ในอายุรเวทใช้คลายเครียดและบำรุงกำลัง' } },
+      { use: 'sleep', text: { en: 'For poor sleep.', th: 'แก้นอนไม่หลับ' } },
+    ],
+    howUsed: [{ en: 'Root powder in warm milk, or as capsules.', th: 'ผงรากผสมนมอุ่น หรือแบบแคปซูล' }],
+    known: { en: 'Some preparations may help with poor sleep and stress. It is unclear for anxiety, and there is not enough evidence for other uses.', th: 'บางผลิตภัณฑ์อาจช่วยเรื่องนอนไม่หลับและความเครียด ส่วนความวิตกกังวลยังไม่ชัด และเรื่องอื่นยังมีหลักฐานไม่พอ' },
+    safety: {
+      pregnancy: { en: 'Do not use while pregnant or breastfeeding.', th: 'ห้ามใช้ตอนตั้งครรภ์หรือให้นมลูก' },
+      medicines: { en: 'May interact with medicines for diabetes, blood pressure, thyroid, seizures and sleep, and with medicines that calm the immune system.', th: 'อาจตีกับยาเบาหวาน ยาลดความดัน ยาไทรอยด์ ยากันชัก ยานอนหลับ และยากดภูมิคุ้มกัน' },
+      other: { en: 'Rare liver injury has been reported. Not for people with thyroid or autoimmune illness, or before surgery. Safe use is only known up to three months.', th: 'มีรายงานตับอักเสบแต่พบน้อย ไม่ควรใช้ถ้าเป็นโรคไทรอยด์หรือโรคภูมิต้านตนเอง หรือก่อนผ่าตัด รู้แค่ว่าใช้ได้ไม่เกินสามเดือน' },
+    },
+    sources: [nccih('Ashwagandha', 'ashwagandha')],
+  },
+  {
+    id: 'fenugreek',
+    names: { en: 'Fenugreek', th: 'ลูกซัด', local: [{ lang: HINDI, text: 'मेथी' }] },
+    latin: 'Trigonella foenum-graecum',
+    regions: ['india', 'middle-east', 'africa', 'europe'],
+    parts: ['seed', 'leaf'],
+    goodFor: [
+      { use: 'women', text: { en: 'Taken to make more breast milk.', th: 'กินเพื่อเพิ่มน้ำนม' } },
+      { use: 'cooking', text: { en: 'A curry spice; the leaves are a vegetable (methi).', th: 'เป็นเครื่องเทศในแกง ส่วนใบกินเป็นผัก (เมที)' } },
+    ],
+    howUsed: [{ en: 'Seeds in food or steeped as a tea.', th: 'ใส่เมล็ดในอาหารหรือชงเป็นชา' }],
+    known: { en: 'Results for breast milk are mixed, and there is not enough good evidence for diabetes or period pain.', th: 'ผลเรื่องเพิ่มน้ำนมยังไม่ตรงกัน และหลักฐานเรื่องเบาหวานหรือปวดประจำเดือนยังไม่พอ' },
+    safety: {
+      pregnancy: { en: 'Not safe in pregnancy in more than food amounts: linked to birth defects.', th: 'ตอนตั้งครรภ์ห้ามกินเกินปริมาณในอาหาร เพราะสัมพันธ์กับความพิการแต่กำเนิด' },
+      medicines: { en: 'Large amounts can drop blood sugar too low. Ask first if you take diabetes medicine.', th: 'กินมากอาจทำให้น้ำตาลในเลือดต่ำเกินไป ถ้ากินยาเบาหวาน ถามก่อน' },
+      allergies: { en: 'Can cause allergies, some serious.', th: 'แพ้ได้ และบางรายแพ้รุนแรง' },
+    },
+    sources: [nccih('Fenugreek', 'fenugreek')],
+  },
+  {
+    id: 'cinnamon',
+    names: { en: 'Cinnamon', th: 'อบเชย', local: [{ lang: CHINESE, text: '肉桂' }] },
+    latin: 'Cinnamomum verum (Ceylon), C. cassia (cassia)',
+    regions: ['india', 'china', 'southeast-asia', 'thailand', 'middle-east', 'europe'],
+    parts: ['bark'],
+    goodFor: [
+      { use: 'digestion', text: { en: 'A warming spice for wind and poor appetite.', th: 'เครื่องเทศรสร้อน แก้ท้องอืดและเบื่ออาหาร' } },
+      { use: 'cooking', text: { en: 'In Thai massaman and palo, Indian curries and Western baking.', th: 'ใส่ในแกงมัสมั่น พะโล้ แกงอินเดีย และขนมฝรั่ง' } },
+    ],
+    howUsed: [{ en: 'Bark sticks or powder, in food and tea.', th: 'ใช้เปลือกหรือผงใส่อาหารและชา' }],
+    known: { en: 'Research does not clearly support cinnamon for any illness, including diabetes.', th: 'งานวิจัยยังไม่สนับสนุนชัดว่าอบเชยรักษาโรคใดได้ รวมทั้งเบาหวาน' },
+    safety: {
+      pregnancy: { en: 'Fine in food. Larger amounts of Ceylon cinnamon are unsafe in pregnancy.', th: 'กินในอาหารได้ แต่อบเชยซีลอนปริมาณมากไม่ปลอดภัยตอนตั้งครรภ์' },
+      other: { en: 'Cassia cinnamon can hold a lot of coumarin, which can harm the liver if eaten in large amounts for a long time.', th: 'อบเชยจีนอาจมีสารคูมารินสูง กินมากเป็นเวลานานอาจทำร้ายตับ' },
+    },
+    sources: [nccih('Cinnamon', 'cinnamon')],
+  },
+  // ---------- Middle East and the Mediterranean ----------
+  {
+    id: 'black-seed',
+    names: { en: 'Black seed', th: 'เทียนดำ', local: [{ lang: ARABIC, text: 'حبة البركة' }] },
+    latin: 'Nigella sativa',
+    regions: ['middle-east', 'india', 'africa'],
+    parts: ['seed'],
+    goodFor: [
+      { use: 'colds', text: { en: 'For asthma, coughs and hay fever.', th: 'แก้หอบหืด ไอ และแพ้อากาศ' } },
+      { use: 'cooking', text: { en: 'Sprinkled on bread and in pickles.', th: 'โรยหน้าขนมปังและใส่ในของดอง' } },
+    ],
+    howUsed: [{ en: 'Seeds in food; seed oil by the spoonful.', th: 'ใส่เมล็ดในอาหาร หรือกินน้ำมันเมล็ดทีละช้อน' }],
+    known: { en: 'Some studies suggest it may help a little with hay fever, asthma (alongside usual medicine), blood sugar and cholesterol. Most uses have no good evidence.', th: 'งานวิจัยบางชิ้นพบว่าอาจช่วยเล็กน้อยเรื่องแพ้อากาศ หอบหืด (ใช้คู่กับยาปกติ) น้ำตาลในเลือด และไขมัน แต่เรื่องอื่นส่วนใหญ่ยังไม่มีหลักฐานที่ดี' },
+    safety: {
+      pregnancy: { en: 'More than food amounts is likely unsafe in pregnancy.', th: 'ตอนตั้งครรภ์ กินเกินปริมาณในอาหารน่าจะไม่ปลอดภัย' },
+      medicines: { en: 'May lower blood pressure and blood sugar and slow clotting. Ask first if you take medicine for these. Stop two weeks before surgery.', th: 'อาจลดความดัน ลดน้ำตาล และทำให้เลือดแข็งตัวช้า ถ้ากินยาเรื่องเหล่านี้ ถามก่อน หยุดสองสัปดาห์ก่อนผ่าตัด' },
+      allergies: { en: 'Can cause allergic rashes.', th: 'อาจเป็นผื่นแพ้' },
+    },
+    sources: [medline('Black seed', 901)],
+  },
+  {
+    id: 'sage',
+    names: { en: 'Sage', th: 'เสจ' },
+    latin: 'Salvia officinalis',
+    regions: ['middle-east', 'europe'],
+    parts: ['leaf'],
+    goodFor: [
+      { use: 'women', text: { en: 'For hot flushes in the menopause.', th: 'แก้ร้อนวูบวาบช่วงวัยทอง' } },
+      { use: 'colds', text: { en: 'Gargled for a sore throat.', th: 'ใช้กลั้วคอแก้เจ็บคอ' } },
+    ],
+    howUsed: [{ en: 'Leaves in food or steeped as tea.', th: 'ใส่ใบในอาหาร หรือชงเป็นชา' }],
+    known: { en: 'A few small studies suggest it might reduce hot flushes; the evidence is small.', th: 'งานวิจัยเล็กๆ ไม่กี่ชิ้นบอกว่าอาจช่วยลดร้อนวูบวาบ แต่หลักฐานยังน้อย' },
+    safety: {
+      pregnancy: { en: 'May be unsafe in pregnancy because of a substance in it, thujone.', th: 'อาจไม่ปลอดภัยตอนตั้งครรภ์ เพราะมีสารทูโจน' },
+      allergies: MINT_FAMILY,
+      other: { en: 'Fine in food; large amounts or long use can be toxic.', th: 'กินในอาหารได้ แต่กินมากหรือนานอาจเป็นพิษ' },
+    },
+    sources: [nccih('Sage', 'sage')],
+  },
+  {
+    id: 'rosemary',
+    names: { en: 'Rosemary', th: 'โรสแมรี่' },
+    latin: 'Salvia rosmarinus (Rosmarinus officinalis)',
+    regions: ['middle-east', 'europe'],
+    parts: ['leaf'],
+    goodFor: [
+      { use: 'digestion', text: { en: 'For indigestion and mild stomach cramps.', th: 'แก้อาหารไม่ย่อยและปวดเกร็งท้องเล็กน้อย' } },
+      { use: 'pain', text: { en: 'In a bath for aching muscles and joints.', th: 'ใส่น้ำอาบแก้ปวดเมื่อยกล้ามเนื้อและข้อ' } },
+    ],
+    howUsed: [{ en: 'Leaves in food, as a tea, or added to a bath.', th: 'ใส่ใบในอาหาร ชงเป็นชา หรือใส่ในน้ำอาบ' }],
+    known: { en: 'Europe’s medicines agency accepts these as traditional uses, based on long use rather than clinical studies.', th: 'หน่วยงานยาของยุโรปยอมรับเป็นการใช้แบบดั้งเดิม โดยดูจากการใช้มานาน ไม่ได้มาจากงานวิจัยทางคลินิก' },
+    safety: {
+      pregnancy: { en: 'Fine in food. As a remedy, not advised while pregnant or breastfeeding, since it has not been tested.', th: 'กินในอาหารได้ แต่ไม่แนะนำให้ใช้เป็นยาตอนตั้งครรภ์หรือให้นมลูก เพราะยังไม่มีการทดสอบ' },
+      other: { en: 'See a doctor if stomach trouble lasts over two weeks.', th: 'ถ้าปวดท้องนานเกินสองสัปดาห์ ให้ไปพบแพทย์' },
+    },
+    sources: [ema('Rosmarini folium (rosemary leaf)', 'rosmarini-folium')],
+  },
+  {
+    id: 'thyme',
+    names: { en: 'Thyme', th: 'ไทม์' },
+    latin: 'Thymus vulgaris',
+    regions: ['middle-east', 'europe'],
+    parts: ['leaf'],
+    goodFor: [{ use: 'colds', text: { en: 'For a chesty cough with a cold.', th: 'แก้ไอมีเสมหะจากหวัด' } }],
+    howUsed: [{ en: 'Dried herb steeped as a tea, or in cough syrups.', th: 'ชงใบแห้งเป็นชา หรือในยาน้ำแก้ไอ' }],
+    known: { en: 'Europe’s medicines agency accepts thyme for chesty coughs, based on long use. The few studies are too small to be sure.', th: 'หน่วยงานยาของยุโรปยอมรับไทม์สำหรับไอมีเสมหะ โดยดูจากการใช้มานาน งานวิจัยที่มีน้อยและเล็กเกินจะสรุปได้' },
+    safety: {
+      pregnancy: { en: 'As a remedy, not advised while pregnant or breastfeeding.', th: 'ไม่แนะนำให้ใช้เป็นยาตอนตั้งครรภ์หรือให้นมลูก' },
+      allergies: MINT_FAMILY,
+      other: { en: 'Most thyme medicines are for adults and children over 12. See a doctor if you have a fever, are short of breath, or the cough lasts over a week.', th: 'ยาไทม์ส่วนใหญ่ใช้ได้กับผู้ใหญ่และเด็กอายุเกิน 12 ปี ถ้ามีไข้ หายใจไม่อิ่ม หรือไอเกินหนึ่งสัปดาห์ ให้ไปพบแพทย์' },
+    },
+    sources: [ema('Thymi herba (thyme)', 'thymi-herba')],
+  },
+  {
+    id: 'olive-leaf',
+    names: { en: 'Olive leaf', th: 'ใบมะกอกออลีฟ' },
+    latin: 'Olea europaea',
+    regions: ['middle-east', 'europe'],
+    parts: ['leaf', 'fruit'],
+    goodFor: [{ use: 'heart', text: { en: 'Leaf tea is taken for high blood pressure.', th: 'ดื่มชาใบมะกอกเพื่อลดความดันสูง' } }],
+    howUsed: [{ en: 'Dried leaves as a tea, or leaf extract.', th: 'ชงใบแห้งเป็นชา หรือกินสารสกัดจากใบ' }],
+    known: { en: 'There is no good evidence that it helps any illness.', th: 'ยังไม่มีหลักฐานที่ดีว่าช่วยรักษาโรคใดได้' },
+    safety: {
+      pregnancy: FOOD_AMOUNTS,
+      medicines: { en: 'It might lower blood pressure, so ask first if you take blood pressure medicine.', th: 'อาจลดความดัน ถ้ากินยาลดความดันอยู่ ถามก่อน' },
+    },
+    sources: [medline('Olive', 233)],
+  },
+  // ---------- Europe ----------
+  {
+    id: 'chamomile',
+    names: { en: 'Chamomile', th: 'คาโมมายล์' },
+    latin: 'Matricaria chamomilla',
+    regions: ['europe', 'middle-east'],
+    parts: ['flower'],
+    goodFor: [
+      { use: 'sleep', text: { en: 'A bedtime tea for sleep.', th: 'ชาก่อนนอน ช่วยให้หลับ' } },
+      { use: 'digestion', text: { en: 'For an upset stomach.', th: 'แก้ท้องไส้ไม่สบาย' } },
+      { use: 'calm', text: { en: 'For nerves and worry.', th: 'คลายกังวล' } },
+    ],
+    howUsed: [{ en: 'Dried flowers steeped as tea.', th: 'ชงดอกแห้งเป็นชา' }],
+    known: { en: 'Small studies suggest it might help anxiety. There is very little evidence for sleep: one study found no help with insomnia.', th: 'งานวิจัยเล็กๆ บอกว่าอาจช่วยเรื่องวิตกกังวล ส่วนเรื่องนอนหลับมีหลักฐานน้อยมาก และงานหนึ่งพบว่าไม่ช่วยอาการนอนไม่หลับ' },
+    safety: {
+      pregnancy: { en: 'Fine as an everyday tea. Ask a doctor before using larger amounts as a remedy while pregnant.', th: 'ดื่มเป็นชาปกติได้ แต่ถ้าจะใช้ปริมาณมากเป็นยาตอนตั้งครรภ์ ถามแพทย์ก่อน' },
+      medicines: { en: 'May interact with warfarin and sedatives, and may weaken birth control pills.', th: 'อาจตีกับยาวาร์ฟารินและยานอนหลับ และอาจทำให้ยาคุมกำเนิดได้ผลน้อยลง' },
+      allergies: DAISY_FAMILY,
+    },
+    sources: [nccih('Chamomile', 'chamomile')],
+  },
+  {
+    id: 'peppermint',
+    names: { en: 'Peppermint', th: 'เปปเปอร์มินต์' },
+    latin: 'Mentha × piperita',
+    regions: ['europe', 'middle-east', 'americas'],
+    parts: ['leaf'],
+    goodFor: [
+      { use: 'digestion', text: { en: 'For bloating, wind and stomach cramps.', th: 'แก้ท้องอืด มีลม และปวดเกร็งท้อง' } },
+      { use: 'pain', text: { en: 'The oil is rubbed on the temples for headaches.', th: 'ทาน้ำมันที่ขมับแก้ปวดหัว' } },
+    ],
+    howUsed: [
+      { en: 'Leaves steeped as tea after meals.', th: 'ชงใบเป็นชาหลังอาหาร' },
+      { en: 'Peppermint oil in capsules that open in the gut.', th: 'น้ำมันเปปเปอร์มินต์ในแคปซูลที่ไปแตกในลำไส้' },
+    ],
+    known: { en: 'Some research suggests peppermint oil capsules ease irritable bowel syndrome, and a US gut doctors’ guideline recommends them for it. There is little research on the tea.', th: 'งานวิจัยบางส่วนพบว่าแคปซูลน้ำมันเปปเปอร์มินต์ช่วยลดอาการลำไส้แปรปรวน และแนวทางของแพทย์ทางเดินอาหารในสหรัฐฯ แนะนำให้ใช้ ส่วนชายังมีงานวิจัยน้อย' },
+    safety: {
+      pregnancy: { en: 'Fine in food amounts; little is known about medicine amounts.', th: 'กินในปริมาณอาหารได้ แต่ยังไม่รู้เรื่องปริมาณแบบยา' },
+      other: { en: 'Can bring on heartburn. Never put the oil on a baby’s or young child’s face.', th: 'อาจทำให้แสบร้อนกลางอก ห้ามทาน้ำมันบนหน้าทารกหรือเด็กเล็ก' },
+    },
+    sources: [nccih('Peppermint oil', 'peppermint-oil')],
+  },
+  {
+    id: 'lavender',
+    names: { en: 'Lavender', th: 'ลาเวนเดอร์' },
+    latin: 'Lavandula angustifolia',
+    regions: ['europe', 'middle-east'],
+    parts: ['flower'],
+    goodFor: [
+      { use: 'calm', text: { en: 'For worry and restlessness.', th: 'คลายกังวลและกระสับกระส่าย' } },
+      { use: 'sleep', text: { en: 'The smell is used to help sleep.', th: 'ใช้กลิ่นช่วยให้หลับ' } },
+    ],
+    howUsed: [{ en: 'As oil to smell, in a bath, or as tea.', th: 'ดมน้ำมัน ใส่น้ำอาบ หรือชงเป็นชา' }],
+    known: { en: 'Some studies suggest a lavender oil capsule may help anxiety, but the studies have weaknesses.', th: 'งานวิจัยบางชิ้นบอกว่าแคปซูลน้ำมันลาเวนเดอร์อาจช่วยเรื่องวิตกกังวล แต่งานวิจัยยังมีจุดอ่อน' },
+    safety: {
+      pregnancy: { en: 'Little is known about lavender in pregnancy.', th: 'ยังไม่รู้ว่าลาเวนเดอร์ปลอดภัยตอนตั้งครรภ์ไหม' },
+      medicines: { en: 'May add to the effect of sleeping pills and sedatives.', th: 'อาจเสริมฤทธิ์ยานอนหลับและยากล่อมประสาท' },
+      allergies: { en: 'Can cause skin allergy.', th: 'อาจแพ้ทางผิวหนัง' },
+    },
+    sources: [nccih('Lavender', 'lavender')],
+  },
+  {
+    id: 'lemon-balm',
+    names: { en: 'Lemon balm', th: 'เลมอนบาล์ม' },
+    latin: 'Melissa officinalis',
+    regions: ['europe', 'middle-east'],
+    parts: ['leaf'],
+    goodFor: [
+      { use: 'calm', text: { en: 'For mild stress.', th: 'คลายเครียดเล็กน้อย' } },
+      { use: 'sleep', text: { en: 'To help sleep.', th: 'ช่วยให้หลับ' } },
+      { use: 'digestion', text: { en: 'For bloating and wind.', th: 'แก้ท้องอืดมีลม' } },
+    ],
+    howUsed: [{ en: 'Leaves steeped as tea.', th: 'ชงใบเป็นชา' }],
+    known: { en: 'Europe’s medicines agency accepts these as traditional uses, based on long use rather than strong studies.', th: 'หน่วยงานยาของยุโรปยอมรับเป็นการใช้แบบดั้งเดิม โดยดูจากการใช้มานาน ไม่ได้มาจากงานวิจัยที่หนักแน่น' },
+    safety: {
+      pregnancy: { en: 'As a remedy, not advised while pregnant or breastfeeding.', th: 'ไม่แนะนำให้ใช้เป็นยาตอนตั้งครรภ์หรือให้นมลูก' },
+      allergies: MINT_FAMILY,
+      other: { en: 'For adults and children over 12.', th: 'สำหรับผู้ใหญ่และเด็กอายุเกิน 12 ปี' },
+    },
+    sources: [ema('Melissae folium (lemon balm)', 'melissae-folium')],
+  },
+  {
+    id: 'elderberry',
+    names: { en: 'Elderberry', th: 'เอลเดอร์เบอร์รี' },
+    latin: 'Sambucus nigra',
+    regions: ['europe', 'americas'],
+    parts: ['fruit', 'flower'],
+    goodFor: [{ use: 'colds', text: { en: 'Syrup for colds and flu.', th: 'น้ำเชื่อมแก้หวัดและไข้หวัดใหญ่' } }],
+    howUsed: [{ en: 'Berries cooked into a syrup or jam.', th: 'ต้มผลทำน้ำเชื่อมหรือแยม' }],
+    known: { en: 'Early research suggests it may ease cold and flu symptoms. It has not been shown to help with COVID-19.', th: 'งานวิจัยเบื้องต้นบอกว่าอาจช่วยลดอาการหวัดและไข้หวัดใหญ่ แต่ไม่มีหลักฐานว่าช่วยเรื่องโควิด-19' },
+    safety: {
+      pregnancy: { en: 'Little is known about it in pregnancy.', th: 'ยังไม่รู้ว่าปลอดภัยตอนตั้งครรภ์ไหม' },
+      other: { en: 'Raw or unripe berries, leaves and stems are poisonous. Always cook the berries.', th: 'ผลดิบหรือยังไม่สุก ใบ และก้าน เป็นพิษ ต้องต้มให้สุกทุกครั้ง' },
+    },
+    sources: [nccih('Elderberry', 'elderberry')],
+  },
+  {
+    id: 'st-johns-wort',
+    names: { en: 'St John’s wort', th: 'เซนต์จอห์นสเวิร์ต' },
+    latin: 'Hypericum perforatum',
+    regions: ['europe'],
+    parts: ['flower', 'leaf'],
+    goodFor: [{ use: 'calm', text: { en: 'For low mood.', th: 'แก้ซึมเศร้า' } }],
+    howUsed: [{ en: 'As tablets of the dried flowering tops.', th: 'กินเป็นเม็ดจากยอดดอกแห้ง' }],
+    known: { en: 'It may help mild to moderate depression about as well as standard medicine, for up to 12 weeks. Depression can be serious: see a doctor.', th: 'อาจช่วยภาวะซึมเศร้าระดับเล็กน้อยถึงปานกลางได้พอๆ กับยามาตรฐาน ในช่วงไม่เกิน 12 สัปดาห์ แต่ภาวะซึมเศร้าอาจร้ายแรง ควรไปพบแพทย์' },
+    safety: {
+      pregnancy: { en: 'Do not use while pregnant: it may raise the risk of birth defects. Breastfed babies of mothers who take it can be colicky, drowsy and listless.', th: 'ห้ามใช้ตอนตั้งครรภ์ เพราะอาจเพิ่มความเสี่ยงที่ลูกจะพิการแต่กำเนิด ลูกที่กินนมแม่ซึ่งกินสมุนไพรนี้อาจร้องโคลิก ง่วงซึม และอ่อนเพลีย' },
+      medicines: { en: 'Interacts dangerously with many medicines: birth control pills, warfarin, some antidepressants, heart, HIV, cancer and transplant medicines and some statins. Never take it with other medicine without asking.', th: 'ตีกับยาหลายตัวจนเป็นอันตราย เช่น ยาคุมกำเนิด วาร์ฟาริน ยาต้านซึมเศร้าบางตัว ยาหัวใจ ยาต้านเอชไอวี ยามะเร็ง ยาหลังปลูกถ่ายอวัยวะ และยาลดไขมันบางตัว ห้ามกินคู่กับยาอื่นโดยไม่ถามก่อน' },
+      other: { en: 'Can make the skin burn badly in the sun.', th: 'อาจทำให้ผิวไหม้แดดรุนแรง' },
+    },
+    sources: [nccih('St. John’s wort', 'st-johns-wort'), ema('Hyperici herba (St John’s wort)', 'hyperici-herba')],
+  },
+  {
+    id: 'valerian',
+    names: { en: 'Valerian', th: 'วาเลอเรียน' },
+    latin: 'Valeriana officinalis',
+    regions: ['europe'],
+    parts: ['root'],
+    goodFor: [{ use: 'sleep', text: { en: 'For sleep and nerves.', th: 'ช่วยนอนหลับและคลายประสาท' } }],
+    howUsed: [{ en: 'Root as tea, tablets or drops, before bed.', th: 'ใช้รากชงชา กินเม็ด หรือหยด ก่อนนอน' }],
+    known: { en: 'Studies on sleep disagree, and US sleep doctors advise against it for long-term insomnia.', th: 'งานวิจัยเรื่องนอนหลับยังขัดแย้งกัน และแพทย์ด้านการนอนของสหรัฐฯ ไม่แนะนำสำหรับนอนไม่หลับเรื้อรัง' },
+    safety: {
+      pregnancy: { en: 'Little is known about it in pregnancy.', th: 'ยังไม่รู้ว่าปลอดภัยตอนตั้งครรภ์ไหม' },
+      medicines: { en: 'Do not take it with alcohol or sleeping pills.', th: 'ห้ามใช้คู่กับแอลกอฮอล์หรือยานอนหลับ' },
+      other: { en: 'Can cause headache, an upset stomach and vivid dreams. Stopping suddenly after long use can cause withdrawal.', th: 'อาจปวดหัว ปวดท้อง ฝันชัด และถ้าใช้นานแล้วหยุดทันทีอาจมีอาการถอนยา' },
+    },
+    sources: [nccih('Valerian', 'valerian')],
+  },
+  {
+    id: 'garlic',
+    names: { en: 'Garlic', th: 'กระเทียม', local: [{ lang: CHINESE, text: '大蒜' }] },
+    latin: 'Allium sativum',
+    regions: ['thailand', 'china', 'india', 'middle-east', 'europe'],
+    parts: ['bulb'],
+    goodFor: [
+      { use: 'heart', text: { en: 'Eaten for the heart, cholesterol and blood pressure.', th: 'กินบำรุงหัวใจ ลดไขมันและความดัน' } },
+      { use: 'colds', text: { en: 'For colds.', th: 'แก้หวัด' } },
+      { use: 'cooking', text: { en: 'In almost every kitchen.', th: 'แทบทุกครัวมีกระเทียม' } },
+    ],
+    howUsed: [{ en: 'Raw or cooked in food, or as supplements.', th: 'กินดิบหรือปรุงสุกในอาหาร หรือเป็นอาหารเสริม' }],
+    known: { en: 'Garlic supplements may lower cholesterol, blood pressure and blood sugar a little. They do not seem to prevent stomach cancer.', th: 'กระเทียมแบบอาหารเสริมอาจลดไขมัน ความดัน และน้ำตาลในเลือดได้เล็กน้อย แต่ดูเหมือนไม่ช่วยป้องกันมะเร็งกระเพาะ' },
+    safety: {
+      pregnancy: { en: 'Fine in food; supplements may not be safe while pregnant or breastfeeding.', th: 'กินในอาหารได้ แต่อาหารเสริมกระเทียมอาจไม่ปลอดภัยตอนตั้งครรภ์หรือให้นมลูก' },
+      medicines: { en: 'Supplements may raise the risk of bleeding with blood thinners or aspirin. Tell your doctor before surgery.', th: 'อาหารเสริมกระเทียมอาจเพิ่มความเสี่ยงเลือดออกเมื่อกินคู่กับยาละลายลิ่มเลือดหรือแอสไพริน บอกแพทย์ก่อนผ่าตัด' },
+      other: { en: 'Raw garlic on the skin can cause burns.', th: 'โปะกระเทียมดิบบนผิวอาจทำให้ผิวไหม้' },
+    },
+    sources: [nccih('Garlic', 'garlic')],
+  },
+  // ---------- The Americas ----------
+  {
+    id: 'echinacea',
+    names: { en: 'Echinacea', th: 'เอ็กไคนาเซีย' },
+    latin: 'Echinacea purpurea',
+    regions: ['americas', 'europe'],
+    parts: ['flower', 'root', 'whole'],
+    goodFor: [{ use: 'colds', text: { en: 'Used by Native Americans and now widely taken for colds.', th: 'ชนพื้นเมืองอเมริกันใช้มาก่อน ปัจจุบันคนกินแก้หวัดกันมาก' } }],
+    howUsed: [{ en: 'Extracts, tablets or tea at the start of a cold.', th: 'กินสารสกัด ยาเม็ด หรือชา ตอนเริ่มเป็นหวัด' }],
+    known: { en: 'It may slightly lower the chance of catching a cold. Whether it shortens a cold is unclear.', th: 'อาจลดโอกาสเป็นหวัดได้เล็กน้อย แต่ยังไม่ชัดว่าช่วยให้หายเร็วขึ้นไหม' },
+    safety: {
+      pregnancy: { en: 'Ask your doctor before using it in pregnancy.', th: 'ถามแพทย์ก่อนใช้ตอนตั้งครรภ์' },
+      medicines: { en: 'Might interact with medicines that calm the immune system.', th: 'อาจตีกับยากดภูมิคุ้มกัน' },
+      allergies: { en: 'Some people have allergic reactions, which can be severe. Ask a doctor before giving it to a child.', th: 'บางคนแพ้ และอาจแพ้รุนแรง ถามแพทย์ก่อนให้เด็ก' },
+    },
+    sources: [nccih('Echinacea', 'echinacea'), ema('Echinaceae purpureae herba', 'echinaceae-purpureae-herba')],
+  },
+  {
+    id: 'maca',
+    names: { en: 'Maca', th: 'มาคา' },
+    latin: 'Lepidium meyenii',
+    regions: ['americas'],
+    parts: ['root'],
+    goodFor: [
+      { use: 'energy', text: { en: 'Eaten in the Andes for strength at high altitude, and taken for sex drive and fertility.', th: 'คนในเทือกเขาแอนดีสกินเพื่อเพิ่มกำลัง และกินเพื่อเพิ่มความต้องการทางเพศและการมีบุตร' } },
+      { use: 'cooking', text: { en: 'A root vegetable grown for at least 3,000 years.', th: 'พืชหัวที่ปลูกกินมาอย่างน้อย 3,000 ปี' } },
+    ],
+    howUsed: [{ en: 'Root powder in drinks and food.', th: 'ใส่ผงรากในเครื่องดื่มและอาหาร' }],
+    known: { en: 'There is no good evidence for any of these uses.', th: 'ยังไม่มีหลักฐานที่ดีสำหรับการใช้เหล่านี้' },
+    safety: {
+      pregnancy: FOOD_AMOUNTS,
+      other: { en: 'Extracts might act like oestrogen: not for breast, womb or ovarian cancer, endometriosis or fibroids.', th: 'สารสกัดอาจออกฤทธิ์คล้ายเอสโตรเจน ไม่ควรใช้ถ้าเป็นมะเร็งเต้านม มดลูก รังไข่ เยื่อบุโพรงมดลูกเจริญผิดที่ หรือเนื้องอกมดลูก' },
+    },
+    sources: [medline('Maca', 555)],
+  },
+  {
+    id: 'yerba-mate',
+    names: { en: 'Yerba mate', th: 'เยอร์บามาเต' },
+    latin: 'Ilex paraguariensis',
+    regions: ['americas'],
+    parts: ['leaf'],
+    goodFor: [{ use: 'energy', text: { en: 'Drunk like tea or coffee in South America to stay alert.', th: 'คนอเมริกาใต้ดื่มแทนชาหรือกาแฟเพื่อให้ตื่นตัว' } }],
+    howUsed: [{ en: 'Dried leaves steeped in hot water, often sipped through a metal straw.', th: 'แช่ใบแห้งในน้ำร้อน มักดูดผ่านหลอดโลหะ' }],
+    known: { en: 'There is no good evidence for health uses. Drinking a lot for many years is linked to some cancers, especially with smoking or alcohol.', th: 'ยังไม่มีหลักฐานที่ดีเรื่องสุขภาพ และการดื่มมากเป็นเวลาหลายปีสัมพันธ์กับมะเร็งบางชนิด โดยเฉพาะถ้าสูบบุหรี่หรือดื่มเหล้าด้วย' },
+    safety: {
+      pregnancy: { en: 'Possibly unsafe while pregnant or breastfeeding: it has caffeine and is linked to cancer.', th: 'อาจไม่ปลอดภัยตอนตั้งครรภ์หรือให้นมลูก เพราะมีคาเฟอีนและสัมพันธ์กับมะเร็ง' },
+      other: { en: 'Has caffeine: trouble sleeping and a fast heartbeat are possible. Not for children.', th: 'มีคาเฟอีน อาจทำให้นอนไม่หลับและใจสั่น ไม่ควรให้เด็กดื่ม' },
+    },
+    sources: [medline('Yerba mate', 828)],
   },
 ]
-
-/** Traditional remedies made from the herbs above. None yet: waiting for Po to say which come first. */
-export const REMEDIES: readonly Remedy[] = []

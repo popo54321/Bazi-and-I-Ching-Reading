@@ -1,5 +1,5 @@
 // The parts the list sections share (herbs, charms, places to pray): the intro
-// with the cow, the filter pills, the cards, the empty state, the detail frame
+// with the cow, the filters (pills, drop-downs and search), the cards, the empty state, the detail frame
 // and the sources.
 import type { ReactNode } from 'react'
 import { Cow, type CowPose } from '../../mascot/Cow.tsx'
@@ -44,6 +44,34 @@ export function Pills<T extends string>({ label, options, value, onChange }: { l
         ))}
       </div>
     </div>
+  )
+}
+
+/** A labelled drop-down with "All" first: for filters with too many choices for a row of pills on a phone. */
+export function Picker<T extends string>({ label, options, value, onChange }: { label: string; options: readonly PillOption<T>[]; value: T | null; onChange: (v: T | null) => void }) {
+  const w = useWords(SHELF_WORDS)
+  return (
+    <label className="shelf-filter shelf-picker">
+      <span className="small muted">{label}</span>
+      <select value={value ?? ''} onChange={(e) => onChange(e.target.value === '' ? null : (e.target.value as T))}>
+        <option value="">{w.all}</option>
+        {options.map((o) => (
+          <option key={o.id} value={o.id}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  )
+}
+
+/** A labelled search box. */
+export function SearchBox({ label, hint, value, onChange }: { label: string; hint: string; value: string; onChange: (v: string) => void }) {
+  return (
+    <label className="shelf-filter shelf-search">
+      <span className="small muted">{label}</span>
+      <input type="search" value={value} placeholder={hint} onChange={(e) => onChange(e.target.value)} />
+    </label>
   )
 }
 

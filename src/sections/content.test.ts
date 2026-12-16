@@ -1,9 +1,11 @@
 // The data of the list sections (herbs, charms, places to pray): every entry is
-// written in both languages, names its sources, and herbs carry safety notes.
+// written in both languages, names its sources, and herbs carry safety notes
+// and what studies show.
 import { describe, expect, it } from 'vitest'
 import { HERBS, REMEDIES } from './herbs/data.ts'
 import { CHARM_RECIPES, STONES } from './charms/data.ts'
 import { PLACES } from './pray/data.ts'
+import { HERB_REGIONS, HERB_USES } from './herbs/types.ts'
 import type { Entry } from './content.types.ts'
 
 const THAI = /[฀-๿]/
@@ -54,6 +56,33 @@ describe('list section data', () => {
       expect(Object.values(r.safety).length, r.id).toBeGreaterThan(0)
       for (const x of r.herbs) expect(HERBS.map((h) => h.id), r.id).toContain(x.herb)
     }
+  })
+
+  it('fills the herbs from East to West, keeping belief apart from what studies show', () => {
+    expect(HERBS.length).toBeGreaterThanOrEqual(40)
+    expect(REMEDIES.length).toBeGreaterThanOrEqual(10)
+    for (const h of HERBS) {
+      expect(h.known.en.length, h.id).toBeGreaterThan(20)
+      expect(h.howUsed.length, h.id).toBeGreaterThan(0)
+      expect(h.regions.length, h.id).toBeGreaterThan(0)
+      expect(h.parts.length, h.id).toBeGreaterThan(0)
+      expect(h.latin, h.id).toBeTruthy()
+      const uses = h.goodFor.map((g) => g.use)
+      expect(new Set(uses).size, h.id).toBe(uses.length)
+      for (const s of h.sources) if (s.url) expect(s.url, h.id).toMatch(/^https:\/\//)
+    }
+    for (const r of HERB_REGIONS) expect(HERBS.some((h) => h.regions.includes(r)), r).toBe(true)
+    for (const u of HERB_USES) expect(HERBS.some((h) => h.goodFor.some((g) => g.use === u)), u).toBe(true)
+    for (const r of REMEDIES) expect(r.steps.length, r.id).toBeGreaterThan(1)
+  })
+
+  it('warns about the well-known dangers', () => {
+    const herb = (id: string) => HERBS.find((h) => h.id === id)!
+    expect(herb('st-johns-wort').safety.medicines?.en).toMatch(/birth control/)
+    expect(herb('licorice').safety.other?.en).toMatch(/blood pressure/)
+    expect(herb('ginkgo').safety.medicines?.en).toMatch(/warfarin/)
+    expect(herb('dang-gui').safety.medicines?.en).toMatch(/warfarin/)
+    expect(herb('andrographis').safety.pregnancy?.th).toContain('ห้ามใช้ตอนตั้งครรภ์')
   })
 
   it('points charm recipes at listed stones', () => {

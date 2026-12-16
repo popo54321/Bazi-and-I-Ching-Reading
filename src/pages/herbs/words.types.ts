@@ -15,16 +15,21 @@ export interface HerbsWords {
   use: Record<HerbUse, string>
   part: Record<PlantPart, string>
   partsUsed: string
+  /** The heading of what tradition uses a herb for, and the note that this is belief, not proof. */
   goodFor: string
+  beliefNote: string
+  /** The heading of what a remedy is for. */
+  remedyFor: string
   howUsed: string
   whatStudiesSay: string
+  /** The search box over the herbs and remedies. */
+  search: string
+  searchHint: string
   takeCare: string
   pregnancy: string
   medicines: string
   allergies: string
   other: string
-  /** A line under the safety notes: ask first. */
-  askFirst: string
   inIt: string
   howToMake: string
   /** "Also called" before the names in other languages. */

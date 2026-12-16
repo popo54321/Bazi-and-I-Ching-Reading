@@ -6,11 +6,11 @@ export const HERB_REGIONS = ['thailand', 'china', 'japan-korea', 'india', 'south
 export type HerbRegion = (typeof HERB_REGIONS)[number]
 
 /** What people take a herb or remedy for, in everyday terms. */
-export const HERB_USES = ['digestion', 'colds', 'sleep', 'calm', 'pain', 'skin', 'energy', 'women', 'cooking'] as const
+export const HERB_USES = ['digestion', 'colds', 'sleep', 'calm', 'pain', 'skin', 'heart', 'energy', 'women', 'cooking'] as const
 export type HerbUse = (typeof HERB_USES)[number]
 
 /** The part of the plant that is used. */
-export type PlantPart = 'root' | 'rhizome' | 'leaf' | 'flower' | 'seed' | 'fruit' | 'bark' | 'stem' | 'whole'
+export type PlantPart = 'root' | 'rhizome' | 'bulb' | 'leaf' | 'flower' | 'seed' | 'fruit' | 'bark' | 'stem' | 'whole'
 
 /** Who should take care: the three groups Po asked for, and anything else. */
 export interface Safety {
@@ -26,12 +26,12 @@ export interface Herb extends Entry {
   latin: string
   regions: HerbRegion[]
   parts: PlantPart[]
-  /** What it is used for, each in plain words. */
+  /** What tradition uses it for, each in plain words. Belief, not proof: what studies show goes in `known`. */
   goodFor: { use: HerbUse; text: Both }[]
   /** How it is taken or used: as a tea, in food, on the skin. */
   howUsed: Both[]
-  /** What the tradition says, and what studies have found, if anything. */
-  note?: Both
+  /** What studies in people have found, said plainly, including when there is little or no good evidence. */
+  known: Both
   /** Every herb has safety notes, even if only "safe in food amounts". */
   safety: Safety
 }
@@ -40,8 +40,10 @@ export interface Herb extends Entry {
 export interface Remedy extends Entry {
   /** The tradition it comes from. */
   region: HerbRegion
-  /** The herbs in it, by Herb id, with the amount where the source gives one. */
+  /** The herbs in it, by Herb id, with the amount. */
   herbs: { herb: string; amount?: Both }[]
+  /** Anything else in it that is not a herb in the list: water, honey, salt. */
+  others?: { name: Both; amount?: Both }[]
   uses: HerbUse[]
   /** What it is for, in plain words. */
   whatFor: Both

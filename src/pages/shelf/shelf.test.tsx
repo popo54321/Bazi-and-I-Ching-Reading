@@ -10,12 +10,12 @@ import HerbsPage from '../herbs/HerbsPage.tsx'
 import CharmsPage from '../charms/CharmsPage.tsx'
 import PrayPage from '../pray/PrayPage.tsx'
 import PlannedPage from '../planned/PlannedPage.tsx'
-import { filterHerbs } from '../herbs/filters.ts'
+import { filterHerbs, filterRemedies } from '../herbs/filters.ts'
 import { filterStones } from '../charms/filters.ts'
-import { filterPlaces, mapLink } from '../pray/filters.ts'
+import { filterPlaces, mapLink, placeCountries } from '../pray/filters.ts'
 import { suggestStones } from '../charms/bracelet.ts'
 import { EmptyShelf } from './Shelf.tsx'
-import { HERBS } from '../../sections/herbs/data.ts'
+import { HERBS, REMEDIES } from '../../sections/herbs/data.ts'
 import { STONES } from '../../sections/charms/data.ts'
 import { PLACES } from '../../sections/pray/data.ts'
 
@@ -61,20 +61,48 @@ describe('Herbs and remedies', () => {
     click('Back to the list')
     expect(box.textContent).toContain('Ginger')
   })
-  it('shows “being filled in” for the empty remedies list, in Thai', () => {
+  it('opens a remedy with what goes in it, the steps and the safety notes, in Thai', () => {
     show(<HerbsPage />, 'th')
     click('ตำรับยา')
-    expect(box.textContent).toContain('กำลังเติมข้อมูล')
+    click('น้ำขิง')
+    expect(box.textContent).toContain('ส่วนผสม')
+    expect(box.textContent).toContain('ขิง: ขิงสด 20 กรัม')
+    expect(box.textContent).toContain('น้ำ: 500 มล.')
+    expect(box.textContent).toContain('วิธีทำ')
+    expect(box.textContent).toContain('ใครต้องระวัง')
     expect(box.textContent).toContain('ไม่ใช่คำแนะนำทางการแพทย์')
   })
-  it('filters by region and use', () => {
-    expect(filterHerbs(HERBS, 'thailand', null).length).toBe(HERBS.length)
-    expect(filterHerbs(HERBS, 'africa', null)).toEqual([])
-    expect(filterHerbs(HERBS, null, 'colds').map((h) => h.id)).toEqual(['ginger'])
-  })
-  it('says nothing matches and offers everything back', () => {
+  it('keeps what tradition says apart from what studies show', () => {
     show(<HerbsPage />)
-    click('Africa')
+    click('St John’s wort')
+    expect(box.textContent).toContain('What tradition uses it for')
+    expect(box.textContent).toContain('does not mean it has been shown to work')
+    expect(box.textContent).toContain('What studies show')
+    expect(box.textContent).toContain('birth control pills')
+  })
+  it('filters by region, use and name', () => {
+    expect(filterHerbs(HERBS, 'americas', 'energy').map((h) => h.id)).toEqual(['maca', 'yerba-mate'])
+    expect(filterHerbs(HERBS, null, null, 'ขิง').map((h) => h.id)).toEqual(['ginger'])
+    expect(filterHerbs(HERBS, null, null, 'curcuma').map((h) => h.id)).toEqual(['turmeric'])
+    expect(filterHerbs(HERBS, null, null, '人参').map((h) => h.id)).toEqual(['ginseng'])
+    expect(filterRemedies(REMEDIES, null, null, 'plai', HERBS).map((r) => r.id)).toEqual(['herbal-compress'])
+    expect(filterRemedies(REMEDIES, 'china', null).map((r) => r.id)).toEqual(['chrysanthemum-goji-tea'])
+  })
+  it('uses drop-downs for the filters, and says when nothing matches', () => {
+    show(<HerbsPage />)
+    const selects = box.querySelectorAll('select')
+    expect(selects.length).toBe(2)
+    const pickRegion = (v: string) => {
+      const s = [...selects].find((x) => [...x.options].some((o) => o.value === v))!
+      act(() => {
+        s.value = v
+        s.dispatchEvent(new Event('change', { bubbles: true }))
+      })
+    }
+    pickRegion('americas')
+    expect(box.textContent).toContain('Maca')
+    expect(box.textContent).not.toContain('Turmeric')
+    pickRegion('sleep')
     expect(box.textContent).toContain('Nothing here matches yet.')
     click('Show everything')
     expect(box.textContent).toContain('Turmeric')
@@ -108,6 +136,8 @@ describe('Places to pray', () => {
   it('lists the places, opens one with how to pray and a map link', () => {
     show(<PrayPage />, 'th')
     expect(box.querySelector('[data-pose="wai"]')).toBeTruthy()
+    const countries = [...box.querySelectorAll('select option')].map((o) => o.textContent)
+    expect(countries).toEqual(['ทั้งหมด', 'ไทย'])
     click('ศาลท้าวมหาพรหม')
     expect(box.textContent).toContain('ไหว้อย่างไร')
     expect(box.querySelector('a[href^="https://www.google.com/maps/"]')).toBeTruthy()
@@ -115,6 +145,7 @@ describe('Places to pray', () => {
   it('filters by country and wish', () => {
     expect(filterPlaces(PLACES, 'thailand', 'work').length).toBe(1)
     expect(filterPlaces(PLACES, 'japan', null)).toEqual([])
+    expect(placeCountries(PLACES)).toEqual(['thailand'])
     expect(mapLink(PLACES[0])).toBe('https://www.google.com/maps/search/?api=1&query=13.7443,100.5404')
   })
 })

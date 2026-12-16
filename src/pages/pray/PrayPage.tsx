@@ -6,10 +6,10 @@ import { pick, useLang } from '../../i18n/lang.ts'
 import { useWords } from '../../core/text/t.ts'
 import { usePageArt } from '../../systems/pageTheme.ts'
 import { PLACES } from '../../sections/pray/data.ts'
-import { COUNTRIES, PRAY_WISHES, type Country, type Place, type PrayWish } from '../../sections/pray/types.ts'
+import { PRAY_WISHES, type Country, type Place, type PrayWish } from '../../sections/pray/types.ts'
 import type { Both } from '../../sections/content.types.ts'
-import { Lines, Part, Pills, ShelfCard, ShelfDetail, ShelfIntro, ShelfList, Sources } from '../shelf/Shelf.tsx'
-import { filterPlaces, mapLink } from './filters.ts'
+import { Lines, Part, Picker, Pills, ShelfCard, ShelfDetail, ShelfIntro, ShelfList, Sources } from '../shelf/Shelf.tsx'
+import { filterPlaces, mapLink, placeCountries } from './filters.ts'
 import { PRAY_WORDS } from './words.ts'
 
 function PlaceDetail({ p, onBack }: { p: Place; onBack: () => void }) {
@@ -75,7 +75,7 @@ export default function PrayPage() {
       </ShelfIntro>
       <div className="shelf-filters">
         <Pills label={w.askFor} options={PRAY_WISHES.map((id) => ({ id, label: w.wish[id] }))} value={wish} onChange={setWish} />
-        <Pills label={w.country} options={COUNTRIES.map((id) => ({ id, label: w.countries[id] }))} value={country} onChange={setCountry} />
+        <Picker label={w.country} options={placeCountries(PLACES).map((id) => ({ id, label: w.countries[id] }))} value={country} onChange={setCountry} />
       </div>
       <ShelfList pose="wai" total={PLACES.length} shown={places.length} onReset={() => { setCountry(null); setWish(null) }}>
         {places.map((p) => (
