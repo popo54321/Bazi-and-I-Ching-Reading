@@ -48,10 +48,10 @@ export default function TodayTimeline({ slots, note, waking, now, plainLabel = f
                 {hm(s.from)}–{end(s.to)}
               </span>
               <span className={`gd-slot-rate ${s.rating}`}>{tr(WORD[s.rating])}</span>
-              {s.split && <span className="agree-split-tag"> ({pick(AGREE_WORDS).splitHour})</span>}
               <span className="gd-slot-label">
                 {isNow && <b className="gd-now-tag">{pick(W).now} </b>}
                 {w.lead}
+                {s.split && <span className="agree-split-tag"> ({pick(AGREE_WORDS).splitHour})</span>}
               </span>
               {w.term && <span className="today-term">{w.term}</span>}
               {s.note && (

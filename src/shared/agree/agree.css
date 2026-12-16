@@ -3,8 +3,9 @@
 .agree-badge.veryGood, .agree-badge.good { color: var(--wood); }
 .agree-badge.mixed, .agree-badge.none { color: var(--muted); }
 .agree-badge.avoid { color: var(--fire); }
-/* Split: dark text, a border half green and half red. */
-.agree-badge.split { color: var(--ink); border-color: transparent; background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(90deg, var(--wood) 50%, var(--fire) 50%) border-box; }
+/* Split: dark text, a border green on the left and top, red on the right and bottom (no gradient
+   behind the text, so it reads on the card's own colour). */
+.agree-badge.split { color: var(--ink); border-color: var(--wood) var(--fire) var(--fire) var(--wood); }
 
 .agree-head { margin: 0.4rem 0; }
 .agree-head-line { margin: 0.2rem 0; line-height: 1.6; }
@@ -58,3 +59,5 @@
 /* Calendar: a two-colour corner on a day the traditions disagree on. */
 .day.agree-split { position: relative; }
 .day.agree-split::after { content: ''; position: absolute; top: 0; right: 0; width: 0.9rem; height: 0.9rem; background: linear-gradient(135deg, transparent 50%, var(--wood) 50%, var(--wood) 75%, var(--fire) 75%); border-top-right-radius: inherit; pointer-events: none; }
+.agree-card-line { margin: 0.2rem 0; }
+.agree-row-firm-inline { color: var(--fire); font-weight: 600; }

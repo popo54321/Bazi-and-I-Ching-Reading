@@ -237,8 +237,8 @@
 <li class="fair split">
 <span class="gd-slot-time">11:00<!-- -->–<!-- -->11:20</span>
 <span class="gd-slot-rate fair">Fair</span>
-<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
-<span class="gd-slot-label">4 of 8 arts good, 2 poor</span>
+<span class="gd-slot-label">4 of 8 arts good, 2 poor<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
+</span>
 </li>
 <li class="good now">
 <span class="gd-slot-time">11:20<!-- -->–<!-- -->13:09</span>
@@ -249,8 +249,8 @@
 <li class="fair split">
 <span class="gd-slot-time">13:09<!-- -->–<!-- -->14:06</span>
 <span class="gd-slot-rate fair">Fair</span>
-<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
-<span class="gd-slot-label">3 of 8 arts good, 3 poor</span>
+<span class="gd-slot-label">3 of 8 arts good, 3 poor<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
+</span>
 </li>
 <li class="good">
 <span class="gd-slot-time">14:06<!-- -->–<!-- -->15:20</span>
@@ -260,8 +260,8 @@
 <li class="fair split">
 <span class="gd-slot-time">15:20<!-- -->–<!-- -->15:59</span>
 <span class="gd-slot-rate fair">Fair</span>
-<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
-<span class="gd-slot-label">3 of 8 arts good, 3 poor</span>
+<span class="gd-slot-label">3 of 8 arts good, 3 poor<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
+</span>
 </li>
 <li class="poor">
 <span class="gd-slot-time">15:59<!-- -->–<!-- -->18:56</span>
@@ -271,8 +271,8 @@
 <li class="fair split">
 <span class="gd-slot-time">18:56<!-- -->–<!-- -->19:20</span>
 <span class="gd-slot-rate fair">Fair</span>
-<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
-<span class="gd-slot-label">3 to 4 of 8 arts good, 2 to 3 poor</span>
+<span class="gd-slot-label">3 to 4 of 8 arts good, 2 to 3 poor<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
+</span>
 </li>
 <li class="good">
 <span class="gd-slot-time">19:20<!-- -->–<!-- -->21:00</span>
@@ -1755,8 +1755,8 @@
 <li class="fair split">
 <span class="gd-slot-time">11:00<!-- -->–<!-- -->11:20</span>
 <span class="gd-slot-rate fair">พอใช้</span>
-<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
-<span class="gd-slot-label">4 of 8 arts good, 2 poor</span>
+<span class="gd-slot-label">4 of 8 arts good, 2 poor<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
+</span>
 </li>
 <li class="good now">
 <span class="gd-slot-time">11:20<!-- -->–<!-- -->13:09</span>
@@ -1767,8 +1767,8 @@
 <li class="fair split">
 <span class="gd-slot-time">13:09<!-- -->–<!-- -->14:06</span>
 <span class="gd-slot-rate fair">พอใช้</span>
-<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
-<span class="gd-slot-label">3 of 8 arts good, 3 poor</span>
+<span class="gd-slot-label">3 of 8 arts good, 3 poor<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
+</span>
 </li>
 <li class="good">
 <span class="gd-slot-time">14:06<!-- -->–<!-- -->15:20</span>
@@ -1778,8 +1778,8 @@
 <li class="fair split">
 <span class="gd-slot-time">15:20<!-- -->–<!-- -->15:59</span>
 <span class="gd-slot-rate fair">พอใช้</span>
-<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
-<span class="gd-slot-label">3 of 8 arts good, 3 poor</span>
+<span class="gd-slot-label">3 of 8 arts good, 3 poor<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
+</span>
 </li>
 <li class="poor">
 <span class="gd-slot-time">15:59<!-- -->–<!-- -->18:56</span>
@@ -1789,8 +1789,8 @@
 <li class="fair split">
 <span class="gd-slot-time">18:56<!-- -->–<!-- -->19:20</span>
 <span class="gd-slot-rate fair">พอใช้</span>
-<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
-<span class="gd-slot-label">3 to 4 of 8 arts good, 2 to 3 poor</span>
+<span class="gd-slot-label">3 to 4 of 8 arts good, 2 to 3 poor<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
+</span>
 </li>
 <li class="good">
 <span class="gd-slot-time">19:20<!-- -->–<!-- -->21:00</span>
@@ -3275,8 +3275,8 @@
 <li class="fair split">
 <span class="gd-slot-time">07:00<!-- -->–<!-- -->07:20</span>
 <span class="gd-slot-rate fair">Fair</span>
-<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
-<span class="gd-slot-label">3 to 5 of 8 arts good, 1 to 2 poor</span>
+<span class="gd-slot-label">3 to 5 of 8 arts good, 1 to 2 poor<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
+</span>
 </li>
 <li class="good">
 <span class="gd-slot-time">07:20<!-- -->–<!-- -->09:00</span>
@@ -3286,8 +3286,8 @@
 <li class="fair split">
 <span class="gd-slot-time">09:00<!-- -->–<!-- -->09:20</span>
 <span class="gd-slot-rate fair">Fair</span>
-<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
-<span class="gd-slot-label">3 of 8 arts good, 4 poor</span>
+<span class="gd-slot-label">3 of 8 arts good, 4 poor<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
+</span>
 </li>
 <li class="poor">
 <span class="gd-slot-time">09:20<!-- -->–<!-- -->11:00</span>
@@ -3297,8 +3297,8 @@
 <li class="fair split">
 <span class="gd-slot-time">11:00<!-- -->–<!-- -->11:20</span>
 <span class="gd-slot-rate fair">Fair</span>
-<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
-<span class="gd-slot-label">5 of 8 arts good, 2 poor</span>
+<span class="gd-slot-label">5 of 8 arts good, 2 poor<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
+</span>
 </li>
 <li class="good">
 <span class="gd-slot-time">11:20<!-- -->–<!-- -->12:00</span>
@@ -3308,9 +3308,9 @@
 <li class="fair now split">
 <span class="gd-slot-time">12:00<!-- -->–<!-- -->12:12</span>
 <span class="gd-slot-rate fair">Fair</span>
-<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
 <span class="gd-slot-label">
-<b class="gd-now-tag">Now<!-- --> </b>5 of 8 arts good, 2 poor</span>
+<b class="gd-now-tag">Now<!-- --> </b>5 of 8 arts good, 2 poor<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
+</span>
 </li>
 <li class="good">
 <span class="gd-slot-time">12:12<!-- -->–<!-- -->13:09</span>
@@ -3325,8 +3325,8 @@
 <li class="fair split">
 <span class="gd-slot-time">13:30<!-- -->–<!-- -->14:06</span>
 <span class="gd-slot-rate fair">Fair</span>
-<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
-<span class="gd-slot-label">3 of 8 arts good, 3 poor</span>
+<span class="gd-slot-label">3 of 8 arts good, 3 poor<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
+</span>
 </li>
 <li class="good">
 <span class="gd-slot-time">14:06<!-- -->–<!-- -->15:20</span>
@@ -3336,8 +3336,8 @@
 <li class="fair split">
 <span class="gd-slot-time">15:20<!-- -->–<!-- -->15:59</span>
 <span class="gd-slot-rate fair">Fair</span>
-<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
-<span class="gd-slot-label">3 of 8 arts good, 4 poor</span>
+<span class="gd-slot-label">3 of 8 arts good, 4 poor<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
+</span>
 </li>
 <li class="poor">
 <span class="gd-slot-time">15:59<!-- -->–<!-- -->18:56</span>
@@ -3347,8 +3347,8 @@
 <li class="fair split">
 <span class="gd-slot-time">18:56<!-- -->–<!-- -->19:27</span>
 <span class="gd-slot-rate fair">Fair</span>
-<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
-<span class="gd-slot-label">3 of 8 arts good, 3 to 5 poor</span>
+<span class="gd-slot-label">3 of 8 arts good, 3 to 5 poor<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
+</span>
 </li>
 <li class="good">
 <span class="gd-slot-time">19:27<!-- -->–<!-- -->19:59</span>
@@ -4848,8 +4848,8 @@
 <li class="fair split">
 <span class="gd-slot-time">07:00<!-- -->–<!-- -->07:20</span>
 <span class="gd-slot-rate fair">พอใช้</span>
-<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
-<span class="gd-slot-label">3 to 5 of 8 arts good, 1 to 2 poor</span>
+<span class="gd-slot-label">3 to 5 of 8 arts good, 1 to 2 poor<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
+</span>
 </li>
 <li class="good">
 <span class="gd-slot-time">07:20<!-- -->–<!-- -->09:00</span>
@@ -4859,8 +4859,8 @@
 <li class="fair split">
 <span class="gd-slot-time">09:00<!-- -->–<!-- -->09:20</span>
 <span class="gd-slot-rate fair">พอใช้</span>
-<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
-<span class="gd-slot-label">3 of 8 arts good, 4 poor</span>
+<span class="gd-slot-label">3 of 8 arts good, 4 poor<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
+</span>
 </li>
 <li class="poor">
 <span class="gd-slot-time">09:20<!-- -->–<!-- -->11:00</span>
@@ -4870,8 +4870,8 @@
 <li class="fair split">
 <span class="gd-slot-time">11:00<!-- -->–<!-- -->11:20</span>
 <span class="gd-slot-rate fair">พอใช้</span>
-<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
-<span class="gd-slot-label">5 of 8 arts good, 2 poor</span>
+<span class="gd-slot-label">5 of 8 arts good, 2 poor<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
+</span>
 </li>
 <li class="good">
 <span class="gd-slot-time">11:20<!-- -->–<!-- -->12:00</span>
@@ -4881,9 +4881,9 @@
 <li class="fair now split">
 <span class="gd-slot-time">12:00<!-- -->–<!-- -->12:12</span>
 <span class="gd-slot-rate fair">พอใช้</span>
-<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
 <span class="gd-slot-label">
-<b class="gd-now-tag">ตอนนี้<!-- --> </b>5 of 8 arts good, 2 poor</span>
+<b class="gd-now-tag">ตอนนี้<!-- --> </b>5 of 8 arts good, 2 poor<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
+</span>
 </li>
 <li class="good">
 <span class="gd-slot-time">12:12<!-- -->–<!-- -->13:09</span>
@@ -4898,8 +4898,8 @@
 <li class="fair split">
 <span class="gd-slot-time">13:30<!-- -->–<!-- -->14:06</span>
 <span class="gd-slot-rate fair">พอใช้</span>
-<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
-<span class="gd-slot-label">3 of 8 arts good, 3 poor</span>
+<span class="gd-slot-label">3 of 8 arts good, 3 poor<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
+</span>
 </li>
 <li class="good">
 <span class="gd-slot-time">14:06<!-- -->–<!-- -->15:20</span>
@@ -4909,8 +4909,8 @@
 <li class="fair split">
 <span class="gd-slot-time">15:20<!-- -->–<!-- -->15:59</span>
 <span class="gd-slot-rate fair">พอใช้</span>
-<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
-<span class="gd-slot-label">3 of 8 arts good, 4 poor</span>
+<span class="gd-slot-label">3 of 8 arts good, 4 poor<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
+</span>
 </li>
 <li class="poor">
 <span class="gd-slot-time">15:59<!-- -->–<!-- -->18:56</span>
@@ -4920,8 +4920,8 @@
 <li class="fair split">
 <span class="gd-slot-time">18:56<!-- -->–<!-- -->19:27</span>
 <span class="gd-slot-rate fair">พอใช้</span>
-<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
-<span class="gd-slot-label">3 of 8 arts good, 3 to 5 poor</span>
+<span class="gd-slot-label">3 of 8 arts good, 3 to 5 poor<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
+</span>
 </li>
 <li class="good">
 <span class="gd-slot-time">19:27<!-- -->–<!-- -->19:59</span>

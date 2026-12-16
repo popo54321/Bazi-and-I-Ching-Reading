@@ -57,7 +57,16 @@ export default function DayCard({ d, all, waking, picked, onPick, lang, ctx, own
       </div>
       {all ? (
         <>
-          {ag && <AgreeHeadline r={ag.head} sentence={daySentence(ag, lang)} lang={lang} />}
+          {ag &&
+            (open ? (
+              <AgreeHeadline r={ag.head} sentence={daySentence(ag, lang)} lang={lang} />
+            ) : (
+              // Closed, one line: the sentence, and the firm rule flagged (opened, it is spelt out).
+              <p className="small agree-card-line">
+                {daySentence(ag, lang)}
+                {ag.head.firm.length > 0 && <span className="agree-row-firm-inline"> ⚠ {aw.firmHead}</span>}
+              </p>
+            ))}
           <div className="gd-chips">
             {byGroup.map(({ g, arts }) => (
               <span key={g.id} className="gd-chip-group">
