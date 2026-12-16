@@ -2,6 +2,8 @@
 import { SIGN_TH } from 'suriyayatra'
 import { useLang } from '../../i18n/lang'
 import { RASHI, SIGN_EN } from './vedic'
+import { AREA_SHORT } from './plainTexts'
+import { AREA_SHORT_TH } from './plainTexts.th'
 
 export interface ChartMark {
   label: string
@@ -12,6 +14,8 @@ export interface ChartMark {
 
 export interface ChartProps {
   title: string
+  /** The art's own name for the chart, shown small and grey under the title. */
+  term?: string
   lagnaSign: number
   /** Marks per sign (0 Aries to 11 Pisces). */
   marks: ChartMark[][]
@@ -60,7 +64,7 @@ function Labels({ x, y, marks, width }: { x: number; y: number; marks: ChartMark
   )
 }
 
-export function NorthChart({ title, lagnaSign, marks }: ChartProps) {
+export function NorthChart({ title, term, lagnaSign, marks }: ChartProps) {
   const [lang] = useLang()
   const th = lang === 'th'
   return (
@@ -77,14 +81,17 @@ export function NorthChart({ title, lagnaSign, marks }: ChartProps) {
             <g key={i}>
               <text x={h.num[0]} y={h.num[1]} textAnchor="middle" dominantBaseline="middle" className="vd-num">
                 {sign + 1}
-                <title>{th ? `ภพที่ ${i + 1}: ราศี${SIGN_TH[sign]}` : `${i + 1}: ${RASHI[sign]} (${SIGN_EN[sign]})`}</title>
+                <title>{th ? `ภพที่ ${i + 1} ${AREA_SHORT_TH[i]}: ราศี${SIGN_TH[sign]}` : `House ${i + 1}, ${AREA_SHORT[i]}: ${SIGN_EN[sign]} (${RASHI[sign]})`}</title>
               </text>
               <Labels x={h.at[0]} y={h.at[1]} marks={marks[sign]} width={i % 3 === 0 ? 90 : 60} />
             </g>
           )
         })}
       </svg>
-      <figcaption>{title}</figcaption>
+      <figcaption>
+        {title}
+        {term ? <span className="plain-term">{term}</span> : null}
+      </figcaption>
     </figure>
   )
 }
@@ -94,7 +101,7 @@ const SOUTH: [number, number][] = [
   [1, 0], [2, 0], [3, 0], [3, 1], [3, 2], [3, 3], [2, 3], [1, 3], [0, 3], [0, 2], [0, 1], [0, 0],
 ]
 
-export function SouthChart({ title, lagnaSign, marks, lagnaKnown }: ChartProps) {
+export function SouthChart({ title, term, lagnaSign, marks, lagnaKnown }: ChartProps) {
   const c = S / 4
   const [lang] = useLang()
   const th = lang === 'th'
@@ -109,7 +116,7 @@ export function SouthChart({ title, lagnaSign, marks, lagnaKnown }: ChartProps) 
               {th ? SIGN_TH[sign] : SIGN_EN[sign].slice(0, 3)}
               <title>{th ? `ราศี${SIGN_TH[sign]}` : `${RASHI[sign]} (${SIGN_EN[sign]})`}</title>
             </text>
-            <Labels x={col * c + c / 2} y={row * c + c / 2 + 6} marks={sign === lagnaSign ? [{ label: th ? (lagnaKnown ? 'ลัคนา' : 'ล.จันทร์') : lagnaKnown ? 'Asc' : 'Mo-L', tone: 'lagna' }, ...marks[sign]] : marks[sign]} width={c - 6} />
+            <Labels x={col * c + c / 2} y={row * c + c / 2 + 6} marks={sign === lagnaSign ? [{ label: th ? (lagnaKnown ? 'ลัคนา' : 'ล.จันทร์') : lagnaKnown ? 'Asc' : 'Mo-L', tone: 'lagna', title: th ? (lagnaKnown ? 'ลัคนา บุคลิกที่คนอื่นเห็น' : 'จันทรลัคนา นับเรื่องในชีวิตจากราศีของดาวจันทร์') : lagnaKnown ? 'Your rising sign (lagna): how you come across' : 'Moon sign used in place of the rising sign (Chandra lagna)' }, ...marks[sign]] : marks[sign]} width={c - 6} />
           </g>
         ))}
         <rect x={c} y={c} width={2 * c} height={2 * c} className="vd-centre" />
@@ -117,7 +124,10 @@ export function SouthChart({ title, lagnaSign, marks, lagnaKnown }: ChartProps) 
           {title}
         </text>
       </svg>
-      <figcaption>{title}</figcaption>
+      <figcaption>
+        {title}
+        {term ? <span className="plain-term">{term}</span> : null}
+      </figcaption>
     </figure>
   )
 }

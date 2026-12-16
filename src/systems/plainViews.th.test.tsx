@@ -1,0 +1,68 @@
+// Thai version of plainViews.test.tsx. Server rendering reads the language from
+// the server snapshot (always English), so Thai is forced here.
+import { beforeAll, describe, expect, it, vi } from 'vitest'
+import { renderToString } from 'react-dom/server'
+import { computeChart } from '../chart/engine/chart'
+import ThaiView from './thai/ThaiView'
+import VedicView from './vedic/VedicView'
+import WesternView from './western/WesternView'
+import { THAI_VIEW } from './thai/plainView'
+import { VEDIC_VIEW } from './vedic/plainView'
+import { WESTERN_VIEW } from './western/plainView'
+import { TERMS_TH, jargonCells } from './plainViews.check'
+
+vi.mock('../i18n/lang', async (orig) => {
+  const real = await orig<typeof import('../i18n/lang')>()
+  return { ...real, useLang: () => ['th', real.setLang] as const }
+})
+
+const mem = new Map<string, string>([['bazi.lang.v1', 'th']])
+beforeAll(() => {
+  globalThis.localStorage = {
+    getItem: (k: string) => mem.get(k) ?? null,
+    setItem: (k: string, v: string) => void mem.set(k, String(v)),
+    removeItem: (k: string) => void mem.delete(k),
+    clear: () => mem.clear(),
+    key: (i: number) => [...mem.keys()][i] ?? null,
+    get length() {
+      return mem.size
+    },
+  } as Storage
+})
+
+const po = computeChart({ gender: 'male', useTrueSolarTime: false, ziHourRule: 'next-day', date: { year: 1994, month: 4, day: 15 }, time: { hour: 9, minute: 31 }, timeZone: 'Asia/Bangkok', longitude: 100.5, latitude: 13.75 })
+
+/** Every string in a word set, functions called with sample values. */
+function strings(x: unknown): string[] {
+  if (typeof x === 'string') return [x]
+  if (typeof x === 'function') return strings((x as (...a: unknown[]) => unknown)(3, 'ดาวเสาร์'))
+  if (Array.isArray(x)) return x.flatMap(strings)
+  if (x && typeof x === 'object') return Object.values(x).flatMap(strings)
+  return []
+}
+
+describe('chart cards in plain words (Thai)', () => {
+  it('Thai art', () => {
+    const html = renderToString(<ThaiView chart={po} />)
+    expect(jargonCells(html, TERMS_TH)).toEqual([])
+    expect(html).toContain('สีมงคลของคุณในแต่ละเรื่อง')
+    expect(html).toContain('พลังชีวิตไปทางไหน')
+    expect(html).toContain('ดูรายละเอียด<!-- --> · เจ้าเรือนลัคนา')
+  })
+  it('Vedic', () => {
+    const html = renderToString(<VedicView chart={po} />)
+    expect(jargonCells(html, TERMS_TH)).toEqual([])
+    expect(html).toContain('ช่วงต่างๆ ของชีวิต')
+  })
+  it('Western', () => {
+    const html = renderToString(<WesternView chart={po} />)
+    expect(jargonCells(html, TERMS_TH)).toEqual([])
+    expect(html).toContain('ดวงกำเนิดของคุณ')
+  })
+  it('the Thai word sets have no English left in them, apart from chart names and symbols', () => {
+    for (const set of [THAI_VIEW.th, VEDIC_VIEW.th, WESTERN_VIEW.th]) {
+      const left = strings(set).map((s) => s.replace(/\b(D1|D9|D10|MC)\b/g, '')).filter((s) => /[A-Za-z]{2,}/.test(s))
+      expect(left).toEqual([])
+    }
+  })
+})

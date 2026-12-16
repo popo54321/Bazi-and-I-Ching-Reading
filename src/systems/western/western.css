@@ -5,3 +5,24 @@
 .planet-table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.95rem; }
 .planet-table th, .planet-table td { text-align: left; padding: 0.25rem 0.4rem; border-bottom: 1px solid var(--border); }
 .now-hour { outline: 2px solid var(--accent); border-radius: 4px; }
+/* Plain words first, the term after in small grey type (Thai, Vedic and Western chart cards). */
+.plain-term { display: block; font-weight: 400; }
+.western-chart .table-wrap, .thai-chart .table-wrap { overflow-x: auto; }
+.planet-table th { font-size: 0.85rem; }
+.planet-table th { vertical-align: bottom; }
+.planet-table td { vertical-align: top; }
+details.tech { margin-top: 0.25rem; color: var(--muted); }
+details.tech summary { cursor: pointer; color: var(--accent); }
+[data-art='thai'] .reading-section h3 .native, [data-art='vedic'] .reading-section h3 .native, [data-art='western'] .reading-section h3 .native { margin-left: 0.4rem; }
+.thai-planets, .vd-table { font-size: 0.88rem; }
+.thai-planets th, .thai-planets td, .vd-table th, .vd-table td { padding: 0.25rem 0.25rem; }
+/* On a phone the chart tables turn into one small card per planet: the planet on top, the rest in two columns, each with its heading. */
+@media (max-width: 560px) {
+  .planet-table.stack thead { display: none; }
+  .planet-table.stack, .planet-table.stack tbody { display: block; }
+  .planet-table.stack tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.15rem 0.6rem; padding: 0.4rem 0; border-bottom: 1px solid var(--border); }
+  .planet-table.stack td { border: 0; padding: 0; }
+  .planet-table.stack td:first-child { grid-column: 1 / -1; }
+  .planet-table.stack td.empty { display: none; }
+  .planet-table.stack td[data-label]::before { content: attr(data-label); display: block; font-size: 0.75rem; color: var(--muted); }
+}

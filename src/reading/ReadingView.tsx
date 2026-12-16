@@ -46,7 +46,7 @@ export default function ReadingView({ reading, title }: { reading: Reading; titl
           <ModeSwitch />
         </div>
         <p className="reading-headline">{reading.plainHeadline || reading.headline}</p>
-        {!plain && reading.plainHeadline && <p className="small muted">{reading.headline}</p>}
+        {!plain && reading.plainHeadline && reading.headline !== reading.plainHeadline && <p className="small muted">{reading.headline}</p>}
         {plain && (
           <p className="small muted">
             {tr({ en: 'Everyday words first. Tap “Show the detail” under any part for the full traditional reading.', th: 'ภาษาง่ายมาก่อน แตะ “ดูรายละเอียด” ใต้หัวข้อไหนก็ได้ เพื่ออ่านคำทำนายแบบดั้งเดิมฉบับเต็ม' })}

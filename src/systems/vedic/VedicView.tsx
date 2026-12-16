@@ -3,7 +3,7 @@ import type { ChartResult } from '../../chart/engine/chart'
 import ReadingView from '../../reading/ReadingView'
 import CopyText from '../CopyText'
 import { NorthChart, SouthChart, type ChartMark } from './Charts'
-import { extrasIn, flags, strength, vedicExtras, vedicFromChart, vedicReading, vedicText } from './reading'
+import { extrasIn, strength, vedicExtras, vedicFromChart, vedicReading, vedicText } from './reading'
 import { VEDIC_WORDS } from './words'
 import { DIGNITY_SHORT_TH } from './texts.th'
 import {
@@ -24,6 +24,10 @@ import {
   type VedicChart,
 } from './vedic'
 import { pick, tr, useLang, type Lang } from '../../i18n/lang'
+import { VEDIC_VIEW, type Labelled } from './plainView'
+import { plainLed } from '../plainLed'
+import { Head, Note } from '../PlainTerm'
+import '../western/western.css'
 import './vedic.css'
 
 type Style = 'north' | 'south'
@@ -42,7 +46,9 @@ function marksFor(c: VedicChart, signOf: (p: (typeof GRAHAS)[number]) => number,
     out[signOf(p)].push({
       label: `${th ? GRAHA_ABBR_TH[p] : GRAHA_ABBR[p]}${withDeg ? Math.floor(x.deg) : ''}${x.retro && p !== 'Rahu' && p !== 'Ketu' ? 'ᴿ' : ''}${x.combust ? 'ᶜ' : ''}`,
       tone: x.dignity === 'debilitated' ? 'weak' : st === 'strong' ? 'strong' : undefined,
-      title: th ? `${w.graha(p)} ${fmtDm(x.deg)} ${w.signName(x.sign)} ${DIGNITY_SHORT_TH[x.dignity]}` : `${p} ${fmtDm(x.deg)} ${SIGN_EN[x.sign]}, ${x.dignity}`,
+      title: th
+        ? `${w.graha(p)} ${w.signName(x.sign)} ${fmtDm(x.deg)}: ${VEDIC_VIEW.th.dignity[x.dignity] ?? ''} (${DIGNITY_SHORT_TH[x.dignity]})`
+        : `${p} in ${SIGN_EN[x.sign]} ${fmtDm(x.deg)}: ${VEDIC_VIEW.en.dignity[x.dignity] ?? x.dignity} (${x.dignity})`,
     })
   }
   return out
@@ -57,6 +63,7 @@ export default function VedicView({ chart: base, name }: { chart: ChartResult; n
   const exEn = useMemo(() => vedicExtras(chart, today), [chart, today])
   const ex = useMemo(() => extrasIn(exEn, chart, lang), [exEn, chart, lang])
   const reading = useMemo(() => vedicReading(chart, { gender: base.input.gender, today, extras: ex }, lang), [chart, base.input.gender, today, ex, lang])
+  const shown = useMemo(() => plainLed(reading), [reading])
   const [style, setStyleState] = useState<Style>(() => (globalThis.localStorage?.getItem(STYLE_KEY) as Style) || 'north')
   const setStyle = (s: Style) => {
     setStyleState(s)
@@ -73,107 +80,123 @@ export default function VedicView({ chart: base, name }: { chart: ChartResult; n
   const planet = (p: (typeof GRAHAS)[number]) => (th ? w.graha(p) : p)
   const satHouse = ex.saturn.house
 
+  const v = VEDIC_VIEW[lang]
+  const signOf = (n: number) => (th ? w.signName(n) : SIGN_EN[n])
+  const starBrief = (n: number) => (th ? w.nakBrief(n) : w.nakBrief(n).split(/ with |, which |; |: /)[0].replace(/[,;]\s*$/, ''))
+  const tg = ((pc.tithi - 1) % 15) % 5
+  const karana = karanaName(pc.karana)
+  const sep = th ? ' ' : ', '
+
   return (
     <>
       <section className="card vd-card">
-        <h2>{tr({ en: 'ज्योतिष · Vedic birth chart', th: 'ज्योतिष · ดวงกำเนิดแบบโหราศาสตร์ฮินดู' })}</h2>
-        {th ? (
-          <p>
-            {chart.lagnaKnown ? (
-              <>
-                ลัคนา <b>{w.signName(chart.lagna.sign)} {fmtDm(chart.lagna.deg)}</b> ·{' '}
-              </>
-            ) : null}
-            ดาวจันทร์ <b>{w.signName(moon.sign)}</b> ใน<b>{w.nak(moon.nak)}</b> บาทที่ {moon.pada} · ดาวอาทิตย์ <b>{w.signName(chart.grahas[0].sign)}</b>
-            {now && (
-              <>
-                {' '}· ทศาตอนนี้ <b>{w.graha(now.maha.lord)}–{w.graha(now.antar.lord)}</b>
-              </>
-            )}
-          </p>
-        ) : (
-          <p>
-            {chart.lagnaKnown ? (
-              <>
-                Lagna (rising sign) <b>{RASHI[chart.lagna.sign]} {fmtDm(chart.lagna.deg)}</b> <span className="small muted">({SIGN_EN[chart.lagna.sign]})</span> ·{' '}
-              </>
-            ) : null}
-            Moon <b>{RASHI[moon.sign]}</b> in <b>{NAKSHATRAS[moon.nak]}</b> pada {moon.pada} · Sun <b>{RASHI[chart.grahas[0].sign]}</b>
-            {now && (
-              <>
-                {' '}· Period now <b>{now.maha.lord}–{now.antar.lord}</b>
-              </>
-            )}
-          </p>
-        )}
-        {!chart.lagnaKnown && (
-          <p className="small muted">
-            {th
-              ? `${chart.timeKnown ? 'ใส่ละติจูดของสถานที่เกิดเพื่อหาลัคนา' : 'ไม่มีเวลาเกิด จึงไม่รู้ลัคนา'} แอปจึงใช้ราศีของดาวจันทร์เป็นภพที่ 1 แทน (จันทรลัคนา) ถ้าวันนั้นดาวจันทร์ย้ายฤกษ์ ฤกษ์และวันที่ของทศาอาจคลาดได้`
-              : `${chart.timeKnown ? 'Add the birth place latitude to find the lagna.' : 'No birth time, so the lagna is unknown.'} The Moon’s sign is used as the first house (Chandra lagna); the nakshatra and dasha dates may be off if the Moon changed nakshatra that day.`}
-          </p>
-        )}
+        <h2>
+          {v.title[0]} <Note>{v.title[1]}</Note>
+        </h2>
+        <ul className="vd-facts">
+          {chart.lagnaKnown && (
+            <li>
+              {v.rising[0]}: <b>{signOf(chart.lagna.sign)}</b> <span className="small">({w.signPlain[chart.lagna.sign].short})</span>{' '}
+              <Note>
+                {v.rising[1]} {th ? '' : RASHI[chart.lagna.sign]} {fmtDm(chart.lagna.deg)}
+              </Note>
+            </li>
+          )}
+          <li>
+            {v.feelings[0]}: <b>{th ? `ดาวจันทร์${w.signName(moon.sign)}` : `Moon in ${SIGN_EN[moon.sign]}`}</b>{sep}{starBrief(moon.nak)}{' '}
+            <Note>
+              {v.feelings[1]}: {th ? '' : `${RASHI[moon.sign]}, `}
+              {th ? w.nak(moon.nak) : NAKSHATRAS[moon.nak]} {v.starTerm(moon.pada)}
+            </Note>
+          </li>
+          <li>
+            {v.core[0]}: <b>{th ? `ดาวอาทิตย์${w.signName(chart.grahas[0].sign)}` : `Sun in ${SIGN_EN[chart.grahas[0].sign]}`}</b> <Note>{v.core[1]}{th ? '' : `, ${RASHI[chart.grahas[0].sign]}`}</Note>
+          </li>
+          {now && (
+            <li>
+              {v.chapterNow[0]}: <b>{w.planetPlain[now.maha.lord].short}</b>{' '}
+              <Note>
+                {v.chapterNow[1]} {planet(now.maha.lord)}–{planet(now.antar.lord)}
+              </Note>
+            </li>
+          )}
+        </ul>
+        {!chart.lagnaKnown && <p className="small muted">{v.noLagna(chart.timeKnown)}</p>}
         <div className="vd-toolbar">
-          <span className="small muted">{tr({ en: 'Chart style:', th: 'แบบผังดวง:' })}</span>
-          <button className={`person-chip${style === 'north' ? ' active' : ''}`} onClick={() => setStyle('north')}>{tr({ en: 'North Indian', th: 'แบบอินเดียเหนือ' })}</button>
-          <button className={`person-chip${style === 'south' ? ' active' : ''}`} onClick={() => setStyle('south')}>{tr({ en: 'South Indian', th: 'แบบอินเดียใต้' })}</button>
+          <span className="small muted">{v.style}</span>
+          <button className={`person-chip${style === 'north' ? ' active' : ''}`} onClick={() => setStyle('north')}>{v.north}</button>
+          <button className={`person-chip${style === 'south' ? ' active' : ''}`} onClick={() => setStyle('south')}>{v.south}</button>
         </div>
         <div className="vd-charts">
-          <Chart title={tr({ en: 'Rasi D1', th: 'ราศีจักร D1' })} lagnaSign={chart.lagna.sign} marks={marksFor(chart, (p) => chart.grahas.find((x) => x.key === p)!.sign, true, lang)} lagnaKnown={chart.lagnaKnown} />
-          <Chart title={tr({ en: 'Navamsa D9', th: 'นวางศ์ D9' })} lagnaSign={chart.lagna.d9} marks={marksFor(chart, (p) => chart.grahas.find((x) => x.key === p)!.d9, false, lang)} lagnaKnown={chart.lagnaKnown} />
-          <Chart title={tr({ en: 'Dasamsa D10', th: 'ทศางศ์ D10' })} lagnaSign={chart.lagna.d10} marks={marksFor(chart, (p) => chart.grahas.find((x) => x.key === p)!.d10, false, lang)} lagnaKnown={chart.lagnaKnown} />
+          <Chart title={v.charts.d1[0]} term={v.charts.d1[1]} lagnaSign={chart.lagna.sign} marks={marksFor(chart, (p) => chart.grahas.find((x) => x.key === p)!.sign, true, lang)} lagnaKnown={chart.lagnaKnown} />
+          <Chart title={v.charts.d9[0]} term={v.charts.d9[1]} lagnaSign={chart.lagna.d9} marks={marksFor(chart, (p) => chart.grahas.find((x) => x.key === p)!.d9, false, lang)} lagnaKnown={chart.lagnaKnown} />
+          <Chart title={v.charts.d10[0]} term={v.charts.d10[1]} lagnaSign={chart.lagna.d10} marks={marksFor(chart, (p) => chart.grahas.find((x) => x.key === p)!.d10, false, lang)} lagnaKnown={chart.lagnaKnown} />
         </div>
         <p className="small muted">
-          {th
-            ? style === 'north'
-              ? 'แบบอินเดียเหนือ: ช่องข้าวหลามตัดบนสุดคือภพที่ 1 (ลัคนา) แล้วนับภพทวนเข็มนาฬิกา ตัวเลขเล็กคือราศี (1 เมษ ถึง 12 มีน)'
-              : 'แบบอินเดียใต้: ราศีอยู่กับที่ (มีนอยู่มุมซ้ายบน แล้วเวียนตามเข็มนาฬิกา) ช่องลัคนามีคำว่าลัคนาและเส้นเฉียงกำกับ (ถ้าไม่รู้ลัคนาจะเขียนว่า ล.จันทร์ คือจันทรลัคนา)'
-            : style === 'north'
-              ? 'North Indian style: the top diamond is the 1st house (lagna) and houses run anticlockwise; the small numbers are the signs (1 Aries to 12 Pisces).'
-              : 'South Indian style: the signs stay fixed (Pisces top left, running clockwise) and the lagna is marked Asc with a slanted line.'}{' '}
-          {tr({
-            en: 'Su Sun, Mo Moon, Ma Mars, Me Mercury, Ju Jupiter, Ve Venus, Sa Saturn, Ra Rahu, Ke Ketu; ᴿ retrograde, ᶜ combust; green strong, red debilitated. Navamsa (D9) is the chart of marriage and inner strength, Dasamsa (D10) of career.',
-            th: 'อา ดาวอาทิตย์ จ ดาวจันทร์ อ ดาวอังคาร พ ดาวพุธ พฤ ดาวพฤหัสบดี ศ ดาวศุกร์ ส ดาวเสาร์ รา ดาวราหู เก ดาวเกตุ ส่วน ᴿ คือพักร์ (เดินถอยหลัง) ᶜ คืออัสตังคต สีเขียวคือมีกำลัง สีแดงคือนิจ นวางศ์ (D9) เป็นผังของการแต่งงานและกำลังภายใน ทศางศ์ (D10) เป็นผังของอาชีพ',
-          })}
+          {style === 'north' ? v.northNote : v.southNote} {v.legend}
         </p>
-        <p className="small muted">
-          {th
-            ? `ใช้จักรราศีแบบนิรายนะ อยนางศ์ลาหิรี (จิตรปักษ์) ${fmtDms(chart.ayanamsa)} นับภพราศีละภพ และใช้ราหูเกตุแบบเฉลี่ย ตามที่โหรและโปรแกรมของอินเดียส่วนใหญ่ใช้เป็นค่าตั้งต้น`
-            : `Sidereal zodiac, Lahiri (Chitrapaksha) ayanamsa ${fmtDms(chart.ayanamsa)}, whole-sign houses and mean nodes, as most Indian astrologers and software use by default.`}
-        </p>
+        <details className="tech small">
+          <summary>{v.details}</summary>
+          <p>{v.method(fmtDms(chart.ayanamsa))}</p>
+          <p>
+            {v.d9Line} {chart.lagnaKnown ? `${tr({ en: 'Lagna', th: 'ลัคนา' })} ${signOf(chart.lagna.d9)}${th ? ' · ' : ', '}` : ''}
+            {chart.grahas.map((x) => `${planet(x.key)} ${signOf(x.d9)}`).join(th ? ' · ' : ', ')}
+          </p>
+        </details>
         <div className="table-wrap">
-          <table className="planet-table vd-table">
+          <table className="planet-table vd-table stack">
             <thead>
-              {th ? (
-                <tr><th>ดาว</th><th>ตำแหน่ง</th><th>ภพ</th><th>ฤกษ์ · บาท · เจ้าฤกษ์</th><th>กำลัง</th><th>D9</th></tr>
-              ) : (
-                <tr><th>Graha</th><th>Position</th><th>House</th><th>Nakshatra · pada · lord</th><th>Dignity</th><th>D9</th></tr>
-              )}
+              <tr>
+                <th><Head l={v.col.planet} /></th>
+                <th><Head l={v.col.house} /></th>
+                <th><Head l={v.col.strength} /></th>
+                <th><Head l={v.col.star} /></th>
+              </tr>
             </thead>
             <tbody>
               {chart.lagnaKnown && (
                 <tr>
-                  <td>{tr({ en: 'Lagna', th: 'ลัคนา' })}</td>
-                  <td>{fmtDm(chart.lagna.deg)} {th ? w.signName(chart.lagna.sign) : RASHI[chart.lagna.sign]}</td>
-                  <td>1</td>
-                  <td>{th ? w.nak(chart.lagna.nak) : NAKSHATRAS[chart.lagna.nak]} {chart.lagna.pada} · {planet(chart.lagna.nakLord)}</td>
-                  <td />
-                  <td>{th ? w.signName(chart.lagna.d9) : SIGN_EN[chart.lagna.d9]}</td>
+                  <td>
+                    <b>{v.risingRow[0]}</b> <Note>{v.risingRow[1]}</Note>
+                    <div className="small">
+                      {v.inSign}{th ? '' : ' '}{signOf(chart.lagna.sign)} <Note>{th ? '' : `${RASHI[chart.lagna.sign]} `}{fmtDm(chart.lagna.deg)}</Note>
+                    </div>
+                  </td>
+                  <td data-label={v.col.house[0]}>
+                    {w.areaShort[0]} <Note>{v.houseTerm(1)}</Note>
+                  </td>
+                  <td className="empty" />
+                  <td className="small" data-label={v.col.star[0]}>
+                    {starBrief(chart.lagna.nak)} <Note>{th ? w.nak(chart.lagna.nak) : NAKSHATRAS[chart.lagna.nak]}{sep}{v.starLord(chart.lagna.pada, planet(chart.lagna.nakLord))}</Note>
+                  </td>
                 </tr>
               )}
               {chart.grahas.map((x) => {
-                const f = flags(chart, x.key, w)
+                const st = strength(chart, x.key)
+                const fl = [x.retro && x.key !== 'Rahu' && x.key !== 'Ketu' && v.flag.retro, x.combust && v.flag.combust, x.vargottama && v.flag.vargottama].filter((f): f is Labelled => !!f)
                 return (
                   <tr key={x.key}>
-                    <td>{GRAHA_DEV[x.key]} <span className="small muted">{th ? w.graha(x.key) : `${x.key} (${GRAHA_SA[x.key]})`}</span></td>
-                    <td>{th ? `${fmtDm(x.deg)} ${w.signName(x.sign)}` : <>{fmtDm(x.deg)} {RASHI[x.sign]} <span className="small muted">{SIGN_EN[x.sign]}</span></>}</td>
-                    <td>{x.house}</td>
-                    <td>{th ? w.nak(x.nak) : NAKSHATRAS[x.nak]} {x.pada} · <span className="small">{planet(x.nakLord)}</span></td>
-                    <td className={`small ${x.dignity === 'debilitated' ? 'bad-text' : ['exalted', 'moolatrikona', 'own sign'].includes(x.dignity) ? 'good-text' : ''}`}>
-                      {th ? DIGNITY_SHORT_TH[x.dignity] : x.dignity}
-                      {f.length ? `${th ? ' · ' : '; '}${f.map((s) => s.split(' (')[0]).join(th ? ' ' : ', ')}` : ''}
+                    <td>
+                      <b>{planet(x.key)}</b> <Note>{GRAHA_DEV[x.key]}{th ? '' : ` ${GRAHA_SA[x.key]}`}</Note>
+                      <div className="small">{w.planetPlain[x.key].word}</div>
+                      <div className="small">
+                        {v.inSign}{th ? '' : ' '}{signOf(x.sign)} <Note>{th ? '' : `${RASHI[x.sign]} `}{fmtDm(x.deg)}</Note>
+                      </div>
                     </td>
-                    <td className="small">{th ? w.signName(x.d9) : SIGN_EN[x.d9]}</td>
+                    <td data-label={v.col.house[0]}>
+                      {w.areaShort[x.house - 1]} <Note>{v.houseTerm(x.house)}</Note>
+                    </td>
+                    <td data-label={v.col.strength[0]} className={`small ${x.dignity === 'debilitated' || st === 'weak' ? 'bad-text' : st === 'strong' ? 'good-text' : ''}`}>
+                      {v.dignity[x.dignity] ?? x.dignity} <Note>{th ? DIGNITY_SHORT_TH[x.dignity] : x.dignity}</Note>
+                      {fl.map((f) => (
+                        <div key={f[1]}>
+                          {f[0]} <Note>{f[1]}</Note>
+                        </div>
+                      ))}
+                    </td>
+                    <td className="small" data-label={v.col.star[0]}>
+                      {starBrief(x.nak)} <Note>{th ? w.nak(x.nak) : NAKSHATRAS[x.nak]}{sep}{v.starLord(x.pada, planet(x.nakLord))}</Note>
+                    </td>
                   </tr>
                 )
               })}
@@ -181,23 +204,34 @@ export default function VedicView({ chart: base, name }: { chart: ChartResult; n
           </table>
         </div>
 
-        <h3>{tr({ en: 'पञ्चाङ्ग · Birth panchang', th: 'पञ्चाङ्ग · ปัญจางค์วันเกิด' })}</h3>
-        {th ? (
-          <p className="small">
-            ดิถี <b>{pc.paksha === 'Shukla' ? 'ศุกลปักษ์' : 'กฤษณปักษ์'} {w.tithiName(pc.tithi)}</b> · วาร <b>{w.vara(pc.vara)}</b> · ฤกษ์ <b>{w.nak(pc.nakshatra)}</b> · โยค <b>{w.yogaName(pc.yoga)}</b> · กรณ <b>{w.karanaName(karanaName(pc.karana))}</b>
-          </p>
-        ) : (
-          <p className="small">
-            Tithi <b>{pc.paksha} {pc.tithiName}</b> · Vara <b>{VARA[pc.vara]}</b> · Nakshatra <b>{NAKSHATRAS[pc.nakshatra]}</b> · Yoga <b>{YOGAS[pc.yoga]}</b> · Karana <b>{karanaName(pc.karana)}</b>
-          </p>
-        )}
+        <h3>
+          {v.dayTitle[0]} <Note>{v.dayTitle[1]}</Note>
+        </h3>
+        <ul className="small vd-limbs">
+          <li>
+            {v.limbs.tithi}: <b>{v.moonDay(((pc.tithi - 1) % 15) + 1, pc.paksha === 'Shukla')}</b>{sep}{w.tithiPlain[tg].replace(/^ที่/, '')}{' '}
+            <Note>
+              {v.limbTerm.tithi} {th ? `${pc.paksha === 'Shukla' ? 'ศุกลปักษ์' : 'กฤษณปักษ์'} ${w.tithiName(pc.tithi)}` : `${pc.paksha} ${pc.tithiName}`}
+            </Note>
+          </li>
+          <li>
+            {v.limbs.vara}: <b>{w.weekday(pc.vara)}</b>{sep}{w.varaText[pc.vara]} <Note>{v.limbTerm.vara} {th ? w.vara(pc.vara) : VARA[pc.vara]}</Note>
+          </li>
+          <li>
+            {v.limbs.nak}: <b>{starBrief(pc.nakshatra)}</b> <Note>{v.limbTerm.nak} {th ? w.nak(pc.nakshatra) : NAKSHATRAS[pc.nakshatra]}</Note>
+          </li>
+          <li>
+            {v.limbs.yoga}: <b>{w.yogaGloss[pc.yoga]}</b> <Note>{v.limbTerm.yoga} {th ? w.yogaName(pc.yoga) : YOGAS[pc.yoga]}</Note>
+          </li>
+          <li>
+            {v.limbs.karana}: <b>{w.karanaPlain[karana] ?? w.karanaGloss[karana]}</b> <Note>{v.limbTerm.karana} {th ? w.karanaName(karana) : karana}</Note>
+          </li>
+        </ul>
 
-        <h3>{tr({ en: 'विंशोत्तरी दशा · Vimshottari dasha', th: 'विंशोत्तरी दशा · วิมโศตตรีทศา' })}</h3>
-        <p className="small muted">
-          {th
-            ? `ทศาที่เหลือตอนเกิด: ${w.graha(chart.dasha.balance.lord)} ${chart.dasha.balance.years.toFixed(2)} ปี (ปีละ 365.25 วัน) กดที่มหาทศาเพื่อดูอันตรทศาข้างใน`
-            : `Balance at birth: ${chart.dasha.balance.lord} ${chart.dasha.balance.years.toFixed(2)} years. Years of 365.25 days. Click a period to see its sub-periods (antardashas).`}
-        </p>
+        <h3>
+          {v.chaptersTitle[0]} <Note>{v.chaptersTitle[1]}</Note>
+        </h3>
+        <p className="small muted">{v.chaptersNote(planet(chart.dasha.balance.lord), chart.dasha.balance.years.toFixed(2))}</p>
         <div className="vd-dasha">
           {chart.dasha.mahas.slice(0, 10).map((m, i) => {
             const cur = at >= m.start && at < m.end
@@ -205,7 +239,7 @@ export default function VedicView({ chart: base, name }: { chart: ChartResult; n
             return (
               <div key={i} className={`vd-maha${cur ? ' current' : ''}`}>
                 <button className="vd-maha-head" onClick={() => setOpenMaha(open ? -1 : i)}>
-                  <b>{planet(m.lord)}</b> <span className="small">{date(m.start)} – {date(m.end)}</span>
+                  <b>{planet(m.lord)}</b> <span className="small">{w.planetPlain[m.lord].short}</span> <span className="small muted">{date(m.start)} – {date(m.end)}</span>
                 </button>
                 {open && (
                   <ul className="vd-antars small">
@@ -221,37 +255,36 @@ export default function VedicView({ chart: base, name }: { chart: ChartResult; n
           })}
         </div>
 
-        <h3>{tr({ en: 'योग · Yogas and doshas', th: 'योग · โยคและโทษ' })}</h3>
+        <h3>
+          {v.extrasTitle[0]} <Note>{v.extrasTitle[1]}</Note>
+        </h3>
         <ul className="small">
           {ex.yogas.map((y) => (
             <li key={y.id} className={y.strong ? 'good-text' : ''}>
-              <b>{y.name}</b>: {y.formedBy}
+              <b>{w.cap(w.plain.yogas.meaning(y.id))}</b> <Note>{y.name}</Note>
+              <div className="muted">{y.formedBy}</div>
             </li>
           ))}
-          {ex.yogas.length === 0 && <li>{tr({ en: 'No major yoga fully formed.', th: 'ไม่มีโยคใหญ่ที่ครบเงื่อนไข' })}</li>}
+          {ex.yogas.length === 0 && <li>{v.noYoga}</li>}
           {ex.doshas.map((d) => (
             <li key={d.id} className={d.status === 'present' ? 'bad-text' : ''}>
-              <b>{d.name}</b>:{' '}
-              {th
-                ? d.status === 'present' ? 'มี' : d.status === 'cancelled' ? 'มีแต่ถูกหักล้าง' : d.status === 'partial' ? 'มีบางส่วน (ไม่นับ)' : 'ไม่มี'
-                : d.status === 'present' ? 'present' : d.status === 'cancelled' ? 'cancelled' : d.status === 'partial' ? 'partial (not counted)' : 'not present'}
+              <b>{w.cap(w.doshaPlain[d.id] ?? d.name)}</b>: {v.doshaStatus[d.status]} <Note>{d.name}</Note>
             </li>
           ))}
           <li>
-            {th ? (
-              <>
-                <b>ดาวเสาร์</b>: อยู่{w.signName(ex.saturn.sign)}{' '}
-                {satHouse === 12 || satHouse === 1 || satHouse === 2 ? <span className="bad-text">ตอนนี้อยู่ในสาเฑสาตี</span> : `ภพที่ ${satHouse} นับจากดาวจันทร์ (ไม่ใช่สาเฑสาตี)`}
-              </>
+            <b>{v.saturnTitle[0]}</b>:{' '}
+            {satHouse === 12 || satHouse === 1 || satHouse === 2 ? (
+              <span className="bad-text">
+                {v.saturnNow} {v.saturnIn(signOf(ex.saturn.sign))}
+              </span>
             ) : (
-              <>
-                <b>Saturn</b>: in {SIGN_EN[ex.saturn.sign]}, {satHouse === 12 || satHouse === 1 || satHouse === 2 ? <span className="bad-text">Sade Sati now</span> : `${ordinal(satHouse)} from your Moon (no Sade Sati)`}
-              </>
-            )}
+              v.saturnNot(signOf(ex.saturn.sign), th ? String(satHouse) : ordinal(satHouse))
+            )}{' '}
+            <Note>{v.saturnTitle[1]}</Note>
           </li>
         </ul>
       </section>
-      <ReadingView reading={reading} title={tr({ en: 'Profile reading', th: 'คำทำนายดวงกำเนิด' })} />
+      <ReadingView reading={shown} title={tr({ en: 'Your reading', th: 'คำทำนายดวงกำเนิด' })} />
       <CopyText text={vedicText(chart, name, today, exEn)} />
     </>
   )
