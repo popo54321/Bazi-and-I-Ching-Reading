@@ -43,7 +43,7 @@ describe('Today in Thai', () => {
     mem.set('bazi.lang.v1', 'th')
     const html = renderToString(<TodayPage />)
     mem.delete('bazi.lang.v1')
-    for (const t of ['วันนี้ 今日', 'ภาพรวมวันนี้', 'ตอนนี้ในแต่ละศาสตร์', 'แต่ละศาสตร์ตลอดวัน', 'ทำอะไร', 'เวลาของ', 'สีมงคลและเลขมงคลวันนี้']) expect(html).toContain(t)
+    for (const t of ['วันนี้', '今日', 'ภาพรวมวันนี้', 'ตอนนี้ในแต่ละศาสตร์', 'แต่ละศาสตร์ตลอดวัน', 'ทำอะไร', 'เวลาของ', 'สีมงคลและเลขมงคลวันนี้']) expect(html).toContain(t)
     for (const t of ['Today overall', 'Right now in each art', 'Each art through the day', 'What for', 'Times for', 'Waking hours', 'Why this rating?']) expect(html).not.toContain(t)
   })
 })

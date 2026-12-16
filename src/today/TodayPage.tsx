@@ -7,7 +7,8 @@ import './today.css'
 import { PURPOSES } from '../calendar/goodDays'
 import { PurposeOptions } from '../calendar/PurposeOptions'
 import { combine, findDays } from '../calendar/gooddays/finder'
-import SlotTimeline from '../calendar/gooddays/SlotTimeline'
+import TodayTimeline from './TodayTimeline'
+import { HOUR_ADVICE, artDayLine, dayAdvice, slotWords, splitBest } from './plainToday'
 import { ART_NAMES, ART_ORDER, artNameIn, hm, type ArtDay, type ArtId, type Grade, type Place, type SlotRating } from '../calendar/gooddays/types'
 import type { GdPerson } from '../calendar/gooddays/person'
 import { useGdPerson } from '../calendar/gooddays/useGdPerson'
@@ -91,6 +92,7 @@ export default function TodayPage() {
   }
   const place = saved.place === 'birth' && who?.birthPlace ? who.birthPlace : BANGKOK
   const purpose = PURPOSES.find((p) => p.id === saved.purpose) ?? PURPOSES[0]
+  const aim: Tr = { en: purpose.en, th: purpose.th }
   const clock = useClock()
   const now = nowIn(place.timeZone, clock)
   const iso = now.iso
@@ -116,7 +118,9 @@ export default function TodayPage() {
 
   return (
     <div className="calendar good-days today-page">
-      <h2>{tr({ en: 'Today 今日', th: 'วันนี้ 今日' })}</h2>
+      <h2>
+        {tr({ en: 'Today', th: 'วันนี้' })} <span className="today-term">今日</span>
+      </h2>
       <p className="today-when">
         <b>
           {tr(WEEK[now.weekday])} {now.iso}
@@ -189,12 +193,14 @@ export default function TodayPage() {
               })}
             </span>
           </div>
+          <p className="today-advice">{tr(dayAdvice(verdict.grade, aim))}</p>
           {here && (
             <div className="today-right-now">
               <span className="today-label">{tr({ en: 'Right now', th: 'ตอนนี้' })}</span> <span className={`gd-slot-rate ${here.rating}`}>{tr(WORD[here.rating])}</span>{' '}
               <span className="small">
                 {hm(here.from)}–{end(here.to)}: {here.label}
               </span>
+              <span className="small today-use">{tr(HOUR_ADVICE[here.rating])}</span>
             </div>
           )}
           <div className="small">
@@ -219,7 +225,8 @@ export default function TodayPage() {
             </div>
           )}
           <h4>{tr({ en: 'All arts together through the day', th: 'ทุกศาสตร์รวมกันตลอดวัน' })}</h4>
-          <SlotTimeline
+          <TodayTimeline
+            plainLabel
             slots={together}
             waking={saved.waking}
             now={now.minute}
@@ -250,6 +257,7 @@ export default function TodayPage() {
       <ul className="today-arts">
         {arts.map((a) => {
           const s = slotAt(a.slots, now.minute)
+          const w = s ? slotWords(s) : null
           return (
             <li key={a.art}>
               <span className="today-art-name">{artName(a.art)}</span>
@@ -257,8 +265,8 @@ export default function TodayPage() {
                 <>
                   <span className={`gd-slot-rate ${s.rating}`}>{tr(WORD[s.rating])}</span>
                   <span className="small">
-                    <b>{s.label}</b>
-                    {s.use ? <span className="today-use">{tr(s.use)}</span> : null}
+                    <b>{w!.lead}</b>
+                    {w!.term && <span className="today-term">{w!.term}</span>}
                   </span>
                 </>
               ) : (
@@ -290,53 +298,73 @@ export default function TodayPage() {
       {byGroup.map(({ g, arts: list }) => (
         <div key={g.id} className="gd-culture">
           <h4 className="gd-culture-name">
-            {tr(g.name)} <span className="small muted">{g.native}</span>
+            {tr(g.name)} <span className="today-term">{g.native}</span>
           </h4>
           {list.map((a) => (
-            <TodayArt key={a.art} a={a} waking={saved.waking} now={now.minute} />
+            <TodayArt key={a.art} a={a} aim={aim} waking={saved.waking} now={now.minute} />
           ))}
         </div>
       ))}
       <p className="small muted">
         {tr({
-          en: 'Each art rates the hours by its own method: the twelve double hours in Chinese and Korean, the Thai ยามอัฐกาล watches, Hindu muhurta periods and Rahu Kalam, Western planetary hours, Japanese 六曜 time windows and Zi Wei 流時. A tradition to reflect on, not a promise of how things will go.',
-          th: 'แต่ละศาสตร์ให้คะแนนชั่วโมงด้วยวิธีของตัวเอง จีนและเกาหลีใช้สิบสองยามแบบจีน ไทยใช้ยามอัฐกาล ฮินดูใช้มุหูรตะและราหูกาล ตะวันตกใช้ชั่วโมงดาว ญี่ปุ่นใช้ช่วงเวลาของ 六曜 และจื่อเวยใช้ 流時 ทั้งหมดนี้เป็นความเชื่อไว้ใช้ประกอบการคิด ไม่ใช่คำสัญญาว่าจะเป็นอย่างนั้น',
+          en: 'Each art rates the hours in its own way. Treat it as a tradition to think about, not a promise of how things will go.',
+          th: 'แต่ละศาสตร์ให้คะแนนชั่วโมงด้วยวิธีของตัวเอง ใช้เป็นความเชื่อไว้ประกอบการคิด ไม่ใช่คำสัญญาว่าจะเป็นอย่างนั้น',
         })}
       </p>
+      <details className="today-details small">
+        <summary>{tr({ en: 'Details: how each art counts the hours', th: 'รายละเอียด: แต่ละศาสตร์นับชั่วโมงอย่างไร' })}</summary>
+        <p className="today-term">
+          {tr({
+            en: 'The twelve double hours in Chinese and Korean, the Thai ยามอัฐกาล watches, Hindu muhurta periods and Rahu Kalam, Western planetary hours, Japanese 六曜 time windows and Zi Wei 流時.',
+            th: 'จีนและเกาหลีใช้สิบสองยามแบบจีน ไทยใช้ยามอัฐกาล ฮินดูใช้มุหูรตะและราหูกาล ตะวันตกใช้ชั่วโมงดาว ญี่ปุ่นใช้ช่วงเวลาของ 六曜 และจื่อเวยใช้ 流時',
+          })}
+        </p>
+      </details>
     </div>
   )
 }
 
-function TodayArt({ a, waking, now }: { a: ArtDay; waking: boolean; now: number }) {
+function TodayArt({ a, aim, waking, now }: { a: ArtDay; aim: Tr; waking: boolean; now: number }) {
   const [open, setOpen] = useState(false)
+  const best = a.best ? splitBest(a.best) : null
+  const hasSlots = !!a.slots?.length
   return (
     <div className="gd-art">
       <div className="gd-art-head">
-        <b>{artName(a.art)}</b> <span className="small muted">{ART_NAMES[a.art].native}</span>{' '}
+        <b>{artName(a.art)}</b> <span className="today-term">{ART_NAMES[a.art].native}</span>{' '}
         <span className={`grade ${a.grade.toLowerCase()}`}>{tr(GRADE[a.grade])}</span>
       </div>
-      {a.best && (
+      <div className="small">{tr(artDayLine(a.grade, aim))}</div>
+      {best && (
         <div className="small">
-          {tr({ en: 'Best time:', th: 'เวลาดีที่สุด:' })} {a.best}
+          {tr({ en: 'Best time:', th: 'เวลาดีที่สุด:' })} {best.times}
+          {best.detail && <span className="today-term">{best.detail}</span>}
         </div>
       )}
-      <SlotTimeline slots={a.slots} note={a.slotsNote} waking={waking} now={now} />
+      {hasSlots ? (
+        <TodayTimeline slots={a.slots} waking={waking} now={now} />
+      ) : (
+        <p className="small muted gd-noslots">{tr({ en: 'This art reads the whole day, not single hours.', th: 'ศาสตร์นี้ดูทั้งวัน ไม่ได้แบ่งเป็นชั่วโมง' })}</p>
+      )}
       <button className="link-btn small" onClick={() => setOpen(!open)}>
         {open ? tr({ en: 'Hide the reasons', th: 'ซ่อนเหตุผล' }) : tr({ en: 'Why this rating?', th: 'ทำไมได้คะแนนนี้' })}
       </button>
       {open && (
-        <ul className="small">
-          {a.reasons.map((r) => (
-            <li key={r} className="harmony">
-              {r}
-            </li>
-          ))}
-          {a.warnings.map((r) => (
-            <li key={r} className="tension">
-              {r}
-            </li>
-          ))}
-        </ul>
+        <div className="today-term">
+          {a.slotsNote && <p>{a.slotsNote}</p>}
+          <ul>
+            {a.reasons.map((r) => (
+              <li key={r} className="harmony">
+                {r}
+              </li>
+            ))}
+            {a.warnings.map((r) => (
+              <li key={r} className="tension">
+                {r}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </div>
   )

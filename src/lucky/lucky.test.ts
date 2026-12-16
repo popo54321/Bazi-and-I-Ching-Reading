@@ -70,7 +70,7 @@ describe('lucky colours', () => {
       const db = dayLuck(date, wd, b)
       expect(JSON.stringify(da)).not.toEqual(JSON.stringify(db))
       // The Thai rows come from each person's own ทักษา, never the general day chart.
-      expect(da[0].title.en).toBe('Thai ทักษา for you today')
+      expect(da[0].title.en).toBe('Thai colours for you today')
       // The day's กาลกิณี colour is never offered as a colour to wear.
       const todayBad = da[0].rows[da[0].rows.length - 1]
       expect(todayBad.avoid).toBe(true)

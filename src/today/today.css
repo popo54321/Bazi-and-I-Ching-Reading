@@ -17,3 +17,10 @@
 .today-luck { margin: 1rem 0; }
 .today-luck > summary { cursor: pointer; list-style: revert; }
 .today-luck > summary h3 { display: inline; }
+/* Plain words first (ROADMAP 8e): the arts' own terms sit in small grey type. */
+.today-term { display: block; font-size: 0.8rem; font-weight: 400; color: var(--muted); }
+.gd-slot-list .today-term { grid-column: 3; overflow-wrap: anywhere; }
+@media (max-width: 520px) { .gd-slot-list .today-term { grid-column: 1 / -1; padding-left: 0.6rem; } }
+h2 .today-term, h3 .today-term, .gd-culture-name .today-term, .gd-art-head .today-term { display: inline; }
+.today-advice { margin: 0; font-size: 1.02rem; }
+.today-details > summary { cursor: pointer; }

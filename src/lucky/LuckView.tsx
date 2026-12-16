@@ -6,13 +6,20 @@ import './lucky.css'
 export function LuckCard({ luck }: { luck: ArtLuck }) {
   return (
     <section className="card luck-card">
-      <h3>{tr(luck.title)}</h3>
+      <h3>
+        {tr(luck.title)}
+        {luck.term && <span className="luck-term"> {luck.term}</span>}
+      </h3>
+      {luck.lead && <p className="luck-lead">{tr(luck.lead)}</p>}
       <p className="small muted">{tr(luck.basis)}</p>
       <table className="luck-table">
         <tbody>
           {luck.rows.map((r) => (
             <tr key={r.occasion.en} className={r.avoid ? 'avoid' : undefined}>
-              <th scope="row">{tr(r.occasion)}</th>
+              <th scope="row">
+                {tr(r.occasion)}
+                {r.term && <span className="luck-term"> {r.term}</span>}
+              </th>
               <td>
                 <span className="luck-swatches">
                   {r.colours.map((c) => (
