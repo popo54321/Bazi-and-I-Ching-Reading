@@ -1,9 +1,9 @@
 // Compatibility in Korean Saju (궁합): 겉궁합 by the year animals, 속궁합 by the day pillars, and
 // whether each chart's strongest element is the 용신 the other needs. The branch relations and
-// their weights are shared with Bazi (match/east.ts).
+// their weights are shared with Bazi (match/branches.ts).
 import { STEM_COMBINE, pairKey, type Branch } from '../../core/ganzhi'
 import { pick, type Lang } from '../../i18n/lang'
-import { animalOf, branchRelation, BRANCH_TOPIC } from '../../match/east'
+import { animalOf, branchRelation, BRANCH_TOPIC } from '../../match/branches'
 import { MATCH_WORDS, type BranchKind, type MatchWords } from '../../match/words'
 import { MATCH_PLAIN, type MatchPlainWords } from '../../match/plainView'
 import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, type Purpose, byPurpose } from '../../match/types'

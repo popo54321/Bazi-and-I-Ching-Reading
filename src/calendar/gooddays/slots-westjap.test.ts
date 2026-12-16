@@ -1,7 +1,7 @@
 // Time slots for the Western planetary hours, the Japanese 六曜 times of day, and numerology (none).
 import { describe, expect, it } from 'vitest'
 import { computeChart } from '../../chart/engine/chart'
-import { PURPOSES } from '../goodDays'
+import { PURPOSES } from '../purposes'
 import { BANGKOK } from '../../arts/vedic/panchang'
 import { artDay, findDays } from './finder'
 import { gdPerson, type GdPerson } from './person'

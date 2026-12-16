@@ -1,7 +1,7 @@
 // Korean Saju's Compatibility words in Thai (see matchWords.ts). Elements are named in Thai with
 // the Korean after them, as in the Bazi word set.
 import type { Element } from '../../core/ganzhi'
-import { ELEMENT as E } from '../../reading/baziWords.th'
+import { ELEMENT as E } from '../bazi/words.th'
 import { elKo } from './korean'
 import type { SajuMatchPlainWords, SajuMatchWords } from './matchWords'
 

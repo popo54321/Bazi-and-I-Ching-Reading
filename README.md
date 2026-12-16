@@ -18,6 +18,7 @@ npm run build    # production build
 ## Layout
 
 - `src/shared/ganzhi.ts` – stems, branches, elements, hidden stems, ten gods (shared by all features)
+- `src/arts/bazi/` – Bazi: analysis, reading and words, Good days, Year ahead, Compatibility, Export section and lucky colours
 - `src/chart/` – Bazi chart page; maths in `src/chart/engine/`
 - `src/calendar/` – Bazi calendar for any year
 - `src/export/` – Bazi chart text export; `src/export/calendar/` – the Export tab: one Markdown document for Claude with any arts' profiles and day-by-day calendar over a chosen period

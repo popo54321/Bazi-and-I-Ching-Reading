@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { computeChart, type ChartInput } from '../chart/engine/chart'
-import { chineseLuck } from './lucky'
+import { chineseLuck } from '../arts/bazi/lucky'
 import { thaiDayLuck, thaiPersonLuck } from '../arts/thai/lucky'
 import { vedicLuck } from '../arts/vedic/lucky'
 import { dayLuck, personLuck } from './forPerson'

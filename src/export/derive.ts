@@ -2,8 +2,9 @@
 import type { Element, Stem, Branch, PillarInput, BaziChartInput, LuckPillarInput } from "./types";
 import { STEM_INFO, BRANCH_INFO, splitGanZhi, tenGod as sharedTenGod, type TenGod as SharedTenGod } from "../core/ganzhi";
 import { LunarUtil, Solar } from "lunar-typescript";
-import { analyseChart, palaces } from "../shared/analysis";
-import { assessPillar } from "../shared/flow";
+import { analyseChart } from "../arts/bazi/analysis";
+import { palaces } from "../arts/bazi/palaces";
+import { assessPillar } from "../arts/bazi/flow";
 import { dateAtOffset } from "../core/time";
 
 // Tables are shared with the chart generator so both use the same hidden stems.

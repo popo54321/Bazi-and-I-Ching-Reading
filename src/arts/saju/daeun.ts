@@ -1,10 +1,10 @@
 // Korean Saju's 대운 (大運, ten-year luck) and 세운 (歲運, the year's pillar): how each outside
-// pillar meets the chart, judged against the 용신 and 희신 (via shared/flow.ts), with its 십성,
+// pillar meets the chart, judged against the 용신 and 희신 (via arts/bazi/flow.ts), with its 십성,
 // 12운성, 신살, relations and, for a year, 삼재. chart.ts builds the 대운 list with daeunOf.
 import type { ChartResult } from '../../chart/engine/chart'
 import { lifeStage } from '../../chart/engine/chart'
-import type { SimplePillar } from '../../shared/analysis'
-import { assessPillar, yearGanZhi, type Verdict } from '../../shared/flow'
+import type { SimplePillar } from '../bazi/pillars'
+import { assessPillar, yearGanZhi, type Verdict } from '../bazi/flow'
 import { STEM_INFO, tenGod, type Branch, type Stem, type TenGod } from '../../core/ganzhi'
 import type { SajuChart, Yongsin } from './chart'
 import { JIJANGGAN, mainQi } from './korean'

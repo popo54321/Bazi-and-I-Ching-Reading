@@ -1,5 +1,5 @@
 // Gathers each art's lucky colours and numbers for one person, and for one day,
-// in the registry's lucky order (ORDER.lucky). Each art's rule is in byArt.ts.
+// in the registry's lucky order (ORDER.lucky). Each art's rule is in its own lucky.ts (src/arts/<id>/).
 import type { ChartResult } from '../chart/engine/chart'
 import { gdPerson, type GdPerson } from '../calendar/gooddays/person'
 import { ARTS, ORDER } from '../arts/registry'

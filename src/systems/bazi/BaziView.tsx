@@ -3,7 +3,7 @@ import ChartView from '../../chart/ChartView'
 import type { ChartResult } from '../../chart/engine/chart'
 import { toExportChart } from '../../chart/engine/toExport'
 import { CopyForClaudeButton } from '../../components/CopyForClaudeButton'
-import { baziReading } from '../../reading/baziReading'
+import { baziReading } from '../../arts/bazi/reading'
 import { tr, useLang } from '../../i18n/lang'
 import ReadingView from '../../reading/ReadingView'
 

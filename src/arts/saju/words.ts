@@ -3,9 +3,11 @@
 // picks one set with pick(SAJU_WORDS, lang). Korean terms stay in Hangul and
 // Hanja in the detailed reading in both languages; plain mode has none.
 import type { Lang } from '../../i18n/lang'
-import { DAY_MASTER } from '../../reading/texts'
-import type { Pattern, PillarKey, Structure } from '../../shared/analysis'
-import type { Verdict } from '../../shared/flow'
+import { DAY_MASTER } from '../bazi/texts'
+import type { Pattern } from '../bazi/pattern'
+import type { PillarKey } from '../bazi/pillars'
+import type { Structure } from '../bazi/strength'
+import type { Verdict } from '../bazi/flow'
 import { BRANCH_INFO, type Branch, type Element, type Stem, type TenGod } from '../../core/ganzhi'
 import { BRANCH_TTI, GROUP_KO, STAGE_KO, elKo, godKo, gzKo, stageKo } from './korean'
 import {

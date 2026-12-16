@@ -1,14 +1,16 @@
 import { ELEMENT_CN, type Element } from '../core/ganzhi'
-import { STRUCTURE_ZH, type ChartAnalysis, type PillarKey } from '../shared/analysis'
+import { STRUCTURE_ZH } from '../arts/bazi/strength'
+import type { ChartAnalysis } from '../arts/bazi/analysis'
+import type { PillarKey } from '../arts/bazi/pillars'
 import type { ChartResult } from './engine/chart'
 import { pick, useLang } from '../i18n/lang'
 import { andList, tFor } from '../core/text'
 import { thaiList } from '../i18n/thai'
-import { BAZI_WORDS } from '../reading/baziWords'
-import { patternFacts, relFacts, strengthFacts } from '../reading/baziReading'
-import { PLAIN_CHART } from './plainChart'
-import { PLAIN_LUCK } from './plainLuck'
-import { PLAIN_ANALYSIS } from './plainAnalysis'
+import { BAZI_WORDS } from '../arts/bazi/words'
+import { patternFacts, relFacts, strengthFacts } from '../arts/bazi/reading'
+import { PLAIN_CHART } from '../arts/bazi/plainChart'
+import { PLAIN_LUCK } from '../arts/bazi/plainLuck'
+import { PLAIN_ANALYSIS } from '../arts/bazi/plainAnalysis'
 
 /** A grey note after the plain words: the art's own term. */
 function Term({ children }: { children: React.ReactNode }) {

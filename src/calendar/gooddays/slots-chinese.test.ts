@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest'
 import { Solar } from 'lunar-typescript'
 import { computeChart } from '../../chart/engine/chart'
-import { PURPOSES } from '../goodDays'
+import { PURPOSES } from '../purposes'
 import { BANGKOK } from '../../arts/vedic/panchang'
 import type { Branch } from '../../core/ganzhi'
 import { artDay, findDays } from './finder'

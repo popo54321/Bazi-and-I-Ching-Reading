@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { computeChart } from '../../chart/engine/chart'
-import { mingGua } from '../../shared/analysis'
+import { mingGua } from '../bazi/mingGua'
 import { solarYearMonth } from '../../core/luoshu'
 import { avoidDay, clashesPerson, dayGanzhi, fsDay, fsMonth } from './calendarDays'
 import {

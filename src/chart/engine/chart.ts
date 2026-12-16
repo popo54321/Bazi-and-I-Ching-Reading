@@ -1,6 +1,7 @@
 import type { ArtTime } from './artTime'
 import { LunarUtil, Solar } from 'lunar-typescript'
-import { analyseChart, palaces as palacesOf, type ChartAnalysis, type Palace } from '../../shared/analysis'
+import { analyseChart, type ChartAnalysis } from '../../arts/bazi/analysis'
+import { palaces as palacesOf, type Palace } from '../../arts/bazi/palaces'
 import {
   BRANCH_INFO,
   ELEMENTS,

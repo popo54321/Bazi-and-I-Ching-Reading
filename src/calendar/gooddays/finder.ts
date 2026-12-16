@@ -1,6 +1,6 @@
 // The Good days finder for one art or all of them together.
 import type { Lang } from '../../i18n/lang'
-import type { Purpose } from '../goodDays'
+import type { Purpose } from '../purposes'
 import type { GdPerson } from './person'
 import { ART_ORDER, GRADE_POINTS, round1, type ArtDay, type DayCtx, type Grade, type Place, type YMD } from './types'
 import { isoOf } from '../../core/time'
