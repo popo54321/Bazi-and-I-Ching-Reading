@@ -1,12 +1,12 @@
 import { computeChart, type ChartInput, type ChartResult } from '../chart/engine/chart'
 import { chartForArt, type ThaiDayStart } from '../chart/engine/artTime'
-import type { TimeNotes } from '../chart/ChartForm'
+import type { TimeNote, TimeNotes } from '../chart/ChartForm'
 import { birthWeekday } from 'suriyayatra'
 import { thaiDayStart } from '../systems/thai/thai'
 import { formToInput, type FormState } from '../chart/formState'
-import { BRANCH_INFO } from '../core/ganzhi'
+import { BRANCH_INFO, type Branch } from '../core/ganzhi'
 import type { ZiHourRule } from '../shared/settings'
-import { tr, type Lang } from '../i18n/lang'
+import type { Lang } from '../i18n/lang'
 import { tFor } from '../core/text'
 import { pad2 } from '../core/time'
 
@@ -35,60 +35,92 @@ const pillarText = (c: ChartResult, k: 'day' | 'hour') => {
   return p ? `${p.stem}${p.branch}` : ''
 }
 
-/** Plain notes, in English or Thai, on whether sun time and the 23:00 rule change this birth's chart. */
+/** Plain notes, in English or Thai, on whether sun time and the 23:00 rule change this birth's chart.
+ *  Each note leads with everyday words; the pillars (辛未 day, 癸巳 hour) go in `term`, shown in small grey type. */
 export function timeNotes(form: FormState, ziHourRule: ZiHourRule, lang: Lang = 'en'): TimeNotes {
   const t = tFor(lang)
-  if (form.timeUnknown) return { solar: t('Birth time unknown, so this setting has no effect.', 'ไม่ทราบเวลาเกิด ตัวเลือกนี้จึงไม่มีผล') }
+  if (form.timeUnknown) return { solar: { text: t('Birth time unknown, so this setting has no effect.', 'ไม่ทราบเวลาเกิด ตัวเลือกนี้จึงไม่มีผล') } }
   const out: TimeNotes = {}
+  const slot = (b: string) => (lang === 'th' ? HOUR_RANGE_TH[b] : HOUR_RANGE[b])
+  const hourName = (b: string) => t(`${b} ${BRANCH_INFO[b as Branch].animal} hour`, `ยาม ${b} ${ANIMAL_TH[b]}`)
   try {
     const clock = computeChart(personInput({ ...form, useTrueSolarTime: false }, ziHourRule))
     const sun = computeChart(personInput({ ...form, useTrueSolarTime: true }, ziHourRule))
     if (sun.input.longitude === undefined) {
-      out.solar = t('Sun time needs the birth place longitude. Pick a city or enter the longitude.', 'เวลาตามดวงอาทิตย์ต้องใช้ลองจิจูดของสถานที่เกิด เลือกเมืองหรือใส่ลองจิจูด')
+      out.solar = {
+        text: t('Counting by the sun needs to know where you were born. Pick a city, or type how far east or west.', 'การนับตามดวงอาทิตย์ต้องรู้ว่าเกิดที่ไหน เลือกเมือง หรือใส่ว่าไปทางตะวันออกหรือตะวันตกแค่ไหน'),
+        term: t('longitude', 'ลองจิจูด'),
+      }
     } else {
       const diff = Math.round(sun.solarCorrectionMinutes)
-      const hClock = clock.pillars.find((p) => p.key === 'hour')
-      const hSun = sun.pillars.find((p) => p.key === 'hour')
-      const same = pillarText(clock, 'hour') === pillarText(sun, 'hour') && pillarText(clock, 'day') === pillarText(sun, 'day')
+      const hClock = clock.pillars.find((p) => p.key === 'hour')!
+      const hSun = sun.pillars.find((p) => p.key === 'hour')!
       const sunAt = hhmm(sun.usedLocalTime.hour, sun.usedLocalTime.minute)
       const base = t(
-        `For this birth, clock time ${form.time} is ${sunAt} by the sun (${Math.abs(diff)} minutes ${diff < 0 ? 'earlier' : 'later'}).`,
+        `For this birth, ${form.time} on the clock is ${sunAt} by the sun (${Math.abs(diff)} minutes ${diff < 0 ? 'earlier' : 'later'}).`,
         `ดวงนี้เกิดเวลา ${form.time} ตามนาฬิกา ตรงกับ ${sunAt} ตามดวงอาทิตย์ (${diff < 0 ? 'เร็วกว่า' : 'ช้ากว่า'} ${Math.abs(diff)} นาที)`,
       )
-      const hb = hSun!.branch
-      const dc = pillarText(clock, 'day')
-      const ds = pillarText(sun, 'day')
-      const hc = `${hClock!.stem}${hClock!.branch}`
-      const hs = `${hSun!.stem}${hb}`
-      out.solar = same
-        ? t(`${base} Both fall in the ${hb} ${BRANCH_INFO[hb].animal} hour (${HOUR_RANGE[hb]}), so this choice does not change the chart.`, `${base} ทั้งสองแบบตกยาม ${hb} (${ANIMAL_TH[hb]} ${HOUR_RANGE_TH[hb]}) ตัวเลือกนี้จึงไม่เปลี่ยนดวง`)
-        : t(
-            `${base} This changes the chart: clock time gives the ${dc} day and ${hc} hour; sun time gives the ${ds} day and ${hs} hour. Traditional practice uses sun time.`,
-            `${base} ตัวเลือกนี้เปลี่ยนดวง เวลานาฬิกาได้วัน ${dc} ยาม ${hc} ส่วนเวลาตามดวงอาทิตย์ได้วัน ${ds} ยาม ${hs} ตำราดั้งเดิมใช้เวลาตามดวงอาทิตย์`,
-          )
-    }
-    const used = (form.useTrueSolarTime ? sun : clock).usedLocalTime
-    if (used.hour === 23) {
-      const other = computeChart(personInput(form, ziHourRule === 'next-day' ? 'same-day' : 'next-day'))
-      const mine = form.useTrueSolarTime ? sun : clock
-      const next = pillarText(ziHourRule === 'next-day' ? mine : other, 'day')
-      const sameDay = pillarText(ziHourRule === 'same-day' ? mine : other, 'day')
-      out.zi = t(
-        `This birth is in the 23:00 hour, so the choice matters: the next-day rule gives the ${next} day, the same-day rule the ${sameDay} day.`,
-        `ดวงนี้เกิดในยาม 23:00 ตัวเลือกนี้จึงมีผล ถ้านับเป็นวันถัดไปจะได้วัน ${next} ถ้านับเป็นวันเดียวกันจะได้วัน ${sameDay}`,
-      )
-    } else {
-      out.zi = t('This birth is not between 23:00 and midnight, so this choice does not affect it.', 'ดวงนี้ไม่ได้เกิดระหว่าง 23:00 ถึงเที่ยงคืน ตัวเลือกนี้จึงไม่มีผล')
+      const [dc, ds] = [pillarText(clock, 'day'), pillarText(sun, 'day')]
+      const [hc, hs] = [pillarText(clock, 'hour'), pillarText(sun, 'hour')]
+      if (dc === ds && hc === hs) {
+        out.solar = {
+          text: t(`${base} Both are in the same two-hour slot, ${slot(hSun.branch)}, so this choice does not change your reading.`, `${base} ทั้งสองแบบอยู่ในยามเดียวกัน คือ ${slot(hSun.branch)} ตัวเลือกนี้จึงไม่เปลี่ยนดวง`),
+          term: hourName(hSun.branch),
+        }
+      } else {
+        const dayMoved = dc !== ds
+        const hourMoved = hClock.branch !== hSun.branch
+        const where = [
+          dayMoved ? (diff < 0 ? t('on the day before', 'ตกเป็นวันก่อนหน้า') : t('on the next day', 'ตกเป็นวันถัดไป')) : '',
+          hourMoved ? t(`in the ${slot(hSun.branch)} slot instead of ${slot(hClock.branch)}`, `อยู่ในยาม ${slot(hSun.branch)} แทนยาม ${slot(hClock.branch)}`) : '',
+        ].filter(Boolean)
+        out.solar = {
+          text: t(
+            `${base} That puts it ${where.join(' and ') || 'at a different point'}, so your reading changes. Traditional practice counts by the sun.`,
+            `${base} เวลาเกิดจึง${where.join(' และ') || 'เลื่อนไป'} ดวงจึงเปลี่ยน ตำราดั้งเดิมนับตามดวงอาทิตย์`,
+          ),
+          term: t(`clock: ${dc} day, ${hc} hour · sun: ${ds} day, ${hs} hour`, `นาฬิกา: วัน ${dc} ยาม ${hc} · ดวงอาทิตย์: วัน ${ds} ยาม ${hs}`),
+        }
+      }
     }
     const bazi = form.useTrueSolarTime ? sun : clock
+    if (bazi.usedLocalTime.hour === 23) {
+      const other = computeChart(personInput(form, ziHourRule === 'next-day' ? 'same-day' : 'next-day'))
+      const next = pillarText(ziHourRule === 'next-day' ? bazi : other, 'day')
+      const sameDay = pillarText(ziHourRule === 'same-day' ? bazi : other, 'day')
+      out.zi = {
+        text: t(
+          'This birth is between 23:00 and midnight, so this choice matters: it decides which day stands for you, and your reading changes with it.',
+          'ดวงนี้เกิดระหว่าง 23:00 ถึงเที่ยงคืน ตัวเลือกนี้จึงมีผล เพราะใช้ตัดสินว่าวันไหนคือตัวคุณ ดวงจึงเปลี่ยนตาม',
+        ),
+        term: t(`next day: ${next} day · same day: ${sameDay} day`, `วันถัดไป: วัน ${next} · วันเดียวกัน: วัน ${sameDay}`),
+      }
+    } else {
+      out.zi = { text: t('This birth is not between 23:00 and midnight, so this choice does not affect it.', 'ดวงนี้ไม่ได้เกิดระหว่าง 23:00 ถึงเที่ยงคืน ตัวเลือกนี้จึงไม่มีผล') }
+    }
     for (const [art, en, th] of [['saju', 'Korean Saju', 'ดวงซาจูเกาหลี'], ['ziwei', 'Zi Wei', 'จื่อเวย']] as const) {
       const own = chartForArt(bazi, art)
       if (own === bazi) continue
-      const same = pillarText(own, 'day') === pillarText(bazi, 'day') && pillarText(own, 'hour') === pillarText(bazi, 'hour')
       const [od, oh, bd, bh] = [pillarText(own, 'day'), pillarText(own, 'hour'), pillarText(bazi, 'day'), pillarText(bazi, 'hour')]
-      out[art] = same
-        ? t(`For this birth ${en}'s own choices give the same day and hour as Bazi.`, `สำหรับดวงนี้ ${th} นับได้วันและยามเดียวกับดวงจีน`)
-        : t(`${en} counts this birth as the ${od} day and ${oh} hour; Bazi gives the ${bd} day and ${bh} hour.`, `${th} นับดวงนี้เป็นวัน ${od} ยาม ${oh} ส่วนดวงจีนได้วัน ${bd} ยาม ${bh}`)
+      const term = t(`${en}: ${od} day, ${oh} hour · Bazi: ${bd} day, ${bh} hour`, `${th}: วัน ${od} ยาม ${oh} · ดวงจีน: วัน ${bd} ยาม ${bh}`)
+      if (od === bd && oh === bh) {
+        out[art] = { text: t(`For this birth, ${en}'s own way gives the same day and two-hour slot as the settings above, so nothing changes.`, `สำหรับดวงนี้ ${th}นับได้วันและยามเดียวกับที่ตั้งไว้ด้านบน จึงไม่มีอะไรเปลี่ยน`) }
+        continue
+      }
+      const ob = own.pillars.find((p) => p.key === 'hour')!.branch
+      const bb = bazi.pillars.find((p) => p.key === 'hour')!.branch
+      const dayPart = od !== bd ? t(' on a different day', 'เป็นอีกวัน') : ''
+      const hourPart =
+        ob !== bb
+          ? t(`${dayPart ? ' and' : ''} in the ${slot(ob)} slot, where the settings above give ${slot(bb)}`, `${dayPart ? ' และ' : ''}อยู่ในยาม ${slot(ob)} ส่วนที่ตั้งไว้ด้านบนได้ยาม ${slot(bb)}`)
+          : ''
+      out[art] = {
+        text: t(
+          `${en}'s own way puts this birth${dayPart || hourPart ? dayPart + hourPart : ' at a different point'}, so its reading differs.`,
+          `${th}นับดวงนี้${dayPart || hourPart ? dayPart + hourPart : 'ต่างไปเล็กน้อย'} ดวงของศาสตร์นี้จึงต่างไป`,
+        ),
+        term,
+      }
     }
     out.thai = thaiNote(bazi, lang)
   } catch {
@@ -99,25 +131,27 @@ export function timeNotes(form: FormState, ziHourRule: ZiHourRule, lang: Lang = 
 
 const THAI_RULE: Record<ThaiDayStart, string> = { six: '06:00', sunrise: 'sunrise', midnight: 'midnight' }
 const THAI_RULE_TH: Record<ThaiDayStart, string> = { six: ' 06:00', sunrise: 'ดวงอาทิตย์ขึ้น', midnight: 'เที่ยงคืน' }
+/** English weekday names by suriyayatra's index (7 is Wednesday night). */
+const WEEKDAY_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Wednesday night']
 
 /** The Thai birth day under each rule, so the choice can be seen to matter or not. */
-function thaiNote(c: ChartResult, lang: Lang): string | undefined {
+function thaiNote(c: ChartResult, lang: Lang): TimeNote | undefined {
   const t = c.input.time
   if (!t) return undefined
   const day = (rule: ThaiDayStart) => {
     const start = thaiDayStart({ ...c, input: { ...c.input, artTime: { ...c.input.artTime, thaiDayStart: rule } } })
-    return birthWeekday(c.input.date, t.hour, t.minute, start.minute).dayTh
+    const w = birthWeekday(c.input.date, t.hour, t.minute, start.minute)
+    return { th: w.dayTh, en: WEEKDAY_EN[w.index] }
   }
   const rules = (['six', 'sunrise', 'midnight'] as const).map((r) => ({ r, d: day(r) }))
-  if (rules.every((x) => x.d === rules[0].d))
-    return tr({ en: `Every rule gives the same Thai birth day for this birth: วัน${rules[0].d}.`, th: `ทุกแบบให้วันเกิดตามดวงไทยตรงกัน คือวัน${rules[0].d}` }, lang)
-  return tr(
-    {
-      en: `For this birth: ${rules.map((x) => `วัน${x.d} by ${THAI_RULE[x.r]}`).join(', ')}.`,
-      th: `ดวงนี้ ${rules.map((x) => `ถ้าขึ้นวันใหม่ตอน${THAI_RULE_TH[x.r]} เป็นวัน${x.d}`).join(' ')}`,
-    },
-    lang,
-  )
+  const thaiNames = [...new Set(rules.map((x) => `วัน${x.d.th}`))].join(' / ')
+  if (rules.every((x) => x.d.th === rules[0].d.th))
+    return lang === 'th'
+      ? { text: `ทุกแบบให้วันเกิดตามดวงไทยตรงกัน คือวัน${rules[0].d.th}` }
+      : { text: `Every rule gives the same Thai birth day for this birth: ${rules[0].d.en}.`, term: thaiNames }
+  return lang === 'th'
+    ? { text: `ดวงนี้ ${rules.map((x) => `ถ้าขึ้นวันใหม่ตอน${THAI_RULE_TH[x.r]} เป็นวัน${x.d.th}`).join(' ')}` }
+    : { text: `For this birth: ${rules.map((x) => `${x.d.en} by ${THAI_RULE[x.r]}`).join(', ')}.`, term: thaiNames }
 }
 
 import type { MyChart } from '../shared/myChart'

@@ -80,12 +80,15 @@ describe('gender migration', () => {
 describe('time notes', () => {
   it("explains that sun time does not change Po's hour", () => {
     const n = timeNotes({ ...DEFAULT_FORM, date: '1994-04-15', time: '09:31' }, 'next-day')
-    expect(n.solar).toMatch(/does not change the chart/)
-    expect(n.zi).toMatch(/does not affect/)
+    expect(n.solar?.text).toMatch(/does not change your reading/)
+    expect(n.solar?.term).toMatch(/巳 Snake hour/)
+    expect(n.zi?.text).toMatch(/does not affect/)
   })
   it('flags a birth where sun time changes the hour', () => {
     const n = timeNotes({ ...DEFAULT_FORM, date: '1994-04-15', time: '11:05' }, 'next-day')
-    expect(n.solar).toMatch(/This changes the chart/)
+    expect(n.solar?.text).toMatch(/your reading changes/)
+    expect(n.solar?.text).not.toMatch(/\p{Script=Han}/u)
+    expect(n.solar?.term).toMatch(/clock: .+ hour · sun: .+ hour/)
   })
 })
 

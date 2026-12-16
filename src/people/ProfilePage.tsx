@@ -7,10 +7,12 @@ import { activePerson, addPerson, downloadPeople, importPeople, personLabel, rem
 import { chartFor, timeNotes } from './personChart'
 import { useLang } from '../i18n/lang'
 import { tFor } from '../core/text'
+import { ANIMAL_TH, ELEMENT_TH } from '../fortune/terms.th'
 import '../chart/chart.css'
 import './people.css'
 
 const PILLAR_TH: Record<string, string> = { year: 'ปี', month: 'เดือน', day: 'วัน', hour: 'ยาม' }
+const ELEMENT_EN: Record<string, string> = { Wood: 'wood', Fire: 'fire', Earth: 'earth', Metal: 'metal', Water: 'water' }
 
 export default function ProfilePage({ onRead }: { onRead: () => void }) {
   const s = usePeople()
@@ -89,12 +91,23 @@ export default function ProfilePage({ onRead }: { onRead: () => void }) {
       {result.error && <div className="card error">{result.error}</div>}
       {c && (
         <section className="card profile-summary">
+          <p className="small">
+            {t(
+              'Your Chinese birth chart in short: one column each for the year, month, day and hour you were born, with its element and animal underneath. Open the reading to see what they mean for you.',
+              'ดวงจีนของคุณแบบย่อ มีเสาละหนึ่งเสาสำหรับปี เดือน วัน และยามที่เกิด ใต้แต่ละเสาบอกธาตุกับนักษัตร กดอ่านดวงเพื่อดูว่าหมายถึงอะไรสำหรับคุณ',
+            )}
+          </p>
           <div className="pillars-mini">
             {c.pillars.map((p) => (
               <div key={p.key} className="mini-pillar">
                 <span className="muted small">{lang === 'th' ? PILLAR_TH[p.key] : p.key}</span>
                 <span className={`cjk el-${STEM_INFO[p.stem].element.toLowerCase()}`}>{p.stem}</span>
                 <span className={`cjk el-${BRANCH_INFO[p.branch].element.toLowerCase()}`}>{p.branch}</span>
+                <span className="small mini-plain">
+                  {lang === 'th'
+                    ? `${ELEMENT_TH[STEM_INFO[p.stem].element]} · ${ANIMAL_TH[p.branch]}`
+                    : `${ELEMENT_EN[STEM_INFO[p.stem].element]} · ${BRANCH_INFO[p.branch].animal.toLowerCase()}`}
+                </span>
               </div>
             ))}
           </div>

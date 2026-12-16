@@ -80,3 +80,9 @@ details.tech { margin-top: 0.25rem; color: var(--muted); }
 details.tech summary { cursor: pointer; color: var(--accent); font-size: 0.85em; }
 .pillars .term { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 400; font-family: inherit; }
 .pillars .god b, .pillars .dm-tag b { font-weight: 600; }
+/* The art's own term after the plain words on the birth form (ROADMAP 8e). */
+.form-term { display: block; font-weight: 400; }
+.form-intro { margin: 0; }
+/* Long option texts ("the same day (usual in Korea, the 야자시 rule)") must not push the form off a phone. */
+.art-time-row label, .time-options label { max-width: 100%; min-width: 0; }
+.time-options select { max-width: 100%; min-width: 0; }
