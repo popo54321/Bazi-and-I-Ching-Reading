@@ -10,6 +10,7 @@ import type { StrengthResult } from '../shared/analysis'
 import * as S from 'suriyayatra'
 import { DAY_SUITS } from '../systems/numerology/texts'
 import { DAY_SUITS_TH } from '../systems/numerology/texts.th'
+import type { ArtId } from '../arts/types'
 
 export interface Swatch {
   hex: string
@@ -28,10 +29,8 @@ export interface LuckRow {
   avoid?: boolean
 }
 
-export type LuckArt = 'thai' | 'bazi' | 'vedic' | 'western' | 'ninestar' | 'numerology'
-
 export interface ArtLuck {
-  art: LuckArt
+  art: ArtId
   title: Tr
   /** The art's own name for this chart (ทักษา, 五行), shown in small grey type beside the title. */
   term?: string

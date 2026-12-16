@@ -1,11 +1,12 @@
 import { FAMILIES, groupInfo, groupText, type GroupId } from './groups'
 import { tr, useLang } from '../i18n/lang'
-import { systemText, type SystemId } from './systems'
+import { systemText } from './systems'
 import { GROUP_THEME, groupThemeStyle, themeStyle } from './themes'
+import type { ArtId } from '../arts/types'
 import '../people/people.css'
 import './themes.css'
 
-export default function SystemsPage({ onPick, onPickGroup }: { onPick: (id: SystemId) => void; onPickGroup: (id: GroupId) => void }) {
+export default function SystemsPage({ onPick, onPickGroup }: { onPick: (id: ArtId) => void; onPickGroup: (id: GroupId) => void }) {
   const [lang] = useLang()
   return (
     <section className="systems-page">

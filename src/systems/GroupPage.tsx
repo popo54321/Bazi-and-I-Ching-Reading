@@ -1,45 +1,20 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { ChartResult } from '../chart/engine/chart'
-import BaziView from './bazi/BaziView'
-import FlyingStarsView from './flyingstars/FlyingStarsView'
+import { ART_VIEWS } from '../arts/views'
 import { groupText, readyArts, useOpenSections, type GroupInfo } from './groups'
 import { tr, useLang } from '../i18n/lang'
-import NineStarView from './ninestar/NineStarView'
 import { useNameEntry } from './numerology/names'
-import NumerologyView from './numerology/NumerologyView'
-import SajuView from './saju/SajuView'
-import { systemText, type SystemId } from './systems'
-import ThaiView from './thai/ThaiView'
+import { systemText } from './systems'
 import { GROUP_THEME, groupThemeStyle, themeStyle } from './themes'
 import TogetherCard from './TogetherCard'
 import { readTogether } from './together'
-import VedicView from './vedic/VedicView'
-import WesternView from './western/WesternView'
-import ZiweiView from './ziwei/ZiweiView'
+import type { ArtId } from '../arts/types'
 import './themes.css'
 
 /** One art's full existing view. */
-function ArtView({ id, chart, name, personId }: { id: SystemId; chart: ChartResult; name?: string; personId: string }): ReactNode {
-  switch (id) {
-    case 'bazi':
-      return <BaziView chart={chart} name={name} />
-    case 'ziwei':
-      return <ZiweiView chart={chart} name={name} />
-    case 'flyingstars':
-      return <FlyingStarsView chart={chart} name={name} />
-    case 'ninestar':
-      return <NineStarView chart={chart} name={name} />
-    case 'saju':
-      return <SajuView chart={chart} name={name} />
-    case 'thai':
-      return <ThaiView chart={chart} name={name} />
-    case 'vedic':
-      return <VedicView chart={chart} name={name} />
-    case 'western':
-      return <WesternView chart={chart} name={name} />
-    case 'numerology':
-      return <NumerologyView chart={chart} name={name} personId={personId} />
-  }
+function ArtView({ id, chart, name, personId }: { id: ArtId; chart: ChartResult; name?: string; personId: string }): ReactNode {
+  const View = ART_VIEWS[id]
+  return <View chart={chart} name={name} personId={personId} />
 }
 
 export default function GroupPage({
@@ -56,7 +31,7 @@ export default function GroupPage({
   name?: string
   personId: string
   /** An art to open and scroll to once. */
-  focus?: SystemId | null
+  focus?: ArtId | null
   onFocused?: () => void
   /** Called when one art is chosen, so the family page can hide the other cultures too. */
   onPickArt?: () => void
@@ -76,8 +51,8 @@ export default function GroupPage({
   )
 
   // A filter, not a jump: choosing an art shows only that art (opened), so there is no long scroll.
-  const [show, setShow] = useState<'all' | 'together' | SystemId>(() => (focus && arts.includes(focus) ? focus : 'all'))
-  const pickArt = (id: SystemId) => {
+  const [show, setShow] = useState<'all' | 'together' | ArtId>(() => (focus && arts.includes(focus) ? focus : 'all'))
+  const pickArt = (id: ArtId) => {
     setOpen(id, true)
     setShow(id)
     onPickArt?.()
@@ -125,7 +100,7 @@ export default function GroupPage({
         </nav>
       )}
 
-      {(show === 'all' || show === 'together') && <TogetherCard group={g} together={together} onJump={(id) => pickArt(id as SystemId)} />}
+      {(show === 'all' || show === 'together') && <TogetherCard group={g} together={together} onJump={(id) => pickArt(id as ArtId)} />}
 
       {arts.filter((id) => show === 'all' || show === id).map((id) => {
         const s = systemText(id, lang)

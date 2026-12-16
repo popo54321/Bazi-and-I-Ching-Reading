@@ -6,7 +6,8 @@ import { BANGKOK } from '../../systems/vedic/panchang'
 import { artDay, findDays } from './finder'
 import { gdPerson, type GdPerson } from './person'
 import { pad2 } from '../../core/time'
-import { type ArtDay, type ArtId, type Place, type TimeSlot } from './types'
+import { type ArtDay, type Place, type TimeSlot } from './types'
+import type { ArtId } from '../../arts/types'
 
 const po = gdPerson(
   computeChart({ date: { year: 1994, month: 4, day: 15 }, time: { hour: 9, minute: 31 }, timeZone: 'Asia/Bangkok', longitude: 100.5, latitude: 13.75, gender: 'male', useTrueSolarTime: false, ziHourRule: 'next-day' }),

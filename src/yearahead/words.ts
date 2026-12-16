@@ -5,7 +5,7 @@
 // planetPlain, plainTransit, PERIOD_PLAIN) so the page says what Readings says. English is here; Thai is in
 // words.th.ts with the same shape. The rules pick one set with pick(YA_WORDS, lang).
 import type { Lang } from '../i18n/lang'
-import type { ArtId, YMD } from '../calendar/gooddays/types'
+import type { YMD } from '../calendar/gooddays/types'
 import type { Verdict } from '../shared/flow'
 import type { Branch, Stem } from '../core/ganzhi'
 import type { Aspect } from '../systems/western/western'
@@ -26,6 +26,7 @@ import { HOUSE_TEXT as THAI_HOUSE } from '../systems/thai/texts'
 import { TH } from './words.th'
 import { andList as list } from '../core/text'
 import { areasOf } from './areas'
+import type { ArtId } from '../arts/types'
 
 
 export type Strength = 'strong' | 'mixed' | 'weak'

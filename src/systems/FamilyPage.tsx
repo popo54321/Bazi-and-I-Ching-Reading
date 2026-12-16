@@ -5,8 +5,8 @@ import type { ChartResult } from '../chart/engine/chart'
 import { tr } from '../i18n/lang'
 import GroupPage from './GroupPage'
 import { groupInfo, groupText, type FamilyInfo, type GroupId } from './groups'
-import type { SystemId } from './systems'
 import { groupThemeStyle } from './themes'
+import type { ArtId } from '../arts/types'
 
 export default function FamilyPage({
   family,
@@ -23,7 +23,7 @@ export default function FamilyPage({
   chart: ChartResult
   name?: string
   personId: string
-  focus?: SystemId | null
+  focus?: ArtId | null
   onFocused?: () => void
 }) {
   // A filter, not a jump: choosing a culture shows only that culture, so there is no long scroll.

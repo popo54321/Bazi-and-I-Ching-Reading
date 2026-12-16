@@ -1,0 +1,76 @@
+// The shape of one art in the registry (docs/architecture.md, section 8).
+// Types only: every file may import this without pulling in any art's code.
+import type { ComponentType } from 'react'
+import type { ChartResult } from '../chart/engine/chart'
+import type { ArtDay, DayCtx, YMD } from '../calendar/gooddays/types'
+import type { GdPerson } from '../calendar/gooddays/person'
+import type { ArtExport } from '../export/calendar/arts/types'
+import type { Lang, Tr } from '../i18n/lang'
+import type { Article } from '../learn/types'
+import type { ArtLuck } from '../lucky/lucky'
+import type { ArtMatch, MatchPerson, Purpose } from '../match/types'
+import type { SystemInfo } from '../systems/systems'
+import type { SystemText } from '../systems/systems.th'
+import type { ArtTheme } from '../systems/themes'
+
+/** The nine chart arts. The one name for an art everywhere in the app. */
+export type ArtId = 'bazi' | 'thai' | 'western' | 'ninestar' | 'saju' | 'numerology' | 'flyingstars' | 'ziwei' | 'vedic'
+
+/** The six cultures the arts come from (the groups on the Readings page). */
+export type CultureId = 'chinese' | 'japanese' | 'korean' | 'thai' | 'indian' | 'western'
+
+/** Names kept per page, so no page's wording changes when it reads the registry. */
+export interface ArtNames {
+  /** Good days and Today: the short name ("Korean", "Feng shui", "Hindu"), English and Thai. */
+  short: Tr
+  /** Good days and Today: the native name shown in grey ("택일", "मुहूर्त"). */
+  native: string
+  /** Good days: the method in a few words, English (the Export and the .ics file use it). */
+  method: string
+  /** The seal for the art's pages. */
+  seal: string
+  /** The Calendar tab's button: name and native name. */
+  calendar: { name: Tr; native: string }
+  /** The Export tab's tick: English label and native name ("Saju", "사주"). */
+  exportLabel: [string, string]
+  /** The Export tab's tick in Thai ("ซาจู"). */
+  exportTh: string
+}
+
+/** The light part of an art: what pages show about it, with no art code. */
+export interface ArtBase {
+  id: ArtId
+  culture: CultureId
+  names: ArtNames
+  /** The art's colours and heading font. */
+  theme: ArtTheme
+}
+
+/** One art in the registry: its light part plus the art's own code for each page. */
+export interface ArtModule extends ArtBase {
+  /** The All systems page text: origin, how it works, strengths and limits. */
+  info: { en: SystemInfo; th: SystemText }
+  /** Good days: the art's verdict on one day, or null outside its date range. */
+  goodDays: (ctx: DayCtx) => ArtDay | null
+  /** Compatibility: the art's reading of two people, and why it is left out when it cannot read them. */
+  match: {
+    read: (a: MatchPerson, b: MatchPerson, purpose: Purpose, opts: { today: Date; lang: Lang }) => ArtMatch | null
+    skip: 'unread' | 'needsTime'
+  }
+  /** Export: the art's section of the document, and its rough size for the length estimate. */
+  export: ArtExport
+  exportSize: { perDay: number; profile: number }
+  /** Lucky colours and numbers: for a person, and for a day (with or without a person). */
+  lucky?: {
+    person?: (p: GdPerson) => ArtLuck | null
+    day?: (date: YMD, weekday: number, p: GdPerson | null) => ArtLuck | null
+  }
+  /** About the arts: the article in English and Thai. */
+  article: { en: Article; th: Article }
+}
+
+/** An art's full reading on the Readings page (views.ts; React, so kept out of the registry). */
+export type ArtView = ComponentType<{ chart: ChartResult; name?: string; personId: string }>
+
+/** An art's calendar on the Calendar tab (calendars.ts). */
+export type ArtCalendar = ComponentType

@@ -4,7 +4,8 @@
 // and heading font. Light backgrounds only. Contrast is checked in themes.test.ts.
 import type { CSSProperties } from 'react'
 import type { GroupId } from './groups'
-import type { SystemId } from './systems'
+import { ART_BASE, ORDER } from '../arts/base'
+import type { ArtId } from '../arts/types'
 
 export interface ArtTheme {
   /** Main accent: buttons, links, active chips, rules. Text on it is near-white. */
@@ -27,109 +28,8 @@ export interface ArtTheme {
   look: string
 }
 
-const CHINESE_SERIF = "'Noto Serif SC', 'Noto Serif TC', 'Songti SC', 'SimSun', serif"
-
-export const THEMES: Record<SystemId, ArtTheme> = {
-  bazi: {
-    accent: '#a8281e',
-    accent2: '#a87a1f',
-    accent3: '#a87a1f',
-    paper: '#f4ecdc',
-    card: '#fbf6ec',
-    border: '#d9c9a8',
-    heading: '#a8281e',
-    font: `'Noto Serif', Georgia, ${CHINESE_SERIF}`,
-    look: 'Cinnabar seal red and gold leaf on rice paper (the app’s own look).',
-  },
-  ziwei: {
-    accent: '#5b2a86',
-    accent2: '#9a7419',
-    accent3: '#9a7419',
-    paper: '#f4eff6',
-    card: '#fcfafd',
-    border: '#d6c8df',
-    heading: '#4a1f70',
-    font: "'Palatino Linotype', Palatino, 'Book Antiqua', 'Noto Serif TC', 'Songti TC', 'PMingLiU', 'MingLiU', serif",
-    look: 'Imperial purple (紫, the colour of the Pole Star’s palace) and gold.',
-  },
-  flyingstars: {
-    accent: '#1f6b52',
-    accent2: '#8a682c',
-    accent3: '#8a682c',
-    paper: '#edf2ea',
-    card: '#fafcf7',
-    border: '#c2d2bd',
-    heading: '#195843',
-    font: "'Hoefler Text', Georgia, 'Kaiti TC', 'STKaiti', 'KaiTi', 'BiauKai', 'Noto Serif TC', serif",
-    look: 'Jade green and the bronze of a luopan compass.',
-  },
-  ninestar: {
-    accent: '#2b3a6b',
-    accent2: '#c0442a',
-    accent3: '#c0442a',
-    paper: '#f4f1e8',
-    card: '#fdfbf6',
-    border: '#d4cdbc',
-    heading: '#24315c',
-    font: "'Iowan Old Style', Georgia, 'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho', 'Noto Serif JP', 'MS PMincho', serif",
-    look: 'Indigo (藍) and vermilion (朱) on washi paper.',
-  },
-  saju: {
-    accent: '#1f4e8c',
-    accent2: '#b3261e',
-    accent3: '#b08300',
-    paper: '#f9f7f1',
-    card: '#fffefa',
-    border: '#dcd5c4',
-    heading: '#1f4e8c',
-    font: "Georgia, 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', 'Noto Serif KR', serif",
-    look: '오방색 blue (청), red (적) and yellow (황) on hanji white.',
-  },
-  thai: {
-    accent: '#1e5b3a',
-    accent2: '#a07a17',
-    accent3: '#a07a17',
-    paper: '#f3f0e2',
-    card: '#fcfbf3',
-    border: '#d4cdab',
-    heading: '#184a2f',
-    font: "'Noto Serif', Georgia, 'Noto Serif Thai', 'Sukhumvit Set', 'Leelawadee UI', 'Thonburi', 'Tahoma', serif",
-    look: 'Deep green and temple gold.',
-  },
-  vedic: {
-    accent: '#7b1e2e',
-    accent2: '#c25e0a',
-    accent3: '#c25e0a',
-    paper: '#fbf2e4',
-    card: '#fffaf1',
-    border: '#e5cdab',
-    heading: '#7b1e2e',
-    font: "'Palatino Linotype', Palatino, 'Book Antiqua', 'Noto Serif Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', serif",
-    look: 'Saffron and maroon.',
-  },
-  western: {
-    accent: '#1f2f5c',
-    accent2: '#3a73ad',
-    accent3: '#3a73ad',
-    paper: '#f5efe0',
-    card: '#fdf9ef',
-    border: '#d6caab',
-    heading: '#1f2f5c',
-    font: "Garamond, 'EB Garamond', Baskerville, 'Baskerville Old Face', 'Hoefler Text', Georgia, serif",
-    look: 'Navy and celestial blue on parchment.',
-  },
-  numerology: {
-    accent: '#1b5d87',
-    accent2: '#b0502c',
-    accent3: '#b0502c',
-    paper: '#f6f2ea',
-    card: '#fffcf6',
-    border: '#dad0bf',
-    heading: '#164c70',
-    font: "Optima, Candara, 'Gill Sans', 'Gill Sans MT', 'Segoe UI', sans-serif",
-    look: 'Aegean blue and terracotta, after Greek pottery.',
-  },
-}
+/** Each art's theme, from the registry, culture by culture. */
+export const THEMES = Object.fromEntries(ORDER.culture.map((id) => [id, ART_BASE[id].theme])) as Record<ArtId, ArtTheme>
 
 /**
  * The app's own look, for every shared page (Atlas, Today, Birth details, Good
@@ -149,7 +49,7 @@ export const ATLAS: ArtTheme = {
 }
 
 /** A group page header takes the colours of its first art. */
-export const GROUP_THEME: Record<GroupId, SystemId> = {
+export const GROUP_THEME: Record<GroupId, ArtId> = {
   chinese: 'bazi',
   japanese: 'ninestar',
   korean: 'saju',
@@ -159,7 +59,7 @@ export const GROUP_THEME: Record<GroupId, SystemId> = {
 }
 
 /** CSS custom properties for a theme, to put on a wrapper's style. */
-export function themeStyle(id: SystemId): CSSProperties {
+export function themeStyle(id: ArtId): CSSProperties {
   const t = THEMES[id]
   return {
     '--accent': t.accent,

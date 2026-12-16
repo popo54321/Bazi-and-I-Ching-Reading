@@ -1,6 +1,7 @@
 // The Today page: today's verdict from every art, which hours are good or poor,
 // and where right now falls, for the person marked "me".
 import { useEffect, useState } from 'react'
+import type { ArtId } from '../arts/types'
 import '../calendar/calendar.css'
 import '../calendar/gooddays/gooddays.css'
 import './today.css'
@@ -9,7 +10,7 @@ import { PurposeOptions } from '../calendar/PurposeOptions'
 import { combine, findDays } from '../calendar/gooddays/finder'
 import TodayTimeline from './TodayTimeline'
 import { HOUR_ADVICE, artDayLine, dayAdvice, slotWords, splitBest } from './plainToday'
-import { ART_NAMES, ART_ORDER, artNameIn, hm, type ArtDay, type ArtId, type Place, type SlotRating } from '../calendar/gooddays/types'
+import { ART_NAMES, ART_ORDER, artNameIn, hm, type ArtDay, type Place, type SlotRating } from '../calendar/gooddays/types'
 import type { GdPerson } from '../calendar/gooddays/person'
 import { usePerson } from '../people/usePerson'
 import { FAMILIES, familyOf, groupOfArt } from '../systems/groups'

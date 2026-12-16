@@ -1,13 +1,11 @@
 // Compatibility: two saved people compared in every art, for a couple, work, friends or family,
 // with a plain summary of where the arts agree.
-import { baziMatch, fengShuiMatch, nineStarMatch, sajuMatch, ziweiMatch } from './east'
-import { thaiMatch, vedicMatch } from './south'
-import { numerologyMatch, westernMatch } from './west'
 import { pick, type Lang } from '../i18n/lang'
 import { MATCH_WORDS } from './words'
 import type { ArtMatch, MatchPerson, MatchPoint, MatchTone, Purpose } from './types'
 import { safeOr } from '../core/text'
 import { MATCH_TONE_WORD, matchNetTone } from '../core/tone'
+import { ARTS, ORDER } from '../arts/registry'
 
 export interface Highlight extends MatchPoint {
   art: string
@@ -39,25 +37,14 @@ const onePerArt = (xs: Highlight[]) => xs.filter((p, i) => xs.findIndex((q) => q
 
 export function compare(a: MatchPerson, b: MatchPerson, purpose: Purpose, today = new Date(), lang: Lang = 'en'): Match {
   const w = pick(MATCH_WORDS, lang)
-  const n = w.artName
-  const { unread, needsTime } = w.skip
-  const runs: [string, () => ArtMatch | null, string][] = [
-    [n.bazi, () => baziMatch(a, b, purpose, lang), unread],
-    [n.ziwei, () => ziweiMatch(a, b, purpose, lang), needsTime],
-    [n.flyingstars, () => fengShuiMatch(a, b, purpose, lang), unread],
-    [n.ninestar, () => nineStarMatch(a, b, purpose, lang), unread],
-    [n.saju, () => sajuMatch(a, b, purpose, lang), unread],
-    [n.thai, () => thaiMatch(a, b, purpose, lang), unread],
-    [n.vedic, () => vedicMatch(a, b, purpose, lang), unread],
-    [n.western, () => westernMatch(a, b, purpose, lang), unread],
-    [n.numerology, () => numerologyMatch(a, b, purpose, today, lang), unread],
-  ]
   const arts: ArtMatch[] = []
   const skipped: Match['skipped'] = []
-  for (const [name, run, why] of runs) {
-    const r = safeOr(run, null)
+  // Culture by culture, each art under this page's own name for it.
+  for (const id of ORDER.culture) {
+    const art = ARTS[id].match
+    const r = safeOr(() => art.read(a, b, purpose, { today, lang }), null)
     if (r) arts.push(r)
-    else skipped.push({ name, why })
+    else skipped.push({ name: w.artName[id], why: w.skip[art.skip] })
   }
   const all = arts.flatMap((m) => m.points.map((p) => ({ ...p, art: m.name })))
   return {

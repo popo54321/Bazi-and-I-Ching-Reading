@@ -1,10 +1,9 @@
 import { getLang, type Lang } from '../i18n/lang'
 import { SYSTEMS_TH } from './systems.th'
-
-export type SystemId = 'bazi' | 'thai' | 'western' | 'ninestar' | 'saju' | 'numerology' | 'flyingstars' | 'ziwei' | 'vedic'
+import type { ArtId } from '../arts/types'
 
 export interface SystemInfo {
-  id: SystemId
+  id: ArtId
   name: string
   native: string
   /** Built and usable now. */
@@ -199,10 +198,10 @@ export const SYSTEMS: SystemInfo[] = [
   },
 ]
 
-export const systemInfo = (id: SystemId) => SYSTEMS.find((s) => s.id === id)!
+export const systemInfo = (id: ArtId) => SYSTEMS.find((s) => s.id === id)!
 
 /** An art's details in the reader's language: the Thai text over the English, with the same id and ready flag. */
-export const systemText = (id: SystemId, lang: Lang = getLang()): SystemInfo => {
+export const systemText = (id: ArtId, lang: Lang = getLang()): SystemInfo => {
   const s = systemInfo(id)
   return lang === 'th' ? { ...s, ...SYSTEMS_TH[id] } : s
 }

@@ -1,12 +1,12 @@
 // The Year ahead page: twelve months for the person marked "me", read by every art with a monthly
 // cycle, with the dates in the window when something bigger turns over.
 import { useMemo, useState } from 'react'
+import type { ArtId } from '../arts/types'
 import '../calendar/calendar.css'
 import './yearahead.css'
 import { usePerson } from '../people/usePerson'
 import { usePageArt } from '../systems/pageTheme'
 import { filterYear, fmtYmd, yearAhead, yearArts, type YaMonth } from './yearAhead'
-import type { ArtId } from '../calendar/gooddays/types'
 import { YA_WORDS } from './words'
 import { pick, tr, useLang, type Lang } from '../i18n/lang'
 import { dateAtOffset } from '../core/time'

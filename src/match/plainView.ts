@@ -17,8 +17,9 @@ import type { Graha } from '../systems/vedic/vedic'
 import type { Aspect } from '../systems/western/western'
 import type { PalaceName } from '../systems/ziwei/ziwei'
 import type { Lang } from '../i18n/lang'
-import { GANA, NADI, VARNA, VASHYA, YONI, type ArtKey, type BranchKind, type KootaId, type PairKind, type SignKind, type TaksaPlace } from './words'
+import { GANA, NADI, VARNA, VASHYA, YONI, type BranchKind, type KootaId, type PairKind, type SignKind, type TaksaPlace } from './words'
 import { TH } from './plainView.th'
+import type { ArtId } from '../arts/types'
 
 type Hua = '祿' | '權' | '科' | '忌'
 export type SajuNeed = '용신' | '희신' | '기신' | '구신'
@@ -28,7 +29,7 @@ export interface MatchPlainWords {
   looksAt: (method: string) => string
   details: (art: string) => string
   compared: (method: string) => string
-  method: Record<ArtKey, string> & { vedicWork: string; westernWork: string; vedicKin: string; westernKin: string }
+  method: Record<ArtId, string> & { vedicWork: string; westernWork: string; vedicKin: string; westernKin: string }
 
   // Bazi and Saju: branches, stems and elements
   branch: Record<BranchKind, string>
