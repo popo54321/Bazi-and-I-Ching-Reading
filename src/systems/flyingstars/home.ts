@@ -21,6 +21,7 @@ import {
 import { pick, type Lang } from '../../i18n/lang'
 import { FLYINGSTARS_WORDS } from './words'
 import type { VisitKind } from './plainView'
+import { KEYS, readJson, writeJson } from '../../core/store'
 
 export interface Home {
   id: string
@@ -148,11 +149,9 @@ export type { Overlay }
 
 // ---------- Saved homes (per person) ----------
 
-const KEY = 'bazi.flyingstars.homes.v1'
-
 export function loadHomes(personId: string): Home[] {
   try {
-    const all = JSON.parse(globalThis.localStorage?.getItem(KEY) ?? '{}') as Record<string, Home[]>
+    const all = readJson<Record<string, Home[]>>(KEYS.flyingstarsHomes, {})
     return (all[personId] ?? []).filter((h) => typeof h.facing === 'number' && h.period >= 1 && h.period <= 9)
   } catch {
     return []
@@ -160,14 +159,9 @@ export function loadHomes(personId: string): Home[] {
 }
 
 export function saveHomes(personId: string, homes: Home[]): void {
-  let all: Record<string, Home[]> = {}
-  try {
-    all = JSON.parse(globalThis.localStorage?.getItem(KEY) ?? '{}')
-  } catch {
-    all = {}
-  }
+  const all = readJson<Record<string, Home[]>>(KEYS.flyingstarsHomes, {})
   all[personId] = homes
-  globalThis.localStorage?.setItem(KEY, JSON.stringify(all))
+  writeJson(KEYS.flyingstarsHomes, all)
 }
 
 export const newHomeId = () => Math.random().toString(36).slice(2, 10)

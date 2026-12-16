@@ -1,10 +1,10 @@
 // Saved people: birth details for one or more people, kept in this browser and
 // downloadable as a file. Every reading system works from the active person.
-import { useSyncExternalStore } from 'react'
 import { normaliseGender } from '../chart/engine/chart'
 import { DEFAULT_FORM, type FormState } from '../chart/formState'
 import { tr, type Lang } from '../i18n/lang'
 import { download } from '../core/text'
+import { KEYS, createStore, read, remove, useStore, writeJson } from '../core/store'
 
 export interface Person {
   id: string
@@ -22,9 +22,6 @@ export interface PeopleState {
   meId: string | null
 }
 
-const KEY = 'bazi.people.v1'
-const OLD_FORM_KEY = 'bazi.chartForm.v1'
-const listeners = new Set<() => void>()
 let cache: PeopleState | null = null
 
 /** Fills in fields added since the data was saved. Old 'unspecified' or missing gender becomes male. */
@@ -32,22 +29,15 @@ export function normaliseForm(f: Partial<FormState> | null | undefined): FormSta
   return { ...DEFAULT_FORM, ...f, gender: normaliseGender(f?.gender) }
 }
 
-/** Per-person gender choice the Flying Stars tab used to keep for people saved without a gender. No longer used. */
-const OLD_FS_GENDER_KEY = 'bazi.flyingstars.gender.v1'
-
 const newId = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4)
 const now = () => new Date().toISOString()
 
 function load(): PeopleState {
   if (cache) return cache
-  const ls = globalThis.localStorage
+  // The per-person gender choice the Flying Stars tab used to keep for people saved without a gender. No longer used.
+  remove(KEYS.oldFlyingStarsGender)
   try {
-    ls?.removeItem(OLD_FS_GENDER_KEY)
-  } catch {
-    /* ignore */
-  }
-  try {
-    const raw = ls?.getItem(KEY)
+    const raw = read(KEYS.people)
     if (raw) {
       const s = JSON.parse(raw) as PeopleState
       const people = Array.isArray(s?.people) ? s.people.filter((p) => p && typeof p === 'object' && typeof p.id === 'string') : []
@@ -62,7 +52,7 @@ function load(): PeopleState {
   // First run: carry over the single chart form the app used to keep.
   let form = DEFAULT_FORM
   try {
-    const old = ls?.getItem(OLD_FORM_KEY)
+    const old = read(KEYS.oldChartForm)
     if (old) form = normaliseForm(JSON.parse(old))
   } catch {
     /* ignore */
@@ -72,14 +62,12 @@ function load(): PeopleState {
   return cache
 }
 
+const store = createStore(load)
+
 function save(s: PeopleState) {
   cache = s
-  try {
-    globalThis.localStorage?.setItem(KEY, JSON.stringify(s))
-  } catch {
-    /* storage full or blocked */
-  }
-  listeners.forEach((l) => l())
+  writeJson(KEYS.people, s)
+  store.notify()
 }
 
 export function getPeople(): PeopleState {
@@ -87,14 +75,7 @@ export function getPeople(): PeopleState {
 }
 
 export function usePeople(): PeopleState {
-  return useSyncExternalStore(
-    (l) => {
-      listeners.add(l)
-      return () => listeners.delete(l)
-    },
-    load,
-    load,
-  )
+  return useStore(store)
 }
 
 export function activePerson(s: PeopleState = load()): Person {

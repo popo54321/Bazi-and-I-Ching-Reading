@@ -1,8 +1,8 @@
 // "My chart": the chart the user marks as their own, shared with the calendar,
 // the good-day finder and the reading. Kept in localStorage.
-import { useSyncExternalStore } from 'react'
 import { isBranch, isStem, type Branch, type Stem } from '../core/ganzhi'
 import { analyseChart, type ChartAnalysis, type PillarKey, type SimplePillar } from './analysis'
+import { KEYS, createStore, readJson, remove, useStore, writeJson } from '../core/store'
 
 export interface MyChart {
   name?: string
@@ -13,31 +13,23 @@ export interface MyChart {
   pillars: { year: string; month: string; day: string; hour: string | null }
 }
 
-const KEY = 'bazi.myChart.v1'
-const listeners = new Set<() => void>()
 let cache: MyChart | null | undefined
 
 function read(): MyChart | null {
   if (cache !== undefined) return cache
-  try {
-    const c = JSON.parse(globalThis.localStorage?.getItem(KEY) ?? 'null') as MyChart | null
-    // Charts saved before gender became male or female only: 'unspecified' or missing reads as male.
-    cache = c && typeof c === 'object' ? { ...c, gender: c.gender === 'female' ? 'female' : 'male' } : null
-  } catch {
-    cache = null
-  }
+  const c = readJson<MyChart | null>(KEYS.myChart, null)
+  // Charts saved before gender became male or female only: 'unspecified' or missing reads as male.
+  cache = c && typeof c === 'object' ? { ...c, gender: c.gender === 'female' ? 'female' : 'male' } : null
   return cache ?? null
 }
 
+const store = createStore(read)
+
 export function setMyChart(c: MyChart | null): void {
   cache = c
-  try {
-    if (c) globalThis.localStorage?.setItem(KEY, JSON.stringify(c))
-    else globalThis.localStorage?.removeItem(KEY)
-  } catch {
-    /* ignore */
-  }
-  listeners.forEach((l) => l())
+  if (c) writeJson(KEYS.myChart, c)
+  else remove(KEYS.myChart)
+  store.notify()
 }
 
 export function getMyChart(): MyChart | null {
@@ -45,14 +37,7 @@ export function getMyChart(): MyChart | null {
 }
 
 export function useMyChart(): MyChart | null {
-  return useSyncExternalStore(
-    (l) => {
-      listeners.add(l)
-      return () => listeners.delete(l)
-    },
-    read,
-    () => null,
-  )
+  return useStore(store, () => null)
 }
 
 export function myChartPillars(c: MyChart): SimplePillar[] {

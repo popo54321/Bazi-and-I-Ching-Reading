@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { KEYS, useMonthState } from '../../core/store'
 import NumberInput from '../../shared/NumberInput'
 import { activePerson, usePeople } from '../../people/people'
 import { chartFor } from '../../people/personChart'
@@ -36,7 +37,6 @@ const MARK_TH: Record<string, { en: string; text: string }> = {
   不成就日: { en: 'วันไม่สำเร็จ', text: 'เริ่มอะไรไว้มักไม่เป็นผล เลี่ยงการเริ่มเรื่องใหม่และเซ็นสัญญา' },
   三隣亡: { en: 'หายนะสามบ้าน', text: 'คนเลี่ยงงานก่อสร้างและย้ายบ้านในวันนี้' },
 }
-const KEY = 'bazi.ninestarCalendar'
 const ROK_CLASS: Record<string, string> = { 大安: 'rok-taian', 仏滅: 'rok-butsumetsu' }
 
 function useMe() {
@@ -60,21 +60,12 @@ export default function NineStarCalendar() {
   const [lang] = useLang()
   const w = pick(NINESTAR_WORDS, lang)
   const th = lang === 'th'
-  const [ym, setYm] = useState<{ year: number; month: number }>(() => {
-    const now = new Date()
-    try {
-      return { year: now.getFullYear(), month: now.getMonth() + 1, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }
-    } catch {
-      return { year: now.getFullYear(), month: now.getMonth() + 1 }
-    }
-  })
+  const [ym, setYm] = useMonthState(KEYS.ninestarCalendar)
   const [selected, setSelected] = useState<number>()
   const me = useMe()
   const set = (p: Partial<typeof ym>) => {
-    const n = { ...ym, ...p }
-    setYm(n)
+    setYm(p)
     setSelected(undefined)
-    localStorage.setItem(KEY, JSON.stringify(n))
   }
   const ok = ym.year >= 1901 && ym.year <= 2099
   const days = useMemo(() => (ok ? nineStarMonth(ym.year, ym.month) : []), [ym, ok])

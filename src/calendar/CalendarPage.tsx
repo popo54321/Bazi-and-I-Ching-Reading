@@ -12,6 +12,7 @@ import { FAMILIES, familyArts, familyOf, groupOfArt } from '../systems/groups'
 import { tr, useLang } from '../i18n/lang'
 import { groupThemeStyle, themeStyle } from '../systems/themes'
 import { usePageArt } from '../systems/pageTheme'
+import { KEYS, read, write } from '../core/store'
 import '../systems/thai/thai.css'
 import '../systems/themes.css'
 import '../people/people.css'
@@ -28,17 +29,16 @@ const ARTS = [
   { id: 'vedic', name: { en: 'Hindu', th: 'ฮินดู' }, native: 'पञ्चाङ्ग' },
 ] as const
 type Art = (typeof ARTS)[number]['id']
-const KEY = 'bazi.calendarArt'
 const isArt = (v: string | null): v is Art => ARTS.some((a) => a.id === v)
 
 export default function CalendarPage() {
   const [art, setArt] = useState<Art>(() => {
-    const v = globalThis.localStorage?.getItem(KEY) ?? null
+    const v = read(KEYS.calendarArt)
     return isArt(v) ? v : 'bazi'
   })
   const pick = (a: Art) => {
     setArt(a)
-    localStorage.setItem(KEY, a)
+    write(KEYS.calendarArt, a)
   }
   usePageArt(art)
   const [lang] = useLang()

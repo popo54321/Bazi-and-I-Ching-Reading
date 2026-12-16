@@ -10,6 +10,7 @@ import '../../iching/plum.css'
 import '../../people/people.css'
 import './liuyao.css'
 import { pad2 } from '../../core/time'
+import { KEYS, readJson, remove, writeJson } from '../../core/store'
 
 interface Saved {
   at: string
@@ -18,7 +19,6 @@ interface Saved {
   throws: Throw[]
   when: Moment
 }
-const KEY = 'bazi.liuyao.history.v1'
 const HEADS = [
   { en: 'no heads', th: 'ไม่มีหัว' },
   { en: '1 head', th: 'หัว 1 เหรียญ' },
@@ -36,12 +36,8 @@ function fromLocal(s: string): Moment | null {
   return m ? { year: +m[1], month: +m[2], day: +m[3], hour: +m[4], minute: +m[5] } : null
 }
 function loadHistory(): Saved[] {
-  try {
-    const v = JSON.parse(localStorage.getItem(KEY) ?? '[]')
-    return Array.isArray(v) ? v : []
-  } catch {
-    return []
-  }
+  const v = readJson<unknown>(KEYS.liuyaoHistory, [])
+  return Array.isArray(v) ? v : []
 }
 
 function Chart({ c, j, w }: { c: YaoCast; j: YaoJudgement; w: LiuyaoWords }) {
@@ -105,11 +101,7 @@ export default function LiuYaoPage() {
     setCast(s)
     const h = [s, ...history].slice(0, 20)
     setHistory(h)
-    try {
-      localStorage.setItem(KEY, JSON.stringify(h))
-    } catch {
-      // storage full or blocked: the cast still shows
-    }
+    writeJson(KEYS.liuyaoHistory, h) // storage full or blocked: the cast still shows
   }
   const tossForMe = () => {
     const t = tossCoins()
@@ -316,7 +308,7 @@ export default function LiuYaoPage() {
             className="link"
             onClick={() => {
               setHistory([])
-              localStorage.removeItem(KEY)
+              remove(KEYS.liuyaoHistory)
             }}
           >
             {tr({ en: 'Clear history', th: 'ล้างประวัติ' })}

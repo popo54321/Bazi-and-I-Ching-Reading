@@ -5,6 +5,7 @@ import PlumPage from '../iching/PlumPage'
 import LiuYaoPage from './liuyao/LiuYaoPage'
 import XiaoLiuRenPage from './xiaoliuren/XiaoLiuRenPage'
 import DaLiuRenPage from './daliuren/DaLiuRenPage'
+import { KEYS, read, write } from '../core/store'
 import '../people/people.css'
 
 const ARTS = [
@@ -14,15 +15,10 @@ const ARTS = [
   { id: 'daliuren', name: { en: 'Great Six Ren 大六壬', th: 'ต้าลิ่วเหริน 大六壬' }, page: DaLiuRenPage },
 ] as const
 type ArtKey = (typeof ARTS)[number]['id']
-const KEY = 'bazi.fortune.art.v1'
 
 function saved(): ArtKey {
-  try {
-    const v = localStorage.getItem(KEY)
-    return ARTS.find((a) => a.id === v)?.id ?? 'plum'
-  } catch {
-    return 'plum'
-  }
+  const v = read(KEYS.fortuneArt)
+  return ARTS.find((a) => a.id === v)?.id ?? 'plum'
 }
 
 export default function FortunePage() {
@@ -30,11 +26,7 @@ export default function FortunePage() {
   const [art, setArt] = useState<ArtKey>(saved)
   const choose = (a: ArtKey) => {
     setArt(a)
-    try {
-      localStorage.setItem(KEY, a)
-    } catch {
-      // storage blocked: the choice holds for this visit
-    }
+    write(KEYS.fortuneArt, a) // storage blocked: the choice holds for this visit
   }
   const Page = (ARTS.find((a) => a.id === art) ?? ARTS[0]).page
   return (

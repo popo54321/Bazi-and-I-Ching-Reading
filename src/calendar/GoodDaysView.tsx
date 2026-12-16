@@ -21,8 +21,8 @@ import SlotTimeline from './gooddays/SlotTimeline'
 import { useGdPerson } from './gooddays/useGdPerson'
 import { dayEvents, type EventShape } from './gooddays/calendarFile'
 import { downloadIcs, toIcs } from './ics'
+import { KEYS, read, write } from '../core/store'
 
-const ART_KEY = 'bazi.goodDaysArt'
 const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const MAX_ALL = 120
 const MAX_ONE = 400
@@ -48,12 +48,8 @@ const today = () => {
 }
 
 const loadArt = (): Choice => {
-  try {
-    const v = localStorage.getItem(ART_KEY)
-    return v && isChoice(v) ? v : 'all'
-  } catch {
-    return 'all'
-  }
+  const v = read(KEYS.goodDaysArt)
+  return v && isChoice(v) ? v : 'all'
 }
 
 /** What each art weighs, in one or two plain sentences, shown under the art buttons. */
@@ -240,11 +236,7 @@ export default function GoodDaysView() {
   usePageArt(art === 'all' ? null : chosenGroup ? GROUP_THEME[familyInfo(chosenGroup).groups[0]] : (art as ArtId))
   const setArt = (a: Choice) => {
     setArtState(a)
-    try {
-      localStorage.setItem(ART_KEY, a)
-    } catch {
-      // storage full or blocked: the choice still holds for this visit
-    }
+    write(KEYS.goodDaysArt, a) // storage full or blocked: the choice still holds for this visit
   }
   const [purposeId, setPurposeId] = useState('contract')
   const [from, setFrom] = useState(today)

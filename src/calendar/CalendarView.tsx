@@ -29,10 +29,10 @@ import { TEN_GOD as TEN_GOD_TH, TH as BAZI_TH } from '../reading/baziWords.th';
 import type { Relation } from '../core/ganzhi';
 import { MONTHS_SHORT_TH, MONTHS_TH, SOLAR_TERM_TH, WEEKDAY_TH } from './words.th';
 import { download } from '../core/text';
+import { KEYS, readJson, writeJson } from '../core/store';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const STORAGE_KEY = 'bazi-calendar-settings';
 
 interface Settings {
   year: number;
@@ -44,11 +44,7 @@ interface Settings {
 function loadSettings(): Settings {
   const now = new Date();
   const fallback = { year: now.getFullYear(), month: now.getMonth() + 1, utcOffset: browserUtcOffset(), chart: '' };
-  try {
-    return { ...fallback, ...JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') };
-  } catch {
-    return fallback;
-  }
+  return { ...fallback, ...readJson<Partial<Settings> | null>(KEYS.calendarSettings, {}) };
 }
 
 function parseChartText(text: string, lang: Lang): { chart?: NatalChart; error?: string } {
@@ -273,7 +269,7 @@ export function CalendarView() {
   const update = (patch: Partial<Settings>) => {
     const next = { ...s, ...patch };
     setS(next);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    writeJson(KEYS.calendarSettings, next);
   };
 
   const my = useMyChart();

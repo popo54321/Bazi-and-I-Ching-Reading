@@ -15,6 +15,7 @@ import { byMonths, cached, dateTimeIn, offsetLabel, timeOn, type ExportCtx, type
 import { dashList as list } from '../../../core/text'
 import { WEEKDAY, monthsOf, type DayRef } from '../range'
 import { isoOf } from '../../../core/time'
+import { KEYS, read } from '../../../core/store'
 import type { ArtExport } from './types'
 
 const wd = (d: DayRef) => `${d.iso} ${WEEKDAY[d.weekday]}`
@@ -23,7 +24,7 @@ const wd = (d: DayRef) => `${d.iso} ${WEEKDAY[d.weekday]}`
 
 const HOUSES: Record<HouseSystem, string> = { placidus: 'Placidus', whole: 'whole-sign', equal: 'equal' }
 const houseSystem = (): HouseSystem => {
-  const v = globalThis.localStorage?.getItem('bazi.westernHouses')
+  const v = read(KEYS.westernHouses)
   return v === 'whole' || v === 'equal' ? v : 'placidus'
 }
 const natalOf = (p: ExportPerson): WesternChart =>
