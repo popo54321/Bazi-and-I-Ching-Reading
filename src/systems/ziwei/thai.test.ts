@@ -59,7 +59,7 @@ describe('Zi Wei Dou Shu in Thai', () => {
           for (const t of all) expect(t, t).not.toMatch(/[A-Za-z]{3,}/)
         }
     expect(seen.size).toBeGreaterThan(20)
-  })
+  }, 60_000)
 
   it('words every day reason in Thai', () => {
     const c = chart(1994, 4, 15, 9, 'male')

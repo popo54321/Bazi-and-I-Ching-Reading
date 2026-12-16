@@ -342,3 +342,25 @@ The shared pages (header, tabs, Today, Birth details, Good days and the rest) al
 ## Entertainment notice
 
 Po asked on 16 December 2026 that the app say plainly it is for entertainment only and cannot predict the future. The footer of every page (`App.tsx`) and the map home (`.atlas-fun` in `AtlasHome.tsx`) say so in both languages. Keep it on any new section.
+
+## Rebuild plan (step 12)
+
+The full review and plan are in `docs/architecture.md` (16 December 2026, at commit `2f572d5`). In short:
+
+- **What is wrong:**
+  - Each art's code sits in many folders. Bazi has no folder of its own, and pages group the arts in different ways.
+  - Helpers are copied many times: list joiners 13 times, the `t(en, th)` helper 12, days-in-month 10.
+  - There are 9 person hooks and 4 person pickers.
+  - The two `ganzhi` modules and three relation finders differ slightly.
+  - About 30 lists of the arts use 4 type names and 6 orders.
+  - Two fortune files import each other at run time, and about 20 exports are never used.
+- **Target:**
+  - `src/core/`: shared building blocks.
+  - `src/arts/<id>/`: one folder per art, exporting one registry entry.
+  - `src/pages/`: pages that read only the registry.
+  - `src/sections/`: a section list above the arts, so step 13's sections are one folder each.
+- **Order:** PR 0 adds golden-output files for every page in both languages. PRs 1 to 6 bring in the shared building blocks, PR 7 adds the registry, PRs 8 to 16 move one art each (Bazi last), and PRs 17 to 21 cover the fortune arts, pages, sections, words and a final tidy.
+- **Rules while moving:**
+  - Behaviour must not change: the reading snapshot, the golden files and the CLI output stay byte for byte.
+  - Storage keys never change: 33 keys, 32 starting with `bazi.` and one called `bazi-calendar-settings`.
+  - Each page keeps its own order and names for the arts. Making them the same everywhere would change what users see, so ask Po once the rebuild is done.
