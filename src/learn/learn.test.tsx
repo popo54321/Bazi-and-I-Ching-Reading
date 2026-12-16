@@ -3,10 +3,11 @@ import { renderToString } from 'react-dom/server'
 import LearnPage from './LearnPage'
 import { ARTICLES } from './articles'
 import { SYSTEMS } from '../systems/systems'
+import { itemText } from './types'
 
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length
 const textOf = (a: (typeof ARTICLES)[number]) =>
-  [a.summary, ...a.sections.flatMap((s) => [s.heading, ...s.paras, ...(s.list ?? [])]), ...a.terms.flatMap((t) => [t.term, t.meaning]), ...a.sources].join(' ')
+  [a.summary, ...a.sections.flatMap((s) => [s.heading, s.term ?? '', ...s.paras, ...(s.list ?? []).map(itemText)]), ...a.terms.flatMap((t) => [t.plain, t.term, t.meaning]), ...a.sources].join(' ')
 
 describe('About the arts', () => {
   it('has one article for every art in the app, and one for the I Ching', () => {

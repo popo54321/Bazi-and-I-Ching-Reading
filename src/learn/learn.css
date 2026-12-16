@@ -16,3 +16,7 @@
 .learn-terms dt { font-weight: 700; }
 .learn-terms dd { margin: 0.1rem 0 0 1rem; }
 .learn-next { margin: 1rem 0 2rem; text-align: right; }
+/* Po's rule: the art's own word sits after the everyday words, in small grey type. */
+.learn-term { font-weight: 400; overflow-wrap: anywhere; }
+.learn-head-term { display: block; margin-top: 0.1rem; }
+.learn-lead { display: block; }
