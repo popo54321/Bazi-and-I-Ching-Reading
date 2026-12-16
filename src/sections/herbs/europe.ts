@@ -200,7 +200,10 @@ export const EUROPE_FOLK: readonly Herb[] = [
         th: 'ห้ามกินหรือชงเป็นชาเด็ดขาด เพราะมีสารไพโรลิซิดีนอัลคาลอยด์ ซึ่งทำลายตับรุนแรงจนถึงตายได้ ทาได้เฉพาะผิวที่ไม่มีแผล ไม่เกิน 10 วัน และเฉพาะผู้ใหญ่ สหรัฐฯ ห้ามขายผลิตภัณฑ์คอมฟรีย์สำหรับกินและสำหรับแผลเปิดตั้งแต่ปี 2001',
       },
     },
-    sources: [ema('Symphyti radix (comfrey root)', 'symphyti-radix'), wiki('Symphytum officinale', 'Symphytum_officinale')],
+    lore: [
+      { en: 'The old herbalists thought comfrey so good at joining things that Nicholas Culpeper wrote: boil it in a pot with chopped pieces of meat and it will join them together again. The name was said to come from con firma, “make firm”.', th: 'หมอสมุนไพรสมัยก่อนเชื่อว่าคอมฟรีเชื่อมของได้ดีมาก นิโคลัส คัลเพเพอร์เขียนไว้ว่า ถ้าต้มคอมฟรีกับเนื้อที่หั่นเป็นชิ้นในหม้อ ชิ้นเนื้อจะกลับมาติดกัน ชื่อ comfrey ว่ากันว่ามาจาก con firma ที่แปลว่า “ทำให้แน่น”' },
+    ],
+    sources: [ema('Symphyti radix (comfrey root)', 'symphyti-radix'), wiki('Symphytum officinale', 'Symphytum_officinale'), grieve('Comfrey', 'c/comfre92')],
   },
   {
     id: 'hawthorn',
@@ -320,7 +323,10 @@ export const EUROPE_FOLK: readonly Herb[] = [
       allergies: DAISY_FAMILY,
       other: { en: `As a remedy, adults only. ${DRINK_LESS.en} Wild burdock can be mistaken for rhubarb, whose leaves are poisonous.`, th: `ใช้เป็นยาได้เฉพาะผู้ใหญ่ ${DRINK_LESS.th} เบอร์ด็อกป่าอาจสับสนกับรูบาร์บ ซึ่งใบมีพิษ` },
     },
-    sources: [ema('Arctii radix (burdock root)', 'arctii-radix'), grieve('Burdock', 'b/burdoc87'), wiki('Arctium lappa', 'Arctium_lappa')],
+    lore: [
+      { en: 'Every August in South Queensferry, Scotland, the Burryman walks round the town covered from head to ankles in burdock burrs. People give him whisky and money: tradition says he brings the town luck, and that bad luck would follow if the custom stopped.', th: 'ทุกเดือนสิงหาคม ที่เมืองเซาท์ควีนส์เฟอร์รีในสกอตแลนด์ “เบอร์รีแมน” ชายที่มีลูกเบอร์ด็อกติดเต็มตัวตั้งแต่หัวจรดข้อเท้า จะเดินไปทั่วเมือง คนให้วิสกี้และเงิน เชื่อกันว่าเขานำโชคมาให้เมือง และถ้าเลิกประเพณีนี้ เมืองจะโชคร้าย' },
+    ],
+    sources: [ema('Arctii radix (burdock root)', 'arctii-radix'), grieve('Burdock', 'b/burdoc87'), wiki('Arctium lappa', 'Arctium_lappa'), wiki('Burryman', 'Burryman')],
   },
   {
     id: 'marshmallow',
@@ -339,7 +345,10 @@ export const EUROPE_FOLK: readonly Herb[] = [
       pregnancy: NOT_IN_PREGNANCY,
       other: { en: 'For a sore throat and cough, children over 3; for the stomach, over 12. See a doctor if a cough lasts more than a week.', th: 'ถ้าใช้แก้เจ็บคอและไอ ใช้ได้ในเด็กอายุเกิน 3 ปี ถ้าใช้กับท้อง ต้องอายุเกิน 12 ปี ถ้าไอนานเกินหนึ่งสัปดาห์ให้ไปพบแพทย์' },
     },
-    sources: [ema('Althaeae radix (marshmallow root)', 'althaeae-radix'), wiki('Althaea officinalis', 'Althaea_officinalis')],
+    lore: [
+      { en: 'Mrs Grieve writes that in ancient times mallows, the musk mallow above all, were used to decorate the graves of friends.', th: 'คุณนายกรีฟเขียนไว้ว่า สมัยโบราณคนใช้ต้นมาลโลว์ โดยเฉพาะมัสก์มาลโลว์ ประดับหลุมศพของเพื่อน' },
+    ],
+    sources: [ema('Althaeae radix (marshmallow root)', 'althaeae-radix'), wiki('Althaea officinalis', 'Althaea_officinalis'), grieve('Mallow, Marsh', 'm/mallow07')],
   },
   {
     id: 'vervain',
@@ -467,7 +476,10 @@ export const EUROPE_FOLK: readonly Herb[] = [
       medicines: { en: 'May slow blood clotting: ask first if you take blood thinners, and stop 2 weeks before surgery. May interact with migraine medicines.', th: 'อาจทำให้เลือดแข็งตัวช้า ถ้ากินยาละลายลิ่มเลือดให้ถามก่อน และหยุดก่อนผ่าตัด 2 สัปดาห์ อาจตีกับยาไมเกรน' },
       other: { en: 'Chewing fresh leaves can cause mouth sores. Can upset the stomach. Adults only, and only after a doctor has checked your headaches.', th: 'เคี้ยวใบสดอาจทำให้เป็นแผลในปาก อาจทำให้ปวดท้องหรือท้องอืด ใช้ได้เฉพาะผู้ใหญ่ และต้องให้แพทย์ตรวจอาการปวดหัวก่อน' },
     },
-    sources: [nccih('Feverfew', 'feverfew'), ema('Tanaceti parthenii herba (feverfew)', 'tanaceti-parthenii-herba')],
+    lore: [
+      { en: 'An old belief, recorded by Mrs Grieve, says that feverfew planted round a house purifies the air and keeps disease away.', th: 'ความเชื่อเก่าที่คุณนายกรีฟบันทึกไว้ว่า ถ้าปลูกฟีเวอร์ฟิวรอบบ้าน อากาศจะบริสุทธิ์และโรคภัยจะไม่เข้าบ้าน' },
+    ],
+    sources: [nccih('Feverfew', 'feverfew'), ema('Tanaceti parthenii herba (feverfew)', 'tanaceti-parthenii-herba'), grieve('Feverfew', 'f/feverf10')],
   },
   {
     id: 'juniper',
@@ -511,7 +523,11 @@ export const EUROPE_FOLK: readonly Herb[] = [
       pregnancy: NOT_IN_PREGNANCY,
       other: { en: 'For colds, children over 4; for stress, over 12. Use flowers dried this year: an old herbal warns that very old flowers can make you feel dazed.', th: 'ถ้าใช้แก้หวัด ใช้ได้ในเด็กอายุเกิน 4 ปี ถ้าใช้คลายเครียด ต้องอายุเกิน 12 ปี ใช้ดอกที่ตากแห้งในปีนั้น ตำราเก่าเตือนว่าดอกที่เก่ามากอาจทำให้มึนงง' },
     },
-    sources: [ema('Tiliae flos (lime flower)', 'tiliae-flos'), wiki('Tilia', 'Tilia'), grieve('Lime Tree', 'l/limtre28')],
+    lore: [
+      { en: 'In Slavic folklore the linden was a sacred tree. German villages held their courts under the village linden, gave judgements there, and met under it to dance.', th: 'ในคติชนชาวสลาฟ ต้นลินเดนเป็นต้นไม้ศักดิ์สิทธิ์ ส่วนหมู่บ้านในเยอรมนี คนมาประชุมตัดสินความกันใต้ต้นลินเดนกลางหมู่บ้าน และมาเต้นรำกันใต้ต้นนี้' },
+      { en: 'German folklore calls the linden the tree of lovers. It is a national emblem of the Czech Republic, Slovakia and Slovenia.', th: 'คติชนเยอรมันเรียกลินเดนว่าต้นไม้ของคู่รัก และลินเดนเป็นสัญลักษณ์ประจำชาติของเช็กเกีย สโลวาเกีย และสโลวีเนีย' },
+    ],
+    sources: [ema('Tiliae flos (lime flower)', 'tiliae-flos'), wiki('Tilia', 'Tilia'), grieve('Lime Tree', 'l/limtre28'), wiki('Lime tree in culture', 'Lime_tree_in_culture')],
   },
   {
     id: 'horsetail',
@@ -534,7 +550,10 @@ export const EUROPE_FOLK: readonly Herb[] = [
         th: `บางผลิตภัณฑ์ทำลายวิตามินบี 1 ถ้าใช้นานอาจขาดวิตามินนี้ โดยเฉพาะคนที่ดื่มเหล้ามาก และอาจทำให้โพแทสเซียมต่ำ ${DRINK_LESS.th} สำหรับผู้ใหญ่และเด็กอายุเกิน 12 ปี ใช้ได้เฉพาะฮอร์สเทลชนิดนี้ ชนิดอื่นมีพิษ`,
       },
     },
-    sources: [ema('Equiseti herba (horsetail herb)', 'equiseti-herba'), medline('Horsetail', 843), wiki('Equisetum arvense', 'Equisetum_arvense')],
+    lore: [
+      { en: 'In Japan the spring shoots, tsukushi, are a haiku word for spring. Children pull the stems apart at the joints, push them back, and ask a friend “Where did I join it?”. Its roots go so deep that it is nicknamed jigokusa, “hell grass”.', th: 'ในญี่ปุ่น หน่ออ่อนหน้าใบไม้ผลิ (สึคุชิ) เป็นคำบอกฤดูใบไม้ผลิในไฮกุ เด็กๆ ดึงลำต้นให้หลุดตรงข้อ เสียบกลับเข้าไป แล้วถามเพื่อนว่า “ต่อตรงไหน” และเพราะรากลงลึกมาก จึงมีชื่อเล่นว่าจิโกคุสะ “หญ้านรก”' },
+    ],
+    sources: [ema('Equiseti herba (horsetail herb)', 'equiseti-herba'), medline('Horsetail', 843), wiki('Equisetum arvense', 'Equisetum_arvense'), { title: 'スギナ', by: 'Wikipedia (Japanese)', url: 'https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%AE%E3%83%8A' }],
   },
   {
     id: 'wild-garlic',
