@@ -169,7 +169,7 @@ Known limits: no hourly stars; no 城門訣, 七星打劫 or 收山出煞; the o
 
 The Good days tab (`src/pages/gooddays/GoodDaysView.tsx`) now reads by any of the nine arts, or by **All arts together** (the default; the choice is kept in `localStorage` key `bazi.goodDaysArt`). The code is in `src/calendar/gooddays/`: one scorer per art (Bazi's is `src/arts/bazi/goodDays.ts`; numerology's, Western's, Nine Star Ki's, Zi Wei's, Flying Stars' and Korean Saju's are `src/arts/numerology/goodDays.ts`, `src/arts/western/goodDays.ts`, `src/arts/ninestar/goodDays.ts`, `src/arts/ziwei/goodDays.ts`, `src/arts/flyingstars/goodDays.ts` and `src/arts/saju/goodDays.ts`), `person.ts` (each art's view of one birth chart), `finder.ts` (`findDays`, `combine`, `rankDays`) and `types.ts`. `src/arts/bazi/rateDay.ts` (the Chinese finder, once `src/calendar/goodDays.ts`) is unchanged and is wrapped by Bazi's `goodDays.ts`; the double hours the Chinese and Korean scorers share are in `src/calendar/gooddays/doubleHours.ts`. It reads for the person chosen in the header, and gives times for Bangkok or the birth place.
 
-Each scorer returns an `ArtDay`: a score, a grade (Excellent, Good, Fair, Avoid), plain-English reasons and warnings, and a best time where the art has one. A rule that the art treats as a ban (for example วันอุบาทว์ for a wedding, 不成就日 for a start, 歲破日, 化忌 on the purpose's own palace, Naidhana tara) makes the day Avoid outright. "All arts together" counts the arts that say Good or Excellent less those that say Avoid: Excellent when two-thirds agree with at most one against, Good when the net is at least a third of the arts, Fair when it is not negative. Ties are broken by the grade points. "All arts" searches up to 120 days (about 0.7 s for 30 days); a single art up to 400.
+Each scorer returns an `ArtDay`: a score, a grade (Excellent, Good, Fair, Avoid), plain-English reasons and warnings, and a best time where the art has one. A rule that the art treats as a ban (for example วันอุบาทว์ for a wedding, 不成就日 for a start, 歲破日, 化忌 on the purpose's own palace, Naidhana tara) makes the day Avoid outright. "All arts together" combines the arts by tradition (see "How the arts are combined"): Very good shows as Excellent, Good as Good, Mixed and Split as Fair (a split with a two-colour badge), Avoid as Avoid. Ties are broken by the combined score. "All arts" searches up to 120 days (about 0.7 s for 30 days); a single art up to 400.
 
 What each art weighs:
 - **Chinese**: the existing finder (almanac 宜/忌, Yellow/Black Path, 建除, 28 Mansions, the person's useful elements and clashes). Its Avoid is shown as Fair unless the day is ruled out or clearly poor.
@@ -309,7 +309,7 @@ Po approved the design on 16 December 2026. It replaced the old net rules (`core
 - Matches: each art tags its points with `about` (match/types.ts `on`), and `topicsOf` turns the tagged weights into topic scores (every 6 points one step). Hindu gives its kootas directly. Nine Star Ki and numerology are `mood`. Overall reads the art's 0–100 score: 50 is 0, every 10 points one step.
 - Half weight: a one-mood art (numerology on days; Nine Star Ki and numerology on matches, per topic) and an art that needs the birth hour (`topics.hour`: Zi Wei, Hindu, Western) when the hour is not known.
 
-**2. The arts are grouped into traditions** (`tradition` in each art's `base.ts`): Chinese (Bazi, Zi Wei, Flying Stars, Nine Star Ki), Korean (Saju), Thai and Indian (Thai, Vedic), Western (Western, numerology). A tradition's score is the weighted average of its arts, within ±2.
+**2. The arts are grouped into traditions** (`tradition` in each art's `base.ts`): Chinese (Bazi, Zi Wei, Flying Stars, Nine Star Ki), Korean (Saju), Thai and Indian (Thai, Vedic), Western (Western, numerology). A tradition's score is the weighted average of its arts, within ±2. A Fair (0) still counts inside its tradition. A tradition where every art says 0 is "neutral": it is listed, but it is left out of the combined average, so a tradition with nothing to say does not drag a good or bad day towards the middle.
 
 **3. The traditions are combined** as a weighted average. Weights: ×2 for a tradition known for the purpose, ×2 for the user's own tradition (both: ×4).
 
@@ -323,19 +323,48 @@ Po approved the design on 16 December 2026. It replaced the old net rules (`core
 
 Which topics a purpose rests on: by group (love → love and home; children, home, faith, nature, endings → home; work → work; money → money and work; study; health; travel; modern → money; law → work and money), with overrides by id (proposal, engagement, first date → love; property, lease → home and money; car → money and travel; ranked games, posting, streaming, paperwork → work; and so on). Both tables are `PURPOSE_TABLES` in `core/agree/purposes.ts`; a test checks every purpose but "any" has a topic.
 
-**4. The result** from the combined score:
+**4. The result** from the combined score (`CUT` in `core/agree/types.ts`):
 
 | Result | Rule |
 |---|---|
-| Very good | 1.25 or more |
-| Good | 0.5 or more |
-| Mixed | between −0.5 and 0.5 |
-| Avoid | −0.5 or less |
-| Split | some tradition at 1 or more, another at −1 or less, and the combined score between −0.5 and 0.5 |
+| Very good | 0.5 or more |
+| Good | 0.1 or more |
+| Mixed | between −0.35 and 0.1 |
+| Avoid | −0.35 or less |
+| Split | some tradition at 1 or more, another at −1 or less, and the combined score between −0.35 and 0.1 |
 
-"N of M traditions agree" counts the traditions on the result's side (for a split, the larger side). A firm rule (an art's ban: Tally.block, `ArtDay.bans`) caps the result at Mixed and is always shown. In ranking (Good days, Year ahead), a result is worth its rank × 10 plus its score: Very good 4, Good 3, Split 2, Mixed 1, Avoid 0, so Split sits below Good and above Mixed. On Good days a split shows as Fair with a two-colour badge.
+"N of M traditions agree" counts the traditions on the result's side (for a split, the larger side). A firm rule is an art's ban (Tally.block, `ArtDay.bans`). It scores −2 and is always shown. It caps the result at Mixed only when firm rules come from two or more traditions (`FIRM_TRADITIONS`) or from the user's own tradition (`capsOf`, `RowResult.capped`). A lone firm rule from one tradition shows as "a strong no from one tradition" and does not cap. In ranking (Good days, Year ahead), a result is worth its rank × 10 plus its score: Very good 4, Good 3, Split 2, Mixed 1, Avoid 0, so Split sits below Good and above Mixed. On Good days a split shows as Fair with a two-colour badge.
 
-**5. The headline and splits.** With a purpose, the headline is the purpose's row; with none, a sentence built from the topics ("Good for work and money; unclear for travel; not a day for love."). The whole day or month reads Split only when most topics are split. The user's own tradition (setting "Which tradition do you follow most?", `bazi.tradition.v1`, `shared/tradition.ts`) settles a split, with a note on what the other side thinks; without one the page shows who says yes and no and why, the nearest day in the next 30 when every tradition says yes (`nearestAgreedDay`; months: the nearest month in view), and "Follow …" buttons that set the tradition. A match is never settled.
+**Why these numbers (calibrated 16 December 2026).** The first version used cut-offs of 1.25 / 0.5 / −0.5, capped at any ban, and with no purpose averaged the seven topics. It left January 2027 with no Good or Very good day for any purpose. We measured every day of 2027 for two charts (Po's and the golden London chart) with the real engine:
+
+- The arts ban a lot: Thai on 50% of days, Flying Stars 42%, Bazi 28%, Vedic 22%, Nine Star Ki 17%, Saju 16%, Zi Wei 11%. At least one art bans on 76–87% of days, so "any ban caps" made almost every day Mixed or worse. Two or more traditions ban on 32–50% of days, which keeps the cap meaningful.
+- The arts warn about twice as often as they praise: Avoid or a ban on 27–39% of art-days, Good or Excellent on 16–19%. Only about a quarter of days score above 0 at all. That is why Good stays below the 20–30% we aimed for: getting there would mean calling days that score 0 or less Good, or pushing Avoid well below where the old rules had it.
+- Averaging seven topics pulled every day to the middle (Very good about 1%), so with no purpose the headline now uses each art's general reading (the "any" purpose) instead.
+- Leaving out a Fair art inside a tradition was tried and dropped: it made Split 13–27% of days.
+
+Share of days in 2027, both charts together (%):
+
+| Rules | Purpose | Very good | Good | Split | Mixed | Avoid |
+|---|---|---|---|---|---|---|
+| Old net rule | any | 0.3 | 4.7 | 0 | 41.5 | 53.6 |
+| Old net rule | wedding | 0.1 | 3.8 | 0 | 27.5 | 68.5 |
+| Old net rule | move | 0.4 | 3.0 | 0 | 25.1 | 71.5 |
+| Old net rule | contract | 0 | 6.3 | 0 | 33.4 | 60.3 |
+| Old net rule | job | 0 | 4.1 | 0 | 28.9 | 67.0 |
+| First version | any | 0 | 0.3 | 0 | 76.0 | 23.7 |
+| First version | wedding | 0 | 1.2 | 0.4 | 54.8 | 43.6 |
+| First version | move | 0 | 1.2 | 1.4 | 54.8 | 42.6 |
+| First version | contract | 0 | 2.2 | 0.3 | 70.4 | 27.1 |
+| First version | job | 0 | 1.0 | 0.8 | 69.9 | 28.4 |
+| Now | any | 10.4 | 14.2 | 3.6 | 23.8 | 47.9 |
+| Now | wedding | 4.5 | 8.8 | 4.1 | 17.8 | 64.8 |
+| Now | move | 4.5 | 7.8 | 7.0 | 16.8 | 63.8 |
+| Now | contract | 7.5 | 14.2 | 2.6 | 22.6 | 53.0 |
+| Now | job | 5.9 | 13.8 | 2.9 | 22.1 | 55.3 |
+
+Avoid stays close to the old rules (a little lower), Split is rare but real, and Very good plus Good is now 12–25% of days instead of 1–2%. If Avoid feels too common, an Avoid cut of −0.5 gives 38–56% Avoid with the same Good days.
+
+**5. The headline and splits.** With a purpose, the headline is the purpose's row; with none, the result is every art's general reading for the day, and the sentence under it is built from the topics ("Good for work and money; unclear for travel; not a day for love."). The whole day or month reads Split only when most topics are split. The user's own tradition (setting "Which tradition do you follow most?", `bazi.tradition.v1`, `shared/tradition.ts`) settles a split, with a note on what the other side thinks; without one the page shows who says yes and no and why, the nearest good day that no tradition is against (`nearestAgreedDay`, the next `NEAREST_DAYS` = 60 days: the result is Good or better, not capped by firm rules, and no tradition scores below 0; months: the nearest such month in view)., and "Follow …" buttons that set the tradition. A match is never settled. Over 2027 such a day turns up within 60 days from every day for any purpose, a move, a contract and a job, and from 94% of days for a wedding; the median wait is 6–11 days.
 
 Where it shows: `shared/agree/` (AgreeHeadline, AgreeRows, SplitNote, TraditionPicker, VerdictBadge, rows.ts). Today (headline, topic rows, the hour bar with split hours half-coloured), Good days (badge, "split on …", "Hide split days"), Calendar (a two-colour corner on split days, worked out a few days at a time; the day panel is Today's reading), Year ahead (month headline, rows, and which side sees a good month), Compatibility (rows, both sides of a split), Birth details (the setting), and About the arts ("How we combine the arts").
 
