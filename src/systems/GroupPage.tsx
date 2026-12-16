@@ -42,11 +42,6 @@ function ArtView({ id, chart, name, personId }: { id: SystemId; chart: ChartResu
   }
 }
 
-const scrollTo = (id: string) => {
-  // Wait a frame so a section that was just opened has its content.
-  requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
-}
-
 export default function GroupPage({
   group,
   chart,
@@ -54,6 +49,7 @@ export default function GroupPage({
   personId,
   focus,
   onFocused,
+  onPickArt,
 }: {
   group: GroupInfo
   chart: ChartResult
@@ -62,6 +58,8 @@ export default function GroupPage({
   /** An art to open and scroll to once. */
   focus?: SystemId | null
   onFocused?: () => void
+  /** Called when one art is chosen, so the family page can hide the other cultures too. */
+  onPickArt?: () => void
 }) {
   const [lang] = useLang()
   const g = groupText(group, lang)
@@ -77,20 +75,21 @@ export default function GroupPage({
     [group.id, arts, chart, today, personId, birthName, current, thai, y, lang],
   )
 
-  const jump = (id: SystemId) => {
+  // A filter, not a jump: choosing an art shows only that art (opened), so there is no long scroll.
+  const [show, setShow] = useState<'all' | 'together' | SystemId>(() => (focus && arts.includes(focus) ? focus : 'all'))
+  const pickArt = (id: SystemId) => {
     setOpen(id, true)
-    scrollTo(`art-${id}`)
+    setShow(id)
+    onPickArt?.()
   }
 
-  // Open and scroll to the art asked for (from an old saved choice or the All systems page), once.
+  // Show the art asked for (from an old saved choice or the All systems page), once.
   useEffect(() => {
     if (!focus) return
-    if (arts.includes(focus)) {
-      setOpen(focus, true)
-      scrollTo(`art-${focus}`)
-    }
+    if (arts.includes(focus)) setOpen(focus, true)
     onFocused?.()
   }, [focus, arts, setOpen, onFocused])
+  const chip = (on: boolean) => `person-chip${on ? ' active' : ''}`
 
   return (
     <div className="group-page">
@@ -108,14 +107,17 @@ export default function GroupPage({
 
       {arts.length > 1 && (
         <nav className="jump-bar" aria-label={tr({ en: `${g.name} arts`, th: `ศาสตร์${g.name}` })}>
-          <span className="small muted">{tr({ en: 'Jump to:', th: 'ไปที่:' })}</span>
-          <button className="person-chip" onClick={() => scrollTo(`together-${group.id}`)}>
+          <span className="small muted">{tr({ en: 'Show:', th: 'แสดง:' })}</span>
+          <button className={chip(show === 'all')} aria-pressed={show === 'all'} onClick={() => setShow('all')}>
+            {tr({ en: 'All', th: 'ทั้งหมด' })}
+          </button>
+          <button className={chip(show === 'together')} aria-pressed={show === 'together'} onClick={() => setShow('together')}>
             {tr({ en: 'Read together', th: 'อ่านรวมกัน' })}
           </button>
           {arts.map((id) => {
             const s = systemText(id, lang)
             return (
-              <button key={id} className="person-chip jump-chip" style={themeStyle(id)} onClick={() => jump(id)}>
+              <button key={id} className={`${chip(show === id)} jump-chip`} aria-pressed={show === id} style={themeStyle(id)} onClick={() => pickArt(id)}>
                 {s.name} <span className="small">{s.native.split(' · ')[0]}</span>
               </button>
             )
@@ -123,9 +125,9 @@ export default function GroupPage({
         </nav>
       )}
 
-      <TogetherCard group={g} together={together} onJump={(id) => jump(id as SystemId)} />
+      {(show === 'all' || show === 'together') && <TogetherCard group={g} together={together} onJump={(id) => pickArt(id as SystemId)} />}
 
-      {arts.map((id) => {
+      {arts.filter((id) => show === 'all' || show === id).map((id) => {
         const s = systemText(id, lang)
         const open = isOpen(id)
         return (

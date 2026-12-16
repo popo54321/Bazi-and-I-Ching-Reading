@@ -291,7 +291,7 @@ The Fortune telling tab now has a button per art (`src/fortune/FortunePage.tsx`,
 
 ## Languages: English and Thai (started 15 December 2026)
 
-The header has an English | ไทย switch. The choice is stored under `bazi.lang.v1` (`src/i18n/lang.ts`). Every page and art has Thai (finished 16 December 2026, ROADMAP step 10). Anything new must come with its Thai. `<main>` is keyed by the language, so switching remounts the page and every component reads the new language.
+The header has an English | ไทย switch. The choice is stored under `bazi.lang.v1` (`src/i18n/lang.ts`). Thai is the default until someone chooses (Po, 16 December 2026). Under the tests (`import.meta.env.MODE === 'test'`) the default stays English, so the snapshots and golden files are unchanged. Every page and art has Thai (finished 16 December 2026, ROADMAP step 10). Anything new must come with its Thai. `<main>` is keyed by the language, so switching remounts the page and every component reads the new language.
 
 - **Interface text:** `tr({ en: '…', th: '…' })` for a label or a line of help. `useLang()` gives `[lang, setLang]` in a component; `getLang()` works outside React.
 - **Readings (one art at a time):** the rules stay in `reading.ts`, and every word moves into a word set. Nine Star Ki is the pattern:
@@ -366,3 +366,8 @@ The full review and plan are in `docs/architecture.md` (16 December 2026, at com
   - Behaviour must not change: the reading snapshot, the golden files and the CLI output stay byte for byte.
   - Storage keys never change: 33 keys, 32 starting with `bazi.` and one called `bazi-calendar-settings`.
   - Each page keeps its own order and names for the arts. Making them the same everywhere would change what users see, so ask Po once the rebuild is done.
+
+## Readings page filters and birth-time choices (16 December 2026)
+
+- **Filters, not jumps:** on a family page the culture buttons and on a culture page the art buttons now filter (`FamilyPage` `only`, `GroupPage` `show`) instead of scrolling down a long page. "All" brings everything back. Choosing an art also narrows the family page to that art's culture. An art opened from the All systems page (`focus`) starts filtered to that art.
+- **Birth-time choices for Saju and Zi Wei** (`ArtTimeChoices` in `ChartForm.tsx`): each option names its rule, and the art's usual one is marked: for Saju, sun time and the same day (야자시); for Zi Wei, clock time and the next day. "As set for Bazi above" shows Bazi's current setting in brackets. A line under each art says what it uses now and, when that differs, the art's common way. The stored values (`bazi`, `on`, `off`, `next-day`, `same-day`) and their defaults are unchanged, so no one's chart moves.

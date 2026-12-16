@@ -189,7 +189,7 @@ export default function ChartForm({ value: f, onChange, timeNotes, locked = fals
             </details>
             {timeNotes?.zi && <div className="time-note small">{timeNotes.zi}</div>}
           </div>
-          <ArtTimeChoices value={artTimeOf(f)} onChange={(k, v) => set('artTime', { ...f.artTime, [k]: v })} notes={timeNotes} />
+          <ArtTimeChoices value={artTimeOf(f)} bazi={{ solar: f.useTrueSolarTime, zi: f.ziHourRule }} onChange={(k, v) => set('artTime', { ...f.artTime, [k]: v })} notes={timeNotes} />
         </fieldset>
       </div>
       </fieldset>
@@ -198,42 +198,99 @@ export default function ChartForm({ value: f, onChange, timeNotes, locked = fals
 }
 
 /** Korean Saju, Zi Wei and Thai each have their own way of counting the birth time. */
-function ArtTimeChoices({ value: at, onChange, notes }: { value: ArtTime; onChange: <K extends keyof ArtTime>(k: K, v: ArtTime[K]) => void; notes?: TimeNotes }) {
+function ArtTimeChoices({
+  value: at,
+  bazi,
+  onChange,
+  notes,
+}: {
+  value: ArtTime
+  bazi: { solar: boolean; zi: ZiHourRule }
+  onChange: <K extends keyof ArtTime>(k: K, v: ArtTime[K]) => void
+  notes?: TimeNotes
+}) {
   const t = useT()
-  const sameAs = (art: 'saju' | 'ziwei', label: string, explain: string) => (
-    <div className="option-block">
-      <b>{label}</b>
-      <div className="art-time-row small">
-        <label>
-          {t('Sun time', 'เวลาตามดวงอาทิตย์')}
-          <select value={at[`${art}Solar`]} onChange={(e) => onChange(`${art}Solar`, e.target.value as ArtTime['sajuSolar'])}>
-            <option value="bazi">{t('same as Bazi', 'เหมือนดวงจีน')}</option>
-            <option value="on">{t('use sun time', 'ใช้เวลาตามดวงอาทิตย์')}</option>
-            <option value="off">{t('use clock time', 'ใช้เวลานาฬิกา')}</option>
-          </select>
-        </label>
-        <label>
-          {t('23:00 to midnight', '23:00 ถึงเที่ยงคืน')}
-          <select value={at[`${art}Zi`]} onChange={(e) => onChange(`${art}Zi`, e.target.value as ArtTime['sajuZi'])}>
-            <option value="bazi">{t('same as Bazi', 'เหมือนดวงจีน')}</option>
-            <option value="next-day">{t('the next day', 'นับเป็นวันถัดไป')}</option>
-            <option value="same-day">{t('the same day', 'นับเป็นวันเดียวกัน')}</option>
-          </select>
-        </label>
+  const solarWord = (on: boolean) => (on ? t('sun time', 'เวลาตามดวงอาทิตย์') : t('clock time', 'เวลานาฬิกา'))
+  const ziWord = (z: ZiHourRule) => (z === 'next-day' ? t('the next day', 'วันถัดไป') : t('the same day', 'วันเดียวกัน'))
+  // What each art's own books usually do, so the list says which choice is the art's usual one.
+  const usual: Record<'saju' | 'ziwei', { solar: 'on' | 'off'; zi: ZiHourRule; solarWhy: string; ziWhy: string }> = {
+    saju: {
+      solar: 'on',
+      zi: 'same-day',
+      solarWhy: t('usual in Korea', 'แบบที่เกาหลีใช้กันมาก'),
+      ziWhy: t('야자시, usual in Korea', '야자시 แบบที่เกาหลีใช้กันมาก'),
+    },
+    ziwei: {
+      solar: 'off',
+      zi: 'next-day',
+      solarWhy: t('used by many Zi Wei teachers', 'อาจารย์จื่อเวยหลายท่านใช้'),
+      ziWhy: t('classical rule', 'ตามตำราดั้งเดิม'),
+    },
+  }
+  const sameAs = (art: 'saju' | 'ziwei', label: string, short: string, explain: string) => {
+    const u = usual[art]
+    const solarNow = at[`${art}Solar`] === 'bazi' ? bazi.solar : at[`${art}Solar`] === 'on'
+    const ziNow = at[`${art}Zi`] === 'bazi' ? bazi.zi : (at[`${art}Zi`] as ZiHourRule)
+    const mark = (isUsual: boolean, why: string) => (isUsual ? ` (${why})` : '')
+    return (
+      <div className="option-block">
+        <b>{label}</b>
+        <div className="art-time-row small">
+          <label>
+            {t('Birth time counted by', 'นับเวลาเกิดด้วย')}
+            <select value={at[`${art}Solar`]} onChange={(e) => onChange(`${art}Solar`, e.target.value as ArtTime['sajuSolar'])}>
+              <option value="on">
+                {t('sun time', 'เวลาตามดวงอาทิตย์')}
+                {mark(u.solar === 'on', u.solarWhy)}
+              </option>
+              <option value="off">
+                {t('clock time', 'เวลานาฬิกา')}
+                {mark(u.solar === 'off', u.solarWhy)}
+              </option>
+              <option value="bazi">{t(`as set for Bazi above (${solarWord(bazi.solar)})`, `ตามที่ตั้งไว้ให้ดวงจีนด้านบน (${solarWord(bazi.solar)})`)}</option>
+            </select>
+          </label>
+          <label>
+            {t('A birth from 23:00 to midnight counts as', 'คนที่เกิด 23:00 ถึงเที่ยงคืนนับเป็น')}
+            <select value={at[`${art}Zi`]} onChange={(e) => onChange(`${art}Zi`, e.target.value as ArtTime['sajuZi'])}>
+              <option value="next-day">
+                {t('the next day', 'วันถัดไป')}
+                {mark(u.zi === 'next-day', u.ziWhy)}
+              </option>
+              <option value="same-day">
+                {t('the same day', 'วันเดียวกัน')}
+                {mark(u.zi === 'same-day', u.ziWhy)}
+              </option>
+              <option value="bazi">{t(`as set for Bazi above (${ziWord(bazi.zi)})`, `ตามที่ตั้งไว้ให้ดวงจีนด้านบน (${ziWord(bazi.zi)})`)}</option>
+            </select>
+          </label>
+        </div>
+        <p className="art-time-now small">
+          {t(
+            `${short} now uses ${solarWord(solarNow)}, and a birth from 23:00 to midnight counts as ${ziWord(ziNow)}.`,
+            `ตอนนี้${short}ใช้${solarWord(solarNow)} และคนที่เกิด 23:00 ถึงเที่ยงคืนนับเป็น${ziWord(ziNow)}`,
+          )}
+          {(solarNow !== (u.solar === 'on') || ziNow !== u.zi) &&
+            t(
+              ` The common way in this art is ${solarWord(u.solar === 'on')}, with a 23:00 birth counted as ${ziWord(u.zi)}.`,
+              ` แบบที่ศาสตร์นี้ใช้กันมากคือ${solarWord(u.solar === 'on')} และนับคนที่เกิดหลัง 23:00 เป็น${ziWord(u.zi)}`,
+            )}
+        </p>
+        <details className="explain small">
+          <summary>{t('Why do the arts differ?', 'ทำไมแต่ละศาสตร์นับไม่เหมือนกัน')}</summary>
+          <p>{explain}</p>
+        </details>
+        {notes?.[art] && <div className="time-note small">{notes[art]}</div>}
       </div>
-      <details className="explain small">
-        <summary>{t('Why might this differ from Bazi?', 'ทำไมอาจไม่เหมือนดวงจีน')}</summary>
-        <p>{explain}</p>
-      </details>
-      {notes?.[art] && <div className="time-note small">{notes[art]}</div>}
-    </div>
-  )
+    )
+  }
   return (
     <fieldset className="art-time">
       <legend>{t('Each art’s own way', 'วิธีของแต่ละศาสตร์')}</legend>
       {sameAs(
         'saju',
         t('Korean Saju 사주', 'ดวงซาจูเกาหลี 사주'),
+        t('Korean Saju', 'ดวงซาจูเกาหลี'),
         t(
           'Most Korean 만세력 apps use sun time: Korea’s clocks follow 135°E while Seoul lies near 127°E, so the hours start about 30 minutes late (23:30, 01:30 and so on). Korean schools also split on 야자시 (night 子 hour): some keep a birth between 23:00 and midnight on the same day, others move it to the next.',
           'แอป 만세력 ของเกาหลีส่วนใหญ่ใช้เวลาตามดวงอาทิตย์ นาฬิกาเกาหลีตั้งตามเส้นแวง 135°E แต่โซลอยู่ราว 127°E ยามจึงเริ่มช้ากว่านาฬิการาว 30 นาที (23:30, 01:30 ไปเรื่อย ๆ) สำนักเกาหลียังเห็นต่างกันเรื่อง 야자시 (ยาม 子 ช่วงกลางคืน) บางสำนักนับคนที่เกิดระหว่าง 23:00 ถึงเที่ยงคืนเป็นวันเดิม บางสำนักนับเป็นวันถัดไป',
@@ -242,6 +299,7 @@ function ArtTimeChoices({ value: at, onChange, notes }: { value: ArtTime; onChan
       {sameAs(
         'ziwei',
         t('Zi Wei 紫微斗數', 'จื่อเวย 紫微斗數'),
+        t('Zi Wei', 'จื่อเวย'),
         t(
           'Zi Wei uses only the lunar date and the two-hour period of birth. Some Zi Wei teachers read clock time where Bazi masters use sun time, and books disagree on whether a birth after 23:00 belongs to the next lunar day (早子 and 晚子).',
           'จื่อเวยใช้แค่วันตามจันทรคติกับยามเกิด (ช่วงละสองชั่วโมง) อาจารย์จื่อเวยบางท่านอ่านจากเวลานาฬิกา ขณะที่ซินแสดวงจีนใช้เวลาตามดวงอาทิตย์ และตำราก็เห็นไม่ตรงกันว่าคนที่เกิดหลัง 23:00 อยู่ในวันจันทรคติถัดไปหรือไม่ (早子 และ 晚子)',

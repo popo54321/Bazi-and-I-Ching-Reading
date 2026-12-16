@@ -8,7 +8,7 @@ import { vedicFromChart } from './reading'
 import { KARANA_GLOSS, SPECIAL_TEXT, YOGA_GLOSS } from './texts'
 import { KARANA_GLOSS_TH, KARANA_NAME_TH, LUNAR_MONTH_TH, SPECIAL_NAME_TH, SPECIAL_TH, TARA_TH, VARA_TH, WEEKDAY_TH, YOGA_GLOSS_TH, YOGA_NAME_TH, tithiNameTh } from './texts.th'
 import { NAKSHATRA_TH, SIGN_TH } from 'suriyayatra'
-import { tr, useLang } from '../../i18n/lang'
+import { tr, useLang, getLang } from '../../i18n/lang'
 import { thaiList } from '../../i18n/thai'
 import { NAKSHATRAS, RASHI, SIGN_EN, VARA, YOGAS, fmtTime, karanaName, nakLord, ordinal, tithiName } from './vedic'
 import '../../calendar/calendar.css'
@@ -46,7 +46,7 @@ function usePerson() {
     const moon = v.grahas[1]
     const { latitude, longitude, timeZone, placeName } = chart.input
     const place: Place | null = latitude != null && longitude != null ? { name: placeName || p.form.place?.name || 'birth place', latitude, longitude, timeZone } : null
-    return { name: personLabel(p, s.people.indexOf(p)), nak: moon.nak, moonSign: moon.sign, place }
+    return { name: personLabel(p, s.people.indexOf(p), getLang()), nak: moon.nak, moonSign: moon.sign, place }
   }, [s, zi])
 }
 

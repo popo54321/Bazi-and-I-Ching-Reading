@@ -7,7 +7,7 @@ import FamilyPage from './FamilyPage'
 import { FAMILIES, familyOf, groupOfArt, useGroupChoice } from './groups'
 import { GROUP_THEME, groupThemeStyle } from './themes'
 import { usePageArt } from './pageTheme'
-import { tr } from '../i18n/lang'
+import { tr, getLang } from '../i18n/lang'
 import { personLuck } from '../lucky/forPerson'
 import { LuckList } from '../lucky/LuckView'
 import '../chart/chart.css'
@@ -29,7 +29,7 @@ export default function ReadPage({ onEdit }: { onEdit: () => void }) {
     <div className="read-page">
       <div className="card read-bar">
         <p className="small read-who">
-          <b>{personLabel(person, s.people.indexOf(person))}</b> · {person.form.date}
+          <b>{personLabel(person, s.people.indexOf(person), getLang())}</b> · {person.form.date}
           {person.form.timeUnknown ? '' : ` ${person.form.time}`}{' '}
           <button className="link" onClick={onEdit}>
             {tr({ en: 'edit details', th: 'แก้ไขข้อมูล' })}
