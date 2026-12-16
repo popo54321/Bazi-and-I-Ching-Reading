@@ -1,5 +1,5 @@
 // Shared types for the Good days finder across every art.
-import type { Tr } from '../../i18n/lang'
+import { getLang, type Lang, type Tr } from '../../i18n/lang'
 import type { Purpose } from '../goodDays'
 import type { Almanac } from '../almanac'
 import type { GdPerson } from './person'
@@ -75,6 +75,22 @@ export const ART_NAMES: Record<ArtId, { name: string; native: string; method: st
   ziwei: { name: 'Zi Wei', native: '紫微', method: 'day palace and day-stem 四化 in your chart' },
   vedic: { name: 'Hindu', native: 'मुहूर्त', method: 'muhurta from the panchang' },
 }
+
+/** The art names above in Thai, for the views (Export keeps the English). */
+export const ART_NAMES_TH: Record<ArtId, string> = {
+  bazi: 'จีน',
+  thai: 'ไทย',
+  western: 'ตะวันตก',
+  ninestar: 'ญี่ปุ่น',
+  saju: 'เกาหลี',
+  numerology: 'เลขศาสตร์',
+  flyingstars: 'ฮวงจุ้ย',
+  ziwei: 'จื่อเวย',
+  vedic: 'ฮินดู',
+}
+
+/** An art's short name in the language shown. */
+export const artNameIn = (a: ArtId, lang: Lang = getLang()): string => (lang === 'th' ? ART_NAMES_TH[a] : ART_NAMES[a].name)
 
 export const ART_ORDER: ArtId[] = ['bazi', 'thai', 'western', 'ninestar', 'saju', 'numerology', 'flyingstars', 'ziwei', 'vedic']
 

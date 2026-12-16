@@ -1,8 +1,8 @@
 // The day broken into an art's own time slots, as a coloured bar and a list.
-import { tr } from '../../i18n/lang'
+import { tr, type Tr } from '../../i18n/lang'
 import { DAY_FROM, DAY_TO, hm, wakingSlots, type SlotRating, type TimeSlot } from './types'
 
-const WORD: Record<SlotRating, string> = { good: 'Good', fair: 'Fair', poor: 'Poor' }
+const WORD: Record<SlotRating, Tr> = { good: { en: 'Good', th: 'ดี' }, fair: { en: 'Fair', th: 'พอใช้' }, poor: { en: 'Poor', th: 'ไม่ดี' } }
 
 /** `now`, in minutes after local midnight, draws a "now" line on the bar and marks the slot it falls in. */
 export default function SlotTimeline({ slots, note, waking, now }: { slots?: TimeSlot[]; note?: string; waking: boolean; now?: number }) {
@@ -19,7 +19,7 @@ export default function SlotTimeline({ slots, note, waking, now }: { slots?: Tim
             key={i}
             className={`gd-seg ${s.rating}`}
             style={{ left: `${((s.from - start) / span) * 100}%`, width: `${((s.to - s.from) / span) * 100}%` }}
-            title={`${hm(s.from)}–${hm(s.to)} ${s.label}: ${WORD[s.rating]}`}
+            title={`${hm(s.from)}–${hm(s.to)} ${s.label}: ${tr(WORD[s.rating])}`}
           />
         ))}
         {now != null && now >= start && now <= start + span && <span className="gd-now" style={{ left: `${((now - start) / span) * 100}%` }} />}
@@ -35,7 +35,7 @@ export default function SlotTimeline({ slots, note, waking, now }: { slots?: Tim
             <span className="gd-slot-time">
               {hm(s.from)}–{s.to >= 1440 ? '24:00' : hm(s.to)}
             </span>
-            <span className={`gd-slot-rate ${s.rating}`}>{WORD[s.rating]}</span>
+            <span className={`gd-slot-rate ${s.rating}`}>{tr(WORD[s.rating])}</span>
             <span className="gd-slot-label">
               {now != null && now >= s.from && now < s.to && <b className="gd-now-tag">{tr({ en: 'Now', th: 'ตอนนี้' })} </b>}
               {s.label}

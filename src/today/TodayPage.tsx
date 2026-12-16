@@ -8,7 +8,7 @@ import { PURPOSES } from '../calendar/goodDays'
 import { PurposeOptions } from '../calendar/PurposeOptions'
 import { combine, findDays } from '../calendar/gooddays/finder'
 import SlotTimeline from '../calendar/gooddays/SlotTimeline'
-import { ART_NAMES, ART_ORDER, hm, type ArtDay, type ArtId, type Place } from '../calendar/gooddays/types'
+import { ART_NAMES, ART_ORDER, artNameIn, hm, type ArtDay, type ArtId, type Grade, type Place, type SlotRating } from '../calendar/gooddays/types'
 import type { GdPerson } from '../calendar/gooddays/person'
 import { useGdPerson } from '../calendar/gooddays/useGdPerson'
 import { FAMILIES, familyOf, groupOfArt } from '../systems/groups'
@@ -19,12 +19,22 @@ import { todayEvents } from '../calendar/gooddays/calendarFile'
 import { downloadIcs, toIcs } from '../calendar/ics'
 import { dayLuck } from '../lucky/forPerson'
 import { LuckList } from '../lucky/LuckView'
-import { tr } from '../i18n/lang'
+import { tr, useLang, type Tr } from '../i18n/lang'
+import { thaiList } from '../i18n/thai'
 
 const KEY = 'bazi.today.v1'
-const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
-const WORD = { good: 'Good', fair: 'Fair', poor: 'Poor' } as const
-const IN_GROUP: Partial<Record<ArtId, string>> = { bazi: 'Almanac and Bazi' }
+const WEEK: Tr[] = [
+  { en: 'Sunday', th: 'วันอาทิตย์' },
+  { en: 'Monday', th: 'วันจันทร์' },
+  { en: 'Tuesday', th: 'วันอังคาร' },
+  { en: 'Wednesday', th: 'วันพุธ' },
+  { en: 'Thursday', th: 'วันพฤหัสบดี' },
+  { en: 'Friday', th: 'วันศุกร์' },
+  { en: 'Saturday', th: 'วันเสาร์' },
+]
+const WORD: Record<SlotRating, Tr> = { good: { en: 'Good', th: 'ดี' }, fair: { en: 'Fair', th: 'พอใช้' }, poor: { en: 'Poor', th: 'ไม่ดี' } }
+const GRADE: Record<Grade, Tr> = { Excellent: { en: 'Excellent', th: 'ดีมาก' }, Good: { en: 'Good', th: 'ดี' }, Fair: { en: 'Fair', th: 'พอใช้' }, Avoid: { en: 'Avoid', th: 'ควรเลี่ยง' } }
+const IN_GROUP: Partial<Record<ArtId, Tr>> = { bazi: { en: 'Almanac and Bazi', th: 'ปฏิทินและดวงจีน' } }
 const end = (m: number) => (m >= 1440 ? '24:00' : hm(m))
 
 interface Saved {
@@ -59,7 +69,8 @@ function useClock(): Date {
   return at
 }
 
-const artName = (a: ArtId) => IN_GROUP[a] ?? ART_NAMES[a].name
+const artName = (a: ArtId) => (IN_GROUP[a] ? tr(IN_GROUP[a]) : artNameIn(a))
+const placeName = (p: Place) => (p === BANGKOK ? tr({ en: p.name, th: 'กรุงเทพฯ' }) : p.name)
 
 /** Every art's verdict on one day (ISO date) at a place. */
 function artsFor(iso: string, purposeId: string, place: Place, waking: boolean, person: GdPerson | null): ArtDay[] {
@@ -71,6 +82,7 @@ function artsFor(iso: string, purposeId: string, place: Place, waking: boolean, 
 export default function TodayPage() {
   usePageArt(null)
   const who = useGdPerson()
+  const [lang] = useLang()
   const [saved, setSaved] = useState(load)
   const set = (patch: Partial<Saved>) => {
     const next = { ...saved, ...patch }
@@ -95,7 +107,7 @@ export default function TodayPage() {
   const arts = allArts.filter((a) => !saved.hidden.includes(a.art))
   const toggle = (a: ArtId) => set({ hidden: saved.hidden.includes(a) ? saved.hidden.filter((x) => x !== a) : [...saved.hidden, a] })
   const verdict = arts.length ? combine(arts) : null
-  const together = combinedSlots(arts)
+  const together = combinedSlots(arts, lang)
   const here = slotAt(together, now.minute)
   const next = nextGood(together, now.minute)
   const byGroup = FAMILIES.map((g) => ({ g, arts: arts.filter((a) => familyOf(groupOfArt(a.art)).id === g.id) })).filter((x) => x.arts.length)
@@ -104,37 +116,46 @@ export default function TodayPage() {
 
   return (
     <div className="calendar good-days today-page">
-      <h2>Today 今日</h2>
+      <h2>{tr({ en: 'Today 今日', th: 'วันนี้ 今日' })}</h2>
       <p className="today-when">
         <b>
-          {WEEK[now.weekday]} {now.iso}
+          {tr(WEEK[now.weekday])} {now.iso}
         </b>{' '}
-        · {hm(now.minute)} in {place.name}
+        · {tr({ en: `${hm(now.minute)} in ${place.name}`, th: `${hm(now.minute)} น. ที่${placeName(place)}` })}
         {who ? (
-          <span className="muted"> · for {who.name}</span>
+          <span className="muted"> · {tr({ en: `for ${who.name}`, th: `ของ${who.name}` })}</span>
         ) : (
-          <span className="muted"> · a general reading: enter birth details on the Birth details tab to make it personal</span>
+          <span className="muted">
+            {' '}
+            ·{' '}
+            {tr({
+              en: 'a general reading: enter birth details on the Birth details tab to make it personal',
+              th: 'ดวงทั่วไป ถ้าอยากได้ดวงเฉพาะตัว กรอกข้อมูลเกิดที่แท็บข้อมูลเกิด',
+            })}
+          </span>
         )}
       </p>
 
       <div className="controls">
         <label>
-          What for
+          {tr({ en: 'What for', th: 'ทำอะไร' })}
           <select value={purpose.id} onChange={(e) => set({ purpose: e.target.value })}>
             <PurposeOptions />
           </select>
         </label>
         <label>
-          Times for
+          {tr({ en: 'Times for', th: 'เวลาของ' })}
           <select value={saved.place} onChange={(e) => set({ place: e.target.value as Saved['place'] })}>
-            <option value="bangkok">Bangkok</option>
+            <option value="bangkok">{tr({ en: 'Bangkok', th: 'กรุงเทพฯ' })}</option>
             <option value="birth" disabled={!who?.birthPlace}>
-              Birth place{who?.birthPlace ? ` (${who.birthPlace.name})` : ''}
+              {tr({ en: 'Birth place', th: 'ที่เกิด' })}
+              {who?.birthPlace ? ` (${who.birthPlace.name})` : ''}
             </option>
           </select>
         </label>
         <label className="check">
-          <input type="checkbox" checked={saved.waking} onChange={(e) => set({ waking: e.target.checked })} /> Waking hours only (07:00–21:00)
+          <input type="checkbox" checked={saved.waking} onChange={(e) => set({ waking: e.target.checked })} />{' '}
+          {tr({ en: 'Waking hours only (07:00–21:00)', th: 'เฉพาะช่วงตื่น (07:00–21:00)' })}
         </label>
       </div>
 
@@ -160,14 +181,17 @@ export default function TodayPage() {
       {verdict && (
         <div className={`today-now card grade-${verdict.grade.toLowerCase()}`}>
           <div className="today-day">
-            Today overall: <span className={`grade ${verdict.grade.toLowerCase()}`}>{verdict.grade}</span>{' '}
+            {tr({ en: 'Today overall:', th: 'ภาพรวมวันนี้:' })} <span className={`grade ${verdict.grade.toLowerCase()}`}>{tr(GRADE[verdict.grade])}</span>{' '}
             <span className="small muted">
-              {verdict.agree} of {arts.length} arts say good{verdict.against ? `, ${verdict.against} say avoid` : ''}
+              {tr({
+                en: `${verdict.agree} of ${arts.length} arts say good${verdict.against ? `, ${verdict.against} say avoid` : ''}`,
+                th: `${verdict.agree} จาก ${arts.length} ศาสตร์บอกว่าดี${verdict.against ? ` ${verdict.against} ศาสตร์บอกให้เลี่ยง` : ''}`,
+              })}
             </span>
           </div>
           {here && (
             <div className="today-right-now">
-              <span className="today-label">Right now</span> <span className={`gd-slot-rate ${here.rating}`}>{WORD[here.rating]}</span>{' '}
+              <span className="today-label">{tr({ en: 'Right now', th: 'ตอนนี้' })}</span> <span className={`gd-slot-rate ${here.rating}`}>{tr(WORD[here.rating])}</span>{' '}
               <span className="small">
                 {hm(here.from)}–{end(here.to)}: {here.label}
               </span>
@@ -176,20 +200,31 @@ export default function TodayPage() {
           <div className="small">
             {next
               ? next.from <= now.minute
-                ? `This is a good stretch, until ${end(next.to)}.`
-                : `Next good stretch: ${hm(next.from)}–${end(next.to)}.`
-              : 'No stretch later today is good across the arts. The Good days tab can look further ahead.'}
+                ? tr({ en: `This is a good stretch, until ${end(next.to)}.`, th: `ตอนนี้อยู่ในช่วงดี ไปจนถึง ${end(next.to)} น.` })
+                : tr({ en: `Next good stretch: ${hm(next.from)}–${end(next.to)}.`, th: `ช่วงดีถัดไป: ${hm(next.from)}–${end(next.to)} น.` })
+              : tr({
+                  en: 'No stretch later today is good across the arts. The Good days tab can look further ahead.',
+                  th: 'ที่เหลือของวันนี้ไม่มีช่วงไหนที่ศาสตร์ส่วนใหญ่ว่าดี ดูวันข้างหน้าได้ที่แท็บวันดี',
+                })}
           </div>
           {events.length > 0 && (
             <div className="small today-ics">
               <button className="btn secondary" onClick={() => downloadIcs(`good-times-${iso}.ics`, toIcs(events, `Good times: ${purpose.en}`))}>
-                Add today’s {events.length === 1 ? 'good stretch' : `${events.length} good stretches`} to my calendar
+                {tr({
+                  en: `Add today’s ${events.length === 1 ? 'good stretch' : `${events.length} good stretches`} to my calendar`,
+                  th: events.length === 1 ? 'เพิ่มช่วงดีของวันนี้ลงปฏิทิน' : `เพิ่มช่วงดี ${events.length} ช่วงของวันนี้ลงปฏิทิน`,
+                })}
               </button>{' '}
-              <span className="muted">Downloads a calendar file (.ics) that a phone calendar can open.</span>
+              <span className="muted">{tr({ en: 'Downloads a calendar file (.ics) that a phone calendar can open.', th: 'ดาวน์โหลดไฟล์ปฏิทิน (.ics) ที่เปิดในปฏิทินมือถือได้' })}</span>
             </div>
           )}
-          <h4>All arts together through the day</h4>
-          <SlotTimeline slots={together} waking={saved.waking} now={now.minute} note="Each stretch counts the arts that rate it good, less those that rate it poor." />
+          <h4>{tr({ en: 'All arts together through the day', th: 'ทุกศาสตร์รวมกันตลอดวัน' })}</h4>
+          <SlotTimeline
+            slots={together}
+            waking={saved.waking}
+            now={now.minute}
+            note={tr({ en: 'Each stretch counts the arts that rate it good, less those that rate it poor.', th: 'แต่ละช่วงนับศาสตร์ที่ให้ดี แล้วหักศาสตร์ที่ให้ไม่ดีออก' })}
+          />
         </div>
       )}
 
@@ -206,7 +241,7 @@ export default function TodayPage() {
         </p>
       </details>
 
-      <h3>Right now in each art</h3>
+      <h3>{tr({ en: 'Right now in each art', th: 'ตอนนี้ในแต่ละศาสตร์' })}</h3>
       <ul className="today-arts">
         {arts.map((a) => {
           const s = slotAt(a.slots, now.minute)
@@ -215,7 +250,7 @@ export default function TodayPage() {
               <span className="today-art-name">{artName(a.art)}</span>
               {s ? (
                 <>
-                  <span className={`gd-slot-rate ${s.rating}`}>{WORD[s.rating]}</span>
+                  <span className={`gd-slot-rate ${s.rating}`}>{tr(WORD[s.rating])}</span>
                   <span className="small">
                     <b>{s.label}</b>
                     {s.use ? <span className="today-use">{tr(s.use)}</span> : null}
@@ -223,8 +258,8 @@ export default function TodayPage() {
                 </>
               ) : (
                 <>
-                  <span className={`grade ${a.grade.toLowerCase()}`}>{a.grade}</span>
-                  <span className="small muted">for the whole day; this art has no hours</span>
+                  <span className={`grade ${a.grade.toLowerCase()}`}>{tr(GRADE[a.grade])}</span>
+                  <span className="small muted">{tr({ en: 'for the whole day; this art has no hours', th: 'ทั้งวัน ศาสตร์นี้ไม่ได้แบ่งเป็นชั่วโมง' })}</span>
                 </>
               )}
             </li>
@@ -233,12 +268,14 @@ export default function TodayPage() {
       </ul>
       {noSlots.length > 0 && (
         <p className="small muted">
-          {noSlots.map((a) => artName(a.art)).join(', ')} {noSlots.length > 1 ? 'judge' : 'judges'} the whole day only, so{' '}
-          {noSlots.length > 1 ? 'they are' : 'it is'} left out of the hour-by-hour bar.
+          {tr({
+            en: `${noSlots.map((a) => artName(a.art)).join(', ')} ${noSlots.length > 1 ? 'judge' : 'judges'} the whole day only, so ${noSlots.length > 1 ? 'they are' : 'it is'} left out of the hour-by-hour bar.`,
+            th: `${thaiList(noSlots.map((a) => artName(a.art)))} ดูทั้งวันอย่างเดียว จึงไม่ได้อยู่ในแถบรายชั่วโมง`,
+          })}
         </p>
       )}
 
-      <h3>Each art through the day</h3>
+      <h3>{tr({ en: 'Each art through the day', th: 'แต่ละศาสตร์ตลอดวัน' })}</h3>
       <p className="small muted">
         {tr({
           en: `The bars rate each art’s hours for “${purpose.en}”. Change “What for” at the top to rate them for something else. Each hour says what it is good for and why it got its rating.`,
@@ -256,9 +293,10 @@ export default function TodayPage() {
         </div>
       ))}
       <p className="small muted">
-        Each art rates the hours by its own method: the twelve double hours in Chinese and Korean, the Thai ยามอัฐกาล watches, Hindu muhurta
-        periods and Rahu Kalam, Western planetary hours, Japanese 六曜 time windows and Zi Wei 流時. A tradition to reflect on, not a promise of
-        how things will go.
+        {tr({
+          en: 'Each art rates the hours by its own method: the twelve double hours in Chinese and Korean, the Thai ยามอัฐกาล watches, Hindu muhurta periods and Rahu Kalam, Western planetary hours, Japanese 六曜 time windows and Zi Wei 流時. A tradition to reflect on, not a promise of how things will go.',
+          th: 'แต่ละศาสตร์ให้คะแนนชั่วโมงด้วยวิธีของตัวเอง จีนและเกาหลีใช้สิบสองยามแบบจีน ไทยใช้ยามอัฐกาล ฮินดูใช้มุหูรตะและราหูกาล ตะวันตกใช้ชั่วโมงดาว ญี่ปุ่นใช้ช่วงเวลาของ 六曜 และจื่อเวยใช้ 流時 ทั้งหมดนี้เป็นความเชื่อไว้ใช้ประกอบการคิด ไม่ใช่คำสัญญาว่าจะเป็นอย่างนั้น',
+        })}
       </p>
     </div>
   )
@@ -270,12 +308,16 @@ function TodayArt({ a, waking, now }: { a: ArtDay; waking: boolean; now: number 
     <div className="gd-art">
       <div className="gd-art-head">
         <b>{artName(a.art)}</b> <span className="small muted">{ART_NAMES[a.art].native}</span>{' '}
-        <span className={`grade ${a.grade.toLowerCase()}`}>{a.grade}</span>
+        <span className={`grade ${a.grade.toLowerCase()}`}>{tr(GRADE[a.grade])}</span>
       </div>
-      {a.best && <div className="small">Best time: {a.best}</div>}
+      {a.best && (
+        <div className="small">
+          {tr({ en: 'Best time:', th: 'เวลาดีที่สุด:' })} {a.best}
+        </div>
+      )}
       <SlotTimeline slots={a.slots} note={a.slotsNote} waking={waking} now={now} />
       <button className="link-btn small" onClick={() => setOpen(!open)}>
-        {open ? 'Hide the reasons' : 'Why this rating?'}
+        {open ? tr({ en: 'Hide the reasons', th: 'ซ่อนเหตุผล' }) : tr({ en: 'Why this rating?', th: 'ทำไมได้คะแนนนี้' })}
       </button>
       {open && (
         <ul className="small">

@@ -4,6 +4,7 @@ import type { ChartResult } from '../chart/engine/chart'
 import { gdPerson, type GdPerson } from '../calendar/gooddays/person'
 import { STEM_INFO, splitGanZhi } from '../shared/ganzhi'
 import { STARS } from '../systems/ninestar/ninestar'
+import { TH as NINESTAR_TH } from '../systems/ninestar/words.th'
 import { vedicFromChart } from '../systems/vedic/reading'
 import { chineseDayLuck, chineseLuck, nineStarLuck, numerologyLuck, thaiDayLuck, thaiPersonLuck, vedicDayLuck, vedicLuck, westernLuck, type ArtLuck, type ThaiPlanet } from './lucky'
 
@@ -25,7 +26,10 @@ export function personLuck(chart: ChartResult): ArtLuck[] {
   const v = safe(() => vedicFromChart(chart))
   if (v) out.push(vedicLuck(v.lagnaKnown ? v.lagna.sign : v.grahas[1].sign, v.lagnaKnown))
   if (p.western) out.push(westernLuck(p.western.planets[0].signIndex, p.western.asc ? p.western.asc.signIndex : null))
-  if (p.nineStar) out.push(nineStarLuck(p.nineStar.honmei, `${STARS[p.nineStar.honmei].ja} (${STARS[p.nineStar.honmei].en})`))
+  if (p.nineStar) {
+    const s = STARS[p.nineStar.honmei]
+    out.push(nineStarLuck(p.nineStar.honmei, { en: `${s.ja} (${s.en})`, th: `${s.ja} (${NINESTAR_TH.starEn[p.nineStar.honmei]})` }))
+  }
   if (p.numerology) out.push(numerologyLuck(p.numerology.lifePath.value, p.numerology.birthday.value))
   return out
 }

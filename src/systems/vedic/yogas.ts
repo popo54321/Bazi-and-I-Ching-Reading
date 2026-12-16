@@ -14,6 +14,7 @@ import {
   type Graha,
   type VedicChart,
 } from './vedic'
+import { EN, type Cancel, type FromPoint, type RescueRule, type VedicWords, type WeakNote } from './words'
 
 export interface Yoga {
   id: string
@@ -31,50 +32,42 @@ export interface Yoga {
 const KENDRA = [1, 4, 7, 10]
 const TRIKONA = [1, 5, 9]
 const DUSTHANA = [6, 8, 12]
-const ord = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`
-const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
 
 /** How two grahas are linked: same sign, mutual aspect, or exchange of signs (parivartana). */
-export function linkOf(c: VedicChart, a: Graha, b: Graha): string | null {
+export function linkOf(c: VedicChart, a: Graha, b: Graha, w: VedicWords = EN): string | null {
   const A = g(c, a)
   const B = g(c, b)
-  if (A.sign === B.sign) return 'together in one sign'
-  if (SIGN_LORD[A.sign] === b && SIGN_LORD[B.sign] === a) return 'exchanging signs (parivartana)'
-  if (aspects(a, A.sign, B.sign) && aspects(b, B.sign, A.sign)) return 'in mutual aspect'
+  if (A.sign === B.sign) return w.yoga.link.together
+  if (SIGN_LORD[A.sign] === b && SIGN_LORD[B.sign] === a) return w.yoga.link.exchange
+  if (aspects(a, A.sign, B.sign) && aspects(b, B.sign, A.sign)) return w.yoga.link.mutual
   return null
 }
 
-function weakNotes(c: VedicChart, p: Graha): string[] {
+function weakNotes(c: VedicChart, p: Graha): WeakNote[] {
   const x = g(c, p)
-  const out: string[] = []
-  if (x.dignity === 'debilitated') out.push(`${p} is debilitated`)
-  if (x.combust) out.push(`${p} is combust (too close to the Sun)`)
-  if (DUSTHANA.includes(x.house)) out.push(`${p} sits in the ${ord(x.house)} house, a house of struggle`)
+  const out: WeakNote[] = []
+  if (x.dignity === 'debilitated') out.push({ kind: 'debilitated', p })
+  if (x.combust) out.push({ kind: 'combust', p })
+  if (DUSTHANA.includes(x.house)) out.push({ kind: 'dusthana', p, house: x.house })
   const bad = housesRuled(c, p).filter((h) => DUSTHANA.includes(h))
-  if (bad.length && p !== lordOfHouse(c, 1)) out.push(`${p} also rules the ${list(bad.map(ord))}`)
+  if (bad.length && p !== lordOfHouse(c, 1)) out.push({ kind: 'rules', p, houses: bad })
   return out
 }
 
-const MAHAPURUSHA: Partial<Record<Graha, [string, string]>> = {
-  Mars: ['Ruchaka', 'courage, drive and command'],
-  Mercury: ['Bhadra', 'intellect, speech and skill in trade'],
-  Jupiter: ['Hamsa', 'wisdom, ethics and respect'],
-  Venus: ['Malavya', 'grace, comfort and artistic taste'],
-  Saturn: ['Sasa', 'authority, endurance and leadership of many'],
-}
-
-export function findYogas(c: VedicChart): Yoga[] {
+export function findYogas(c: VedicChart, w: VedicWords = EN): Yoga[] {
   const out: Yoga[] = []
+  const Y = w.yoga
+  const weakText = (ns: WeakNote[]) => ns.map(Y.weak)
   const moon = g(c, 'Moon')
   const fromMoon = (p: Graha) => houseFrom(moon.sign, g(c, p).sign)
 
   // Gajakesari: Jupiter in a kendra from the Moon.
   if (KENDRA.includes(fromMoon('Jupiter'))) {
     const j = g(c, 'Jupiter')
-    const notes = [`Jupiter is in the ${ord(fromMoon('Jupiter'))} sign from the Moon.`]
+    const notes = [Y.gajakesari.from(fromMoon('Jupiter'))]
     const weak = j.dignity === 'debilitated' || j.combust || j.dignity === 'enemy' || j.dignity === 'great enemy'
-    if (weak) notes.push('Jupiter is weak (debilitated, combust or in an enemy sign), so the classics say the yoga gives less.')
-    out.push({ id: 'gajakesari', name: 'Gajakesari yoga', gloss: 'the elephant and the lion', formedBy: 'Jupiter in a kendra (1st, 4th, 7th or 10th) from the Moon', notes, kind: 'lunar', strong: !weak })
+    if (weak) notes.push(Y.gajakesari.weak)
+    out.push({ id: 'gajakesari', name: Y.gajakesari.name, gloss: Y.gajakesari.gloss, formedBy: Y.gajakesari.formedBy, notes, kind: 'lunar', strong: !weak })
   }
 
   // Budhaditya: Sun and Mercury in the same sign.
@@ -82,10 +75,10 @@ export function findYogas(c: VedicChart): Yoga[] {
   if (me.sign === g(c, 'Sun').sign) {
     out.push({
       id: 'budhaditya',
-      name: 'Budhaditya yoga',
-      gloss: 'Mercury with the Sun',
-      formedBy: `the Sun and Mercury together in ${c.lagnaKnown ? `the ${ord(me.house)} house` : 'one sign'}`,
-      notes: me.combust ? [`Mercury is ${me.sunDistance.toFixed(0)}° from the Sun, inside its combustion orb, so this common yoga works quietly; it is fullest when Mercury is further away.`] : [`Mercury is ${me.sunDistance.toFixed(0)}° from the Sun, clear of combustion, so the yoga is effective.`],
+      name: Y.budhaditya.name,
+      gloss: Y.budhaditya.gloss,
+      formedBy: Y.budhaditya.formedBy(c.lagnaKnown ? me.house : null),
+      notes: me.combust ? [Y.budhaditya.combust(me.sunDistance)] : [Y.budhaditya.clear(me.sunDistance)],
       kind: 'solar',
       strong: !me.combust,
     })
@@ -97,10 +90,10 @@ export function findYogas(c: VedicChart): Yoga[] {
       const x = g(c, p)
       const dignified = x.dignity === 'exalted' || x.dignity === 'own sign' || x.dignity === 'moolatrikona'
       if (dignified && KENDRA.includes(x.house)) {
-        const [nm, gift] = MAHAPURUSHA[p]!
-        const notes = [`${p} is ${x.dignity} in the ${ord(x.house)} house.`]
-        if (x.combust) notes.push(`${p} is combust, which the texts say dims the yoga.`)
-        out.push({ id: `mahapurusha-${p}`, name: `${nm} yoga`, gloss: `one of the five great-person yogas (Pancha Mahapurusha), for ${gift}`, formedBy: `${p} in its own or exaltation sign in a kendra`, notes, kind: 'mahapurusha', strong: !x.combust })
+        const [nm, gift] = Y.mahapurusha.names[p]!
+        const notes = [Y.mahapurusha.at(p, x.dignity, x.house)]
+        if (x.combust) notes.push(Y.mahapurusha.combust(p))
+        out.push({ id: `mahapurusha-${p}`, name: Y.mahapurusha.name(nm), gloss: Y.mahapurusha.gloss(gift), formedBy: Y.mahapurusha.formedBy(p), notes, kind: 'mahapurusha', strong: !x.combust })
       }
     }
   }
@@ -115,10 +108,10 @@ export function findYogas(c: VedicChart): Yoga[] {
       if (k.length && t.length) {
         out.push({
           id: `yogakaraka-${p}`,
-          name: 'Yogakaraka',
-          gloss: 'a single planet that rules both a kendra and a trikona, the best planet for this lagna',
-          formedBy: `${p}, lord of the ${list([...k, ...t].sort((a, b) => a - b).map(ord))} houses`,
-          notes: weakNotes(c, p).length ? [`Its results are reduced because ${list(weakNotes(c, p))}.`] : [`${p} is well placed in the ${ord(g(c, p).house)} house, so it can deliver, above all in its dasha.`],
+          name: Y.yogakaraka.name,
+          gloss: Y.yogakaraka.gloss,
+          formedBy: Y.yogakaraka.formedBy(p, [...k, ...t].sort((a, b) => a - b)),
+          notes: weakNotes(c, p).length ? [Y.yogakaraka.reduced(weakText(weakNotes(c, p)))] : [Y.yogakaraka.good(p, g(c, p).house)],
           kind: 'raja',
           strong: weakNotes(c, p).length === 0,
         })
@@ -132,17 +125,17 @@ export function findYogas(c: VedicChart): Yoga[] {
         if (a === b) continue
         const key = [a, b].sort().join('-')
         if (seen.has(key)) continue
-        const link = linkOf(c, a, b)
+        const link = linkOf(c, a, b, w)
         if (!link) continue
         seen.add(key)
-        const roles = (p: Graha) => housesRuled(c, p).filter((h) => KENDRA.includes(h) || TRIKONA.includes(h)).map(ord)
+        const roles = (p: Graha) => housesRuled(c, p).filter((h) => KENDRA.includes(h) || TRIKONA.includes(h))
         const weak = [...weakNotes(c, a), ...weakNotes(c, b)]
         out.push({
           id: `raja-${key}`,
-          name: 'Raja yoga',
-          gloss: 'a royal combination: a lord of action (kendra) joined to a lord of fortune (trikona)',
-          formedBy: `${a} (lord of the ${list(roles(a))}) and ${b} (lord of the ${list(roles(b))}), ${link}`,
-          notes: weak.length ? [`Its strength is mixed because ${list(weak)}.`] : ['Both planets are free of the main weaknesses, so the yoga is strong, above all in their dashas.'],
+          name: Y.raja.name,
+          gloss: Y.raja.gloss,
+          formedBy: Y.raja.formedBy({ a, ar: roles(a), b, br: roles(b), link }),
+          notes: weak.length ? [Y.raja.mixed(weakText(weak))] : [Y.raja.good],
           kind: 'raja',
           strong: weak.length === 0,
         })
@@ -159,17 +152,17 @@ export function findYogas(c: VedicChart): Yoga[] {
         if (a === b) continue
         const key = [a, b].sort().join('-')
         if (dseen.has(key)) continue
-        const link = linkOf(c, a, b)
+        const link = linkOf(c, a, b, w)
         if (!link) continue
         dseen.add(key)
-        const roles = (p: Graha) => housesRuled(c, p).filter((h) => [1, 2, 5, 9, 11].includes(h)).map(ord)
-        const weak = [...weakNotes(c, a), ...weakNotes(c, b)].filter((w) => !w.includes('also rules'))
+        const roles = (p: Graha) => housesRuled(c, p).filter((h) => [1, 2, 5, 9, 11].includes(h))
+        const weak = [...weakNotes(c, a), ...weakNotes(c, b)].filter((n) => n.kind !== 'rules')
         out.push({
           id: `dhana-${key}`,
-          name: 'Dhana yoga',
-          gloss: 'a wealth combination: the lords of income and savings joined to lords of fortune',
-          formedBy: `${a} (lord of the ${list(roles(a))}) and ${b} (lord of the ${list(roles(b))}), ${link}`,
-          notes: weak.length ? [`Weaker because ${list(weak)}.`] : ['Both planets are reasonably strong.'],
+          name: Y.dhana.name,
+          gloss: Y.dhana.gloss,
+          formedBy: Y.raja.formedBy({ a, ar: roles(a), b, br: roles(b), link }),
+          notes: weak.length ? [Y.dhana.weaker(weakText(weak))] : [Y.dhana.good],
           kind: 'dhana',
           strong: weak.length === 0,
         })
@@ -189,22 +182,25 @@ export function findYogas(c: VedicChart): Yoga[] {
       const qs = g(c, q).sign
       const fromLagna = c.lagnaKnown && KENDRA.includes(houseFrom(c.lagna.sign, qs))
       const fromMoon = KENDRA.includes(houseFrom(moon.sign, qs))
-      return fromLagna ? 'a kendra from the lagna' : fromMoon ? 'a kendra from the Moon' : null
+      return fromLagna ? ('lagna' as const) : fromMoon ? ('moon' as const) : null
     }
-    const rules: string[] = []
-    if (dispositor !== p && inKendra(dispositor)) rules.push(`${dispositor}, lord of the sign it falls in, is in ${inKendra(dispositor)}`)
-    if (exaltedHere && exaltedHere !== p && inKendra(exaltedHere)) rules.push(`${exaltedHere}, which is exalted in that sign, is in ${inKendra(exaltedHere)}`)
-    if (exaltLord !== p && exaltLord !== dispositor && inKendra(exaltLord)) rules.push(`${exaltLord}, lord of ${p}'s exaltation sign, is in ${inKendra(exaltLord)}`)
-    if (dispositor !== p && (g(c, dispositor).sign === s || aspects(dispositor, g(c, dispositor).sign, s))) rules.push(`${dispositor} joins or aspects it`)
-    if (dispositor !== p && SIGN_LORD[g(c, dispositor).sign] === p) rules.push(`${p} and ${dispositor} exchange signs`)
-    if (x.d9 === EXALT[p]!.sign) rules.push(`${p} is exalted in the navamsa`)
+    const rules: RescueRule[] = []
+    const kd = inKendra(dispositor)
+    if (dispositor !== p && kd) rules.push({ kind: 'dispositor-kendra', q: dispositor, from: kd })
+    const ke = exaltedHere ? inKendra(exaltedHere) : null
+    if (exaltedHere && exaltedHere !== p && ke) rules.push({ kind: 'exalted-kendra', q: exaltedHere, from: ke })
+    const kl = inKendra(exaltLord)
+    if (exaltLord !== p && exaltLord !== dispositor && kl) rules.push({ kind: 'exaltlord-kendra', q: exaltLord, p, from: kl })
+    if (dispositor !== p && (g(c, dispositor).sign === s || aspects(dispositor, g(c, dispositor).sign, s))) rules.push({ kind: 'dispositor-joins', q: dispositor })
+    if (dispositor !== p && SIGN_LORD[g(c, dispositor).sign] === p) rules.push({ kind: 'exchange', p, q: dispositor })
+    if (x.d9 === EXALT[p]!.sign) rules.push({ kind: 'navamsa', p })
     if (rules.length) {
       out.push({
         id: `neecha-${p}`,
-        name: 'Neecha Bhanga',
-        gloss: 'cancellation of debilitation',
-        formedBy: `${p}, debilitated, is rescued because ${list(rules)}`,
-        notes: [`The classics (Phaladeepika, Brihat Parashara Hora Shastra) say a rescued planet gives rise after early struggle, sometimes more than an ordinary one. ${rules.length >= 2 ? 'Two or more rules are met, which counts as strong.' : 'One rule is met.'}`],
+        name: Y.neecha.name,
+        gloss: Y.neecha.gloss,
+        formedBy: Y.neecha.formedBy(p, rules.map(Y.neecha.rule)),
+        notes: [Y.neecha.note(rules.length)],
         kind: 'cancellation',
         strong: rules.length >= 2,
       })
@@ -224,89 +220,91 @@ export interface Dosha {
   cancellations: string[]
 }
 
-export function kemadruma(c: VedicChart): Dosha {
+export function kemadruma(c: VedicChart, w: VedicWords = EN): Dosha {
+  const D = w.dosha
   const moon = g(c, 'Moon')
   const others = (['Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'] as Graha[]).map((p) => g(c, p))
   const nextTo = others.filter((x) => [2, 12].includes(houseFrom(moon.sign, x.sign)))
-  const base = { id: 'kemadruma' as const, name: 'Kemadruma', gloss: 'the lonely Moon' }
-  if (nextTo.length) return { ...base, status: 'absent', detail: `Not formed: ${list(nextTo.map((x) => x.key))} ${nextTo.length > 1 ? 'are' : 'is'} next to the Moon (2nd or 12th sign from it).`, cancellations: [] }
-  const canc: string[] = []
+  const base = { id: 'kemadruma' as const, name: D.kemadruma.name, gloss: D.kemadruma.gloss }
+  if (nextTo.length) return { ...base, status: 'absent', detail: D.kemadruma.absent(nextTo.map((x) => x.key)), cancellations: [] }
+  const canc: Cancel[] = []
   const withMoon = others.filter((x) => x.sign === moon.sign)
-  if (withMoon.length) canc.push(`${list(withMoon.map((x) => x.key))} ${withMoon.length > 1 ? 'are' : 'is'} with the Moon`)
+  if (withMoon.length) canc.push({ kind: 'with-moon', ps: withMoon.map((x) => x.key) })
   const kFromMoon = others.filter((x) => [4, 7, 10].includes(houseFrom(moon.sign, x.sign)))
-  if (kFromMoon.length) canc.push(`${list(kFromMoon.map((x) => x.key))} in a kendra from the Moon`)
+  if (kFromMoon.length) canc.push({ kind: 'kendra-moon', ps: kFromMoon.map((x) => x.key) })
   if (c.lagnaKnown) {
     const kFromLagna = others.filter((x) => KENDRA.includes(x.house))
-    if (kFromLagna.length) canc.push(`${list(kFromLagna.map((x) => x.key))} in a kendra from the lagna`)
+    if (kFromLagna.length) canc.push({ kind: 'kendra-lagna', ps: kFromLagna.map((x) => x.key) })
   }
-  if (aspects('Jupiter', g(c, 'Jupiter').sign, moon.sign)) canc.push('Jupiter aspects the Moon')
+  if (aspects('Jupiter', g(c, 'Jupiter').sign, moon.sign)) canc.push({ kind: 'jupiter-moon' })
   return {
     ...base,
     status: canc.length ? 'cancelled' : 'present',
-    detail: 'No planet (other than the Sun and the nodes) stands in the sign before or after the Moon.',
-    cancellations: canc,
+    detail: D.kemadruma.detail,
+    cancellations: canc.map(D.cancel),
   }
 }
 
-export function kujaDosha(c: VedicChart): Dosha & { fromLagna: boolean | null; fromMoon: boolean; fromVenus: boolean } {
+export function kujaDosha(c: VedicChart, w: VedicWords = EN): Dosha & { fromLagna: boolean | null; fromMoon: boolean; fromVenus: boolean } {
+  const D = w.dosha
   const mars = g(c, 'Mars')
   const DOSHA_HOUSES = [1, 2, 4, 7, 8, 12]
   const fromLagna = c.lagnaKnown ? DOSHA_HOUSES.includes(mars.house) : null
   const fromMoon = DOSHA_HOUSES.includes(houseFrom(g(c, 'Moon').sign, mars.sign))
   const fromVenus = DOSHA_HOUSES.includes(houseFrom(g(c, 'Venus').sign, mars.sign))
-  const base = { id: 'kuja' as const, name: 'Kuja (Mangal) dosha', gloss: 'the Mars affliction checked before marriage', fromLagna, fromMoon, fromVenus }
-  const where = [fromLagna ? 'the lagna' : '', fromMoon ? 'the Moon' : '', fromVenus ? 'Venus' : ''].filter(Boolean)
+  const base = { id: 'kuja' as const, name: D.kuja.name, gloss: D.kuja.gloss, fromLagna, fromMoon, fromVenus }
+  const where = ([fromLagna ? 'lagna' : '', fromMoon ? 'moon' : '', fromVenus ? 'venus' : ''] as const).filter(Boolean) as FromPoint[]
   const main = fromLagna ?? fromMoon
   if (!main) {
-    return { ...base, status: 'absent', detail: `Mars is not in the 1st, 2nd, 4th, 7th, 8th or 12th house from ${c.lagnaKnown ? 'the lagna' : 'the Moon'}.${where.length ? ` It is in one of those places counted from ${list(where)}, which most astrologers treat as mild.` : ''}`, cancellations: [] }
+    return { ...base, status: 'absent', detail: D.kuja.absent({ known: c.lagnaKnown, where }), cancellations: [] }
   }
   const h = c.lagnaKnown ? mars.house : houseFrom(g(c, 'Moon').sign, mars.sign)
   const s = mars.sign
-  const canc: string[] = []
-  if ([0, 7].includes(s)) canc.push('Mars is in its own sign')
-  if (s === 9) canc.push('Mars is exalted')
+  const canc: Cancel[] = []
+  if ([0, 7].includes(s)) canc.push({ kind: 'mars-own' })
+  if (s === 9) canc.push({ kind: 'mars-exalted' })
   const special: Record<number, number[]> = { 1: [0], 2: [2, 5], 4: [0, 7], 7: [3, 9], 8: [8, 11], 12: [1, 6] }
-  if (special[h]?.includes(s) && !canc.length) canc.push(`Mars in the ${ord(h)} house in this sign is one of the textbook exceptions`)
-  if (c.lagnaKnown && [3, 4].includes(c.lagna.sign)) canc.push('for a Cancer or Leo lagna Mars is the yogakaraka, so it does not harm')
+  if (special[h]?.includes(s) && !canc.length) canc.push({ kind: 'textbook', house: h })
+  if (c.lagnaKnown && [3, 4].includes(c.lagna.sign)) canc.push({ kind: 'yogakaraka' })
   const withMars = (['Jupiter', 'Moon'] as Graha[]).filter((p) => g(c, p).sign === s)
-  if (withMars.length) canc.push(`Mars is joined by ${list(withMars)}`)
-  if (aspects('Jupiter', g(c, 'Jupiter').sign, s) && g(c, 'Jupiter').sign !== s) canc.push('Jupiter aspects Mars')
+  if (withMars.length) canc.push({ kind: 'mars-joined', ps: withMars })
+  if (aspects('Jupiter', g(c, 'Jupiter').sign, s) && g(c, 'Jupiter').sign !== s) canc.push({ kind: 'jupiter-mars' })
   if (c.lagnaKnown) {
     const inFirst = (['Jupiter', 'Venus'] as Graha[]).filter((p) => g(c, p).house === 1)
-    if (inFirst.length) canc.push(`${list(inFirst)} in the 1st house protects`)
+    if (inFirst.length) canc.push({ kind: 'first-protects', ps: inFirst })
   }
+  const mainFrom: FromPoint = c.lagnaKnown ? 'lagna' : 'moon'
   return {
     ...base,
     status: canc.length ? 'cancelled' : 'present',
-    detail: `Mars is in the ${ord(h)} house from ${c.lagnaKnown ? 'the lagna' : 'the Moon'}${where.length > 1 ? ` (and also counted from ${list(where.filter((w) => w !== (c.lagnaKnown ? 'the lagna' : 'the Moon')))})` : ''}.`,
-    cancellations: canc,
+    detail: D.kuja.detail({ house: h, known: c.lagnaKnown, also: where.length > 1 ? where.filter((x) => x !== mainFrom) : [] }),
+    cancellations: canc.map(D.cancel),
   }
 }
 
-const KAAL_SARP_NAMES = ['Anant', 'Kulik', 'Vasuki', 'Shankhpal', 'Padma', 'Mahapadma', 'Takshak', 'Karkotak', 'Shankhachood', 'Ghatak', 'Vishdhar', 'Sheshnag']
-
-export function kaalSarp(c: VedicChart): Dosha & { type?: string; direction?: 'rahu-first' | 'ketu-first' } {
+export function kaalSarp(c: VedicChart, w: VedicWords = EN): Dosha & { type?: string; direction?: 'rahu-first' | 'ketu-first' } {
+  const K = w.dosha.kaalSarp
   const rahu = g(c, 'Rahu')
   const arcs = SEVEN.map((p) => ({ p, a: (g(c, p).lon - rahu.lon + 360) % 360 }))
   const ahead = arcs.filter((x) => x.a < 180)
   const behind = arcs.filter((x) => x.a >= 180)
-  const base = { id: 'kaalsarp' as const, name: 'Kaal Sarp', gloss: 'the serpent of time: every planet on one side of the Rahu–Ketu axis' }
-  const type = `${KAAL_SARP_NAMES[rahu.house - 1]}${c.lagnaKnown ? '' : ' (counted from the Moon)'}`
+  const base = { id: 'kaalsarp' as const, name: K.name, gloss: K.gloss }
+  const type = K.type(rahu.house, c.lagnaKnown)
   if (ahead.length === 7 || behind.length === 7) {
     return {
       ...base,
       status: 'present',
       type,
       direction: ahead.length === 7 ? 'rahu-first' : 'ketu-first',
-      detail: `All seven planets lie between ${ahead.length === 7 ? 'Rahu and Ketu' : 'Ketu and Rahu'}. By Rahu's house it is the ${type} type${ahead.length === 7 ? '' : '; with the planets hemmed from Ketu to Rahu some call it Kaal Amrit, a milder form'}.`,
+      detail: K.present({ rahuFirst: ahead.length === 7, type }),
       cancellations: [],
     }
   }
   if (ahead.length === 6 || behind.length === 6) {
     const out = (ahead.length === 6 ? behind : ahead)[0].p
-    return { ...base, status: 'partial', detail: `Six planets lie on one side of the nodes and only ${out} is outside, so it is not formed; some astrologers call this a partial Kaal Sarp.`, cancellations: [] }
+    return { ...base, status: 'partial', detail: K.partial(out), cancellations: [] }
   }
-  return { ...base, status: 'absent', detail: `Planets lie on both sides of the Rahu–Ketu axis (${ahead.length} on one side, ${behind.length} on the other).`, cancellations: [] }
+  return { ...base, status: 'absent', detail: K.absent(ahead.length, behind.length), cancellations: [] }
 }
 
 // ---------- Sade Sati and Saturn transits ----------
