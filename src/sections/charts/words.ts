@@ -1,8 +1,8 @@
 // The English words of the chart arts section. The Thai is in words.th.ts.
-import type { ChartsSectionWords } from './words.types'
-import { TH } from './words.th'
+import type { ChartsSectionWords } from './words.types.ts'
+import { TH } from './words.th.ts'
 
-export type { ChartsSectionWords } from './words.types'
+export type { ChartsSectionWords } from './words.types.ts'
 
 export const EN: ChartsSectionWords = {
   birthCharts: 'Birth charts',

@@ -1,9 +1,9 @@
-import { pick } from '../../i18n/lang'
-import { nameParts, type YRule } from './numerology'
-import type { numerologyChart } from './reading'
-import type { NameEntry } from './names'
-import type { PlainNumerologyView } from './plainView'
-import { NUMEROLOGY_VIEW_WORDS as W } from './viewWords'
+import { pick } from '../../i18n/lang.ts'
+import { nameParts, type YRule } from './numerology.ts'
+import type { numerologyChart } from './reading.ts'
+import type { NameEntry } from './names.ts'
+import type { PlainNumerologyView } from './plainView.ts'
+import { NUMEROLOGY_VIEW_WORDS as W } from './viewWords.ts'
 
 /** The names the numbers are worked out from: full name at birth, the name used now, the Thai name, and how Y counts. */
 export default function NamesCard({ entry, birthField, save, usingStored, f, pv }: { entry: NameEntry; birthField: string; save: (p: Partial<NameEntry>) => void; usingStored: boolean; f: ReturnType<typeof numerologyChart>['full']; pv: PlainNumerologyView }) {

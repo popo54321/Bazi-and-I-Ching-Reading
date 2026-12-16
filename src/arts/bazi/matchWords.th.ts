@@ -1,9 +1,9 @@
 // Bazi's Compatibility words in Thai (see matchWords.ts). The Ten Gods and elements are named as
 // the Bazi reading's Thai word set names them (words.th.ts); Chinese terms stay in Chinese.
-import { ANIMAL } from '../../calendar/gooddays/hours.th'
-import { ELEMENT_CN, type Element } from '../../core/ganzhi'
-import type { BaziMatchPlainWords, BaziMatchWords } from './matchWords'
-import { ELEMENT as E, TEN_GOD } from './words.th'
+import { ANIMAL } from '../../calendar/gooddays/hours.th.ts'
+import { ELEMENT_CN, type Element } from '../../core/ganzhi/index.ts'
+import type { BaziMatchPlainWords, BaziMatchWords } from './matchWords.ts'
+import { ELEMENT as E, TEN_GOD } from './words.th.ts'
 
 export const BAZI_MATCH_TH: BaziMatchWords = {
   branch: {

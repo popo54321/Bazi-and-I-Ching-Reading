@@ -3,9 +3,9 @@
 // เลขศาสตร์ (numerology), เลขเส้นทางชีวิต (Life Path), เลขวันเกิด (Birthday),
 // เลขปี/เดือน/วันส่วนตัว (Personal Year/Month/Day), เลขมาสเตอร์ (11, 22, 33).
 // Names written in Latin letters stay as typed. Plain mode has no art terms.
-import { thaiList } from '../../i18n/thai'
-import { FAMILY, single } from './numerology'
-import { PLAIN_TABLES_TH } from './plainTexts.th'
+import { thaiList } from '../../i18n/thai.ts'
+import { FAMILY, single } from './numerology.ts'
+import { PLAIN_TABLES_TH } from './plainTexts.th.ts'
 import {
   BALANCE_TH,
   BRIDGE_BRIEF_TH,
@@ -25,9 +25,9 @@ import {
   THEME_TH,
   YEAR_BRIEF_TH,
   cheiroCompoundTh,
-} from './texts.th'
-import { THAI_PAIR_TH, THAI_TOTAL_TH, VERDICT_TH } from './thaiTexts.th'
-import type { NumerologyWords, PlainWords, Pos } from './words.types'
+} from './texts.th.ts'
+import { THAI_PAIR_TH, THAI_TOTAL_TH, VERDICT_TH } from './thaiTexts.th.ts'
+import type { NumerologyWords, PlainWords, Pos } from './words.types.ts'
 
 const list = thaiList
 const MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม']

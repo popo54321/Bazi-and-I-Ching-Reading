@@ -1,12 +1,12 @@
 // Plain words for the ten-year periods (luck pillars) and the years inside them,
 // so the chart's luck section reads without any Bazi terms. The technical
 // reasons stay available under "Details".
-import type { FlowAssessment } from './flow'
-import type { PillarKey } from './pillars'
-import type { StrengthResult } from './strength'
-import type { Element, TenGod } from '../../core/ganzhi'
-import type { Lang } from '../../i18n/lang'
-import { BAZI_WORDS } from './words'
+import type { FlowAssessment } from './flow.ts'
+import type { PillarKey } from './pillars.ts'
+import type { StrengthResult } from './strength.ts'
+import type { Element, TenGod } from '../../core/ganzhi/index.ts'
+import type { Lang } from '../../i18n/lang.ts'
+import { BAZI_WORDS } from './words.ts'
 
 export type Tone = 'good' | 'bad' | null
 

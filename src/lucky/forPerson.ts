@@ -1,9 +1,9 @@
 // Gathers each art's lucky colours and numbers for one person, and for one day,
 // in the registry's lucky order (ORDER.lucky). Each art's rule is in its own lucky.ts (src/arts/<id>/).
-import type { ChartResult } from '../chart/engine/chart'
-import { gdPerson, type GdPerson } from '../calendar/gooddays/person'
-import { ARTS, ORDER } from '../arts/registry'
-import type { ArtLuck } from './lucky'
+import type { ChartResult } from '../chart/engine/chart.ts'
+import { gdPerson, type GdPerson } from '../calendar/gooddays/person.ts'
+import { ARTS, ORDER } from '../arts/registry.ts'
+import type { ArtLuck } from './lucky.ts'
 
 export function personLuck(chart: ChartResult): ArtLuck[] {
   const p = gdPerson(chart)

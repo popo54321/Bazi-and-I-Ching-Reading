@@ -1,12 +1,12 @@
 // The arts grouped by where they came from, so arts of one tradition are read
 // together on one page. This file is the one place the groups are defined.
 import { useEffect, useState } from 'react'
-import { SYSTEMS } from './systems'
-import { ART_BASE, ORDER } from '../arts/base'
-import type { ArtId, CultureId } from '../arts/ids'
-import { getLang, type Lang, type Tr } from '../i18n/lang'
-import { GROUPS_TH } from './groups.th'
-import { KEYS, readJson, write, writeJson } from '../core/store'
+import { SYSTEMS } from './systems.ts'
+import { ART_BASE, ORDER } from '../arts/base.ts'
+import type { ArtId, CultureId } from '../arts/ids.ts'
+import { getLang, type Lang, type Tr } from '../i18n/lang.ts'
+import { GROUPS_TH } from './groups.th.ts'
+import { KEYS, readJson, write, writeJson } from '../core/store/index.ts'
 
 export type GroupId = CultureId
 

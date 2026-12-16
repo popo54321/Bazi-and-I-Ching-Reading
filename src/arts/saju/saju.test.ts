@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { Solar } from 'lunar-typescript'
-import { computeChart, lifeStage } from '../../chart/engine/chart'
-import { STEMS } from '../../core/ganzhi'
-import { dayPillar, koreanMonth, lunarDate, solarOfLunar } from './almanac'
-import { JIJANGGAN } from './korean'
-import { johuStems, sajuChart } from './chart'
-import { seun } from './daeun'
-import { samjaeBranches, shinsal12, SHINSAL12 } from './sinsal'
-import { nextSamjae, sajuReading, sajuText } from './reading'
+import { computeChart, lifeStage } from '../../chart/engine/chart.ts'
+import { STEMS } from '../../core/ganzhi/index.ts'
+import { dayPillar, koreanMonth, lunarDate, solarOfLunar } from './almanac.ts'
+import { JIJANGGAN } from './korean.ts'
+import { johuStems, sajuChart } from './chart.ts'
+import { seun } from './daeun.ts'
+import { samjaeBranches, shinsal12, SHINSAL12 } from './sinsal.ts'
+import { nextSamjae, sajuReading, sajuText } from './reading.ts'
 
 const po = computeChart({
   date: { year: 1994, month: 4, day: 15 },

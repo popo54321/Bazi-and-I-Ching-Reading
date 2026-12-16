@@ -1,6 +1,6 @@
 // Thai astrology's Compatibility words in Thai, normal and plain (see matchWords.ts).
-import { DAY_PLANET_TH, S } from './thai'
-import type { SignKind, ThaiMatchPlainWords, ThaiMatchWords } from './matchWords'
+import { DAY_PLANET_TH, S } from './thai.ts'
+import type { SignKind, ThaiMatchPlainWords, ThaiMatchWords } from './matchWords.ts'
 
 const dayTh = (p: S.DayPlanet) => (p === 8 ? 'วันพุธกลางคืน' : `วัน${DAY_PLANET_TH[p]}`)
 const SIGN_TERM: Record<SignKind, string> = { kum: 'กุม', trikon: 'ตรีโกณ', yok: 'โยค', leng: 'เล็ง', hard: 'ห่างกันหกและแปดราศี', next: 'ราศีติดกัน' }

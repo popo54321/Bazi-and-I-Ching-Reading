@@ -1,11 +1,11 @@
 // Nine Star Ki's lucky colours and numbers: the main star's own colour and the stars that feed
 // it, for a person (lucky/forPerson.ts gathers every art's).
-import type { GdPerson } from '../../calendar/gooddays/person'
-import type { Element } from '../../core/ganzhi'
-import type { Tr } from '../../i18n/lang'
-import { generatedBy, sw, type ArtLuck, type Swatch } from '../../lucky/lucky'
-import { STARS } from './ninestar'
-import { TH as NINESTAR_TH } from './words.th'
+import type { GdPerson } from '../../calendar/gooddays/person.ts'
+import type { Element } from '../../core/ganzhi/index.ts'
+import type { Tr } from '../../i18n/lang.ts'
+import { generatedBy, sw, type ArtLuck, type Swatch } from '../../lucky/lucky.ts'
+import { STARS } from './ninestar.ts'
+import { TH as NINESTAR_TH } from './words.th.ts'
 
 const NS_COLOUR: Record<number, Swatch> = {
   1: sw('#f4f1ea', 'white', 'ขาว'), 2: sw('#1d1d22', 'black', 'ดำ'), 3: sw('#2c7a7b', 'jade blue', 'ฟ้าอมเขียว'), 4: sw('#2f8a4f', 'green', 'เขียว'),

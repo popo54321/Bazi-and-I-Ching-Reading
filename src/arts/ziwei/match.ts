@@ -1,15 +1,15 @@
 // Compatibility in Zi Wei Dou Shu (合盤): each person's birth-year 四化 flying into the other's
 // palaces, and where one person's 命宮 lands in the other's board.
-import type { Stem } from '../../core/ganzhi'
-import { pick, type Lang } from '../../i18n/lang'
-import { MATCH_WORDS } from '../../match/words'
-import type { MatchWords } from '../../match/words.types'
-import { MATCH_PLAIN } from '../../match/plainView'
-import type { MatchPlainWords } from '../../match/plainView.types'
-import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint } from '../../match/types'
-import type { Purpose } from '../../match/kinds'
-import { lunarOf, type PalaceName, type ZiweiChart } from './chart'
-import { huaOf } from './flow'
+import type { Stem } from '../../core/ganzhi/index.ts'
+import { pick, type Lang } from '../../i18n/lang.ts'
+import { MATCH_WORDS } from '../../match/words.ts'
+import type { MatchWords } from '../../match/words.types.ts'
+import { MATCH_PLAIN } from '../../match/plainView.ts'
+import type { MatchPlainWords } from '../../match/plainView.types.ts'
+import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint } from '../../match/types.ts'
+import type { Purpose } from '../../match/kinds.ts'
+import { lunarOf, type PalaceName, type ZiweiChart } from './chart.ts'
+import { huaOf } from './flow.ts'
 
 const KEY_PALACES: Record<Purpose, PalaceName[]> = {
   love: ['命宮', '夫妻', '福德', '子女'],

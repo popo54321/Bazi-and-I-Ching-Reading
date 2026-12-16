@@ -1,5 +1,5 @@
-import { fmtDeg } from '../../astro/ephemeris'
-import type { WesternChart } from './western'
+import { fmtDeg } from '../../astro/ephemeris.ts'
+import type { WesternChart } from './western.ts'
 
 export const label = (k: string) => (k === 'Node' ? 'North Node' : k === 'Lilith' ? 'Lilith' : k)
 

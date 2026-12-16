@@ -1,8 +1,8 @@
 // Everyday-English pieces for the I Ching reading's plain mode.
 // No art terms and no Chinese script: written for someone who has never cast a reading.
-import type { Element } from '../../core/ganzhi'
-import type { CastInput, Relation, Strength, Tone } from './cast'
-import type { Topic } from './texts'
+import type { Element } from '../../core/ganzhi/index.ts'
+import type { CastInput, Relation, Strength, Tone } from './cast.ts'
+import type { Topic } from './texts.ts'
 
 /** Turns "a; b" into "A. B" style sentences, and trims the end. */
 export function sentences(t: string): string {

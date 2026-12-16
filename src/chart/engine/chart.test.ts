@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { Solar } from 'lunar-typescript'
-import { computeChart, type ChartInput } from './chart'
+import { computeChart, type ChartInput } from './chart.ts'
 
 const base: Omit<ChartInput, 'date' | 'time' | 'timeZone'> = {
   gender: 'male',

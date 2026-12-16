@@ -1,10 +1,10 @@
 // Numerology day choosing: the Personal Day number that suits the purpose, then the Universal Day,
 // with the Personal Year and Month as background (Hans Decoz's cycles).
-import { ageOn, cycleAt, cycleLabel, personalDay, personalMonth, personalYear, universalDay } from './numerology'
-import { dayFeel } from './calendarDays'
-import { Tally, type ArtDay, type DayCtx } from '../../calendar/gooddays/types'
-import { forPurpose, ruleId } from '../../calendar/purposes'
-import { gdWords } from '../../calendar/gooddays/wordSet'
+import { ageOn, cycleAt, cycleLabel, personalDay, personalMonth, personalYear, universalDay } from './numerology.ts'
+import { dayFeel } from './calendarDays.ts'
+import { Tally, type ArtDay, type DayCtx } from '../../calendar/gooddays/types.ts'
+import { forPurpose, ruleId } from '../../calendar/purposes.ts'
+import { gdWords } from '../../calendar/gooddays/wordSet.ts'
 
 /**
  * For each purpose: the best day numbers, other good ones, and numbers that work against it.

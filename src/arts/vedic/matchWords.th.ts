@@ -1,9 +1,9 @@
 // Hindu astrology's Compatibility words in Thai (see matchWords.ts). Hindu terms follow the Vedic
 // word set (texts.th.ts): ฤกษ์ for the nakshatras, ตารา, คณะ and ราศี for the signs.
 import { NAKSHATRA_TH, SIGN_TH } from 'suriyayatra'
-import { GANA_TH, TARA_TH } from './texts.th'
-import type { Graha } from './vedic'
-import type { VedicMatchPlainWords, VedicMatchWords } from './matchWords'
+import { GANA_TH, TARA_TH } from './texts.th.ts'
+import type { Graha } from './vedic.ts'
+import type { VedicMatchPlainWords, VedicMatchWords } from './matchWords.ts'
 
 export const VARNA = ['กษัตริย์', 'แพศย์', 'ศูทร', 'พราหมณ์']
 export const VASHYA = ['สัตว์สี่เท้า', 'มนุษย์', 'สัตว์น้ำ', 'สัตว์ป่า', 'แมลง']

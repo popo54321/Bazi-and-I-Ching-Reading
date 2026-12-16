@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { SIGNS } from '../../astro/ephemeris'
-import { computeChart, type ChartInput } from '../../chart/engine/chart'
-import { plainProblems } from '../../reading/plainCheck'
-import { westernChart } from './western'
-import { westernReading } from './reading'
-import { EN, type Key } from './words'
-import { TH } from './words.th'
+import { SIGNS } from '../../astro/ephemeris.ts'
+import { computeChart, type ChartInput } from '../../chart/engine/chart.ts'
+import { plainProblems } from '../../reading/plainCheck.ts'
+import { westernChart } from './western.ts'
+import { westernReading } from './reading.ts'
+import { EN, type Key } from './words.ts'
+import { TH } from './words.th.ts'
 
 /** Art words a Thai newcomer would not know; plain mode must not use them. */
 // กุม also starts ราศีกุมภ์, so it is matched with care.

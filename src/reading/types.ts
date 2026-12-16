@@ -1,4 +1,4 @@
-import type { ReadingTone } from '../core/tone'
+import type { ReadingTone } from '../core/tone/index.ts'
 
 export interface ReadingSection {
   id: string

@@ -3,14 +3,14 @@
 // yearAhead.ts reads these through the registry (ARTS.ziwei.yearAhead). The chart is the one the
 // Good days person already keeps (GdPerson.ziwei), so nothing needs working out once per window.
 import { Lunar } from 'lunar-typescript'
-import type { GdPerson } from '../../calendar/gooddays/person'
-import type { YMD } from '../../calendar/gooddays/types'
-import type { Tone } from '../../core/tone'
-import { msOf, ymdOf } from '../../yearahead/dates'
-import type { ArtMonth, YaEvent } from '../../yearahead/types'
-import type { YaWords } from '../../yearahead/words.types'
-import type { ZiweiChart } from './chart'
-import { flowMonth, periodFor } from './flow'
+import type { GdPerson } from '../../calendar/gooddays/person.ts'
+import type { YMD } from '../../calendar/gooddays/types.ts'
+import type { Tone } from '../../core/tone/index.ts'
+import { msOf, ymdOf } from '../../yearahead/dates.ts'
+import type { ArtMonth, YaEvent } from '../../yearahead/types.ts'
+import type { YaWords } from '../../yearahead/words.types.ts'
+import type { ZiweiChart } from './chart.ts'
+import { flowMonth, periodFor } from './flow.ts'
 
 function ziweiMonth(c: ZiweiChart, y: number, m: number, w: YaWords): ArtMonth {
   const days = flowMonth(c, y, m)

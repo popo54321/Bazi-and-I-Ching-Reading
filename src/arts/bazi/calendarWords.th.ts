@@ -1,5 +1,5 @@
 // The Thai words of the Bazi calendar. The English is in calendarWords.ts.
-import type { BaziCalendarWords } from './calendarWords.types'
+import type { BaziCalendarWords } from './calendarWords.types.ts'
 
 export const TH: BaziCalendarWords = {
   enterAtLeastYear: 'ใส่อย่างน้อยเสาปี เสาเดือน และเสาวัน เช่น 庚午 戊寅 甲子 丙寅',

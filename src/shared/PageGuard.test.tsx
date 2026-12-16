@@ -1,7 +1,7 @@
 // A crash inside one tab shows a message and the error, not a blank page.
 import { describe, expect, it } from 'vitest'
 import { renderToString } from 'react-dom/server'
-import PageGuard from './PageGuard'
+import PageGuard from './PageGuard.tsx'
 
 function Boom(): never {
   throw new Error('test crash')

@@ -1,13 +1,13 @@
 // Flying Stars feng shui's Good days words in Thai (see goodDaysWords.ts). Chinese terms stay
 // in Chinese; directions and animals use the art's own Thai names.
-import { OFFICER_TH, thActivity as act } from '../../core/almanac/almanac'
-import { addTerm, joinTermed, withTerm } from '../../calendar/gooddays/term'
-import { ANIMAL } from '../../calendar/gooddays/hours.th'
-import type { Branch } from '../../core/ganzhi'
-import { PALACE_TH as DIR_TH, STARS, type Palace, type Star } from '../../core/luoshu'
-import { thaiList as list } from '../../i18n/thai'
-import type { FlyingStarsGdWords, FsMansion } from './goodDaysWords'
-import { TH as FS } from './words.th'
+import { OFFICER_TH, thActivity as act } from '../../core/almanac/almanac.ts'
+import { addTerm, joinTermed, withTerm } from '../../calendar/gooddays/term.ts'
+import { ANIMAL } from '../../calendar/gooddays/hours.th.ts'
+import type { Branch } from '../../core/ganzhi/index.ts'
+import { PALACE_TH as DIR_TH, STARS, type Palace, type Star } from '../../core/luoshu/index.ts'
+import { thaiList as list } from '../../i18n/thai.ts'
+import type { FlyingStarsGdWords, FsMansion } from './goodDaysWords.ts'
+import { TH as FS } from './words.th.ts'
 
 const semi = (xs: string[]) => xs.join(' · ')
 const officer = (zh: string) => (OFFICER_TH[zh] ? `${zh} (${OFFICER_TH[zh]})` : zh)

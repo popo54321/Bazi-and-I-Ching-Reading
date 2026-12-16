@@ -1,6 +1,6 @@
 // Nine Star Ki's words on the Compatibility page. match/words.ts and match/plainView.ts
 // take these fields into their word sets (MatchWords, MatchPlainWords).
-import { STARS, type Relation, type Star } from './ninestar'
+import { STARS, type Relation, type Star } from './ninestar.ts'
 
 export interface NineStarMatchWords {
   starName: (s: Star) => string

@@ -1,8 +1,8 @@
 // Hindu astrology's Year ahead words in Thai (see yearAheadWords.ts). Years stay in the Western count.
-import type { YMD } from '../../core/time'
-import type { Graha } from './vedic'
-import { TH as VEDIC_TH } from './words.th'
-import type { Strength, VedicYaWords } from './yearAheadWords'
+import type { YMD } from '../../core/time/index.ts'
+import type { Graha } from './vedic.ts'
+import { TH as VEDIC_TH } from './words.th.ts'
+import type { Strength, VedicYaWords } from './yearAheadWords.ts'
 
 const SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']
 const date = (d: YMD) => `${d.day} ${SHORT[d.month - 1]} ${d.year}`

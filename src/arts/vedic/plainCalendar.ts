@@ -2,7 +2,7 @@
 // the day suits new starts, which hours to avoid and how it sits with the person,
 // in everyday words. The panchang's own terms (tithi, nakshatra, yoga, karana,
 // Rahu Kalam, tara) stay as small notes or under "Details".
-import type { Lang } from '../../i18n/lang'
+import type { Lang } from '../../i18n/lang.ts'
 
 export interface VedicCalendarWords {
   art: string

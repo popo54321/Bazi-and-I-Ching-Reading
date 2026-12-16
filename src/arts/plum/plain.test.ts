@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { readPlumBlossom } from './cast'
-import { plumReading } from './reading'
-import { TOPICS } from './texts'
-import { plainProblems } from '../../reading/plainCheck'
-import type { Reading } from '../../reading/types'
+import { readPlumBlossom } from './cast.ts'
+import { plumReading } from './reading.ts'
+import { TOPICS } from './texts.ts'
+import { plainProblems } from '../../reading/plainCheck.ts'
+import type { Reading } from '../../reading/types.ts'
 
 // Art terms a newcomer would not know. Plain mode must not use any of them.
 const BANNED = [

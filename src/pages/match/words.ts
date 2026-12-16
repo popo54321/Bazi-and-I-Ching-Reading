@@ -1,8 +1,8 @@
 // The English words of the Compatibility page. The Thai is in words.th.ts.
-import type { MatchPageWords } from './words.types'
-import { TH } from './words.th'
+import type { MatchPageWords } from './words.types.ts'
+import { TH } from './words.th.ts'
 
-export type { MatchPageWords } from './words.types'
+export type { MatchPageWords } from './words.types.ts'
 
 export const EN: MatchPageWords = {
   partnerOrMarriage: 'Partner or marriage',

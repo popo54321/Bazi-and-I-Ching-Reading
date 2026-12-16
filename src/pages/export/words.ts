@@ -1,8 +1,8 @@
 // The English words of the Export tab. The Thai is in words.th.ts.
-import type { ExportPageWords } from './words.types'
-import { TH } from './words.th'
+import type { ExportPageWords } from './words.types.ts'
+import { TH } from './words.th.ts'
 
-export type { ExportPageWords } from './words.types'
+export type { ExportPageWords } from './words.types.ts'
 
 export const EN: ExportPageWords = {
   enterBothDates: 'Enter both dates.',

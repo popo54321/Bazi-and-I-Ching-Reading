@@ -1,6 +1,6 @@
-import type { ChartResult } from '../../chart/engine/chart'
-import type { Reading, ReadingSection } from '../../reading/types'
-import type { NameEntry } from './names'
+import type { ChartResult } from '../../chart/engine/chart.ts'
+import type { Reading, ReadingSection } from '../../reading/types.ts'
+import type { NameEntry } from './names.ts'
 import {
   FAMILY,
   ageOn,
@@ -24,15 +24,15 @@ import {
   type Essence,
   type Reduced,
   type YMD,
-} from './numerology'
-import { pick, type Lang } from '../../i18n/lang'
-import { numerologyPlain } from './plainTexts'
-import { kalakini, thaiName } from './thaiNumbers'
-import { EN, NUMEROLOGY_WORDS } from './words'
-import type { NumerologyWords, Pos } from './words.types'
-import type { NumerologyChart } from './reading.types'
+} from './numerology.ts'
+import { pick, type Lang } from '../../i18n/lang.ts'
+import { numerologyPlain } from './plainTexts.ts'
+import { kalakini, thaiName } from './thaiNumbers.ts'
+import { EN, NUMEROLOGY_WORDS } from './words.ts'
+import type { NumerologyWords, Pos } from './words.types.ts'
+import type { NumerologyChart } from './reading.types.ts'
 
-export type { NumerologyChart } from './reading.types'
+export type { NumerologyChart } from './reading.types.ts'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const fmtDate = (d: YMD) => `${d.day} ${MONTHS[d.month - 1]} ${d.year}`

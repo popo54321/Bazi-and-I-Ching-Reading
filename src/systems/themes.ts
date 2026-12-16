@@ -3,10 +3,10 @@
 // already use (--accent, --gold, --bg, --card, --border), plus a heading colour
 // and heading font. Light backgrounds only. Contrast is checked in themes.test.ts.
 import type { CSSProperties } from 'react'
-import type { GroupId } from './groups'
-import { ART_BASE, ORDER } from '../arts/base'
-import type { ArtId } from '../arts/ids'
-import type { ArtTheme } from '../arts/base.types'
+import type { GroupId } from './groups.ts'
+import { ART_BASE, ORDER } from '../arts/base.ts'
+import type { ArtId } from '../arts/ids.ts'
+import type { ArtTheme } from '../arts/base.types.ts'
 
 export type { ArtTheme }
 

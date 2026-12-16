@@ -1,8 +1,8 @@
 // The English words of the Zi Wei reading views. The Thai is in viewWords.th.ts.
-import type { ZiweiViewWords } from './viewWords.types'
-import { TH } from './viewWords.th'
+import type { ZiweiViewWords } from './viewWords.types.ts'
+import { TH } from './viewWords.th.ts'
 
-export type { ZiweiViewWords } from './viewWords.types'
+export type { ZiweiViewWords } from './viewWords.types.ts'
 
 export const EN: ZiweiViewWords = {
   ziWeiDouShu: 'Zi Wei Dou Shu',

@@ -1,6 +1,6 @@
 // Western (tropical) natal chart: planets, angles, houses, aspects, dignities,
 // balances, progressions and current transits.
-import { angles, houseOf, houses, moonPhase, norm, place, placePoint, BODIES, SIGNS, type HouseSystem, type Placed, type Point, type Sign } from '../../astro/ephemeris'
+import { angles, houseOf, houses, moonPhase, norm, place, placePoint, BODIES, SIGNS, type HouseSystem, type Placed, type Point, type Sign } from '../../astro/ephemeris.ts'
 
 export const POINTS: Point[] = [...BODIES, 'Node', 'Lilith']
 

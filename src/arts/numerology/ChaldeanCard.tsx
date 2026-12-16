@@ -1,8 +1,8 @@
-import { pick } from '../../i18n/lang'
-import type { numerologyChart } from './reading'
-import type { NumerologyWords } from './words'
-import type { PlainNumerologyView } from './plainView'
-import { NUMEROLOGY_VIEW_WORDS as UI_WORDS } from './viewWords'
+import { pick } from '../../i18n/lang.ts'
+import type { numerologyChart } from './reading.ts'
+import type { NumerologyWords } from './words.ts'
+import type { PlainNumerologyView } from './plainView.ts'
+import { NUMEROLOGY_VIEW_WORDS as UI_WORDS } from './viewWords.ts'
 
 type NumerologyChart = ReturnType<typeof numerologyChart>
 

@@ -1,5 +1,5 @@
 // The Thai words of the Nine Star Ki calendar. The English is in calendarWords.ts.
-import type { NinestarCalendarWords } from './calendarWords.types'
+import type { NinestarCalendarWords } from './calendarWords.types.ts'
 
 export const TH: NinestarCalendarWords = {
   you: 'คุณ',

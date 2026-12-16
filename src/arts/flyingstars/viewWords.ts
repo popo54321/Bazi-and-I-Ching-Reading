@@ -1,8 +1,8 @@
 // The English words of the Flying Stars reading views. The Thai is in viewWords.th.ts.
-import type { FlyingstarsViewWords } from './viewWords.types'
-import { TH } from './viewWords.th'
+import type { FlyingstarsViewWords } from './viewWords.types.ts'
+import { TH } from './viewWords.th.ts'
 
-export type { FlyingstarsViewWords } from './viewWords.types'
+export type { FlyingstarsViewWords } from './viewWords.types.ts'
 
 export const EN: FlyingstarsViewWords = {
   fengShuiFlyingStars: 'Feng shui Flying Stars',

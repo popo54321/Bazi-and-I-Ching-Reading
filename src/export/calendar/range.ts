@@ -1,5 +1,5 @@
 // Date ranges for the calendar export: presets, a custom from/to, and the days in between.
-import { addDays, daysInMonth, isoOf, type YMD } from '../../core/time'
+import { addDays, daysInMonth, isoOf, type YMD } from '../../core/time/index.ts'
 
 export interface DayRef extends YMD {
   iso: string

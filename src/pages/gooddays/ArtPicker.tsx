@@ -1,10 +1,10 @@
-import type { ArtId } from '../../arts/types'
-import { ART_NAMES } from '../../calendar/gooddays/types'
-import type { FamilyId } from '../../systems/groups'
-import { tr, type Lang, pick } from '../../i18n/lang'
-import ArtMethods from './ArtMethods'
-import { GD_GROUPS, artInGroup, type Choice } from './choices'
-import { GOODDAYS_PAGE_WORDS as W } from './words'
+import type { ArtId } from '../../arts/types.ts'
+import { ART_NAMES } from '../../calendar/gooddays/types.ts'
+import type { FamilyId } from '../../systems/groups.ts'
+import { tr, type Lang, pick } from '../../i18n/lang.ts'
+import ArtMethods from './ArtMethods.tsx'
+import { GD_GROUPS, artInGroup, type Choice } from './choices.ts'
+import { GOODDAYS_PAGE_WORDS as W } from './words.ts'
 
 /** The buttons for all cultures, one culture or one art, and what the choice weighs. */
 export default function ArtPicker({ art, setArt, chosenGroup, arts, all, lang }: { art: Choice; setArt: (a: Choice) => void; chosenGroup: FamilyId | null; arts: ArtId[]; all: boolean; lang: Lang }) {

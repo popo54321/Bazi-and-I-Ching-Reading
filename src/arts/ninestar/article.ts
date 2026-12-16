@@ -1,4 +1,4 @@
-import type { Article } from '../../learn/types'
+import type { Article } from '../../learn/types.ts'
 
 export const ninestar: Article = {
   id: 'ninestar',

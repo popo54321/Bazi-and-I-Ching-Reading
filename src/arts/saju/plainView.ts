@@ -1,11 +1,11 @@
 // Plain words for the Saju chart card on the Readings page: row names, cell
 // words and notes, so the table makes sense without knowing Saju. The Korean
 // terms stay as small grey notes or under "Details for Saju readers".
-import type { Lang } from '../../i18n/lang'
-import { andList } from '../../core/text'
-import { thaiList } from '../../i18n/thai'
-import type { StrengthKo } from './chart'
-import type { Shinsal12 } from './sinsal'
+import type { Lang } from '../../i18n/lang.ts'
+import { andList } from '../../core/text/index.ts'
+import { thaiList } from '../../i18n/thai.ts'
+import type { StrengthKo } from './chart.ts'
+import type { Shinsal12 } from './sinsal.ts'
 
 type Row = [plain: string, term: string]
 

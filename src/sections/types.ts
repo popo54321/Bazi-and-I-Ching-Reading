@@ -3,8 +3,8 @@
 // adds more (spellcraft and the rest), each as one folder plus one line in
 // registry.ts. Types only, so any file may import this.
 import type { ComponentType, LazyExoticComponent } from 'react'
-import type { Tr } from '../i18n/lang'
-import type { PageLook } from '../systems/pageTheme'
+import type { Tr } from '../i18n/lang.ts'
+import type { PageLook } from '../systems/pageTheme.ts'
 
 /** The sections. Step 13 adds its own ids here. */
 export type SectionId = 'charts' | 'fortune'

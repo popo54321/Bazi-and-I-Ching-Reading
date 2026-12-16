@@ -1,5 +1,5 @@
 // The Thai words of the Western astrology calendar. The English is in calendarWords.ts.
-import type { WesternCalendarWords } from './calendarWords.types'
+import type { WesternCalendarWords } from './calendarWords.types.ts'
 
 export const TH: WesternCalendarWords = {
   westernAstrologyCalendar: 'ปฏิทินโหราศาสตร์ตะวันตก',

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart } from '../../chart/engine/chart'
-import { board, dayInfo, dayStar, monthPeriod, monthStar, nineStarChart, nineStarMonth, solarYearMonth, yearPeriod, yearStar } from './ninestar'
-import { nineStarReading, nineStarText } from './reading'
+import { computeChart } from '../../chart/engine/chart.ts'
+import { board, dayInfo, dayStar, monthPeriod, monthStar, nineStarChart, nineStarMonth, solarYearMonth, yearPeriod, yearStar } from './ninestar.ts'
+import { nineStarReading, nineStarText } from './reading.ts'
 
 const po = computeChart({
   date: { year: 1994, month: 4, day: 15 },

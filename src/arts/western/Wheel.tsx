@@ -1,7 +1,7 @@
-import { POINT_GLYPH, SIGNS, SIGN_GLYPH } from '../../astro/ephemeris'
-import type { WesternChart } from './western'
-import { pick } from '../../i18n/lang'
-import { WESTERN_VIEW_WORDS as W } from './viewWords'
+import { POINT_GLYPH, SIGNS, SIGN_GLYPH } from '../../astro/ephemeris.ts'
+import type { WesternChart } from './western.ts'
+import { pick } from '../../i18n/lang.ts'
+import { WESTERN_VIEW_WORDS as W } from './viewWords.ts'
 
 const EL_COLOUR: Record<string, string> = { Fire: 'var(--fire)', Earth: 'var(--earth)', Air: 'var(--gold)', Water: 'var(--water)' }
 const SIGN_EL = ['Fire', 'Earth', 'Air', 'Water']

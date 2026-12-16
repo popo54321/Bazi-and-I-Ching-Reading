@@ -1,10 +1,10 @@
 // Thai words for the Nine Star Ki reading. Same shape as EN in words.ts.
 // Japanese terms stay in Japanese in the detailed reading; plain mode has none.
-import type { Palace, Relation, Star } from './ninestar'
-import type { StarText } from './texts'
-import type { NineStarWords } from './words.types'
-import { thaiList } from '../../i18n/thai'
-import { PALACE_TH } from '../../core/luoshu'
+import type { Palace, Relation, Star } from './ninestar.ts'
+import type { StarText } from './texts.ts'
+import type { NineStarWords } from './words.types.ts'
+import { thaiList } from '../../i18n/thai.ts'
+import { PALACE_TH } from '../../core/luoshu/index.ts'
 
 const list = thaiList
 

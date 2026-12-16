@@ -1,4 +1,4 @@
-import { A, BODIES, SIGNS, placePoint, pointLon, sunTimes, type Body, type Point, type Sign } from '../../astro/ephemeris'
+import { A, BODIES, SIGNS, placePoint, pointLon, sunTimes, type Body, type Point, type Sign } from '../../astro/ephemeris.ts'
 
 const HOUR = 3600_000
 const signIdx = (lon: number) => Math.floor((((lon % 360) + 360) % 360) / 30)

@@ -1,5 +1,5 @@
 // Reading a home's chart sector by sector, and the saved homes.
-import type { Star } from '../../core/luoshu'
+import type { Star } from '../../core/luoshu/index.ts'
 import {
   CTRL,
   FLIGHT,
@@ -17,10 +17,10 @@ import {
   type Overlay,
   type Palace,
   type Timeliness,
-} from './flyingstars'
-import { pick, type Lang } from '../../i18n/lang'
-import { FLYINGSTARS_WORDS } from './words'
-import { KEYS, readJson, writeJson } from '../../core/store'
+} from './flyingstars.ts'
+import { pick, type Lang } from '../../i18n/lang.ts'
+import { FLYINGSTARS_WORDS } from './words.ts'
+import { KEYS, readJson, writeJson } from '../../core/store/index.ts'
 
 export interface Home {
   id: string

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart } from '../../chart/engine/chart'
-import { baziReading } from './reading'
+import { computeChart } from '../../chart/engine/chart.ts'
+import { baziReading } from './reading.ts'
 
 const po = computeChart({
   date: { year: 1994, month: 4, day: 15 },

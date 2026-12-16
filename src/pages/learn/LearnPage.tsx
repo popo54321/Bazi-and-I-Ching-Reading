@@ -2,12 +2,12 @@
 import { useEffect, useState } from 'react'
 import '../../people/people.css'
 import './learn.css'
-import { usePageArt } from '../../systems/pageTheme'
-import { ARTICLES, articlesFor } from '../../learn/articles'
-import { useLang, type Lang, pick } from '../../i18n/lang'
-import type { Article, ArticleId } from '../../learn/types'
-import { KEYS, read, write } from '../../core/store'
-import { LEARN_PAGE_WORDS as W } from './words'
+import { usePageArt } from '../../systems/pageTheme.ts'
+import { ARTICLES, articlesFor } from '../../learn/articles/index.ts'
+import { useLang, type Lang, pick } from '../../i18n/lang.ts'
+import type { Article, ArticleId } from '../../learn/types.ts'
+import { KEYS, read, write } from '../../core/store/index.ts'
+import { LEARN_PAGE_WORDS as W } from './words.ts'
 
 function savedChoice(): ArticleId {
   const v = read(KEYS.learn)

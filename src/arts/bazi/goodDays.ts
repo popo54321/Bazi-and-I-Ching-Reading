@@ -1,19 +1,19 @@
 // Bazi's Good days scorer, Chinese 擇日: the almanac finder (rateDay.ts) plus the Bazi chart, shaped as an ArtDay,
 // with the day broken into its twelve double hours (時辰), each rated by its hour god
 // (黃道 / 黑道), the almanac's hour lists and, with a chart, clashes and useful elements.
-import { CLASH_USE, godUse } from '../../calendar/gooddays/hourUse'
-import type { Tr } from '../../i18n/lang'
+import { CLASH_USE, godUse } from '../../calendar/gooddays/hourUse.ts'
+import type { Tr } from '../../i18n/lang.ts'
 import { Solar, type Lunar } from 'lunar-typescript'
-import { almanacFor, type Almanac, type AlmanacHour } from '../../core/almanac/almanac'
-import { rateDay, type FindOptions } from './rateDay'
-import type { Purpose, Role } from '../../calendar/purposes'
-import { doubleHours } from '../../calendar/gooddays/doubleHours'
-import { SIX_CLASH, pairKey, BRANCHES, BRANCH_INFO, STEM_INFO, type Branch, type Stem } from '../../core/ganzhi'
-import { assessPillar } from './flow'
-import type { ArtDay, DayCtx, SlotRating, TimeSlot } from '../../calendar/gooddays/types'
-import { gdWords } from '../../calendar/gooddays/wordSet'
-import type { GoodDaysWords } from '../../calendar/gooddays/words.types'
-import type { ChineseDayFacts } from './goodDaysWords'
+import { almanacFor, type Almanac, type AlmanacHour } from '../../core/almanac/almanac.ts'
+import { rateDay, type FindOptions } from './rateDay.ts'
+import type { Purpose, Role } from '../../calendar/purposes.ts'
+import { doubleHours } from '../../calendar/gooddays/doubleHours.ts'
+import { SIX_CLASH, pairKey, BRANCHES, BRANCH_INFO, STEM_INFO, type Branch, type Stem } from '../../core/ganzhi/index.ts'
+import { assessPillar } from './flow.ts'
+import type { ArtDay, DayCtx, SlotRating, TimeSlot } from '../../calendar/gooddays/types.ts'
+import { gdWords } from '../../calendar/gooddays/wordSet.ts'
+import type { GoodDaysWords } from '../../calendar/gooddays/words.types.ts'
+import type { ChineseDayFacts } from './goodDaysWords.ts'
 
 const clashes = (a: Branch, b: Branch) => SIX_CLASH.has(pairKey(a, b))
 

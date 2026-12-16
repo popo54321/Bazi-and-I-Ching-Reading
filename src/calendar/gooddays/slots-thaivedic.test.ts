@@ -1,14 +1,14 @@
 // Time slots of the Thai (ยามอัฐกาล) and Hindu (choghadiya) arts: whole-day coverage, the best time on
 // a good slot, and the classical timings checked against published tables.
 import { describe, expect, it } from 'vitest'
-import { computeChart } from '../../chart/engine/chart'
-import { PURPOSES } from '../purposes'
-import { BANGKOK } from '../../arts/vedic/panchang'
-import { gdPerson, type GdPerson } from './person'
-import { artDay, findDays } from './finder'
-import { pad2 } from '../../core/time'
-import { type ArtDay, type Place, type TimeSlot } from './types'
-import type { ArtId } from '../../arts/types'
+import { computeChart } from '../../chart/engine/chart.ts'
+import { PURPOSES } from '../purposes.ts'
+import { BANGKOK } from '../../arts/vedic/panchang.ts'
+import { gdPerson, type GdPerson } from './person.ts'
+import { artDay, findDays } from './finder.ts'
+import { pad2 } from '../../core/time/index.ts'
+import { type ArtDay, type Place, type TimeSlot } from './types.ts'
+import type { ArtId } from '../../arts/types.ts'
 
 const birth = (year: number, month: number, day: number, hour: number, minute: number, gender: 'male' | 'female') =>
   computeChart({ date: { year, month, day }, time: { hour, minute }, timeZone: 'Asia/Bangkok', longitude: 100.5, latitude: 13.75, gender, useTrueSolarTime: false, ziHourRule: 'next-day' })

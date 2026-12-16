@@ -1,6 +1,6 @@
 // The shapes of the words in words.ts, as types only. The Thai words import them
 // from here, so the English and Thai files no longer import each other.
-import type { Dignity, Graha } from './vedic'
+import type { Dignity, Graha } from './vedic.ts'
 
 export type Strength = 'strong' | 'weak' | 'mixed'
 

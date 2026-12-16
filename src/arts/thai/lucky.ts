@@ -1,10 +1,10 @@
 // Thai astrology's lucky colours and numbers: the eight planets of ทักษา, for a person
 // (from their birth weekday) and for a day (lucky/forPerson.ts gathers every art's).
 import * as S from 'suriyayatra'
-import type { GdPerson } from '../../calendar/gooddays/person'
-import type { Tr } from '../../i18n/lang'
-import type { YMD } from '../../core/time'
-import { sw, type ArtLuck, type LuckRow, type Swatch } from '../../lucky/lucky'
+import type { GdPerson } from '../../calendar/gooddays/person.ts'
+import type { Tr } from '../../i18n/lang.ts'
+import type { YMD } from '../../core/time/index.ts'
+import { sw, type ArtLuck, type LuckRow, type Swatch } from '../../lucky/lucky.ts'
 
 /** The first letter in capitals, to start a sentence. */
 const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)

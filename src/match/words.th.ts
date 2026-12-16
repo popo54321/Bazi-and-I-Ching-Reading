@@ -3,18 +3,18 @@
 // the Thai names follow each art's own Thai word set: ธาตุประจำตัว and the สิบเทพ
 // names from Bazi, ตำหนัก for Zi Wei palaces, เลขกัว for feng shui, ลัคนา and
 // ราศี for the signs. The Hindu words are in src/arts/vedic/matchWords.th.ts.
-import { thaiList } from '../i18n/thai'
-import type { Branch } from '../core/ganzhi'
-import { SAJU_MATCH_TH } from '../arts/saju/matchWords.th'
-import { BAZI_MATCH_TH } from '../arts/bazi/matchWords.th'
-import type { Aspect } from '../arts/western/western'
-import type { MatchWords } from './words.types'
-import { NUMEROLOGY_MATCH_TH } from '../arts/numerology/matchWords.th'
-import { THAI_MATCH_TH } from '../arts/thai/matchWords.th'
-import { VEDIC_MATCH_TH } from '../arts/vedic/matchWords.th'
-import { ZIWEI_MATCH_TH } from '../arts/ziwei/matchWords.th'
-import { NINESTAR_MATCH_TH } from '../arts/ninestar/matchWords.th'
-import { FLYINGSTARS_MATCH_TH } from '../arts/flyingstars/matchWords.th'
+import { thaiList } from '../i18n/thai.ts'
+import type { Branch } from '../core/ganzhi/index.ts'
+import { SAJU_MATCH_TH } from '../arts/saju/matchWords.th.ts'
+import { BAZI_MATCH_TH } from '../arts/bazi/matchWords.th.ts'
+import type { Aspect } from '../arts/western/western.ts'
+import type { MatchWords } from './words.types.ts'
+import { NUMEROLOGY_MATCH_TH } from '../arts/numerology/matchWords.th.ts'
+import { THAI_MATCH_TH } from '../arts/thai/matchWords.th.ts'
+import { VEDIC_MATCH_TH } from '../arts/vedic/matchWords.th.ts'
+import { ZIWEI_MATCH_TH } from '../arts/ziwei/matchWords.th.ts'
+import { NINESTAR_MATCH_TH } from '../arts/ninestar/matchWords.th.ts'
+import { FLYINGSTARS_MATCH_TH } from '../arts/flyingstars/matchWords.th.ts'
 
 const list = thaiList
 

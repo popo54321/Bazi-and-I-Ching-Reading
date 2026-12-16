@@ -1,8 +1,8 @@
 // Nine Star Ki's words on the Good days page: the 六曜, the Japanese almanac days, the day
 // star and the lucky directions (calendar/gooddays/words.ts and words.plain.ts put them under
 // `japanese`). The plain set keeps the art's term after an invisible mark.
-import { cap, withTerm } from '../../calendar/gooddays/term'
-import { PALACE_EN, type Palace, type Rokuyo } from './ninestar'
+import { cap, withTerm } from '../../calendar/gooddays/term.ts'
+import { PALACE_EN, type Palace, type Rokuyo } from './ninestar.ts'
 
 export type JapanMark = 'tensha' | 'ichiryuLoan' | 'ichiryu' | 'ichiryuFuneral' | 'fujoju' | 'fujojuPlain' | 'sanrinbo' | 'sanrinboMove' | 'tora' | 'toraWedding' | 'toraFuneral' | 'miWedding'
 export type KokuPart = 'night' | 'on' | 'first' | 'second' | null

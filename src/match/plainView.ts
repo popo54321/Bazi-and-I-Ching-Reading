@@ -4,21 +4,21 @@
 // The full traditional lines stay in words.ts and words.th.ts: they sit under
 // "Details" on the page, and "Copy for Claude" prints the English ones unchanged.
 // The Thai is in plainView.th.ts.
-import { NUMEROLOGY_MATCH_PLAIN_EN } from '../arts/numerology/matchWords'
-import { THAI_MATCH_PLAIN_EN } from '../arts/thai/matchWords'
-import { VEDIC_MATCH_PLAIN_EN } from '../arts/vedic/matchWords'
-import { ZIWEI_MATCH_PLAIN_EN } from '../arts/ziwei/matchWords'
-import { NINESTAR_MATCH_PLAIN_EN } from '../arts/ninestar/matchWords'
-import { FLYINGSTARS_MATCH_PLAIN_EN } from '../arts/flyingstars/matchWords'
-import { SAJU_MATCH_PLAIN_EN } from '../arts/saju/matchWords'
-import { BAZI_MATCH_PLAIN_EN } from '../arts/bazi/matchWords'
-import type { Aspect } from '../arts/western/western'
-import type { Lang } from '../i18n/lang'
-import type { BranchKind } from './kinds'
-import { TH } from './plainView.th'
-import type { MatchPlainWords } from './plainView.types'
+import { NUMEROLOGY_MATCH_PLAIN_EN } from '../arts/numerology/matchWords.ts'
+import { THAI_MATCH_PLAIN_EN } from '../arts/thai/matchWords.ts'
+import { VEDIC_MATCH_PLAIN_EN } from '../arts/vedic/matchWords.ts'
+import { ZIWEI_MATCH_PLAIN_EN } from '../arts/ziwei/matchWords.ts'
+import { NINESTAR_MATCH_PLAIN_EN } from '../arts/ninestar/matchWords.ts'
+import { FLYINGSTARS_MATCH_PLAIN_EN } from '../arts/flyingstars/matchWords.ts'
+import { SAJU_MATCH_PLAIN_EN } from '../arts/saju/matchWords.ts'
+import { BAZI_MATCH_PLAIN_EN } from '../arts/bazi/matchWords.ts'
+import type { Aspect } from '../arts/western/western.ts'
+import type { Lang } from '../i18n/lang.ts'
+import type { BranchKind } from './kinds.ts'
+import { TH } from './plainView.th.ts'
+import type { MatchPlainWords } from './plainView.types.ts'
 
-export type { MatchPlainWords } from './plainView.types'
+export type { MatchPlainWords } from './plainView.types.ts'
 
 const BRANCH_FRAG: Record<BranchKind, string> = {
   same: 'you share the same rhythm and habits',

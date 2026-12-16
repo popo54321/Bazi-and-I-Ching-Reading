@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart, type ChartInput } from '../../chart/engine/chart'
-import { plainProblems } from '../../reading/plainCheck'
-import type { Reading } from '../../reading/types'
-import { vedicFromChart, vedicReading } from './reading'
-import { vedicChart } from './vedic'
+import { computeChart, type ChartInput } from '../../chart/engine/chart.ts'
+import { plainProblems } from '../../reading/plainCheck.ts'
+import type { Reading } from '../../reading/types.ts'
+import { vedicFromChart, vedicReading } from './reading.ts'
+import { vedicChart } from './vedic.ts'
 
 /** Words a newcomer to Indian astrology would not know. */
 const BANNED = [

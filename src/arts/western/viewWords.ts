@@ -1,8 +1,8 @@
 // The English words of the Western astrology reading views. The Thai is in viewWords.th.ts.
-import type { WesternViewWords } from './viewWords.types'
-import { TH } from './viewWords.th'
+import type { WesternViewWords } from './viewWords.types.ts'
+import { TH } from './viewWords.th.ts'
 
-export type { WesternViewWords } from './viewWords.types'
+export type { WesternViewWords } from './viewWords.types.ts'
 
 export const EN: WesternViewWords = {
   birthChartWheel: 'Birth chart wheel',

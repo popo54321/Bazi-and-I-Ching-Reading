@@ -3,12 +3,12 @@
 // once with thaiHighlights and reads each month with thaiYaMonth, in its ORDER.yearAhead place.
 // They are not in the registry's yearAhead slot, because a month's reading needs the whole
 // window's triggers, and the slot is given one month only.
-import type { GdPerson } from '../../calendar/gooddays/person'
-import { msOf } from '../../yearahead/dates'
-import type { ArtMonth } from '../../yearahead/types'
-import type { YaWords } from '../../yearahead/words.types'
-import { thaiChart, upcomingTransits, type Body } from './thai'
-import type { ThaiPoint, ThaiTrigger } from './yearAheadWords'
+import type { GdPerson } from '../../calendar/gooddays/person.ts'
+import { msOf } from '../../yearahead/dates.ts'
+import type { ArtMonth } from '../../yearahead/types.ts'
+import type { YaWords } from '../../yearahead/words.types.ts'
+import { thaiChart, upcomingTransits, type Body } from './thai.ts'
+import type { ThaiPoint, ThaiTrigger } from './yearAheadWords.ts'
 
 export type Highlight = ReturnType<typeof upcomingTransits>[number]
 

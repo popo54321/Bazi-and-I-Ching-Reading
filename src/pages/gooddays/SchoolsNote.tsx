@@ -1,4 +1,4 @@
-import type { Lang } from '../../i18n/lang'
+import type { Lang } from '../../i18n/lang.ts'
 
 /** Which school's rules the page follows, at the foot of the page. */
 export default function SchoolsNote({ lang }: { lang: Lang }) {

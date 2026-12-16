@@ -1,6 +1,6 @@
 // Days of a month in numerology: the Universal Day and, for a person, the Personal Day.
-import { ageOn, cycleAt, inFamily, personalDay, single, universalDay, type CycleNumber, type DateNumbers, type YMD } from './numerology'
-import { daysInMonth } from '../../core/time'
+import { ageOn, cycleAt, inFamily, personalDay, single, universalDay, type CycleNumber, type DateNumbers, type YMD } from './numerology.ts'
+import { daysInMonth } from '../../core/time/index.ts'
 
 export type DayFeel = 'mine' | 'good' | 'test' | 'neutral'
 

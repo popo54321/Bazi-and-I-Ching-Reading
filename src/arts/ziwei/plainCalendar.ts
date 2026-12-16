@@ -1,7 +1,7 @@
 // Plain words for the Zi Wei calendar's day cells and day detail (ROADMAP 8e): how
 // the day goes and which part of life it touches, in everyday words. The palace
 // names and the four transformations (化祿 and so on) stay as small notes or under "Details".
-import type { Lang } from '../../i18n/lang'
+import type { Lang } from '../../i18n/lang.ts'
 
 export interface ZiweiCalendarWords {
   art: string

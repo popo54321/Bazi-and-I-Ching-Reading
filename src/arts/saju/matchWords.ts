@@ -1,7 +1,7 @@
 // Korean Saju's words on the Compatibility page (궁합). match/words.ts and match/plainView.ts take
 // these fields into their word sets (MatchWords, MatchPlainWords).
-import type { Element } from '../../core/ganzhi'
-import { elKo } from './korean'
+import type { Element } from '../../core/ganzhi/index.ts'
+import { elKo } from './korean.ts'
 
 /** Which of the four elements a chart's strongest element is to the other person. */
 export type SajuNeed = '용신' | '희신' | '기신' | '구신'

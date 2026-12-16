@@ -1,9 +1,9 @@
-import { isoOf, type YMD } from '../../core/time'
-import { MAX_DAYS, PRESETS } from '../../export/calendar/range'
-import type { Lang } from '../../i18n/lang'
-import { PRESET_TH, type Options } from './options'
-import { EXPORT_PAGE_WORDS as W } from './words'
-import { pick } from '../../i18n/lang'
+import { isoOf, type YMD } from '../../core/time/index.ts'
+import { MAX_DAYS, PRESETS } from '../../export/calendar/range.ts'
+import type { Lang } from '../../i18n/lang.ts'
+import { PRESET_TH, type Options } from './options.ts'
+import { EXPORT_PAGE_WORDS as W } from './words.ts'
+import { pick } from '../../i18n/lang.ts'
 
 /** The time frame: a preset or two dates, and whose clock the calendar uses. */
 export default function TimeFrameFieldset({ opts, update, range, days, noBirthPlace, lang }: { opts: Options; update: (o: Partial<Options>) => void; range: { from: YMD; to: YMD } | null; days: number; noBirthPlace: boolean | undefined; lang: Lang }) {

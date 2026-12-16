@@ -1,5 +1,5 @@
-import type { Element, Palace, Star } from '../../core/luoshu'
-import type { FormationId, MansionStar, Timeliness } from './flyingstars'
+import type { Element, Palace, Star } from '../../core/luoshu/index.ts'
+import type { FormationId, MansionStar, Timeliness } from './flyingstars.ts'
 
 export const PALACE_EN: Record<Palace, string> = { C: 'centre', NW: 'north-west', W: 'west', NE: 'north-east', S: 'south', N: 'north', SW: 'south-west', E: 'east', SE: 'south-east' }
 export const PALACE_ZH: Record<Palace, string> = { C: '中宮', NW: '乾', W: '兌', NE: '艮', S: '離', N: '坎', SW: '坤', E: '震', SE: '巽' }

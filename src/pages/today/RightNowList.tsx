@@ -1,10 +1,10 @@
-import type { ArtDay } from '../../calendar/gooddays/types'
-import { tr, pick } from '../../i18n/lang'
-import { GRADE_WORD } from '../../core/tone'
-import { slotWords } from './plainToday'
-import { slotAt } from './today'
-import { WORD, artName } from './dayParts'
-import { TODAY_PAGE_WORDS as W } from './words'
+import type { ArtDay } from '../../calendar/gooddays/types.ts'
+import { tr, pick } from '../../i18n/lang.ts'
+import { GRADE_WORD } from '../../core/tone/index.ts'
+import { slotWords } from './plainToday.ts'
+import { slotAt } from './today.ts'
+import { WORD, artName } from './dayParts.ts'
+import { TODAY_PAGE_WORDS as W } from './words.ts'
 
 /** Where right now falls in each art's hours (today only). */
 export default function RightNowList({ arts, nowMinute }: { arts: ArtDay[]; nowMinute: number }) {

@@ -1,12 +1,12 @@
 // Daily panchang (the Hindu almanac) for a place: sunrise-based days, the five
 // limbs with their ending times, Rahu Kalam and the other day periods, lunar
 // months, special days, and the personal Tara Bala and Chandra Bala.
-import { localToUtc } from '../../chart/engine/time'
-import { A } from '../../astro/ephemeris'
-import { BAD_YOGAS, nakshatraOf, panchangIndices, sunMoon, type Graha } from './vedic'
-import { daysInMonth, pad2, type Place } from '../../core/time'
+import { localToUtc } from '../../chart/engine/time.ts'
+import { A } from '../../astro/ephemeris.ts'
+import { BAD_YOGAS, nakshatraOf, panchangIndices, sunMoon, type Graha } from './vedic.ts'
+import { daysInMonth, pad2, type Place } from '../../core/time/index.ts'
 
-export { BANGKOK, type Place } from '../../core/time'
+export { BANGKOK, type Place } from '../../core/time/index.ts'
 
 export interface Limb {
   index: number

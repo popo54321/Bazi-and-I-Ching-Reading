@@ -1,8 +1,8 @@
 // The English words of the Western astrology calendar. The Thai is in calendarWords.th.ts.
-import type { WesternCalendarWords } from './calendarWords.types'
-import { TH } from './calendarWords.th'
+import type { WesternCalendarWords } from './calendarWords.types.ts'
+import { TH } from './calendarWords.th.ts'
 
-export type { WesternCalendarWords } from './calendarWords.types'
+export type { WesternCalendarWords } from './calendarWords.types.ts'
 
 export const EN: WesternCalendarWords = {
   westernAstrologyCalendar: 'Western astrology calendar',

@@ -1,5 +1,5 @@
 // The Thai words of the birth details form (ChartForm.tsx). The English is in formWords.ts.
-import type { FormWords } from './formWords.types'
+import type { FormWords } from './formWords.types.ts'
 
 export const TH: FormWords = {
   name: 'ชื่อ',

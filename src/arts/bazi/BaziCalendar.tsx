@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import NumberInput from '../../shared/NumberInput';
+import NumberInput from '../../shared/NumberInput.tsx';
 import '../../calendar/calendar.css';
 import {
   MAX_YEAR,
@@ -18,30 +18,30 @@ import {
   toCsv,
   toMarkdown,
 } from '../../core/almanac/index.ts';
-import { useZiHourRule, type ZiHourRule } from '../../shared/settings';
-import { atDefaults, defaultSettings, resetCalendar, resetLoses, type ResetUndo, type Settings } from './calendarSettings';
-import { analyseMyChart, myChartText, useMyChart } from './myChart';
-import { assessPillar, type Verdict } from './flow';
-import type { PillarKey, SimplePillar } from './pillars';
-import type { StrengthResult } from './strength';
-import { activityWord, almanacFor, directionWord, OFFICER_TH } from '../../core/almanac/almanac';
-import { tr, useLang, type Lang, pick } from '../../i18n/lang';
-import { thaiList } from '../../i18n/thai';
-import { TEN_GOD as TEN_GOD_TH, TH as BAZI_TH } from './words.th';
-import type { Relation } from '../../core/ganzhi';
-import { MONTHS_SHORT_TH, MONTHS_TH, SOLAR_TERM_TH, WEEKDAY_TH } from '../../calendar/words.th';
-import { download } from '../../core/text';
-import { KEYS, readJson, writeJson } from '../../core/store';
-import { CAL_WORDS, CN_DAY, SHA_DIRECTION, officerTone, officerWord } from '../../calendar/plainDay';
-import Tech from '../../calendar/Tech';
-import { PLAIN_LUCK, plainFacts } from './plainLuck';
-import { PLAIN_CHART } from './plainChart';
-import { BAZI_WORDS } from './words';
-import { godUse } from '../../calendar/gooddays/hourUse';
-import { OFFICERS } from '../saju/almanac';
-import { OFFICER_TH as OFFICER_TH_KO } from '../saju/almanac.th';
-import type { CalendarDayHook } from '../types';
-import { BAZI_CALENDAR_WORDS as W } from './calendarWords'
+import { useZiHourRule, type ZiHourRule } from '../../shared/settings.ts';
+import { atDefaults, defaultSettings, resetCalendar, resetLoses, type ResetUndo, type Settings } from './calendarSettings.ts';
+import { analyseMyChart, myChartText, useMyChart } from './myChart.ts';
+import { assessPillar, type Verdict } from './flow.ts';
+import type { PillarKey, SimplePillar } from './pillars.ts';
+import type { StrengthResult } from './strength.ts';
+import { activityWord, almanacFor, directionWord, OFFICER_TH } from '../../core/almanac/almanac.ts';
+import { tr, useLang, type Lang, pick } from '../../i18n/lang.ts';
+import { thaiList } from '../../i18n/thai.ts';
+import { TEN_GOD as TEN_GOD_TH, TH as BAZI_TH } from './words.th.ts';
+import type { Relation } from '../../core/ganzhi/index.ts';
+import { MONTHS_SHORT_TH, MONTHS_TH, SOLAR_TERM_TH, WEEKDAY_TH } from '../../calendar/words.th.ts';
+import { download } from '../../core/text/index.ts';
+import { KEYS, readJson, writeJson } from '../../core/store/index.ts';
+import { CAL_WORDS, CN_DAY, SHA_DIRECTION, officerTone, officerWord } from '../../calendar/plainDay.ts';
+import Tech from '../../calendar/Tech.tsx';
+import { PLAIN_LUCK, plainFacts } from './plainLuck.ts';
+import { PLAIN_CHART } from './plainChart.ts';
+import { BAZI_WORDS } from './words.ts';
+import { godUse } from '../../calendar/gooddays/hourUse.ts';
+import { OFFICERS } from '../saju/almanac.ts';
+import { OFFICER_TH as OFFICER_TH_KO } from '../saju/almanac.th.ts';
+import type { CalendarDayHook } from '../types.ts';
+import { BAZI_CALENDAR_WORDS as W } from './calendarWords.ts'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];

@@ -1,6 +1,6 @@
 // Words for the compatibility advice: topic titles, what to do for each kind of bond, and roles.
-import type { Bond, Topic } from './kinds'
-import type { Role } from './advice.types'
+import type { Bond, Topic } from './kinds.ts'
+import type { Role } from './advice.types.ts'
 
 export interface AdviceWords {
   works: string

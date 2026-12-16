@@ -1,5 +1,5 @@
 // Shared test helper: is a reading's plain-English mode really plain?
-import type { Reading } from './types'
+import type { Reading } from './types.ts'
 
 /** Scripts and words a newcomer would not know. */
 const FOREIGN = /[\p{Script=Thai}\p{Script=Devanagari}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u

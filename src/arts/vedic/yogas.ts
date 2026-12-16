@@ -13,12 +13,12 @@ import {
   siderealLon,
   type Graha,
   type VedicChart,
-} from './vedic'
-import { EN } from './words'
-import type { Cancel, FromPoint, RescueRule, VedicWords, WeakNote } from './words.types'
-import type { Yoga, Dosha, SaturnPhase, KujaDosha, KaalSarp } from './yogas.types'
+} from './vedic.ts'
+import { EN } from './words.ts'
+import type { Cancel, FromPoint, RescueRule, VedicWords, WeakNote } from './words.types.ts'
+import type { Yoga, Dosha, SaturnPhase, KujaDosha, KaalSarp } from './yogas.types.ts'
 
-export type { Yoga, Dosha, SaturnPhase, KujaDosha, KaalSarp } from './yogas.types'
+export type { Yoga, Dosha, SaturnPhase, KujaDosha, KaalSarp } from './yogas.types.ts'
 
 const KENDRA = [1, 4, 7, 10]
 const TRIKONA = [1, 5, 9]

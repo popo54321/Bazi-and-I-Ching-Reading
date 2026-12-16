@@ -1,11 +1,11 @@
 import { Suspense, useEffect, useState } from 'react'
-import { PageArtContext, applyLook } from './systems/pageTheme'
-import PageGuard from './shared/PageGuard'
-import { useSyncMe } from './people/useSyncMe'
-import PersonSwitch from './people/PersonSwitch'
-import { LANGS, tr, useLang, pick } from './i18n/lang'
-import { HOME, TABS, tabOf } from './app/tabs'
-import { APP_WORDS as UI_WORDS } from './app/words'
+import { PageArtContext, applyLook } from './systems/pageTheme.ts'
+import PageGuard from './shared/PageGuard.tsx'
+import { useSyncMe } from './people/useSyncMe.ts'
+import PersonSwitch from './people/PersonSwitch.tsx'
+import { LANGS, tr, useLang, pick } from './i18n/lang.ts'
+import { HOME, TABS, tabOf } from './app/tabs.tsx'
+import { APP_WORDS as UI_WORDS } from './app/words.ts'
 
 // The tabs, their order, their atlas links, their pages and their looks all come
 // from the registry: the shell's own tabs in src/app/tabs.tsx and each section's

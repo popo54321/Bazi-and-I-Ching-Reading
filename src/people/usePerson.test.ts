@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_FORM } from '../chart/formState'
-import { gdPerson } from '../calendar/gooddays/person'
-import type { PeopleState, Person } from './people'
-import { chartFor } from './personChart'
-import { personFor, personResult, viewsOf } from './usePerson'
+import { DEFAULT_FORM } from '../chart/formState.ts'
+import { gdPerson } from '../calendar/gooddays/person.ts'
+import type { PeopleState, Person } from './people.ts'
+import { chartFor } from './personChart.ts'
+import { personFor, personResult, viewsOf } from './usePerson.ts'
 
 const person = (id: string, form: Partial<Person['form']>): Person => ({ id, form: { ...DEFAULT_FORM, ...form }, updated: '2026-12-16T00:00:00Z' })
 const po = person('po', { name: 'Po', date: '1990-02-04', time: '04:30', timeUnknown: false, place: { name: 'Bangkok', latitude: 13.75, longitude: 100.5, timeZone: 'Asia/Bangkok', country: 'Thailand' } })

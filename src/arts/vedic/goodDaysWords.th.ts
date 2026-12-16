@@ -1,8 +1,8 @@
 // Thai words for Hindu astrology's Good days scorer. Same shape as VEDIC_GD_EN in goodDaysWords.ts.
 // Hindu terms are written in Thai script, as in the Hindu reading.
-import { KARANA_NAME_TH, LUNAR_MONTH_TH, TARA_TH, VARA_TH, WEEKDAY_TH, YOGA_NAME_TH, tithiNameTh } from './texts.th'
-import { karanaName } from './vedic'
-import type { VedicGdWords } from './goodDaysWords'
+import { KARANA_NAME_TH, LUNAR_MONTH_TH, TARA_TH, VARA_TH, WEEKDAY_TH, YOGA_NAME_TH, tithiNameTh } from './texts.th.ts'
+import { karanaName } from './vedic.ts'
+import type { VedicGdWords } from './goodDaysWords.ts'
 
 /** The 27 nakshatras as Thai astrology writes them. */
 export const NAK = [

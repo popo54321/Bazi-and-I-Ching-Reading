@@ -1,20 +1,20 @@
 // Every word of the Plum Blossom I Ching reading and page, kept apart from the
 // rules in cast.ts and reading.ts. English is here; Thai is in words.th.ts with
 // the same shape. The reading code picks one set with pick(PLUM_WORDS, lang).
-import type { Lang } from '../../i18n/lang'
-import { ELEMENT_CN } from '../../core/ganzhi'
-import { RELATION_INFO, STRENGTH_EN, type Relation } from './cast'
-import type { Hexagram, Trigram } from './data'
+import type { Lang } from '../../i18n/lang.ts'
+import { ELEMENT_CN } from '../../core/ganzhi/index.ts'
+import { RELATION_INFO, STRENGTH_EN, type Relation } from './cast.ts'
+import type { Hexagram, Trigram } from './data.ts'
 import {
   END_SHORT, LINE_PLAIN, NOW_SHORT, OUTLOOK_PLAIN, RELATION_END, RELATION_NOW, SEASON_OF, STRENGTH_PLAIN, TOPIC_OVERRIDE, TOPIC_PLAIN,
   castPlain, gistPlain, middlePlain, sentences,
-} from './plainTexts'
-import { DIRECTIONS, SIGN_GROUPS } from './signs'
-import { HEX_TEXT, LINE_POSITION, TOPIC_EN, TOPIC_RELATION, TRIGRAM_IMAGE } from './texts'
-import { TH } from './words.th'
-import type { PlumWords } from './words.types'
+} from './plainTexts.ts'
+import { DIRECTIONS, SIGN_GROUPS } from './signs.ts'
+import { HEX_TEXT, LINE_POSITION, TOPIC_EN, TOPIC_RELATION, TRIGRAM_IMAGE } from './texts.ts'
+import { TH } from './words.th.ts'
+import type { PlumWords } from './words.types.ts'
 
-export type { PlumWords } from './words.types'
+export type { PlumWords } from './words.types.ts'
 
 const lowFirst = (t: string) => t.charAt(0).toLowerCase() + t.slice(1)
 const hexFull = (h: Hexagram) => `${h.fullZh} (No. ${h.num}, ${h.en})`

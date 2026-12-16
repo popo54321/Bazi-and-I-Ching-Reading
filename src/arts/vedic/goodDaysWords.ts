@@ -2,9 +2,9 @@
 // times, choghadiya labels and notes, in English. The Thai is in goodDaysWords.th.ts and the plain
 // screen words in goodDaysWords.plain(.th).ts. src/calendar/gooddays/words.ts puts these in
 // GoodDaysWords as its vedic part, so the text is exactly as before.
-import { DAY_NAME } from '../../calendar/gooddays/weekdays'
-import { LUNAR_MONTHS, TARAS } from './panchang'
-import { NAKSHATRAS, YOGAS, karanaName, tithiName } from './vedic'
+import { DAY_NAME } from '../../calendar/gooddays/weekdays.ts'
+import { LUNAR_MONTHS, TARAS } from './panchang.ts'
+import { NAKSHATRAS, YOGAS, karanaName, tithiName } from './vedic.ts'
 
 export type NakClass = 'fixed' | 'movable' | 'fierce' | 'mixed' | 'swift' | 'soft' | 'sharp'
 export type VedicBar = 'rahu' | 'yama' | 'gulika' | 'vishti'

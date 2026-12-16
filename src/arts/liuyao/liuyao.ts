@@ -5,17 +5,17 @@
 // from the day stem; the line that stands for the question (用神) is then judged
 // by the month, the day, the void (旬空) and the moving lines.
 import { Solar } from 'lunar-typescript'
-import { BRANCHES, BRANCH_INFO, CONTROLS, GENERATES, SIX_COMBINE, STEMS, pairKey, type Branch, type Element, type Stem } from '../../core/ganzhi'
-import { hexagramByLines, trigramByLines, type Hexagram, type Line, type Trigram } from '../plum/data'
-import { pick, type Lang } from '../../i18n/lang'
-import { LIUYAO_WORDS } from './words'
-import type { LiuyaoWords, Season } from './words.types'
-import { YAO_TOPICS, type Relative, type Spirit, type YaoTopic } from './terms'
-import type { Throw, PalaceStage, YaoLine, Moment, YaoCast, YaoJudgement } from './liuyao.types'
+import { BRANCHES, BRANCH_INFO, CONTROLS, GENERATES, SIX_COMBINE, STEMS, pairKey, type Branch, type Element, type Stem } from '../../core/ganzhi/index.ts'
+import { hexagramByLines, trigramByLines, type Hexagram, type Line, type Trigram } from '../plum/data.ts'
+import { pick, type Lang } from '../../i18n/lang.ts'
+import { LIUYAO_WORDS } from './words.ts'
+import type { LiuyaoWords, Season } from './words.types.ts'
+import { YAO_TOPICS, type Relative, type Spirit, type YaoTopic } from './terms.ts'
+import type { Throw, PalaceStage, YaoLine, Moment, YaoCast, YaoJudgement } from './liuyao.types.ts'
 
-export type { Throw, PalaceStage, YaoLine, Moment, YaoCast, YaoTone, YaoJudgement } from './liuyao.types'
+export type { Throw, PalaceStage, YaoLine, Moment, YaoCast, YaoTone, YaoJudgement } from './liuyao.types.ts'
 
-export { RELATIVE_EN, SPIRIT_EN, YAO_TOPICS, type Relative, type Spirit, type YaoTopic } from './terms'
+export { RELATIVE_EN, SPIRIT_EN, YAO_TOPICS, type Relative, type Spirit, type YaoTopic } from './terms.ts'
 
 /** The line a throw gives: 6 old yin (moving), 7 young yang, 8 young yin, 9 old yang (moving). */
 export const throwValue = (heads: Throw): 6 | 7 | 8 | 9 => (6 + heads) as 6 | 7 | 8 | 9

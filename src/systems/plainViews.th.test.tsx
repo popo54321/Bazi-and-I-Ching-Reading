@@ -2,17 +2,17 @@
 // the server snapshot (always English), so Thai is forced here.
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { renderToString } from 'react-dom/server'
-import { computeChart } from '../chart/engine/chart'
-import ThaiView from '../arts/thai/ThaiView'
-import VedicView from '../arts/vedic/VedicView'
-import WesternView from '../arts/western/WesternView'
-import { THAI_VIEW } from '../arts/thai/plainView'
-import { VEDIC_VIEW } from '../arts/vedic/plainView'
-import { WESTERN_VIEW } from '../arts/western/plainView'
-import { TERMS_TH, jargonCells } from './plainViews.check'
+import { computeChart } from '../chart/engine/chart.ts'
+import ThaiView from '../arts/thai/ThaiView.tsx'
+import VedicView from '../arts/vedic/VedicView.tsx'
+import WesternView from '../arts/western/WesternView.tsx'
+import { THAI_VIEW } from '../arts/thai/plainView.ts'
+import { VEDIC_VIEW } from '../arts/vedic/plainView.ts'
+import { WESTERN_VIEW } from '../arts/western/plainView.ts'
+import { TERMS_TH, jargonCells } from './plainViews.check.ts'
 
-vi.mock('../i18n/lang', async (orig) => {
-  const real = await orig<typeof import('../i18n/lang')>()
+vi.mock('../i18n/lang.ts', async (orig) => {
+  const real = await orig<typeof import('../i18n/lang.ts')>()
   return { ...real, useLang: () => ['th', real.setLang] as const }
 })
 

@@ -1,10 +1,10 @@
-import { STARS, type Board, type Palace, type Star } from '../../core/luoshu'
-import { MOUNTAINS, ROWS, mountainLabel, norm, type NatalChart } from './flyingstars'
-import type { Sector } from './home'
-import { pick, useLang } from '../../i18n/lang'
-import { FLYINGSTARS_WORDS } from './words'
-import { PLAIN_FS_VIEW, cellKind } from './plainView'
-import { FLYINGSTARS_VIEW_WORDS as W } from './viewWords'
+import { STARS, type Board, type Palace, type Star } from '../../core/luoshu/index.ts'
+import { MOUNTAINS, ROWS, mountainLabel, norm, type NatalChart } from './flyingstars.ts'
+import type { Sector } from './home.ts'
+import { pick, useLang } from '../../i18n/lang.ts'
+import { FLYINGSTARS_WORDS } from './words.ts'
+import { PLAIN_FS_VIEW, cellKind } from './plainView.ts'
+import { FLYINGSTARS_VIEW_WORDS as W } from './viewWords.ts'
 
 
 const col = (s: Star) => ({ color: STARS[s].hex })

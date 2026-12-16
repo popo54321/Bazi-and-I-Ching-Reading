@@ -2,12 +2,12 @@
 // English is here; Thai is in words.th.ts with the same shape. The reading code
 // picks one set with pick(SAJU_WORDS, lang). Korean terms stay in Hangul and
 // Hanja in the detailed reading in both languages; plain mode has none.
-import type { Lang } from '../../i18n/lang'
-import { DAY_MASTER } from '../bazi/texts'
-import type { PillarKey } from '../bazi/pillars'
-import type { Structure } from '../bazi/strength'
-import { BRANCH_INFO, type Branch, type TenGod } from '../../core/ganzhi'
-import { BRANCH_TTI, GROUP_KO, STAGE_KO, elKo, godKo, gzKo, stageKo } from './korean'
+import type { Lang } from '../../i18n/lang.ts'
+import { DAY_MASTER } from '../bazi/texts.ts'
+import type { PillarKey } from '../bazi/pillars.ts'
+import type { Structure } from '../bazi/strength.ts'
+import { BRANCH_INFO, type Branch, type TenGod } from '../../core/ganzhi/index.ts'
+import { BRANCH_TTI, GROUP_KO, STAGE_KO, elKo, godKo, gzKo, stageKo } from './korean.ts'
 import {
   AREA_PLAIN,
   BODY_PLAIN,
@@ -26,8 +26,8 @@ import {
   energy,
   lowerFirst,
   unbracket,
-} from './plainTexts'
-import { PILLAR_KO } from './chart'
+} from './plainTexts.ts'
+import { PILLAR_KO } from './chart.ts'
 import {
   ELEMENT_FIELDS,
   ELEMENT_HEALTH,
@@ -43,12 +43,12 @@ import {
   STAGE_TEXT,
   VERDICT_KO,
   godText,
-} from './texts'
-import { TH } from './words.th'
-import { andList as list } from '../../core/text'
-import type { SajuWords } from './words.types'
+} from './texts.ts'
+import { TH } from './words.th.ts'
+import { andList as list } from '../../core/text/index.ts'
+import type { SajuWords } from './words.types.ts'
 
-export type { StrengthFacts, Season, YongsinFacts, PatternFacts, LuckLine, SajuWords } from './words.types'
+export type { StrengthFacts, Season, YongsinFacts, PatternFacts, LuckLine, SajuWords } from './words.types.ts'
 
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
 const pk = (k: PillarKey) => `${PILLAR_KO[k].ko} (${PILLAR_KO[k].en.toLowerCase()} pillar)`

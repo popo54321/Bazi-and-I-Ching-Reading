@@ -1,7 +1,7 @@
 // Numerology's words on the Compatibility page. match/words.ts and match/plainView.ts
 // take these fields into their word sets (MatchWords, MatchPlainWords).
-import { andList as list } from '../../core/text'
-import { THEME } from './texts'
+import { andList as list } from '../../core/text/index.ts'
+import { THEME } from './texts.ts'
 
 export interface NumerologyMatchWords {
   numberHead: (what: string, a: string, na: string, b: string, nb: string) => string

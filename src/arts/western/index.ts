@@ -1,17 +1,17 @@
 // Western astrology's registry entry (docs/architecture.md, section 8): everything the pages
 // read about the art. No React here: the view and the calendar are in arts/views.ts and
 // arts/calendars.ts, so the registry stays free of React and the built style sheet keeps its order.
-import { systemInfo } from '../../systems/systems'
-import { SYSTEMS_TH } from '../../systems/systems.th'
-import type { ArtModule } from '../types'
-import { western as articleEn } from './article'
-import { western as articleTh } from './article.th'
-import { westernBase } from './base'
-import { westernExport } from './export'
-import { westernDay } from './goodDays'
-import { westernPerson } from './lucky'
-import { westernMatch } from './match'
-import { yearEvents, yearMonth } from './yearAhead'
+import { systemInfo } from '../../systems/systems.ts'
+import { SYSTEMS_TH } from '../../systems/systems.th.ts'
+import type { ArtModule } from '../types.ts'
+import { western as articleEn } from './article.ts'
+import { western as articleTh } from './article.th.ts'
+import { westernBase } from './base.ts'
+import { westernExport } from './export.ts'
+import { westernDay } from './goodDays.ts'
+import { westernPerson } from './lucky.ts'
+import { westernMatch } from './match.ts'
+import { yearEvents, yearMonth } from './yearAhead.ts'
 
 export const western: ArtModule = {
   ...westernBase,

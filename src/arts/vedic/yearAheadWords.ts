@@ -1,8 +1,8 @@
 // Hindu astrology's words on the Year ahead page (yearahead/words.ts puts them under `vedic`).
 // The plain words come from the art's own planetPlain set, so the page says what Readings says.
-import type { YMD } from '../../core/time'
-import type { Graha } from './vedic'
-import { VEDIC_WORDS } from './words'
+import type { YMD } from '../../core/time/index.ts'
+import type { Graha } from './vedic.ts'
+import { VEDIC_WORDS } from './words.ts'
 
 /** How strong a dasha lord is in the chart. */
 export type Strength = 'strong' | 'mixed' | 'weak'

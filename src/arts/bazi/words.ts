@@ -3,22 +3,22 @@
 // with the same shape. The code picks one set with pick(BAZI_WORDS, lang).
 // The English tables stay in texts.ts, plain.ts, strength.ts and stars.ts,
 // and EN points at them, so other code that imports them keeps working.
-import type { Lang } from '../../i18n/lang'
-import { LIFE_STAGE_EN } from '../../chart/engine/chart'
-import { BRANCH_INFO, TEN_GOD_EN, type Branch, type Element, type TenGod } from '../../core/ganzhi'
-import { STAR_INFO } from './stars'
-import { STRENGTH_NOTE } from './strength'
-import type { PillarKey } from './pillars'
-import { DAY_MASTER, ELEMENT_LIFE, PATTERN_TEXT, TEN_GOD_THEME, VERDICT_TEXT } from './texts'
+import type { Lang } from '../../i18n/lang.ts'
+import { LIFE_STAGE_EN } from '../../chart/engine/chart.ts'
+import { BRANCH_INFO, TEN_GOD_EN, type Branch, type Element, type TenGod } from '../../core/ganzhi/index.ts'
+import { STAR_INFO } from './stars.ts'
+import { STRENGTH_NOTE } from './strength.ts'
+import type { PillarKey } from './pillars.ts'
+import { DAY_MASTER, ELEMENT_LIFE, PATTERN_TEXT, TEN_GOD_THEME, VERDICT_TEXT } from './texts.ts'
 import {
   AREA_PLAIN, AREA_SHORT, ELEMENT_PLAIN, MISSING_ROLE_PLAIN, PATTERN_PLAIN, POLARITY_PLAIN, ROLE_PLAIN, STAR_PLAIN, PALACE_PLAIN, STEM_TIP, VERDICT_PLAIN, WORK_PLAIN,
   alsoList, cap, flatList, plural, selfNature,
-} from './plain'
-import { andList as list } from '../../core/text'
-import { TH } from './words.th'
-import type { SeasonState, BaziWords } from './words.types'
+} from './plain.ts'
+import { andList as list } from '../../core/text/index.ts'
+import { TH } from './words.th.ts'
+import type { SeasonState, BaziWords } from './words.types.ts'
 
-export type { SeasonState, Polarity, StrengthCase, StrengthFacts, PatternFacts, RelFacts, FlowNoteFacts, Nature, BaziWords } from './words.types'
+export type { SeasonState, Polarity, StrengthCase, StrengthFacts, PatternFacts, RelFacts, FlowNoteFacts, Nature, BaziWords } from './words.types.ts'
 
 const semi = (xs: string[]) => xs.join('; ')
 const firstItems = (s: string, n: number) => list(s.split(/, | and /).slice(0, n))

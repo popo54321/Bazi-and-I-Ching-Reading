@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { pick } from '../../i18n/lang'
-import { pairKey, phoneCheck, plateCheck } from './thaiNumbers'
-import type { NumerologyWords } from './words'
-import { NUMEROLOGY_VIEW_WORDS as W } from './viewWords'
+import { pick } from '../../i18n/lang.ts'
+import { pairKey, phoneCheck, plateCheck } from './thaiNumbers.ts'
+import type { NumerologyWords } from './words.ts'
+import { NUMEROLOGY_VIEW_WORDS as W } from './viewWords.ts'
 
 /** Checks a phone number or a car plate the common Thai way. */
 export default function NumberCheck({ w }: { w: NumerologyWords }) {

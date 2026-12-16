@@ -7,21 +7,21 @@ vi.hoisted(() => {
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(new Date('2026-12-15T05:00:00Z'))
 })
-vi.mock('../../i18n/lang', async (orig) => {
-  const real = await orig<typeof import('../../i18n/lang')>()
+vi.mock('../../i18n/lang.ts', async (orig) => {
+  const real = await orig<typeof import('../../i18n/lang.ts')>()
   return { ...real, useLang: () => [real.getLang(), real.setLang] as const }
 })
 import { renderToString } from 'react-dom/server'
-import { inLang } from '../../golden/fixtures'
-import GoodDaysView from './GoodDaysView'
-import ChartForm from '../../chart/ChartForm'
-import { BUILT_IN_PLACES } from '../../chart/engine/places'
-import { DEFAULT_FORM } from '../../chart/formState'
-import { BANGKOK } from '../../core/time'
-import { timesPlace } from './timesPlace'
-import { dayEvents } from './calendarFile'
-import { toIcs } from './ics'
-import type { DayResult } from '../../calendar/gooddays/finder'
+import { inLang } from '../../golden/fixtures.ts'
+import GoodDaysView from './GoodDaysView.tsx'
+import ChartForm from '../../chart/ChartForm.tsx'
+import { BUILT_IN_PLACES } from '../../chart/engine/places.ts'
+import { DEFAULT_FORM } from '../../chart/formState.ts'
+import { BANGKOK } from '../../core/time/index.ts'
+import { timesPlace } from './timesPlace.ts'
+import { dayEvents } from './calendarFile.ts'
+import { toIcs } from './ics.ts'
+import type { DayResult } from '../../calendar/gooddays/finder.ts'
 
 const TOKYO = BUILT_IN_PLACES.find((p) => p.name === 'Tokyo')!
 const LONDON = BUILT_IN_PLACES.find((p) => p.name === 'London')!

@@ -1,13 +1,13 @@
 // Every word of the 大六壬 leaning and page, kept apart from the rules in
 // daliuren.ts. English is here; Thai is in words.th.ts with the same shape.
 // The rules pick one set with pick(LIUREN_WORDS, lang).
-import type { Lang } from '../../i18n/lang'
-import { GENERAL_EN, KIN_EN, METHOD_EN } from './terms'
-import { ORACLE_TONE_WORD, wordsIn } from '../../core/tone'
-import { TH } from './words.th'
-import type { LiurenWords } from './words.types'
+import type { Lang } from '../../i18n/lang.ts'
+import { GENERAL_EN, KIN_EN, METHOD_EN } from './terms.ts'
+import { ORACLE_TONE_WORD, wordsIn } from '../../core/tone/index.ts'
+import { TH } from './words.th.ts'
+import type { LiurenWords } from './words.types.ts'
 
-export type { LiurenWords } from './words.types'
+export type { LiurenWords } from './words.types.ts'
 
 const STAGE_EN = ['The start', 'The middle', 'The end']
 

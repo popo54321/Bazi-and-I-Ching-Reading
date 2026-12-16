@@ -1,14 +1,14 @@
 // Good days finder: one checked case per art, each against a published source, plus the combiner.
 import { describe, expect, it } from 'vitest'
-import { computeChart } from '../../chart/engine/chart'
-import { PURPOSES } from '../purposes'
-import { gdPerson, type GdPerson } from './person'
-import { artDay, combine, findDays, rankDays } from './finder'
-import { BANGKOK } from '../../arts/vedic/panchang'
-import { pad2 } from '../../core/time'
-import { ART_ORDER, type ArtDay, type Place } from './types'
-import { isRetrograde, vocPeriods } from '../../arts/western/goodDays'
-import type { ArtId } from '../../arts/types'
+import { computeChart } from '../../chart/engine/chart.ts'
+import { PURPOSES } from '../purposes.ts'
+import { gdPerson, type GdPerson } from './person.ts'
+import { artDay, combine, findDays, rankDays } from './finder.ts'
+import { BANGKOK } from '../../arts/vedic/panchang.ts'
+import { pad2 } from '../../core/time/index.ts'
+import { ART_ORDER, type ArtDay, type Place } from './types.ts'
+import { isRetrograde, vocPeriods } from '../../arts/western/goodDays.ts'
+import type { ArtId } from '../../arts/types.ts'
 
 const birth = (year: number, month: number, day: number, hour: number, minute: number, gender: 'male' | 'female') =>
   computeChart({

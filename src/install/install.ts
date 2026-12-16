@@ -2,7 +2,7 @@
 // Chrome, Edge and Samsung Internet offer an install prompt (the
 // beforeinstallprompt event); Safari on iPhone and iPad does not, so there the
 // app shows the Share, then Add to Home Screen steps instead.
-import { createStore, useStore } from '../core/store'
+import { createStore, useStore } from '../core/store/index.ts'
 
 interface InstallPromptEvent extends Event {
   prompt: () => Promise<void>

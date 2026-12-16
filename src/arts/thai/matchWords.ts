@@ -1,6 +1,6 @@
 // Thai astrology's words on the Compatibility page. match/words.ts and match/plainView.ts
 // take these fields into their word sets (MatchWords, MatchPlainWords).
-import { DAY_PLANET_EN, DAY_PLANET_TH, SIGN_EN as THAI_SIGN_EN, S } from './thai'
+import { DAY_PLANET_EN, DAY_PLANET_TH, SIGN_EN as THAI_SIGN_EN, S } from './thai.ts'
 
 export type TaksaPlace = (typeof S.TAKSA_PLACES)[number]
 export type PairKind = 'mit' | 'sompon' | 'thatu' | 'sattru'

@@ -1,17 +1,17 @@
 // Every word of the Zi Wei Dou Shu reading, kept apart from the rules in
 // reading.ts. English is here; Thai is in words.th.ts with the same shape.
 // The reading code picks one set with pick(ZIWEI_WORDS, lang).
-import type { Lang } from '../../i18n/lang'
-import { PLAIN_AREA, PLAIN_BODY, PLAIN_STAR, plainCare, plainGood, plainIn, plainPattern, plainPeriod } from './plainTexts'
-import { AUX_TEXT, BRIGHT_TEXT, HUA_TEXT, MAIN_STAR_TEXT, MINOR_TEXT, PAIR_TEXT, PALACE_TEXT } from './texts'
-import { lunarText, noteText, type LunarDate } from './chart'
-import type { MainStar } from './stars'
-import { dayReasonText } from './flow'
-import { TH } from './words.th'
-import { andList as list } from '../../core/text'
-import type { ZiweiWords } from './words.types'
+import type { Lang } from '../../i18n/lang.ts'
+import { PLAIN_AREA, PLAIN_BODY, PLAIN_STAR, plainCare, plainGood, plainIn, plainPattern, plainPeriod } from './plainTexts.ts'
+import { AUX_TEXT, BRIGHT_TEXT, HUA_TEXT, MAIN_STAR_TEXT, MINOR_TEXT, PAIR_TEXT, PALACE_TEXT } from './texts.ts'
+import { lunarText, noteText, type LunarDate } from './chart.ts'
+import type { MainStar } from './stars.ts'
+import { dayReasonText } from './flow.ts'
+import { TH } from './words.th.ts'
+import { andList as list } from '../../core/text/index.ts'
+import type { ZiweiWords } from './words.types.ts'
 
-export type { LunarFacts, ZiweiWords } from './words.types'
+export type { LunarFacts, ZiweiWords } from './words.types.ts'
 
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
 const lc = (x: string) => x.charAt(0).toLowerCase() + x.slice(1)

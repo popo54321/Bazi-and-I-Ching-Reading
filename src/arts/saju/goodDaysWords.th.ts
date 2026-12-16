@@ -1,9 +1,9 @@
 // Thai words for Korean Saju's Good days scorer. Same shape as SAJU_GD_EN in goodDaysWords.ts.
 // The 12직 and holidays are named as the Korean calendar's Thai names them (almanac.th.ts);
 // Korean terms (손 없는 날, 12직, 삼재, 윤달, 시) stay in Hangul.
-import { ANIMAL, GOD_TH } from '../../calendar/gooddays/hours.th'
-import { HOLIDAY_TH, OFFICER_TH } from './almanac.th'
-import { SI_KO, type SajuGdWords } from './goodDaysWords'
+import { ANIMAL, GOD_TH } from '../../calendar/gooddays/hours.th.ts'
+import { HOLIDAY_TH, OFFICER_TH } from './almanac.th.ts'
+import { SI_KO, type SajuGdWords } from './goodDaysWords.ts'
 
 /** The twelve animals in branch order, as Thai names them. */
 export const ANIMAL_LIST = Object.values(ANIMAL)

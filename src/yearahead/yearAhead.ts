@@ -3,22 +3,22 @@
 // month boards, Zi Wei flowing months, numerology Personal Months), plus the dates in the window
 // when something bigger turns over (a new Chinese year or luck pillar, a dasha change, a planet's
 // return, a Korean 삼재 year, a Thai slow-planet trigger, a new Personal Year).
-import type { GdPerson } from '../calendar/gooddays/person'
-import type { YMD } from '../calendar/gooddays/types'
-import { thaiHighlights, thaiYaMonth, type Highlight } from '../arts/thai/yearAhead'
-import { pick, type Lang } from '../i18n/lang'
-import { EN, YA_WORDS } from './words'
-import type { YaWords } from './words.types'
-import { safeOr } from '../core/text'
-import { msOf } from './dates'
-import { monthNetTone } from '../core/tone'
-import { ARTS, ORDER } from '../arts/registry'
-import type { ArtId } from '../arts/ids'
+import type { GdPerson } from '../calendar/gooddays/person.ts'
+import type { YMD } from '../calendar/gooddays/types.ts'
+import { thaiHighlights, thaiYaMonth, type Highlight } from '../arts/thai/yearAhead.ts'
+import { pick, type Lang } from '../i18n/lang.ts'
+import { EN, YA_WORDS } from './words.ts'
+import type { YaWords } from './words.types.ts'
+import { safeOr } from '../core/text/index.ts'
+import { msOf } from './dates.ts'
+import { monthNetTone } from '../core/tone/index.ts'
+import { ARTS, ORDER } from '../arts/registry.ts'
+import type { ArtId } from '../arts/ids.ts'
 
-export type { Tone } from '../core/tone'
-import type { ArtMonth, YaEvent, YaMonth, YearAhead } from './types'
+export type { Tone } from '../core/tone/index.ts'
+import type { ArtMonth, YaEvent, YaMonth, YearAhead } from './types.ts'
 
-export type { ArtMonth, YaEvent, YaMonth, YearAhead } from './types'
+export type { ArtMonth, YaEvent, YaMonth, YearAhead } from './types.ts'
 
 /** What each art reads for the year, named for this page rather than for choosing days. */
 export const YA_ART: Partial<Record<ArtId, { name: string; how: string }>> = EN.art

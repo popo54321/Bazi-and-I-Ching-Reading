@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { _resetPeopleCache, addPerson, exportPeople, getPeople, importPeople, removePerson, setLocked, setMe, updatePerson } from './people'
-import { _resetMyChartCache, getMyChart } from '../arts/bazi/myChart'
-import { timeNotes } from './personChart'
-import { DEFAULT_FORM } from '../chart/formState'
+import { _resetPeopleCache, addPerson, exportPeople, getPeople, importPeople, removePerson, setLocked, setMe, updatePerson } from './people.ts'
+import { _resetMyChartCache, getMyChart } from '../arts/bazi/myChart.ts'
+import { timeNotes } from './personChart.ts'
+import { DEFAULT_FORM } from '../chart/formState.ts'
 
 const store: Record<string, string> = {}
 beforeEach(() => {

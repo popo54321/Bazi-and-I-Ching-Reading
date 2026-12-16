@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from 'vitest'
 import { renderToString } from 'react-dom/server'
-import LearnPage from './LearnPage'
-import { ARTICLES, ARTICLES_TH, articlesFor } from '../../learn/articles'
-import { itemText } from '../../learn/types'
+import LearnPage from './LearnPage.tsx'
+import { ARTICLES, ARTICLES_TH, articlesFor } from '../../learn/articles/index.ts'
+import { itemText } from '../../learn/types.ts'
 
 // Server rendering reads the language from the server snapshot (always English), so the page test forces Thai here.
-vi.mock('../../i18n/lang', async (orig) => {
-  const real = await orig<typeof import('../../i18n/lang')>()
+vi.mock('../../i18n/lang.ts', async (orig) => {
+  const real = await orig<typeof import('../../i18n/lang.ts')>()
   return { ...real, useLang: () => ['th', real.setLang] as const }
 })
 

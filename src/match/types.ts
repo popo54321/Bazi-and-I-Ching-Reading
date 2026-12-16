@@ -1,13 +1,13 @@
 // Shared types and helpers for the Compatibility page: two people compared in each art.
-import type { GdPerson } from '../calendar/gooddays/person'
-import type { NameEntry } from '../arts/numerology/names'
-import { EN } from './words'
-import type { MatchWords } from './words.types'
-import type { MatchTone } from '../core/tone'
-import type { ArtId } from '../arts/ids'
-import type { Bond, Purpose, Topic } from './kinds'
+import type { GdPerson } from '../calendar/gooddays/person.ts'
+import type { NameEntry } from '../arts/numerology/names.ts'
+import { EN } from './words.ts'
+import type { MatchWords } from './words.types.ts'
+import type { MatchTone } from '../core/tone/index.ts'
+import type { ArtId } from '../arts/ids.ts'
+import type { Bond, Purpose, Topic } from './kinds.ts'
 
-export type { Bond, Purpose, Topic } from './kinds'
+export type { Bond, Purpose, Topic } from './kinds.ts'
 
 export const PURPOSES: Purpose[] = ['love', 'business', 'coworker', 'friend', 'parent', 'siblings']
 export const bondOf = (p: Purpose): Bond => (p === 'love' ? 'love' : p === 'business' || p === 'coworker' ? 'work' : 'kin')
@@ -17,7 +17,7 @@ export const byPurpose = (purpose: Purpose, love: number, business: number) => {
   return b === 'love' ? love : b === 'work' ? business : (love + business) / 2
 }
 export const isPurpose = (x: unknown): x is Purpose => PURPOSES.includes(x as Purpose)
-export type { MatchTone } from '../core/tone'
+export type { MatchTone } from '../core/tone/index.ts'
 
 export interface MatchPerson extends GdPerson {
   /** The names saved on the Numerology page, when there are any. */

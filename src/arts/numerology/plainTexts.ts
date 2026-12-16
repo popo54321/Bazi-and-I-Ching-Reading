@@ -3,14 +3,14 @@
 // their own words. No art terms, no percentages, no foreign script, British spelling.
 // The tables are English; the Thai ones are in plainTexts.th.ts, and the
 // sentences for both languages are in words.ts and words.th.ts.
-import type { NumerologyChart } from './reading.types'
-import { inFamily, single, type Reduced } from './numerology'
-import { THAI_TOTAL } from './thaiTexts'
-import { cheiroCompound } from './texts'
-import type { PlainWords } from './words.types'
-import type { PlainNumber, PlainPart, PlainTables } from './plainTexts.types'
+import type { NumerologyChart } from './reading.types.ts'
+import { inFamily, single, type Reduced } from './numerology.ts'
+import { THAI_TOTAL } from './thaiTexts.ts'
+import { cheiroCompound } from './texts.ts'
+import type { PlainWords } from './words.types.ts'
+import type { PlainNumber, PlainPart, PlainTables } from './plainTexts.types.ts'
 
-export type { PlainNumber, PlainPart, PlainTables } from './plainTexts.types'
+export type { PlainNumber, PlainPart, PlainTables } from './plainTexts.types.ts'
 
 const P: Record<number, PlainNumber> = {
   1: {

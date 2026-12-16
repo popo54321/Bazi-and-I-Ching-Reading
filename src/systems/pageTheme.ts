@@ -2,9 +2,9 @@
 // own atlas look. Each art's own sections carry that art's theme and style on
 // their wrappers (themeStyle and data-art), so only they change.
 import { createContext, useContext, useEffect } from 'react'
-import { ATLAS, THEMES, type ArtTheme } from './themes'
-import { ART_BASE, ORDER } from '../arts/base'
-import type { ArtId } from '../arts/types'
+import { ATLAS, THEMES, type ArtTheme } from './themes.ts'
+import { ART_BASE, ORDER } from '../arts/base.ts'
+import type { ArtId } from '../arts/types.ts'
 
 /** The seal in the header, per art (the Bazi seal is the app's own). */
 export const SEALS = Object.fromEntries(ORDER.culture.map((id) => [id, ART_BASE[id].names.seal])) as Record<ArtId, string>

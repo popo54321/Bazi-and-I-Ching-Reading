@@ -7,15 +7,15 @@ vi.hoisted(() => {
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(new Date('2026-12-15T05:00:00Z'))
 })
-vi.mock('../../i18n/lang', async (orig) => {
-  const real = await orig<typeof import('../../i18n/lang')>()
+vi.mock('../../i18n/lang.ts', async (orig) => {
+  const real = await orig<typeof import('../../i18n/lang.ts')>()
   return { ...real, useLang: () => [real.getLang(), real.setLang] as const }
 })
 import { renderToString } from 'react-dom/server'
-import { inLang } from '../../golden/fixtures'
-import { CalendarView } from './BaziCalendar'
-import { atDefaults, defaultSettings, resetCalendar, resetLoses } from './calendarSettings'
-import { browserUtcOffset, getSharedSettings, setSharedSettings } from '../../shared/settings'
+import { inLang } from '../../golden/fixtures.ts'
+import { CalendarView } from './BaziCalendar.tsx'
+import { atDefaults, defaultSettings, resetCalendar, resetLoses } from './calendarSettings.ts'
+import { browserUtcOffset, getSharedSettings, setSharedSettings } from '../../shared/settings.ts'
 
 const SETTINGS = 'bazi-calendar-settings'
 const SHARED = 'bazi.shared.v1'

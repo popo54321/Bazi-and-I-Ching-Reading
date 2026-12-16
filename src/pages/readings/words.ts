@@ -1,8 +1,8 @@
 // The English words of the Readings pages. The Thai is in words.th.ts.
-import type { ReadingsPageWords } from './words.types'
-import { TH } from './words.th'
+import type { ReadingsPageWords } from './words.types.ts'
+import { TH } from './words.th.ts'
 
-export type { ReadingsPageWords } from './words.types'
+export type { ReadingsPageWords } from './words.types.ts'
 
 export const EN: ReadingsPageWords = {
   chooseATradition: 'Choose a tradition',

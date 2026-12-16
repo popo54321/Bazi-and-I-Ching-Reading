@@ -1,11 +1,11 @@
 // Everyday-English pieces for the Bazi reading's plain mode.
 // No art terms, no Chinese script, no percentages: these are read by people
 // who have never seen a birth chart. The detailed text keeps the terms.
-import type { Element, Stem, TenGod } from '../../core/ganzhi'
-import type { PillarKey } from './pillars'
-import type { Verdict } from './flow'
-import { DAY_MASTER, ELEMENT_LIFE } from './texts'
-import { andList as list } from '../../core/text'
+import type { Element, Stem, TenGod } from '../../core/ganzhi/index.ts'
+import type { PillarKey } from './pillars.ts'
+import type { Verdict } from './flow.ts'
+import { DAY_MASTER, ELEMENT_LIFE } from './texts.ts'
+import { andList as list } from '../../core/text/index.ts'
 
 /** Joins phrases that may hold "and" themselves, e.g. "x, as well as y". */
 export const alsoList = (xs: string[], joiner = ', as well as ') => xs.join(joiner)

@@ -2,10 +2,10 @@
 // year and month breakers, the afflicted directions, your Ming Gua directions and the hour
 // stars (calendar/gooddays/words.ts and words.plain.ts put them under `flyingstars`). The plain
 // set leads with everyday words and keeps the art's term after an invisible mark.
-import { enActivity, OFFICER_EN } from '../../core/almanac/almanac'
-import { addTerm, cap, joinTermed, pt, withTerm } from '../../calendar/gooddays/term'
-import { BRANCH_INFO, type Branch } from '../../core/ganzhi'
-import { PALACE_EN, STARS, type Palace, type Star } from '../../core/luoshu'
+import { enActivity, OFFICER_EN } from '../../core/almanac/almanac.ts'
+import { addTerm, cap, joinTermed, pt, withTerm } from '../../calendar/gooddays/term.ts'
+import { BRANCH_INFO, type Branch } from '../../core/ganzhi/index.ts'
+import { PALACE_EN, STARS, type Palace, type Star } from '../../core/luoshu/index.ts'
 
 export type FsStarWhy = 'ruling' | 'white' | 'scholarGood' | 'scholar' | 'quarrel' | 'robbery' | 'sickness' | 'five'
 export type FsAffliction = 'y5' | 'y2' | 'ySanSha' | 'yBreak' | 'm5' | 'm2' | 'mBreak'

@@ -1,5 +1,5 @@
 // Numerology's words on the Year ahead page (yearahead/words.ts puts them under `numerology`).
-import { PERSONAL_MONTH, PERSONAL_YEAR } from './texts'
+import { PERSONAL_MONTH, PERSONAL_YEAR } from './texts.ts'
 
 export interface NumerologyYaWords {
   monthTitle: (n: number) => string

@@ -1,6 +1,6 @@
 // The 大六壬 board as plain text, for copying into a chat.
-import { GENERAL_EN, METHOD_EN, leaning, type LiurenChart } from './daliuren'
-import { ORACLE_TONE_WORD } from '../../core/tone'
+import { GENERAL_EN, METHOD_EN, leaning, type LiurenChart } from './daliuren.ts'
+import { ORACLE_TONE_WORD } from '../../core/tone/index.ts'
 
 export function liurenText(c: LiurenChart, question?: string): string {
   const l = leaning(c)

@@ -1,11 +1,11 @@
 // Plain English for Hindu astrology on the Good days screen (ROADMAP 8e). Same shape as VEDIC_GD_EN:
 // each reason leads with everyday words, and the art's own term follows after the TERM mark
 // (src/calendar/gooddays/term.ts). Entries left as VEDIC_GD_EN were plain already.
-import { DAY_NAME } from '../../calendar/gooddays/weekdays'
-import { addTerm, cap, pt, termOf, textOf, withTerm } from '../../calendar/gooddays/term'
-import { LUNAR_MONTHS, TARAS } from './panchang'
-import { NAKSHATRAS, YOGAS, karanaName, tithiName } from './vedic'
-import { VEDIC_GD_EN, type NakClass, type VedicGdWords } from './goodDaysWords'
+import { DAY_NAME } from '../../calendar/gooddays/weekdays.ts'
+import { addTerm, cap, pt, termOf, textOf, withTerm } from '../../calendar/gooddays/term.ts'
+import { LUNAR_MONTHS, TARAS } from './panchang.ts'
+import { NAKSHATRAS, YOGAS, karanaName, tithiName } from './vedic.ts'
+import { VEDIC_GD_EN, type NakClass, type VedicGdWords } from './goodDaysWords.ts'
 
 const ord = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'}`
 const NAK_PLAIN: Record<NakClass, string> = { fixed: 'steady', movable: 'moving', fierce: 'fierce', mixed: 'mixed', swift: 'quick', soft: 'gentle', sharp: 'sharp' }

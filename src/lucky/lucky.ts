@@ -3,10 +3,10 @@
 // elements, now in src/arts/bazi/lucky.ts), Hindu (the planets, now in src/arts/vedic/lucky.ts), Western (the ruling planet, now in src/arts/western/lucky.ts), Japanese
 // (Nine Star Ki, now in src/arts/ninestar/lucky.ts) and numerology. Each art gives colours and numbers for the
 // occasions its own tradition knows; nothing is invented to fill a gap.
-import type { Tr } from '../i18n/lang'
-import type { Element } from '../core/ganzhi'
-import { GENERATES } from '../core/ganzhi'
-import type { ArtId } from '../arts/ids'
+import type { Tr } from '../i18n/lang.ts'
+import type { Element } from '../core/ganzhi/index.ts'
+import { GENERATES } from '../core/ganzhi/index.ts'
+import type { ArtId } from '../arts/ids.ts'
 
 export interface Swatch {
   hex: string

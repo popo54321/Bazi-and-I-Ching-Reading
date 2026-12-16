@@ -4,16 +4,16 @@
 // the small grey notes and the "Details" toggles passes the same check.
 import { renderToString } from 'react-dom/server'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
-import { computeChart } from '../../chart/engine/chart'
-import { gdPerson } from '../../calendar/gooddays/person'
-import { _resetPeopleCache } from '../../people/people'
-import MatchPage from './MatchPage'
-import { compare } from '../../match/match'
-import { PURPOSES, type MatchPerson } from '../../match/types'
+import { computeChart } from '../../chart/engine/chart.ts'
+import { gdPerson } from '../../calendar/gooddays/person.ts'
+import { _resetPeopleCache } from '../../people/people.ts'
+import MatchPage from './MatchPage.tsx'
+import { compare } from '../../match/match.ts'
+import { PURPOSES, type MatchPerson } from '../../match/types.ts'
 
 const state = vi.hoisted(() => ({ lang: 'en' as 'en' | 'th' }))
-vi.mock('../../i18n/lang', async (orig) => {
-  const real = await orig<typeof import('../../i18n/lang')>()
+vi.mock('../../i18n/lang.ts', async (orig) => {
+  const real = await orig<typeof import('../../i18n/lang.ts')>()
   return { ...real, useLang: () => [state.lang, real.setLang] as const }
 })
 afterEach(() => {

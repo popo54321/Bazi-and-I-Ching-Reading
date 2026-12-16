@@ -1,16 +1,16 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
-import { computeChart, LIFE_STAGE_EN, type ChartInput } from '../../chart/engine/chart'
-import ChartView from './ChartView'
-import { STAR_INFO } from './stars'
-import { TEN_GOD_EN } from '../../core/ganzhi'
-import { baziReading } from './reading'
-import { EN } from './words'
-import { LIFE_STAGE, TEN_GOD, TH } from './words.th'
-import { plainProblems } from '../../reading/plainCheck'
+import { computeChart, LIFE_STAGE_EN, type ChartInput } from '../../chart/engine/chart.ts'
+import ChartView from './ChartView.tsx'
+import { STAR_INFO } from './stars.ts'
+import { TEN_GOD_EN } from '../../core/ganzhi/index.ts'
+import { baziReading } from './reading.ts'
+import { EN } from './words.ts'
+import { LIFE_STAGE, TEN_GOD, TH } from './words.th.ts'
+import { plainProblems } from '../../reading/plainCheck.ts'
 
-vi.mock('../../i18n/lang', async (orig) => ({ ...(await orig<typeof import('../../i18n/lang')>()), useLang: () => ['th', () => {}] }))
+vi.mock('../../i18n/lang.ts', async (orig) => ({ ...(await orig<typeof import('../../i18n/lang.ts')>()), useLang: () => ['th', () => {}] }))
 
 // Words a Thai reader of plain mode would not know.
 const BANNED_TH = ['ธาตุประจำตัว', 'สิบเทพ', 'ก้านฟ้า', 'กิ่งดิน', 'ก้านแฝง', 'วัยจร', 'ปีจร', 'เสา', 'ธาตุทรัพย์', 'ธาตุอำนาจ', 'ธาตุอุปถัมภ์', 'ธาตุแสดงออก', 'ธาตุเพื่อน', 'หยิน', 'หยาง', 'ช่องว่าง', 'เลขกัว', 'นาอิม']

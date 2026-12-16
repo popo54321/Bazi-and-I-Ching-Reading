@@ -1,5 +1,5 @@
 // Trigrams and the 64 hexagrams for Plum Blossom I Ching (梅花易數).
-import type { Element } from '../../core/ganzhi'
+import type { Element } from '../../core/ganzhi/index.ts'
 
 export type Line = 0 | 1 // 0 = yin (broken), 1 = yang (solid)
 

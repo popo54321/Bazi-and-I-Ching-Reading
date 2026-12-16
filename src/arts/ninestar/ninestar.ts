@@ -3,12 +3,12 @@
 // flight, year, month and day stars) is in core/luoshu, shared with Flying Stars; it is
 // re-exported here so the art's own files keep one place to import from.
 import { Solar } from 'lunar-typescript'
-import { daysInMonth, type YMD } from '../../core/time'
-import type { ChartResult } from '../../chart/engine/chart'
-import { FLIGHT, OPPOSITE, STARS, board, dayStar, monthStar, palaceOf, solarYearMonth, yearStar, type Board, type Element, type Palace, type Star } from '../../core/luoshu'
+import { daysInMonth, type YMD } from '../../core/time/index.ts'
+import type { ChartResult } from '../../chart/engine/chart.ts'
+import { FLIGHT, OPPOSITE, STARS, board, dayStar, monthStar, palaceOf, solarYearMonth, yearStar, type Board, type Element, type Palace, type Star } from '../../core/luoshu/index.ts'
 
-export { FLIGHT, OPPOSITE, PALACE_EN, PALACE_JA, STARS, board, dayCycle, dayStar, monthStar, palaceOf, solarYearMonth, yearStar, type Board, type Element, type Palace, type Star } from '../../core/luoshu'
-export type { YMD } from '../../core/time'
+export { FLIGHT, OPPOSITE, PALACE_EN, PALACE_JA, STARS, board, dayCycle, dayStar, monthStar, palaceOf, solarYearMonth, yearStar, type Board, type Element, type Palace, type Star } from '../../core/luoshu/index.ts'
+export type { YMD } from '../../core/time/index.ts'
 
 const BRANCHES = '子丑寅卯辰巳午未申酉戌亥'
 const BRANCH_PALACE: Palace[] = ['N', 'NE', 'NE', 'E', 'SE', 'SE', 'S', 'SW', 'SW', 'W', 'NW', 'NW']

@@ -1,5 +1,5 @@
 // Everyday-English texts for the Nine Star Ki reading's plain mode: no Japanese terms, no jargon.
-import type { Palace, Star } from './ninestar'
+import type { Palace, Star } from './ninestar.ts'
 
 /** What a year or month feels like when your sign sits in each part of the square. */
 export const PERIOD_PLAIN: Record<Palace, { short: string; text: string }> = {

@@ -2,12 +2,12 @@
 // the size estimate, and the Export page rendered to HTML.
 import { beforeAll, describe, expect, it } from 'vitest'
 import { renderToString } from 'react-dom/server'
-import { computeChart } from '../../chart/engine/chart'
-import { DEFAULT_FORM } from '../../chart/formState'
-import { _resetPeopleCache, addPerson, setActive } from '../../people/people'
-import ExportPage from './ExportPage'
-import { EXPORT_ARTS, buildExport, checkRequest, estimateChars, exportTasks, type ExportRequest } from '../../export/calendar/document'
-import { presetRange, spanDays } from '../../export/calendar/range'
+import { computeChart } from '../../chart/engine/chart.ts'
+import { DEFAULT_FORM } from '../../chart/formState.ts'
+import { _resetPeopleCache, addPerson, setActive } from '../../people/people.ts'
+import ExportPage from './ExportPage.tsx'
+import { EXPORT_ARTS, buildExport, checkRequest, estimateChars, exportTasks, type ExportRequest } from '../../export/calendar/document.ts'
+import { presetRange, spanDays } from '../../export/calendar/range.ts'
 
 const mem = new Map<string, string>()
 beforeAll(() => {

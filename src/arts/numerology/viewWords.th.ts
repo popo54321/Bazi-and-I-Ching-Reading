@@ -1,5 +1,5 @@
 // The Thai words of the numerology reading views. The English is in viewWords.ts.
-import type { NumerologyViewWords } from './viewWords.types'
+import type { NumerologyViewWords } from './viewWords.types.ts'
 
 export const TH: NumerologyViewWords = {
   numerology: 'เลขศาสตร์',

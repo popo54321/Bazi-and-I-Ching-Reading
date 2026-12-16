@@ -3,12 +3,12 @@
 // English is here; Thai is in words.th.ts. Short themes reuse the arts' plain sets where they
 // have one (Bazi's godShort, the Vedic planetPlain, numerology's shortTheme, Nine Star Ki's
 // PERIOD_PLAIN); the rest are written here.
-import type { DayPlanet } from '../arts/thai/thai'
-import type { Lang } from '../i18n/lang'
-import { TH } from './words.th'
-import type { LpWords } from './words.types'
+import type { DayPlanet } from '../arts/thai/thai.ts'
+import type { Lang } from '../i18n/lang.ts'
+import { TH } from './words.th.ts'
+import type { LpWords } from './words.types.ts'
 
-export type { LpArt, LpTone, LpWords } from './words.types'
+export type { LpArt, LpTone, LpWords } from './words.types.ts'
 
 const THAI_PLANET: Record<DayPlanet, [string, string]> = {
   1: ['อาทิตย์', 'Sun'], 2: ['จันทร์', 'Moon'], 3: ['อังคาร', 'Mars'], 4: ['พุธ', 'Mercury'],

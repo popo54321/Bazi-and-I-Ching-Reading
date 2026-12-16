@@ -3,10 +3,10 @@
 // I Ching is a fortune art, so its article comes from the fortune registry
 // (Plum Blossom's entry). The Thai articles sit beside the English ones, in the
 // same shape; articlesFor picks the reader's language.
-import { pick, type Lang } from '../../i18n/lang'
-import { ARTS, ORDER } from '../../arts/registry'
-import type { Article } from '../types'
-import { ORACLE_BASE } from '../../arts/oracleBase'
+import { pick, type Lang } from '../../i18n/lang.ts'
+import { ARTS, ORDER } from '../../arts/registry.ts'
+import type { Article } from '../types.ts'
+import { ORACLE_BASE } from '../../arts/oracleBase.ts'
 
 const ICHING = ORACLE_BASE.find((o) => o.article?.en.id === 'iching')?.article
 if (!ICHING) throw new Error('The I Ching article is missing from the fortune registry')

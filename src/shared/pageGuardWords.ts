@@ -1,8 +1,8 @@
 // The English words of the page guard. The Thai is in pageGuardWords.th.ts.
-import type { PageGuardWords } from './pageGuardWords.types'
-import { TH } from './pageGuardWords.th'
+import type { PageGuardWords } from './pageGuardWords.types.ts'
+import { TH } from './pageGuardWords.th.ts'
 
-export type { PageGuardWords } from './pageGuardWords.types'
+export type { PageGuardWords } from './pageGuardWords.types.ts'
 
 export const EN: PageGuardWords = {
   thisPageHitAn: 'This page hit an error',

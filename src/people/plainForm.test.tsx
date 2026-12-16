@@ -4,12 +4,12 @@
 // notes, or in brackets after the plain words of a select option.
 import { describe, expect, it } from 'vitest'
 import { renderToString } from 'react-dom/server'
-import ProfilePage from './ProfilePage'
-import ChartForm from '../chart/ChartForm'
-import { DEFAULT_FORM } from '../chart/formState'
-import { timeNotes } from './personChart'
-import { PEOPLE, inLang, savePeople } from '../golden/fixtures'
-import type { Lang } from '../i18n/lang'
+import ProfilePage from './ProfilePage.tsx'
+import ChartForm from '../chart/ChartForm.tsx'
+import { DEFAULT_FORM } from '../chart/formState.ts'
+import { timeNotes } from './personChart.ts'
+import { PEOPLE, inLang, savePeople } from '../golden/fixtures.ts'
+import type { Lang } from '../i18n/lang.ts'
 
 const SCRIPT = /[\p{Script=Han}\p{Script=Hangul}]/u
 const TERMS = ['true solar time', 'เวลาสุริยะจริง', 'longitude', 'latitude', 'ลองจิจูด', 'ละติจูด', 'IANA', 'ทักษา', 'Bazi', 'pillar', 'Rat hour', 'ยามชวด', 'kua', 'กว้า']

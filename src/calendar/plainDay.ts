@@ -3,8 +3,8 @@
 // Chinese, Korean and feng shui calendars, and the wording of the Chinese almanac's
 // day detail. The almanac's own terms stay as small grey notes or under "Details".
 // Off the plain-Node CLI chain on purpose: nothing in days.ts, export.ts or index.ts imports it.
-import type { Lang, Tr } from '../i18n/lang'
-import type { Verdict } from '../arts/bazi/flow'
+import type { Lang, Tr } from '../i18n/lang.ts'
+import type { Verdict } from '../arts/bazi/flow.ts'
 
 /** The twelve officers as one or two everyday words for a day cell. Keyed by every spelling the calendars use. */
 const OFFICER: Record<string, { word: Tr; tone: 'good' | 'bad' | null }> = {

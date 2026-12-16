@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import type { DayResult } from '../../calendar/gooddays/finder'
-import { familyOf, groupOfArt } from '../../systems/groups'
-import { tr, type Lang } from '../../i18n/lang'
-import { WEEKDAY_TH } from '../../calendar/words.th'
-import ArtBlock from './ArtBlock'
-import { GD_GROUPS, WEEK, artInGroup, artName, gradeWord } from './choices'
-import { GOODDAYS_PAGE_WORDS as W } from './words'
-import { pick as pickWords } from '../../i18n/lang'
+import type { DayResult } from '../../calendar/gooddays/finder.ts'
+import { familyOf, groupOfArt } from '../../systems/groups.ts'
+import { tr, type Lang } from '../../i18n/lang.ts'
+import { WEEKDAY_TH } from '../../calendar/words.th.ts'
+import ArtBlock from './ArtBlock.tsx'
+import { GD_GROUPS, WEEK, artInGroup, artName, gradeWord } from './choices.ts'
+import { GOODDAYS_PAGE_WORDS as W } from './words.ts'
+import { pick as pickWords } from '../../i18n/lang.ts'
 
 const MARK: Record<string, string> = { Excellent: '★', Good: '✓', Fair: '·', Avoid: '✗' }
 

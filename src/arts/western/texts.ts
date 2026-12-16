@@ -1,4 +1,4 @@
-import type { Point, Sign } from '../../astro/ephemeris'
+import type { Point, Sign } from '../../astro/ephemeris.ts'
 
 export const SIGN_TEXT: Record<Sign, { keywords: string; profile: string; gift: string; shadow: string }> = {
   Aries: { keywords: 'bold, direct, pioneering', profile: 'You meet life head on. You like to start things, act fast and lead by doing, and you are at your best with a challenge in front of you.', gift: 'courage, energy and honesty', shadow: 'impatience, temper and dropping things once the thrill fades' },

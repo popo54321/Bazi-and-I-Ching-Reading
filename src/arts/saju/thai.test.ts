@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart, type ChartInput } from '../../chart/engine/chart'
-import { plainProblems } from '../../reading/plainCheck'
-import { sajuChart } from './chart'
-import { sajuReading } from './reading'
-import { EN } from './words'
-import { TH } from './words.th'
+import { computeChart, type ChartInput } from '../../chart/engine/chart.ts'
+import { plainProblems } from '../../reading/plainCheck.ts'
+import { sajuChart } from './chart.ts'
+import { sajuReading } from './reading.ts'
+import { EN } from './words.ts'
+import { TH } from './words.th.ts'
 
 const chart = (input: Partial<ChartInput> & Pick<ChartInput, 'date' | 'time' | 'timeZone' | 'gender'>) =>
   sajuChart(computeChart({ longitude: 127, latitude: 37.5, useTrueSolarTime: false, ziHourRule: 'next-day', ...input } as ChartInput))

@@ -1,5 +1,5 @@
 // The Thai words of the Export tab. The English is in words.ts.
-import type { ExportPageWords } from './words.types'
+import type { ExportPageWords } from './words.types.ts'
 
 export const TH: ExportPageWords = {
   enterBothDates: 'ใส่วันที่ให้ครบทั้งสองช่อง',

@@ -1,8 +1,8 @@
 // Plain words for the four-pillars grid on the chart page: an everyday name for
 // each Na Yin image and a one-line help for each row, so the grid makes sense
 // without knowing Bazi. The Chinese terms stay as small notes.
-import type { Lang } from '../../i18n/lang'
-import type { PillarKey } from './pillars'
+import type { Lang } from '../../i18n/lang.ts'
+import type { PillarKey } from './pillars.ts'
 
 export interface PlainChartWords {
   intro: string

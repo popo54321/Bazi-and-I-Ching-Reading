@@ -1,11 +1,11 @@
 // Plain words for the Zi Wei board and its notes on the Readings page, so each
 // box leads with everyday words. The Chinese star and palace names stay as
 // small grey notes and tooltips.
-import { CHANGSHENG, type PalaceName } from './chart'
-import type { Brightness, Hua, MainStar } from './stars'
-import type { ZiweiWords } from './words'
-import type { Lang } from '../../i18n/lang'
-import { PLAIN_LUCK } from '../bazi/plainLuck'
+import { CHANGSHENG, type PalaceName } from './chart.ts'
+import type { Brightness, Hua, MainStar } from './stars.ts'
+import type { ZiweiWords } from './words.ts'
+import type { Lang } from '../../i18n/lang.ts'
+import { PLAIN_LUCK } from '../bazi/plainLuck.ts'
 
 export interface ZiweiViewWords {
   /** A short everyday name for each palace, for the board. */

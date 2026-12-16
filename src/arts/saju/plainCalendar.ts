@@ -1,6 +1,6 @@
 // Plain words for the Korean calendar's day cells, legend and day detail (ROADMAP 8e).
 // The Korean terms (손 없는 날, 12직, 일진, 충) stay as small grey notes or under "Details".
-import type { Lang } from '../../i18n/lang'
+import type { Lang } from '../../i18n/lang.ts'
 
 export interface SajuCalendarWords {
   art: string

@@ -1,12 +1,12 @@
 // The Good days finder for one art or all of them together.
-import type { Lang } from '../../i18n/lang'
-import type { Purpose } from '../purposes'
-import type { GdPerson } from './person'
-import { ART_ORDER, GRADE_POINTS, round1, type ArtDay, type DayCtx, type Grade, type Place, type YMD } from './types'
-import { isoOf } from '../../core/time'
-import { dayNetGrade } from '../../core/tone'
-import { ARTS } from '../../arts/registry'
-import type { ArtId } from '../../arts/types'
+import type { Lang } from '../../i18n/lang.ts'
+import type { Purpose } from '../purposes.ts'
+import type { GdPerson } from './person.ts'
+import { ART_ORDER, GRADE_POINTS, round1, type ArtDay, type DayCtx, type Grade, type Place, type YMD } from './types.ts'
+import { isoOf } from '../../core/time/index.ts'
+import { dayNetGrade } from '../../core/tone/index.ts'
+import { ARTS } from '../../arts/registry.ts'
+import type { ArtId } from '../../arts/types.ts'
 
 export function artDay(art: ArtId, ctx: DayCtx): ArtDay | null {
   try {

@@ -1,15 +1,15 @@
 // The first page: an old adventure map of the traditions. Each culture is a
 // place on the map; tap one to read your chart the way that culture does.
-import InstallButton from '../../install/InstallButton'
+import InstallButton from '../../install/InstallButton.tsx'
 import '../../install/install.css'
 import type { KeyboardEvent } from 'react'
-import { GROUPS, groupText, saveGroupChoice, type GroupId } from '../../systems/groups'
-import { tr, useLang, type Tr } from '../../i18n/lang'
-import { usePageArt } from '../../systems/pageTheme'
-import { useActivePerson } from '../../people/usePerson'
-import { DEFAULT_FORM } from '../../chart/formState'
+import { GROUPS, groupText, saveGroupChoice, type GroupId } from '../../systems/groups.ts'
+import { tr, useLang, type Tr } from '../../i18n/lang.ts'
+import { usePageArt } from '../../systems/pageTheme.ts'
+import { useActivePerson } from '../../people/usePerson.ts'
+import { DEFAULT_FORM } from '../../chart/formState.ts'
 import './atlas.css'
-import { HOME_PAGE_WORDS as UI_WORDS } from './words'
+import { HOME_PAGE_WORDS as UI_WORDS } from './words.ts'
 
 interface Place {
   group: GroupId

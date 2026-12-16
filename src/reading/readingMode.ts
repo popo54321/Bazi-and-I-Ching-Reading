@@ -1,7 +1,7 @@
 // Plain English or full detail: one choice for every reading on the page,
 // kept in this browser. Plain English is the default, so a newcomer sees
 // everyday words first and the technical detail only when they ask for it.
-import { KEYS, createStore, read, useStore, write } from '../core/store'
+import { KEYS, createStore, read, useStore, write } from '../core/store/index.ts'
 
 export type ReadingMode = 'plain' | 'detail'
 

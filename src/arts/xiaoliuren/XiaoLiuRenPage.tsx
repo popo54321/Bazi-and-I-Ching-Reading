@@ -1,15 +1,15 @@
 // The 小六壬 page: count the lunar month, day and hour round six places on the hand.
 import { useState } from 'react'
-import CopyText from '../../systems/CopyText'
-import { pick, useLang } from '../../i18n/lang'
-import { Note } from '../../systems/PlainTerm'
-import { castByTime, countPalaces, PALACES, XLR_TOPICS, type Moment, type XlrResult, type XlrTopic } from './xiaoliuren'
-import { EN, XLR_WORDS } from './words'
+import CopyText from '../../systems/CopyText.tsx'
+import { pick, useLang } from '../../i18n/lang.ts'
+import { Note } from '../../systems/PlainTerm.tsx'
+import { castByTime, countPalaces, PALACES, XLR_TOPICS, type Moment, type XlrResult, type XlrTopic } from './xiaoliuren.ts'
+import { EN, XLR_WORDS } from './words.ts'
 import '../plum/plum.css'
 import '../../people/people.css'
 import './xiaoliuren.css'
-import { pad2 } from '../../core/time'
-import { XIAOLIUREN_PAGE_WORDS as W } from './pageWords'
+import { pad2 } from '../../core/time/index.ts'
+import { XIAOLIUREN_PAGE_WORDS as W } from './pageWords.ts'
 
 function nowMoment(): Moment {
   const d = new Date()

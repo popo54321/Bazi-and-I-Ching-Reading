@@ -1,6 +1,6 @@
 // The four palaces of a Bazi chart: Conception (胎元), Breath (胎息), Life (命宮) and Body (身宮).
-import { BRANCHES, STEMS, type Branch, type Stem } from '../../core/ganzhi'
-import type { PillarKey, SimplePillar } from './pillars'
+import { BRANCHES, STEMS, type Branch, type Stem } from '../../core/ganzhi/index.ts'
+import type { PillarKey, SimplePillar } from './pillars.ts'
 
 // ---------- Palaces: Conception (胎元), Breath (胎息), Life (命宮), Body (身宮) ----------
 

@@ -1,6 +1,6 @@
 // Nine Star Ki's words on the Year ahead page (yearahead/words.ts puts them under `ninestar`).
-import { PALACE_EN, type Palace } from './ninestar'
-import { PERIOD_PLAIN } from './plainTexts'
+import { PALACE_EN, type Palace } from './ninestar.ts'
+import { PERIOD_PLAIN } from './plainTexts.ts'
 
 export interface NineStarYaWords {
   monthTitle: (p: Palace) => string

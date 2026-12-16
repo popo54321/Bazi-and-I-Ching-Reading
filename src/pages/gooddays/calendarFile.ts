@@ -1,7 +1,7 @@
 // Good days and Today as calendar events, for a calendar file a phone can open.
-import type { DayResult } from '../../calendar/gooddays/finder'
-import { ART_NAMES, type ArtDay, type Place, type TimeSlot, type YMD } from '../../calendar/gooddays/types'
-import { bestStretch, goodStretches, hhmmWrap, type IcsEvent } from './ics'
+import type { DayResult } from '../../calendar/gooddays/finder.ts'
+import { ART_NAMES, type ArtDay, type Place, type TimeSlot, type YMD } from '../../calendar/gooddays/types.ts'
+import { bestStretch, goodStretches, hhmmWrap, type IcsEvent } from './ics.ts'
 
 export type EventShape = 'day' | 'best'
 

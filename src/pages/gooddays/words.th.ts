@@ -1,5 +1,5 @@
 // The Thai words of the Good days page. The English is in words.ts.
-import type { GooddaysPageWords } from './words.types'
+import type { GooddaysPageWords } from './words.types.ts'
 
 export const TH: GooddaysPageWords = {
   whatFor: 'ทำอะไร',

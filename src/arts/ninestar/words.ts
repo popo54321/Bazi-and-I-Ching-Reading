@@ -1,16 +1,16 @@
 // Every word of the Nine Star Ki reading, kept apart from the rules in
 // reading.ts. English is here; Thai is in words.th.ts with the same shape.
 // The reading code picks one set with pick(NINESTAR_WORDS, lang).
-import type { Lang } from '../../i18n/lang'
-import type { Star } from './ninestar'
-import { PALACE_EN, STARS } from './ninestar'
-import { MONTH_FULL, NUMBER_WORD, PERIOD_PLAIN, homeSpot } from './plainTexts'
-import { ELEMENT_EN, KEISHA_TEXT, PALACE_THEME, RELATION_TEXT, STAR_TEXT } from './texts'
-import { TH } from './words.th'
-import { andList as list } from '../../core/text'
-import type { NineStarWords } from './words.types'
+import type { Lang } from '../../i18n/lang.ts'
+import type { Star } from './ninestar.ts'
+import { PALACE_EN, STARS } from './ninestar.ts'
+import { MONTH_FULL, NUMBER_WORD, PERIOD_PLAIN, homeSpot } from './plainTexts.ts'
+import { ELEMENT_EN, KEISHA_TEXT, PALACE_THEME, RELATION_TEXT, STAR_TEXT } from './texts.ts'
+import { TH } from './words.th.ts'
+import { andList as list } from '../../core/text/index.ts'
+import type { NineStarWords } from './words.types.ts'
 
-export type { PeriodDirs, NineStarWords } from './words.types'
+export type { PeriodDirs, NineStarWords } from './words.types.ts'
 
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
 const byStar = <T,>(f: (s: Star) => T) => Object.fromEntries(([1, 2, 3, 4, 5, 6, 7, 8, 9] as Star[]).map((s) => [s, f(s)])) as Record<Star, T>

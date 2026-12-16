@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart, type ChartInput } from '../../chart/engine/chart'
-import { BRANCHES } from '../../core/ganzhi'
-import { findPatterns } from './patterns'
-import { ziweiReading, ziweiText } from './reading'
-import { buildZiwei, starPos, ziweiChart, type ZiweiChart } from './chart'
-import { ziweiPos } from './stars'
-import { flowDay, flowMonth, monthPalace, periodFor } from './flow'
+import { computeChart, type ChartInput } from '../../chart/engine/chart.ts'
+import { BRANCHES } from '../../core/ganzhi/index.ts'
+import { findPatterns } from './patterns.ts'
+import { ziweiReading, ziweiText } from './reading.ts'
+import { buildZiwei, starPos, ziweiChart, type ZiweiChart } from './chart.ts'
+import { ziweiPos } from './stars.ts'
+import { flowDay, flowMonth, monthPalace, periodFor } from './flow.ts'
 
 const at = (c: ZiweiChart, star: string) => BRANCHES[starPos(c, star)]
 const MAIN = ['紫微', '天機', '太陽', '武曲', '天同', '廉貞', '天府', '太陰', '貪狼', '巨門', '天相', '天梁', '七殺', '破軍']
@@ -178,8 +178,8 @@ describe('views', () => {
   it('render without errors', async () => {
     const { renderToString } = await import('react-dom/server')
     const { createElement } = await import('react')
-    const { default: ZiweiView } = await import('./ZiweiView')
-    const { default: ZiweiCalendar } = await import('./ZiweiCalendar')
+    const { default: ZiweiView } = await import('./ZiweiView.tsx')
+    const { default: ZiweiCalendar } = await import('./ZiweiCalendar.tsx')
     const html = renderToString(createElement(ZiweiView, { chart: computeChart(base), name: 'Po' }))
     expect(html).toContain('紫微斗數')
     expect(html).toContain('命宮')

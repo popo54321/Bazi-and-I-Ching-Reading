@@ -1,7 +1,7 @@
-import { pick, type Lang } from '../../i18n/lang'
-import { NINESTAR_WORDS } from './words'
-import { STARS, type Board as B, type DirectionInfo, type Palace, type Star } from './ninestar'
-import { PLAIN_NS_VIEW, plainWhy } from './plainView'
+import { pick, type Lang } from '../../i18n/lang.ts'
+import { NINESTAR_WORDS } from './words.ts'
+import { STARS, type Board as B, type DirectionInfo, type Palace, type Star } from './ninestar.ts'
+import { PLAIN_NS_VIEW, plainWhy } from './plainView.ts'
 
 /** Japanese layout: south at the top. */
 const ROWS: Palace[][] = [

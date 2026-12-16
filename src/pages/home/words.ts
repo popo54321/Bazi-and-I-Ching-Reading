@@ -1,8 +1,8 @@
 // The English words of the Atlas home page. The Thai is in words.th.ts.
-import type { HomePageWords } from './words.types'
-import { TH } from './words.th'
+import type { HomePageWords } from './words.types.ts'
+import { TH } from './words.th.ts'
 
-export type { HomePageWords } from './words.types'
+export type { HomePageWords } from './words.types.ts'
 
 export const EN: HomePageWords = {
   theWest: 'The West',

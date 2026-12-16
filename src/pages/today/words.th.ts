@@ -1,5 +1,5 @@
 // The Thai words of the Today page. The English is in words.ts.
-import type { TodayPageWords } from './words.types'
+import type { TodayPageWords } from './words.types.ts'
 
 export const TH: TodayPageWords = {
   todayOverall: 'ภาพรวมวันนี้:',

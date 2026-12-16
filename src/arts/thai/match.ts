@@ -1,14 +1,14 @@
 // Compatibility in Thai astrology: the birth-day planets as a Thai pair, each one's place
 // in the other's ทักษา, and the rising (or Moon) signs.
-import { pick, type Lang } from '../../i18n/lang'
-import { MATCH_WORDS } from '../../match/words'
-import type { MatchWords } from '../../match/words.types'
-import { MATCH_PLAIN } from '../../match/plainView'
-import type { MatchPlainWords } from '../../match/plainView.types'
-import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint } from '../../match/types'
-import type { Purpose } from '../../match/kinds'
-import { thaiChart, S } from './thai'
-import type { SignKind, TaksaPlace } from './matchWords'
+import { pick, type Lang } from '../../i18n/lang.ts'
+import { MATCH_WORDS } from '../../match/words.ts'
+import type { MatchWords } from '../../match/words.types.ts'
+import { MATCH_PLAIN } from '../../match/plainView.ts'
+import type { MatchPlainWords } from '../../match/plainView.types.ts'
+import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint } from '../../match/types.ts'
+import type { Purpose } from '../../match/kinds.ts'
+import { thaiChart, S } from './thai.ts'
+import type { SignKind, TaksaPlace } from './matchWords.ts'
 
 const PLACE: Record<TaksaPlace, Record<Purpose, number>> = {
   บริวาร: { love: 4, business: 4, coworker: 6, friend: 6, parent: 8, siblings: 8 },

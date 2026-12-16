@@ -1,10 +1,10 @@
-import type { GdPerson } from '../../calendar/gooddays/person'
-import type { YMD } from '../../core/time'
-import { type Tr } from '../../i18n/lang'
-import { dayLuck } from '../../lucky/forPerson'
-import { LuckList } from '../../lucky/LuckView'
-import { TODAY_PAGE_WORDS as W } from './words'
-import { pick as pickWords } from '../../i18n/lang'
+import type { GdPerson } from '../../calendar/gooddays/person.ts'
+import type { YMD } from '../../core/time/index.ts'
+import { type Tr } from '../../i18n/lang.ts'
+import { dayLuck } from '../../lucky/forPerson.ts'
+import { LuckList } from '../../lucky/LuckView.tsx'
+import { TODAY_PAGE_WORDS as W } from './words.ts'
+import { pick as pickWords } from '../../i18n/lang.ts'
 
 /** Lucky colours and numbers for the day, for the person or in general. */
 export default function DayLuck({ pick, person, whoName, date, weekday }: { pick: (today: Tr, other: Tr) => string; person: GdPerson | null; whoName: string | undefined; date: YMD; weekday: number }) {

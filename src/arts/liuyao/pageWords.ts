@@ -1,8 +1,8 @@
 // The English words of the 六爻 page. The Thai is in pageWords.th.ts.
-import type { LiuyaoPageWords } from './pageWords.types'
-import { TH } from './pageWords.th'
+import type { LiuyaoPageWords } from './pageWords.types.ts'
+import { TH } from './pageWords.th.ts'
 
-export type { LiuyaoPageWords } from './pageWords.types'
+export type { LiuyaoPageWords } from './pageWords.types.ts'
 
 export const EN: LiuyaoPageWords = {
   noHeads: 'no heads',

@@ -1,8 +1,8 @@
 // Bazi's words on the Compatibility page (合婚): the day masters, what each is to the other (Ten
 // Gods), the elements each brings and the day and year branches. match/words.ts and
 // match/plainView.ts take these fields into their word sets (MatchWords, MatchPlainWords).
-import { BRANCH_INFO, ELEMENT_CN, TEN_GOD_EN, type Branch, type Element, type TenGod } from '../../core/ganzhi'
-import type { BranchKind } from '../../match/kinds'
+import { BRANCH_INFO, ELEMENT_CN, TEN_GOD_EN, type Branch, type Element, type TenGod } from '../../core/ganzhi/index.ts'
+import type { BranchKind } from '../../match/kinds.ts'
 
 /** What one day master is to the other, after the head: a tail in plain words, without a full stop. */
 type GodLines = Record<TenGod, (me: string, other: string) => string>

@@ -1,5 +1,5 @@
 // The Thai words of the Zi Wei calendar. The English is in calendarWords.ts.
-import type { ZiweiCalendarWords } from './calendarWords.types'
+import type { ZiweiCalendarWords } from './calendarWords.types.ts'
 
 export const TH: ZiweiCalendarWords = {
   thisPerson: 'คนนี้',

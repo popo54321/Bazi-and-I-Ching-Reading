@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react'
-import NumberInput from '../../shared/NumberInput'
-import type { ChartResult } from '../../chart/engine/chart'
-import { activePerson, usePeople } from '../../people/people'
-import ReadingView from '../../reading/ReadingView'
-import CopyText from '../../systems/CopyText'
-import { solarYearMonth } from '../../core/luoshu'
+import NumberInput from '../../shared/NumberInput.tsx'
+import type { ChartResult } from '../../chart/engine/chart.ts'
+import { activePerson, usePeople } from '../../people/people.ts'
+import ReadingView from '../../reading/ReadingView.tsx'
+import CopyText from '../../systems/CopyText.tsx'
+import { solarYearMonth } from '../../core/luoshu/index.ts'
 import {
   BAD_MANSIONS,
   GOOD_MANSIONS,
@@ -23,16 +23,16 @@ import {
   type MansionStar,
   type Palace,
   type Star,
-} from './flyingstars'
-import { MountainRing, NatalGrid } from './FsGrid'
-import { homeChart, loadHomes, newHomeId, readSectors, saveHomes, visitKinds, type Home, type Sector } from './home'
-import { chartSummary, flyingStarsReading, flyingStarsText } from './reading'
-import { PALACE_ZH } from './texts'
-import { FLYINGSTARS_WORDS } from './words'
-import { PLAIN_FS_VIEW, cellKind } from './plainView'
-import { pick, useLang } from '../../i18n/lang'
+} from './flyingstars.ts'
+import { MountainRing, NatalGrid } from './FsGrid.tsx'
+import { homeChart, loadHomes, newHomeId, readSectors, saveHomes, visitKinds, type Home, type Sector } from './home.ts'
+import { chartSummary, flyingStarsReading, flyingStarsText } from './reading.ts'
+import { PALACE_ZH } from './texts.ts'
+import { FLYINGSTARS_WORDS } from './words.ts'
+import { PLAIN_FS_VIEW, cellKind } from './plainView.ts'
+import { pick, useLang } from '../../i18n/lang.ts'
 import './flyingstars.css'
-import { FLYINGSTARS_VIEW_WORDS as W } from './viewWords'
+import { FLYINGSTARS_VIEW_WORDS as W } from './viewWords.ts'
 
 const PERIODS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as Star[]
 

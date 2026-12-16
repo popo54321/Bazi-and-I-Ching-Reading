@@ -1,7 +1,7 @@
 // The shapes of the words in words.ts, as types only. The Thai words import them
 // from here, so the English and Thai files no longer import each other.
-import type { Palace, Relation, Star } from './ninestar'
-import type { StarText } from './texts'
+import type { Palace, Relation, Star } from './ninestar.ts'
+import type { StarText } from './texts.ts'
 
 export interface PeriodDirs {
   best: string[]

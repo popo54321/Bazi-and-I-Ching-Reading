@@ -2,7 +2,7 @@
 // splits the day into hours. Each art's slot builder attaches one of these to
 // every slot, so the Today and Good days lists say in each row what the hour
 // suits, beside the art's own name for it and the reason for its rating.
-import type { Tr } from '../../i18n/lang'
+import type { Tr } from '../../i18n/lang.ts'
 
 /** The twelve hour gods of the Chinese and Korean almanacs, under every spelling the almanacs use. */
 const GOD: Record<string, Tr> = {

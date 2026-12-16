@@ -1,9 +1,9 @@
 // Plain-English mode for the Vedic reading: everyday words for someone who has
 // never heard of Indian astrology. Built from the same chart values as the
 // detailed text, so the verdicts agree. No Sanskrit terms, no art jargon.
-import { GRAHAS, aspects, SIGN_LORD, WEEKDAY_EN, g, houseFrom, karanaName, lordOfHouse, type Graha, type VedicChart } from './vedic'
-import type { VedicExtras } from './reading.types'
-import type { VedicWords } from './words.types'
+import { GRAHAS, aspects, SIGN_LORD, WEEKDAY_EN, g, houseFrom, karanaName, lordOfHouse, type Graha, type VedicChart } from './vedic.ts'
+import type { VedicExtras } from './reading.types.ts'
+import type { VedicWords } from './words.types.ts'
 
 type Strength = 'strong' | 'weak' | 'mixed'
 type StrengthFn = (c: VedicChart, p: Graha) => Strength

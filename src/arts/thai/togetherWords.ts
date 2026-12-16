@@ -1,7 +1,7 @@
 // Thai astrology's words on the Read together card (systems/togetherWords.ts puts them under `thai`).
-import { DAY_PLANET_EN, SIGN_EN as THAI_SIGN_EN, type DayPlanet, type YMD } from './thai'
-import { fmtDate as thaiDate } from './reading'
-import { WEEKDAY_TEXT } from './texts'
+import { DAY_PLANET_EN, SIGN_EN as THAI_SIGN_EN, type DayPlanet, type YMD } from './thai.ts'
+import { fmtDate as thaiDate } from './reading.ts'
+import { WEEKDAY_TEXT } from './texts.ts'
 
 export interface ThaiTogetherWords {
   born: string

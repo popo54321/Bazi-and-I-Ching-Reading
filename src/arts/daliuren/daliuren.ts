@@ -6,16 +6,16 @@
 // (孟 before 仲 before 季; on a tie, a yang day takes the stem's lesson and a yin day the branch's)
 // rather than by counting each step of harm.
 import { Solar } from 'lunar-typescript'
-import { BRANCHES, BRANCH_INFO, CONTROLS, GENERATES, STEMS, STEM_INFO, type Branch, type Element, type Stem } from '../../core/ganzhi'
-import { pick, type Lang } from '../../i18n/lang'
-import { LIUREN_WORDS } from './words'
-import type { LiurenWords } from './words.types'
-import { GENERAL_EN, GENERAL_NAME, type GeneralName, type Kin, type Method } from './terms'
-import type { Rel, Lesson, Transmission, Moment, LiurenChart, LrTone, LrPoint } from './daliuren.types'
+import { BRANCHES, BRANCH_INFO, CONTROLS, GENERATES, STEMS, STEM_INFO, type Branch, type Element, type Stem } from '../../core/ganzhi/index.ts'
+import { pick, type Lang } from '../../i18n/lang.ts'
+import { LIUREN_WORDS } from './words.ts'
+import type { LiurenWords } from './words.types.ts'
+import { GENERAL_EN, GENERAL_NAME, type GeneralName, type Kin, type Method } from './terms.ts'
+import type { Rel, Lesson, Transmission, Moment, LiurenChart, LrTone, LrPoint } from './daliuren.types.ts'
 
-export type { Rel, Lesson, Transmission, Moment, LiurenChart, LrTone, LrPoint } from './daliuren.types'
+export type { Rel, Lesson, Transmission, Moment, LiurenChart, LrTone, LrPoint } from './daliuren.types.ts'
 
-export { GENERAL_EN, GENERAL_NAME, KIN_EN, METHOD_EN, type GeneralName, type Kin, type Method } from './terms'
+export { GENERAL_EN, GENERAL_NAME, KIN_EN, METHOD_EN, type GeneralName, type Kin, type Method } from './terms.ts'
 
 const bi = (b: Branch) => BRANCHES.indexOf(b)
 const br = (n: number) => BRANCHES[((n % 12) + 12) % 12]

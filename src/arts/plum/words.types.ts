@@ -1,10 +1,10 @@
 // The shapes of the words in words.ts, as types only. The Thai words import them
 // from here, so the English and Thai files no longer import each other.
-import type { Element } from '../../core/ganzhi'
-import type { CastInput, CastSteps, Relation, Strength, Tone } from './cast'
-import type { Hexagram, Trigram } from './data'
-import type { SignGroup } from './signs'
-import type { Topic } from './texts'
+import type { Element } from '../../core/ganzhi/index.ts'
+import type { CastInput, CastSteps, Relation, Strength, Tone } from './cast.ts'
+import type { Hexagram, Trigram } from './data.ts'
+import type { SignGroup } from './signs.ts'
+import type { Topic } from './texts.ts'
 
 export interface PlumWords {
   /** The hexagram's name beside its Chinese, e.g. "Retreat". */

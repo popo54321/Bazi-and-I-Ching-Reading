@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart, type ChartInput } from '../../chart/engine/chart'
-import { plainProblems } from '../../reading/plainCheck'
-import type { Reading } from '../../reading/types'
-import type { NameEntry } from './names'
-import { numerologyChart, numerologyReading } from './reading'
+import { computeChart, type ChartInput } from '../../chart/engine/chart.ts'
+import { plainProblems } from '../../reading/plainCheck.ts'
+import type { Reading } from '../../reading/types.ts'
+import type { NameEntry } from './names.ts'
+import { numerologyChart, numerologyReading } from './reading.ts'
 
 // Numerology words a newcomer would not know. Plain mode must not use them.
 const BANNED = [

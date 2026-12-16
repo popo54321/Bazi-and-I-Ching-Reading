@@ -1,12 +1,12 @@
 // Numerology's section of the calendar export.
-import { byMonths, cached, type ExportPerson } from '../../export/calendar/context'
-import { WEEKDAY, monthsOf, type DayRef } from '../../export/calendar/range'
-import type { ArtExport } from '../../export/calendar/arts/types'
-import { isoOf } from '../../core/time'
-import { numerologyMonth, type NumDay } from './calendarDays'
-import { ageOn, cycleAt, cycleLabel, dateNumbers, label, personalMonth, personalYear, universalMonth, universalYear, type DateNumbers } from './numerology'
-import { numerologyChart, numerologyReading, numerologyText } from './reading'
-import { DAY_SUITS, PERSONAL_MONTH, PERSONAL_YEAR, THEME } from './texts'
+import { byMonths, cached, type ExportPerson } from '../../export/calendar/context.ts'
+import { WEEKDAY, monthsOf, type DayRef } from '../../export/calendar/range.ts'
+import type { ArtExport } from '../../export/calendar/arts/types.ts'
+import { isoOf } from '../../core/time/index.ts'
+import { numerologyMonth, type NumDay } from './calendarDays.ts'
+import { ageOn, cycleAt, cycleLabel, dateNumbers, label, personalMonth, personalYear, universalMonth, universalYear, type DateNumbers } from './numerology.ts'
+import { numerologyChart, numerologyReading, numerologyText } from './reading.ts'
+import { DAY_SUITS, PERSONAL_MONTH, PERSONAL_YEAR, THEME } from './texts.ts'
 
 const wd = (d: DayRef) => `${d.iso} ${WEEKDAY[d.weekday]}`
 

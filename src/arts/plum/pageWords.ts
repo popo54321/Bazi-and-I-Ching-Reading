@@ -1,8 +1,8 @@
 // The English words of the Plum Blossom page. The Thai is in pageWords.th.ts.
-import type { PlumPageWords } from './pageWords.types'
-import { TH } from './pageWords.th'
+import type { PlumPageWords } from './pageWords.types.ts'
+import { TH } from './pageWords.th.ts'
 
-export type { PlumPageWords } from './pageWords.types'
+export type { PlumPageWords } from './pageWords.types.ts'
 
 export const EN: PlumPageWords = {
   situation: 'Situation',

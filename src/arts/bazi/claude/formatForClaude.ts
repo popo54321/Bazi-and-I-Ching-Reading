@@ -2,8 +2,8 @@
 // human-readable chart, and a machine-readable JSON block.
 // The JSON block (`buildClaudePayload`) is the stable contract a future Claude
 // connector can return as-is, so keep `schema` versioned and only add fields.
-import type { BaziChartInput, ExportOptions } from "./types";
-import { deriveChart, type DerivedPillar } from "./derive";
+import type { BaziChartInput, ExportOptions } from "./types.ts";
+import { deriveChart, type DerivedPillar } from "./derive.ts";
 
 export const SCHEMA_VERSION = "bazi-chart/v1" as const;
 

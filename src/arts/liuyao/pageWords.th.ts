@@ -1,5 +1,5 @@
 // The Thai words of the 六爻 page. The English is in pageWords.ts.
-import type { LiuyaoPageWords } from './pageWords.types'
+import type { LiuyaoPageWords } from './pageWords.types.ts'
 
 export const TH: LiuyaoPageWords = {
   noHeads: 'ไม่มีหัว',

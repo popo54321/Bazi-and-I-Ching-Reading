@@ -1,17 +1,17 @@
 // Advice for a compatibility result: what works, what to watch and what to do about it, and who
 // suits which role. Built from the points every art already found, plus a few chart facts.
 import type { TaksaPlace } from 'suriyayatra'
-import { tenGod, type Stem, type TenGod } from '../core/ganzhi'
-import { relation, type Relation } from '../arts/ninestar/ninestar'
-import { thaiChart, S } from '../arts/thai/thai'
-import { pick, type Lang } from '../i18n/lang'
-import type { Match } from './match'
-import { bondOf, type MatchPerson } from './types'
-import type { Bond, Purpose, Topic } from './kinds'
-import { ADVICE_WORDS, type AdviceWords } from './advice.words'
-import type { Role, Advice } from './advice.types'
+import { tenGod, type Stem, type TenGod } from '../core/ganzhi/index.ts'
+import { relation, type Relation } from '../arts/ninestar/ninestar.ts'
+import { thaiChart, S } from '../arts/thai/thai.ts'
+import { pick, type Lang } from '../i18n/lang.ts'
+import type { Match } from './match.ts'
+import { bondOf, type MatchPerson } from './types.ts'
+import type { Bond, Purpose, Topic } from './kinds.ts'
+import { ADVICE_WORDS, type AdviceWords } from './advice.words.ts'
+import type { Role, Advice } from './advice.types.ts'
 
-export type { Role, Advice } from './advice.types'
+export type { Role, Advice } from './advice.types.ts'
 
 type Vote = { who: 0 | 1; role: Role }
 

@@ -1,12 +1,12 @@
 // Numerology on the Year ahead page: each month's Personal Month, and the new Personal Year
 // on 1 January when it falls in the window. yearahead/yearAhead.ts reads these through the
 // registry, in its ORDER.yearAhead place.
-import type { GdPerson } from '../../calendar/gooddays/person'
-import type { YMD } from '../../core/time'
-import { msOf, ymdOf } from '../../yearahead/dates'
-import type { ArtMonth, YaEvent } from '../../yearahead/types'
-import type { YaWords } from '../../yearahead/words.types'
-import { personalMonth, personalYear } from './numerology'
+import type { GdPerson } from '../../calendar/gooddays/person.ts'
+import type { YMD } from '../../core/time/index.ts'
+import { msOf, ymdOf } from '../../yearahead/dates.ts'
+import type { ArtMonth, YaEvent } from '../../yearahead/types.ts'
+import type { YaWords } from '../../yearahead/words.types.ts'
+import { personalMonth, personalYear } from './numerology.ts'
 
 export function numerologyMonth(p: GdPerson, ym: { year: number; month: number }, w: YaWords): ArtMonth {
   const n = personalMonth(p.birth, ym.year, ym.month)

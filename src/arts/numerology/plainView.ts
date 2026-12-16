@@ -2,7 +2,7 @@
 // is about, what the grid and the tables show, so the cards make sense without
 // knowing numerology. The numerologists' own names (Life Path, Soul Urge,
 // Pinnacle and the rest) stay as small grey notes.
-import type { Lang } from '../../i18n/lang'
+import type { Lang } from '../../i18n/lang.ts'
 
 export type TileKey = 'lifePath' | 'expression' | 'soul' | 'personality' | 'maturity' | 'birthday' | 'attitude' | 'balance'
 

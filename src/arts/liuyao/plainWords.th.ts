@@ -1,7 +1,7 @@
 // Thai everyday words for the 六爻 page. Same shape as VIEW_EN in plainWords.ts.
 // The art's terms (六親, 六神, 世, 應, 旬空) stay beside these as small grey notes.
-import type { Relative } from './terms'
-import type { YaoView } from './plainWords.types'
+import type { Relative } from './terms.ts'
+import type { YaoView } from './plainWords.types.ts'
 
 export const REL_TH: Record<Relative, string> = {
   父母: 'เอกสารและบ้าน',

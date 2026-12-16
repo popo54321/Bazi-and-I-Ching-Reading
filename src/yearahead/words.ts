@@ -4,22 +4,22 @@
 // plain words come from the arts' own plain sets where they exist (PLAIN_LUCK,
 // planetPlain, plainTransit, PERIOD_PLAIN) so the page says what Readings says. English is here; Thai is in
 // words.th.ts with the same shape. The rules pick one set with pick(YA_WORDS, lang).
-import type { Lang } from '../i18n/lang'
-import type { YMD } from '../calendar/gooddays/types'
-import type { Aspect } from '../arts/western/western'
-import { WESTERN_WORDS } from '../arts/western/words'
-import { NINESTAR_YA_EN } from '../arts/ninestar/yearAheadWords'
-import { NUMEROLOGY_YA_EN } from '../arts/numerology/yearAheadWords'
-import { THAI_YA_EN } from '../arts/thai/yearAheadWords'
-import { VEDIC_YA_EN } from '../arts/vedic/yearAheadWords'
-import { ZIWEI_YA_EN } from '../arts/ziwei/yearAheadWords'
-import { SAJU_YA_EN } from '../arts/saju/yearAheadWords'
-import { TH } from './words.th'
-import { andList as list } from '../core/text'
-import { BAZI_YA_EN } from '../arts/bazi/yearAheadWords'
-import type { YaWords } from './words.types'
+import type { Lang } from '../i18n/lang.ts'
+import type { YMD } from '../calendar/gooddays/types.ts'
+import type { Aspect } from '../arts/western/western.ts'
+import { WESTERN_WORDS } from '../arts/western/words.ts'
+import { NINESTAR_YA_EN } from '../arts/ninestar/yearAheadWords.ts'
+import { NUMEROLOGY_YA_EN } from '../arts/numerology/yearAheadWords.ts'
+import { THAI_YA_EN } from '../arts/thai/yearAheadWords.ts'
+import { VEDIC_YA_EN } from '../arts/vedic/yearAheadWords.ts'
+import { ZIWEI_YA_EN } from '../arts/ziwei/yearAheadWords.ts'
+import { SAJU_YA_EN } from '../arts/saju/yearAheadWords.ts'
+import { TH } from './words.th.ts'
+import { andList as list } from '../core/text/index.ts'
+import { BAZI_YA_EN } from '../arts/bazi/yearAheadWords.ts'
+import type { YaWords } from './words.types.ts'
 
-export type { YaWords } from './words.types'
+export type { YaWords } from './words.types.ts'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const SHORT = MONTHS.map((m) => m.slice(0, 3))

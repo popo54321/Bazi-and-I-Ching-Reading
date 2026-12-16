@@ -16,12 +16,12 @@
 // On 15 December 2026 this person is 26, in the เสาร์ chapter, and พฤหัสบดี comes next.
 import { describe, expect, it, vi } from 'vitest'
 import { renderToString } from 'react-dom/server'
-import { computeChart } from '../../chart/engine/chart'
-import { mahaNowNext, thaiChart } from './thai'
-import { LifeChapter } from './ThaiView'
+import { computeChart } from '../../chart/engine/chart.ts'
+import { mahaNowNext, thaiChart } from './thai.ts'
+import { LifeChapter } from './ThaiView.tsx'
 
-vi.mock('../../i18n/lang', async (orig) => {
-  const real = await orig<typeof import('../../i18n/lang')>()
+vi.mock('../../i18n/lang.ts', async (orig) => {
+  const real = await orig<typeof import('../../i18n/lang.ts')>()
   return { ...real, useLang: () => [lang, real.setLang] as const }
 })
 let lang: 'en' | 'th' = 'en'

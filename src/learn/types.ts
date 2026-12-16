@@ -1,4 +1,4 @@
-import type { ArtId } from '../arts/ids'
+import type { ArtId } from '../arts/ids.ts'
 // The shape of one article on the About the arts page.
 //
 // Po's rule (ROADMAP 8e): everyday words come first, and the art's own word

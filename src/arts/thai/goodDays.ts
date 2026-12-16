@@ -1,14 +1,14 @@
 // Thai ฤกษ์ (day choosing): the year's กาลโยค weekdays, the lunar-day (ดิถี) rules of the
 // standard textbook, the person's ทักษา weekday roles (วันกาลกิณี above all), วันพระ customs,
 // the Moon's ฤกษ์ group, and the best ยามอัฐกาล watch.
-import { KALAKINI_USE, THAI_WATCH_USE } from '../../calendar/gooddays/hourUse'
-import { S, type DayPlanet } from './thai'
-import { dayPlanetOf, taksaFeel, yamAttakan, THAI_CLOCK_SHIFT } from './thaiDays'
-import { Tally, hm, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from '../../calendar/gooddays/types'
-import { forPurpose, ruleId } from '../../calendar/purposes'
-import { gdWords } from '../../calendar/gooddays/wordSet'
-import type { GoodDaysWords } from '../../calendar/gooddays/words.types'
-import { WAKING } from '../../core/time'
+import { KALAKINI_USE, THAI_WATCH_USE } from '../../calendar/gooddays/hourUse.ts'
+import { S, type DayPlanet } from './thai.ts'
+import { dayPlanetOf, taksaFeel, yamAttakan, THAI_CLOCK_SHIFT } from './thaiDays.ts'
+import { Tally, hm, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from '../../calendar/gooddays/types.ts'
+import { forPurpose, ruleId } from '../../calendar/purposes.ts'
+import { gdWords } from '../../calendar/gooddays/wordSet.ts'
+import type { GoodDaysWords } from '../../calendar/gooddays/words.types.ts'
+import { WAKING } from '../../core/time/index.ts'
 
 type Place = S.TaksaPlace
 type Reuk = S.ReukGroup

@@ -2,7 +2,7 @@
 // nine methods (九宗門), the twelve heavenly generals (天將) and the five
 // relatives. They sit apart from the rules in daliuren.ts so that the words
 // files can read them without importing the rules, which import words.ts.
-import type { Branch } from '../../core/ganzhi'
+import type { Branch } from '../../core/ganzhi/index.ts'
 
 /** The monthly general's own name, by its branch. */
 export const GENERAL_NAME: Record<Branch, string> = { 亥: '登明', 戌: '河魁', 酉: '從魁', 申: '傳送', 未: '小吉', 午: '勝光', 巳: '太乙', 辰: '天罡', 卯: '太衝', 寅: '功曹', 丑: '大吉', 子: '神后' }

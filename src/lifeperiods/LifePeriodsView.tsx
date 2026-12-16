@@ -2,11 +2,11 @@
 // timeline that slides sideways inside its own box, then a list of where the person is now in
 // each art, plain words first and the art's terms in small grey type.
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { ChartResult } from '../chart/engine/chart'
-import { pick, useLang } from '../i18n/lang'
-import { Note } from '../systems/PlainTerm'
-import { lifePeriods, type LifePeriods, type LpRow, type LpSpan } from './lifePeriods'
-import { LP_WORDS, type LpWords } from './words'
+import type { ChartResult } from '../chart/engine/chart.ts'
+import { pick, useLang } from '../i18n/lang.ts'
+import { Note } from '../systems/PlainTerm.tsx'
+import { lifePeriods, type LifePeriods, type LpRow, type LpSpan } from './lifePeriods.ts'
+import { LP_WORDS, type LpWords } from './words.ts'
 import './lifeperiods.css'
 
 /** Pixels per year on the timeline. */

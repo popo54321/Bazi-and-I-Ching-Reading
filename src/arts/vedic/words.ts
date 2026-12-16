@@ -3,8 +3,8 @@
 // words.th.ts with the same shape. The code picks one set with
 // pick(VEDIC_WORDS, lang). The English tables stay in texts.ts and
 // plainTexts.ts, so other code that imports them keeps working.
-import type { Lang } from '../../i18n/lang'
-import { GRAHA_SA, NAKSHATRAS, RASHI, SIGN_EN, SIGN_LORD, VARA, WEEKDAY_EN, YOGAS, fmtDate, fmtDm, fmtTime, ordinal, signName, tithiName, type Dignity, type Graha } from './vedic'
+import type { Lang } from '../../i18n/lang.ts'
+import { GRAHA_SA, NAKSHATRAS, RASHI, SIGN_EN, SIGN_LORD, VARA, WEEKDAY_EN, YOGAS, fmtDate, fmtDm, fmtTime, ordinal, signName, tithiName, type Dignity, type Graha } from './vedic.ts'
 import {
   DIGNITY_EN,
   GANA_TEXT,
@@ -21,7 +21,7 @@ import {
   TITHI_GROUP_TEXT,
   VARA_TEXT,
   YOGA_GLOSS,
-} from './texts'
+} from './texts.ts'
 import {
   AREA_PLAIN,
   AREA_SHORT,
@@ -35,12 +35,12 @@ import {
   SIGN_PLAIN,
   TITHI_PLAIN,
   monthYear,
-} from './plainTexts'
-import { TH } from './words.th'
-import { andList as list } from '../../core/text'
-import type { Strength, FromPoint, VedicWords } from './words.types'
+} from './plainTexts.ts'
+import { TH } from './words.th.ts'
+import { andList as list } from '../../core/text/index.ts'
+import type { Strength, FromPoint, VedicWords } from './words.types.ts'
 
-export type { Strength, DoshaStatus, SaturnKind, FromPoint, RescueRule, WeakNote, Cancel, SignText, NakText, GrahaText, SignPlain, PlanetPlain, PhaseFacts, VedicWords } from './words.types'
+export type { Strength, DoshaStatus, SaturnKind, FromPoint, RescueRule, WeakNote, Cancel, SignText, NakText, GrahaText, SignPlain, PlanetPlain, PhaseFacts, VedicWords } from './words.types.ts'
 
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
 const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']

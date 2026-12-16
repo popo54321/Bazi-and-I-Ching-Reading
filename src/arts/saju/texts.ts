@@ -1,7 +1,7 @@
 // Interpretation texts for the Korean Saju reading. Traditional meanings, plain English.
-import type { Structure } from '../bazi/strength'
-import type { Element, Stem, TenGod } from '../../core/ganzhi'
-import type { Shinsal12 } from './sinsal'
+import type { Structure } from '../bazi/strength.ts'
+import type { Element, Stem, TenGod } from '../../core/ganzhi/index.ts'
+import type { Shinsal12 } from './sinsal.ts'
 
 /** The Korean image of each day stem (일간), as Korean teachers describe it. */
 export const ILGAN: Record<Stem, { ko: string; image: string }> = {

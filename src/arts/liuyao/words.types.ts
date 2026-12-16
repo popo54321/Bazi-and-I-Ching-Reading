@@ -1,8 +1,8 @@
 // The shapes of the words in words.ts, as types only. The Thai words import them
 // from here, so the English and Thai files no longer import each other.
-import type { Element } from '../../core/ganzhi'
-import type { YaoTone } from './liuyao.types'
-import type { Relative, Spirit, YaoTopic } from './terms'
+import type { Element } from '../../core/ganzhi/index.ts'
+import type { YaoTone } from './liuyao.types.ts'
+import type { Relative, Spirit, YaoTopic } from './terms.ts'
 
 /** How the month treats the key line's element. */
 export type Season = '旺' | '相' | '休' | '囚' | '死'

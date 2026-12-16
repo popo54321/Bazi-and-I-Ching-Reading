@@ -1,11 +1,11 @@
 // The day broken into an art's own time slots, as a coloured bar and a list. Labels and notes
 // from the plain word sets show their art terms in small grey type (TermText).
-import { tr, type Tr, pick } from '../../i18n/lang'
-import { WAKING } from '../../core/time'
-import { hm, wakingSlots, type SlotRating, type TimeSlot } from '../../calendar/gooddays/types'
-import { textOf } from '../../calendar/gooddays/term'
-import TermText from './TermText'
-import { GOODDAYS_PAGE_WORDS as W } from './words'
+import { tr, type Tr, pick } from '../../i18n/lang.ts'
+import { WAKING } from '../../core/time/index.ts'
+import { hm, wakingSlots, type SlotRating, type TimeSlot } from '../../calendar/gooddays/types.ts'
+import { textOf } from '../../calendar/gooddays/term.ts'
+import TermText from './TermText.tsx'
+import { GOODDAYS_PAGE_WORDS as W } from './words.ts'
 
 const WORD: Record<SlotRating, Tr> = { good: { en: W.en.good, th: W.th.good }, fair: { en: W.en.fair, th: W.th.fair }, poor: { en: W.en.poor, th: W.th.poor } }
 

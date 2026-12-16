@@ -1,17 +1,17 @@
 // Zi Wei Dou Shu day choosing: the day's palace (流日) and the day stem's 四化 measured against the
 // natal palace that governs the purpose (夫妻 for a wedding, 財帛 for money, 遷移 for travel, 官祿
 // for work…), then the hour (流時) whose stem brings 化祿 to that palace.
-import { ZIWEI_USE } from '../../calendar/gooddays/hourUse'
-import { HOUR_RANGES } from '../../core/almanac/almanac'
-import { BRANCHES, STEMS, type Branch, type Stem } from '../../core/ganzhi'
-import { palaceOf, sanFang, type PalaceName, type ZiweiChart } from './chart'
-import { mod } from './stars'
-import { flowDay, huaOf } from './flow'
-import { ZIWEI_WORDS } from './words'
-import { doubleHours } from '../../calendar/gooddays/doubleHours'
-import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from '../../calendar/gooddays/types'
-import { forPurpose } from '../../calendar/purposes'
-import { gdWords } from '../../calendar/gooddays/wordSet'
+import { ZIWEI_USE } from '../../calendar/gooddays/hourUse.ts'
+import { HOUR_RANGES } from '../../core/almanac/almanac.ts'
+import { BRANCHES, STEMS, type Branch, type Stem } from '../../core/ganzhi/index.ts'
+import { palaceOf, sanFang, type PalaceName, type ZiweiChart } from './chart.ts'
+import { mod } from './stars.ts'
+import { flowDay, huaOf } from './flow.ts'
+import { ZIWEI_WORDS } from './words.ts'
+import { doubleHours } from '../../calendar/gooddays/doubleHours.ts'
+import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from '../../calendar/gooddays/types.ts'
+import { forPurpose } from '../../calendar/purposes.ts'
+import { gdWords } from '../../calendar/gooddays/wordSet.ts'
 
 /** The natal palaces that govern each purpose, the main one first. */
 export const PURPOSE_PALACE: Record<string, PalaceName[]> = {

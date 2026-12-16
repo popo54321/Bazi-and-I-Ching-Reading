@@ -1,16 +1,16 @@
 // Shared types for the Good days finder across every art.
-import { getLang, type Lang, type Tr } from '../../i18n/lang'
-import type { Purpose } from '../purposes'
-import type { Almanac } from '../../core/almanac/almanac'
-import type { GdPerson } from './person'
-import { WAKING, pad2, type Place, type YMD } from '../../core/time'
-import { ART_BASE, ORDER } from '../../arts/base'
-import type { ArtId } from '../../arts/ids'
-import type { Grade, SlotRating } from '../../core/tone'
+import { getLang, type Lang, type Tr } from '../../i18n/lang.ts'
+import type { Purpose } from '../purposes.ts'
+import type { Almanac } from '../../core/almanac/almanac.ts'
+import type { GdPerson } from './person.ts'
+import { WAKING, pad2, type Place, type YMD } from '../../core/time/index.ts'
+import { ART_BASE, ORDER } from '../../arts/base.ts'
+import type { ArtId } from '../../arts/ids.ts'
+import type { Grade, SlotRating } from '../../core/tone/index.ts'
 
-export type { Place, YMD } from '../../core/time'
+export type { Place, YMD } from '../../core/time/index.ts'
 
-export type { Grade, SlotRating } from '../../core/tone'
+export type { Grade, SlotRating } from '../../core/tone/index.ts'
 
 /** One stretch of the day in an art's own hour system, rated for the purpose. */
 export interface TimeSlot {

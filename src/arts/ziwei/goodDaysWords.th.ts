@@ -1,11 +1,11 @@
 // Thai words for Zi Wei Dou Shu's Good days scorer. Same shape as ZIWEI_GD_EN in goodDaysWords.ts.
 // Palaces are ตำหนัก, as in the Zi Wei word set (texts.th.ts); 四化 terms stay in Chinese.
-import { hourName } from '../../calendar/gooddays/hours.th'
-import { thaiList as list } from '../../i18n/thai'
-import type { PalaceName } from './chart'
-import type { ZiweiGdWords } from './goodDaysWords'
-import type { Hua } from './stars'
-import { PALACE_TH } from './texts.th'
+import { hourName } from '../../calendar/gooddays/hours.th.ts'
+import { thaiList as list } from '../../i18n/thai.ts'
+import type { PalaceName } from './chart.ts'
+import type { ZiweiGdWords } from './goodDaysWords.ts'
+import type { Hua } from './stars.ts'
+import { PALACE_TH } from './texts.th.ts'
 
 const semi = (xs: string[]) => xs.join(' · ')
 const tam = (n: PalaceName) => `ตำหนัก${PALACE_TH[n].en}`

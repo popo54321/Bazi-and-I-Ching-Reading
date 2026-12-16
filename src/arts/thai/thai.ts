@@ -1,12 +1,12 @@
 import * as S from 'suriyayatra'
-import type { ChartResult } from '../../chart/engine/chart'
-import { artTimeOf, type ThaiDayStart } from '../../chart/engine/artTime'
-import { zoneOffsetMinutes } from '../../chart/engine/time'
-import { addDays, dateAtOffset, pad2, type YMD } from '../../core/time'
+import type { ChartResult } from '../../chart/engine/chart.ts'
+import { artTimeOf, type ThaiDayStart } from '../../chart/engine/artTime.ts'
+import { zoneOffsetMinutes } from '../../chart/engine/time.ts'
+import { addDays, dateAtOffset, pad2, type YMD } from '../../core/time/index.ts'
 
 export type Body = S.Body
 export type DayPlanet = S.DayPlanet
-export type { YMD } from '../../core/time'
+export type { YMD } from '../../core/time/index.ts'
 
 export const BODY_EN: Record<Body, string> = {
   sun: 'Sun',

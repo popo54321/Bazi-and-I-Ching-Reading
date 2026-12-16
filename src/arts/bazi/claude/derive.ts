@@ -1,11 +1,11 @@
 // Standard Bazi lookup tables and derived facts.
-import type { Element, Stem, Branch, PillarInput, BaziChartInput, LuckPillarInput } from "./types";
-import { STEM_INFO, BRANCH_INFO, splitGanZhi, tenGod as sharedTenGod, type TenGod as SharedTenGod } from "../../../core/ganzhi";
+import type { Element, Stem, Branch, PillarInput, BaziChartInput, LuckPillarInput } from "./types.ts";
+import { STEM_INFO, BRANCH_INFO, splitGanZhi, tenGod as sharedTenGod, type TenGod as SharedTenGod } from "../../../core/ganzhi/index.ts";
 import { LunarUtil, Solar } from "lunar-typescript";
-import { analyseChart } from "../analysis";
-import { palaces } from "../palaces";
-import { assessPillar } from "../flow";
-import { dateAtOffset } from "../../../core/time";
+import { analyseChart } from "../analysis.ts";
+import { palaces } from "../palaces.ts";
+import { assessPillar } from "../flow.ts";
+import { dateAtOffset } from "../../../core/time/index.ts";
 
 // Tables are shared with the chart generator so both use the same hidden stems.
 export const STEMS = STEM_INFO;

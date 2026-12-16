@@ -1,12 +1,12 @@
 // Bazi's words on the Year ahead page (yearahead/words.ts puts them under `bazi`): each month's
 // pillar, the 立春 that turns the Chinese year, and a new ten-year luck pillar. The plain words come
 // from PLAIN_LUCK (plainLuck.ts), so the page says what Readings says.
-import type { Branch, Stem } from '../../core/ganzhi'
-import { andList as list } from '../../core/text'
-import { areasOf } from './areas'
-import type { Verdict } from './flow'
-import { PLAIN_LUCK, type PlainFacts } from './plainLuck'
-import { BAZI_WORDS } from './words'
+import type { Branch, Stem } from '../../core/ganzhi/index.ts'
+import { andList as list } from '../../core/text/index.ts'
+import { areasOf } from './areas.ts'
+import type { Verdict } from './flow.ts'
+import { PLAIN_LUCK, type PlainFacts } from './plainLuck.ts'
+import { BAZI_WORDS } from './words.ts'
 
 export interface BaziYaWords {
   monthTitle: (f: PlainFacts) => string

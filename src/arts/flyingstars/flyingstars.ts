@@ -2,7 +2,7 @@
 // Pure functions: the 24 mountains, the natal chart of a home (下卦 and 替卦),
 // its formations, the annual and monthly overlay, the yearly afflictions, and
 // the personal Ming Gua (命卦).
-import { FLIGHT, OPPOSITE, STARS, board, monthStar, yearStar, type Board, type Element, type Palace, type Star } from '../../core/luoshu'
+import { FLIGHT, OPPOSITE, STARS, board, monthStar, yearStar, type Board, type Element, type Palace, type Star } from '../../core/luoshu/index.ts'
 
 export { FLIGHT, OPPOSITE, STARS, board, type Board, type Palace, type Star }
 

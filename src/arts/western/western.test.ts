@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { westernChart } from './western'
-import { westernReading } from './reading'
-import { angles } from '../../astro/ephemeris'
+import { westernChart } from './western.ts'
+import { westernReading } from './reading.ts'
+import { angles } from '../../astro/ephemeris.ts'
 
 const po = westernChart(Date.UTC(1994, 3, 15, 2, 31), { timeKnown: true, latitude: 13.75, longitude: 100.5 })
 

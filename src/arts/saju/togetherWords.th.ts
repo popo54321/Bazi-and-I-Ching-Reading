@@ -1,8 +1,8 @@
 // Korean Saju's Read together words in Thai (see togetherWords.ts). The verdicts are named as the
 // art's own Thai word set names them (words.th.ts).
-import type { SajuTogetherWords } from './togetherWords'
-import { elKo } from './korean'
-import { TH as SJ } from './words.th'
+import type { SajuTogetherWords } from './togetherWords.ts'
+import { elKo } from './korean.ts'
+import { TH as SJ } from './words.th.ts'
 
 export const SAJU_TOGETHER_TH: SajuTogetherWords = {
   day: '일주 เสาวัน',

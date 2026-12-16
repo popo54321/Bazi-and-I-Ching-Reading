@@ -1,6 +1,6 @@
 // Numerology's Compatibility words in Thai (see matchWords.ts).
-import { thaiList as list } from '../../i18n/thai'
-import type { NumerologyMatchPlainWords, NumerologyMatchWords } from './matchWords'
+import { thaiList as list } from '../../i18n/thai.ts'
+import type { NumerologyMatchPlainWords, NumerologyMatchWords } from './matchWords.ts'
 
 const THEME: Record<number, string> = {
   1: 'การเริ่มต้นใหม่ ความเป็นตัวของตัวเอง และการริเริ่ม',

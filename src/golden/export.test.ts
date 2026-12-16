@@ -8,12 +8,12 @@ vi.hoisted(() => {
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(new Date('2026-12-15T05:00:00Z'))
 })
-import { toExportChart } from '../chart/engine/toExport'
-import { formatChartForClaude } from '../arts/bazi/claude'
-import type { ExportPerson } from '../export/calendar/context'
-import { EXPORT_ARTS, buildExport, type ExportRequest } from '../export/calendar/document'
-import type { Home } from '../arts/flyingstars/home'
-import { PEOPLE, TODAY, chartOf, head, type GoldenPerson } from './fixtures'
+import { toExportChart } from '../chart/engine/toExport.ts'
+import { formatChartForClaude } from '../arts/bazi/claude/index.ts'
+import type { ExportPerson } from '../export/calendar/context.ts'
+import { EXPORT_ARTS, buildExport, type ExportRequest } from '../export/calendar/document.ts'
+import type { Home } from '../arts/flyingstars/home.ts'
+import { PEOPLE, TODAY, chartOf, head, type GoldenPerson } from './fixtures.ts'
 
 const HOME: Home = { id: 'h', name: 'Family house', facing: 52, period: 7, year: 1998 }
 const ALL = EXPORT_ARTS.map((a) => a.id)

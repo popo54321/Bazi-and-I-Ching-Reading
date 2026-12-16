@@ -1,5 +1,5 @@
-import { S, type DayPlanet, type YMD } from './thai'
-import { daysInMonth } from '../../core/time'
+import { S, type DayPlanet, type YMD } from './thai.ts'
+import { daysInMonth } from '../../core/time/index.ts'
 
 /** Minutes between the Thai astrological clock (UTC+06:42) and Thai time (UTC+07:00). */
 export const THAI_CLOCK_SHIFT = 18

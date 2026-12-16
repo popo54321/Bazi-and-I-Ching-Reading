@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart, type ChartInput } from './chart'
-import { artTimeOf, chartForArt, DEFAULT_ART_TIME } from './artTime'
-import { sajuChart } from '../../arts/saju/chart'
-import { ziweiChart } from '../../arts/ziwei/chart'
-import { thaiChart } from '../../arts/thai/thai'
-import { gdPerson } from '../../calendar/gooddays/person'
-import { formToInput } from '../formState'
-import { normaliseForm } from '../../people/people'
+import { computeChart, type ChartInput } from './chart.ts'
+import { artTimeOf, chartForArt, DEFAULT_ART_TIME } from './artTime.ts'
+import { sajuChart } from '../../arts/saju/chart.ts'
+import { ziweiChart } from '../../arts/ziwei/chart.ts'
+import { thaiChart } from '../../arts/thai/thai.ts'
+import { gdPerson } from '../../calendar/gooddays/person.ts'
+import { formToInput } from '../formState.ts'
+import { normaliseForm } from '../../people/people.ts'
 
 // Friday 23 August 1996, 03:10 in Bangkok. Sun time there is about 17 minutes behind the clock,
 // so Bazi with sun time has the 丑 hour (01:00 to 03:00) while clock time has 寅.

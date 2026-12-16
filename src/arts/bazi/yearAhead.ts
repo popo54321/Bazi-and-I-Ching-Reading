@@ -3,14 +3,14 @@
 // these through the registry (ARTS.bazi.yearAhead). The chart is the one the Good days person
 // already keeps, so nothing is worked out once per window.
 import { Lunar, Solar } from 'lunar-typescript'
-import type { GdPerson } from '../../calendar/gooddays/person'
-import type { Branch, Stem } from '../../core/ganzhi'
-import type { YMD } from '../../core/time'
-import { msOf, ymdOf } from '../../yearahead/dates'
-import type { ArtMonth, YaEvent } from '../../yearahead/types'
-import type { YaWords } from '../../yearahead/words.types'
-import { assessPillar } from './flow'
-import { plainFacts } from './plainLuck'
+import type { GdPerson } from '../../calendar/gooddays/person.ts'
+import type { Branch, Stem } from '../../core/ganzhi/index.ts'
+import type { YMD } from '../../core/time/index.ts'
+import { msOf, ymdOf } from '../../yearahead/dates.ts'
+import type { ArtMonth, YaEvent } from '../../yearahead/types.ts'
+import type { YaWords } from '../../yearahead/words.types.ts'
+import { assessPillar } from './flow.ts'
+import { plainFacts } from './plainLuck.ts'
 
 const VERDICT_TONE = { favourable: 'good', mixed: 'mixed', challenging: 'hard' } as const
 

@@ -9,17 +9,17 @@ vi.hoisted(() => {
   vi.setSystemTime(new Date('2026-12-15T05:00:00Z'))
 })
 import { renderToString } from 'react-dom/server'
-import { todayEvents } from '../pages/gooddays/calendarFile'
-import { combine, findDays } from '../calendar/gooddays/finder'
-import type { GdPerson } from '../calendar/gooddays/person'
-import { ART_ORDER, hm, type Place } from '../calendar/gooddays/types'
-import { toIcs } from '../pages/gooddays/ics'
-import { purposeById } from '../calendar/purposes'
-import { dayLuck } from '../lucky/forPerson'
-import TodayPage from '../pages/today/TodayPage'
-import { combinedSlots, nextGood, nowIn, slotAt } from '../pages/today/today'
-import { BANGKOK } from '../arts/vedic/panchang'
-import { LANGS, PEOPLE, TODAY, gdOf, head, htmlLines, inLang, savePeople, stable } from './fixtures'
+import { todayEvents } from '../pages/gooddays/calendarFile.ts'
+import { combine, findDays } from '../calendar/gooddays/finder.ts'
+import type { GdPerson } from '../calendar/gooddays/person.ts'
+import { ART_ORDER, hm, type Place } from '../calendar/gooddays/types.ts'
+import { toIcs } from '../pages/gooddays/ics.ts'
+import { purposeById } from '../calendar/purposes.ts'
+import { dayLuck } from '../lucky/forPerson.ts'
+import TodayPage from '../pages/today/TodayPage.tsx'
+import { combinedSlots, nextGood, nowIn, slotAt } from '../pages/today/today.ts'
+import { BANGKOK } from '../arts/vedic/panchang.ts'
+import { LANGS, PEOPLE, TODAY, gdOf, head, htmlLines, inLang, savePeople, stable } from './fixtures.ts'
 
 const LONDON: Place = { name: 'London', latitude: 51.5, longitude: -0.13, timeZone: 'Europe/London' }
 

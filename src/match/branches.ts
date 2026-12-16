@@ -1,10 +1,10 @@
 // The branch relations Bazi and Korean Saju share on the Compatibility page: how two branches meet,
 // what each tension is about, and a birth-year animal in the page's language.
-import { DESTRUCTION, PUNISHMENT, SELF_PUNISH, SIX_CLASH, SIX_COMBINE, SIX_HARM, THREE_HARMONY, WONJIN, pairKey, BRANCH_INFO, type Branch } from '../core/ganzhi'
-import type { Lang } from '../i18n/lang'
-import type { Topic } from './kinds'
-import type { BranchKind } from './kinds'
-import { ANIMAL } from './words.th'
+import { DESTRUCTION, PUNISHMENT, SELF_PUNISH, SIX_CLASH, SIX_COMBINE, SIX_HARM, THREE_HARMONY, WONJIN, pairKey, BRANCH_INFO, type Branch } from '../core/ganzhi/index.ts'
+import type { Lang } from '../i18n/lang.ts'
+import type { Topic } from './kinds.ts'
+import type { BranchKind } from './kinds.ts'
+import { ANIMAL } from './words.th.ts'
 
 /** How two branches meet. The strongest relation wins: combine, then trine, then the tensions. */
 export function branchRelation(x: Branch, y: Branch, korean = false): BranchKind {

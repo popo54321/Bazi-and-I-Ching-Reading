@@ -1,5 +1,5 @@
 // The Thai words of the numerology calendar. The English is in calendarWords.ts.
-import type { NumerologyCalendarWords } from './calendarWords.types'
+import type { NumerologyCalendarWords } from './calendarWords.types.ts'
 
 export const TH: NumerologyCalendarWords = {
   you: 'คุณ',

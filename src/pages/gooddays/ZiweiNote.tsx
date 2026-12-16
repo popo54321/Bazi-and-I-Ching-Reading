@@ -1,11 +1,11 @@
-import { forPurpose, type Purpose } from '../../calendar/purposes'
-import { PURPOSE_PALACE } from '../../arts/ziwei/goodDays'
-import { PALACE_PLAIN } from '../../arts/ziwei/goodDaysWords.plain'
-import { PALACE_PLAIN_TH } from '../../arts/ziwei/goodDaysWords.plain.th'
-import type { Lang } from '../../i18n/lang'
-import { thaiList } from '../../i18n/thai'
-import { GOODDAYS_PAGE_WORDS as W } from './words'
-import { pick } from '../../i18n/lang'
+import { forPurpose, type Purpose } from '../../calendar/purposes.ts'
+import { PURPOSE_PALACE } from '../../arts/ziwei/goodDays.ts'
+import { PALACE_PLAIN } from '../../arts/ziwei/goodDaysWords.plain.ts'
+import { PALACE_PLAIN_TH } from '../../arts/ziwei/goodDaysWords.plain.th.ts'
+import type { Lang } from '../../i18n/lang.ts'
+import { thaiList } from '../../i18n/thai.ts'
+import { GOODDAYS_PAGE_WORDS as W } from './words.ts'
+import { pick } from '../../i18n/lang.ts'
 
 /** Which part of the Zi Wei chart the purpose is read from. */
 export default function ZiweiNote({ purpose, lang }: { purpose: Purpose; lang: Lang }) {

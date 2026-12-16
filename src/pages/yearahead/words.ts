@@ -1,8 +1,8 @@
 // The English words of the Year ahead page. The Thai is in words.th.ts.
-import type { YearaheadPageWords } from './words.types'
-import { TH } from './words.th'
+import type { YearaheadPageWords } from './words.types.ts'
+import { TH } from './words.th.ts'
 
-export type { YearaheadPageWords } from './words.types'
+export type { YearaheadPageWords } from './words.types.ts'
 
 export const EN: YearaheadPageWords = {
   thisMonth: ' (this month)',

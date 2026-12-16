@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { BRANCHES, STEMS, type Branch, type Stem } from '../../core/ganzhi'
-import { buildChart, castLiuren, heavenPlate, leaning, voidOf, type Method } from './daliuren'
+import { BRANCHES, STEMS, type Branch, type Stem } from '../../core/ganzhi/index.ts'
+import { buildChart, castLiuren, heavenPlate, leaning, voidOf, type Method } from './daliuren.ts'
 
 const chain = (c: ReturnType<typeof buildChart>) => c.transmissions.map((t) => t.branch).join('')
 

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart, type ChartInput } from '../../chart/engine/chart'
-import { plainProblems } from '../../reading/plainCheck'
-import { nineStarChart } from './ninestar'
-import { nineStarReading } from './reading'
-import { NATURE_BRIEF, TH } from './words.th'
-import { EN } from './words'
+import { computeChart, type ChartInput } from '../../chart/engine/chart.ts'
+import { plainProblems } from '../../reading/plainCheck.ts'
+import { nineStarChart } from './ninestar.ts'
+import { nineStarReading } from './reading.ts'
+import { NATURE_BRIEF, TH } from './words.th.ts'
+import { EN } from './words.ts'
 
 const chart = (input: Partial<ChartInput> & Pick<ChartInput, 'date' | 'time' | 'timeZone' | 'gender'>) =>
   nineStarChart(computeChart({ longitude: 0, latitude: 0, useTrueSolarTime: false, ziHourRule: 'next-day', ...input } as ChartInput))

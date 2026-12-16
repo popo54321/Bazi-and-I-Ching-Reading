@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { almanacFor, enActivity } from '../../core/almanac/almanac'
-import { PURPOSES } from '../../calendar/purposes'
-import { findGoodDays } from './rateDay'
-import { analyseChart } from './analysis'
-import type { SimplePillar } from './pillars'
+import { almanacFor, enActivity } from '../../core/almanac/almanac.ts'
+import { PURPOSES } from '../../calendar/purposes.ts'
+import { findGoodDays } from './rateDay.ts'
+import { analyseChart } from './analysis.ts'
+import type { SimplePillar } from './pillars.ts'
 
 const po: SimplePillar[] = [
   { key: 'year', stem: '甲', branch: '戌' },

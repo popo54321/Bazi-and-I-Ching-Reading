@@ -1,13 +1,13 @@
 // One family of traditions on one page: the family's story, then each of its
 // cultures with that culture's own look, summary and arts.
 import { useState } from 'react'
-import type { ChartResult } from '../../chart/engine/chart'
-import { tr, pick } from '../../i18n/lang'
-import GroupPage from './GroupPage'
-import { groupInfo, groupText, type FamilyInfo, type GroupId } from '../../systems/groups'
-import { groupThemeStyle } from '../../systems/themes'
-import type { ArtId } from '../../arts/types'
-import { READINGS_PAGE_WORDS as W } from './words'
+import type { ChartResult } from '../../chart/engine/chart.ts'
+import { tr, pick } from '../../i18n/lang.ts'
+import GroupPage from './GroupPage.tsx'
+import { groupInfo, groupText, type FamilyInfo, type GroupId } from '../../systems/groups.ts'
+import { groupThemeStyle } from '../../systems/themes.ts'
+import type { ArtId } from '../../arts/types.ts'
+import { READINGS_PAGE_WORDS as W } from './words.ts'
 
 export default function FamilyPage({
   family,

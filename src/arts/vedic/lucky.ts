@@ -1,13 +1,13 @@
 // Hindu astrology's lucky colours and numbers: the colours of the house lords for a person, and the
 // weekday planet's colour for a day, for the lucky colours card (src/lucky). Numbers are the planets'
 // numbers in Indian numerology.
-import type { Tr } from '../../i18n/lang'
-import type { ChartResult } from '../../chart/engine/chart'
-import type { GdPerson } from '../../calendar/gooddays/person'
-import type { YMD } from '../../core/time'
-import { safe } from '../../core/text'
-import { sw, type ArtLuck, type LuckRow, type Swatch } from '../../lucky/lucky'
-import { vedicFromChart } from './reading'
+import type { Tr } from '../../i18n/lang.ts'
+import type { ChartResult } from '../../chart/engine/chart.ts'
+import type { GdPerson } from '../../calendar/gooddays/person.ts'
+import type { YMD } from '../../core/time/index.ts'
+import { safe } from '../../core/text/index.ts'
+import { sw, type ArtLuck, type LuckRow, type Swatch } from '../../lucky/lucky.ts'
+import { vedicFromChart } from './reading.ts'
 
 export type Graha = 'Sun' | 'Moon' | 'Mars' | 'Mercury' | 'Jupiter' | 'Venus' | 'Saturn' | 'Rahu' | 'Ketu'
 const GRAHA_NAME: Record<Graha, Tr> = {

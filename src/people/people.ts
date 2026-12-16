@@ -1,10 +1,10 @@
 // Saved people: birth details for one or more people, kept in this browser and
 // downloadable as a file. Every reading system works from the active person.
-import { normaliseGender } from '../chart/engine/chart'
-import { DEFAULT_FORM, type FormState } from '../chart/formState'
-import { tr, type Lang } from '../i18n/lang'
-import { download } from '../core/text'
-import { KEYS, createStore, read, remove, useStore, writeJson } from '../core/store'
+import { normaliseGender } from '../chart/engine/chart.ts'
+import { DEFAULT_FORM, type FormState } from '../chart/formState.ts'
+import { tr, type Lang } from '../i18n/lang.ts'
+import { download } from '../core/text/index.ts'
+import { KEYS, createStore, read, remove, useStore, writeJson } from '../core/store/index.ts'
 
 export interface Person {
   id: string

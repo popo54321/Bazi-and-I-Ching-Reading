@@ -1,13 +1,13 @@
 // Compatibility in feng shui: the Eight Mansions (八宅) Gua match, where each person's Gua
 // number lands among the other's eight directions, their East or West group and the good
 // directions they share.
-import { STARS } from '../../core/luoshu'
-import { pick, type Lang } from '../../i18n/lang'
-import { MATCH_WORDS } from '../../match/words'
-import { MATCH_PLAIN } from '../../match/plainView'
-import { bondOf, finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint } from '../../match/types'
-import type { Purpose } from '../../match/kinds'
-import { GOOD_MANSIONS, type MansionStar } from './flyingstars'
+import { STARS } from '../../core/luoshu/index.ts'
+import { pick, type Lang } from '../../i18n/lang.ts'
+import { MATCH_WORDS } from '../../match/words.ts'
+import { MATCH_PLAIN } from '../../match/plainView.ts'
+import { bondOf, finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint } from '../../match/types.ts'
+import type { Purpose } from '../../match/kinds.ts'
+import { GOOD_MANSIONS, type MansionStar } from './flyingstars.ts'
 
 const MANSION_WEIGHT: Record<Purpose, Record<MansionStar, number>> = {
   love: { yanNian: 18, shengQi: 12, tianYi: 10, fuWei: 8, huoHai: -8, liuSha: -10, wuGui: -12, jueMing: -18 },

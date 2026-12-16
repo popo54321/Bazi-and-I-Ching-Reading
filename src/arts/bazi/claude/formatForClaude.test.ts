@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { formatChartForClaude, buildClaudePayload, tenGod, SCHEMA_VERSION } from "./index";
-import { yearPillarFor, elementCounts } from "./derive";
-import type { BaziChartInput } from "./types";
+import { formatChartForClaude, buildClaudePayload, tenGod, SCHEMA_VERSION } from "./index.ts";
+import { yearPillarFor, elementCounts } from "./derive.ts";
+import type { BaziChartInput } from "./types.ts";
 
 // Synthetic chart: pillars are chosen to exercise the tables, not taken from a real birth date.
 const chart: BaziChartInput = {

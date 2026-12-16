@@ -1,7 +1,7 @@
 // Zi Wei Dou Shu's Year ahead words in Thai (see yearAheadWords.ts). Palaces are ตำหนัก, as in the
 // Zi Wei word set (texts.th.ts).
-import { PALACE_TH } from './texts.th'
-import type { ZiweiYaWords } from './yearAheadWords'
+import { PALACE_TH } from './texts.th.ts'
+import type { ZiweiYaWords } from './yearAheadWords.ts'
 
 export const ZIWEI_YA_TH: ZiweiYaWords = {
   monthTitle: (name) => `เดือนนี้${PALACE_TH[name].period}`,

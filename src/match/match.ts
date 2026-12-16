@@ -1,11 +1,11 @@
 // Compatibility: two saved people compared in every art, for a couple, work, friends or family,
 // with a plain summary of where the arts agree.
-import { pick, type Lang } from '../i18n/lang'
-import { MATCH_WORDS } from './words'
-import type { ArtMatch, MatchPerson, MatchPoint, MatchTone, Purpose } from './types'
-import { safeOr } from '../core/text'
-import { MATCH_TONE_WORD, matchNetTone } from '../core/tone'
-import { ARTS, ORDER } from '../arts/registry'
+import { pick, type Lang } from '../i18n/lang.ts'
+import { MATCH_WORDS } from './words.ts'
+import type { ArtMatch, MatchPerson, MatchPoint, MatchTone, Purpose } from './types.ts'
+import { safeOr } from '../core/text/index.ts'
+import { MATCH_TONE_WORD, matchNetTone } from '../core/tone/index.ts'
+import { ARTS, ORDER } from '../arts/registry.ts'
 
 export interface Highlight extends MatchPoint {
   art: string

@@ -1,8 +1,8 @@
 // Thai astrology's Year ahead words in Thai (see yearAheadWords.ts). Years stay in the Western count.
-import type { YMD } from '../../core/time'
-import { thaiList as list } from '../../i18n/thai'
-import { TH as THAI_TH } from './words.th'
-import type { ThaiPoint, ThaiYaWords } from './yearAheadWords'
+import type { YMD } from '../../core/time/index.ts'
+import { thaiList as list } from '../../i18n/thai.ts'
+import { TH as THAI_TH } from './words.th.ts'
+import type { ThaiPoint, ThaiYaWords } from './yearAheadWords.ts'
 
 const SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']
 const date = (d: YMD) => `${d.day} ${SHORT[d.month - 1]} ${d.year}`

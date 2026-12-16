@@ -1,7 +1,7 @@
 // The shapes of the words in words.ts, as types only. The Thai words import them
 // from here, so the English and Thai files no longer import each other.
-import type { Point, Sign } from '../../astro/ephemeris'
-import type { AspectName, Dignity, ElementW, Modality } from './western'
+import type { Point, Sign } from '../../astro/ephemeris.ts'
+import type { AspectName, Dignity, ElementW, Modality } from './western.ts'
 
 export type Key = Point | 'Ascendant' | 'Midheaven'
 

@@ -3,7 +3,7 @@
 // Bazi reading (src/reading/baziWords.th.ts); the five relatives (六親) use the
 // Bazi group words: 財 ธาตุทรัพย์, 官 ธาตุอำนาจ, 印 ธาตุอุปถัมภ์, 食傷 ธาตุแสดงออก,
 // 比劫 ธาตุเพื่อน.
-import type { Branch, Element } from '../core/ganzhi'
+import type { Branch, Element } from '../core/ganzhi/index.ts'
 
 export const ELEMENT_TH: Record<Element, string> = { Wood: 'ไม้', Fire: 'ไฟ', Earth: 'ดิน', Metal: 'ทอง', Water: 'น้ำ' }
 

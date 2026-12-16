@@ -1,14 +1,14 @@
 // The shapes of the words in words.ts, as types only. The Thai words import them
 // from here, so the English and Thai files no longer import each other.
-import type { ThaiGdWords } from '../../arts/thai/goodDaysWords'
-import type { NineStarGdWords } from '../../arts/ninestar/goodDaysWords'
-import type { FlyingStarsGdWords } from '../../arts/flyingstars/goodDaysWords'
-import type { NumerologyGdWords } from '../../arts/numerology/goodDaysWords'
-import type { WesternGdWords } from '../../arts/western/goodDaysWords'
-import type { VedicGdWords } from '../../arts/vedic/goodDaysWords'
-import type { ZiweiGdWords } from '../../arts/ziwei/goodDaysWords'
-import type { SajuGdWords } from '../../arts/saju/goodDaysWords'
-import type { BaziGdWords } from '../../arts/bazi/goodDaysWords'
+import type { ThaiGdWords } from '../../arts/thai/goodDaysWords.ts'
+import type { NineStarGdWords } from '../../arts/ninestar/goodDaysWords.ts'
+import type { FlyingStarsGdWords } from '../../arts/flyingstars/goodDaysWords.ts'
+import type { NumerologyGdWords } from '../../arts/numerology/goodDaysWords.ts'
+import type { WesternGdWords } from '../../arts/western/goodDaysWords.ts'
+import type { VedicGdWords } from '../../arts/vedic/goodDaysWords.ts'
+import type { ZiweiGdWords } from '../../arts/ziwei/goodDaysWords.ts'
+import type { SajuGdWords } from '../../arts/saju/goodDaysWords.ts'
+import type { BaziGdWords } from '../../arts/bazi/goodDaysWords.ts'
 
 export interface GoodDaysWords {
   /** "a, b, c": items inside a sentence. */

@@ -1,9 +1,9 @@
 // Plain English for Western astrology on the Good days screen (ROADMAP 8e). Same shape as WESTERN_GD_EN:
 // each reason leads with everyday words, and the art's own term follows after the TERM mark
 // (src/calendar/gooddays/term.ts). Entries left as WESTERN_GD_EN were plain already.
-import { DAY_NAME } from '../../calendar/gooddays/weekdays'
-import { termOf, textOf, withTerm } from '../../calendar/gooddays/term'
-import { ASPECT_NAME, WESTERN_GD_EN, HOUR_GLOSS, type WesternGdWords } from './goodDaysWords'
+import { DAY_NAME } from '../../calendar/gooddays/weekdays.ts'
+import { termOf, textOf, withTerm } from '../../calendar/gooddays/term.ts'
+import { ASPECT_NAME, WESTERN_GD_EN, HOUR_GLOSS, type WesternGdWords } from './goodDaysWords.ts'
 
 const MOD_WORD = { cardinal: 'good for a quick start', fixed: 'good for what should last', mutable: 'good for what may change' }
 

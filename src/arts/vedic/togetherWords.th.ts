@@ -1,7 +1,7 @@
 // Hindu astrology's Read together words in Thai (see togetherWords.ts). Years stay in the Western count.
 import { NAKSHATRA_TH, SIGN_TH } from 'suriyayatra'
-import type { Graha } from './vedic'
-import type { VedicTogetherWords } from './togetherWords'
+import type { Graha } from './vedic.ts'
+import type { VedicTogetherWords } from './togetherWords.ts'
 
 const GRAHA: Record<Graha, string> = { Sun: 'อาทิตย์', Moon: 'จันทร์', Mars: 'อังคาร', Mercury: 'พุธ', Jupiter: 'พฤหัสบดี', Venus: 'ศุกร์', Saturn: 'เสาร์', Rahu: 'ราหู', Ketu: 'เกตุ' }
 const MONTH_SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']

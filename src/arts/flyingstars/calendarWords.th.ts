@@ -1,5 +1,5 @@
 // The Thai words of the Flying Stars calendar. The English is in calendarWords.ts.
-import type { FlyingstarsCalendarWords } from './calendarWords.types'
+import type { FlyingstarsCalendarWords } from './calendarWords.types.ts'
 
 export const TH: FlyingstarsCalendarWords = {
   flyingStarCalendar: 'ปฏิทินดาวเหิน',

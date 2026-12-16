@@ -2,11 +2,11 @@
 // Chinese terms stay beside the Thai, as they do in English. Terms used:
 // 四課 สี่บท, 三傳 สามทอด (ทอดแรก ทอดกลาง ทอดท้าย), 天盤 จานฟ้า, 地盤 จานดิน,
 // 月將 แม่ทัพเดือน, 天將 สิบสองเทพ, 貴人 ผู้ใหญ่อุปถัมภ์, day stem ก้านของวัน, branch กิ่ง.
-import type { LiurenWords } from './words.types'
-import { ELEMENT_TH, KIN_TH } from '../../fortune/terms.th'
-import { ORACLE_TONE_WORD, wordsIn } from '../../core/tone'
-import { GENERAL_NAME } from './terms'
-import { STAGE_TH } from './plainWords.th'
+import type { LiurenWords } from './words.types.ts'
+import { ELEMENT_TH, KIN_TH } from '../../fortune/terms.th.ts'
+import { ORACLE_TONE_WORD, wordsIn } from '../../core/tone/index.ts'
+import { GENERAL_NAME } from './terms.ts'
+import { STAGE_TH } from './plainWords.th.ts'
 
 const GENERAL: LiurenWords['general'] = {
   貴人: { en: 'ผู้ใหญ่อุปถัมภ์', good: true, means: 'ความช่วยเหลือจากผู้มีตำแหน่ง ความเมตตา และการคุ้มครอง' },

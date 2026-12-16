@@ -1,5 +1,5 @@
 // The Thai words of the person's profile page. The English is in profileWords.ts.
-import type { ProfileWords } from './profileWords.types'
+import type { ProfileWords } from './profileWords.types.ts'
 
 export const TH: ProfileWords = {
   loadedFrom: (n, _x, name) => `โหลด ${n} คนจาก ${name} แล้ว`,

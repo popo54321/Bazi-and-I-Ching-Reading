@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart } from '../chart/engine/chart'
-import { gdPerson } from '../calendar/gooddays/person'
-import { yearAhead } from './yearAhead'
-import { EN } from './words'
-import { TH } from './words.th'
+import { computeChart } from '../chart/engine/chart.ts'
+import { gdPerson } from '../calendar/gooddays/person.ts'
+import { yearAhead } from './yearAhead.ts'
+import { EN } from './words.ts'
+import { TH } from './words.th.ts'
 
 const ENGLISH = /\b(the|and|your|you|of|in|to|for|month|year|period|return|star|palace|joins|faces|with|is|a|Sun|Moon|Mars|Mercury|Jupiter|Venus|Saturn|Rahu|Ketu|Uranus|Neptune|Pluto|undefined|NaN)\b/
 

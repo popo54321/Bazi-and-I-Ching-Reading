@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart, type ChartInput } from '../../chart/engine/chart'
-import { plainProblems } from '../../reading/plainCheck'
-import type { Reading } from '../../reading/types'
-import { solarYearMonth, type Star } from '../../core/luoshu'
-import { kuaProfile } from './flyingstars'
-import type { Home } from './home'
-import { flyingStarsReading } from './reading'
+import { computeChart, type ChartInput } from '../../chart/engine/chart.ts'
+import { plainProblems } from '../../reading/plainCheck.ts'
+import type { Reading } from '../../reading/types.ts'
+import { solarYearMonth, type Star } from '../../core/luoshu/index.ts'
+import { kuaProfile } from './flyingstars.ts'
+import type { Home } from './home.ts'
+import { flyingStarsReading } from './reading.ts'
 
 const BANNED = [
   'Gua', 'Kua', 'trigram', 'mountain star', 'facing star', 'base star', 'period', 'Five Yellow', 'Sickness Star',

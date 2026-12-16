@@ -1,13 +1,13 @@
 // Korean Saju on the Year ahead page: dated events only, one at each 입춘 that opens a 삼재 year
 // (Saju has no monthly reader). yearAhead.ts reads this through the registry (ARTS.saju.yearAhead).
 import { Lunar } from 'lunar-typescript'
-import type { GdPerson } from '../../calendar/gooddays/person'
-import type { YMD } from '../../calendar/gooddays/types'
-import { msOf, ymdOf } from '../../yearahead/dates'
-import type { YaEvent } from '../../yearahead/types'
-import type { YaWords } from '../../yearahead/words.types'
-import { sajuChart } from './chart'
-import { seun } from './daeun'
+import type { GdPerson } from '../../calendar/gooddays/person.ts'
+import type { YMD } from '../../calendar/gooddays/types.ts'
+import { msOf, ymdOf } from '../../yearahead/dates.ts'
+import type { YaEvent } from '../../yearahead/types.ts'
+import type { YaWords } from '../../yearahead/words.types.ts'
+import { sajuChart } from './chart.ts'
+import { seun } from './daeun.ts'
 
 /** Each 삼재 year that begins (at 입춘) in the window. */
 export function yearEvents(p: GdPerson, from: number, to: number, w: YaWords): YaEvent[] {

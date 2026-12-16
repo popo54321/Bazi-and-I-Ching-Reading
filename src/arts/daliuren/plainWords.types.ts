@@ -1,6 +1,6 @@
 // The shapes of the words in plainWords.ts, as types only. The Thai words import them
 // from here, so the English and Thai files no longer import each other.
-import type { LrTone, Rel } from './daliuren.types'
+import type { LrTone, Rel } from './daliuren.types.ts'
 
 export interface LiurenView {
   title: string

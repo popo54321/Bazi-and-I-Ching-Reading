@@ -2,13 +2,13 @@
 // warning, best time, hour label and hour note the page shows must start with everyday words;
 // the art's own terms may only follow as the small grey note after the TERM mark.
 import { describe, expect, it } from 'vitest'
-import { findDays, type DayResult } from './finder'
-import { splitTerm, TERM } from './term'
-import { ART_ORDER } from './types'
-import { PURPOSES, purposeById } from '../purposes'
-import { BANGKOK } from '../../core/time'
-import { gdOf, PEOPLE } from '../../golden/fixtures'
-import type { Lang } from '../../i18n/lang'
+import { findDays, type DayResult } from './finder.ts'
+import { splitTerm, TERM } from './term.ts'
+import { ART_ORDER } from './types.ts'
+import { PURPOSES, purposeById } from '../purposes.ts'
+import { BANGKOK } from '../../core/time/index.ts'
+import { gdOf, PEOPLE } from '../../golden/fixtures.ts'
+import type { Lang } from '../../i18n/lang.ts'
 
 /** Scripts of the arts' own terms: Chinese, Japanese kana, Korean and Devanagari (by code point, so no combining marks sit in a regex). */
 const ART_RANGES: [number, number][] = [[0x3040, 0x30ff], [0x3400, 0x9fff], [0xac00, 0xd7af], [0x0900, 0x097f]]

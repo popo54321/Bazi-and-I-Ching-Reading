@@ -2,13 +2,13 @@
 // board, and the new Nine Star year at 立春 when it falls in the window. yearahead/yearAhead.ts
 // reads these through the registry (ARTS.ninestar.yearAhead).
 import { Lunar } from 'lunar-typescript'
-import type { GdPerson } from '../../calendar/gooddays/person'
-import type { YMD } from '../../core/time'
-import { msOf, ymdOf } from '../../yearahead/dates'
-import type { ArtMonth, YaEvent } from '../../yearahead/types'
-import type { YaWords } from '../../yearahead/words.types'
-import { monthPeriod, solarYearMonth, yearPeriod, type Palace } from './ninestar'
-import { PALACE_THEME } from './texts'
+import type { GdPerson } from '../../calendar/gooddays/person.ts'
+import type { YMD } from '../../core/time/index.ts'
+import { msOf, ymdOf } from '../../yearahead/dates.ts'
+import type { ArtMonth, YaEvent } from '../../yearahead/types.ts'
+import type { YaWords } from '../../yearahead/words.types.ts'
+import { monthPeriod, solarYearMonth, yearPeriod, type Palace } from './ninestar.ts'
+import { PALACE_THEME } from './texts.ts'
 
 const PALACE_TONE = { favourable: 'good', mixed: 'mixed', challenging: 'hard' } as const
 

@@ -2,8 +2,8 @@
 // times, hour labels and notes, in English. The Thai is in goodDaysWords.th.ts and the plain
 // screen words in goodDaysWords.plain(.th).ts. src/calendar/gooddays/words.ts puts these in
 // GoodDaysWords as its western part, so the text is exactly as before.
-import type { Body, Sign } from '../../astro/ephemeris'
-import { DAY_NAME } from '../../calendar/gooddays/weekdays'
+import type { Body, Sign } from '../../astro/ephemeris.ts'
+import { DAY_NAME } from '../../calendar/gooddays/weekdays.ts'
 
 export interface WesternGdWords {
   moonSuits: (s: Sign) => string

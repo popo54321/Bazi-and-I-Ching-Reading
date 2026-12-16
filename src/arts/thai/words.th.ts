@@ -3,11 +3,11 @@
 // (ดาวศุกร์, ราศีพฤษภ, ภพกดุมภะ), years in พ.ศ., and plain mode in everyday Thai.
 // Planet names and colours match src/lucky/lucky.ts.
 import type { AspectKind, DignityKey, Direction, KalaKey, PairKind, ReukGroup, TaksaPlace } from 'suriyayatra'
-import { thaiList } from '../../i18n/thai'
-import type { Body, DayPlanet, YMD } from './thai'
-import { DAY_PLANET_BODY, DAY_PLANET_TH, S, THAI_DIGIT } from './thai'
-import type { ThaiWords, WeekdayWords } from './words.types'
-import { hhmm } from '../../core/time'
+import { thaiList } from '../../i18n/thai.ts'
+import type { Body, DayPlanet, YMD } from './thai.ts'
+import { DAY_PLANET_BODY, DAY_PLANET_TH, S, THAI_DIGIT } from './thai.ts'
+import type { ThaiWords, WeekdayWords } from './words.types.ts'
+import { hhmm } from '../../core/time/index.ts'
 
 const list = thaiList
 const MONTH_SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']

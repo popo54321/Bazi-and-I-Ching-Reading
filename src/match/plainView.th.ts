@@ -2,17 +2,17 @@
 // Everyday Thai first; the terms in the small grey notes follow the Thai word
 // sets of each art (words.th.ts here, and the Vedic set for ฤกษ์, ตารา, คณะ,
 // นาฑี and กุชโทษ), so a term has the same name on the Readings page.
-import { SAJU_MATCH_PLAIN_TH } from '../arts/saju/matchWords.th'
-import { BAZI_MATCH_PLAIN_TH } from '../arts/bazi/matchWords.th'
-import type { Aspect } from '../arts/western/western'
-import type { MatchPlainWords } from './plainView.types'
-import type { BranchKind } from './kinds'
-import { NUMEROLOGY_MATCH_PLAIN_TH } from '../arts/numerology/matchWords.th'
-import { THAI_MATCH_PLAIN_TH } from '../arts/thai/matchWords.th'
-import { VEDIC_MATCH_PLAIN_TH } from '../arts/vedic/matchWords.th'
-import { ZIWEI_MATCH_PLAIN_TH } from '../arts/ziwei/matchWords.th'
-import { NINESTAR_MATCH_PLAIN_TH } from '../arts/ninestar/matchWords.th'
-import { FLYINGSTARS_MATCH_PLAIN_TH } from '../arts/flyingstars/matchWords.th'
+import { SAJU_MATCH_PLAIN_TH } from '../arts/saju/matchWords.th.ts'
+import { BAZI_MATCH_PLAIN_TH } from '../arts/bazi/matchWords.th.ts'
+import type { Aspect } from '../arts/western/western.ts'
+import type { MatchPlainWords } from './plainView.types.ts'
+import type { BranchKind } from './kinds.ts'
+import { NUMEROLOGY_MATCH_PLAIN_TH } from '../arts/numerology/matchWords.th.ts'
+import { THAI_MATCH_PLAIN_TH } from '../arts/thai/matchWords.th.ts'
+import { VEDIC_MATCH_PLAIN_TH } from '../arts/vedic/matchWords.th.ts'
+import { ZIWEI_MATCH_PLAIN_TH } from '../arts/ziwei/matchWords.th.ts'
+import { NINESTAR_MATCH_PLAIN_TH } from '../arts/ninestar/matchWords.th.ts'
+import { FLYINGSTARS_MATCH_PLAIN_TH } from '../arts/flyingstars/matchWords.th.ts'
 
 const W_ELEMENT: Record<string, string> = { Fire: 'ไฟ', Earth: 'ดิน', Air: 'ลม', Water: 'น้ำ' }
 

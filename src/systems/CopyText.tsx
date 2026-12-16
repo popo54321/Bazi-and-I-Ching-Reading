@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { pick } from '../i18n/lang'
-import { COPY_WORDS as W } from './copyWords'
+import { pick } from '../i18n/lang.ts'
+import { COPY_WORDS as W } from './copyWords.ts'
 
 /** Copies a chart as plain text, ready to paste into any AI chat or notes. */
 export default function CopyText({ text, label }: { text: string; label?: string }) {

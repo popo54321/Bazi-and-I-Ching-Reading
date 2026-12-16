@@ -2,12 +2,12 @@
 // almanac's activities use its own Thai words (core/almanac/almanac.ts), the hour gods and animals come
 // from calendar/gooddays/hours.th.ts, and Chinese terms (黃道, 日破, 建除) stay in Chinese.
 // src/calendar/gooddays/words.th.ts puts these in its word set as the chinese part.
-import { thActivity } from '../../core/almanac/almanac'
-import { GOD_TH, hourName } from '../../calendar/gooddays/hours.th'
-import type { Role } from '../../calendar/purposes'
-import type { Element, PillarName } from '../../core/ganzhi'
-import { thaiList as list } from '../../i18n/thai'
-import type { BaziGdWords } from './goodDaysWords'
+import { thActivity } from '../../core/almanac/almanac.ts'
+import { GOD_TH, hourName } from '../../calendar/gooddays/hours.th.ts'
+import type { Role } from '../../calendar/purposes.ts'
+import type { Element, PillarName } from '../../core/ganzhi/index.ts'
+import { thaiList as list } from '../../i18n/thai.ts'
+import type { BaziGdWords } from './goodDaysWords.ts'
 
 export const act = thActivity
 export const acts = (terms: string[]) => list(terms.map(act))

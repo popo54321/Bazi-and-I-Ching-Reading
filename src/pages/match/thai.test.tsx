@@ -1,18 +1,18 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { renderToString } from 'react-dom/server'
-import { computeChart } from '../../chart/engine/chart'
-import { gdPerson } from '../../calendar/gooddays/person'
-import { _resetPeopleCache } from '../../people/people'
-import MatchPage from './MatchPage'
-import { compare, matchText } from '../../match/match'
-import { PURPOSES, type MatchPerson } from '../../match/types'
-import { matchAdvice } from '../../match/advice'
-import { EN } from '../../match/words'
-import { TH } from '../../match/words.th'
+import { computeChart } from '../../chart/engine/chart.ts'
+import { gdPerson } from '../../calendar/gooddays/person.ts'
+import { _resetPeopleCache } from '../../people/people.ts'
+import MatchPage from './MatchPage.tsx'
+import { compare, matchText } from '../../match/match.ts'
+import { PURPOSES, type MatchPerson } from '../../match/types.ts'
+import { matchAdvice } from '../../match/advice.ts'
+import { EN } from '../../match/words.ts'
+import { TH } from '../../match/words.th.ts'
 
 // Server rendering reads the language from the server snapshot (always English), so the page test forces Thai here.
-vi.mock('../../i18n/lang', async (orig) => {
-  const real = await orig<typeof import('../../i18n/lang')>()
+vi.mock('../../i18n/lang.ts', async (orig) => {
+  const real = await orig<typeof import('../../i18n/lang.ts')>()
   return { ...real, useLang: () => ['th', real.setLang] as const }
 })
 

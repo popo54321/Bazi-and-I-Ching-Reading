@@ -1,11 +1,11 @@
 // The shapes of the words in words.ts, as types only. The Thai words import them
 // from here, so the English and Thai files no longer import each other.
-import type { Pattern } from './patterns'
-import type { PlainStar } from './plainTexts'
-import type { AuxText, MainStarText, PalaceText } from './texts'
-import type { Bureau, PalaceName, ZiweiNote } from './chart'
-import type { Brightness, Hua, MainStar } from './stars'
-import type { DayReason } from './flow'
+import type { Pattern } from './patterns.ts'
+import type { PlainStar } from './plainTexts.ts'
+import type { AuxText, MainStarText, PalaceText } from './texts.ts'
+import type { Bureau, PalaceName, ZiweiNote } from './chart.ts'
+import type { Brightness, Hua, MainStar } from './stars.ts'
+import type { DayReason } from './flow.ts'
 
 /** A lunar date, as the chart input holds it. */
 export interface LunarFacts {

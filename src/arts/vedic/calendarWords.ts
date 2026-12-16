@@ -1,8 +1,8 @@
 // The English words of the Hindu astrology calendar. The Thai is in calendarWords.th.ts.
-import type { VedicCalendarWords } from './calendarWords.types'
-import { TH } from './calendarWords.th'
+import type { VedicCalendarWords } from './calendarWords.types.ts'
+import { TH } from './calendarWords.th.ts'
 
-export type { VedicCalendarWords } from './calendarWords.types'
+export type { VedicCalendarWords } from './calendarWords.types.ts'
 
 export const EN: VedicCalendarWords = {
   hinduCalendarPanchang: 'Hindu calendar पञ्चाङ्ग · Panchang',

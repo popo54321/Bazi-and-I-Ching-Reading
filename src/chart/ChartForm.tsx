@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
-import type { Gender, ZiHourRule } from './engine/chart'
-import { BUILT_IN_PLACES } from './engine/places'
-import PlaceSearch from './PlaceSearch'
-import type { FormState } from './formState'
-import { artTimeOf, type ArtTime } from './engine/artTime'
-import { useT, useWords } from '../core/text'
-import { FORM_WORDS as W } from './formWords'
+import type { Gender, ZiHourRule } from './engine/chart.ts'
+import { BUILT_IN_PLACES } from './engine/places.ts'
+import PlaceSearch from './PlaceSearch.tsx'
+import type { FormState } from './formState.ts'
+import { artTimeOf, type ArtTime } from './engine/artTime.ts'
+import { useT, useWords } from '../core/text/index.ts'
+import { FORM_WORDS as W } from './formWords.ts'
 
 /** One line on what a choice does to this birth: plain words, and the art's own terms for the small grey note. */
 export interface TimeNote {

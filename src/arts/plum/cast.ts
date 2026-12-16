@@ -3,10 +3,10 @@
 // (乾1 兌2 離3 震4 巽5 坎6 艮7 坤8), remainders by 8 for trigrams
 // (0 counts as 8) and by 6 for the moving line (0 counts as 6).
 import { Solar } from 'lunar-typescript'
-import { BRANCHES, BRANCH_INFO, ELEMENT_CN, type Branch, type Element } from '../../core/ganzhi'
-import { hexagramByLines, hexagramOf, trigramByLines, trigramByNum, type Hexagram, type Line, type Trigram } from './data'
-import { DIRECTIONS, SIGN_GROUPS, splitWords } from './signs'
-import type { OracleTone } from '../../core/tone'
+import { BRANCHES, BRANCH_INFO, ELEMENT_CN, type Branch, type Element } from '../../core/ganzhi/index.ts'
+import { hexagramByLines, hexagramOf, trigramByLines, trigramByNum, type Hexagram, type Line, type Trigram } from './data.ts'
+import { DIRECTIONS, SIGN_GROUPS, splitWords } from './signs.ts'
+import type { OracleTone } from '../../core/tone/index.ts'
 
 export type CastMethod = CastInput['method']
 

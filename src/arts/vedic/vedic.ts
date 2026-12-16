@@ -7,7 +7,7 @@
 // (SE_SIDM_LAHIRI): 23°15′00.658″ at 21 March 1956 0h TT (true, with nutation),
 // carried forward with IAU 2006 general precession. Checked against swetest
 // (astro.com) to within a second of arc for 1935 and 1994.
-import { A, meanNode, norm, pointLon } from '../../astro/ephemeris'
+import { A, meanNode, norm, pointLon } from '../../astro/ephemeris.ts'
 
 export const GRAHAS = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu'] as const
 export type Graha = (typeof GRAHAS)[number]

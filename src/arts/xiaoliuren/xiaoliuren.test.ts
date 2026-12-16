@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { castByTime, countPalaces, PALACES } from './xiaoliuren'
+import { castByTime, countPalaces, PALACES } from './xiaoliuren.ts'
 
 describe('小六壬', () => {
   it('counts month, day and hour from where each count stops', () => {

@@ -1,7 +1,7 @@
 // Numerology's Good days words in Thai, normal and plain (see goodDaysWords.ts).
-import { addTerm, pt, withTerm } from '../../calendar/gooddays/term'
-import type { NumerologyGdWords } from './goodDaysWords'
-import { DAY_SUITS_TH } from './texts.th'
+import { addTerm, pt, withTerm } from '../../calendar/gooddays/term.ts'
+import type { NumerologyGdWords } from './goodDaysWords.ts'
+import { DAY_SUITS_TH } from './texts.th.ts'
 
 export const NUMEROLOGY_GD_TH: NumerologyGdWords = {
   name: (who, label) => `เลข${who === 'Personal' ? 'วันส่วนตัว' : 'วันสากล'} ${label}`,

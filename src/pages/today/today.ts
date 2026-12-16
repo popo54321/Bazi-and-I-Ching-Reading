@@ -1,10 +1,10 @@
 // The maths behind the Today page: what day and minute it is at a place, and
 // how every art's rated time slots add up across the day.
-import type { ArtDay, TimeSlot } from '../../calendar/gooddays/types'
-import { slotNetRating } from '../../core/tone'
-import { tr, type Lang } from '../../i18n/lang'
+import type { ArtDay, TimeSlot } from '../../calendar/gooddays/types.ts'
+import { slotNetRating } from '../../core/tone/index.ts'
+import { tr, type Lang } from '../../i18n/lang.ts'
 
-export { nowIn } from '../../core/time'
+export { nowIn } from '../../core/time/index.ts'
 
 /** The slot a minute of the day falls in. */
 export const slotAt = (slots: TimeSlot[] | undefined, minute: number): TimeSlot | undefined => slots?.find((s) => minute >= s.from && minute < s.to)

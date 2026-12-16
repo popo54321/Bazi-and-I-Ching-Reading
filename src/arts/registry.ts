@@ -9,19 +9,19 @@
 // The light part (ids, orders, names, looks) is in base.ts, so files the arts
 // themselves import, such as the Good days types and the themes, can read it
 // without importing every art.
-import { bazi } from './bazi'
-import { flyingstars } from './flyingstars'
-import { ninestar } from './ninestar'
-import { numerology } from './numerology'
-import { saju } from './saju'
-import { thai } from './thai'
-import type { ArtId } from './ids'
-import type { ArtModule } from './types'
-import { vedic } from './vedic'
-import { western } from './western'
-import { ziwei } from './ziwei'
+import { bazi } from './bazi/index.ts'
+import { flyingstars } from './flyingstars/index.ts'
+import { ninestar } from './ninestar/index.ts'
+import { numerology } from './numerology/index.ts'
+import { saju } from './saju/index.ts'
+import { thai } from './thai/index.ts'
+import type { ArtId } from './ids.ts'
+import type { ArtModule } from './types.ts'
+import { vedic } from './vedic/index.ts'
+import { western } from './western/index.ts'
+import { ziwei } from './ziwei/index.ts'
 
-export { ART_BASE, ART_IDS, ORDER } from './base'
+export { ART_BASE, ART_IDS, ORDER } from './base.ts'
 
 /** Every chart art, culture by culture. Read a page's order from ORDER, not from this object. */
 export const ARTS: Record<ArtId, ArtModule> = {

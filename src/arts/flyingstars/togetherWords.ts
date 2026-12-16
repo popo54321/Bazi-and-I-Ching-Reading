@@ -1,7 +1,7 @@
 // Flying Stars feng shui's words on the Read together card (systems/togetherWords.ts puts them
 // under `flyingstars`).
-import type { MansionStar, Palace, Star } from './flyingstars'
-import { KUA_TEXT, MANSION_TEXT, PALACE_EN } from './texts'
+import type { MansionStar, Palace, Star } from './flyingstars.ts'
+import { KUA_TEXT, MANSION_TEXT, PALACE_EN } from './texts.ts'
 
 export interface FlyingStarsTogetherWords {
   gua: string

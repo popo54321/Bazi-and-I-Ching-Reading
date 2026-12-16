@@ -6,12 +6,12 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
-import App from '../App'
-import { HOME, SHELL_TABS, TABS, buildTabs, tabOf } from './tabs'
-import { SECTIONS, TAB_ORDER } from '../sections/registry'
-import { ORACLE_BASE } from '../arts/oracleBase'
-import { ORDER } from '../arts/base'
-import { ATLAS_LOOK } from '../systems/pageTheme'
+import App from '../App.tsx'
+import { HOME, SHELL_TABS, TABS, buildTabs, tabOf } from './tabs.tsx'
+import { SECTIONS, TAB_ORDER } from '../sections/registry.ts'
+import { ORACLE_BASE } from '../arts/oracleBase.ts'
+import { ORDER } from '../arts/base.ts'
+import { ATLAS_LOOK } from '../systems/pageTheme.ts'
 
 const ORDER_EN = ['Atlas', 'Today', 'Readings', 'Year ahead', 'Compatibility', 'Good days', 'Calendar', 'Fortune telling', 'About the arts', 'Birth details', 'Export']
 const ORDER_TH = ['แผนที่', 'วันนี้', 'อ่านดวง', 'ปีข้างหน้า', 'ดวงสมพงษ์', 'หาฤกษ์', 'ปฏิทิน', 'เสี่ยงทาย', 'เกี่ยวกับศาสตร์', 'ข้อมูลเกิด', 'ส่งออก']

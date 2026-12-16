@@ -1,7 +1,7 @@
-import type { ArtTime } from './engine/artTime'
-import type { ChartInput, Gender, ZiHourRule } from './engine/chart'
-import { BUILT_IN_PLACES, type Place } from './engine/places'
-import { tr } from '../i18n/lang'
+import type { ArtTime } from './engine/artTime.ts'
+import type { ChartInput, Gender, ZiHourRule } from './engine/chart.ts'
+import { BUILT_IN_PLACES, type Place } from './engine/places.ts'
+import { tr } from '../i18n/lang.ts'
 
 export interface FormState {
   name: string

@@ -1,8 +1,8 @@
 // The shapes of a 大六壬 cast (lessons, transmissions, the chart and its points), as types only,
 // so the words can name them without importing daliuren.ts, which imports the words.
-import type { Branch, Stem } from '../../core/ganzhi'
-import type { OracleTone } from '../../core/tone'
-import type { GeneralName, Kin, Method } from './terms'
+import type { Branch, Stem } from '../../core/ganzhi/index.ts'
+import type { OracleTone } from '../../core/tone/index.ts'
+import type { GeneralName, Kin, Method } from './terms.ts'
 
 export type Rel = '下賊上' | '上剋下' | '比和' | '下生上' | '上生下'
 

@@ -1,8 +1,8 @@
 // The shapes of the words in words.ts, as types only. The Thai words import them
 // from here, so the English and Thai files no longer import each other.
-import type { Branch, Element } from '../../core/ganzhi'
-import type { LiurenChart, LrTone, Rel } from './daliuren.types'
-import type { GeneralName, Kin, Method } from './terms'
+import type { Branch, Element } from '../../core/ganzhi/index.ts'
+import type { LiurenChart, LrTone, Rel } from './daliuren.types.ts'
+import type { GeneralName, Kin, Method } from './terms.ts'
 
 export interface LiurenWords {
   element: Record<Element, string>

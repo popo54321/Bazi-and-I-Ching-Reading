@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
-import { useZiHourRule } from '../shared/settings'
-import { getMyChart, setMyChart } from '../arts/bazi/myChart'
-import { activePerson, setMe, usePeople } from './people'
-import { chartFor, toMyChart } from './personChart'
+import { useZiHourRule } from '../shared/settings.ts'
+import { getMyChart, setMyChart } from '../arts/bazi/myChart.ts'
+import { activePerson, setMe, usePeople } from './people.ts'
+import { chartFor, toMyChart } from './personChart.ts'
 
 /** Keeps the calendar's "my chart" in step with the person chosen in the header. */
 export function useSyncMe(): void {

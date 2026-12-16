@@ -1,10 +1,10 @@
 // Bazi's words on the Read together card (systems/togetherWords.ts puts them under `bazi`). The
 // notes there that compare Bazi with Zi Wei, feng shui, Nine Star Ki and Saju stay in the shared
 // file, because they use more than one art.
-import type { Element, Stem } from '../../core/ganzhi'
-import { andList as list } from '../../core/text'
-import type { Verdict } from './flow'
-import type { StrengthLabel } from './strength'
+import type { Element, Stem } from '../../core/ganzhi/index.ts'
+import { andList as list } from '../../core/text/index.ts'
+import type { Verdict } from './flow.ts'
+import type { StrengthLabel } from './strength.ts'
 
 export interface BaziTogetherWords {
   dm: string

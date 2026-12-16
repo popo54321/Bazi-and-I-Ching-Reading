@@ -2,11 +2,11 @@
 // the same bar as the Good days SlotTimeline, but each hour leads with what it
 // is good for in plain words; the art's own name for the hour (戊午 Horse hour,
 // Abhijit muhurta and the like) and its reasons sit in small grey type.
-import { tr, type Tr, pick } from '../../i18n/lang'
-import { WAKING } from '../../core/time'
-import { hm, wakingSlots, type SlotRating, type TimeSlot } from '../../calendar/gooddays/types'
-import { slotWords } from './plainToday'
-import { TODAY_PAGE_WORDS as W } from './words'
+import { tr, type Tr, pick } from '../../i18n/lang.ts'
+import { WAKING } from '../../core/time/index.ts'
+import { hm, wakingSlots, type SlotRating, type TimeSlot } from '../../calendar/gooddays/types.ts'
+import { slotWords } from './plainToday.ts'
+import { TODAY_PAGE_WORDS as W } from './words.ts'
 
 const WORD: Record<SlotRating, Tr> = { good: { en: W.en.good2, th: W.th.good2 }, fair: { en: W.en.fair, th: W.th.fair }, poor: { en: W.en.poor, th: W.th.poor } }
 const end = (m: number) => (m >= 1440 ? '24:00' : hm(m))

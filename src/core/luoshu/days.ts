@@ -1,7 +1,7 @@
 // The day star (日家九星) and the 60-day count, for the daily Lo Shu board. No React.
-import { A } from '../../astro/ephemeris'
-import { dateAtOffset, type YMD } from '../time'
-import { wrap, type Star } from './board'
+import { A } from '../../astro/ephemeris.ts'
+import { dateAtOffset, type YMD } from '../time/index.ts'
+import { wrap, type Star } from './board.ts'
 
 const jdn = (d: YMD) => Math.floor(Date.UTC(d.year, d.month - 1, d.day) / 86400000) + 2440588
 /** 0 is 甲子. */

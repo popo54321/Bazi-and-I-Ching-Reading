@@ -1,5 +1,5 @@
 // The Thai words of the app shell (App.tsx and app/tabs.tsx). The English is in words.ts.
-import type { AppWords } from './words.types'
+import type { AppWords } from './words.types.ts'
 
 export const TH: AppWords = {
   destinyAtlasBackTo: 'Destiny Atlas: กลับไปที่แผนที่',

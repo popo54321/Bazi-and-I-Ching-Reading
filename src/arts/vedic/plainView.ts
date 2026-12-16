@@ -1,8 +1,8 @@
 // Plain words for the Vedic chart card on the Readings page: everyday words
 // first, the Jyotish term after them in small grey type. Same idea as
 // src/arts/bazi/plainChart.ts. The reading text itself lives in words.ts.
-import type { Lang } from '../../i18n/lang'
-import type { DoshaStatus } from './words'
+import type { Lang } from '../../i18n/lang.ts'
+import type { DoshaStatus } from './words.ts'
 
 export type Labelled = [string, string]
 

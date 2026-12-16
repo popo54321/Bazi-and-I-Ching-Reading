@@ -1,8 +1,8 @@
 // The English words of the 小六壬 page. The Thai is in pageWords.th.ts.
-import type { XiaoliurenPageWords } from './pageWords.types'
-import { TH } from './pageWords.th'
+import type { XiaoliurenPageWords } from './pageWords.types.ts'
+import { TH } from './pageWords.th.ts'
 
-export type { XiaoliurenPageWords } from './pageWords.types'
+export type { XiaoliurenPageWords } from './pageWords.types.ts'
 
 export const EN: XiaoliurenPageWords = {
   countedTo: (name) => `Counted to ${name}`,

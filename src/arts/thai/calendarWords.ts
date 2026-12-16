@@ -1,8 +1,8 @@
 // The English words of the Thai astrology calendar. The Thai is in calendarWords.th.ts.
-import type { ThaiCalendarWords } from './calendarWords.types'
-import { TH } from './calendarWords.th'
+import type { ThaiCalendarWords } from './calendarWords.types.ts'
+import { TH } from './calendarWords.th.ts'
 
-export type { ThaiCalendarWords } from './calendarWords.types'
+export type { ThaiCalendarWords } from './calendarWords.types.ts'
 
 export const EN: ThaiCalendarWords = {
   you: 'you',

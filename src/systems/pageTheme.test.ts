@@ -1,9 +1,9 @@
 // The whole page takes an art's theme: the root variables, the seal and the
 // browser's theme colour follow the art, and null brings back the Bazi look.
 import { describe, expect, it } from 'vitest'
-import { SEALS, rootVars } from './pageTheme'
-import { ATLAS, THEMES } from './themes'
-import { SYSTEMS } from './systems'
+import { SEALS, rootVars } from './pageTheme.ts'
+import { ATLAS, THEMES } from './themes.ts'
+import { SYSTEMS } from './systems.ts'
 
 describe('page theme', () => {
   it('gives every art a seal and full root colours', () => {

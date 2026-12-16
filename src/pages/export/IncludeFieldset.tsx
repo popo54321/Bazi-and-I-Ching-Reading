@@ -1,8 +1,8 @@
-import type { Include } from '../../export/calendar/document'
-import type { Lang } from '../../i18n/lang'
-import { PurposeOptions } from '../gooddays/PurposeOptions'
-import { EXPORT_PAGE_WORDS as W } from './words'
-import { pick } from '../../i18n/lang'
+import type { Include } from '../../export/calendar/document.ts'
+import type { Lang } from '../../i18n/lang.ts'
+import { PurposeOptions } from '../gooddays/PurposeOptions.tsx'
+import { EXPORT_PAGE_WORDS as W } from './words.ts'
+import { pick } from '../../i18n/lang.ts'
 
 /** What goes in the document: chart data, readings, periods, days and Good days verdicts. */
 export default function IncludeFieldset({ include, setInclude, lang }: { include: Include; setInclude: (i: Partial<Include>) => void; lang: Lang }) {

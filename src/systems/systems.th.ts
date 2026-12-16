@@ -1,8 +1,8 @@
 // Thai text for the All systems page: each art's name,
 // origin and the rest, in the same shape as SYSTEMS. Each art keeps
 // its own native name; only an English second part is put into Thai.
-import type { SystemInfo } from './systems.types'
-import type { ArtId } from '../arts/ids'
+import type { SystemInfo } from './systems.types.ts'
+import type { ArtId } from '../arts/ids.ts'
 
 export type SystemText = Pick<SystemInfo, 'name' | 'native' | 'origin' | 'how' | 'goodAt' | 'limits' | 'needs'>
 

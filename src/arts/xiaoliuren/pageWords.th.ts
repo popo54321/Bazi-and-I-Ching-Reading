@@ -1,5 +1,5 @@
 // The Thai words of the 小六壬 page. The English is in pageWords.ts.
-import type { XiaoliurenPageWords } from './pageWords.types'
+import type { XiaoliurenPageWords } from './pageWords.types.ts'
 
 export const TH: XiaoliurenPageWords = {
   countedTo: (name) => `นับมาหยุดที่ ${name}`,

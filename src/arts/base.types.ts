@@ -1,8 +1,8 @@
 // The light part of each art and fortune art, as types only: names, culture and look. Kept
 // apart from types.ts so the art's base.ts files and the pages' lists need nothing heavier.
-import type { Tr } from '../i18n/lang'
-import type { Article } from '../learn/types'
-import type { ArtId, CultureId, OracleId } from './ids'
+import type { Tr } from '../i18n/lang.ts'
+import type { Article } from '../learn/types.ts'
+import type { ArtId, CultureId, OracleId } from './ids.ts'
 
 /** An art's colours and heading font (its section on the group page and its calendar). */
 export interface ArtTheme {

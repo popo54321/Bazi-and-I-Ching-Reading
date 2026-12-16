@@ -1,11 +1,11 @@
-import type { ArtId } from '../../arts/types'
-import type { Purpose } from '../../calendar/purposes'
-import { ART_ORDER, type ArtDay } from '../../calendar/gooddays/types'
-import { pick } from '../../i18n/lang'
-import type { PersonView } from '../../people/usePerson'
-import { PurposeOptions } from '../gooddays/PurposeOptions'
-import { artName, type Saved } from './dayParts'
-import { TODAY_PAGE_WORDS as W } from './words'
+import type { ArtId } from '../../arts/types.ts'
+import type { Purpose } from '../../calendar/purposes.ts'
+import { ART_ORDER, type ArtDay } from '../../calendar/gooddays/types.ts'
+import { pick } from '../../i18n/lang.ts'
+import type { PersonView } from '../../people/usePerson.ts'
+import { PurposeOptions } from '../gooddays/PurposeOptions.tsx'
+import { artName, type Saved } from './dayParts.ts'
+import { TODAY_PAGE_WORDS as W } from './words.ts'
 
 /** What the day is read for, whose hours, waking hours only, and which arts to show. */
 export default function DayControls({ purpose, saved, set, who, allArts, toggle }: { purpose: Purpose; saved: Saved; set: (patch: Partial<Saved>) => void; who: PersonView | null; allArts: ArtDay[]; toggle: (a: ArtId) => void }) {

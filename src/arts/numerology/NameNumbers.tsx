@@ -1,10 +1,10 @@
-import { pick } from '../../i18n/lang'
-import Fact from './Fact'
-import { isVowelAt, label, pythValue } from './numerology'
-import type { numerologyChart } from './reading'
-import type { NumerologyWords } from './words'
-import type { PlainNumerologyView } from './plainView'
-import { NUMEROLOGY_VIEW_WORDS as W } from './viewWords'
+import { pick } from '../../i18n/lang.ts'
+import Fact from './Fact.tsx'
+import { isVowelAt, label, pythValue } from './numerology.ts'
+import type { numerologyChart } from './reading.ts'
+import type { NumerologyWords } from './words.ts'
+import type { PlainNumerologyView } from './plainView.ts'
+import { NUMEROLOGY_VIEW_WORDS as W } from './viewWords.ts'
 
 type NumerologyChart = ReturnType<typeof numerologyChart>
 

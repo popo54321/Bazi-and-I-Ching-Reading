@@ -1,8 +1,8 @@
 // Thai tables for the plain Hindu astrology reading: everyday Thai for someone
 // who has never studied astrology. Same shapes as the English tables in
 // plainTexts.ts. No Sanskrit, no art words, and Rahu and Ketu are never named.
-import type { Graha } from './vedic'
-import type { PlanetPlain, SignPlain } from './words.types'
+import type { Graha } from './vedic.ts'
+import type { PlanetPlain, SignPlain } from './words.types.ts'
 
 export const SIGN_PLAIN_TH: SignPlain[] = [
   { like: 'คุณเหมือนไม้ขีดที่เพิ่งจุด ลงมือเร็ว พูดตรง และชอบนำหน้า ล้มแล้วลุกเร็ว และเกลียดการรอ', heart: 'ความรู้สึกของคุณมาแรง พูดออกมาแล้วก็จบ คุณต้องมีอิสระและมีเรื่องท้าทายถึงจะรู้สึกมีชีวิตชีวา', purpose: 'คุณอยากเป็นคนเริ่มและอยากเป็นที่หนึ่ง', short: 'กล้าและตรงไปตรงมา', heartShort: 'ใจเร็ว ซื่อตรง' },

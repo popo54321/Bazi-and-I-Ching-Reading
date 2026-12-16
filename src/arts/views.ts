@@ -2,16 +2,16 @@
 // registry.ts so code without React (the arts' tests, the golden files) can read
 // the registry without loading every view. The calendars are in calendars.ts, so
 // each page loads only its own parts (and the style sheets keep their order).
-import BaziView from './bazi/BaziView'
-import FlyingStarsView from './flyingstars/FlyingStarsView'
-import NineStarView from './ninestar/NineStarView'
-import NumerologyView from './numerology/NumerologyView'
-import SajuView from './saju/SajuView'
-import ThaiView from './thai/ThaiView'
-import VedicView from './vedic/VedicView'
-import WesternView from './western/WesternView'
-import ZiweiView from './ziwei/ZiweiView'
-import type { ArtId, ArtView } from './types'
+import BaziView from './bazi/BaziView.tsx'
+import FlyingStarsView from './flyingstars/FlyingStarsView.tsx'
+import NineStarView from './ninestar/NineStarView.tsx'
+import NumerologyView from './numerology/NumerologyView.tsx'
+import SajuView from './saju/SajuView.tsx'
+import ThaiView from './thai/ThaiView.tsx'
+import VedicView from './vedic/VedicView.tsx'
+import WesternView from './western/WesternView.tsx'
+import ZiweiView from './ziwei/ZiweiView.tsx'
+import type { ArtId, ArtView } from './types.ts'
 
 export const ART_VIEWS: Record<ArtId, ArtView> = {
   bazi: BaziView,

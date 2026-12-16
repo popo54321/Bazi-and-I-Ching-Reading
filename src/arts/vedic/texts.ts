@@ -1,6 +1,6 @@
 // Interpretation texts for the Vedic reading. Plain British English, with the
 // Sanskrit term glossed the first time it appears.
-import type { Graha } from './vedic'
+import type { Graha } from './vedic.ts'
 
 export const SIGN_TEXT: { element: string; quality: string; lagna: string; moon: string; sun: string }[] = [
   { element: 'fire', quality: 'movable', lagna: 'direct, quick to act and happiest when leading from the front. You meet life head-on, recover fast and dislike waiting', moon: 'emotionally quick and honest: feelings flare, are spoken and pass. You need independence and a challenge to feel alive', sun: 'a pioneering soul that wants to begin things and be first; the Sun is exalted here, so confidence and will are strong' },

@@ -1,13 +1,13 @@
 // Compatibility in Nine Star Ki (相性): the elements of the two main stars and the two
 // month stars.
-import { pick, type Lang } from '../../i18n/lang'
-import { MATCH_WORDS } from '../../match/words'
-import type { MatchWords } from '../../match/words.types'
-import { MATCH_PLAIN } from '../../match/plainView'
-import type { MatchPlainWords } from '../../match/plainView.types'
-import { byPurpose, finish, good, hard, say, type ArtMatch, type MatchPerson, type MatchPoint } from '../../match/types'
-import type { Purpose } from '../../match/kinds'
-import { relation, type Star } from './ninestar'
+import { pick, type Lang } from '../../i18n/lang.ts'
+import { MATCH_WORDS } from '../../match/words.ts'
+import type { MatchWords } from '../../match/words.types.ts'
+import { MATCH_PLAIN } from '../../match/plainView.ts'
+import type { MatchPlainWords } from '../../match/plainView.types.ts'
+import { byPurpose, finish, good, hard, say, type ArtMatch, type MatchPerson, type MatchPoint } from '../../match/types.ts'
+import type { Purpose } from '../../match/kinds.ts'
+import { relation, type Star } from './ninestar.ts'
 
 function starPoint(label: string, a: MatchPerson, sa: Star, b: MatchPerson, sb: Star, scale: number, words: MatchWords, p: MatchPlainWords, main: boolean): MatchPoint {
   const r = relation(sa, sb)

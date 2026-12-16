@@ -1,8 +1,8 @@
 // The English words of the Bazi calendar. The Thai is in calendarWords.th.ts.
-import type { BaziCalendarWords } from './calendarWords.types'
-import { TH } from './calendarWords.th'
+import type { BaziCalendarWords } from './calendarWords.types.ts'
+import { TH } from './calendarWords.th.ts'
 
-export type { BaziCalendarWords } from './calendarWords.types'
+export type { BaziCalendarWords } from './calendarWords.types.ts'
 
 export const EN: BaziCalendarWords = {
   enterAtLeastYear: 'Enter at least year, month and day pillars, e.g. 庚午 戊寅 甲子 丙寅',

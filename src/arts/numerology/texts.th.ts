@@ -3,7 +3,7 @@
 // เลขแสดงออก (Expression), เลขหัวใจ (Soul Urge), เลขบุคลิกภาพ (Personality),
 // เลขวันเกิด (Birthday), เลขปี/เดือน/วันส่วนตัว (Personal Year/Month/Day),
 // เลขมาสเตอร์ (master numbers 11, 22, 33), เลขหนี้กรรม (karmic debt).
-import type { CheiroCompound, NumberText, YearText } from './texts'
+import type { CheiroCompound, NumberText, YearText } from './texts.ts'
 
 export const NUMBER_TH: Record<number, NumberText> = {
   1: {

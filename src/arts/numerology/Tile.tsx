@@ -1,6 +1,6 @@
-import { label, type Reduced } from './numerology'
-import type { NumerologyWords } from './words'
-import type { PlainNumerologyView, TileKey } from './plainView'
+import { label, type Reduced } from './numerology.ts'
+import type { NumerologyWords } from './words.ts'
+import type { PlainNumerologyView, TileKey } from './plainView.ts'
 
 /** A number tile: the plain title first, the number and what it is about, then the numerologists' name in small grey type. */
 export default function Tile({ k, r, sub, w, pv }: { k: TileKey; r: Reduced; sub: string; w: NumerologyWords; pv: PlainNumerologyView }) {

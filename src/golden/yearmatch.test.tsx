@@ -9,12 +9,12 @@ vi.hoisted(() => {
   vi.setSystemTime(new Date('2026-12-15T05:00:00Z'))
 })
 import { renderToString } from 'react-dom/server'
-import { compare, matchText } from '../match/match'
-import MatchPage from '../pages/match/MatchPage'
-import type { MatchPerson, Purpose } from '../match/types'
-import { yearAhead } from '../yearahead/yearAhead'
-import YearAheadPage from '../pages/yearahead/YearAheadPage'
-import { LANGS, PEOPLE, TODAY, gdOf, head, htmlLines, inLang, savePeople, stableLite } from './fixtures'
+import { compare, matchText } from '../match/match.ts'
+import MatchPage from '../pages/match/MatchPage.tsx'
+import type { MatchPerson, Purpose } from '../match/types.ts'
+import { yearAhead } from '../yearahead/yearAhead.ts'
+import YearAheadPage from '../pages/yearahead/YearAheadPage.tsx'
+import { LANGS, PEOPLE, TODAY, gdOf, head, htmlLines, inLang, savePeople, stableLite } from './fixtures.ts'
 
 const matchPerson = (i: number): MatchPerson => ({ ...gdOf(PEOPLE[i]), names: { birth: PEOPLE[i].birthName } })
 

@@ -9,8 +9,8 @@
 // dates and terms here are computed directly with astronomy-engine rather than taken from
 // lunar-typescript, which works in Beijing time.
 import * as A from 'astronomy-engine'
-import { BRANCHES, STEMS, type Branch, type Stem } from '../../core/ganzhi'
-import { daysInMonth } from '../../core/time'
+import { BRANCHES, STEMS, type Branch, type Stem } from '../../core/ganzhi/index.ts'
+import { daysInMonth } from '../../core/time/index.ts'
 
 const DAY = 86_400_000
 const KST = 9 * 3_600_000

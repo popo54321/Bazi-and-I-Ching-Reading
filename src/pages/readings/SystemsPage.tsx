@@ -1,11 +1,11 @@
-import { FAMILIES, groupInfo, groupText, type GroupId } from '../../systems/groups'
-import { tr, useLang, pick } from '../../i18n/lang'
-import { systemText } from '../../systems/systems'
-import { GROUP_THEME, groupThemeStyle, themeStyle } from '../../systems/themes'
-import type { ArtId } from '../../arts/types'
+import { FAMILIES, groupInfo, groupText, type GroupId } from '../../systems/groups.ts'
+import { tr, useLang, pick } from '../../i18n/lang.ts'
+import { systemText } from '../../systems/systems.ts'
+import { GROUP_THEME, groupThemeStyle, themeStyle } from '../../systems/themes.ts'
+import type { ArtId } from '../../arts/types.ts'
 import '../../people/people.css'
 import '../../systems/themes.css'
-import { READINGS_PAGE_WORDS as W } from './words'
+import { READINGS_PAGE_WORDS as W } from './words.ts'
 
 export default function SystemsPage({ onPick, onPickGroup }: { onPick: (id: ArtId) => void; onPickGroup: (id: GroupId) => void }) {
   const [lang] = useLang()

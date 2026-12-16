@@ -1,5 +1,5 @@
 // The Thai words of the 大六壬 page. The English is in pageWords.ts.
-import type { DaliurenPageWords } from './pageWords.types'
+import type { DaliurenPageWords } from './pageWords.types.ts'
 
 export const TH: DaliurenPageWords = {
   heavenPlateOverEarth: 'จานฟ้าซ้อนบนจานดิน',

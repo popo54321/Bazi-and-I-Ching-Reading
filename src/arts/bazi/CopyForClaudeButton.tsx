@@ -1,7 +1,7 @@
 // "Copy for Claude" button. Thin React wrapper around the framework-free
 // helpers in src/export/.
 import { useState } from "react";
-import { copyChartForClaude, type BaziChartInput, type ExportOptions } from "./claude";
+import { copyChartForClaude, type BaziChartInput, type ExportOptions } from "./claude/index.ts";
 
 type Status = "idle" | "copied" | "error";
 

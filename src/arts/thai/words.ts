@@ -2,16 +2,16 @@
 // reading.ts. English is here; Thai is in words.th.ts with the same shape.
 // The reading code picks one set with pick(THAI_WORDS, lang).
 import type { DignityKey } from 'suriyayatra'
-import type { Lang } from '../../i18n/lang'
-import { BODY_EN, DAY_PLANET_BODY, DAY_PLANET_EN, DAY_PLANET_TH, S, SIGN_EN, THAI_DIGIT, lunarEn, type Body, type DayPlanet, type YMD } from './thai'
-import { PLAIN_AREA, PLAIN_BODY, PLAIN_DAY, PLAIN_HOUSE, PLAIN_MAHA, PLAIN_REUK, fromSemi } from './plainTexts'
-import { andList } from '../../core/text'
-import { hhmm } from '../../core/time'
-import { ASPECT_TEXT, DIGNITY_TEXT, DIRECTION_EN, HOUSE_TEXT, KALA_TEXT, LETTERS, MAHA_TEXT, PAIR_TEXT, PLANET_TEXT, REUK_TEXT, SIGN_TEXT, TAKSA_TEXT, WEEKDAY_TEXT } from './texts'
-import { TH } from './words.th'
-import type { Point, ThaiWords } from './words.types'
+import type { Lang } from '../../i18n/lang.ts'
+import { BODY_EN, DAY_PLANET_BODY, DAY_PLANET_EN, DAY_PLANET_TH, S, SIGN_EN, THAI_DIGIT, lunarEn, type Body, type DayPlanet, type YMD } from './thai.ts'
+import { PLAIN_AREA, PLAIN_BODY, PLAIN_DAY, PLAIN_HOUSE, PLAIN_MAHA, PLAIN_REUK, fromSemi } from './plainTexts.ts'
+import { andList } from '../../core/text/index.ts'
+import { hhmm } from '../../core/time/index.ts'
+import { ASPECT_TEXT, DIGNITY_TEXT, DIRECTION_EN, HOUSE_TEXT, KALA_TEXT, LETTERS, MAHA_TEXT, PAIR_TEXT, PLANET_TEXT, REUK_TEXT, SIGN_TEXT, TAKSA_TEXT, WEEKDAY_TEXT } from './texts.ts'
+import { TH } from './words.th.ts'
+import type { Point, ThaiWords } from './words.types.ts'
 
-export type { Point, PlainLink, TransitHit, WeekdayWords, ThaiWords } from './words.types'
+export type { Point, PlainLink, TransitHit, WeekdayWords, ThaiWords } from './words.types.ts'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const fmtDate = (d: YMD) => `${d.day} ${MONTHS[d.month - 1]} ${d.year}`

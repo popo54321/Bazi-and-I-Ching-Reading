@@ -1,8 +1,8 @@
 // The English words of the person pickers. The Thai is in words.th.ts.
-import type { PeopleWords } from './words.types'
-import { TH } from './words.th'
+import type { PeopleWords } from './words.types.ts'
+import { TH } from './words.th.ts'
 
-export type { PeopleWords } from './words.types'
+export type { PeopleWords } from './words.types.ts'
 
 export const EN: PeopleWords = {
   me: 'me',

@@ -1,7 +1,7 @@
 // The Bazi chart's weighted points (Ten Gods, the five structures and the five elements), the
 // Day Master's strength and the favourable elements. Pure functions of the pillars.
-import { BRANCH_INFO, CONTROLS, ELEMENTS, GENERATES, STEM_INFO, tenGod, type Branch, type Element, type Stem, type TenGod } from '../../core/ganzhi'
-import type { SimplePillar } from './pillars'
+import { BRANCH_INFO, CONTROLS, ELEMENTS, GENERATES, STEM_INFO, tenGod, type Branch, type Element, type Stem, type TenGod } from '../../core/ganzhi/index.ts'
+import type { SimplePillar } from './pillars.ts'
 
 // ---------- Weighted strength (10-point scheme) ----------
 // Each stem scores 10. Each branch scores 10, shared among its hidden stems

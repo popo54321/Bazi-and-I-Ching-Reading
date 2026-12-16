@@ -1,7 +1,7 @@
 // Where a Bazi month asks for care and where help comes from, shared by the
 // English and Thai words.
-import type { PlainFacts } from './plainLuck'
-import type { PillarKey } from './pillars'
+import type { PlainFacts } from './plainLuck.ts'
+import type { PillarKey } from './pillars.ts'
 
 /** Where a Bazi month or year asks for care, and where help comes from, as parts of the chart. */
 export function areasOf(f: PlainFacts): { care: PillarKey[]; help: PillarKey[] } {

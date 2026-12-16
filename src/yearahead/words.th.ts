@@ -2,18 +2,18 @@
 // words.ts. Years stay in the Western count. Each art's terms come from that
 // art's own Thai word set, so the page reads the same as the art's reading.
 // Each row leads with everyday Thai; the art's terms go in the small grey note.
-import type { YMD } from '../calendar/gooddays/types'
-import type { Aspect } from '../arts/western/western'
-import { thaiList } from '../i18n/thai'
-import { NINESTAR_YA_TH } from '../arts/ninestar/yearAheadWords.th'
-import { NUMEROLOGY_YA_TH } from '../arts/numerology/yearAheadWords.th'
-import { THAI_YA_TH } from '../arts/thai/yearAheadWords.th'
-import { VEDIC_YA_TH } from '../arts/vedic/yearAheadWords.th'
-import { ZIWEI_YA_TH } from '../arts/ziwei/yearAheadWords.th'
-import { SAJU_YA_TH } from '../arts/saju/yearAheadWords.th'
-import { TH as WESTERN_TH } from '../arts/western/words.th'
-import type { YaWords } from './words.types'
-import { BAZI_YA_TH } from '../arts/bazi/yearAheadWords.th'
+import type { YMD } from '../calendar/gooddays/types.ts'
+import type { Aspect } from '../arts/western/western.ts'
+import { thaiList } from '../i18n/thai.ts'
+import { NINESTAR_YA_TH } from '../arts/ninestar/yearAheadWords.th.ts'
+import { NUMEROLOGY_YA_TH } from '../arts/numerology/yearAheadWords.th.ts'
+import { THAI_YA_TH } from '../arts/thai/yearAheadWords.th.ts'
+import { VEDIC_YA_TH } from '../arts/vedic/yearAheadWords.th.ts'
+import { ZIWEI_YA_TH } from '../arts/ziwei/yearAheadWords.th.ts'
+import { SAJU_YA_TH } from '../arts/saju/yearAheadWords.th.ts'
+import { TH as WESTERN_TH } from '../arts/western/words.th.ts'
+import type { YaWords } from './words.types.ts'
+import { BAZI_YA_TH } from '../arts/bazi/yearAheadWords.th.ts'
 
 const MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม']
 const SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']

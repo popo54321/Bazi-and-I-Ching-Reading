@@ -3,8 +3,8 @@
 // Thai is in goodDaysWords.th.ts and the plain screen words in goodDaysWords.plain(.th).ts.
 // src/calendar/gooddays/words.ts puts these in GoodDaysWords as its korean part, so the text is
 // exactly as before.
-import { BRANCH_INFO, type Branch } from '../../core/ganzhi'
-import type { Holiday, Officer } from './almanac'
+import { BRANCH_INFO, type Branch } from '../../core/ganzhi/index.ts'
+import type { Holiday, Officer } from './almanac.ts'
 
 /** The twelve 시 by branch, in Korean. */
 export const SI_KO = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해']

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { eventsBetween, planetaryHours, retroPeriods, westernMonth } from './westernDays'
+import { eventsBetween, planetaryHours, retroPeriods, westernMonth } from './westernDays.ts'
 
 describe('Western calendar', () => {
   it('lists a month of days with moon phases and sign changes', () => {

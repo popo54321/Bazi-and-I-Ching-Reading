@@ -1,7 +1,7 @@
 // Nine Star Ki's Compatibility words in Thai (see matchWords.ts).
-import { STARS, type Relation } from './ninestar'
-import type { NineStarMatchPlainWords, NineStarMatchWords } from './matchWords'
-import { TH as NS } from './words.th'
+import { STARS, type Relation } from './ninestar.ts'
+import type { NineStarMatchPlainWords, NineStarMatchWords } from './matchWords.ts'
+import { TH as NS } from './words.th.ts'
 
 const REL: Record<Relation, (a: string, b: string) => string> = {
   same: () => 'ธาตุเดียวกัน (比和) เข้ากันง่ายและคุ้นเคย แต่มีจุดบอดเหมือนกัน',

@@ -1,6 +1,6 @@
 // What each art weighs when it picks a day: everyday words first, then the art's own terms.
-import type { ArtId } from '../../arts/types'
-import type { Lang, Tr } from '../../i18n/lang'
+import type { ArtId } from '../../arts/types.ts'
+import type { Lang, Tr } from '../../i18n/lang.ts'
 
 /** What each art weighs, in everyday words, shown under the art buttons. */
 export const ART_PLAIN: Record<ArtId, Tr> = {

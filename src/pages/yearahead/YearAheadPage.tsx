@@ -1,19 +1,19 @@
 // The Year ahead page: twelve months for the person marked "me", read by every art with a monthly
 // cycle, with the dates in the window when something bigger turns over.
 import { useMemo, useState } from 'react'
-import type { ArtId } from '../../arts/types'
+import type { ArtId } from '../../arts/types.ts'
 import '../../calendar/calendar.css'
 import './yearahead.css'
-import { usePerson } from '../../people/usePerson'
-import { usePageArt } from '../../systems/pageTheme'
-import { filterYear, fmtYmd, yearAhead, yearArts, type YaMonth } from '../../yearahead/yearAhead'
-import { YA_WORDS } from '../../yearahead/words'
-import { pick, tr, useLang, type Lang } from '../../i18n/lang'
-import { dateAtOffset } from '../../core/time'
-import { KEYS, readJson, writeJson } from '../../core/store'
-import { YEAR_TONE_WORD, type Tone } from '../../core/tone'
-import { Head } from '../../systems/PlainTerm'
-import { YEARAHEAD_PAGE_WORDS as W } from './words'
+import { usePerson } from '../../people/usePerson.ts'
+import { usePageArt } from '../../systems/pageTheme.ts'
+import { filterYear, fmtYmd, yearAhead, yearArts, type YaMonth } from '../../yearahead/yearAhead.ts'
+import { YA_WORDS } from '../../yearahead/words.ts'
+import { pick, tr, useLang, type Lang } from '../../i18n/lang.ts'
+import { dateAtOffset } from '../../core/time/index.ts'
+import { KEYS, readJson, writeJson } from '../../core/store/index.ts'
+import { YEAR_TONE_WORD, type Tone } from '../../core/tone/index.ts'
+import { Head } from '../../systems/PlainTerm.tsx'
+import { YEARAHEAD_PAGE_WORDS as W } from './words.ts'
 
 const toneWord = (t: Tone) => tr(YEAR_TONE_WORD[t])
 

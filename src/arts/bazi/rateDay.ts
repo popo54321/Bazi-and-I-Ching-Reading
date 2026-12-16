@@ -2,12 +2,12 @@
 // almanac, then the person's own chart (useful elements and clashes), and picks the best hours.
 // Good days reads it through goodDays.ts.
 import { Solar } from 'lunar-typescript'
-import { BRANCH_INFO, STEM_INFO, type Branch, type Stem, SIX_CLASH, pairKey } from '../../core/ganzhi'
-import type { SimplePillar } from './pillars'
-import type { StrengthResult } from './strength'
-import { assessPillar, type Verdict } from './flow'
-import { almanacFor, enActivity, type Almanac, type AlmanacHour } from '../../core/almanac/almanac'
-import type { Purpose } from '../../calendar/purposes'
+import { BRANCH_INFO, STEM_INFO, type Branch, type Stem, SIX_CLASH, pairKey } from '../../core/ganzhi/index.ts'
+import type { SimplePillar } from './pillars.ts'
+import type { StrengthResult } from './strength.ts'
+import { assessPillar, type Verdict } from './flow.ts'
+import { almanacFor, enActivity, type Almanac, type AlmanacHour } from '../../core/almanac/almanac.ts'
+import type { Purpose } from '../../calendar/purposes.ts'
 
 export interface HourPick {
   hour: AlmanacHour

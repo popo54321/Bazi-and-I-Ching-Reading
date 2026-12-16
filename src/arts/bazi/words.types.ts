@@ -1,9 +1,9 @@
 // The shapes of the words in words.ts, as types only. The Thai words import them
 // from here, so the English and Thai files no longer import each other.
-import type { Branch, Element, Stem, TenGod } from '../../core/ganzhi'
-import type { StrengthLabel, Structure } from './strength'
-import type { PillarKey } from './pillars'
-import type { Verdict } from './flow'
+import type { Branch, Element, Stem, TenGod } from '../../core/ganzhi/index.ts'
+import type { StrengthLabel, Structure } from './strength.ts'
+import type { PillarKey } from './pillars.ts'
+import type { Verdict } from './flow.ts'
 
 export type SeasonState = '旺' | '相' | '休' | '囚' | '死'
 

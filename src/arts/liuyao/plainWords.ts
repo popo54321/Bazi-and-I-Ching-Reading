@@ -3,15 +3,15 @@
 // sit beside them in small grey type or under "Details". The copied text for an
 // AI chat keeps the classic English in words.ts, so it does not change.
 // Thai is in plainWords.th.ts with the same shape.
-import type { Lang } from '../../i18n/lang'
-import type { Relative } from './terms'
-import { EN } from './words'
-import type { KeyName, LiuyaoWords } from './words.types'
-import { VIEW_TH } from './plainWords.th'
-import { TH } from './words.th'
-import type { YaoView } from './plainWords.types'
+import type { Lang } from '../../i18n/lang.ts'
+import type { Relative } from './terms.ts'
+import { EN } from './words.ts'
+import type { KeyName, LiuyaoWords } from './words.types.ts'
+import { VIEW_TH } from './plainWords.th.ts'
+import { TH } from './words.th.ts'
+import type { YaoView } from './plainWords.types.ts'
 
-export type { YaoView } from './plainWords.types'
+export type { YaoView } from './plainWords.types.ts'
 
 export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 

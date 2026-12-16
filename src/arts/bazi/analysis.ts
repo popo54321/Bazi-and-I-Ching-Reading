@@ -3,13 +3,13 @@
 // Kong Wang and the Ming Gua (life trigram). Pure functions of the pillars, so the export can
 // rebuild them from text. Each part is in its own file (strength.ts, stars.ts, natal.ts,
 // mingGua.ts, pattern.ts); the palaces are in palaces.ts.
-import { TEN_GOD_EN, type Branch, type Element, type Stem, type TenGod } from '../../core/ganzhi'
-import type { PillarKey, SimplePillar } from './pillars'
-import { type Structure, type Score, weightedPoints, type StrengthResult, dayMasterStrength } from './strength'
-import { type StarHit, symbolicStars, kongWang } from './stars'
-import { type NatalRelation, natalInteractions } from './natal'
-import { type MingGua, mingGua, yearOfPillar } from './mingGua'
-import { type Pattern, chartPattern } from './pattern'
+import { TEN_GOD_EN, type Branch, type Element, type Stem, type TenGod } from '../../core/ganzhi/index.ts'
+import type { PillarKey, SimplePillar } from './pillars.ts'
+import { type Structure, type Score, weightedPoints, type StrengthResult, dayMasterStrength } from './strength.ts'
+import { type StarHit, symbolicStars, kongWang } from './stars.ts'
+import { type NatalRelation, natalInteractions } from './natal.ts'
+import { type MingGua, mingGua, yearOfPillar } from './mingGua.ts'
+import { type Pattern, chartPattern } from './pattern.ts'
 
 // ---------- Everything together ----------
 

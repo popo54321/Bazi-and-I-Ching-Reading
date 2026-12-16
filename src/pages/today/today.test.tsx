@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import { renderToString } from 'react-dom/server'
-import type { ArtDay, TimeSlot } from '../../calendar/gooddays/types'
-import TodayPage from './TodayPage'
-import { combinedSlots, nextGood, nowIn, slotAt } from './today'
+import type { ArtDay, TimeSlot } from '../../calendar/gooddays/types.ts'
+import TodayPage from './TodayPage.tsx'
+import { combinedSlots, nextGood, nowIn, slotAt } from './today.ts'
 
 const mem = new Map<string, string>()
 beforeAll(() => {

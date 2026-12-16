@@ -1,11 +1,11 @@
 // Plain English for Bazi on the Good days screen (ROADMAP 8e). Same shape as BAZI_GD_EN: each
 // reason leads with everyday words, and the art's own term follows after the TERM mark
 // (src/calendar/gooddays/term.ts). Entries left as BAZI_GD_EN were plain already.
-import { enActivity } from '../../core/almanac/almanac'
-import { joinTermed, pt, termOf, textOf, withTerm } from '../../calendar/gooddays/term'
-import type { Role } from '../../calendar/purposes'
-import { BRANCH_INFO, type Branch, type Element, type PillarName } from '../../core/ganzhi'
-import { BAZI_GD_EN, HOUR_GOD_EN, type BaziGdWords } from './goodDaysWords'
+import { enActivity } from '../../core/almanac/almanac.ts'
+import { joinTermed, pt, termOf, textOf, withTerm } from '../../calendar/gooddays/term.ts'
+import type { Role } from '../../calendar/purposes.ts'
+import { BRANCH_INFO, type Branch, type Element, type PillarName } from '../../core/ganzhi/index.ts'
+import { BAZI_GD_EN, HOUR_GOD_EN, type BaziGdWords } from './goodDaysWords.ts'
 
 const animal = (b: Branch) => BRANCH_INFO[b].animal
 const lowerActs = (terms: string[]) => terms.map(enActivity).join(', ').toLowerCase()

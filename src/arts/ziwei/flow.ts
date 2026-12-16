@@ -1,10 +1,10 @@
 // Zi Wei Dou Shu 紫微斗數: timing. The 四化 a stem brings, the periods in force in a lunar year
 // (大限, 小限, 流年), the 流月 palace by the 斗君 rule, and each day's 流日 palace and tone.
 import { Lunar, Solar } from 'lunar-typescript'
-import { BRANCHES, type Branch, type Stem } from '../../core/ganzhi'
-import { daysInMonth } from '../../core/time'
-import { fixedMonth, lunarOf, palaceOf, sanFang, starPos, type LunarDate, type PalaceName, type ZiweiChart } from './chart'
-import { HUAS, SIHUA, mod, type Hua } from './stars'
+import { BRANCHES, type Branch, type Stem } from '../../core/ganzhi/index.ts'
+import { daysInMonth } from '../../core/time/index.ts'
+import { fixedMonth, lunarOf, palaceOf, sanFang, starPos, type LunarDate, type PalaceName, type ZiweiChart } from './chart.ts'
+import { HUAS, SIHUA, mod, type Hua } from './stars.ts'
 
 const B = (b: Branch) => BRANCHES.indexOf(b)
 

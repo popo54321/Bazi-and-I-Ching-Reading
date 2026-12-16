@@ -2,12 +2,12 @@
 // (from the favourable elements and the Ten Gods) and for a day (the day stem's element against the
 // person's chart), for the lucky colours card (src/lucky).
 import { Solar } from 'lunar-typescript'
-import type { GdPerson } from '../../calendar/gooddays/person'
-import { CONTROLS, GENERATES, STEM_INFO, splitGanZhi, type Element } from '../../core/ganzhi'
-import type { Tr } from '../../i18n/lang'
-import { generatedBy, sw, type ArtLuck, type LuckRow, type Swatch } from '../../lucky/lucky'
-import type { StrengthResult } from './strength'
-import type { YMD } from '../../core/time'
+import type { GdPerson } from '../../calendar/gooddays/person.ts'
+import { CONTROLS, GENERATES, STEM_INFO, splitGanZhi, type Element } from '../../core/ganzhi/index.ts'
+import type { Tr } from '../../i18n/lang.ts'
+import { generatedBy, sw, type ArtLuck, type LuckRow, type Swatch } from '../../lucky/lucky.ts'
+import type { StrengthResult } from './strength.ts'
+import type { YMD } from '../../core/time/index.ts'
 
 // ---------- Chinese: the five elements ----------
 

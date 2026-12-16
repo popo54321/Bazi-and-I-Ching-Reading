@@ -1,11 +1,11 @@
 // The Good days page's art choices (all arts, one culture or one art) and the
 // small helpers its parts share.
-import type { ArtId } from '../../arts/types'
-import { ART_ORDER, artNameIn } from '../../calendar/gooddays/types'
-import { FAMILIES, familyOf, groupOfArt, type FamilyId } from '../../systems/groups'
-import { tr, type Lang, type Tr } from '../../i18n/lang'
-import { GOOD_DAYS_IN_GROUP, GRADE_WORD, type Grade } from '../../core/tone'
-import { KEYS, read } from '../../core/store'
+import type { ArtId } from '../../arts/types.ts'
+import { ART_ORDER, artNameIn } from '../../calendar/gooddays/types.ts'
+import { FAMILIES, familyOf, groupOfArt, type FamilyId } from '../../systems/groups.ts'
+import { tr, type Lang, type Tr } from '../../i18n/lang.ts'
+import { GOOD_DAYS_IN_GROUP, GRADE_WORD, type Grade } from '../../core/tone/index.ts'
+import { KEYS, read } from '../../core/store/index.ts'
 
 export const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 export const MAX_ALL = 120

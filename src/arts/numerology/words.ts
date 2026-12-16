@@ -1,10 +1,10 @@
 // Every word of the numerology reading, kept apart from the rules in reading.ts
 // and plainTexts.ts. English is here; Thai is in words.th.ts with the same shape.
 // The reading code picks one set with pick(NUMEROLOGY_WORDS, lang).
-import type { Lang } from '../../i18n/lang'
-import { FAMILY, single } from './numerology'
-import { PLAIN_TABLES } from './plainTexts'
-import { THAI_PAIR, THAI_TOTAL, VERDICT_EN } from './thaiTexts'
+import type { Lang } from '../../i18n/lang.ts'
+import { FAMILY, single } from './numerology.ts'
+import { PLAIN_TABLES } from './plainTexts.ts'
+import { THAI_PAIR, THAI_TOTAL, VERDICT_EN } from './thaiTexts.ts'
 import {
   BRIDGE_TEXT,
   CHALLENGE_TEXT,
@@ -19,12 +19,12 @@ import {
   PINNACLE_TEXT,
   THEME,
   cheiroCompound,
-} from './texts'
-import { TH } from './words.th'
-import { andList as list } from '../../core/text'
-import type { Pos, NumerologyWords, PlainWords } from './words.types'
+} from './texts.ts'
+import { TH } from './words.th.ts'
+import { andList as list } from '../../core/text/index.ts'
+import type { Pos, NumerologyWords, PlainWords } from './words.types.ts'
 
-export type { Pos, Level, NumerologyWords, PlainWords } from './words.types'
+export type { Pos, Level, NumerologyWords, PlainWords } from './words.types.ts'
 
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
 const lower = (x: string) => x.charAt(0).toLowerCase() + x.slice(1)

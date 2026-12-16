@@ -1,15 +1,15 @@
 // Hindu astrology on the Year ahead page: each month's dasha and sub-period (antardasha), and the
 // dates in the window when a new dasha or sub-period begins. yearAhead.ts reads these through the
 // registry (ARTS.vedic.yearAhead).
-import type { ChartResult } from '../../chart/engine/chart'
-import type { GdPerson } from '../../calendar/gooddays/person'
-import { safeOr } from '../../core/text'
-import type { Tone } from '../../core/tone'
-import { ymdOf } from '../../yearahead/dates'
-import type { ArtMonth, YaEvent } from '../../yearahead/types'
-import type { YaWords } from '../../yearahead/words.types'
-import { strength as grahaStrength, vedicFromChart } from './reading'
-import { currentDasha, type VedicChart } from './vedic'
+import type { ChartResult } from '../../chart/engine/chart.ts'
+import type { GdPerson } from '../../calendar/gooddays/person.ts'
+import { safeOr } from '../../core/text/index.ts'
+import type { Tone } from '../../core/tone/index.ts'
+import { ymdOf } from '../../yearahead/dates.ts'
+import type { ArtMonth, YaEvent } from '../../yearahead/types.ts'
+import type { YaWords } from '../../yearahead/words.types.ts'
+import { strength as grahaStrength, vedicFromChart } from './reading.ts'
+import { currentDasha, type VedicChart } from './vedic.ts'
 
 const STRENGTH_TONE = { strong: 'good', mixed: 'mixed', weak: 'hard' } as const
 

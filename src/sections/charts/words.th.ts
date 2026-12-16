@@ -1,5 +1,5 @@
 // The Thai words of the chart arts section. The English is in words.ts.
-import type { ChartsSectionWords } from './words.types'
+import type { ChartsSectionWords } from './words.types.ts'
 
 export const TH: ChartsSectionWords = {
   birthCharts: 'ดวงชะตา',

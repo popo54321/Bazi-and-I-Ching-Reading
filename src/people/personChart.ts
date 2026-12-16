@@ -1,14 +1,14 @@
-import { computeChart, type ChartInput, type ChartResult } from '../chart/engine/chart'
-import { chartForArt, type ThaiDayStart } from '../chart/engine/artTime'
-import type { TimeNote, TimeNotes } from '../chart/ChartForm'
+import { computeChart, type ChartInput, type ChartResult } from '../chart/engine/chart.ts'
+import { chartForArt, type ThaiDayStart } from '../chart/engine/artTime.ts'
+import type { TimeNote, TimeNotes } from '../chart/ChartForm.tsx'
 import { birthWeekday } from 'suriyayatra'
-import { thaiDayStart } from '../arts/thai/thai'
-import { formToInput, type FormState } from '../chart/formState'
-import { BRANCH_INFO, type Branch } from '../core/ganzhi'
-import type { ZiHourRule } from '../shared/settings'
-import type { Lang } from '../i18n/lang'
-import { tFor } from '../core/text'
-import { pad2, type Place } from '../core/time'
+import { thaiDayStart } from '../arts/thai/thai.ts'
+import { formToInput, type FormState } from '../chart/formState.ts'
+import { BRANCH_INFO, type Branch } from '../core/ganzhi/index.ts'
+import type { ZiHourRule } from '../shared/settings.ts'
+import type { Lang } from '../i18n/lang.ts'
+import { tFor } from '../core/text/index.ts'
+import { pad2, type Place } from '../core/time/index.ts'
 
 export function personInput(form: FormState, ziHourRule: ZiHourRule): ChartInput {
   return formToInput({ ...form, ziHourRule })
@@ -160,7 +160,7 @@ function thaiNote(c: ChartResult, lang: Lang): TimeNote | undefined {
     : { text: `For this birth: ${rules.map((x) => `${x.d.en} by ${THAI_RULE[x.r]}`).join(', ')}.`, term: thaiNames }
 }
 
-import type { MyChart } from '../arts/bazi/myChart'
+import type { MyChart } from '../arts/bazi/myChart.ts'
 
 export function toMyChart(c: ChartResult, name?: string): MyChart {
   const gz = (k: 'year' | 'month' | 'day' | 'hour') => {

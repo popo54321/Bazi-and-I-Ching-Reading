@@ -1,17 +1,17 @@
 // Numerology's entry in the art registry (arts/registry.ts): its light part, its
 // All systems text and its code for each page. No React: the view and the calendar
 // are read from arts/views.ts and arts/calendars.ts.
-import { systemInfo } from '../../systems/systems'
-import { SYSTEMS_TH } from '../../systems/systems.th'
-import type { ArtModule } from '../types'
-import { numerology as articleEn } from './article'
-import { numerology as articleTh } from './article.th'
-import { numerologyBase } from './base'
-import { numerologyExport } from './export'
-import { numerologyDay } from './goodDays'
-import { numerologyLucky } from './lucky'
-import { numerologyMatch } from './match'
-import { numerologyEvents, numerologyMonth } from './yearAhead'
+import { systemInfo } from '../../systems/systems.ts'
+import { SYSTEMS_TH } from '../../systems/systems.th.ts'
+import type { ArtModule } from '../types.ts'
+import { numerology as articleEn } from './article.ts'
+import { numerology as articleTh } from './article.th.ts'
+import { numerologyBase } from './base.ts'
+import { numerologyExport } from './export.ts'
+import { numerologyDay } from './goodDays.ts'
+import { numerologyLucky } from './lucky.ts'
+import { numerologyMatch } from './match.ts'
+import { numerologyEvents, numerologyMonth } from './yearAhead.ts'
 
 export const numerology: ArtModule = {
   ...numerologyBase,

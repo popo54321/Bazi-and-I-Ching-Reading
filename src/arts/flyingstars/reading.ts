@@ -1,6 +1,6 @@
-import type { Reading, ReadingSection } from '../../reading/types'
-import { pick, type Lang } from '../../i18n/lang'
-import { solarYearMonth } from '../../core/luoshu'
+import type { Reading, ReadingSection } from '../../reading/types.ts'
+import { pick, type Lang } from '../../i18n/lang.ts'
+import { solarYearMonth } from '../../core/luoshu/index.ts'
 import {
   BAD_MANSIONS,
   BRANCHES,
@@ -16,10 +16,10 @@ import {
   type Overlay,
   type Palace,
   type Star,
-} from './flyingstars'
-import { homeChart, houseFit, readSectors, visitNote, type Home, type Sector } from './home'
-import { KUA_TEXT, MANSION_TEXT, FORMATION_TEXT, PALACE_EN, STAR_FS } from './texts'
-import { FLYINGSTARS_WORDS, deg, type FlyingStarsWords, type GoodFor } from './words'
+} from './flyingstars.ts'
+import { homeChart, houseFit, readSectors, visitNote, type Home, type Sector } from './home.ts'
+import { KUA_TEXT, MANSION_TEXT, FORMATION_TEXT, PALACE_EN, STAR_FS } from './texts.ts'
+import { FLYINGSTARS_WORDS, deg, type FlyingStarsWords, type GoodFor } from './words.ts'
 
 export const starName = (s: Star) => `${s} ${STAR_FS[s].zh.slice(0, 2)}`
 const uniq = <T,>(xs: T[]) => [...new Set(xs)]

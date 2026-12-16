@@ -1,8 +1,8 @@
 // Western astrology's lucky colours: the colours of the planets that rule the Sun sign and the
 // rising sign, for the lucky colours card (src/lucky). No lucky numbers: the art has none.
-import type { Tr } from '../../i18n/lang'
-import type { GdPerson } from '../../calendar/gooddays/person'
-import { sw, type ArtLuck, type LuckRow, type Swatch } from '../../lucky/lucky'
+import type { Tr } from '../../i18n/lang.ts'
+import type { GdPerson } from '../../calendar/gooddays/person.ts'
+import { sw, type ArtLuck, type LuckRow, type Swatch } from '../../lucky/lucky.ts'
 
 type WPlanet = 'Sun' | 'Moon' | 'Mercury' | 'Venus' | 'Mars' | 'Jupiter' | 'Saturn'
 const W_NAME: Record<WPlanet, Tr> = {

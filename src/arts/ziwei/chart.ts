@@ -3,12 +3,12 @@
 // placed in stars.ts, the flowing periods and days are in flow.ts). Pure functions; every
 // position is a branch index with 子 = 0.
 import { Solar } from 'lunar-typescript'
-import type { ChartResult } from '../../chart/engine/chart'
-import { naYinOf } from '../../chart/engine/chart'
-import { chartForArt } from '../../chart/engine/artTime'
-import { BRANCHES, STEMS, type Branch, type Stem } from '../../core/ganzhi'
-import { pad2 } from '../../core/time'
-import { luCunPos, mod, placeStars, ziweiPos, type StarPlacement } from './stars'
+import type { ChartResult } from '../../chart/engine/chart.ts'
+import { naYinOf } from '../../chart/engine/chart.ts'
+import { chartForArt } from '../../chart/engine/artTime.ts'
+import { BRANCHES, STEMS, type Branch, type Stem } from '../../core/ganzhi/index.ts'
+import { pad2 } from '../../core/time/index.ts'
+import { luCunPos, mod, placeStars, ziweiPos, type StarPlacement } from './stars.ts'
 
 export type PalaceName = '命宮' | '兄弟' | '夫妻' | '子女' | '財帛' | '疾厄' | '遷移' | '交友' | '官祿' | '田宅' | '福德' | '父母'
 /** Palace names in order from 命宮, laid out anticlockwise (falling branch order). */

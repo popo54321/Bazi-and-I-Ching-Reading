@@ -1,8 +1,8 @@
 // The English words of the Korean Saju calendar. The Thai is in calendarWords.th.ts.
-import type { SajuCalendarWords } from './calendarWords.types'
-import { TH } from './calendarWords.th'
+import type { SajuCalendarWords } from './calendarWords.types.ts'
+import { TH } from './calendarWords.th.ts'
 
-export type { SajuCalendarWords } from './calendarWords.types'
+export type { SajuCalendarWords } from './calendarWords.types.ts'
 
 export const EN: SajuCalendarWords = {
   your: 'your',

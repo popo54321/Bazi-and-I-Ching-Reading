@@ -1,9 +1,9 @@
-import { pick } from '../../i18n/lang'
-import { label } from './numerology'
-import { essenceRuns, type numerologyChart } from './reading'
-import type { NumerologyWords } from './words'
-import type { PlainNumerologyView } from './plainView'
-import { NUMEROLOGY_VIEW_WORDS as W } from './viewWords'
+import { pick } from '../../i18n/lang.ts'
+import { label } from './numerology.ts'
+import { essenceRuns, type numerologyChart } from './reading.ts'
+import type { NumerologyWords } from './words.ts'
+import type { PlainNumerologyView } from './plainView.ts'
+import { NUMEROLOGY_VIEW_WORDS as W } from './viewWords.ts'
 
 type NumerologyChart = ReturnType<typeof numerologyChart>
 

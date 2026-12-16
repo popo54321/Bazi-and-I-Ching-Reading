@@ -1,16 +1,16 @@
 // The shapes of the words in plainView.ts, as types only. The Thai words import them
 // from here, so the English and Thai files no longer import each other.
-import type { NumerologyMatchPlainWords } from '../arts/numerology/matchWords'
-import type { ThaiMatchPlainWords } from '../arts/thai/matchWords'
-import type { VedicMatchPlainWords } from '../arts/vedic/matchWords'
-import type { ZiweiMatchPlainWords } from '../arts/ziwei/matchWords'
-import type { NineStarMatchPlainWords } from '../arts/ninestar/matchWords'
-import type { FlyingStarsMatchPlainWords } from '../arts/flyingstars/matchWords'
-import type { SajuMatchPlainWords } from '../arts/saju/matchWords'
-import type { BaziMatchPlainWords } from '../arts/bazi/matchWords'
-import type { Aspect } from '../arts/western/western'
-import type { BranchKind } from './kinds'
-import type { ArtId } from '../arts/ids'
+import type { NumerologyMatchPlainWords } from '../arts/numerology/matchWords.ts'
+import type { ThaiMatchPlainWords } from '../arts/thai/matchWords.ts'
+import type { VedicMatchPlainWords } from '../arts/vedic/matchWords.ts'
+import type { ZiweiMatchPlainWords } from '../arts/ziwei/matchWords.ts'
+import type { NineStarMatchPlainWords } from '../arts/ninestar/matchWords.ts'
+import type { FlyingStarsMatchPlainWords } from '../arts/flyingstars/matchWords.ts'
+import type { SajuMatchPlainWords } from '../arts/saju/matchWords.ts'
+import type { BaziMatchPlainWords } from '../arts/bazi/matchWords.ts'
+import type { Aspect } from '../arts/western/western.ts'
+import type { BranchKind } from './kinds.ts'
+import type { ArtId } from '../arts/ids.ts'
 
 export interface MatchPlainWords extends BaziMatchPlainWords, NumerologyMatchPlainWords, ThaiMatchPlainWords, VedicMatchPlainWords, NineStarMatchPlainWords, ZiweiMatchPlainWords, FlyingStarsMatchPlainWords, SajuMatchPlainWords {
   // The page

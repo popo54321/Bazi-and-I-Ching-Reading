@@ -1,8 +1,8 @@
 // The English words of the copy button. The Thai is in copyWords.th.ts.
-import type { CopyWords } from './copyWords.types'
-import { TH } from './copyWords.th'
+import type { CopyWords } from './copyWords.types.ts'
+import { TH } from './copyWords.th.ts'
 
-export type { CopyWords } from './copyWords.types'
+export type { CopyWords } from './copyWords.types.ts'
 
 export const EN: CopyWords = {
   copied: 'Copied',

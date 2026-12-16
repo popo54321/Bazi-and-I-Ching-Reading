@@ -1,8 +1,8 @@
 // The English words of the About the arts page. The Thai is in words.th.ts.
-import type { LearnPageWords } from './words.types'
-import { TH } from './words.th'
+import type { LearnPageWords } from './words.types.ts'
+import { TH } from './words.th.ts'
 
-export type { LearnPageWords } from './words.types'
+export type { LearnPageWords } from './words.types.ts'
 
 export const EN: LearnPageWords = {
   sections: 'Sections',

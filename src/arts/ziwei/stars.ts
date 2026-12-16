@@ -1,7 +1,7 @@
 // Zi Wei Dou Shu 紫微斗數: the stars. Their names and kinds, the 四化 and brightness tables, and
 // where each star falls in a chart (三合 school, as used by most modern software). Pure
 // functions; every position is a branch index with 子 = 0. chart.ts builds the palaces from these.
-import { BRANCHES, STEMS, type Branch, type Stem } from '../../core/ganzhi'
+import { BRANCHES, STEMS, type Branch, type Stem } from '../../core/ganzhi/index.ts'
 
 export type MainStar = '紫微' | '天機' | '太陽' | '武曲' | '天同' | '廉貞' | '天府' | '太陰' | '貪狼' | '巨門' | '天相' | '天梁' | '七殺' | '破軍'
 export const MAIN_STARS: MainStar[] = ['紫微', '天機', '太陽', '武曲', '天同', '廉貞', '天府', '太陰', '貪狼', '巨門', '天相', '天梁', '七殺', '破軍']

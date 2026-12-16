@@ -1,5 +1,5 @@
 // Hindu astrology's words on the Read together card (systems/togetherWords.ts puts them under `vedic`).
-import { NAKSHATRAS, RASHI, SIGN_EN as VEDIC_SIGN_EN, type Graha } from './vedic'
+import { NAKSHATRAS, RASHI, SIGN_EN as VEDIC_SIGN_EN, type Graha } from './vedic.ts'
 
 export interface VedicTogetherWords {
   lagna: (known: boolean) => string

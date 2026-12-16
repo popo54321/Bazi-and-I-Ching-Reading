@@ -1,8 +1,8 @@
 // The English words of the 大六壬 page. The Thai is in pageWords.th.ts.
-import type { DaliurenPageWords } from './pageWords.types'
-import { TH } from './pageWords.th'
+import type { DaliurenPageWords } from './pageWords.types.ts'
+import { TH } from './pageWords.th.ts'
 
-export type { DaliurenPageWords } from './pageWords.types'
+export type { DaliurenPageWords } from './pageWords.types.ts'
 
 export const EN: DaliurenPageWords = {
   heavenPlateOverEarth: 'Heaven plate over earth plate',

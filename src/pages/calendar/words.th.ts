@@ -1,5 +1,5 @@
 // The Thai words of the Calendar tab. The English is in words.ts.
-import type { CalendarPageWords } from './words.types'
+import type { CalendarPageWords } from './words.types.ts'
 
 export const TH: CalendarPageWords = {
   calendarOf: 'ปฏิทินแบบ:',
