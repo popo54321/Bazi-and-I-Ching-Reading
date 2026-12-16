@@ -102,7 +102,7 @@ Bazi 大運, Saju 대운, Zi Wei 大限, the Hindu dashas, numerology's pinnacle
 
 - [x] Thai: ดาวเสวยอายุ (มหาทักษา), the planet ruling each stretch of life from birth (Sun 6 years, Moon 15, Mars 8, Mercury 17, Saturn 10, Jupiter 19, Rahu 12, Venus 21, 108 years in all). The Thai chart card now shows the planet now, the years it covers and the next one, with all eight on a bar (#?). The old start on branch `claude/life-periods-thai-ninestar` is folded in, so that branch can go.
 - [x] Nine Star Ki: where the person stands in the 9-year cycle (which square their star sits in each year, with the good years and the resting years), as a 9-year strip on the Nine Star chart card (#?).
-- [ ] A "Life periods" view that lines up every art's long periods side by side for the person.
+- [x] A "Life periods" view that lines up every art's long periods side by side for the person: a "Life periods" button on the Readings page, beside "Lucky colours and numbers", with a timeline that slides sideways and a list of where the person is now in each art (#?).
 - [x] Also on the readings page (16 December 2026): culture and art buttons now filter instead of jumping down a long page, the Saju and Zi Wei birth-time choices name their rules and mark each art's usual one, and Thai is the default language (#70).
 
 ### 8e. Po's asks on 16 December 2026 (do these next, in this order)
