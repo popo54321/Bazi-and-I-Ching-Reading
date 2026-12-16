@@ -16,9 +16,6 @@ export interface HomePageWords {
   entertainmentOnly: string
   enterBirthDetails: string
   mapOfTheTraditions: string
-  oracleIsleFortuneTelling: string
-  oracleIsle: string
-  fortuneTelling: string
   mareFortunae: string
   seaOfHeaven: string
   hereTheStarsAre: string

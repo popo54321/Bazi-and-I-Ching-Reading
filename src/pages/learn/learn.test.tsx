@@ -10,11 +10,10 @@ const textOf = (a: (typeof ARTICLES)[number]) =>
   [a.summary, ...a.sections.flatMap((s) => [s.heading, s.term ?? '', ...s.paras, ...(s.list ?? []).map(itemText)]), ...a.terms.flatMap((t) => [t.plain, t.term, t.meaning]), ...a.sources].join(' ')
 
 describe('About the arts', () => {
-  it('has one article for every art in the app, and one for the I Ching', () => {
+  it('has one article for every art in the app', () => {
     const ids = ARTICLES.map((a) => a.id)
     expect(new Set(ids).size).toBe(ids.length)
     for (const s of SYSTEMS) expect(ids).toContain(s.id)
-    expect(ids).toContain('iching')
   })
 
   it('gives each art a long article with its history and what the app does', () => {

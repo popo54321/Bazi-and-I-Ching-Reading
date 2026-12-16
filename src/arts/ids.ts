@@ -6,6 +6,3 @@ export type ArtId = 'bazi' | 'thai' | 'western' | 'ninestar' | 'saju' | 'numerol
 
 /** The six cultures the arts come from (the groups on the Readings page). */
 export type CultureId = 'chinese' | 'japanese' | 'korean' | 'thai' | 'indian' | 'western'
-
-/** The four fortune-telling arts (oracles) on the Fortune telling tab, apart from the chart arts' ArtId. */
-export type OracleId = 'plum' | 'liuyao' | 'xiaoliuren' | 'daliuren'

@@ -27,9 +27,9 @@ export const ORDER = {
   yearAhead: ['bazi', 'vedic', 'western', 'ninestar', 'ziwei', 'numerology', 'saju', 'thai'],
   /** Lucky colours and numbers. */
   lucky: ['thai', 'bazi', 'vedic', 'western', 'ninestar', 'numerology'],
-  /** About the arts, with the I Ching among them. */
-  articles: ['bazi', 'saju', 'ziwei', 'ninestar', 'flyingstars', 'iching', 'thai', 'vedic', 'western', 'numerology'],
-} as const satisfies Record<string, readonly (ArtId | 'iching')[]>
+  /** About the arts. */
+  articles: ['bazi', 'saju', 'ziwei', 'ninestar', 'flyingstars', 'thai', 'vedic', 'western', 'numerology'],
+} as const satisfies Record<string, readonly ArtId[]>
 
 /** Every art, in the All systems order. */
 export const ART_IDS: readonly ArtId[] = ORDER.info

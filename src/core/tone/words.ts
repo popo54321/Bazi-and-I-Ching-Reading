@@ -11,8 +11,6 @@ export type SlotRating = 'good' | 'fair' | 'poor'
 export type Tone = 'good' | 'mixed' | 'hard' | 'neutral'
 /** One art's verdict, and the overall one, on Compatibility. */
 export type MatchTone = 'good' | 'mixed' | 'hard'
-/** The leaning of a fortune cast: Plum blossom, 六爻, 小六壬 and 大六壬. */
-export type OracleTone = 'good' | 'mixed' | 'poor'
 /** The colour of a reading section and of a year's pillar. */
 export type ReadingTone = 'favourable' | 'mixed' | 'challenging'
 /** What the Flying Stars almanac says about an activity on a day. */
@@ -39,20 +37,6 @@ export const MATCH_TONE_WORD: Record<MatchTone, Tr> = {
   good: { en: 'Good', th: 'ดี' },
   mixed: { en: 'Mixed', th: 'กลาง ๆ' },
   hard: { en: 'Hard', th: 'ยาก' },
-}
-
-/** The overall leaning of a 六爻 or 大六壬 cast. */
-export const ORACLE_TONE_WORD: Record<OracleTone, Tr> = {
-  good: { en: 'Leans good', th: 'ค่อนข้างดี' },
-  mixed: { en: 'Mixed', th: 'ก้ำกึ่ง' },
-  poor: { en: 'Leans poor', th: 'ค่อนข้างร้าย' },
-}
-
-/** The answer of a 小六壬 count: the palaces are good, slow or poor. */
-export const XLR_TONE_WORD: Record<OracleTone, Tr> = {
-  good: { en: 'Good', th: 'ดี' },
-  mixed: { en: 'Slow', th: 'ช้า' },
-  poor: { en: 'Poor', th: 'ร้าย' },
 }
 
 /**

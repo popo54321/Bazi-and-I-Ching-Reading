@@ -23,7 +23,6 @@ export const TH: ReadingsPageWords = {
   acrossTraditions: 'เทียบกับสายอื่น',
   whereTheyMeet: 'จุดที่มาบรรจบกัน',
   tradition: (name) => `ศาสตร์${name}`,
-  openTheIChing: 'เปิดแท็บอี้จิง',
   arts: (name) => `ศาสตร์${name}`,
   filterLabel: 'แสดง:',
   filterAll: 'ทั้งหมด',
@@ -35,7 +34,7 @@ export const TH: ReadingsPageWords = {
   luckyTitle: 'สีมงคลและเลขมงคล',
   lifePeriods: 'ช่วงชีวิต',
   fixTheBirthDetails: 'แก้ข้อมูลวันเกิด',
-  luckyNote: 'สีมงคลและเลขมงคลของคนนี้ แยกตามศาสตร์ แต่ละศาสตร์ใช้ตำราของตัวเองจึงอาจไม่ตรงกัน ศาสตร์ที่ไม่มีเรื่องนี้ในตำรา (จื่อเวย ฮวงจุ้ยดาวเหิน และศาสตร์เสี่ยงทาย) ไม่ได้ใส่ไว้',
+  luckyNote: 'สีมงคลและเลขมงคลของคนนี้ แยกตามศาสตร์ แต่ละศาสตร์ใช้ตำราของตัวเองจึงอาจไม่ตรงกัน ศาสตร์ที่ไม่มีเรื่องนี้ในตำรา (จื่อเวยและฮวงจุ้ยดาวเหิน) ไม่ได้ใส่ไว้',
   familyFilterLabel: 'แสดง:',
   familyFilterAll: 'ทั้งหมด',
 }

@@ -2,20 +2,20 @@
 // The header's tabs come from the sections registry (step 12, PR 19). Their
 // order (Po, 16 December 2026), their words, the atlas page's links and the
 // addresses that open them must stay as they were: people keep links such as
-// #chart and #iching.
+// #chart. Fortune telling was taken out on Po's request (16 December 2026), so
+// its old addresses #fortune and #iching now open the atlas.
 import { afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import App from '../App.tsx'
 import { HOME, SHELL_TABS, TABS, buildTabs, tabOf } from './tabs.tsx'
 import { SECTIONS, TAB_ORDER } from '../sections/registry.ts'
-import { ORACLE_BASE } from '../arts/oracleBase.ts'
 import { ORDER } from '../arts/base.ts'
 import { ATLAS_LOOK } from '../systems/pageTheme.ts'
 
-const ORDER_EN = ['Atlas', 'Today', 'Readings', 'Year ahead', 'Compatibility', 'Good days', 'Calendar', 'Fortune telling', 'About the arts', 'Birth details', 'Export']
-const ORDER_TH = ['แผนที่', 'วันนี้', 'อ่านดวง', 'ปีข้างหน้า', 'ดวงสมพงษ์', 'หาฤกษ์', 'ปฏิทิน', 'เสี่ยงทาย', 'เกี่ยวกับศาสตร์', 'ข้อมูลเกิด', 'ส่งออก']
-const IDS = ['home', 'today', 'read', 'year', 'match', 'gooddays', 'calendar', 'fortune', 'learn', 'people', 'export']
+const ORDER_EN = ['Atlas', 'Today', 'Readings', 'Year ahead', 'Compatibility', 'Good days', 'Calendar', 'About the arts', 'Birth details', 'Export']
+const ORDER_TH = ['แผนที่', 'วันนี้', 'อ่านดวง', 'ปีข้างหน้า', 'ดวงสมพงษ์', 'หาฤกษ์', 'ปฏิทิน', 'เกี่ยวกับศาสตร์', 'ข้อมูลเกิด', 'ส่งออก']
+const IDS = ['home', 'today', 'read', 'year', 'match', 'gooddays', 'calendar', 'learn', 'people', 'export']
 
 describe('tabs from the registry', () => {
   it('keeps the header order', () => {
@@ -40,18 +40,18 @@ describe('tabs from the registry', () => {
       expect(tabOf(`#${id}`).id).toBe(id)
     }
     expect(tabOf('chart').id).toBe('read')
-    expect(tabOf('#iching').id).toBe('fortune')
+    expect(tabOf('#iching').id).toBe(HOME)
+    expect(tabOf('#fortune').id).toBe(HOME)
     expect(tabOf('').id).toBe(HOME)
     expect(tabOf('nonsense').id).toBe(HOME)
   })
   it('lists the sections and their arts', () => {
-    expect(SECTIONS.map((s) => s.id)).toEqual(['charts', 'fortune'])
+    expect(SECTIONS.map((s) => s.id)).toEqual(['charts'])
     expect(SECTIONS[0].arts).toEqual(ORDER.culture)
-    expect(SECTIONS[1].arts).toEqual(ORACLE_BASE.map((o) => o.id))
     for (const t of TABS) expect(t.look).toBe(ATLAS_LOOK)
   })
   it('puts a tab missing from TAB_ORDER last, so a new section needs no other change', () => {
-    const spells = { ...SECTIONS[1], tabs: [{ ...SECTIONS[1].tabs[0], id: 'spells' }] }
+    const spells = { ...SECTIONS[0], tabs: [{ ...SECTIONS[0].tabs[0], id: 'spells' }] }
     expect(buildTabs([...SECTIONS, spells]).map((t) => t.id)).toEqual([...IDS, 'spells'])
   })
 })
@@ -88,7 +88,7 @@ describe('the shell', () => {
     expect(buttons().map((b) => b.textContent)).toEqual(labels)
     expect(active()).toBe(labels[0])
   })
-  it.each([...IDS.map((id, i) => [id, ORDER_EN[i]]), ['chart', 'Readings'], ['iching', 'Fortune telling'], ['', 'Atlas'], ['nonsense', 'Atlas']])(
+  it.each([...IDS.map((id, i) => [id, ORDER_EN[i]]), ['chart', 'Readings'], ['iching', 'Atlas'], ['fortune', 'Atlas'], ['', 'Atlas'], ['nonsense', 'Atlas']])(
     '#%s opens %s',
     (hash, label) => {
       show(hash)

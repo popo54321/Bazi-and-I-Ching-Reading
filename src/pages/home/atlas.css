@@ -21,7 +21,6 @@
 @media (prefers-reduced-motion: reduce) { .atlas-route { animation: none; } }
 
 .atlas-place { cursor: pointer; outline: none; }
-.atlas-place.disabled { cursor: default; opacity: 0.6; }
 .atlas-hit { fill: transparent; }
 .atlas-x { stroke: var(--map-red); stroke-width: 5; stroke-linecap: round; }
 .atlas-banner { fill: #f8ecd0; stroke: var(--ink-brown); stroke-width: 1.6; filter: drop-shadow(0 2px 1px rgb(60 30 5 / 0.3)); transition: fill 0.2s; }
@@ -30,8 +29,6 @@
 .atlas-place:hover .atlas-banner, .atlas-place:focus-visible .atlas-banner { fill: #fff6df; stroke: var(--map-red); stroke-width: 2.6; }
 .atlas-place:hover .atlas-x, .atlas-place:focus-visible .atlas-x { stroke-width: 7; }
 .atlas-island { fill: var(--map-land); stroke: var(--ink-brown); stroke-width: 2.2; }
-.atlas-isle-mark { font-family: var(--cjk) !important; font-size: 34px; fill: var(--map-red) !important; }
-.atlas-isle:hover .atlas-island, .atlas-isle:focus-visible .atlas-island { stroke: var(--map-red); stroke-width: 3.2; }
 
 .atlas-compass .ring { fill: rgb(248 236 208 / 0.7); stroke: var(--ink-brown); stroke-width: 2; }
 .atlas-compass .ring.thin { fill: none; stroke-width: 1; }

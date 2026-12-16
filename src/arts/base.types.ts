@@ -1,8 +1,7 @@
-// The light part of each art and fortune art, as types only: names, culture and look. Kept
+// The light part of each art, as types only: names, culture and look. Kept
 // apart from types.ts so the art's base.ts files and the pages' lists need nothing heavier.
 import type { Tr } from '../i18n/lang.ts'
-import type { Article } from '../learn/types.ts'
-import type { ArtId, CultureId, OracleId } from './ids.ts'
+import type { ArtId, CultureId } from './ids.ts'
 
 /** An art's colours and heading font (its section on the group page and its calendar). */
 export interface ArtTheme {
@@ -51,13 +50,4 @@ export interface ArtBase {
   names: ArtNames
   /** The art's colours and heading font. */
   theme: ArtTheme
-}
-
-/** The light part of a fortune art: its button name and article, with no art code or React. */
-export interface OracleBase {
-  id: OracleId
-  /** The art's button on the Fortune telling tab, English and Thai. */
-  name: Tr
-  /** About the arts: the article in English and Thai, for an art that has one. */
-  article?: { en: Article; th: Article }
 }

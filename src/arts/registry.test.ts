@@ -30,7 +30,7 @@ describe('art registry', () => {
 
   it('lists every art in each full page order, once', () => {
     for (const order of [ORDER.info, ORDER.culture]) expect(sorted(order)).toEqual(sorted(ART_IDS))
-    expect(sorted(ORDER.articles.filter((id) => id !== 'iching'))).toEqual(sorted(ART_IDS))
+    expect(sorted(ORDER.articles)).toEqual(sorted(ART_IDS))
     for (const order of Object.values(ORDER)) expect(new Set(order).size).toBe(order.length)
   })
 

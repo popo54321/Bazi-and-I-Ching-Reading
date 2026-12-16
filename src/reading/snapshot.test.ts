@@ -5,8 +5,6 @@
 // of src/reading/__snapshots__/readings.txt in the pull request.
 import { describe, expect, it } from 'vitest'
 import { computeChart, type ChartInput } from '../chart/engine/chart.ts'
-import { readPlumBlossom } from '../arts/plum/cast.ts'
-import { plumReading } from '../arts/plum/reading.ts'
 import { flyingStarsReading } from '../arts/flyingstars/reading.ts'
 import { kuaProfile } from '../arts/flyingstars/flyingstars.ts'
 import type { Home } from '../arts/flyingstars/home.ts'
@@ -84,9 +82,6 @@ describe('reading snapshot', () => {
       parts.push(`==================== ${p.name} ====================`)
       for (const r of readingsFor(p)) parts.push(text(r), '')
     }
-    parts.push('==================== Plum Blossom ====================')
-    const cast = readPlumBlossom({ method: 'time', year: 2026, month: 12, day: 15, hour: 10, minute: 0 })
-    parts.push(text(plumReading(cast, 'career', 'New job?')))
     await expect(parts.join('\n')).toMatchFileSnapshot('__snapshots__/readings.txt')
   }, 60_000)
 })
