@@ -1,4 +1,4 @@
-// Compatibility: two saved people compared in every art, for a partner or a business match,
+// Compatibility: two saved people compared in every art, for a couple, work, friends or family,
 // with a plain summary of where the arts agree.
 import { baziMatch, fengShuiMatch, nineStarMatch, sajuMatch, ziweiMatch } from './east'
 import { thaiMatch, vedicMatch } from './south'
@@ -72,20 +72,22 @@ export function compare(a: MatchPerson, b: MatchPerson, purpose: Purpose, today 
   }
 }
 
+const PURPOSE_EN: Record<Purpose, string> = { love: 'partner', business: 'business partners', coworker: 'coworkers', friend: 'friends', parent: 'parent and child', siblings: 'siblings' }
 const TONE_WORD: Record<MatchTone, string> = { good: 'good', mixed: 'mixed', hard: 'hard' }
 
 /** The whole comparison as plain text, to paste into an AI chat. Always English: pass a match built with lang 'en'. */
-export function matchText(m: Match, a: MatchPerson, b: MatchPerson): string {
+export function matchText(m: Match, a: MatchPerson, b: MatchPerson, advice: string[] = []): string {
   const born = (p: MatchPerson) => {
     const d = p.birth
     const t = p.chart.input.time
     return `${d.year}-${String(d.month).padStart(2, '0')}-${String(d.day).padStart(2, '0')}${t ? ` ${String(t.hour).padStart(2, '0')}:${String(t.minute).padStart(2, '0')}` : ' (time unknown)'}, ${p.chart.input.gender}`
   }
   const lines = [
-    `Compatibility (${m.purpose === 'love' ? 'partner' : 'business'}): ${a.name} and ${b.name}`,
+    `Compatibility (${PURPOSE_EN[m.purpose]}): ${a.name} and ${b.name}`,
     `${a.name}: born ${born(a)}`,
     `${b.name}: born ${born(b)}`,
     `Overall: ${TONE_WORD[m.tone]} (${m.good} of ${m.arts.length} arts say good, ${m.hard} hard; average score ${m.score} of 100)`,
+    ...advice,
   ]
   for (const art of m.arts) {
     lines.push('', `${art.name} ${art.native}: ${art.headline} (${TONE_WORD[art.tone]}, ${art.score} of 100). Compared: ${art.method}.`)

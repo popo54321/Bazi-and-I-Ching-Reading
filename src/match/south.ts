@@ -7,19 +7,19 @@ import { SIGN_LORD, type Graha, type VedicChart } from '../systems/vedic/vedic'
 import { TARAS, taraOf } from '../systems/vedic/panchang'
 import { pick, type Lang } from '../i18n/lang'
 import { MATCH_WORDS, VARNA, type KootaId, type MatchWords, type TaksaPlace } from './words'
-import { finish, good, hard, note, type ArtMatch, type MatchPerson, type MatchPoint, type MatchTone, type Purpose } from './types'
+import { finish, good, hard, note, type ArtMatch, type MatchPerson, type MatchPoint, type MatchTone, type Purpose, type Topic, bondOf } from './types'
 
 // ---------- Thai ----------
 
 const PLACE: Record<TaksaPlace, Record<Purpose, number>> = {
-  บริวาร: { love: 4, business: 4 },
-  อายุ: { love: 4, business: 3 },
-  เดช: { love: 5, business: 7 },
-  ศรี: { love: 10, business: 8 },
-  มูละ: { love: 5, business: 6 },
-  อุตสาหะ: { love: 3, business: 8 },
-  มนตรี: { love: 10, business: 10 },
-  กาลกิณี: { love: -15, business: -15 },
+  บริวาร: { love: 4, business: 4, coworker: 6, friend: 6, parent: 8, siblings: 8 },
+  อายุ: { love: 4, business: 3, coworker: 3, friend: 4, parent: 6, siblings: 5 },
+  เดช: { love: 5, business: 7, coworker: 7, friend: 4, parent: 4, siblings: 4 },
+  ศรี: { love: 10, business: 8, coworker: 7, friend: 8, parent: 8, siblings: 8 },
+  มูละ: { love: 5, business: 6, coworker: 5, friend: 4, parent: 7, siblings: 6 },
+  อุตสาหะ: { love: 3, business: 8, coworker: 9, friend: 4, parent: 3, siblings: 4 },
+  มนตรี: { love: 10, business: 10, coworker: 10, friend: 10, parent: 10, siblings: 10 },
+  กาลกิณี: { love: -15, business: -15, coworker: -15, friend: -15, parent: -15, siblings: -15 },
 }
 const PAIR_WEIGHT = { mit: 15, sompon: 10, thatu: 5, sattru: -12 } as const
 
@@ -32,8 +32,8 @@ function signPoint(label: string, a: MatchPerson, sa: number, b: MatchPerson, sb
   if (kind === 'trikon') return good(w.sign.trikon(head), 8)
   if (kind === 'yok') return good(w.sign.yok(head), 5)
   if (kind === 'leng') return note(w.sign.leng(head))
-  if (n === 6 || n === 8) return hard(w.sign.hard(head), 6)
-  return hard(w.sign.next(head), 3)
+  if (n === 6 || n === 8) return hard(w.sign.hard(head), 6, 'pace')
+  return hard(w.sign.next(head), 3, 'pace')
 }
 
 export function thaiMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, lang: Lang = 'en'): ArtMatch | null {
@@ -48,14 +48,14 @@ export function thaiMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, lang
   for (const k of S.planetPair(pa, pb)) {
     const w = PAIR_WEIGHT[k]
     const t = words.pairLine(head, S.PAIR_TH[k], words.pair[k])
-    points.push(w > 0 ? good(t, w) : hard(t, -w))
+    points.push(w > 0 ? good(t, w) : hard(t, -w, 'temper'))
   }
   for (const [me, mine, other, theirs] of [[a, pa, b, pb], [b, pb, a, pa]] as const) {
     if (mine === theirs) continue
     const place = S.taksaPlace(mine, theirs)
     const w = PLACE[place][purpose]
     const t = words.taksa(me.name, other.name, place)
-    points.push(w > 0 ? good(t, w) : hard(t, -w))
+    points.push(w > 0 ? good(t, w) : hard(t, -w, 'luck'))
   }
   if (ta.lagna && tb.lagna) points.push(signPoint(words.risingSigns, a, ta.lagna.sign, b, tb.lagna.sign, words))
   else {
@@ -197,6 +197,9 @@ function gunaTone(k: Ashtakoota): MatchTone {
   return k.nadiDosha && tone === 'good' ? 'mixed' : tone
 }
 
+/** What a low score in each koota is about. */
+const KOOTA_TOPIC: Record<string, Topic> = { Varna: 'pressure', Vashya: 'pressure', Tara: 'luck', Yoni: 'feelings', 'Graha Maitri': 'talk', Gana: 'temper', Bhakoot: 'money', Nadi: 'health' }
+
 const fmtPts = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1))
 
 export function vedicMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, lang: Lang = 'en'): ArtMatch | null {
@@ -205,7 +208,7 @@ export function vedicMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, lan
   const cb = vedicFromChart(b.chart)
   const ga = a.chart.input.gender
   const gb = b.chart.input.gender
-  // The tradition reads a bride and a groom; for two men, two women or a business match, the first person takes the groom's side.
+  // The tradition reads a bride and a groom; for two men, two women or any bond but a couple, the first person takes the groom's side.
   const [boyP, boyC, girlP, girlC] = ga === 'female' && gb === 'male' ? [b, cb, a, ca] : [a, ca, b, cb]
   const k = ashtakoota(moonOf(boyC), moonOf(girlC), lang)
   const points: MatchPoint[] = []
@@ -215,26 +218,26 @@ export function vedicMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, lan
   if (!(ga === 'male' && gb === 'female') && !(ga === 'female' && gb === 'male')) points.push(note(w.groomSide(boyP.name)))
   const kootaPoint = (x: Koota) => {
     const t = w.kootaLine(w.kootaName(x.name), fmtPts(x.got), x.max, x.text)
-    return x.got >= x.max * 0.75 ? good(t, 0) : x.got <= x.max * 0.25 ? hard(t, 0) : note(t)
+    return x.got >= x.max * 0.75 ? good(t, 0) : x.got <= x.max * 0.25 ? hard(t, 0, KOOTA_TOPIC[x.name]) : note(t)
   }
   let score: number
   let tone: MatchTone
   let headline: string
   if (purpose === 'love') {
     points.push(...k.kootas.map(kootaPoint))
-    if (k.nadiDosha) points.push(hard(w.nadiDosha, 8))
-    if (k.bhakootDosha) points.push(hard(w.bhakootDosha, 7))
+    if (k.nadiDosha) points.push(hard(w.nadiDosha, 8, 'health'))
+    if (k.bhakootDosha) points.push(hard(w.bhakootDosha, 7, 'money'))
     score = Math.round((k.total / 36) * 100)
     tone = gunaTone(k)
     headline = w.gunaHead(fmtPts(k.total), k.total >= 31 ? 'excellent' : tone)
   } else {
     const work = k.kootas.filter((x) => ['Tara', 'Graha Maitri', 'Gana', 'Bhakoot'].includes(x.name))
-    points.push(note(w.workNote))
+    points.push(note(bondOf(purpose) === 'work' ? w.workNote : w.kinNote))
     points.push(...work.map(kootaPoint))
     const got = work.reduce((s, x) => s + x.got, 0)
     score = Math.round((got / 21) * 100)
     tone = score >= 60 ? 'good' : score <= 40 ? 'hard' : 'mixed'
-    headline = w.workHead(fmtPts(got))
+    headline = bondOf(purpose) === 'work' ? w.workHead(fmtPts(got)) : w.kinHead(fmtPts(got))
   }
   // Mangal dosha: matters for marriage; one person with it and the other without is the classic warning.
   const da = kujaDosha(ca).status === 'present'
@@ -242,9 +245,9 @@ export function vedicMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, lan
   if (purpose === 'love') {
     if (da && db) points.push(note(w.mangalBoth))
     else if (da || db) {
-      points.push(hard(w.mangalOne(da ? a.name : b.name, da ? b.name : a.name), 8))
+      points.push(hard(w.mangalOne(da ? a.name : b.name, da ? b.name : a.name), 8, 'temper'))
       if (tone === 'good') tone = 'mixed'
     }
   }
-  return finish({ art: 'vedic', name: w.artName.vedic, native: 'गुण मिलान', method: purpose === 'love' ? w.method.vedic : w.method.vedicWork, points, purpose, score, tone, headline }, w)
+  return finish({ art: 'vedic', name: w.artName.vedic, native: 'गुण मिलान', method: purpose === 'love' ? w.method.vedic : bondOf(purpose) === 'work' ? w.method.vedicWork : w.method.vedicKin, points, purpose, score, tone, headline }, w)
 }

@@ -1,4 +1,4 @@
-// The Compatibility page: two saved people compared in every art, for a partner or for business.
+// The Compatibility page: two saved people compared in every art, for a couple, work, friends or family.
 import { useMemo, useState } from 'react'
 import '../calendar/calendar.css'
 import './match.css'
@@ -13,7 +13,18 @@ import { tr, useLang, type Lang, getLang } from '../i18n/lang'
 import { tFor } from '../core/text'
 import { thaiList } from '../i18n/thai'
 import { compare, matchText, type Match } from './match'
-import type { ArtMatch, MatchPerson, MatchTone, Purpose } from './types'
+import { adviceText, matchAdvice, type Advice } from './advice'
+import { ADVICE_WORDS } from './advice.words'
+import { bondOf, isPurpose, PURPOSES, type ArtMatch, type MatchPerson, type MatchTone, type Purpose } from './types'
+
+const PURPOSE_LABEL: Record<Purpose, { en: string; th: string }> = {
+  love: { en: 'Partner or marriage', th: 'คู่ครองหรือคู่แต่งงาน' },
+  business: { en: 'Business partners', th: 'หุ้นส่วนธุรกิจ' },
+  coworker: { en: 'Coworker or boss', th: 'เพื่อนร่วมงานหรือหัวหน้า' },
+  friend: { en: 'Friends', th: 'เพื่อน' },
+  parent: { en: 'Parent and child', th: 'พ่อแม่กับลูก' },
+  siblings: { en: 'Brothers and sisters', th: 'พี่น้อง' },
+}
 
 const KEY = 'bazi.match.v1'
 interface Saved {
@@ -34,14 +45,26 @@ const OVERALL: Record<MatchTone, Record<Purpose, { en: string; th: string }>> = 
   good: {
     love: { en: 'On the whole, the arts favour this match.', th: 'โดยรวมแล้ว ศาสตร์ส่วนใหญ่เห็นว่าคู่นี้เข้ากันดี' },
     business: { en: 'On the whole, the arts favour working together.', th: 'โดยรวมแล้ว ศาสตร์ส่วนใหญ่เห็นว่าทำงานด้วยกันได้ดี' },
+    coworker: { en: 'On the whole, the arts favour working side by side.', th: 'โดยรวมแล้ว ศาสตร์ส่วนใหญ่เห็นว่าทำงานข้างกันได้ดี' },
+    friend: { en: 'On the whole, the arts favour this friendship.', th: 'โดยรวมแล้ว ศาสตร์ส่วนใหญ่เห็นว่าเป็นเพื่อนกันได้ดี' },
+    parent: { en: 'On the whole, the arts see a warm bond between parent and child.', th: 'โดยรวมแล้ว ศาสตร์ส่วนใหญ่เห็นว่าพ่อแม่กับลูกคู่นี้ผูกพันกันดี' },
+    siblings: { en: 'On the whole, the arts see siblings who get on well.', th: 'โดยรวมแล้ว ศาสตร์ส่วนใหญ่เห็นว่าพี่น้องคู่นี้เข้ากันดี' },
   },
   mixed: {
     love: { en: 'The arts are split: real ease in some places, work needed in others.', th: 'ศาสตร์ต่าง ๆ เห็นไม่ตรงกัน บางเรื่องเข้ากันง่าย บางเรื่องต้องออกแรง' },
     business: { en: 'The arts are split: it works best with clear roles and agreed rules.', th: 'ศาสตร์ต่าง ๆ เห็นไม่ตรงกัน จะไปได้ดีที่สุดเมื่อแบ่งหน้าที่ชัดและตกลงกติกากันไว้' },
+    coworker: { en: 'The arts are split: it goes best when each of you knows your part.', th: 'ศาสตร์ต่าง ๆ เห็นไม่ตรงกัน จะไปได้ดีที่สุดเมื่อแต่ละคนรู้หน้าที่ของตัวเอง' },
+    friend: { en: 'The arts are split: a good friendship, with some give and take.', th: 'ศาสตร์ต่าง ๆ เห็นไม่ตรงกัน เป็นเพื่อนที่ดีได้ แต่ต้องรู้จักให้และรับ' },
+    parent: { en: 'The arts are split: a loving bond with some friction to handle.', th: 'ศาสตร์ต่าง ๆ เห็นไม่ตรงกัน รักกันดี แต่มีเรื่องกระทบกระทั่งที่ต้องดูแล' },
+    siblings: { en: 'The arts are split: close, with the usual rivalry.', th: 'ศาสตร์ต่าง ๆ เห็นไม่ตรงกัน สนิทกัน แต่ก็แข่งกันบ้างตามประสาพี่น้อง' },
   },
   hard: {
     love: { en: 'On the whole, the arts see more friction than ease. It calls for patience and care, and does not rule the match out.', th: 'โดยรวมแล้ว ศาสตร์ส่วนใหญ่เห็นเรื่องกระทบกระทั่งมากกว่าความราบรื่น ต้องใช้ความอดทนและใส่ใจกัน แต่ไม่ได้แปลว่าคู่นี้ไปด้วยกันไม่ได้' },
     business: { en: 'On the whole, the arts see friction in working together. Put roles and money in writing.', th: 'โดยรวมแล้ว ศาสตร์ส่วนใหญ่เห็นว่าทำงานด้วยกันแล้วมีเรื่องขัดกัน ควรเขียนหน้าที่และเรื่องเงินไว้เป็นลายลักษณ์อักษร' },
+    coworker: { en: 'On the whole, the arts see friction in working side by side. Clear roles and written decisions help most.', th: 'โดยรวมแล้ว ศาสตร์ส่วนใหญ่เห็นว่าทำงานข้างกันแล้วมีเรื่องขัดกัน การแบ่งหน้าที่ให้ชัดและจดสิ่งที่ตกลงไว้ช่วยได้มากที่สุด' },
+    friend: { en: 'On the whole, the arts see a friendship that takes effort. It can still last with patience on both sides.', th: 'โดยรวมแล้ว ศาสตร์ส่วนใหญ่เห็นว่ามิตรภาพนี้ต้องออกแรงรักษา แต่ถ้าอดทนกันทั้งสองฝ่ายก็อยู่ได้นาน' },
+    parent: { en: 'On the whole, the arts see a bond that takes patience. It shows where friction comes from, not a lack of love.', th: 'โดยรวมแล้ว ศาสตร์ส่วนใหญ่เห็นว่าความสัมพันธ์นี้ต้องใช้ความอดทน ผลนี้บอกว่าความขัดแย้งมาจากไหน ไม่ได้บอกว่ารักกันน้อย' },
+    siblings: { en: 'On the whole, the arts see siblings who clash easily. Knowing where helps you avoid it.', th: 'โดยรวมแล้ว ศาสตร์ส่วนใหญ่เห็นว่าพี่น้องคู่นี้ขัดกันง่าย รู้ว่าขัดกันเรื่องไหนจะช่วยให้เลี่ยงได้' },
   },
 }
 
@@ -51,7 +74,8 @@ function toMatchPerson(p: Person | undefined, label: string, zi: ZiHourRule, nam
   return chart ? { ...gdPerson(chart, label), names } : null
 }
 
-function ArtCard({ m, lang }: { m: ArtMatch; lang: Lang }) {
+function ArtCard({ m, purpose, lang }: { m: ArtMatch; purpose: Purpose; lang: Lang }) {
+  const aw = ADVICE_WORDS[lang === 'th' ? 'th' : 'en']
   const t = tFor(lang)
   return (
     <div className={`card mt-art mt-${m.tone}`}>
@@ -71,20 +95,81 @@ function ArtCard({ m, lang }: { m: ArtMatch; lang: Lang }) {
         )}
       </p>
       <ul className="mt-points">
-        {m.points.map((p, k) => (
-          <li key={k} className={p.tone}>
-            <span className="mt-mark" aria-label={p.tone === 'good' ? t('helps', 'ช่วย') : p.tone === 'hard' ? t('strains', 'ถ่วง') : t('note', 'หมายเหตุ')}>
-              {p.tone === 'good' ? '+' : p.tone === 'hard' ? '−' : '·'}
-            </span>
-            <span className="small">{p.text}</span>
-          </li>
-        ))}
+        {m.points.map((p, k) => {
+          const tip = p.topic && m.points.findIndex((q) => q.topic === p.topic) === k ? aw.tip[p.topic][bondOf(purpose)] : null
+          return (
+            <li key={k} className={p.tone}>
+              <span className="mt-mark" aria-label={p.tone === 'good' ? t('helps', 'ช่วย') : p.tone === 'hard' ? t('strains', 'ถ่วง') : t('note', 'หมายเหตุ')}>
+                {p.tone === 'good' ? '+' : p.tone === 'hard' ? '−' : '·'}
+              </span>
+              <span className="small">
+                {p.text}
+                {tip && (
+                  <span className="mt-tip">
+                    <b>{aw.whatToDo}</b> {tip}
+                  </span>
+                )}
+              </span>
+            </li>
+          )
+        })}
       </ul>
     </div>
   )
 }
 
-function Summary({ m, a, b, lang }: { m: Match; a: string; b: string; lang: Lang }) {
+function AdviceBlock({ v, lang }: { v: Advice; lang: Lang }) {
+  const w = ADVICE_WORDS[lang === 'th' ? 'th' : 'en']
+  const roles = v.roles.flatMap((r) => r.roles.map((x) => ({ name: r.name, ...x })))
+  return (
+    <>
+      {v.works.length > 0 && (
+        <>
+          <p className="mt-sub">{w.works}</p>
+          <ul className="small">
+            {v.works.map((p, k) => (
+              <li key={k}>
+                <b>{p.art}:</b> {p.text}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {v.watch.length > 0 && (
+        <>
+          <p className="mt-sub">{w.watch}</p>
+          <ul className="small mt-watch">
+            {v.watch.map((x) => (
+              <li key={x.topic}>
+                <b>{x.title}</b> <span className="muted">({x.arts.join(', ')})</span>
+                <span className="mt-tip">
+                  <b>{w.whatToDo}</b> {x.tip}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {(roles.length > 0 || v.roleNotes.length > 0) && (
+        <>
+          <p className="mt-sub">{w.roles}</p>
+          <ul className="small">
+            {roles.map((x, k) => (
+              <li key={k}>
+                <b>{x.name}</b> {x.text} <span className="muted">({x.arts.join(', ')})</span>
+              </li>
+            ))}
+            {v.roleNotes.map((n, k) => (
+              <li key={`n${k}`}>{n}</li>
+            ))}
+          </ul>
+        </>
+      )}
+    </>
+  )
+}
+
+function Summary({ m, v, a, b, lang }: { m: Match; v: Advice; a: string; b: string; lang: Lang }) {
   const t = tFor(lang)
   return (
     <div className={`card mt-summary mt-${m.tone}`}>
@@ -109,30 +194,7 @@ function Summary({ m, a, b, lang }: { m: Match; a: string; b: string; lang: Lang
           </div>
         ))}
       </div>
-      {m.strengths.length > 0 && (
-        <>
-          <p className="mt-sub">{t('Where you help each other most', 'เรื่องที่ช่วยกันได้มากที่สุด')}</p>
-          <ul className="small">
-            {m.strengths.map((p, k) => (
-              <li key={k}>
-                <b>{p.art}:</b> {p.text}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-      {m.cautions.length > 0 && (
-        <>
-          <p className="mt-sub">{t('Where to take care', 'เรื่องที่ต้องระวัง')}</p>
-          <ul className="small">
-            {m.cautions.map((p, k) => (
-              <li key={k}>
-                <b>{p.art}:</b> {p.text}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
+      <AdviceBlock v={v} lang={lang} />
       {m.skipped.length > 0 && (
         <p className="small muted">
           {lang === 'th' ? `ไม่ได้นำมาคิด: ${thaiList(m.skipped.map((s) => `${s.name} (${s.why})`))}` : `Left out: ${m.skipped.map((s) => `${s.name} (${s.why})`).join('; ')}.`}
@@ -161,7 +223,7 @@ export default function MatchPage() {
   const people = s.people
   const pa = activePerson(s)
   const pb = people.find((p) => p.id === saved.b && p.id !== pa?.id) ?? people.find((p) => p.id !== pa?.id)
-  const purpose: Purpose = saved.purpose ?? 'love'
+  const purpose: Purpose = isPurpose(saved.purpose) ? saved.purpose : 'love'
   const namesA = useNameEntry(pa?.id)
   const namesB = useNameEntry(pb?.id)
   const nA = JSON.stringify(namesA)
@@ -174,7 +236,7 @@ export default function MatchPage() {
     const m = compare(a, b, purpose, undefined, lang)
     // The text for an AI chat stays English, whatever the page shows.
     const en = lang === 'en' ? m : compare(a, b, purpose, undefined, 'en')
-    return { a, b, m, en }
+    return { a, b, m, en, v: matchAdvice(m, a, b, lang), vEn: matchAdvice(en, a, b, 'en') }
   }, [people, pa, pb, zi, purpose, nA, nB, lang])
 
   const pick = (which: 'a' | 'b', value: string, other?: Person) => (
@@ -212,8 +274,11 @@ export default function MatchPage() {
             <label>
               {t('Match for', 'ดูคู่แบบ')}
               <select value={purpose} onChange={(e) => update({ purpose: e.target.value as Purpose })}>
-                <option value="love">{t('Partner or marriage', 'คู่ครองหรือคู่แต่งงาน')}</option>
-                <option value="business">{t('Business or work', 'ธุรกิจหรือการงาน')}</option>
+                {PURPOSES.map((p) => (
+                  <option key={p} value={p}>
+                    {tr(PURPOSE_LABEL[p], lang)}
+                  </option>
+                ))}
               </select>
             </label>
           </div>
@@ -221,11 +286,11 @@ export default function MatchPage() {
             <p className="card">{t('One of these people has incomplete birth details. Check them on the Birth details tab.', 'ข้อมูลเกิดของคนใดคนหนึ่งยังไม่ครบ ตรวจดูได้ในแท็บข้อมูลเกิด')}</p>
           ) : (
             <>
-              <Summary m={result.m} a={result.a.name} b={result.b.name} lang={lang} />
+              <Summary m={result.m} v={result.v} a={result.a.name} b={result.b.name} lang={lang} />
               {result.m.arts.map((x) => (
-                <ArtCard key={x.art} m={x} lang={lang} />
+                <ArtCard key={x.art} m={x} purpose={purpose} lang={lang} />
               ))}
-              <CopyText text={matchText(result.en, result.a, result.b)} label={t('Copy the comparison', 'คัดลอกผลเทียบดวง')} />
+              <CopyText text={matchText(result.en, result.a, result.b, adviceText(result.vEn))} label={t('Copy the comparison', 'คัดลอกผลเทียบดวง')} />
               <details className="small muted mt-how">
                 <summary>{t('How the scores work', 'คะแนนคิดอย่างไร')}</summary>
                 <ul>
@@ -234,7 +299,7 @@ export default function MatchPage() {
                   <li>{t('The Hindu score is the Ashtakoota total out of 36, read on Drik Panchang’s scale: 21 or more is good, 17 to 20 middling. A Nadi dosha or a one-sided Mangal dosha holds a good result down to mixed.', 'คะแนนดวงฮินดูคือผลรวมอัษฏกูฏจาก 36 คะแนน อ่านตามเกณฑ์ของ Drik Panchang ได้ 21 ขึ้นไปถือว่าดี 17 ถึง 20 พอใช้ ถ้ามีนาฑีโทษ หรือมีมังคลิกโทษฝ่ายเดียว ผลที่ดีจะลดลงเหลือกลาง ๆ')}</li>
                   <li>{t('Overall, the match is called good or hard when clearly more arts lean that way, by at least a third of them.', 'ผลรวมจะบอกว่าดีหรือยากก็ต่อเมื่อศาสตร์ที่เอียงไปทางนั้นมีมากกว่าอีกฝั่งอย่างน้อยหนึ่งในสามของทั้งหมด')}</li>
                   <li>{t('Zi Wei needs a birth time for at least one person. With no birth time, Western and Thai leave out the rising sign.', 'จื่อเวยต้องรู้เวลาเกิดอย่างน้อยหนึ่งคน ถ้าไม่รู้เวลาเกิด โหราศาสตร์ตะวันตกและดวงไทยจะไม่ดูลัคนา')}</li>
-                  <li>{t('For two men, two women or a business match, the arts that read a bride and a groom put the first person on the groom’s side.', 'ถ้าเป็นชายสองคน หญิงสองคน หรือดูคู่ธุรกิจ ศาสตร์ที่อ่านแบบเจ้าบ่าวเจ้าสาวจะให้คนแรกเป็นฝ่ายเจ้าบ่าว')}</li>
+                  <li>{t('For two men, two women or any match other than a couple, the arts that read a bride and a groom put the first person on the groom’s side.', 'ถ้าเป็นชายสองคน หญิงสองคน หรือดูคู่แบบอื่นที่ไม่ใช่คู่ครอง ศาสตร์ที่อ่านแบบเจ้าบ่าวเจ้าสาวจะให้คนแรกเป็นฝ่ายเจ้าบ่าว')}</li>
                 </ul>
               </details>
             </>

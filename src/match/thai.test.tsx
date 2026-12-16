@@ -5,7 +5,8 @@ import { gdPerson } from '../calendar/gooddays/person'
 import { _resetPeopleCache } from '../people/people'
 import MatchPage from './MatchPage'
 import { compare, matchText } from './match'
-import type { MatchPerson } from './types'
+import { PURPOSES, type MatchPerson } from './types'
+import { matchAdvice } from './advice'
 import { EN } from './words'
 import { TH } from './words.th'
 
@@ -59,14 +60,21 @@ describe('Compatibility in Thai', () => {
     for (const n of [11, 22, 33]) expect(TH.sameYear(n, 2026)).not.toMatch(/undefined/)
   })
 
-  it('reads many pairs in Thai, for love and business, with no English left', () => {
+  it('reads many pairs in Thai, for every kind of bond, advice included, with no English left', () => {
     let lines = 0
     for (let i = 0; i < people.length; i++)
       for (let j = 0; j < people.length; j += 2) {
         if (i === j) continue
-        for (const purpose of ['love', 'business'] as const) {
+        for (const purpose of [PURPOSES[(i + j) % 6], PURPOSES[(i + j + 3) % 6]]) {
           const m = compare(people[i], people[j], purpose, today, 'th')
-          const all = [...m.arts.flatMap((a) => [a.name, a.headline, a.method, ...a.points.map((p) => p.text)]), ...m.skipped.flatMap((s) => [s.name, s.why])]
+          const v = matchAdvice(m, people[i], people[j], 'th')
+          const all = [
+            ...m.arts.flatMap((a) => [a.name, a.headline, a.method, ...a.points.map((p) => p.text)]),
+            ...m.skipped.flatMap((s) => [s.name, s.why]),
+            ...v.watch.flatMap((x) => [x.title, x.tip, ...x.arts]),
+            ...v.roles.flatMap((r) => r.roles.flatMap((x) => [x.text, ...x.arts])),
+            ...v.roleNotes,
+          ]
           for (const t of all) {
             expect(t, t).not.toMatch(ENGLISH)
             expect(t, t).toMatch(/[ก-๙]/)

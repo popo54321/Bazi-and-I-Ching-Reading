@@ -3,7 +3,7 @@ import { findAspects, SIGN_ELEMENT, type Aspect, type WesternChart } from '../sy
 import { FAMILY, label, nameNumbers, personalYear, single, type Reduced } from '../systems/numerology/numerology'
 import { pick, type Lang } from '../i18n/lang'
 import { MATCH_WORDS, type MatchWords } from './words'
-import { finish, good, hard, note, type ArtMatch, type MatchPerson, type MatchPoint, type Purpose } from './types'
+import { finish, good, hard, note, type ArtMatch, type MatchPerson, type MatchPoint, type Purpose, type Topic, bondOf } from './types'
 
 // ---------- Western synastry ----------
 
@@ -23,7 +23,27 @@ const PAIR: Record<Purpose, Record<string, number>> = {
     'Jupiter-Midheaven': 7, 'Midheaven-Sun': 6, 'Saturn-Sun': 6, 'Mercury-Saturn': 6, 'Midheaven-Saturn': 5, 'Mars-Mars': 5,
     'Mars-Sun': 4, 'Jupiter-Venus': 4, 'Jupiter-Moon': 4, 'Mars-Saturn': 4, 'Mars-Mercury': 4,
   },
+  coworker: {
+    'Mercury-Mercury': 8, 'Sun-Sun': 5, 'Moon-Sun': 6, 'Mercury-Sun': 5, 'Mercury-Moon': 5, 'Jupiter-Sun': 6, 'Jupiter-Mercury': 6,
+    'Jupiter-Midheaven': 6, 'Midheaven-Sun': 6, 'Saturn-Sun': 6, 'Mercury-Saturn': 6, 'Midheaven-Saturn': 5, 'Mars-Mars': 4,
+    'Mars-Sun': 4, 'Mars-Saturn': 4, 'Mars-Mercury': 4, 'Moon-Moon': 3,
+  },
+  friend: {
+    'Moon-Sun': 8, 'Mercury-Mercury': 7, 'Sun-Sun': 6, 'Moon-Moon': 6, 'Sun-Venus': 6, 'Jupiter-Sun': 6, 'Moon-Venus': 5,
+    'Jupiter-Moon': 5, 'Ascendant-Sun': 5, 'Ascendant-Moon': 5, 'Mercury-Moon': 4, 'Mercury-Sun': 4, 'Venus-Venus': 4,
+    'Jupiter-Venus': 4, 'Saturn-Sun': 4, 'Moon-Saturn': 4, 'Mars-Mars': 3,
+  },
+  parent: {
+    'Moon-Sun': 8, 'Moon-Moon': 8, 'Saturn-Sun': 7, 'Moon-Saturn': 7, 'Jupiter-Sun': 6, 'Jupiter-Moon': 6, 'Sun-Sun': 5,
+    'Ascendant-Moon': 5, 'Ascendant-Sun': 5, 'Mercury-Mercury': 4, 'Mars-Sun': 4, 'Mars-Moon': 4, 'Moon-Venus': 4,
+  },
+  siblings: {
+    'Mercury-Mercury': 8, 'Moon-Sun': 7, 'Sun-Sun': 6, 'Moon-Moon': 6, 'Mercury-Moon': 5, 'Mercury-Sun': 5, 'Mars-Mars': 5,
+    'Mars-Sun': 4, 'Jupiter-Sun': 4, 'Venus-Venus': 4, 'Moon-Saturn': 4, 'Saturn-Sun': 4,
+  },
 }
+/** Bonds where Saturn meeting the other's planets is duty and backing rather than a weight. */
+const SATURN_HELPS = new Set<Purpose>(['business', 'coworker', 'parent'])
 const pairKey = (x: Key, y: Key) => [x, y].sort().join('-')
 const HEAVY = new Set<Key>(['Saturn', 'Pluto'])
 
@@ -36,10 +56,20 @@ function contactValue(x: Aspect, w: number, purpose: Purpose): number {
   let v: number
   if (x.nature === 'harmony') v = w
   else if (x.nature === 'tension') v = purpose === 'love' && vm ? w * 0.3 : -w * 0.8
-  else if (keys.some((k) => HEAVY.has(k))) v = purpose === 'business' && keys.includes('Saturn') ? w * 0.3 : -w * 0.3
+  else if (keys.some((k) => HEAVY.has(k))) v = SATURN_HELPS.has(purpose) && keys.includes('Saturn') ? w * 0.3 : -w * 0.3
   else if (keys.every((k) => k === 'Mars')) v = -w * 0.3
   else v = w * 0.8
   return v * tight
+}
+
+/** What a straining contact is about, from the planets that meet. */
+function contactTopic(x: Aspect): Topic {
+  const k = [x.a, x.b]
+  if (k.includes('Mercury')) return 'talk'
+  if (k.includes('Saturn') || k.includes('Pluto')) return 'pressure'
+  if (k.includes('Mars')) return 'temper'
+  if (k.includes('Moon') || k.includes('Venus')) return 'feelings'
+  return 'pace'
 }
 
 function items(c: WesternChart) {
@@ -64,7 +94,7 @@ export function westernMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, l
   for (const { x, v } of contacts.slice(0, 8)) {
     const t = w.contact(a.name, w.point(x.a), w.aspectVerb[x.name], b.name, w.point(x.b), w.aspectName(x.name), x.orb.toFixed(1))
     const r = Math.round(v * 1.2)
-    points.push(v >= 0 ? good(t, r) : hard(t, -r))
+    points.push(v >= 0 ? good(t, r) : hard(t, -r, contactTopic(x)))
   }
   const rest = contacts.slice(8).reduce((s, c) => s + c.v, 0)
   if (contacts.length > 8) points.push({ tone: rest >= 0 ? 'good' : 'hard', text: w.lighter(contacts.length - 8, rest >= 0), weight: Math.round(rest * 0.6) })
@@ -76,7 +106,7 @@ export function westernMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, l
   }
   if (!contacts.length) points.push(note(w.fewContacts))
   if (!a.timeKnown || !b.timeKnown) points.push(note(w.noTimes))
-  return finish({ art: 'western', name: w.artName.western, native: '☉ ☽', method: purpose === 'love' ? w.method.western : w.method.westernWork, points, purpose }, w)
+  return finish({ art: 'western', name: w.artName.western, native: '☉ ☽', method: purpose === 'love' ? w.method.western : bondOf(purpose) === 'work' ? w.method.westernWork : w.method.westernKin, points, purpose }, w)
 }
 
 // ---------- Numerology ----------
@@ -90,7 +120,7 @@ function numberPoint(what: string, a: MatchPerson, ra: Reduced, b: MatchPerson, 
   const y = single(rb.value)
   if (x === y) return good(words.sameNumber(head), Math.round(w * 0.8))
   if (sameFamily(x, y)) return good(words.sameFamily(head, FAMILY[x].join('-')), w)
-  return hard(words.diffFamily(head, x, y), Math.round(w * 0.35))
+  return hard(words.diffFamily(head, x, y), Math.round(w * 0.35), 'pace')
 }
 
 export function numerologyMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, today = new Date(), lang: Lang = 'en'): ArtMatch | null {
@@ -102,12 +132,12 @@ export function numerologyMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose
   const nb = b.names?.birth ? nameNumbers(b.names.birth, b.names.y) : null
   if (na && nb) {
     points.push(numberPoint(L.expression, a, na.expression, b, nb.expression, 6, w))
-    if (purpose === 'love') points.push(numberPoint(L.soul, a, na.soul, b, nb.soul, 8, w))
+    if (bondOf(purpose) !== 'work') points.push(numberPoint(L.soul, a, na.soul, b, nb.soul, 8, w))
   } else points.push(note(w.addNames([!na ? a.name : '', !nb ? b.name : ''].filter(Boolean))))
   const y = today.getFullYear()
   const pa = personalYear(a.birth, y)
   const pb = personalYear(b.birth, y)
-  if (pa.value === pb.value) points.push(good(w.sameYear(pa.value, y), purpose === 'business' ? 5 : 3))
+  if (pa.value === pb.value) points.push(good(w.sameYear(pa.value, y), bondOf(purpose) === 'work' ? 5 : 3))
   else points.push(note(w.yearNote(y, a.name, pa.value, b.name, pb.value)))
   return finish({ art: 'numerology', name: w.artName.numerology, native: '1–9', method: w.method.numerology, points, purpose }, w)
 }

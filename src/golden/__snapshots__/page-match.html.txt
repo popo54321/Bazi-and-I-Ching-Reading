@@ -14,7 +14,11 @@
 </label>
 <label>Match for<select>
 <option value="love" selected="">Partner or marriage</option>
-<option value="business">Business or work</option>
+<option value="business">Business partners</option>
+<option value="coworker">Coworker or boss</option>
+<option value="friend">Friends</option>
+<option value="parent">Parent and child</option>
+<option value="siblings">Brothers and sisters</option>
 </select>
 </label>
 </div>
@@ -96,7 +100,7 @@
 <span class="small mt-num">69</span>
 </div>
 </div>
-<p class="mt-sub">Where you help each other most</p>
+<p class="mt-sub">What works</p>
 <ul class="small">
 <li>
 <b>Feng shui<!-- -->:</b> <!-- -->Po is Gua 6 and London 1987 is Gua 2: they meet as 延年 (Long Life), the star of relationships, harmony at home and long life.</li>
@@ -104,19 +108,42 @@
 <b>Thai<!-- -->:</b> <!-- -->Born on Venus (ศุกร์) and Mars (อังคาร): คู่มิตร, the two planets are friends.</li>
 <li>
 <b>Bazi<!-- -->:</b> <!-- -->The day masters 辛 and 丙 combine (天干五合, making Water): a natural pull towards each other.</li>
-<li>
-<b>Numerology<!-- -->:</b> <!-- -->Life Path: Po 15/6, London 1987 21/3. The same number family (3-6-9): a natural fit.</li>
 </ul>
-<p class="mt-sub">Where to take care</p>
+<p class="mt-sub">What to watch</p>
+<ul class="small mt-watch">
+<li>
+<b>Feeling crowded or drained</b> <span class="muted">(<!-- -->Bazi, Korean<!-- -->)</span>
+<span class="mt-tip">
+<b>What to do:</b> <!-- -->Give each other time alone and interests of your own. Time apart keeps your time together good.</span>
+</li>
+<li>
+<b>Pressure and control</b> <span class="muted">(<!-- -->Nine Star Ki, Hindu<!-- -->)</span>
+<span class="mt-tip">
+<b>What to do:</b> <!-- -->The stronger one should ask before deciding for both of you. Give each of you areas where you have the final say.</span>
+</li>
+<li>
+<b>A source of worry</b> <span class="muted">(<!-- -->Zi Wei<!-- -->)</span>
+<span class="mt-tip">
+<b>What to do:</b> <!-- -->This shows where worries in the relationship tend to start. Talk about that part of life early, before it grows.</span>
+</li>
+<li>
+<b>Health and children</b> <span class="muted">(<!-- -->Hindu<!-- -->)</span>
+<span class="mt-tip">
+<b>What to do:</b> <!-- -->Tradition takes this seriously for marriage and children, and many couples ask an astrologer about remedies before marrying.</span>
+</li>
+</ul>
+<p class="mt-sub">Who does what</p>
 <ul class="small">
 <li>
-<b>Nine Star Ki<!-- -->:</b> <!-- -->Main stars (本命星, how you meet the world): 六白金星 (Six White Metal) and 四緑木星 (Four Green Wood) are 相剋: Po&#x27;s element controls London 1987&#x27;s, so Po can dominate without meaning to.</li>
+<b>Po</b> <!-- -->takes the lead on big decisions and plans<!-- --> <span class="muted">(<!-- -->Nine Star Ki<!-- -->)</span>
+</li>
 <li>
-<b>Zi Wei<!-- -->:</b> <!-- -->Po&#x27;s birth-year stem 甲 turns 太陽 into 化忌 (trouble and worry) in London 1987&#x27;s 福德 palace (wellbeing).</li>
+<b>London 1987</b> <!-- -->takes the lead on big decisions and plans<!-- --> <span class="muted">(<!-- -->Bazi<!-- -->)</span>
+</li>
 <li>
-<b>Hindu<!-- -->:</b> <!-- -->Nadi dosha: both Moons share one nadi. Tradition treats this seriously, though an astrologer may find it cancelled (for example when both share the same Moon sign and lord).</li>
-<li>
-<b>Bazi<!-- -->:</b> <!-- -->London 1987&#x27;s chart is rich in Earth 土, which Po&#x27;s chart already has too much of: Po can feel crowded or drained.</li>
+<b>London 1987</b> <!-- -->handles money and practical matters<!-- --> <span class="muted">(<!-- -->Bazi<!-- -->)</span>
+</li>
+<li>Both of you want to lead, so agree who leads in which area.</li>
 </ul>
 </div>
 <div class="card mt-art mt-good">
@@ -141,7 +168,9 @@
 </li>
 <li class="hard">
 <span class="mt-mark" aria-label="strains">−</span>
-<span class="small">London 1987&#x27;s chart is rich in Earth 土, which Po&#x27;s chart already has too much of: Po can feel crowded or drained.</span>
+<span class="small">London 1987&#x27;s chart is rich in Earth 土, which Po&#x27;s chart already has too much of: Po can feel crowded or drained.<span class="mt-tip">
+<b>What to do:</b> <!-- -->Give each other time alone and interests of your own. Time apart keeps your time together good.</span>
+</span>
 </li>
 <li class="hard">
 <span class="mt-mark" aria-label="strains">−</span>
@@ -171,7 +200,9 @@
 </li>
 <li class="hard">
 <span class="mt-mark" aria-label="strains">−</span>
-<span class="small">London 1987&#x27;s birth-year stem 丁 turns 巨門 into 化忌 (trouble and worry) in Po&#x27;s 疾厄 palace (health).</span>
+<span class="small">London 1987&#x27;s birth-year stem 丁 turns 巨門 into 化忌 (trouble and worry) in Po&#x27;s 疾厄 palace (health).<span class="mt-tip">
+<b>What to do:</b> <!-- -->This shows where worries in the relationship tend to start. Talk about that part of life early, before it grows.</span>
+</span>
 </li>
 <li class="good">
 <span class="mt-mark" aria-label="helps">+</span>
@@ -215,7 +246,9 @@
 <ul class="mt-points">
 <li class="hard">
 <span class="mt-mark" aria-label="strains">−</span>
-<span class="small">Main stars (本命星, how you meet the world): 六白金星 (Six White Metal) and 四緑木星 (Four Green Wood) are 相剋: Po&#x27;s element controls London 1987&#x27;s, so Po can dominate without meaning to.</span>
+<span class="small">Main stars (本命星, how you meet the world): 六白金星 (Six White Metal) and 四緑木星 (Four Green Wood) are 相剋: Po&#x27;s element controls London 1987&#x27;s, so Po can dominate without meaning to.<span class="mt-tip">
+<b>What to do:</b> <!-- -->The stronger one should ask before deciding for both of you. Give each of you areas where you have the final say.</span>
+</span>
 </li>
 <li class="good">
 <span class="mt-mark" aria-label="helps">+</span>
@@ -241,7 +274,9 @@
 </li>
 <li class="hard">
 <span class="mt-mark" aria-label="strains">−</span>
-<span class="small">London 1987&#x27;s chart is strongest in 토(土), Po&#x27;s 구신 (feeds what works against).</span>
+<span class="small">London 1987&#x27;s chart is strongest in 토(土), Po&#x27;s 구신 (feeds what works against).<span class="mt-tip">
+<b>What to do:</b> <!-- -->Give each other time alone and interests of your own. Time apart keeps your time together good.</span>
+</span>
 </li>
 <li class="hard">
 <span class="mt-mark" aria-label="strains">−</span>
@@ -271,7 +306,9 @@
 </li>
 <li class="hard">
 <span class="mt-mark" aria-label="strains">−</span>
-<span class="small">Rising signs (ลัคนา): Po Taurus (พฤษภ), London 1987 Gemini (มิถุน), next to each other (two and twelve): little in common.</span>
+<span class="small">Rising signs (ลัคนา): Po Taurus (พฤษภ), London 1987 Gemini (มิถุน), next to each other (two and twelve): little in common.<span class="mt-tip">
+<b>What to do:</b> <!-- -->You move through life at different speeds. Name the difference out loud and take turns setting the pace.</span>
+</span>
 </li>
 </ul>
 </div>
@@ -289,7 +326,9 @@
 </li>
 <li class="hard">
 <span class="mt-mark" aria-label="strains">−</span>
-<span class="small">Varna 0 of 1: Vaishya and Brahmin: spiritual outlook.</span>
+<span class="small">Varna 0 of 1: Vaishya and Brahmin: spiritual outlook.<span class="mt-tip">
+<b>What to do:</b> <!-- -->The stronger one should ask before deciding for both of you. Give each of you areas where you have the final say.</span>
+</span>
 </li>
 <li class="note">
 <span class="mt-mark" aria-label="note">·</span>
@@ -305,7 +344,9 @@
 </li>
 <li class="hard">
 <span class="mt-mark" aria-label="strains">−</span>
-<span class="small">Graha Maitri 0.5 of 5: Venus and Jupiter, the Moon-sign lords: how your minds get on.</span>
+<span class="small">Graha Maitri 0.5 of 5: Venus and Jupiter, the Moon-sign lords: how your minds get on.<span class="mt-tip">
+<b>What to do:</b> <!-- -->Say what you need plainly and early, and criticise the problem, not the person. Save hard talks for a calm moment, not the middle of an argument.</span>
+</span>
 </li>
 <li class="good">
 <span class="mt-mark" aria-label="helps">+</span>
@@ -317,7 +358,9 @@
 </li>
 <li class="hard">
 <span class="mt-mark" aria-label="strains">−</span>
-<span class="small">Nadi 0 of 8: Antya and Antya: health and children.</span>
+<span class="small">Nadi 0 of 8: Antya and Antya: health and children.<span class="mt-tip">
+<b>What to do:</b> <!-- -->Tradition takes this seriously for marriage and children, and many couples ask an astrologer about remedies before marrying.</span>
+</span>
 </li>
 <li class="hard">
 <span class="mt-mark" aria-label="strains">−</span>
@@ -413,7 +456,7 @@
 <li>The Hindu score is the Ashtakoota total out of 36, read on Drik Panchang’s scale: 21 or more is good, 17 to 20 middling. A Nadi dosha or a one-sided Mangal dosha holds a good result down to mixed.</li>
 <li>Overall, the match is called good or hard when clearly more arts lean that way, by at least a third of them.</li>
 <li>Zi Wei needs a birth time for at least one person. With no birth time, Western and Thai leave out the rising sign.</li>
-<li>For two men, two women or a business match, the arts that read a bride and a groom put the first person on the groom’s side.</li>
+<li>For two men, two women or any match other than a couple, the arts that read a bride and a groom put the first person on the groom’s side.</li>
 </ul>
 </details>
 </div>
@@ -433,7 +476,11 @@
 </label>
 <label>Match for<select>
 <option value="love" selected="">Partner or marriage</option>
-<option value="business">Business or work</option>
+<option value="business">Business partners</option>
+<option value="coworker">Coworker or boss</option>
+<option value="friend">Friends</option>
+<option value="parent">Parent and child</option>
+<option value="siblings">Brothers and sisters</option>
 </select>
 </label>
 </div>
@@ -515,7 +562,7 @@
 <span class="small mt-num">69</span>
 </div>
 </div>
-<p class="mt-sub">Where you help each other most</p>
+<p class="mt-sub">What works</p>
 <ul class="small">
 <li>
 <b>Feng shui<!-- -->:</b> <!-- -->Po is Gua 6 and London 1987 is Gua 2: they meet as 延年 (Long Life), the star of relationships, harmony at home and long life.</li>
@@ -523,19 +570,42 @@
 <b>Thai<!-- -->:</b> <!-- -->Born on Venus (ศุกร์) and Mars (อังคาร): คู่มิตร, the two planets are friends.</li>
 <li>
 <b>Bazi<!-- -->:</b> <!-- -->The day masters 辛 and 丙 combine (天干五合, making Water): a natural pull towards each other.</li>
-<li>
-<b>Numerology<!-- -->:</b> <!-- -->Life Path: Po 15/6, London 1987 21/3. The same number family (3-6-9): a natural fit.</li>
 </ul>
-<p class="mt-sub">Where to take care</p>
+<p class="mt-sub">What to watch</p>
+<ul class="small mt-watch">
+<li>
+<b>Feeling crowded or drained</b> <span class="muted">(<!-- -->Bazi, Korean<!-- -->)</span>
+<span class="mt-tip">
+<b>What to do:</b> <!-- -->Give each other time alone and interests of your own. Time apart keeps your time together good.</span>
+</li>
+<li>
+<b>Pressure and control</b> <span class="muted">(<!-- -->Nine Star Ki, Hindu<!-- -->)</span>
+<span class="mt-tip">
+<b>What to do:</b> <!-- -->The stronger one should ask before deciding for both of you. Give each of you areas where you have the final say.</span>
+</li>
+<li>
+<b>A source of worry</b> <span class="muted">(<!-- -->Zi Wei<!-- -->)</span>
+<span class="mt-tip">
+<b>What to do:</b> <!-- -->This shows where worries in the relationship tend to start. Talk about that part of life early, before it grows.</span>
+</li>
+<li>
+<b>Health and children</b> <span class="muted">(<!-- -->Hindu<!-- -->)</span>
+<span class="mt-tip">
+<b>What to do:</b> <!-- -->Tradition takes this seriously for marriage and children, and many couples ask an astrologer about remedies before marrying.</span>
+</li>
+</ul>
+<p class="mt-sub">Who does what</p>
 <ul class="small">
 <li>
-<b>Nine Star Ki<!-- -->:</b> <!-- -->Main stars (本命星, how you meet the world): 六白金星 (Six White Metal) and 四緑木星 (Four Green Wood) are 相剋: Po&#x27;s element controls London 1987&#x27;s, so Po can dominate without meaning to.</li>
+<b>Po</b> <!-- -->takes the lead on big decisions and plans<!-- --> <span class="muted">(<!-- -->Nine Star Ki<!-- -->)</span>
+</li>
 <li>
-<b>Zi Wei<!-- -->:</b> <!-- -->Po&#x27;s birth-year stem 甲 turns 太陽 into 化忌 (trouble and worry) in London 1987&#x27;s 福德 palace (wellbeing).</li>
+<b>London 1987</b> <!-- -->takes the lead on big decisions and plans<!-- --> <span class="muted">(<!-- -->Bazi<!-- -->)</span>
+</li>
 <li>
-<b>Hindu<!-- -->:</b> <!-- -->Nadi dosha: both Moons share one nadi. Tradition treats this seriously, though an astrologer may find it cancelled (for example when both share the same Moon sign and lord).</li>
-<li>
-<b>Bazi<!-- -->:</b> <!-- -->London 1987&#x27;s chart is rich in Earth 土, which Po&#x27;s chart already has too much of: Po can feel crowded or drained.</li>
+<b>London 1987</b> <!-- -->handles money and practical matters<!-- --> <span class="muted">(<!-- -->Bazi<!-- -->)</span>
+</li>
+<li>Both of you want to lead, so agree who leads in which area.</li>
 </ul>
 </div>
 <div class="card mt-art mt-good">
@@ -560,7 +630,9 @@
 </li>
 <li class="hard">
 <span class="mt-mark" aria-label="strains">−</span>
-<span class="small">London 1987&#x27;s chart is rich in Earth 土, which Po&#x27;s chart already has too much of: Po can feel crowded or drained.</span>
+<span class="small">London 1987&#x27;s chart is rich in Earth 土, which Po&#x27;s chart already has too much of: Po can feel crowded or drained.<span class="mt-tip">
+<b>What to do:</b> <!-- -->Give each other time alone and interests of your own. Time apart keeps your time together good.</span>
+</span>
 </li>
 <li class="hard">
 <span class="mt-mark" aria-label="strains">−</span>
@@ -590,7 +662,9 @@
 </li>
 <li class="hard">
 <span class="mt-mark" aria-label="strains">−</span>
-<span class="small">London 1987&#x27;s birth-year stem 丁 turns 巨門 into 化忌 (trouble and worry) in Po&#x27;s 疾厄 palace (health).</span>
+<span class="small">London 1987&#x27;s birth-year stem 丁 turns 巨門 into 化忌 (trouble and worry) in Po&#x27;s 疾厄 palace (health).<span class="mt-tip">
+<b>What to do:</b> <!-- -->This shows where worries in the relationship tend to start. Talk about that part of life early, before it grows.</span>
+</span>
 </li>
 <li class="good">
 <span class="mt-mark" aria-label="helps">+</span>
@@ -634,7 +708,9 @@
 <ul class="mt-points">
 <li class="hard">
 <span class="mt-mark" aria-label="strains">−</span>
-<span class="small">Main stars (本命星, how you meet the world): 六白金星 (Six White Metal) and 四緑木星 (Four Green Wood) are 相剋: Po&#x27;s element controls London 1987&#x27;s, so Po can dominate without meaning to.</span>
+<span class="small">Main stars (本命星, how you meet the world): 六白金星 (Six White Metal) and 四緑木星 (Four Green Wood) are 相剋: Po&#x27;s element controls London 1987&#x27;s, so Po can dominate without meaning to.<span class="mt-tip">
+<b>What to do:</b> <!-- -->The stronger one should ask before deciding for both of you. Give each of you areas where you have the final say.</span>
+</span>
 </li>
 <li class="good">
 <span class="mt-mark" aria-label="helps">+</span>
@@ -660,7 +736,9 @@
 </li>
 <li class="hard">
 <span class="mt-mark" aria-label="strains">−</span>
-<span class="small">London 1987&#x27;s chart is strongest in 토(土), Po&#x27;s 구신 (feeds what works against).</span>
+<span class="small">London 1987&#x27;s chart is strongest in 토(土), Po&#x27;s 구신 (feeds what works against).<span class="mt-tip">
+<b>What to do:</b> <!-- -->Give each other time alone and interests of your own. Time apart keeps your time together good.</span>
+</span>
 </li>
 <li class="hard">
 <span class="mt-mark" aria-label="strains">−</span>
@@ -690,7 +768,9 @@
 </li>
 <li class="hard">
 <span class="mt-mark" aria-label="strains">−</span>
-<span class="small">Rising signs (ลัคนา): Po Taurus (พฤษภ), London 1987 Gemini (มิถุน), next to each other (two and twelve): little in common.</span>
+<span class="small">Rising signs (ลัคนา): Po Taurus (พฤษภ), London 1987 Gemini (มิถุน), next to each other (two and twelve): little in common.<span class="mt-tip">
+<b>What to do:</b> <!-- -->You move through life at different speeds. Name the difference out loud and take turns setting the pace.</span>
+</span>
 </li>
 </ul>
 </div>
@@ -708,7 +788,9 @@
 </li>
 <li class="hard">
 <span class="mt-mark" aria-label="strains">−</span>
-<span class="small">Varna 0 of 1: Vaishya and Brahmin: spiritual outlook.</span>
+<span class="small">Varna 0 of 1: Vaishya and Brahmin: spiritual outlook.<span class="mt-tip">
+<b>What to do:</b> <!-- -->The stronger one should ask before deciding for both of you. Give each of you areas where you have the final say.</span>
+</span>
 </li>
 <li class="note">
 <span class="mt-mark" aria-label="note">·</span>
@@ -724,7 +806,9 @@
 </li>
 <li class="hard">
 <span class="mt-mark" aria-label="strains">−</span>
-<span class="small">Graha Maitri 0.5 of 5: Venus and Jupiter, the Moon-sign lords: how your minds get on.</span>
+<span class="small">Graha Maitri 0.5 of 5: Venus and Jupiter, the Moon-sign lords: how your minds get on.<span class="mt-tip">
+<b>What to do:</b> <!-- -->Say what you need plainly and early, and criticise the problem, not the person. Save hard talks for a calm moment, not the middle of an argument.</span>
+</span>
 </li>
 <li class="good">
 <span class="mt-mark" aria-label="helps">+</span>
@@ -736,7 +820,9 @@
 </li>
 <li class="hard">
 <span class="mt-mark" aria-label="strains">−</span>
-<span class="small">Nadi 0 of 8: Antya and Antya: health and children.</span>
+<span class="small">Nadi 0 of 8: Antya and Antya: health and children.<span class="mt-tip">
+<b>What to do:</b> <!-- -->Tradition takes this seriously for marriage and children, and many couples ask an astrologer about remedies before marrying.</span>
+</span>
 </li>
 <li class="hard">
 <span class="mt-mark" aria-label="strains">−</span>
@@ -832,7 +918,7 @@
 <li>The Hindu score is the Ashtakoota total out of 36, read on Drik Panchang’s scale: 21 or more is good, 17 to 20 middling. A Nadi dosha or a one-sided Mangal dosha holds a good result down to mixed.</li>
 <li>Overall, the match is called good or hard when clearly more arts lean that way, by at least a third of them.</li>
 <li>Zi Wei needs a birth time for at least one person. With no birth time, Western and Thai leave out the rising sign.</li>
-<li>For two men, two women or a business match, the arts that read a bride and a groom put the first person on the groom’s side.</li>
+<li>For two men, two women or any match other than a couple, the arts that read a bride and a groom put the first person on the groom’s side.</li>
 </ul>
 </details>
 </div>
