@@ -3,8 +3,8 @@ import { activePerson, personLabel, usePeople } from '../people/people'
 import { chartFor } from '../people/personChart'
 import { useZiHourRule } from '../shared/settings'
 import SystemsPage from './SystemsPage'
-import GroupPage from './GroupPage'
-import { GROUPS, groupInfo, groupOfArt, useGroupChoice } from './groups'
+import FamilyPage from './FamilyPage'
+import { FAMILIES, familyOf, groupOfArt, useGroupChoice } from './groups'
 import { GROUP_THEME, groupThemeStyle } from './themes'
 import { usePageArt } from './pageTheme'
 import { tr } from '../i18n/lang'
@@ -20,9 +20,9 @@ export default function ReadPage({ onEdit }: { onEdit: () => void }) {
   const [choice, choose, clearFocus] = useGroupChoice()
   const result = useMemo(() => chartFor(person.form, zi), [person.form, zi])
   const name = person.form.name.trim() || undefined
-  const group = choice.group ? groupInfo(choice.group) : null
+  const family = choice.group ? familyOf(choice.group) : null
   const [luck, setLuck] = useState(false)
-  usePageArt(!luck && choice.group ? GROUP_THEME[choice.group] : null)
+  usePageArt(!luck && family ? GROUP_THEME[family.groups[0]] : null)
   const lucky = useMemo(() => (luck && result.chart ? personLuck(result.chart) : []), [luck, result.chart])
 
   return (
@@ -36,20 +36,19 @@ export default function ReadPage({ onEdit }: { onEdit: () => void }) {
           </button>
         </p>
         <div className="system-pills">
-          {GROUPS.map((g) => (
-            <button key={g.id} className={`person-chip${!luck && choice.group === g.id ? ' active' : ''}`} style={groupThemeStyle(g.id)} onClick={() => {
+          {FAMILIES.map((f) => (
+            <button key={f.id} className={`person-chip${!luck && family?.id === f.id ? ' active' : ''}`} style={groupThemeStyle(f.groups[0])} onClick={() => {
               setLuck(false)
-              choose(g.id)
+              choose(f.groups[0])
             }}>
-              {g.name}
-              {g.native !== g.name && <span className="small"> {g.native}</span>}
+              {tr(f.name)} <span className="small">{f.native}</span>
             </button>
           ))}
           <button className={`person-chip${!luck && choice.group === null ? ' active' : ''}`} onClick={() => {
             setLuck(false)
             choose(null)
           }}>
-            All systems
+            {tr({ en: 'All systems', th: 'ทุกศาสตร์' })}
           </button>
           <button className={`person-chip${luck ? ' active' : ''}`} onClick={() => setLuck(true)}>
             {tr({ en: 'Lucky colours and numbers', th: 'สีมงคลและเลขมงคล' })}
@@ -68,9 +67,9 @@ export default function ReadPage({ onEdit }: { onEdit: () => void }) {
           <LuckList list={lucky} />
         </div>
       )}
-      {!luck && group === null && <SystemsPage onPick={(id) => choose(groupOfArt(id), id)} onPickGroup={(g) => choose(g)} />}
-      {!luck && group && result.chart && (
-        <GroupPage key={group.id} group={group} chart={result.chart} name={name} personId={person.id} focus={choice.focus} onFocused={clearFocus} />
+      {!luck && family === null && <SystemsPage onPick={(id) => choose(groupOfArt(id), id)} onPickGroup={(g) => choose(g)} />}
+      {!luck && family && choice.group && result.chart && (
+        <FamilyPage key={family.id} family={family} group={choice.group} chart={result.chart} name={name} personId={person.id} focus={choice.focus} onFocused={clearFocus} />
       )}
     </div>
   )

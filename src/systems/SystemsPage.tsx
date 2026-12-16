@@ -1,4 +1,5 @@
-import { GROUPS, type GroupId } from './groups'
+import { FAMILIES, groupInfo, type GroupId } from './groups'
+import { tr } from '../i18n/lang'
 import { SYSTEMS, type SystemId } from './systems'
 import { groupThemeStyle, themeStyle } from './themes'
 import '../people/people.css'
@@ -10,11 +11,16 @@ export default function SystemsPage({ onPick, onPickGroup }: { onPick: (id: Syst
       <div className="card">
         <h2>Choose a tradition</h2>
         <p className="muted">
-          The arts are grouped by where they came from. Arts of one tradition share their roots and often read the same thing in different ways, so
-          each group opens on one page with a summary of where they agree. You can switch at any time.
+          The arts are grouped by where they came from: the East Asian family (China, Korea, Japan), the Indian and Thai family, and the West. Arts of one
+          tradition share their roots and often read the same thing in different ways, so each family opens on one page with a summary of where they agree.
         </p>
       </div>
-      {GROUPS.map((g) => (
+      {FAMILIES.map((f) => (
+        <div key={f.id} className="systems-family">
+          <h2 className="family-title">
+            {tr(f.name)} <span className="native small">{f.native}</span>
+          </h2>
+      {f.groups.map(groupInfo).map((g) => (
         <div key={g.id} className="systems-group">
           <header className="card group-head art-theme" style={groupThemeStyle(g.id)}>
             <h2>
@@ -52,6 +58,8 @@ export default function SystemsPage({ onPick, onPickGroup }: { onPick: (id: Syst
               </article>
             ))}
           </div>
+        </div>
+      ))}
         </div>
       ))}
     </section>

@@ -11,7 +11,8 @@ import { findDays, rankDays, type DayResult } from './gooddays/finder'
 import { ART_NAMES, ART_ORDER, type ArtDay, type ArtId } from './gooddays/types'
 import { PURPOSE_PALACE } from './gooddays/ziwei'
 import { usePageArt } from '../systems/pageTheme'
-import { GROUPS, groupOfArt, type GroupId } from '../systems/groups'
+import { FAMILIES, familyInfo, familyOf, groupOfArt, type FamilyId } from '../systems/groups'
+import { tr } from '../i18n/lang'
 import { GROUP_THEME } from '../systems/themes'
 import SlotTimeline from './gooddays/SlotTimeline'
 import { useGdPerson } from './gooddays/useGdPerson'
@@ -23,14 +24,15 @@ const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const MAX_ALL = 120
 const MAX_ONE = 400
 
-type Choice = ArtId | 'all' | `group:${GroupId}`
+type Choice = ArtId | 'all' | `group:${FamilyId}`
 
 /** The good-day arts of one culture, in the order the reading page uses. */
-const groupArts = (g: GroupId): ArtId[] => ART_ORDER.filter((a) => groupOfArt(a) === g)
-const GD_GROUPS = GROUPS.map((g) => ({ ...g, gdArts: groupArts(g.id) })).filter((g) => g.gdArts.length)
+const groupArts = (f: FamilyId): ArtId[] => ART_ORDER.filter((a) => familyOf(groupOfArt(a)).id === f)
+/** The three families of arts, each with the Good days arts it holds. */
+const GD_GROUPS = FAMILIES.map((f) => ({ id: f.id, name: tr(f.name), native: f.native, gdArts: groupArts(f.id) })).filter((g) => g.gdArts.length)
 const isChoice = (v: string): v is Choice =>
   v === 'all' || (ART_ORDER as string[]).includes(v) || GD_GROUPS.some((g) => `group:${g.id}` === v)
-const artsOf = (c: Choice): ArtId[] => (c === 'all' ? ART_ORDER : c.startsWith('group:') ? groupArts(c.slice(6) as GroupId) : [c as ArtId])
+const artsOf = (c: Choice): ArtId[] => (c === 'all' ? ART_ORDER : c.startsWith('group:') ? groupArts(c.slice(6) as FamilyId) : [c as ArtId])
 /** The name of an art inside its culture's row (the Chinese almanac row would otherwise just say "Chinese"). */
 const IN_GROUP: Partial<Record<ArtId, string>> = { bazi: 'Almanac and Bazi' }
 
@@ -120,7 +122,7 @@ function ArtBlock({ a, showName, waking }: { a: ArtDay; showName: boolean; wakin
 const MARK: Record<string, string> = { Excellent: '★', Good: '✓', Fair: '·', Avoid: '✗' }
 
 function DayCard({ d, all, waking, picked, onPick }: { d: DayResult; all: boolean; waking: boolean; picked: boolean; onPick: () => void }) {
-  const byGroup = GD_GROUPS.map((g) => ({ g, arts: d.arts.filter((a) => groupOfArt(a.art) === g.id) })).filter((x) => x.arts.length)
+  const byGroup = GD_GROUPS.map((g) => ({ g, arts: d.arts.filter((a) => familyOf(groupOfArt(a.art)).id === g.id) })).filter((x) => x.arts.length)
   const [open, setOpen] = useState(false)
   return (
     <div className={`good-day grade-${d.grade.toLowerCase()}`}>
@@ -181,8 +183,8 @@ function DayCard({ d, all, waking, picked, onPick }: { d: DayResult; all: boolea
 export default function GoodDaysView() {
   const who = useGdPerson()
   const [art, setArtState] = useState<Choice>(loadArt)
-  const chosenGroup = art.startsWith('group:') ? (art.slice(6) as GroupId) : null
-  usePageArt(art === 'all' ? null : chosenGroup ? GROUP_THEME[chosenGroup] : (art as ArtId))
+  const chosenGroup = art.startsWith('group:') ? (art.slice(6) as FamilyId) : null
+  usePageArt(art === 'all' ? null : chosenGroup ? GROUP_THEME[familyInfo(chosenGroup).groups[0]] : (art as ArtId))
   const setArt = (a: Choice) => {
     setArtState(a)
     try {

@@ -327,3 +327,7 @@ The Today page also has an art filter (saved in `bazi.today.v1` as `hidden`), wh
 ## One person for every page
 
 The header has a "Reading for" list (`src/people/PersonSwitch.tsx`). It sets the active person (`activeId` in `bazi.people.v1`), and every page reads that person: Readings, Today, Year ahead, Good days, the Calendar views, Export (the main person) and Compatibility (the first person; only the second is picked on the page). `useSyncMe` keeps the calendar's saved chart in step with the active person. The "me" mark (`meId`) is now only a label in the list. Every Calendar view reads the active person too.
+
+## Three families of cultures
+
+The six cultures (`GROUPS` in `src/systems/groups.ts`) sit in three families (`FAMILIES`): East Asian (Chinese, Korean, Japanese), Indian and Thai, and Western. Readings, Calendar, Good days, Today and Export show the families; inside a family each culture keeps its own look, summary and arts (`FamilyPage.tsx` stacks one `GroupPage` per culture). The saved Readings choice (`bazi.group.v1`) still holds a culture id, so the atlas map can open a family at the right culture. Good days saves a family as `group:east`, `group:south` or `group:west` in `bazi.goodDaysArt`; an older culture value falls back to all arts.

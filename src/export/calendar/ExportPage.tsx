@@ -5,7 +5,8 @@ import { activePerson, personLabel, usePeople, type Person } from '../../people/
 import { chartFor } from '../../people/personChart'
 import { useZiHourRule } from '../../shared/settings'
 import { PurposeOptions } from '../../calendar/PurposeOptions'
-import { GROUPS } from '../../systems/groups'
+import { FAMILIES, familyArts } from '../../systems/groups'
+import { tr } from '../../i18n/lang'
 import type { SystemId } from '../../systems/systems'
 import { groupThemeStyle, themeStyle } from '../../systems/themes'
 import { usePageArt } from '../../systems/pageTheme'
@@ -241,9 +242,9 @@ export default function ExportPage() {
         <fieldset className="export-fs">
           <legend>Arts</legend>
           <div className="export-shortcuts">
-            {GROUPS.map((g) => (
-              <button key={g.id} type="button" className="person-chip" style={groupThemeStyle(g.id)} onClick={() => pickOnly(g.arts)} title={`Tick only the ${g.name} arts`}>
-                {g.name} <span className="small">{g.native}</span>
+            {FAMILIES.map((f) => (
+              <button key={f.id} type="button" className="person-chip" style={groupThemeStyle(f.groups[0])} onClick={() => pickOnly(familyArts(f))} title={`Tick only the ${tr(f.name, 'en')} arts`}>
+                {tr(f.name)} <span className="small">{f.native}</span>
               </button>
             ))}
             <button type="button" className="person-chip" onClick={() => pickOnly(ALL_ARTS)}>
