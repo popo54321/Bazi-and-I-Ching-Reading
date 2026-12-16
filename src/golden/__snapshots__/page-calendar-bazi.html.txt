@@ -52,7 +52,11 @@
 </label>
 <label class="wide">Chart to compare (year month day hour)<!-- --> <input placeholder="庚午 戊寅 甲子 丙寅" value=""/>
 </label>
+<button type="button" class="btn secondary cal-reset" disabled="" aria-describedby="cal-reset-help">Reset to defaults</button>
 </div>
+<p id="cal-reset-help" class="small muted cal-reset-help">Reset goes back to this month, your device&#x27;s time zone, 23:00 as the next day, and your own chart.</p>
+<p class="small cal-reset-note" role="status" aria-live="polite">
+</p>
 <div class="grid">
 <div class="wd">Mon</div>
 <div class="wd">Tue</div>
@@ -476,7 +480,11 @@
 </label>
 <label class="wide">Chart to compare (year month day hour)<!-- --> <input placeholder="庚午 戊寅 甲子 丙寅" value=""/>
 </label>
+<button type="button" class="btn secondary cal-reset" disabled="" aria-describedby="cal-reset-help">Reset to defaults</button>
 </div>
+<p id="cal-reset-help" class="small muted cal-reset-help">Reset goes back to this month, your device&#x27;s time zone, 23:00 as the next day, and your own chart.</p>
+<p class="small cal-reset-note" role="status" aria-live="polite">
+</p>
 <div class="grid">
 <div class="wd">Mon</div>
 <div class="wd">Tue</div>
