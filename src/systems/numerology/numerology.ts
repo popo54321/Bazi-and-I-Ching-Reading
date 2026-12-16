@@ -152,7 +152,8 @@ const sumParts = (xs: number[]) => reduce(xs.reduce((a, b) => a + b, 0))
 /**
  * The Pythagorean name numbers. Each name is added up and reduced on its own (keeping 11, 22 and
  * 33), then the results are added and reduced again: the method Hans Decoz teaches, which shows
- * master numbers and karmic debts hidden inside single names.
+ * master numbers and karmic debts hidden inside single names. Null when the name has no Latin
+ * letters, or no vowels or no consonants.
  */
 export function nameNumbers(name: string, y: YRule = 'auto'): NameNumbers | null {
   const words = nameParts(name)
@@ -177,6 +178,9 @@ export function nameNumbers(name: string, y: YRule = 'auto'): NameNumbers | null
     })
     return { part, all, vowels, consonants, allR: reduce(all), vowelsR: reduce(vowels), consonantsR: reduce(consonants), vowelIdx }
   })
+  // A name of only vowels or only consonants (often a name still being typed) has no Soul or no
+  // Personality number, so it gives no name numbers at all.
+  if (!parts.some((p) => p.vowels) || !parts.some((p) => p.consonants)) return null
   const karmicLessons = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((n) => counts[n] === 0)
   const max = Math.max(...counts.slice(1))
   const first = parts[0]
