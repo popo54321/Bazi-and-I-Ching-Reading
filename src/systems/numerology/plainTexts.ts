@@ -1,12 +1,15 @@
 // Plain-English mode for the numerology reading: everyday sentences for someone who has never
 // heard of numerology. Built from the same chart values as the detailed text, so each person gets
 // their own words. No art terms, no percentages, no foreign script, British spelling.
+// The tables are English; the Thai ones are in plainTexts.th.ts, and the
+// sentences for both languages are in words.ts and words.th.ts.
 import type { NumerologyChart } from './reading'
-import { FAMILY, inFamily, single, type Reduced } from './numerology'
+import { inFamily, single, type Reduced } from './numerology'
 import { THAI_TOTAL } from './thaiTexts'
-import { BRIDGE_TEXT, THEME, cheiroCompound } from './texts'
+import { cheiroCompound } from './texts'
+import type { PlainWords } from './words'
 
-interface PlainNumber {
+export interface PlainNumber {
   /** "a natural leader" */
   like: string
   /** Two or three everyday adjectives. */
@@ -225,14 +228,6 @@ const P: Record<number, PlainNumber> = {
   },
 }
 
-/** Everyday words for a number in any position; falls back to its single digit. */
-const pn = (n: number): PlainNumber => P[n] ?? P[single(n)]
-const theme = (n: number) => THEME[n] ?? THEME[single(n)]
-const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
-const lower = (x: string) => x.charAt(0).toLowerCase() + x.slice(1)
-const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
-const ages = (from: number, to: number | null) => (to === null ? `from age ${from} onwards` : from === 0 ? `from birth to age ${to}` : `from age ${from} to ${to}`)
-
 /** One or two everyday words for each number's theme. */
 const SHORT: Record<number, string> = { 1: 'independence', 2: 'partnership', 3: 'creativity', 4: 'hard work', 5: 'freedom', 6: 'family life', 7: 'reflection', 8: 'achievement', 9: 'giving' }
 
@@ -331,256 +326,10 @@ const BALANCE: Record<number, string> = {
   22: 'turn the problem into a practical plan',
 }
 
-const DAY_EN: Record<string, string> = { อาทิตย์: 'Sunday', จันทร์: 'Monday', อังคาร: 'Tuesday', พุธ: 'Wednesday', พุธกลางคืน: 'Wednesday night', พฤหัสบดี: 'Thursday', ศุกร์: 'Friday', เสาร์: 'Saturday' }
 
 export interface PlainPart {
   title: string
   plain: string[]
-}
-
-/** Plain-English headline and section texts, keyed by section id. */
-export function numerologyPlain(c: NumerologyChart, debts: { n: number }[]): { headline: string; sections: Record<string, PlainPart> } {
-  const lp = c.date.lifePath
-  const L = pn(lp.value)
-  const f = c.full
-  const [y0, y1, y2] = c.years
-  const out: Record<string, PlainPart> = {}
-  const famOf = (n: number) => FAMILY[single(n)].map(String).join(', ').replace(/, (\d)$/, ' or $1')
-
-  // Core
-  out.core = {
-    title: 'What this reading is',
-    plain: [
-      `This reading turns your birth date${f ? ' and your name at birth' : ''} into a handful of numbers. Each number stands for a theme in your life, not a fixed fate.`,
-      `Your main number, from your birth date, is ${lp.value}. It describes you as ${L.like}: ${L.adj}.`,
-      ...(f ? [] : ['Only your birth date is used so far. Add your full name at birth to see your talents, inner wishes and more.']),
-    ],
-  }
-  out['name-needed'] = {
-    title: 'Add your name for more',
-    plain: [
-      'Half of this reading comes from your name. Type your full name as it was on your birth certificate, every first, middle and family name.',
-      'If you were born with a Thai name, use its usual English spelling, and add the Thai spelling in its own box for the Thai reading.',
-    ],
-  }
-
-  // Main number
-  const lpExtra: string[] = []
-  if (lp.master) lpExtra.push(`Yours is a rarer, stronger form of the number ${single(lp.value)} that asks more of you, and it often feels like a plain ${single(lp.value)} until your thirties.`)
-  if (lp.karmic) lpExtra.push(HABIT[lp.karmic].tip)
-  out.lifepath = {
-    title: 'Your life’s main theme',
-    plain: [L.who, `Your strengths are ${L.strengths}. Watch out for ${L.watch}.`, [L.tip, ...lpExtra].join(' ')],
-  }
-
-  if (f) {
-    const ex = f.expression
-    out.expression = {
-      title: 'Your natural talents',
-      plain: [pn(ex.value).talent + (ex.karmic ? ' ' + HABIT[ex.karmic].tip : ''), `Your name points to ${theme(ex.value)} as the tools you bring to everything you do.`],
-    }
-    out.soul = {
-      title: 'What you want deep down',
-      plain: [pn(f.soul.value).want, `When life lacks ${pn(f.soul.value).need}, you can feel restless or empty even when things look fine from outside. So make room for it on purpose.`],
-    }
-    out.personality = {
-      title: 'How others first see you',
-      plain: [pn(f.personality.value).seen, `That first impression draws people and chances linked to ${theme(f.personality.value)}.`],
-    }
-  }
-
-  // How it fits together
-  const fit: string[] = []
-  if (f) {
-    const ex = f.expression
-    const gap = Math.abs(single(lp.value) - single(ex.value))
-    fit.push(
-      gap === 0
-        ? 'Your talents fit your life’s main theme exactly, so you rarely feel pulled in two directions.'
-        : inFamily(lp.value, ex.value)
-          ? 'Your talents suit your life’s main direction well, so effort tends to feel natural.'
-          : `Your talents and your life’s direction pull different ways at times. What helps is to ${BRIDGE_TEXT[gap].replace(/^bridge with \d: /, '').replace(/^more /, 'bring in more ')}.`,
-    )
-    const so = f.soul
-    const pe = f.personality
-    fit.push(
-      single(so.value) === single(pe.value)
-        ? 'What people see matches who you are inside, so they get to know the real you quickly.'
-        : `People first meet someone ${pn(pe.value).adj}, but inside you are more ${pn(so.value).adj}. Those close to you see a side strangers miss.`,
-    )
-    const core = [lp, ex, so, pe, c.date.birthday].map((r) => single(r.value))
-    const counts = new Map<number, number>()
-    core.forEach((n) => counts.set(n, (counts.get(n) ?? 0) + 1))
-    const repeated = [...counts].filter(([, k]) => k >= 2).map(([n]) => n)
-    const later: string[] = []
-    if (repeated.length) later.push(`Some of your numbers repeat, so ${list(repeated.map((n) => SHORT[n]))} show${repeated.length > 1 ? '' : 's'} up loudly in your life, good sides and tricky ones.`)
-    if (c.maturity) later.push(`From around your late thirties, life turns more towards ${theme(c.maturity.value)}.`)
-    if (later.length) fit.push(later.join(' '))
-  } else {
-    fit.push(
-      inFamily(lp.value, c.date.birthday.value)
-        ? 'The day you were born on adds a gift that suits your main theme, so the two work well together.'
-        : 'The day you were born on adds a different flavour to your main theme, which gives you more range.',
-    )
-  }
-  const masters = [lp, f?.expression, f?.soul, f?.personality, c.date.birthday].filter((r): r is Reduced => !!r?.master)
-  if (masters.length && !lp.master && fit.length < 3) fit.push('One of your numbers is a rarer, stronger kind that asks more of you. It often feels ordinary until your thirties or later.')
-  out.interplay = { title: 'How it all fits together', plain: fit.slice(0, 3) }
-
-  // Habits and lessons
-  const kp: string[] = []
-  const uniq = [...new Set(debts.map((d) => d.n))]
-  if (!uniq.length) kp.push('No old habits stand out as stumbling blocks in your numbers. Your lessons come mostly through the ordinary chapters of life.')
-  else if (uniq.length <= 2) kp.push(uniq.map((n) => HABIT[n].tip).join(' '))
-  else kp.push(`A few old habits are worth watching: ${list(uniq.map((n) => HABIT[n].noun))}. Steady effort, moderation and honesty turn them into strengths.`)
-  if (f) {
-    kp.push(
-      f.karmicLessons.length
-        ? `Some skills do not come naturally to you, so life keeps giving you practice. ${f.karmicLessons.length > 1 ? 'They are' : 'It is'} ${list(f.karmicLessons.map((n) => MISSING[n]))}.`
-        : 'Your name covers every number, so you start with a well-rounded set of tools.',
-    )
-    const crisis = f.subconscious >= 8 ? 'In a crisis you tend to stay calm and capable.' : f.subconscious >= 6 ? 'In a crisis you cope well, though a short pause before reacting helps.' : 'Surprises can rattle you, so routines and people you trust steady you.'
-    kp.push(`${crisis} Your name also leans strongly towards ${list(f.hiddenPassion.map((n) => THEME[n]))}, a talent that wants to be used.`)
-  }
-  out.karmic = { title: 'Habits and lessons to work on', plain: kp }
-
-  if (f) {
-    const bd = c.date.birthday.value
-    out.details = {
-      title: 'How you start, finish and cope',
-      plain: [
-        `When trouble hits, your best move is to ${BALANCE[f.balance.value] ?? BALANCE[single(f.balance.value)]}.`,
-        `You tend to start new things with an eye on ${theme(f.cornerstone.value)}, and you finish them through ${theme(f.capstone.value)}.`,
-        `The day you were born on adds a gift for ${theme(bd)}.`,
-      ],
-    }
-  }
-
-  // Life areas
-  const ex = f?.expression
-  const workP = [L.work]
-  if (ex && single(ex.value) !== single(lp.value)) workP.push(`Your name adds another strength: ${pn(ex.value).talent.replace(/^You are /, 'you are ')}`)
-  const moneyP = [L.money]
-  if (f && f.counts[8] === 0) moneyP.push('Money skills are something you build rather than something you are born with, so simple systems and good advice help.')
-  if (f && f.counts[8] >= 3) moneyP.push('Your name also shows a strong natural feel for business and money.')
-  out.work = { title: 'Money and work', plain: [workP.join(' '), moneyP.join(' ')] }
-
-  out.love = {
-    title: 'Love and relationships',
-    plain: [
-      L.love,
-      ...(f
-        ? [single(f.soul.value) === single(lp.value) ? 'What you want in love matches the road you are on, which makes your choices clearer.' : `Underneath, you also need ${pn(f.soul.value).need}. A relationship lasts when a partner meets that need, not just the first spark.`]
-        : []),
-      `People whose main number is ${famOf(lp.value)} tend to understand you most easily. Very different people help you grow.`,
-    ],
-  }
-  out.wellbeing = { title: 'Looking after yourself', plain: [L.care, 'This is about your temperament, not health advice.'] }
-
-  // Timing
-  const yp = (y: { year: number; py: { value: number; master?: number } }) => YEAR[y.py.value]
-  out.timing = {
-    title: 'This year and the next two',
-    plain: [
-      `For you, ${y0.year} is ${yp(y0).gist}. ${yp(y0).tip}`,
-      `${y0.py.master ? MASTER_YEAR[y0.py.master] + ' ' : ''}This month is a good time to ${monthText(c.pm.value)}.`,
-      `Then ${y1.year} is ${yp(y1).gist}, and ${y2.year} is ${yp(y2).gist}. So plan your big pushes with that rhythm in mind.`,
-    ],
-  }
-
-  // Life chapters
-  const pi = c.pinnacle
-  const p = c.date.pinnacles[pi]
-  const ch = c.date.challenges[pi]
-  const next = pi < 3 ? c.date.pinnacles[pi + 1] : null
-  out.pinnacles = {
-    title: 'The chapter of life you are in',
-    plain: [
-      `Right now, ${ages(p.from, p.to)}, your life is about ${CHAPTER[p.number.value]}. The thing to work on is ${LESSON[ch.number.value]}.`,
-      ...(next ? [`${cap(ages(next.from, next.to))}, the focus moves to ${CHAPTER[next.number.value]}.`] : []),
-      ch.number.value === c.date.challenges[2].number.value
-        ? 'That lesson also runs underneath your whole life, so it is worth real effort.'
-        : `Underneath every chapter, your lifelong lesson is ${LESSON[c.date.challenges[2].number.value]}.`,
-    ],
-  }
-
-  if (c.essence.length) {
-    const e = c.essence[0]
-    const shift = c.essence.find((x) => x.essence.value !== e.essence.value)
-    out.essence = {
-      title: 'The theme of this year of your life',
-      plain: [
-        `At age ${e.age}, until your next birthday, this year of your life leans towards ${theme(e.essence.value)}.${e.essence.karmic ? ' This year in particular, ' + lower(HABIT[e.essence.karmic].tip) : ''}`,
-        ...(shift ? [`At age ${shift.age} the theme moves to ${theme(shift.essence.value)}.`] : []),
-      ],
-    }
-  }
-
-  if (c.minor && f) {
-    const mi = c.minor
-    out.minor = {
-      title: 'The name you go by',
-      plain: [
-        'The name you use every day does not change your core, but it colours how you come across.',
-        single(mi.expression.value) === single(f.expression.value)
-          ? 'It matches the talents in your birth name, so it backs up your natural strengths.'
-          : `It adds a touch of ${theme(mi.expression.value)} to your natural talent for ${theme(f.expression.value)}.`,
-      ],
-    }
-  }
-
-  // Older method
-  const cb = c.chaldean.birth
-  const cn = c.chaldean.name
-  const old = [`An older way of reading numbers, made famous about a century ago, looks at the day of the month you were born. It sees you as ${OLD[cb.birthNumber]}.`]
-  if (cn) {
-    const cc = cn.compound >= 10 ? cheiroCompound(cn.compound) : null
-    const verdict = cc ? (cc.tone === 'favourable' ? ' It rates the total of your name as lucky.' : cc.tone === 'challenging' ? ' It reads the total of your name as a warning to take extra care.' : ' It reads the total of your name as mixed, with ups and downs.') : ''
-    old.push(`It reads ${c.currentName ? 'the name you use now' : 'your name'} as ${OLD[cn.single]}.${verdict}`)
-    old.push(
-      cn.single === cb.birthNumber || inFamily(cn.single, cb.birthNumber)
-        ? 'Your name is in tune with your birthday, which this method counts as lucky.'
-        : 'Your name is not quite in tune with your birthday, which is why some people tweak the spelling of the name they use.',
-    )
-  } else old.push('Add your name to see what this method makes of it.')
-  out.chaldean = { title: 'An older way to read your numbers', plain: old }
-
-  if (c.thai) {
-    const t = c.thai
-    const total = t.name.words.length > 1 ? t.name.total : t.name.words[0]?.total ?? t.name.total
-    const m = THAI_TOTAL[total]
-    const k = t.kalakini
-    const day = DAY_EN[k.dayTh] ?? 'your day of birth'
-    out.thai = {
-      title: 'Your Thai name’s number',
-      plain: [
-        'Thai number lore, often used to choose names, phone numbers and car plates, gives each Thai letter a value and adds them up.',
-        m
-          ? m.v === 'good'
-            ? `Your Thai name adds up to a total rated good. In short: ${m.text.replace(/;/g, ',')}.`
-            : m.v === 'mixed'
-              ? `Your Thai name adds up to a total rated mixed, with good points and things to watch. In short: ${m.text.replace(/;/g, ',')}.`
-              : 'Your Thai name adds up to a total this list rates as weak. Teachers grade totals differently, so take it lightly.'
-          : 'Your Thai name adds up to a total beyond the usual list, so there is no rating for it.',
-        k.found.length
-          ? `It contains letters that Thai custom avoids for someone born on a ${day}, though many people keep a family name as it is.`
-          : `It avoids the letters Thai custom counts as unlucky for someone born on a ${day}, which is a good sign.`,
-      ],
-    }
-  }
-
-  // Advice
-  out.advice = {
-    title: 'What to do with all this',
-    plain: [
-      L.tip,
-      `For ${y0.year}: ${YEAR[y0.py.value].tip}`,
-      `In this chapter of life, lean into ${CHAPTER[p.number.value]}, and keep working on ${LESSON[ch.number.value]}.`,
-    ],
-  }
-
-  const headline = `You are ${L.like}: ${L.adj}${f && single(f.expression.value) !== single(lp.value) ? `, with a talent for ${theme(f.expression.value)}` : ''}. For you, ${y0.year} is ${YEAR[y0.py.value].gist}.`
-  return { headline, sections: out }
 }
 
 const MONTH: Record<number, string> = {
@@ -594,4 +343,197 @@ const MONTH: Record<number, string> = {
   8: 'push for results in work and money',
   9: 'finish things and clear the decks',
 }
-const monthText = (n: number) => MONTH[n]
+
+export interface PlainTables {
+  p: Record<number, PlainNumber>
+  /** One or two everyday words for each number's theme. */
+  shortTheme: Record<number, string>
+  year: Record<number, { gist: string; tip: string }>
+  masterYear: Record<number, string>
+  chapter: Record<number, string>
+  lesson: Record<number, string>
+  missing: Record<number, string>
+  habit: Record<number, { noun: string; tip: string }>
+  old: Record<number, string>
+  balance: Record<number, string>
+  month: Record<number, string>
+  theme: Record<number, string>
+}
+
+export const PLAIN_TABLES: Omit<PlainTables, 'theme'> = {
+  p: P,
+  shortTheme: SHORT,
+  year: YEAR,
+  masterYear: MASTER_YEAR,
+  chapter: CHAPTER,
+  lesson: LESSON,
+  missing: MISSING,
+  habit: HABIT,
+  old: OLD,
+  balance: BALANCE,
+  month: MONTH,
+}
+
+/** Plain headline and section texts, keyed by section id, in the language of `w`. */
+export function numerologyPlain(c: NumerologyChart, debts: { n: number }[], w: PlainWords): { headline: string; sections: Record<string, PlainPart> } {
+  const pn = (n: number): PlainNumber => w.p[n] ?? w.p[single(n)]
+  const theme = (n: number) => w.theme[n] ?? w.theme[single(n)]
+  const lp = c.date.lifePath
+  const L = pn(lp.value)
+  const f = c.full
+  const [y0, y1, y2] = c.years
+  const out: Record<string, PlainPart> = {}
+
+  // Core
+  out.core = {
+    title: w.core.title,
+    plain: [w.core.p1(!!f), w.core.p2(lp.value, L.like, L.adj), ...(f ? [] : [w.core.noName])],
+  }
+  out['name-needed'] = { title: w.nameNeeded.title, plain: [w.nameNeeded.p1, w.nameNeeded.p2] }
+
+  // Main number
+  const lpExtra: string[] = []
+  if (lp.master) lpExtra.push(w.lifepath.master(single(lp.value)))
+  if (lp.karmic) lpExtra.push(w.habit[lp.karmic].tip)
+  out.lifepath = { title: w.lifepath.title, plain: [L.who, w.lifepath.strengths(L.strengths, L.watch), [L.tip, ...lpExtra].join(' ')] }
+
+  if (f) {
+    const ex = f.expression
+    out.expression = { title: w.expression.title, plain: [pn(ex.value).talent + (ex.karmic ? ' ' + w.habit[ex.karmic].tip : ''), w.expression.points(theme(ex.value))] }
+    out.soul = { title: w.soul.title, plain: [pn(f.soul.value).want, w.soul.lacks(pn(f.soul.value).need)] }
+    out.personality = { title: w.personality.title, plain: [pn(f.personality.value).seen, w.personality.draws(theme(f.personality.value))] }
+  }
+
+  // How it fits together
+  const fit: string[] = []
+  if (f) {
+    const ex = f.expression
+    const gap = Math.abs(single(lp.value) - single(ex.value))
+    fit.push(gap === 0 ? w.interplay.same : inFamily(lp.value, ex.value) ? w.interplay.family : w.interplay.apart(w.bridge(gap)))
+    const so = f.soul
+    const pe = f.personality
+    fit.push(single(so.value) === single(pe.value) ? w.interplay.seenSame : w.interplay.seenDiff(pn(pe.value).adj, pn(so.value).adj))
+    const core = [lp, ex, so, pe, c.date.birthday].map((r) => single(r.value))
+    const counts = new Map<number, number>()
+    core.forEach((n) => counts.set(n, (counts.get(n) ?? 0) + 1))
+    const repeated = [...counts].filter(([, k]) => k >= 2).map(([n]) => n)
+    const later: string[] = []
+    if (repeated.length) later.push(w.interplay.repeat(repeated.map((n) => w.shortTheme[n])))
+    if (c.maturity) later.push(w.interplay.maturity(theme(c.maturity.value)))
+    if (later.length) fit.push(later.join(' '))
+  } else {
+    fit.push(inFamily(lp.value, c.date.birthday.value) ? w.interplay.noNameSame : w.interplay.noNameDiff)
+  }
+  const masters = [lp, f?.expression, f?.soul, f?.personality, c.date.birthday].filter((r): r is Reduced => !!r?.master)
+  if (masters.length && !lp.master && fit.length < 3) fit.push(w.interplay.masters)
+  out.interplay = { title: w.interplay.title, plain: fit.slice(0, 3) }
+
+  // Habits and lessons
+  const kp: string[] = []
+  const uniq = [...new Set(debts.map((d) => d.n))]
+  if (!uniq.length) kp.push(w.karmic.none)
+  else if (uniq.length <= 2) kp.push(uniq.map((n) => w.habit[n].tip).join(' '))
+  else kp.push(w.karmic.many(uniq.map((n) => w.habit[n].noun)))
+  if (f) {
+    kp.push(f.karmicLessons.length ? w.karmic.lessons(f.karmicLessons.map((n) => w.missing[n])) : w.karmic.noLessons)
+    const crisis = w.karmic.crisis[f.subconscious >= 8 ? 'high' : f.subconscious >= 6 ? 'mid' : 'low']
+    kp.push(w.karmic.passion(crisis, f.hiddenPassion.map((n) => w.theme[n])))
+  }
+  out.karmic = { title: w.karmic.title, plain: kp }
+
+  if (f) {
+    out.details = {
+      title: w.details.title,
+      plain: [
+        w.details.balance(w.balance[f.balance.value] ?? w.balance[single(f.balance.value)]),
+        w.details.startFinish(theme(f.cornerstone.value), theme(f.capstone.value)),
+        w.details.birthday(theme(c.date.birthday.value)),
+      ],
+    }
+  }
+
+  // Life areas
+  const ex = f?.expression
+  const workP = [L.work]
+  if (ex && single(ex.value) !== single(lp.value)) workP.push(w.work.adds(w.talentLc(ex.value)))
+  const moneyP = [L.money]
+  if (f && f.counts[8] === 0) moneyP.push(w.work.no8)
+  if (f && f.counts[8] >= 3) moneyP.push(w.work.many8)
+  out.work = { title: w.work.title, plain: [workP.join(' '), moneyP.join(' ')] }
+
+  out.love = {
+    title: w.love.title,
+    plain: [L.love, ...(f ? [single(f.soul.value) === single(lp.value) ? w.love.soulSame : w.love.soulNeed(pn(f.soul.value).need)] : []), w.love.family(w.family(lp.value))],
+  }
+  out.wellbeing = { title: w.wellbeing.title, plain: [L.care, w.wellbeing.note] }
+
+  // Timing
+  const yp = (y: { py: { value: number } }) => w.year[y.py.value]
+  out.timing = {
+    title: w.timing.title,
+    plain: [w.timing.first(y0.year, yp(y0).gist, yp(y0).tip), w.timing.month(y0.py.master ? w.masterYear[y0.py.master] : undefined, w.month[c.pm.value]), w.timing.next(y1.year, yp(y1).gist, y2.year, yp(y2).gist)],
+  }
+
+  // Life chapters
+  const pi = c.pinnacle
+  const p = c.date.pinnacles[pi]
+  const ch = c.date.challenges[pi]
+  const next = pi < 3 ? c.date.pinnacles[pi + 1] : null
+  out.pinnacles = {
+    title: w.pinnacles.title,
+    plain: [
+      w.pinnacles.now(w.ages(p.from, p.to), w.chapter[p.number.value], w.lesson[ch.number.value]),
+      ...(next ? [w.pinnacles.next(w.agesCap(next.from, next.to), w.chapter[next.number.value])] : []),
+      ch.number.value === c.date.challenges[2].number.value ? w.pinnacles.sameLesson : w.pinnacles.lifelong(w.lesson[c.date.challenges[2].number.value]),
+    ],
+  }
+
+  if (c.essence.length) {
+    const e = c.essence[0]
+    const shift = c.essence.find((x) => x.essence.value !== e.essence.value)
+    out.essence = {
+      title: w.essence.title,
+      plain: [w.essence.now(e.age, theme(e.essence.value), e.essence.karmic ? w.habitTipLc(e.essence.karmic) : undefined), ...(shift ? [w.essence.shift(shift.age, theme(shift.essence.value))] : [])],
+    }
+  }
+
+  if (c.minor && f) {
+    const mi = c.minor
+    out.minor = {
+      title: w.minor.title,
+      plain: [w.minor.p1, single(mi.expression.value) === single(f.expression.value) ? w.minor.same : w.minor.adds(theme(mi.expression.value), theme(f.expression.value))],
+    }
+  }
+
+  // Older method
+  const cb = c.chaldean.birth
+  const cn = c.chaldean.name
+  const old = [w.chaldean.birth(w.old[cb.birthNumber])]
+  if (cn) {
+    const tone = cn.compound >= 10 ? COMPOUND_TONE(cn.compound) : null
+    old.push(w.chaldean.name(!!c.currentName, w.old[cn.single], tone ? w.chaldean.verdict[tone] : ''))
+    old.push(cn.single === cb.birthNumber || inFamily(cn.single, cb.birthNumber) ? w.chaldean.harmony : w.chaldean.clash)
+  } else old.push(w.chaldean.none)
+  out.chaldean = { title: w.chaldean.title, plain: old }
+
+  if (c.thai) {
+    const t = c.thai
+    const total = t.name.words.length > 1 ? t.name.total : t.name.words[0]?.total ?? t.name.total
+    const v = THAI_VERDICT(total)
+    const k = t.kalakini
+    const day = w.day(k.dayTh)
+    out.thai = {
+      title: w.thai.title,
+      plain: [w.thai.p1, v ? (v === 'good' ? w.thai.good(w.thaiText(total)) : v === 'mixed' ? w.thai.mixed(w.thaiText(total)) : w.thai.weak) : w.thai.beyond, k.found.length ? w.thai.found(day) : w.thai.clean(day)],
+    }
+  }
+
+  // Advice
+  out.advice = { title: w.advice.title, plain: [L.tip, w.advice.year(y0.year, w.year[y0.py.value].tip), w.advice.chapter(w.chapter[p.number.value], w.lesson[ch.number.value])] }
+
+  const headline = w.headline({ like: L.like, adj: L.adj, talent: f && single(f.expression.value) !== single(lp.value) ? theme(f.expression.value) : undefined, year: y0.year, gist: w.year[y0.py.value].gist })
+  return { headline, sections: out }
+}
+
+const COMPOUND_TONE = (n: number) => cheiroCompound(n)?.tone ?? null
+const THAI_VERDICT = (n: number) => THAI_TOTAL[n]?.v

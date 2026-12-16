@@ -29,27 +29,12 @@ import {
   type YMD,
   type YRule,
 } from './numerology'
+import { pick, type Lang } from '../../i18n/lang'
 import { numerologyPlain } from './plainTexts'
 import { kalakini, thaiName, type Kalakini, type ThaiName } from './thaiNumbers'
-import { THAI_TOTAL, VERDICT_EN } from './thaiTexts'
-import {
-  BRIDGE_TEXT,
-  CHALLENGE_TEXT,
-  CHEIRO_SINGLE,
-  KARMIC_DEBT_TEXT,
-  LESSON_TEXT,
-  MASTER_YEAR,
-  NUMBER,
-  PERSONAL_MONTH,
-  PERSONAL_YEAR,
-  PINNACLE_TEXT,
-  THEME,
-  cheiroCompound,
-} from './texts'
+import { EN, NUMEROLOGY_WORDS, type NumerologyWords, type Pos } from './words'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
-const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
 const fmtDate = (d: YMD) => `${d.day} ${MONTHS[d.month - 1]} ${d.year}`
 const ageRange = (from: number, to: number | null) => (to === null ? `from age ${from}` : from === 0 ? `birth to age ${to}` : `age ${from} to ${to}`)
 
@@ -112,24 +97,24 @@ export function numerologyChart(base: ChartResult, names: NameEntry, today: Date
   }
 }
 
-const num = (r: Reduced) => NUMBER[r.value] ?? NUMBER[single(r.value)]
-const short = (r: Reduced) => num(r).name.replace(/ \(master number\)/, '').replace(/^The /, 'the ')
-const nm = (r: Reduced) => `${label(r)} (${num(r).name.replace(' (master number)', ', master number')})`
+const num = (w: NumerologyWords, r: Reduced) => w.number[r.value] ?? w.number[single(r.value)]
+const themeOf = (w: NumerologyWords, n: number) => w.theme[n] ?? w.theme[single(n)]
 
-function karmicDebts(c: NumerologyChart): { where: string; n: number }[] {
-  const out: { where: string; n: number }[] = []
-  const add = (where: string, r: Reduced | undefined) => r?.karmic && out.push({ where, n: r.karmic })
-  add('Life Path', c.date.lifePath)
-  if ([13, 14, 16, 19].includes(c.birth.day)) out.push({ where: 'Birthday', n: c.birth.day })
+function karmicDebts(c: NumerologyChart): { where: Pos; n: number }[] {
+  const out: { where: Pos; n: number }[] = []
+  const add = (where: Pos, r: Reduced | undefined) => r?.karmic && out.push({ where, n: r.karmic })
+  add('lifePath', c.date.lifePath)
+  if ([13, 14, 16, 19].includes(c.birth.day)) out.push({ where: 'birthday', n: c.birth.day })
   if (c.full) {
-    add('Expression', c.full.expression)
-    add('Soul Urge', c.full.soul)
-    add('Personality', c.full.personality)
+    add('expression', c.full.expression)
+    add('soul', c.full.soul)
+    add('personality', c.full.personality)
   }
   return out
 }
 
-function interplay(c: NumerologyChart): string[] {
+function interplay(c: NumerologyChart, w: NumerologyWords): string[] {
+  const W = w.interplay
   const lp = c.date.lifePath
   const out: string[] = []
   const f = c.full
@@ -137,231 +122,239 @@ function interplay(c: NumerologyChart): string[] {
     const ex = f.expression
     const gap = Math.abs(single(lp.value) - single(ex.value))
     out.push(
-      `Life Path ${label(lp)} is the road; Expression ${label(ex)} is the equipment you bring to it. ${
-        gap === 0 ? 'They are the same number, so your talents fit your road exactly and the theme of ' + THEME[single(lp.value)] + ' runs through your whole life.' : inFamily(lp.value, ex.value) ? `They belong to the same number family (${FAMILY[single(lp.value)].join('-')}), so your natural talents suit your road well.` : `They come from different number families, so your talents and your road pull in different directions at times; the gap between them is ${gap}, and what bridges it is ${BRIDGE_TEXT[gap].replace(/^bridge with \d: /, '')}.`
-      }`,
+      W.road({
+        lp: label(lp),
+        ex: label(ex),
+        kind: gap === 0 ? 'same' : inFamily(lp.value, ex.value) ? 'family' : 'apart',
+        theme: w.theme[single(lp.value)],
+        family: FAMILY[single(lp.value)].join('-'),
+        gap,
+        bridge: w.bridgeBrief(gap),
+      }),
     )
     const so = f.soul
     const pe = f.personality
     const g2 = Math.abs(single(so.value) - single(pe.value))
-    out.push(
-      `Inside and outside: your Soul Urge ${label(so)} is what you want, your Personality ${label(pe)} is what people see. ${
-        g2 === 0 ? 'They match, so people meet the real you straight away.' : `People first meet ${short(pe)}, while inside lives ${short(so)}. Those close to you see a side that strangers miss. The bridge between them is ${g2}: ${BRIDGE_TEXT[g2].replace(/^bridge with \d: /, '')}.`
-      }`,
-    )
+    out.push(W.inside({ so: label(so), pe: label(pe), same: g2 === 0, soShort: w.short(so.value), peShort: w.short(pe.value), gap: g2, bridge: w.bridgeBrief(g2) }))
     const core = [lp, ex, so, pe, c.date.birthday].map((r) => single(r.value))
     const counts = new Map<number, number>()
     core.forEach((n) => counts.set(n, (counts.get(n) ?? 0) + 1))
     const repeated = [...counts].filter(([, k]) => k >= 2).map(([n]) => n)
-    const times = (k: number) => (k === 2 ? 'twice' : `${k} times`)
     if (repeated.length)
       out.push(
-        `Repeated numbers count for more. Among your Life Path, Expression, Soul Urge, Personality and Birthday, ${list(repeated.map((n) => `${n} appears ${times(counts.get(n)!)}`))}. ${repeated.length > 1 ? `These themes (${list(repeated.map((n) => THEME[n]))}) are` : `This theme (${THEME[repeated[0]]}) is`} loud in your life, and both the strengths and the shadows show strongly.`,
+        W.repeated(
+          repeated.map((n) => ({ n, times: counts.get(n)! })),
+          repeated.map((n) => w.theme[n]),
+        ),
       )
     const families = new Set(core.map((n) => FAMILY[n].join('-')))
-    if (families.size === 1) out.push(`All your core numbers sit in the ${[...families][0]} family: a very focused, single-minded chart.`)
-    if (c.maturity) out.push(`Maturity ${label(c.maturity)}: Life Path plus Expression gives the goal you grow into, felt more strongly from about age 35 to 40. Later life turns towards ${THEME[c.maturity.value] ?? THEME[single(c.maturity.value)]}.`)
+    if (families.size === 1) out.push(W.oneFamily([...families][0]))
+    if (c.maturity) out.push(W.maturity(label(c.maturity), themeOf(w, c.maturity.value)))
   } else {
-    out.push(`Your Life Path ${label(lp)} and Birthday ${label(c.date.birthday)} ${inFamily(lp.value, c.date.birthday.value) ? 'belong to the same number family, so your natural gift serves your road' : 'come from different number families, so your natural gift adds a different colour to your road'}.`)
+    out.push(W.noName(label(lp), label(c.date.birthday), inFamily(lp.value, c.date.birthday.value)))
   }
-  const masters = [
-    ['Life Path', lp],
-    ['Expression', f?.expression],
-    ['Soul Urge', f?.soul],
-    ['Personality', f?.personality],
-    ['Birthday', c.date.birthday],
-  ].filter(([, r]) => (r as Reduced | undefined)?.master) as [string, Reduced][]
-  if (masters.length) out.push(`Master number${masters.length > 1 ? 's' : ''} ${list(masters.map(([w, r]) => `${r.value} (${w})`))}${masters.length > 1 ? ': each is' : ' is'} a higher octave of its base number and asks more of you. Master numbers often feel like their base number (${list(masters.map(([, r]) => `${r.value} as ${single(r.value)}`))}) until you grow into them, usually in your thirties or later.`)
+  const masters = (
+    [
+      ['lifePath', lp],
+      ['expression', f?.expression],
+      ['soul', f?.soul],
+      ['personality', f?.personality],
+      ['birthday', c.date.birthday],
+    ] as [Pos, Reduced | undefined][]
+  ).filter(([, r]) => r?.master) as [Pos, Reduced][]
+  if (masters.length) out.push(W.masters(masters.map(([where, r]) => ({ where, value: r.value }))))
   return out
 }
 
-export function numerologyReading(c: NumerologyChart): Reading {
+export function numerologyReading(c: NumerologyChart, lang: Lang = 'en'): Reading {
+  const w = pick(NUMEROLOGY_WORDS, lang)
   const S: ReadingSection[] = []
   const lp = c.date.lifePath
-  const L = num(lp)
+  const L = num(w, lp)
   const f = c.full
+  const nm = (r: Reduced) => w.nm(label(r), r.value)
+  const partName = (p: { part: string }) => w.namePart(p.part)
 
   // 1. Core numbers
   const coreBullets = [
-    `Life Path ${nm(lp)}: your road and purpose, from the full birth date.`,
-    ...(f
-      ? [
-          `Expression (Destiny) ${nm(f.expression)}: your talents, from every letter of your birth name.`,
-          `Soul Urge (Heart's Desire) ${nm(f.soul)}: what you want deep down, from the vowels.`,
-          `Personality ${nm(f.personality)}: how others first see you, from the consonants.`,
-          `Maturity ${nm(c.maturity!)}: the goal of later life.`,
-        ]
-      : []),
-    `Birthday ${label(c.date.birthday)}: a special gift, from your day of birth (${c.birth.day}).`,
-    `Attitude ${label(c.date.attitude)}: the first impression you give, from month plus day.`,
+    w.core.lifePath(nm(lp)),
+    ...(f ? [w.core.expression(nm(f.expression)), w.core.soul(nm(f.soul)), w.core.personality(nm(f.personality)), w.core.maturity(nm(c.maturity!))] : []),
+    w.core.birthday(label(c.date.birthday), c.birth.day),
+    w.core.attitude(label(c.date.attitude)),
   ]
   S.push({
     id: 'core',
-    title: 'Your core numbers',
-    native: 'Pythagorean',
-    paragraphs: [
-      `Numerology turns your birth date and the letters of your birth name into numbers from 1 to 9, plus the master numbers 11, 22 and 33, which are kept unreduced. Each number is a theme rather than a fixed fate. This chart uses the Pythagorean system (A=1 … I=9, J=1 … and so on), the method most numerologists use today, with the calculation rules taught by Hans Decoz.`,
-      f
-        ? `The name used is your full name at birth, ${f.parts.map((p) => cap(p.part.toLowerCase())).join(' ')}. Numerologists use the birth name because it is the "original blueprint"; a name you use now changes the surface, not the core.`
-        : `No full birth name is entered yet, so only the date-based numbers are shown. Add your full name at birth above to see your Expression, Soul Urge, Personality and more.`,
-    ],
+    title: w.core.title,
+    native: w.core.native,
+    paragraphs: [w.core.p1, f ? w.core.nameUsed(f.parts.map(partName).join(' ')) : w.core.noName],
     bullets: coreBullets,
     tone: 'favourable',
   })
 
-  if (!f)
-    S.push({
-      id: 'name-needed',
-      title: 'Add your full name at birth',
-      paragraphs: ['Half of numerology comes from the name. Enter the full name on your birth certificate, every given name and the family name, spelled as it was then. If you were born with a Thai name, use its usual romanised spelling for the Pythagorean numbers and add the Thai script separately for Thai เลขศาสตร์.'],
-    })
+  if (!f) S.push({ id: 'name-needed', title: w.nameNeeded.title, paragraphs: [w.nameNeeded.text] })
 
   // 2. Life Path
-  const comp = `month ${c.birth.month} gives ${label(c.date.month)}, day ${c.birth.day} gives ${label(c.date.day)}, year ${c.birth.year} gives ${label(c.date.year)}; together ${c.date.month.value} + ${c.date.day.value} + ${c.date.year.value} = ${lp.compound}${lp.chain.length > 1 ? `, which reduces to ${lp.value}` : ''}`
+  const comp = w.lifepath.comp({
+    month: c.birth.month,
+    monthL: label(c.date.month),
+    day: c.birth.day,
+    dayL: label(c.date.day),
+    year: c.birth.year,
+    yearL: label(c.date.year),
+    m: c.date.month.value,
+    d: c.date.day.value,
+    y: c.date.year.value,
+    compound: lp.compound,
+    value: lp.chain.length > 1 ? lp.value : undefined,
+  })
   S.push({
     id: 'lifepath',
-    title: `Life Path ${label(lp)}: ${L.name}`,
-    native: 'the road',
+    title: w.lifepath.title(label(lp), L.name),
+    native: w.lifepath.native,
     paragraphs: [
-      `How it is found: ${comp}. Month, day and year are reduced separately first, as Decoz teaches, because adding all the digits at once can hide a master number or a karmic debt.`,
+      w.lifepath.how(comp),
       L.path,
       L.core,
-      `Strengths to build on: ${list(L.strengths)}. Shadows to watch: ${list(L.shadows)}.`,
-      ...(lp.master ? [`As a master number, ${lp.value} also carries the lessons of ${single(lp.value)}: ${NUMBER[single(lp.value)].path}`] : []),
-      ...(lp.karmic ? [KARMIC_DEBT_TEXT[lp.karmic]] : []),
+      w.lifepath.strengths(L.strengths, L.shadows),
+      ...(lp.master ? [w.lifepath.master(lp.value, single(lp.value), w.number[single(lp.value)].path)] : []),
+      ...(lp.karmic ? [w.karmicDebt[lp.karmic]] : []),
     ],
     tone: 'favourable',
   })
 
   if (f) {
     const ex = f.expression
-    const parts = f.parts.map((p) => `${cap(p.part.toLowerCase())} ${p.all}${p.allR.value !== p.all ? ` → ${p.allR.value}` : ''}`)
+    const parts = f.parts.map((p) => w.expression.part(partName(p), p.all, p.allR.value !== p.all ? p.allR.value : undefined))
     const mastersIn = f.parts.filter((p) => p.allR.master)
     S.push({
       id: 'expression',
-      title: `Expression ${label(ex)}: ${num(ex).name}`,
-      native: 'talents',
+      title: w.expression.title(label(ex), num(w, ex).name),
+      native: w.expression.native,
       paragraphs: [
-        `How it is found: each name is added up and reduced on its own (${parts.join('; ')}), then the results are added: ${f.parts.map((p) => p.allR.value).join(' + ')} = ${ex.compound}${ex.chain.length > 1 ? ` → ${ex.value}` : ''}.`,
-        num(ex).talent,
-        num(ex).core,
-        ...(mastersIn.length ? [`${list(mastersIn.map((p) => cap(p.part.toLowerCase())))} reduce${mastersIn.length > 1 ? '' : 's'} to the master number ${list(mastersIn.map((p) => String(p.allR.value)))}, which adds ${list(mastersIn.map((p) => THEME[p.allR.value]))} to the way you work.`] : []),
-        ...(ex.karmic ? [KARMIC_DEBT_TEXT[ex.karmic]] : []),
+        w.expression.how(
+          parts,
+          f.parts.map((p) => p.allR.value),
+          ex.compound,
+          ex.chain.length > 1 ? ex.value : undefined,
+        ),
+        num(w, ex).talent,
+        num(w, ex).core,
+        ...(mastersIn.length
+          ? [
+              w.expression.masters(
+                mastersIn.map(partName),
+                mastersIn.map((p) => p.allR.value),
+                mastersIn.map((p) => w.theme[p.allR.value]),
+              ),
+            ]
+          : []),
+        ...(ex.karmic ? [w.karmicDebt[ex.karmic]] : []),
       ],
     })
-    const yLine = f.ys.length
-      ? c.y === 'auto'
-        ? `Your name has a Y. By the common rule, Y is a vowel when it carries the vowel sound of its syllable (Lynn, Mary, Bryan) and a consonant when a vowel comes just before it (Murray) or it opens the name before a vowel (Yolanda). Here: ${f.ys.map((y) => `${cap(y.part.toLowerCase())}: ${y.vowel ? 'vowel' : 'consonant'}`).join('; ')}. If it sounds otherwise in your name, change the Y setting above.`
-        : `Your name has a Y, counted as a ${c.y} by your choice above.`
-      : ''
+    const yLine = f.ys.length ? (c.y === 'auto' ? w.soul.yAuto(f.ys.map((y) => ({ name: partName(y), vowel: y.vowel }))) : w.soul.yFixed(c.y)) : ''
     S.push({
       id: 'soul',
-      title: `Soul Urge ${label(f.soul)}: ${num(f.soul).name}`,
-      native: "heart's desire",
+      title: w.soul.title(label(f.soul), num(w, f.soul).name),
+      native: w.soul.native,
       paragraphs: [
-        `From the vowels of each name (${f.parts.map((p) => `${cap(p.part.toLowerCase())} ${p.vowels}`).join('; ')}).${yLine ? ' ' + yLine : ''}`,
-        num(f.soul).heart,
-        `What feeds you: ${THEME[f.soul.value] ?? THEME[single(f.soul.value)]}. When life lacks this, you feel restless or empty even when everything looks fine from outside.`,
-        ...(f.soul.karmic ? [KARMIC_DEBT_TEXT[f.soul.karmic]] : []),
+        w.soul.from(
+          f.parts.map((p) => `${partName(p)} ${p.vowels}`),
+          yLine,
+        ),
+        num(w, f.soul).heart,
+        w.soul.feeds(themeOf(w, f.soul.value)),
+        ...(f.soul.karmic ? [w.karmicDebt[f.soul.karmic]] : []),
       ],
     })
     S.push({
       id: 'personality',
-      title: `Personality ${label(f.personality)}: ${num(f.personality).name}`,
-      native: 'first impression',
-      paragraphs: [
-        `From the consonants (${f.parts.map((p) => `${cap(p.part.toLowerCase())} ${p.consonants}`).join('; ')}). The Personality is the front door: what you let people see first, and what draws certain people and situations to you.`,
-        num(f.personality).outer,
-        ...(f.personality.karmic ? [KARMIC_DEBT_TEXT[f.personality.karmic]] : []),
-      ],
+      title: w.personality.title(label(f.personality), num(w, f.personality).name),
+      native: w.personality.native,
+      paragraphs: [w.personality.from(f.parts.map((p) => `${partName(p)} ${p.consonants}`)), num(w, f.personality).outer, ...(f.personality.karmic ? [w.karmicDebt[f.personality.karmic]] : [])],
     })
   }
 
-  S.push({ id: 'interplay', title: 'How your numbers work together', paragraphs: interplay(c) })
+  S.push({ id: 'interplay', title: w.interplay.title, paragraphs: interplay(c, w) })
 
   // Karmic debts and lessons
+  const K = w.karmic
   const debts = karmicDebts(c)
   const karmicParas: string[] = []
   if (debts.length) {
-    karmicParas.push(`Karmic debt numbers (13, 14, 16 and 19) are double numbers that appear on the way down to a core number. Numerologists read them as lessons carried in: habits to correct rather than punishments. Yours: ${list(debts.map((d) => `${d.n} in the ${d.where}`))}.`)
-    for (const n of [...new Set(debts.map((d) => d.n))]) karmicParas.push(KARMIC_DEBT_TEXT[n])
-  } else karmicParas.push('None of your core numbers passes through a karmic debt number (13, 14, 16 or 19). Your lessons come through the cycles and challenges below rather than an inherited debt.')
+    karmicParas.push(K.debts(debts))
+    for (const n of [...new Set(debts.map((d) => d.n))]) karmicParas.push(w.karmicDebt[n])
+  } else karmicParas.push(K.noDebts)
   const kBullets: string[] = []
   if (f) {
-    if (f.karmicLessons.length) karmicParas.push(`Karmic Lessons are numbers missing from your birth name. You have ${f.karmicLessons.length}: ${list(f.karmicLessons.map(String))}. They point to skills you did not bring with you and will meet again until you learn them.`)
-    else karmicParas.push('Your birth name contains every number from 1 to 9, so you have no Karmic Lessons: a well-rounded set of tools.')
-    kBullets.push(...f.karmicLessons.map((n) => cap(LESSON_TEXT[n])))
+    karmicParas.push(f.karmicLessons.length ? K.lessons(f.karmicLessons) : K.noLessons)
+    kBullets.push(...f.karmicLessons.map((n) => w.lessonBullet(n)))
     const hp = f.hiddenPassion
     karmicParas.push(
       hp.length === 1
-        ? `Hidden Passion ${hp[0]}: the number repeated most often in your name (${f.counts[hp[0]]} times), a talent that pushes to be used: ${THEME[hp[0]]}.`
-        : `Hidden Passion ${list(hp.map(String))}: these numbers tie as the most repeated in your name (${f.counts[hp[0]]} times each), talents that push to be used: ${hp.map((n) => THEME[n]).join('; ')}.`,
+        ? K.passionOne(hp[0], f.counts[hp[0]], w.theme[hp[0]])
+        : K.passionMany(
+            hp,
+            f.counts[hp[0]],
+            hp.map((n) => w.theme[n]),
+          ),
     )
-    karmicParas.push(`Subconscious Self ${f.subconscious}: nine minus the number of Karmic Lessons. It shows how you react in a crisis. ${f.subconscious >= 8 ? 'You have many resources to draw on, and tend to stay calm and capable under pressure.' : f.subconscious >= 6 ? 'You cope well but can scatter your energy when surprised; a pause before reacting helps.' : 'Surprises can rattle you; routines and trusted advisers steady you.'}`)
+    karmicParas.push(K.subconscious(f.subconscious, f.subconscious >= 8 ? 'high' : f.subconscious >= 6 ? 'mid' : 'low'))
   }
-  S.push({ id: 'karmic', title: 'Karmic debts, lessons and passions', native: 'karma', paragraphs: karmicParas, bullets: kBullets, tone: debts.length ? 'mixed' : undefined })
+  S.push({ id: 'karmic', title: K.title, native: K.native, paragraphs: karmicParas, bullets: kBullets, tone: debts.length ? 'mixed' : undefined })
 
   if (f) {
     const fv = f.firstVowel
     S.push({
       id: 'details',
-      title: 'Smaller numbers that add detail',
+      title: w.details.title,
       paragraphs: [
-        `Balance ${label(f.balance)} (from your initials) shows how you handle trouble: ${balanceText(f.balance.value)}.`,
-        `Cornerstone ${f.cornerstone.letter} (${f.cornerstone.value}), the first letter of your first name, shows how you approach new things: with the energy of ${THEME[f.cornerstone.value]}. Capstone ${f.capstone.letter} (${f.capstone.value}), its last letter, shows how you finish: through ${THEME[f.capstone.value]}.${fv ? ` First vowel ${fv.letter} (${fv.value}) is your quickest, most instinctive reaction: ${THEME[fv.value]}.` : ''}`,
-        `Birthday ${label(c.date.birthday)}: ${NUMBER[c.date.birthday.value]?.gift ?? NUMBER[single(c.date.birthday.value)].gift}`,
+        w.details.balance(label(f.balance), w.balance(f.balance.value)),
+        w.details.corners({
+          cl: f.cornerstone.letter,
+          cv: f.cornerstone.value,
+          ct: w.theme[f.cornerstone.value],
+          kl: f.capstone.letter,
+          kv: f.capstone.value,
+          kt: w.theme[f.capstone.value],
+          fv: fv ? { l: fv.letter, v: fv.value, t: w.theme[fv.value] } : undefined,
+        }),
+        w.details.birthday(label(c.date.birthday), (w.number[c.date.birthday.value] ?? w.number[single(c.date.birthday.value)]).gift),
       ],
     })
   }
 
   // Life areas
   const ex = f?.expression
-  const talentsFrom = ex && single(ex.value) !== single(lp.value) ? ` Your Expression ${label(ex)} adds: ${num(ex).work}` : ''
+  const exOther = ex && single(ex.value) !== single(lp.value) ? ex : undefined
   S.push({
     id: 'work',
-    title: 'Work and money',
+    title: w.work.title,
     paragraphs: [
-      `Life Path ${lp.value}: ${L.work}${talentsFrom}`,
-      `Money: ${L.money}${ex && single(ex.value) !== single(lp.value) ? ` With Expression ${ex.value}: ${num(ex).money}` : ''}`,
-      ...(f && f.counts[8] === 0 ? ['There is no 8 in your birth name, so money and authority are skills you build consciously rather than ones you are born with: simple systems and good advisers matter.'] : []),
-      ...(f && f.counts[8] >= 3 ? [`Your name holds ${f.counts[8]} eights, a strong natural feel for business, money and management.`] : []),
+      w.work.lp(lp.value, L.work, exOther ? { label: label(exOther), work: num(w, exOther).work } : undefined),
+      w.work.money(L.money, exOther ? { n: exOther.value, money: num(w, exOther).money } : undefined),
+      ...(f && f.counts[8] === 0 ? [w.work.no8] : []),
+      ...(f && f.counts[8] >= 3 ? [w.work.many8(f.counts[8])] : []),
     ],
   })
   S.push({
     id: 'love',
-    title: 'Love and relationships',
+    title: w.love.title,
     paragraphs: [
       L.love,
-      ...(f
-        ? [
-            single(f.soul.value) === single(lp.value)
-              ? `Your Soul Urge is also ${f.soul.value}, so what you want in love matches the road you walk.`
-              : `Your Soul Urge ${f.soul.value} adds what you need underneath: ${num(f.soul).love}`,
-            `Your Personality ${f.personality.value} is what attracts people at first; a match lasts when a partner also meets the Soul Urge.`,
-          ]
-        : []),
-      `Numbers in the same family as your Life Path (${FAMILY[single(lp.value)].join(', ')}) understand you most easily; numbers from other families bring growth through difference. Compare Life Paths for a quick check of compatibility.`,
+      ...(f ? [single(f.soul.value) === single(lp.value) ? w.love.soulSame(f.soul.value) : w.love.soulAdds(f.soul.value, num(w, f.soul).love), w.love.personality(f.personality.value)] : []),
+      w.love.family(FAMILY[single(lp.value)]),
     ],
   })
-  S.push({ id: 'wellbeing', title: 'Wellbeing', paragraphs: [`${L.wellbeing} This is a reflection on temperament, not health advice.`] })
+  S.push({ id: 'wellbeing', title: w.wellbeing.title, paragraphs: [w.wellbeing.text(L.wellbeing)] })
 
   // Timing
   const [y0, y1, y2] = c.years
-  const yearPara = (y: { year: number; py: CycleNumber }, first: boolean) => {
-    const t = PERSONAL_YEAR[y.py.value]
-    return `${first ? 'This year' : y.year}: Personal Year ${cycleLabel(y.py)}, ${t.theme.toLowerCase()}. ${first ? t.text : t.text.split('. ').slice(0, 2).join('. ') + '.'} Good for: ${t.do}. Avoid: ${t.avoid}.${y.py.master ? ' ' + MASTER_YEAR[y.py.master] : ''}`
-  }
+  const yearPara = (y: { year: number; py: CycleNumber }, first: boolean) => w.timing.year({ first, year: y.year, label: cycleLabel(y.py), n: y.py.value, master: y.py.master })
   S.push({
     id: 'timing',
-    title: `Now and the next two years`,
-    native: 'Personal Year',
-    paragraphs: [
-      `Your Personal Year is your birth month plus birth day plus the year's own number, each reduced. It runs from 1 January to 31 December, the method most numerologists use (a few start it at the birthday). Personal Years move through a nine-year cycle from 1 (seeding) to 9 (completion).`,
-      `${y0.year} is a Universal Year ${cycleLabel(c.uy)} for everyone. ${yearPara(y0, true)}`,
-      `This month (${MONTHS[c.today.month - 1]}) is your Personal Month ${cycleLabel(c.pm)}: ${PERSONAL_MONTH[c.pm.value]}.`,
-      yearPara(y1, false),
-      yearPara(y2, false),
-    ],
+    title: w.timing.title,
+    native: w.timing.native,
+    paragraphs: [w.timing.intro, w.timing.universal(y0.year, cycleLabel(c.uy), yearPara(y0, true)), w.timing.month(c.today.month, cycleLabel(c.pm), w.personalMonth[c.pm.value]), yearPara(y1, false), yearPara(y2, false)],
     tone: 'favourable',
   })
 
@@ -369,30 +362,32 @@ export function numerologyReading(c: NumerologyChart): Reading {
   const pi = c.pinnacle
   const p = c.date.pinnacles[pi]
   const ch = c.date.challenges[pi]
+  const nx = pi < 3 ? c.date.pinnacles[pi + 1] : null
   S.push({
     id: 'pinnacles',
-    title: 'Pinnacles and challenges',
-    native: 'life chapters',
+    title: w.pinnacles.title,
+    native: w.pinnacles.native,
     paragraphs: [
-      `Your life falls into four chapters. Each has a Pinnacle (its opportunity) and a Challenge (its lesson). The first chapter ends at age 36 minus your Life Path (${36 - single(lp.value)}); the next two last nine years each; the last runs for the rest of life. The change is felt over the year of the birthday it falls on.`,
-      `Now (age ${c.age}) you are in chapter ${pi + 1}, ${ageRange(p.from, p.to)}. Pinnacle ${label(p.number)}: ${PINNACLE_TEXT[p.number.value]}. Challenge ${ch.number.value}: ${CHALLENGE_TEXT[ch.number.value]}.`,
-      ...(pi < 3 ? [`Next, ${ageRange(c.date.pinnacles[pi + 1].from, c.date.pinnacles[pi + 1].to)}: Pinnacle ${label(c.date.pinnacles[pi + 1].number)}, ${PINNACLE_TEXT[c.date.pinnacles[pi + 1].number.value]}.`] : []),
-      `Your third Challenge, ${c.date.challenges[2].number.value}, is often called the main challenge, because it runs underneath your whole life: ${CHALLENGE_TEXT[c.date.challenges[2].number.value]}.`,
+      w.pinnacles.intro(36 - single(lp.value)),
+      w.pinnacles.now({ age: c.age, chapter: pi + 1, ages: w.ageRange(p.from, p.to), pL: label(p.number), pText: w.pinnacle[p.number.value], ch: ch.number.value, chText: w.challenge[ch.number.value] }),
+      ...(nx ? [w.pinnacles.next(w.ageRange(nx.from, nx.to), label(nx.number), w.pinnacle[nx.number.value])] : []),
+      w.pinnacles.main(c.date.challenges[2].number.value, w.challenge[c.date.challenges[2].number.value]),
     ],
-    bullets: c.date.pinnacles.map((q, i) => `Chapter ${i + 1}, ${ageRange(q.from, q.to)}: Pinnacle ${label(q.number)} (${THEME[q.number.value]}); Challenge ${c.date.challenges[i].number.value}.`),
+    bullets: c.date.pinnacles.map((q, i) => w.pinnacles.bullet(i + 1, w.ageRange(q.from, q.to), label(q.number), w.theme[q.number.value], c.date.challenges[i].number.value)),
   })
 
   if (c.essence.length) {
     const e = c.essence[0]
+    const t = (x: { letter: string; value: number; from: number; to: number }) => ({ l: x.letter, v: x.value, from: x.from, to: x.to - 1 })
     S.push({
       id: 'essence',
-      title: 'Letter transits and Essence',
-      native: 'transits',
+      title: w.essence.title,
+      native: w.essence.native,
       paragraphs: [
-        `Each letter of your birth name rules a stretch of years equal to its value (A for 1 year, B for 2 … I for 9, J for 1 again). The first name gives the Physical transit, the middle name(s) the Mental and the last name the Spiritual${f && f.parts.length < 3 ? ' (with no middle name, the last name gives both the Mental and the Spiritual, as Decoz teaches)' : ''}. Their sum is the Essence: the lesson of that year of life, from birthday to birthday.`,
-        `At age ${e.age}: Physical ${e.physical.letter} (${e.physical.value}, ages ${e.physical.from} to ${e.physical.to - 1}), Mental ${e.mental.letter} (${e.mental.value}, ages ${e.mental.from} to ${e.mental.to - 1}), Spiritual ${e.spiritual.letter} (${e.spiritual.value}, ages ${e.spiritual.from} to ${e.spiritual.to - 1}). Essence ${label(e.essence)}: ${THEME[e.essence.value] ?? THEME[single(e.essence.value)]}.${e.essence.karmic ? ` The sum passes through karmic debt ${e.essence.karmic}, so that lesson is active this year.` : ''}`,
+        w.essence.intro(!!f && f.parts.length < 3),
+        w.essence.now({ age: e.age, p: t(e.physical), m: t(e.mental), s: t(e.spiritual), label: label(e.essence), theme: themeOf(w, e.essence.value), karmic: e.essence.karmic }),
       ],
-      bullets: essenceRuns(c.essence.slice(1)).map((r) => `${r.from === r.to ? `Age ${r.from}` : `Ages ${r.from} to ${r.to}`}: ${r.e.physical.letter} ${r.e.mental.letter} ${r.e.spiritual.letter}, Essence ${label(r.e.essence)}, ${THEME[r.e.essence.value] ?? THEME[single(r.e.essence.value)]}.`),
+      bullets: essenceRuns(c.essence.slice(1)).map((r) => w.essence.bullet(r.from, r.to, `${r.e.physical.letter} ${r.e.mental.letter} ${r.e.spiritual.letter}`, label(r.e.essence), themeOf(w, r.e.essence.value))),
     })
   }
 
@@ -400,12 +395,10 @@ export function numerologyReading(c: NumerologyChart): Reading {
     const mi = c.minor
     S.push({
       id: 'minor',
-      title: 'The name you use now',
+      title: w.minor.title,
       paragraphs: [
-        `${mi.parts.map((p) => cap(p.part.toLowerCase())).join(' ')} gives a Minor Expression ${label(mi.expression)}, Minor Soul Urge ${label(mi.soul)} and Minor Personality ${label(mi.personality)}. A name used every day adds a layer on top of the birth name: it does not replace your core numbers, but it shapes how you come across and which talents get used.`,
-        single(mi.expression.value) === single(f.expression.value)
-          ? 'Its Expression matches your birth name, so it reinforces your natural talents.'
-          : `It adds ${THEME[mi.expression.value] ?? THEME[single(mi.expression.value)]} to your birth Expression of ${THEME[f.expression.value] ?? THEME[single(f.expression.value)]}.`,
+        w.minor.p1(mi.parts.map(partName).join(' '), label(mi.expression), label(mi.soul), label(mi.personality)),
+        single(mi.expression.value) === single(f.expression.value) ? w.minor.same : w.minor.adds(themeOf(w, mi.expression.value), themeOf(w, f.expression.value)),
       ],
     })
   }
@@ -413,50 +406,54 @@ export function numerologyReading(c: NumerologyChart): Reading {
   // Chaldean
   const cb = c.chaldean.birth
   const cn = c.chaldean.name
-  const chParas = [
-    `Chaldean numerology is the older Babylonian-style system that Cheiro made famous. Letters take values 1 to 8 by sound (9 is held sacred and not used), and it reads the name you are known by. Compound numbers from 10 to 52 carry their own meanings.`,
-    `Birth number (your day of birth, ${c.birth.day}): ${cb.birthNumber}, ${CHEIRO_SINGLE[cb.birthNumber]}. Whole birth date: ${cb.destinyCompound} → ${cb.destiny}, ${CHEIRO_SINGLE[cb.destiny]}.`,
-  ]
+  const chParas = [w.chaldean.intro, w.chaldean.birth({ day: c.birth.day, bn: cb.birthNumber, bnText: w.cheiroSingle[cb.birthNumber], dc: cb.destinyCompound, d: cb.destiny, dText: w.cheiroSingle[cb.destiny] })]
   if (cn) {
-    const cc = cn.compound >= 10 ? cheiroCompound(cn.compound) : null
-    chParas.push(`Name ${titleCase(cn.name)} (${c.currentName ? 'the name you use now' : 'your birth name'}): total ${cn.total}${cn.compound !== cn.total ? `, read as ${cn.compound}` : ''}, single ${cn.single}, ${CHEIRO_SINGLE[cn.single]}.${cc ? ` Compound ${cn.compound}${cc.symbol ? `, ${cc.symbol}` : ''}: ${cc.text}.` : ''}`)
-    chParas.push(cn.single === cb.birthNumber || inFamily(cn.single, cb.birthNumber) ? 'Cheiro held that a name in harmony with the birth number brings luck; yours is in tune with it.' : `Cheiro held that a name should harmonise with the birth number (${cb.birthNumber}); yours (${cn.single}) is in a different family, which is why some people adjust the spelling of the name they use.`)
-  } else chParas.push('Enter your name above to see the Chaldean name number.')
-  S.push({ id: 'chaldean', title: 'Chaldean numbers (Cheiro)', native: 'Chaldean', paragraphs: chParas })
+    const cc = cn.compound >= 10 ? w.cheiro(cn.compound) : null
+    chParas.push(w.chaldean.name({ name: titleCase(cn.name), current: !!c.currentName, total: cn.total, compound: cn.compound, single: cn.single, singleText: w.cheiroSingle[cn.single], cc: cc ?? undefined }))
+    chParas.push(cn.single === cb.birthNumber || inFamily(cn.single, cb.birthNumber) ? w.chaldean.harmony : w.chaldean.clash(cb.birthNumber, cn.single))
+  } else chParas.push(w.chaldean.none)
+  S.push({ id: 'chaldean', title: w.chaldean.title, native: w.chaldean.native, paragraphs: chParas })
 
   // Thai
   if (c.thai) {
     const t = c.thai
     const words = t.name.words
-    const totals = words.map((w) => `${w.word} ${w.total}`)
-    const mean = (n: number) => (THAI_TOTAL[n] ? `${n}, ${THAI_TOTAL[n].title} (${VERDICT_EN[THAI_TOTAL[n].v]}): ${THAI_TOTAL[n].text}` : `${n}: beyond the 1 to 100 table`)
     const k = t.kalakini
     S.push({
       id: 'thai',
-      title: 'Thai name number',
-      native: 'เลขศาสตร์',
+      title: w.thai.title,
+      native: w.thai.native,
       paragraphs: [
-        `Thai เลขศาสตร์ (popular Thai number lore, used when choosing names, phone numbers and car plates) gives every Thai consonant, vowel and tone mark a value from 1 to 9 and adds them up. This is Thai popular practice, separate from the Pythagorean system above.`,
-        `${totals.join(', ')}${words.length > 1 ? `; total ${t.name.total}` : ''}.`,
-        ...words.map((w) => `${w.word}: ${mean(w.total)}.`),
-        ...(words.length > 1 ? [`Whole name: ${mean(t.name.total)}.`] : []),
-        `กาลกิณี (Misfortune) letters for a ${dayEn(k.dayTh)} birth are ${[...k.letters].join(' ')}. ${k.found.length ? `Your Thai name contains ${k.found.join(' ')}; Thai custom avoids these in names, though many people keep a family name as it is.` : 'Your Thai name has none of them, which Thai custom counts as good.'}`,
-        ...(t.name.skipped.length ? [`Not counted (no agreed value): ${t.name.skipped.join(' ')}.`] : []),
-        'Thai teachers grade some totals differently; the meanings here follow one widely read list.',
+        w.thai.intro,
+        w.thai.totals(
+          words.map((x) => `${x.word} ${x.total}`),
+          words.length > 1 ? t.name.total : undefined,
+        ),
+        ...words.map((x) => w.thai.word(x.word, w.thai.mean(x.total))),
+        ...(words.length > 1 ? [w.thai.whole(w.thai.mean(t.name.total))] : []),
+        w.thai.kalakini(w.day(k.dayTh), [...k.letters], k.found),
+        ...(t.name.skipped.length ? [w.thai.skipped(t.name.skipped)] : []),
+        w.thai.note,
       ],
     })
   }
 
   // Advice
   const adv = [L.advice]
-  if (f && num(f.soul).advice !== L.advice) adv.push(`For your inner self (Soul Urge ${f.soul.value}): ${num(f.soul).advice}`)
-  adv.push(`For ${y0.year}: ${PERSONAL_YEAR[y0.py.value].do}.`)
-  adv.push(`For this chapter of life: lean into ${THEME[p.number.value]}, and work on the challenge of ${CHALLENGE_TEXT[ch.number.value].split(':')[0].replace('the challenge of ', '')}.`)
-  if (f?.karmicLessons.length) adv.push(`Practise what your name lacks (${f.karmicLessons.join(', ')}): ${f.karmicLessons.map((n) => LESSON_TEXT[n].replace(/^no \d+s: learning /, '')).join('; ')}.`)
-  S.push({ id: 'advice', title: 'Practical advice', paragraphs: adv, tone: 'favourable' })
+  if (f && num(w, f.soul).advice !== L.advice) adv.push(w.advice.soul(f.soul.value, num(w, f.soul).advice))
+  adv.push(w.advice.year(y0.year, w.personalYear[y0.py.value].do))
+  adv.push(w.advice.chapter(w.theme[p.number.value], w.challengeBrief(ch.number.value)))
+  if (f?.karmicLessons.length)
+    adv.push(
+      w.advice.lessons(
+        f.karmicLessons,
+        f.karmicLessons.map((n) => w.lessonBrief(n)),
+      ),
+    )
+  S.push({ id: 'advice', title: w.advice.title, paragraphs: adv, tone: 'favourable' })
 
-  const headline = `Life Path ${label(lp)}, ${L.name}${f ? `, with Expression ${label(f.expression)} and Soul Urge ${label(f.soul)}` : ''}. ${y0.year} is your Personal Year ${cycleLabel(y0.py)}: ${PERSONAL_YEAR[y0.py.value].theme.toLowerCase()}.`
-  const plain = numerologyPlain(c, debts)
+  const headline = w.headline({ lp: label(lp), name: L.name, ex: f ? label(f.expression) : undefined, so: f ? label(f.soul) : undefined, year: y0.year, py: cycleLabel(y0.py), theme: w.yearThemeLc(y0.py.value) })
+  const plain = numerologyPlain(c, debts, w.plain)
   for (const s of S) {
     const pt = plain.sections[s.id]
     if (pt) {
@@ -480,25 +477,6 @@ export function essenceRuns(es: Essence[]): { from: number; to: number; e: Essen
 }
 
 const titleCase = (s: string) => s.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase())
-const DAY_EN: Record<string, string> = { อาทิตย์: 'Sunday', จันทร์: 'Monday', อังคาร: 'Tuesday', พุธ: 'Wednesday', พุธกลางคืน: 'Wednesday night', พฤหัสบดี: 'Thursday', ศุกร์: 'Friday', เสาร์: 'Saturday' }
-export const dayEn = (th: string) => (DAY_EN[th] ? `${DAY_EN[th]} (${th})` : th)
-
-function balanceText(n: number): string {
-  const t: Record<number, string> = {
-    1: 'face trouble head-on with your own strength, but do not shut people out',
-    2: 'seek peace and co-operation, but do not give in just to avoid conflict',
-    3: 'lift the mood with humour and talk it through, without making light of what matters',
-    4: 'get organised and deal with it step by step',
-    5: 'stay flexible and look for a new angle, but avoid escaping into distraction',
-    6: 'turn to the people who love you, and accept help as well as giving it',
-    7: 'step back, think it through and trust your inner knowing',
-    8: 'take charge calmly and use good judgement, without trying to control everything',
-    9: 'take the wider view, be compassionate and let go of what cannot be changed',
-    11: 'trust your intuition and stay calm; your sensitivity is an early-warning system',
-    22: 'turn the problem into a practical plan',
-  }
-  return t[n] ?? t[single(n)]
-}
 
 /** Plain text for the Copy chart data button. */
 export function numerologyText(c: NumerologyChart, name?: string): string {
@@ -520,7 +498,7 @@ export function numerologyText(c: NumerologyChart, name?: string): string {
     L.push(`Inclusion (count of 1-9): ${f.counts.slice(1).map((n, i) => `${i + 1}:${n}`).join(' ')}`)
   }
   const debts = karmicDebts(c)
-  L.push(`Karmic debts: ${debts.length ? debts.map((d) => `${d.n} (${d.where})`).join(', ') : 'none'}`)
+  L.push(`Karmic debts: ${debts.length ? debts.map((d) => `${d.n} (${EN.pos[d.where]})`).join(', ') : 'none'}`)
   L.push('Pinnacles / Challenges:')
   c.date.pinnacles.forEach((p, i) => L.push(`  ${ageRange(p.from, p.to)}: Pinnacle ${label(p.number)}, Challenge ${c.date.challenges[i].number.value}${i === c.pinnacle ? '  <- now' : ''}`))
   L.push(`Universal Year ${c.today.year}: ${cycleLabel(c.uy)}`)
