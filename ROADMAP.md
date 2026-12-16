@@ -1,6 +1,6 @@
 # Roadmap: Destiny Atlas
 
-Updated 15 December 2026, 23:00 Bangkok time. This is the to-do list. Work from the top down: the first step that is not ticked is the next job. `HANDOVER.md` explains how the app is built; this file says what to do next.
+Updated 16 December 2026, 10:45 Bangkok time. This is the to-do list. Work from the top down: the first step that is not ticked is the next job. `HANDOVER.md` explains how the app is built; this file says what to do next.
 
 ## How to pick this up in a new chat
 
@@ -100,10 +100,21 @@ Po's words: there are many ways to form the trigrams in Plum Blossom, even from 
 
 Bazi 大運, Saju 대운, Zi Wei 大限, the Hindu dashas, numerology's pinnacles and challenges, and Western progressions are already in the readings.
 
-- [ ] Thai: ดาวเสวยอายุ (มหาทักษา), the planet ruling each stretch of life from birth (Sun 6 years, Moon 15, Mars 8, Mercury 17, Saturn 10, Jupiter 19, Rahu 12, Venus 21, 108 years in all). Show the planet now, the years it covers and the next one.
+- [ ] Thai: ดาวเสวยอายุ (มหาทักษา). A start is on branch `claude/life-periods-thai-ninestar` (one commit, not checked yet: rebase on main, run `npx tsc -b` and the tests, then open a PR)., the planet ruling each stretch of life from birth (Sun 6 years, Moon 15, Mars 8, Mercury 17, Saturn 10, Jupiter 19, Rahu 12, Venus 21, 108 years in all). Show the planet now, the years it covers and the next one.
 - [ ] Nine Star Ki: where the person stands in the 9-year cycle (which square their star sits in each year, with the good years and the resting years), as a 9-year strip.
 - [ ] A "Life periods" view that lines up every art's long periods side by side for the person.
 - [x] Also on the readings page (16 December 2026): culture and art buttons now filter instead of jumping down a long page, the Saju and Zi Wei birth-time choices name their rules and mark each art's usual one, and Thai is the default language (#70).
+
+### 8e. Po's asks on 16 December 2026 (do these next, in this order)
+
+- [x] Readings crash "Cannot read properties of undefined (reading 'name')": a name with only vowels or only consonants gave a name number of 0 (#73).
+- [x] Compatibility: more kinds of bond (coworker or boss, friends, parent and child, brothers and sisters, next to partner and business) and fuller advice: what works, what to watch with a tip for each, and who does what in the relationship (#74).
+- [x] Year ahead: a filter to choose which arts show (#75).
+- [x] Plain words, part 1: the chart page (four pillars grid, ten-year periods, year table) leads with everyday words, and the terms sit in small type or under "Details" (#76). Po's rule, also in CLAUDE.md: "Nothing will just be jargon, everything need to be able to understand for everyone who use it."
+- [ ] Plain words, part 2: go through every other page the same way, one PR per page: Readings (each art's detail mode), Calendar (day cells and day detail: officer, Na Yin, spirits, 黃道/黑道 hours), Good days, Today, Year ahead, Compatibility (art cards), Fortune telling, About the arts, Birth details. Every label, table cell and note must make sense to someone who knows nothing about the art. Keep the art's own terms only as small notes, tooltips or under a "Details" toggle. Thai is the default language, so check the Thai first.
+- [ ] Calendar: a "Reset to defaults" button that puts the year and month back to today, the time zone back to the device's, the 23:00 rule back to "the next day" and the chart box back to empty (your saved chart). The settings live in `bazi-calendar-settings` (keep the key) and the 23:00 rule in `bazi.shared.v1`.
+- [ ] Good days: let the "Times for" box search any town, with the same place search as Birth details, so the hours come out in that town's time zone (today it offers only Bangkok and the birth place).
+- [ ] Good days: modern purposes with the best hours, as their own group in "What for": gaming, ranked matches and tournaments, a competition, taking on a challenge, opening a gacha or loot box, buying lottery or lucky draw tickets, posting content, starting a stream or a channel, a first date from an app, buying collectibles or trading cards, launching a side hustle. Map each to the nearest almanac terms so every art judges it its own way.
 
 ### 9. Check everything at phone width on the live site
 
