@@ -31,3 +31,15 @@
 @media (max-width: 560px) {
   .mt-bar-row { grid-template-columns: 5.5rem minmax(0, 1fr) 2rem; }
 }
+
+/* "What to do" under a warning */
+.mt-tip {
+  display: block;
+  margin-top: 0.2rem;
+  padding-left: 0.6rem;
+  border-left: 2px solid var(--gold);
+  color: var(--text);
+}
+.mt-watch li + li {
+  margin-top: 0.45rem;
+}

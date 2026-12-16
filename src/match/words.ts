@@ -15,7 +15,7 @@ import { TARAS } from '../systems/vedic/panchang'
 import type { Lang } from '../i18n/lang'
 import { elKo } from '../systems/saju/korean'
 import { TH } from './words.th'
-import type { MatchTone, Purpose } from './types'
+import type { Bond, MatchTone, Purpose } from './types'
 import { andList as list } from '../core/text'
 
 export type BranchKind = 'same' | 'combine' | 'trine' | 'clash' | 'harm' | 'punish' | 'destroy' | 'wonjin' | 'none'
@@ -38,7 +38,7 @@ export interface MatchWords {
   list: (xs: string[]) => string
   /** The art's name on the page and in "left out". */
   artName: Record<ArtKey, string>
-  method: Record<ArtKey, string> & { vedicWork: string; westernWork: string }
+  method: Record<ArtKey, string> & { vedicWork: string; westernWork: string; vedicKin: string; westernKin: string }
   headline: Record<MatchTone, Record<Purpose, string>>
   skip: { unread: string; needsTime: string }
 
@@ -55,6 +55,7 @@ export interface MatchWords {
   husband: (head: string) => string
   godLove: GodLines
   godWork: GodLines
+  godKin: GodLines
   supplyGood: (other: string, me: string, el: string) => string
   supplyBad: (other: string, me: string, el: string) => string
   dayBranches: (x: string, y: string, love: boolean, rel: string) => string
@@ -91,7 +92,7 @@ export interface MatchWords {
   mansionMeet: (a: string, ka: number, b: string, kb: number, m: MansionStar) => string
   sameGroup: (group: 'East' | 'West') => string
   diffGroup: (a: string, ga: 'East' | 'West', b: string, gb: 'East' | 'West') => string
-  sharedDirs: (love: boolean, dirs: Palace[]) => string
+  sharedDirs: (bond: Bond, dirs: Palace[]) => string
   noShared: string
 
   // Thai
@@ -124,6 +125,8 @@ export interface MatchWords {
   gunaHead: (total: string, level: 'excellent' | MatchTone) => string
   workHead: (got: string) => string
   workNote: string
+  kinHead: (got: string) => string
+  kinNote: string
   mangalBoth: string
   mangalOne: (has: string, not: string) => string
 
@@ -163,12 +166,14 @@ export const EN: MatchWords = {
     vedicWork: 'the working kootas of the two Moons',
     western: 'synastry: Sun, Moon, Venus, Mars and the rising sign across the two charts',
     westernWork: 'synastry: Sun, Mercury, Jupiter, Saturn and the career point across the two charts',
+    vedicKin: 'the kootas that describe temperament and goodwill between the two Moons',
+    westernKin: 'synastry: Sun, Moon, Mercury, Jupiter and Saturn across the two charts',
     numerology: 'Life Path and birthday numbers, name numbers where saved, and this year’s Personal Years',
   },
   headline: {
-    good: { love: 'A good match', business: 'A good working match' },
-    mixed: { love: 'Some ease, some effort', business: 'Workable with clear roles' },
-    hard: { love: 'A demanding match', business: 'A hard working match' },
+    good: { love: 'A good match', business: 'A good working match', coworker: 'Easy to work with', friend: 'Natural friends', parent: 'A warm parent and child bond', siblings: 'Close as siblings' },
+    mixed: { love: 'Some ease, some effort', business: 'Workable with clear roles', coworker: 'Fine with clear roles', friend: 'Good friends with some give and take', parent: 'Loving, with some friction', siblings: 'Close, with the usual rivalry' },
+    hard: { love: 'A demanding match', business: 'A hard working match', coworker: 'Hard to work side by side', friend: 'A friendship that takes effort', parent: 'A bond that takes patience', siblings: 'Siblings who clash easily' },
   },
   skip: { unread: 'could not be read', needsTime: 'needs at least one birth time' },
 
@@ -216,6 +221,18 @@ export const EN: MatchWords = {
     偏印: (h, _me, o) => `${h}: ${o} brings unusual know-how and backing.`,
     正印: (h, me, o) => `${h}: ${o} backs, teaches and protects ${me}.`,
   },
+  godKin: {
+    比肩: (h) => `${h}: equals who understand each other, like close friends or siblings.`,
+    劫财: (h) => `${h}: equals who can compete for attention, credit or money.`,
+    食神: (h, me, o) => `${h}: ${me} enjoys looking after ${o} and sharing good times.`,
+    伤官: (h, me, o) => `${h}: ${me} is quick to criticise ${o}, so watch the tone.`,
+    偏财: (h, me) => `${h}: ${me} takes the lead and keeps things lively.`,
+    正财: (h, me, o) => `${h}: ${me} feels responsible for ${o} and takes care of practical things.`,
+    七杀: (h, me, o) => `${h}: ${o} pushes ${me} hard and can feel overbearing.`,
+    正官: (h, me, o) => `${h}: ${o} guides ${me} and sets the rules ${me} respects.`,
+    偏印: (h, me, o) => `${h}: ${o} understands ${me} in an unusual, intuitive way.`,
+    正印: (h, me, o) => `${h}: ${o} nurtures, teaches and protects ${me}.`,
+  },
   supplyGood: (o, me, el) => `${o}'s chart is rich in ${el}, which ${me}'s chart needs: being together tops up what ${me} lacks.`,
   supplyBad: (o, me, el) => `${o}'s chart is rich in ${el}, which ${me}'s chart already has too much of: ${me} can feel crowded or drained.`,
   dayBranches: (x, y, love, rel) => `Day branches ${x} and ${y} (${love ? 'the spouse palace 夫妻宮, the most personal part of the chart' : 'how each of you is in private, day to day'}) ${rel}.`,
@@ -254,7 +271,7 @@ export const EN: MatchWords = {
   mansionMeet: (a, ka, b, kb, m) => `${a} is Gua ${ka} and ${b} is Gua ${kb}: they meet as ${MANSION_TEXT[m].zh} (${MANSION_TEXT[m].en}), the star of ${MANSION_TEXT[m].text}.`,
   sameGroup: (g) => `Both are in the ${g} group, so the same directions suit you both.`,
   diffGroup: (a, ga, b, gb) => `${a} is in the ${ga} group and ${b} in the ${gb}: what suits one direction-wise rarely suits the other.`,
-  sharedDirs: (love, dirs) => `Directions good for both of you (for a shared ${love ? 'bed head or sofa' : 'desk or meeting seat'}): ${list(dirs.map((d) => PALACE_EN[d]))}.`,
+  sharedDirs: (bond, dirs) => `Directions good for both of you (for a shared ${{ love: 'bed head or sofa', work: 'desk or meeting seat', kin: 'dining table or sofa' }[bond]}): ${list(dirs.map((d) => PALACE_EN[d]))}.`,
   noShared: 'No direction is good for both of you, so give each person their own best direction to face.',
 
   place: {
@@ -301,6 +318,8 @@ export const EN: MatchWords = {
   gunaHead: (total, level) => `${total} of 36 gunas: ${{ excellent: 'excellent', good: 'very good', mixed: 'middling', hard: 'below the usual mark' }[level]}`,
   workHead: (got) => `${got} of 21 on the working kootas`,
   workNote: 'Ashtakoota is made for marriage. For a working match, astrologers look mainly at Tara (luck), Graha Maitri (how minds get on), Gana (temperament) and Bhakoot (money together).',
+  kinHead: (got) => `${got} of 21 on the kootas for goodwill and temperament`,
+  kinNote: 'Ashtakoota is made for marriage. For family and friends, astrologers look mainly at Tara (luck), Graha Maitri (how minds get on), Gana (temperament) and Bhakoot (how you prosper together).',
   mangalBoth: 'Both have Mangal (Mars) dosha, so tradition says it cancels out between you.',
   mangalOne: (has, not) => `${has} has Mangal (Mars) dosha and ${not} does not: the usual warning before marriage. Many astrologers ask for remedies or look for cancellations.`,
 

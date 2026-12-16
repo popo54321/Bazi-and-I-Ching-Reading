@@ -4,9 +4,20 @@ import type { ArtId } from '../calendar/gooddays/types'
 import type { NameEntry } from '../systems/numerology/names'
 import { EN, type MatchWords } from './words'
 
-/** A partner (love, marriage) or a business match. Each art weighs its rules differently for each. */
-export type Purpose = 'love' | 'business'
+/**
+ * What the two people are to each other. Each art weighs its rules differently for each.
+ * love: partner or marriage; business: business partners; coworker: colleague or boss;
+ * friend; parent: parent and child; siblings: brothers and sisters.
+ */
+export type Purpose = 'love' | 'business' | 'coworker' | 'friend' | 'parent' | 'siblings'
+export const PURPOSES: Purpose[] = ['love', 'business', 'coworker', 'friend', 'parent', 'siblings']
+/** The broad kind of bond: a couple, people who work together, or family and friends. */
+export type Bond = 'love' | 'work' | 'kin'
+export const bondOf = (p: Purpose): Bond => (p === 'love' ? 'love' : p === 'business' || p === 'coworker' ? 'work' : 'kin')
+export const isPurpose = (x: unknown): x is Purpose => PURPOSES.includes(x as Purpose)
 export type MatchTone = 'good' | 'mixed' | 'hard'
+/** What a hard point is about, so the advice can group the arts' warnings and say what to do. */
+export type Topic = 'talk' | 'money' | 'pressure' | 'temper' | 'change' | 'plans' | 'space' | 'worry' | 'home' | 'luck' | 'health' | 'pace' | 'feelings'
 
 export interface MatchPerson extends GdPerson {
   /** The names saved on the Numerology page, when there are any. */
@@ -19,6 +30,8 @@ export interface MatchPoint {
   text: string
   /** Points added to (or taken from) the art's score of 50. */
   weight: number
+  /** For a hard point: what it is about. */
+  topic?: Topic
 }
 
 export interface ArtMatch {
@@ -39,7 +52,7 @@ export const clamp = (n: number) => Math.max(0, Math.min(100, Math.round(n)))
 export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 export const good = (text: string, weight: number): MatchPoint => ({ tone: 'good', text, weight })
-export const hard = (text: string, weight: number): MatchPoint => ({ tone: 'hard', text, weight: -Math.abs(weight) })
+export const hard = (text: string, weight: number, topic?: Topic): MatchPoint => ({ tone: 'hard', text, weight: -Math.abs(weight), ...(topic ? { topic } : {}) })
 export const note = (text: string): MatchPoint => ({ tone: 'note', text, weight: 0 })
 
 /** The usual reading of a score: good from 60, hard at 40 or below. */
