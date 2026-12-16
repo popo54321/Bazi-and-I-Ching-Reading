@@ -5,6 +5,7 @@ import type { ArtBase } from '../base.types.ts'
 export const thaiBase: ArtBase = {
   id: 'thai',
   culture: 'thai',
+  tradition: 'thaiIndian',
   names: {
     short: { en: 'Thai', th: 'ไทย' },
     native: 'ฤกษ์',

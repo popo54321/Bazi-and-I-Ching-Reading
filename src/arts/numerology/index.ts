@@ -12,6 +12,7 @@ import { numerologyDay } from './goodDays.ts'
 import { numerologyLucky } from './lucky.ts'
 import { numerologyMatch } from './match.ts'
 import { numerologyEvents, numerologyMonth } from './yearAhead.ts'
+import { numerologyTopics } from './topics.ts'
 
 export const numerology: ArtModule = {
   ...numerologyBase,
@@ -22,5 +23,6 @@ export const numerology: ArtModule = {
   exportSize: { perDay: 170, profile: 1500 },
   lucky: numerologyLucky,
   yearAhead: { month: numerologyMonth, keyDates: numerologyEvents },
+  topics: numerologyTopics,
   article: { en: articleEn, th: articleTh },
 }

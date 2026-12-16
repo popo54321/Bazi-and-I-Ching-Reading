@@ -12,6 +12,7 @@ import { japaneseDay } from './goodDays.ts'
 import { ninestarLucky } from './lucky.ts'
 import { nineStarMatch } from './match.ts'
 import { nineStarYaEvents, nineStarYaMonth } from './yearAhead.ts'
+import { ninestarTopics } from './topics.ts'
 
 export const ninestar: ArtModule = {
   ...ninestarBase,
@@ -22,5 +23,6 @@ export const ninestar: ArtModule = {
   exportSize: { perDay: 230, profile: 1600 },
   lucky: ninestarLucky,
   yearAhead: { month: nineStarYaMonth, keyDates: nineStarYaEvents },
+  topics: ninestarTopics,
   article: { en: articleEn, th: articleTh },
 }

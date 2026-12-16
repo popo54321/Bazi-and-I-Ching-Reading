@@ -41,8 +41,9 @@ describe('art registry', () => {
     expect(ALL_GROUPED).toEqual([...ORDER.culture])
     expect(EXPORT_ARTS.map((a) => a.id)).toEqual([...ORDER.culture])
     expect(Object.keys(THEMES)).toEqual([...ORDER.culture])
-    expect(ARTICLES.map((a) => a.id)).toEqual([...ORDER.articles])
-    expect(ARTICLES_TH.map((a) => a.id)).toEqual([...ORDER.articles])
+    // The arts' articles in the registry's order, then the one on how they are combined (core/agree).
+    expect(ARTICLES.map((a) => a.id)).toEqual([...ORDER.articles, 'combine'])
+    expect(ARTICLES_TH.map((a) => a.id)).toEqual([...ORDER.articles, 'combine'])
   })
 
   it('puts every art in exactly one culture, and every culture in one family', () => {

@@ -12,6 +12,7 @@ import { vedicDay } from './goodDays.ts'
 import { vedicLuckDay, vedicPerson } from './lucky.ts'
 import { vedicMatch } from './match.ts'
 import { yearEvents, yearMonth } from './yearAhead.ts'
+import { vedicTopics } from './topics.ts'
 
 export const vedic: ArtModule = {
   ...vedicBase,
@@ -22,5 +23,6 @@ export const vedic: ArtModule = {
   exportSize: { perDay: 400, profile: 3500 },
   lucky: { person: vedicPerson, day: vedicLuckDay },
   yearAhead: { month: yearMonth, keyDates: yearEvents },
+  topics: vedicTopics,
   article: { en: articleEn, th: articleTh },
 }

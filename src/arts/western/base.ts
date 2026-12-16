@@ -5,6 +5,7 @@ import type { ArtBase } from '../base.types.ts'
 export const westernBase: ArtBase = {
   id: 'western',
   culture: 'western',
+  tradition: 'western',
   names: {
     short: { en: 'Western', th: 'ตะวันตก' },
     native: '☉ ☽',

@@ -5,6 +5,7 @@ import type { ArtBase } from '../base.types.ts'
 export const ziweiBase: ArtBase = {
   id: 'ziwei',
   culture: 'chinese',
+  tradition: 'chinese',
   names: {
     short: { en: 'Zi Wei', th: 'จื่อเวย' },
     native: '紫微',

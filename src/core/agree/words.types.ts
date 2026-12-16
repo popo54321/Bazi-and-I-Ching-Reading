@@ -31,9 +31,12 @@ export interface AgreeWords {
   follow: (tradition: string) => string
   nearestDay: (date: string) => string
   noNearestDay: (days: number) => string
+  noNearestMonth: string
   nearestMonth: (month: string) => string
   firmHead: string
   firmNote: string
+  /** One art's firm rule, in plain words; the rule's own wording follows in a small grey note. */
+  firmBy: (art: string) => string
   /** The page block. */
   whereHead: string
   whereHelp: string
@@ -59,7 +62,8 @@ export interface AgreeWords {
   splitBadge: string
   calendarKey: string
   /** Year ahead and Compatibility. */
-  sideSees: (tradition: string, what: string) => string
+  /** A split month: "Love: Chinese sees a good month; Western sees a hard one." */
+  monthSides: (topic: string, yes: string[], no: string[]) => string
   matchSplit: string
   /** Hours. */
   splitHour: string
