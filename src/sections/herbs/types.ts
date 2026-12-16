@@ -6,7 +6,7 @@ export const HERB_REGIONS = ['thailand', 'china', 'japan-korea', 'india', 'south
 export type HerbRegion = (typeof HERB_REGIONS)[number]
 
 /** What people take a herb or remedy for, in everyday terms. */
-export const HERB_USES = ['digestion', 'colds', 'sleep', 'calm', 'pain', 'skin', 'heart', 'energy', 'women', 'cooking'] as const
+export const HERB_USES = ['digestion', 'colds', 'sleep', 'calm', 'pain', 'skin', 'heart', 'urinary', 'energy', 'women', 'cooking'] as const
 export type HerbUse = (typeof HERB_USES)[number]
 
 /** The part of the plant that is used. */
@@ -34,6 +34,13 @@ export interface Herb extends Entry {
   known: Both
   /** Every herb has safety notes, even if only "safe in food amounts". */
   safety: Safety
+  /**
+   * Folk and magical beliefs about the plant (rowan over the door, yarrow under
+   * the pillow), each written as belief: "In English folklore…". Kept apart from
+   * goodFor (what it is taken for) and known (what studies show). Only beliefs a
+   * named source records.
+   */
+  lore?: Both[]
 }
 
 /** One traditional remedy made from herbs in the list. */

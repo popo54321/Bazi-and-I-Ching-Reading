@@ -62,6 +62,12 @@ function HerbDetail({ h, onBack }: { h: Herb; onBack: () => void }) {
       <Part title={w.whatStudiesSay}>
         <p>{t(h.known)}</p>
       </Part>
+      {h.lore && h.lore.length > 0 && (
+        <Part title={w.folkBeliefs}>
+          <Lines items={h.lore.map(t)} />
+          <p className="small muted">{w.loreNote}</p>
+        </Part>
+      )}
       <SafetyPart safety={h.safety} />
       <Sources sources={h.sources} />
     </ShelfDetail>
@@ -118,6 +124,8 @@ export default function HerbsPage() {
   if (remedy) return <div className="shelf-page"><RemedyDetail r={remedy} onBack={() => show(null)} /></div>
 
   const herbs = filterHerbs(HERBS, region, use, query)
+  // How many entries each place has on the shelf being shown, beside its name in the drop-down.
+  const regionCount = (r: HerbRegion) => (shelf === 'herbs' ? filterHerbs(HERBS, r, use, query).length : filterRemedies(REMEDIES, r, use, query, HERBS).length)
   const remedies = filterRemedies(REMEDIES, region, use, query, HERBS)
   const reset = () => {
     setRegion(null)
@@ -140,7 +148,7 @@ export default function HerbsPage() {
         <SearchBox label={w.search} hint={w.searchHint} value={query} onChange={setQuery} />
         <div className="shelf-pickers">
           <Picker label={w.forWhat} options={HERB_USES.map((id) => ({ id, label: w.use[id] }))} value={use} onChange={setUse} />
-          <Picker label={w.where} options={HERB_REGIONS.map((id) => ({ id, label: w.region[id] }))} value={region} onChange={setRegion} />
+          <Picker label={w.where} options={HERB_REGIONS.map((id) => ({ id, label: `${w.region[id]} (${regionCount(id)})` }))} value={region} onChange={setRegion} />
         </div>
       </div>
       {shelf === 'herbs' ? (

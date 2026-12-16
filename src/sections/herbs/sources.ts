@@ -25,3 +25,6 @@ export const AYURVEDIC_PHARMACOPOEIA: Source = { title: 'The Ayurvedic Pharmacop
 
 /** The World Health Organization's monographs on medicinal plants. */
 export const WHO_MONOGRAPHS_2: Source = { title: 'WHO monographs on selected medicinal plants, volume 2', by: 'World Health Organization', year: 2002 }
+
+/** An entry in Mrs M. Grieve's A Modern Herbal (1931), read on botanical.com. Old herbal lore and history, never a health claim. */
+export const grieve = (title: string, path: string): Source => ({ title: `A Modern Herbal: ${title}`, by: 'Mrs M. Grieve (botanical.com)', year: 1931, url: `https://www.botanical.com/botanical/mgmh/${path}.html` })

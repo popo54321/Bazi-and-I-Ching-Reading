@@ -22,6 +22,9 @@ export interface HerbsWords {
   remedyFor: string
   howUsed: string
   whatStudiesSay: string
+  /** The heading of a herb's folk beliefs, and the note that they are beliefs. */
+  folkBeliefs: string
+  loreNote: string
   /** The search box over the herbs and remedies. */
   search: string
   searchHint: string

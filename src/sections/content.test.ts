@@ -84,6 +84,24 @@ describe('list section data', () => {
     expect(herb('ginkgo').safety.medicines?.en).toMatch(/warfarin/)
     expect(herb('dang-gui').safety.medicines?.en).toMatch(/warfarin/)
     expect(herb('andrographis').safety.pregnancy?.th).toContain('ห้ามใช้ตอนตั้งครรภ์')
+    // The European folk herbs (added 16 December 2026).
+    expect(herb('comfrey').safety.other?.en).toMatch(/Never eat it or drink it/)
+    expect(herb('comfrey').safety.other?.en).toMatch(/liver/)
+    for (const id of ['mugwort', 'yarrow', 'juniper', 'feverfew', 'calendula']) expect(herb(id).safety.pregnancy?.en, id).toMatch(/^Do not/)
+    expect(herb('hawthorn').safety.medicines?.en).toMatch(/heart or blood pressure medicine/)
+    for (const id of ['yarrow', 'calendula', 'chamomile', 'feverfew', 'mugwort', 'burdock']) expect(herb(id).safety.allergies?.en, id).toMatch(/daisy family/)
+    expect(herb('meadowsweet').safety.allergies?.en).toMatch(/aspirin/)
+    expect(herb('wild-garlic').safety.other?.en).toMatch(/lily of the valley/)
+    expect(herb('st-johns-wort').lore?.length).toBeGreaterThan(0)
+  })
+
+  it('has a good shelf of European folk herbs, with folk beliefs kept apart', () => {
+    expect(HERBS.filter((h) => h.regions.includes('europe')).length).toBeGreaterThanOrEqual(40)
+    expect(REMEDIES.filter((r) => r.region === 'europe').length).toBeGreaterThanOrEqual(3)
+    for (const h of HERBS) for (const l of h.lore ?? []) expect(l.en.length, h.id).toBeGreaterThan(20)
+    expect(HERBS.filter((h) => h.lore?.length).length).toBeGreaterThanOrEqual(25)
+    // Dangerous plants stay out.
+    for (const bad of ['pennyroyal', 'foxglove', 'belladonna', 'wormwood', 'tansy']) expect(HERBS.some((h) => h.id === bad || h.names.en.toLowerCase() === bad), bad).toBe(false)
   })
 
   it('points charm recipes at listed stones', () => {

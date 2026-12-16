@@ -2,38 +2,12 @@
 // tradition uses it for (goodFor) apart from what studies in people have found
 // (known), and has safety notes and sources. Add an entry only when the facts
 // are checked against a named source; leave a herb out when unsure.
-import type { Both } from '../content.types.ts'
-import { AYURVEDIC_PHARMACOPOEIA, CHINESE_PHARMACOPOEIA, NLEM, WHO_MONOGRAPHS_2, ema, medline, nccih, wiki } from './sources.ts'
+import { AYURVEDIC_PHARMACOPOEIA, CHINESE_PHARMACOPOEIA, NLEM, WHO_MONOGRAPHS_2, ema, grieve, medline, nccih, wiki } from './sources.ts'
 import type { Herb } from './types.ts'
+import { ASK_IF_MEDICINE, DAISY_FAMILY, FOOD_AMOUNTS, LITTLE_KNOWN, MINT_FAMILY } from './notes.ts'
+import { EUROPE_FOLK } from './europe.ts'
 
 export { REMEDIES } from './remedies.ts'
-
-/** Said of many herbs: fine in food, but larger amounts are untested in pregnancy. */
-const FOOD_AMOUNTS: Both = {
-  en: 'Fine in food. Little is known about larger amounts while pregnant or breastfeeding, so keep to food amounts.',
-  th: 'กินในอาหารได้ แต่ยังไม่รู้ว่าปริมาณที่มากกว่านั้นปลอดภัยไหมตอนตั้งครรภ์หรือให้นมลูก จึงควรใช้แค่เท่าที่ใส่ในอาหาร',
-}
-
-/** For herbs with little research in people. */
-const LITTLE_KNOWN: Both = {
-  en: 'There is very little research in people, so no one can say whether it helps.',
-  th: 'แทบไม่มีงานวิจัยในคน จึงยังบอกไม่ได้ว่าช่วยได้จริงหรือไม่',
-}
-
-const ASK_IF_MEDICINE: Both = {
-  en: 'If you take any medicine, ask a doctor or pharmacist before using it as a remedy.',
-  th: 'ถ้ากินยาอยู่ ถามแพทย์หรือเภสัชกรก่อนใช้เป็นยา',
-}
-
-const DAISY_FAMILY: Both = {
-  en: 'People allergic to plants in the daisy family, such as ragweed, marigolds or chrysanthemums, may react to it.',
-  th: 'คนที่แพ้พืชตระกูลเดซี่ เช่น ดาวเรือง เบญจมาศ หรือเก๊กฮวย อาจแพ้ด้วย',
-}
-
-const MINT_FAMILY: Both = {
-  en: 'Not for people allergic to plants in the mint family, such as thyme, sage or basil.',
-  th: 'ไม่ควรใช้ถ้าแพ้พืชตระกูลมินต์ เช่น ไทม์ เสจ หรือโหระพา',
-}
 
 const CHINESE = { en: 'Chinese', th: 'จีน' }
 const HINDI = { en: 'Hindi', th: 'ฮินดี' }
@@ -202,6 +176,10 @@ export const HERBS: readonly Herb[] = [
       th: 'มีงานวิจัยเล็กๆ ไม่กี่ชิ้นเรื่องความเครียดและน้ำตาลในเลือด แต่เล็กเกินกว่าจะสรุปอะไรได้',
     },
     safety: { pregnancy: FOOD_AMOUNTS, medicines: ASK_IF_MEDICINE },
+    lore: [
+      { en: 'In Hinduism tulsi is a holy plant. Devotees of Vishnu worship it, and it is often planted in the courtyards of Hindu homes and temples.', th: 'ในศาสนาฮินดู ตุลสีเป็นพืชศักดิ์สิทธิ์ ผู้นับถือพระวิษณุบูชาต้นนี้ และมักปลูกไว้กลางลานบ้านหรือวัดฮินดู' },
+      { en: 'At the festival of Tulsi Vivah, the plant is dressed like a bride and married to Vishnu.', th: 'ในเทศกาลตุลสีวิวาห์ คนแต่งต้นตุลสีเหมือนเจ้าสาว แล้วจัดพิธีแต่งงานกับพระวิษณุ' },
+    ],
     sources: [wiki('Ocimum tenuiflorum', 'Ocimum_tenuiflorum'), AYURVEDIC_PHARMACOPOEIA],
   },
   {
@@ -403,7 +381,10 @@ export const HERBS: readonly Herb[] = [
     howUsed: [{ en: 'Dried flowers steeped as tea, hot or cold.', th: 'ชงดอกแห้งเป็นชา ดื่มร้อนหรือเย็น' }],
     known: LITTLE_KNOWN,
     safety: { pregnancy: FOOD_AMOUNTS, allergies: DAISY_FAMILY },
-    sources: [CHINESE_PHARMACOPOEIA, wiki('Chrysanthemum morifolium', 'Chrysanthemum_morifolium')],
+    lore: [
+      { en: 'On the Double Ninth Festival (重陽節, the ninth day of the ninth lunar month) Chinese families climb hills, admire chrysanthemums and drink chrysanthemum tea or wine. In Japan the day is marked with chrysanthemum sake.', th: 'เทศกาลฉงหยาง (重陽節) วันที่ 9 เดือน 9 ตามจันทรคติ คนจีนขึ้นเขา ชมดอกเบญจมาศ และดื่มชาหรือเหล้าเก๊กฮวย ส่วนญี่ปุ่นดื่มสาเกดอกเบญจมาศในวันนี้' },
+    ],
+    sources: [CHINESE_PHARMACOPOEIA, wiki('Chrysanthemum morifolium', 'Chrysanthemum_morifolium'), wiki('Double Ninth Festival', 'Double_Ninth_Festival')],
   },
   {
     id: 'dang-gui',
@@ -635,7 +616,11 @@ export const HERBS: readonly Herb[] = [
       pregnancy: { en: 'Fine in food. As a remedy, not advised while pregnant or breastfeeding, since it has not been tested.', th: 'กินในอาหารได้ แต่ไม่แนะนำให้ใช้เป็นยาตอนตั้งครรภ์หรือให้นมลูก เพราะยังไม่มีการทดสอบ' },
       other: { en: 'See a doctor if stomach trouble lasts over two weeks.', th: 'ถ้าปวดท้องนานเกินสองสัปดาห์ ให้ไปพบแพทย์' },
     },
-    sources: [ema('Rosmarini folium (rosemary leaf)', 'rosmarini-folium')],
+    lore: [
+      { en: 'Rosemary was believed to strengthen the memory, so it became a sign of faithful love. In Hamlet, Ophelia says: “There’s rosemary, that’s for remembrance.”', th: 'คนเชื่อว่าโรสแมรี่ช่วยให้จำดี จึงกลายเป็นสัญลักษณ์ของความรักที่ซื่อสัตย์ ในเรื่องแฮมเล็ต โอฟีเลียพูดว่า “นี่โรสแมรี่ ไว้ให้ระลึกถึง”' },
+      { en: 'English brides wove it into their wedding wreaths, guests were given gilded sprigs, and mourners still drop it into graves in remembrance.', th: 'เจ้าสาวอังกฤษสอดโรสแมรี่ไว้ในพวงมาลัยวันแต่งงาน แขกได้รับกิ่งโรสแมรี่ปิดทอง และทุกวันนี้คนไว้ทุกข์ยังโยนกิ่งโรสแมรี่ลงหลุมศพเพื่อระลึกถึงผู้ตาย' },
+    ],
+    sources: [ema('Rosmarini folium (rosemary leaf)', 'rosmarini-folium'), grieve('Rosemary', 'r/rosema17'), wiki('Rosemary', 'Rosemary')],
   },
   {
     id: 'thyme',
@@ -747,22 +732,37 @@ export const HERBS: readonly Herb[] = [
       allergies: MINT_FAMILY,
       other: { en: 'For adults and children over 12.', th: 'สำหรับผู้ใหญ่และเด็กอายุเกิน 12 ปี' },
     },
-    sources: [ema('Melissae folium (lemon balm)', 'melissae-folium')],
+    lore: [
+      { en: 'Culpeper said lemon balm makes the heart “merry” and drives out melancholy, and John Evelyn called it “sovereign for the brain, strengthening the memory”.', th: 'คัลเปเปอร์บอกว่าเลมอนบาล์มทำให้ใจเบิกบานและขับความเศร้าหมอง จอห์น เอเวอลินเขียนว่ามันดีต่อสมองและช่วยให้ความจำดี' },
+      { en: 'Carmelite water, a spirit of lemon balm with lemon peel, nutmeg and angelica root, was once famous for nervous headaches.', th: 'น้ำคาร์เมไลต์ ซึ่งเป็นเหล้าเลมอนบาล์มผสมผิวมะนาว ลูกจันทน์เทศ และรากแองเจลิกา เคยมีชื่อเรื่องแก้ปวดหัวจากความเครียด' },
+    ],
+    sources: [ema('Melissae folium (lemon balm)', 'melissae-folium'), grieve('Balm', 'b/balm--02'), wiki('Lemon balm', 'Melissa_officinalis')],
   },
   {
     id: 'elderberry',
-    names: { en: 'Elderberry', th: 'เอลเดอร์เบอร์รี' },
+    names: { en: 'Elder (elderberry and elderflower)', th: 'เอลเดอร์ (ผลเอลเดอร์เบอร์รีและดอก)' },
     latin: 'Sambucus nigra',
     regions: ['europe', 'americas'],
     parts: ['fruit', 'flower'],
-    goodFor: [{ use: 'colds', text: { en: 'Syrup for colds and flu.', th: 'น้ำเชื่อมแก้หวัดและไข้หวัดใหญ่' } }],
-    howUsed: [{ en: 'Berries cooked into a syrup or jam.', th: 'ต้มผลทำน้ำเชื่อมหรือแยม' }],
-    known: { en: 'Early research suggests it may ease cold and flu symptoms. It has not been shown to help with COVID-19.', th: 'งานวิจัยเบื้องต้นบอกว่าอาจช่วยลดอาการหวัดและไข้หวัดใหญ่ แต่ไม่มีหลักฐานว่าช่วยเรื่องโควิด-19' },
+    goodFor: [
+      { use: 'colds', text: { en: 'Berry syrup for colds and flu, and hot elderflower tea at the start of a cold.', th: 'น้ำเชื่อมจากผลแก้หวัดและไข้หวัดใหญ่ และชาดอกเอลเดอร์ร้อนๆ ตอนเริ่มเป็นหวัด' } },
+      { use: 'cooking', text: { en: 'The flowers make elderflower cordial and fritters; the cooked berries make jam.', th: 'ดอกใช้ทำน้ำหวานเอลเดอร์ฟลาวเวอร์และชุบแป้งทอด ผลต้มสุกใช้ทำแยม' } },
+    ],
+    howUsed: [
+      { en: 'Berries cooked into a syrup or jam.', th: 'ต้มผลทำน้ำเชื่อมหรือแยม' },
+      { en: 'Dried flowers steeped as tea, or fresh flowers made into cordial.', th: 'ชงดอกแห้งเป็นชา หรือใช้ดอกสดทำน้ำหวาน' },
+    ],
+    known: { en: 'Early research suggests the berries may ease cold and flu symptoms. They have not been shown to help with COVID-19. Europe’s medicines agency accepts elderflower tea for the early signs of a cold, based on long use only.', th: 'งานวิจัยเบื้องต้นบอกว่าผลอาจช่วยลดอาการหวัดและไข้หวัดใหญ่ แต่ไม่มีหลักฐานว่าช่วยเรื่องโควิด-19 หน่วยงานยาของยุโรปยอมรับชาดอกเอลเดอร์สำหรับอาการหวัดช่วงแรก โดยดูจากการใช้มานานเท่านั้น' },
     safety: {
-      pregnancy: { en: 'Little is known about it in pregnancy.', th: 'ยังไม่รู้ว่าปลอดภัยตอนตั้งครรภ์ไหม' },
-      other: { en: 'Raw or unripe berries, leaves and stems are poisonous. Always cook the berries.', th: 'ผลดิบหรือยังไม่สุก ใบ และก้าน เป็นพิษ ต้องต้มให้สุกทุกครั้ง' },
+      pregnancy: { en: 'Little is known about it in pregnancy.', th: 'ยังไม่รู้ว่าปลอดภัยไหมตอนตั้งครรภ์' },
+      other: { en: 'Raw or unripe berries, leaves and stems are poisonous. Always cook the berries. Elderflower tea as a remedy is for adults and children over 12.', th: 'ผลดิบหรือยังไม่สุก ใบ และก้าน เป็นพิษ ต้องต้มผลให้สุกทุกครั้ง ชาดอกเอลเดอร์ที่ใช้เป็นยาเหมาะกับผู้ใหญ่และเด็กอายุเกิน 12 ปี' },
     },
-    sources: [nccih('Elderberry', 'elderberry')],
+    lore: [
+      { en: 'In England and Scandinavia the elder belongs to the Elder Mother (Hyldemoer in Danish). Before cutting it, woodsmen asked: “Old girl, give me some of thy wood and I will give thee some of mine when I grow into a tree.” Cutting without asking brought bad luck.', th: 'ในอังกฤษและสแกนดิเนเวีย ต้นเอลเดอร์มีแม่เอลเดอร์ (ภาษาเดนมาร์กเรียก Hyldemoer) เฝ้าอยู่ คนตัดไม้ต้องขอก่อนว่า “แม่เฒ่า ขอไม้ให้ข้าบ้าง แล้วเมื่อข้ากลายเป็นต้นไม้ ข้าจะให้ไม้ของข้าคืน” ถ้าตัดโดยไม่ขอจะโชคร้าย' },
+      { en: 'A Danish story tells of a baby in a cradle of elder wood whom the Elder Mother pulled by the legs until it was lifted out.', th: 'เรื่องเล่าของเดนมาร์กว่า เด็กที่นอนในเปลไม้เอลเดอร์ถูกแม่เอลเดอร์ดึงขาไม่หยุด จนกว่าจะอุ้มออกจากเปล' },
+      { en: 'A medieval belief said Judas hanged himself on an elder, so it became a tree of sorrow, and some hedge-cutters would not touch it for fear of bad luck.', th: 'ความเชื่อยุคกลางว่ายูดาสผูกคอตายบนต้นเอลเดอร์ ต้นนี้จึงเป็นต้นไม้แห่งความโศก คนตัดแนวรั้วต้นไม้บางคนไม่กล้าแตะเพราะกลัวโชคร้าย' },
+    ],
+    sources: [nccih('Elderberry', 'elderberry'), ema('Sambuci flos (elder flower)', 'sambuci-flos'), grieve('Elder', 'e/elder-04'), wiki('Elder Mother', 'Elder_Mother')],
   },
   {
     id: 'st-johns-wort',
@@ -778,7 +778,11 @@ export const HERBS: readonly Herb[] = [
       medicines: { en: 'Interacts dangerously with many medicines: birth control pills, warfarin, some antidepressants, heart, HIV, cancer and transplant medicines and some statins. Never take it with other medicine without asking.', th: 'ตีกับยาหลายตัวจนเป็นอันตราย เช่น ยาคุมกำเนิด วาร์ฟาริน ยาต้านซึมเศร้าบางตัว ยาหัวใจ ยาต้านเอชไอวี ยามะเร็ง ยาหลังปลูกถ่ายอวัยวะ และยาลดไขมันบางตัว ห้ามกินคู่กับยาอื่นโดยไม่ถามก่อน' },
       other: { en: 'Can make the skin burn badly in the sun.', th: 'อาจทำให้ผิวไหม้แดดรุนแรง' },
     },
-    sources: [nccih('St. John’s wort', 'st-johns-wort'), ema('Hyperici herba (St John’s wort)', 'hyperici-herba')],
+    lore: [
+      { en: 'It was picked at Midsummer, later St John’s Day (24 June), when its healing and magic were thought strongest, and hung on house and stable doors to keep evil spirits out.', th: 'คนเก็บในช่วงกลางฤดูร้อน ซึ่งต่อมาเป็นวันนักบุญยอห์น (24 มิถุนายน) เพราะเชื่อว่าช่วงนี้ฤทธิ์รักษาและพลังวิเศษแรงที่สุด แล้วแขวนไว้ที่ประตูบ้านและคอกสัตว์เพื่อกันวิญญาณร้าย' },
+      { en: 'Its old Latin name, fuga daemonum, means “demon flight”.', th: 'ชื่อละตินเก่าว่า fuga daemonum แปลว่าทำให้ปีศาจหนี' },
+    ],
+    sources: [nccih('St. John’s wort', 'st-johns-wort'), ema('Hyperici herba (St John’s wort)', 'hyperici-herba'), wiki('Hypericum perforatum', 'Hypericum_perforatum')],
   },
   {
     id: 'valerian',
@@ -814,8 +818,14 @@ export const HERBS: readonly Herb[] = [
       medicines: { en: 'Supplements may raise the risk of bleeding with blood thinners or aspirin. Tell your doctor before surgery.', th: 'อาหารเสริมกระเทียมอาจเพิ่มความเสี่ยงเลือดออกเมื่อกินคู่กับยาละลายลิ่มเลือดหรือแอสไพริน บอกแพทย์ก่อนผ่าตัด' },
       other: { en: 'Raw garlic on the skin can cause burns.', th: 'โปะกระเทียมดิบบนผิวอาจทำให้ผิวไหม้' },
     },
-    sources: [nccih('Garlic', 'garlic')],
+    lore: [
+      { en: 'Central European folk belief held garlic to be a strong guard against demons, werewolves and vampires: it was worn, hung in windows, or rubbed on chimneys and keyholes.', th: 'ความเชื่อพื้นบ้านยุโรปกลางถือว่ากระเทียมกันปีศาจ มนุษย์หมาป่า และแวมไพร์ได้ดี คนจึงพกติดตัว แขวนที่หน้าต่าง หรือถูไว้ที่ปล่องไฟและรูกุญแจ' },
+      { en: 'In China, garlic is hung over the door with mugwort and calamus at the Dragon Boat Festival to ward off bad luck.', th: 'ในจีน เทศกาลไหว้ขนมจ้างคนแขวนกระเทียมไว้เหนือประตูคู่กับมักเวิร์ตและว่านน้ำ เพื่อกันเคราะห์ร้าย' },
+    ],
+    sources: [nccih('Garlic', 'garlic'), wiki('Garlic', 'Garlic'), wiki('Dragon Boat Festival', 'Dragon_Boat_Festival')],
   },
+  // ---------- European folk herbs (europe.ts) ----------
+  ...EUROPE_FOLK,
   // ---------- The Americas ----------
   {
     id: 'echinacea',
