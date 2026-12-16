@@ -8,6 +8,7 @@ import { palaceParagraph, ziweiReading, ziweiText } from './reading'
 import { lunarOf, periodFor, ziweiChart, type MainStar } from './ziwei'
 import { pick, tr, useLang } from '../../i18n/lang'
 import { ZIWEI_WORDS } from './words'
+import { starFull, starPlain, stagePlain, ZIWEI_VIEW } from './plainView'
 import './ziwei.css'
 
 export default function ZiweiView({ chart: base, name }: { chart: ChartResult; name?: string }) {
@@ -39,13 +40,19 @@ export default function ZiweiView({ chart: base, name }: { chart: ChartResult; n
   }
   const ming = chart.palaces[chart.ming]
   const selP = sel !== undefined ? chart.palaces[sel] : undefined
+  const v = ZIWEI_VIEW[lang]
+  const yang = BRANCHES.indexOf(chart.input.yearBranch) % 2 === 0
+  const body = chart.palaces[chart.body]
   const centre = (
     <>
-      <div className="zw-c-title">紫微斗數{name ? ` · ${name}` : ''}</div>
+      <div className="zw-c-title">
+        {v.centreTitle}
+        {name ? ` · ${name}` : ''} <span className="zw-cn">紫微斗數</span>
+      </div>
       <div>
         {chart.birth?.solar} {lang === 'th' && chart.birth ? `${chart.birth.time}${chart.birth.sunTime ? ` (เวลาสุริยะ ${chart.birth.sunTime})` : ''}` : chart.birth?.clock}
       </div>
-      <div>
+      <div className="muted">
         {lang === 'th'
           ? `จันทรคติ ${w.lunarText({ yearStem: chart.input.yearStem, yearBranch: chart.input.yearBranch, month: chart.input.lunarMonth, day: chart.input.lunarDay, isLeap: chart.input.isLeap })} ยาม ${chart.input.hourBranch}`
           : `Lunar ${chart.birth?.lunarText}, ${chart.input.hourBranch} hour`}
@@ -53,52 +60,80 @@ export default function ZiweiView({ chart: base, name }: { chart: ChartResult; n
       <div>
         {tr(chart.input.gender === 'male' ? { en: 'Male', th: 'ชาย' } : { en: 'Female', th: 'หญิง' })}
         {' · '}
-        {BRANCHES.indexOf(chart.input.yearBranch) % 2 === 0
-          ? tr(chart.forward ? { en: 'yang year, periods run clockwise', th: 'ปีหยาง ช่วงอายุเดินตามเข็มนาฬิกา' } : { en: 'yang year, periods run anticlockwise', th: 'ปีหยาง ช่วงอายุเดินทวนเข็มนาฬิกา' })
-          : tr(chart.forward ? { en: 'yin year, periods run clockwise', th: 'ปีหยิน ช่วงอายุเดินตามเข็มนาฬิกา' } : { en: 'yin year, periods run anticlockwise', th: 'ปีหยิน ช่วงอายุเดินทวนเข็มนาฬิกา' })}
+        {v.direction(chart.forward)} <span className="small muted">({v.yinYang(yang)})</span>
       </div>
       <div>
-        <b>{chart.bureau.name}</b> ({w.bureau[chart.bureau.n]}) · 命宮 {ming.stem}
-        {ming.branch} · 身宮 {chart.palaces[chart.body].branch}
+        {v.bureau}: <b>{w.bureau[chart.bureau.n]}</b> <span className="zw-cn">{chart.bureau.name}</span>
       </div>
-      <div>命主 {chart.mingZhu} · 身主 {chart.shenZhu}</div>
+      <div>
+        {v.body}: <b>{v.box[body.name]}</b>{' '}
+        <span className="zw-cn">
+          命宮 {ming.stem}
+          {ming.branch} · 身宮 {body.branch}
+        </span>
+      </div>
+      <div>
+        {v.guides}: {starFull(chart.mingZhu, w)}{lang === 'th' ? ' และ' : ' and '}{starFull(chart.shenZhu, w)}{' '}
+        <span className="zw-cn">
+          命主 {chart.mingZhu} · 身主 {chart.shenZhu}
+        </span>
+      </div>
       <div className="zw-c-now">
-        {lang === 'th' ? `ตอนนี้: ปี ${per.yearStem}${per.yearBranch} อายุแบบจีน ${per.age} ปี` : `Now: ${per.yearStem}${per.yearBranch} year, nominal age ${per.age}`}
+        {v.now(per.age)} <span className="zw-cn">{per.yearStem}{per.yearBranch}</span>
       </div>
     </>
   )
   return (
     <>
       <section className="card zw-chart">
-        <h2>紫微斗數 · {tr({ en: 'Zi Wei Dou Shu', th: 'จื่อเวยโต้วซู่' })}</h2>
+        <h2>
+          {v.title} <span className="small muted">紫微斗數</span>
+        </h2>
         <p className="small muted">
-          {tr({
-            en: 'The twelve palaces sit round the board, each in one earthly branch. The gold outline is your 命宮 (Life palace) and 身 marks your 身宮 (Body palace). Blue shading is your current ten-year period (大限) and green your palace for this Chinese year (流年). Small raised letters show star strength (廟 best to 陷 weakest); coloured badges are the birth-year transformations: 祿 Prosperity, 權 Power, 科 Fame, 忌 Obstacle. Tap a palace for details.',
-            th: 'สิบสองตำหนักเรียงรอบผัง ตำหนักละหนึ่งกิ่งดิน กรอบสีทองคือตำหนักชีวิต (命宮) และ 身 คือตำหนักกาย (身宮) ช่องสีฟ้าคือช่วงสิบปีที่คุณอยู่ตอนนี้ (大限) ช่องสีเขียวคือตำหนักของปีจีนนี้ (流年) ตัวเล็กที่ยกขึ้นบอกกำลังของดาว (廟 ดีที่สุด ไปจนถึง 陷 อ่อนที่สุด) ป้ายสีคือดาวแปรของปีเกิด: 祿 ลาภ 權 อำนาจ 科 ชื่อเสียง 忌 อุปสรรค แตะที่ตำหนักเพื่อดูรายละเอียด',
-          })}
+          {v.intro} <span className="zw-cn">{v.introTerms}</span>
         </p>
         <Board chart={chart} marks={{ decade: per.decade?.pos, year: per.year, minor: per.minor }} selected={sel} onSelect={(p) => setSel(p === sel ? undefined : p)} centre={centre} />
         {selP && (
           <div className="zw-detail">
+            <h3>
+              {w.plainArea[selP.name].short} <span className="zw-cn">{selP.name}</span>
+            </h3>
             <p>{palaceParagraph(chart, selP, w)}</p>
             <ul className="small">
               {selP.stars.map((s) => (
                 <li key={s.name}>
-                  <b>{s.name}</b>{' '}
-                  {s.kind === 'main' ? `${w.mainStar[s.name as MainStar].en}${lang === 'th' ? ' ' : ', '}${w.mainStar[s.name as MainStar].gloss}` : s.kind === 'minor' ? w.minor[s.name] : `${w.aux[s.name].en}: ${w.aux[s.name].text}`}
-                  {s.brightness && ` · ${s.brightness} ${w.bright[s.brightness]}`}
-                  {s.hua && ` · 化${s.hua} ${w.hua[s.hua].en}`}
+                  <b>{starPlain(s.name, w, v, lang)}</b> <span className="zw-cn">{s.name}</span>
+                  {': '}
+                  {s.kind === 'main' ? w.mainStar[s.name as MainStar].gloss : s.kind === 'minor' ? w.minor[s.name] : w.aux[s.name].text}
+                  {s.brightness && (
+                    <>
+                      {' · '}
+                      {v.bright[s.brightness]} <span className="zw-cn">{s.brightness}</span>
+                    </>
+                  )}
+                  {s.hua && (
+                    <>
+                      {' · '}
+                      {v.hua[s.hua]} <span className="zw-cn">化{s.hua}</span>
+                    </>
+                  )}
                 </li>
               ))}
               {selP.changsheng && (
                 <li>
-                  {tr({ en: '長生 cycle', th: 'วงจร 長生' })}: {selP.changsheng} · {tr({ en: '博士 cycle', th: 'วงจร 博士' })}: {selP.boshi}
+                  {v.cycle}: {stagePlain(selP.changsheng, lang)}{' '}
+                  <span className="zw-cn">
+                    長生 {selP.changsheng} · 博士 {selP.boshi}
+                  </span>
                 </li>
               )}
             </ul>
           </div>
         )}
-        <p className="small muted">{w.schoolNote}</p>
+        <details className="tech">
+          <summary>{v.details}</summary>
+          <p className="small muted">{w.schoolNote}</p>
+        </details>
       </section>
       <ReadingView reading={reading} title={tr({ en: 'Profile reading', th: 'คำทำนายดวงกำเนิด' })} />
       <CopyText text={ziweiText(chart, name, today)} />

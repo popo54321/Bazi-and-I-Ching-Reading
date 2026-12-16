@@ -49,3 +49,8 @@
   .saju-char .hanja { font-size: 1.5rem; }
   .saju-table th, .saju-table td { padding: 0.15rem; font-size: 0.75rem; }
 }
+/* Plain words first, the Korean term under them in small grey type */
+.saju-term { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 400; font-family: var(--sans); }
+.saju-table tbody th { overflow-wrap: anywhere; hyphens: auto; }
+.saju-years th { text-align: left; font-weight: 500; color: var(--muted); padding: 0.2rem 0.6rem; }
+.saju-years td { vertical-align: top; }

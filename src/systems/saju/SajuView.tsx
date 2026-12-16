@@ -5,33 +5,55 @@ import { BRANCH_INFO, STEM_INFO, type Element } from '../../core/ganzhi'
 import CopyText from '../CopyText'
 import { BRANCH_KO, ELEMENT_HANJA, ELEMENT_KO, STAGE_KO, STEM_KO, TEN_GOD_KO, elKo, gzKo } from './korean'
 import { sajuReading, sajuText, sajuYearOf } from './reading'
-import { PILLAR_KO, sajuChart, seun } from './saju'
-import { pick, tr, useLang } from '../../i18n/lang'
+import { PILLAR_KO, sajuChart, seun, type SajuChart, type SeunYear } from './saju'
+import { pick, tr, useLang, type Lang } from '../../i18n/lang'
 import { tFor } from '../../core/text'
 import { SAJU_WORDS } from './words'
+import { SAJU_VIEW } from './plainView'
+import { PLAIN_LUCK } from '../../chart/plainLuck'
+import { PLAIN_CHART } from '../../chart/plainChart'
 import './saju.css'
 
 const EL_CLASS: Record<Element, string> = { Wood: 'wood', Fire: 'fire', Earth: 'earth', Metal: 'metal', Water: 'water' }
 
-export default function SajuView({ chart: base, name }: { chart: ChartResult; name?: string }) {
-  const c = useMemo(() => sajuChart(base), [base])
-  const [now] = useState(() => new Date())
-  const [lang] = useLang()
+/** A grey note after the plain words: the Korean term. */
+function Term({ children }: { children: React.ReactNode }) {
+  return <span className="small muted term-note">{children}</span>
+}
+
+/** A row heading: plain words, with the Korean term under them. */
+function Head({ row }: { row: [string, string] }) {
+  return (
+    <th>
+      {row[0]}
+      <span className="saju-term">{row[1]}</span>
+    </th>
+  )
+}
+
+function SajuChartCard({ c, years, yNow, lang }: { c: SajuChart; years: SeunYear[]; yNow: number; lang: Lang }) {
   const w = pick(SAJU_WORDS, lang)
   const t = tFor(lang)
-  const reading = useMemo(() => sajuReading(c, now, lang), [c, now, lang])
-  const yNow = sajuYearOf(now)
-  const years = useMemo(() => seun(c, yNow, 5), [c, yNow])
   const cols = [...c.pillars].reverse() // Korean charts read 시 일 월 년 from left to right
   const y = c.yongsin
   const i = c.base.input
   const corr = c.base.solarCorrectionMinutes
+  const v = SAJU_VIEW[lang]
+  const pl = PLAIN_LUCK[lang]
+  const pc = PLAIN_CHART[lang]
+  const el = (e: Element) => w.elementPlain[e].word
+  const koOnly = (x: string) => x.split(' ')[0]
   return (
-    <>
       <section className="card saju-chart">
-        <h2>사주팔자 · {t('Korean Saju', 'ดวงซาจูเกาหลี')}</h2>
+        <h2>
+          {v.title} <Term>사주팔자</Term>
+        </h2>
         <p>
-          일간 ({t('day master', 'เจ้าชะตา')}) <b className={`el-${EL_CLASS[STEM_INFO[c.dm].element]}`}>{STEM_KO[c.dm]} {c.dm}</b> · {c.strength.ko} ({c.strength.hanja}) · 용신 <b>{elKo(y.yongsin)}</b> {t('by', 'ตามวิธี')} {y.method} · 희신 {elKo(y.huisin)} · 기신 {elKo(y.gisin)}
+          <b className={`el-${EL_CLASS[STEM_INFO[c.dm].element]}`}>{v.dayMaster(el(STEM_INFO[c.dm].element), w.stemPlain[c.dm].image)}</b> {v.strength[c.strength.ko]}{' '}
+          {v.balance(el(y.yongsin), el(y.huisin), el(y.gisin))}{' '}
+          <Term>
+            일간 {STEM_KO[c.dm]} {c.dm} · {c.strength.ko} ({c.strength.hanja}) · 용신 {elKo(y.yongsin)} ({y.method}) · 희신 {elKo(y.huisin)} · 기신 {elKo(y.gisin)}
+          </Term>
         </p>
         <table className="saju-table">
           <thead>
@@ -39,135 +61,206 @@ export default function SajuView({ chart: base, name }: { chart: ChartResult; na
               <th />
               {cols.map((p) => (
                 <th key={p.key}>
-                  {PILLAR_KO[p.key].ko} <span className="small muted">{PILLAR_KO[p.key].hanja}</span>
-                  <div className="small muted">{w.pillarName[p.key]}</div>
+                  {w.pillarName[p.key]}
+                  <span className="saju-term">{pc.column[p.key]}</span>
+                  <span className="saju-term">
+                    {PILLAR_KO[p.key].ko} {PILLAR_KO[p.key].hanja}
+                  </span>
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
             <tr className="small">
-              <th>십성</th>
-              {cols.map((p) => <td key={p.key}>{p.stemGod ? TEN_GOD_KO[p.stemGod].ko : '일간'}</td>)}
+              <Head row={v.rows.god} />
+              {cols.map((p) => (
+                <td key={p.key}>
+                  <b>{p.stemGod ? pl.godShort[p.stemGod] : v.you}</b>
+                  <span className="saju-term">{p.stemGod ? TEN_GOD_KO[p.stemGod].ko : '일간'}</span>
+                </td>
+              ))}
             </tr>
             <tr className="saju-char">
-              <th>천간</th>
+              <Head row={v.rows.stem} />
               {cols.map((p) => (
                 <td key={p.key} className={`el-${EL_CLASS[STEM_INFO[p.stem].element]}`}>
                   <span className="hanja">{p.stem}</span>
-                  <span className="hangul">{STEM_KO[p.stem]}{ELEMENT_KO[STEM_INFO[p.stem].element]}</span>
+                  <span className="hangul">{el(STEM_INFO[p.stem].element)}</span>
+                  <span className="saju-term">
+                    {STEM_KO[p.stem]}
+                    {ELEMENT_KO[STEM_INFO[p.stem].element]}
+                  </span>
                 </td>
               ))}
             </tr>
             <tr className="saju-char">
-              <th>지지</th>
+              <Head row={v.rows.branch} />
               {cols.map((p) => (
                 <td key={p.key} className={`el-${EL_CLASS[BRANCH_INFO[p.branch].element]}`}>
                   <span className="hanja">{p.branch}</span>
-                  <span className="hangul">{BRANCH_KO[p.branch]}{ELEMENT_KO[BRANCH_INFO[p.branch].element]}</span>
+                  <span className="hangul">
+                    {w.animal[p.branch]} · {el(BRANCH_INFO[p.branch].element)}
+                  </span>
+                  <span className="saju-term">
+                    {BRANCH_KO[p.branch]}
+                    {ELEMENT_KO[BRANCH_INFO[p.branch].element]}
+                  </span>
                 </td>
               ))}
             </tr>
             <tr className="small">
-              <th>십성</th>
-              {cols.map((p) => <td key={p.key}>{TEN_GOD_KO[p.branchGod].ko}</td>)}
+              <Head row={v.rows.branchGod} />
+              {cols.map((p) => (
+                <td key={p.key}>
+                  <b>{pl.godShort[p.branchGod]}</b>
+                  <span className="saju-term">{TEN_GOD_KO[p.branchGod].ko}</span>
+                </td>
+              ))}
             </tr>
             <tr className="small">
-              <th>지장간</th>
+              <Head row={v.rows.hidden} />
               {cols.map((p) => (
                 <td key={p.key}>
                   {p.hidden.map((h) => (
-                    <div key={h.role}>
-                      {h.role} {STEM_KO[h.stem]}{h.stem} {h.days}일 <span className="muted">{TEN_GOD_KO[h.god].ko}</span>
+                    <div key={h.role} title={`${v.hiddenRole[h.role]}, ${v.days(h.days)}`}>
+                      {pl.godShort[h.god]}
+                      <span className="saju-term">
+                        {h.role} {STEM_KO[h.stem]}
+                        {h.stem}
+                      </span>
                     </div>
                   ))}
                 </td>
               ))}
             </tr>
             <tr className="small">
-              <th>12운성</th>
+              <Head row={v.rows.stage} />
               {cols.map((p) => (
                 <td key={p.key}>
-                  {STAGE_KO[p.stage].ko} <span className="muted">({w.stageName[p.stage]})</span>
-                  <div className="muted">자좌 {STAGE_KO[p.selfStage].ko}</div>
+                  <b>{pl.phase[p.stage]}</b>
+                  <span className="saju-term">{STAGE_KO[p.stage].ko}</span>
+                  <div>
+                    {v.own}: {pl.phase[p.selfStage]} <span className="saju-term">자좌 {STAGE_KO[p.selfStage].ko}</span>
+                  </div>
                 </td>
               ))}
             </tr>
             <tr className="small">
-              <th>12신살</th>
+              <Head row={v.rows.shinsal} />
               {cols.map((p) => (
                 <td key={p.key}>
-                  {p.byYear} <span className="muted">년</span>
-                  <div>{p.byDay} <span className="muted">일</span></div>
+                  <div>
+                    {v.shinsal[p.byYear]} <span className="saju-term">{v.byYear} · {p.byYear}</span>
+                  </div>
+                  <div>
+                    {v.shinsal[p.byDay]} <span className="saju-term">{v.byDay} · {p.byDay}</span>
+                  </div>
                 </td>
               ))}
             </tr>
           </tbody>
         </table>
-        <p className="small muted">
-          {t(
-            "Korean charts run right to left: 년주 (year) on the right, 시주 (hour) on the left. 십성 (ten gods) are read against the 일간. 지장간 (hidden stems) show 여기, 중기 and 정기 with the days each rules after the month's solar term (월률분야). 12운성 is your 일간's life stage in each branch; 자좌 is each stem's stage in its own branch. 12신살 are counted from the year branch (년) and from the day branch (일).",
-            'ดวงเกาหลีอ่านจากขวาไปซ้าย 년주 (เสาปี) อยู่ขวาสุด 시주 (เสาชั่วโมง) อยู่ซ้ายสุด 십성 (สิบเทพ) อ่านเทียบกับ 일간 지장간 (ก้านแฝง) แสดง 여기 중기 และ 정기 พร้อมจำนวนวันที่แต่ละตัวคุมหลังสารทของเดือน (월률분야) 12운성 คือช่วงชีวิตของ 일간 ในแต่ละกิ่ง ส่วน 자좌 คือช่วงของก้านแต่ละตัวในกิ่งของเสาตัวเอง 12신살 นับจากกิ่งปี (년) และจากกิ่งวัน (일)',
-          )}
-          {c.saryeong && (
-            <>
-              {' '}
-              {lang === 'th'
-                ? `ตอนเกิด ก้านที่คุมเดือน (사령) คือ ${STEM_KO[c.saryeong.stem]}${c.saryeong.stem} (${c.saryeong.role}) วันที่ ${c.saryeong.day} หลัง ${c.saryeong.term}`
-                : `At birth the ruling stem (사령) was ${STEM_KO[c.saryeong.stem]}${c.saryeong.stem} (${c.saryeong.role}), day ${c.saryeong.day} after ${c.saryeong.term}.`}
-            </>
-          )}
-        </p>
+        <p className="small muted">{v.tableNote}</p>
+        <details className="tech">
+          <summary>{v.details}</summary>
+          <p className="small muted">
+            {t(
+              "Korean charts run right to left: 년주 (year) on the right, 시주 (hour) on the left. 십성 (ten gods) are read against the 일간. 지장간 (hidden stems) show 여기, 중기 and 정기 with the days each rules after the month's solar term (월률분야). 12운성 is your 일간's life stage in each branch; 자좌 is each stem's stage in its own branch. 12신살 are counted from the year branch (년) and from the day branch (일).",
+              'ดวงเกาหลีอ่านจากขวาไปซ้าย 년주 (เสาปี) อยู่ขวาสุด 시주 (เสาชั่วโมง) อยู่ซ้ายสุด 십성 (สิบเทพ) อ่านเทียบกับ 일간 지장간 (ก้านแฝง) แสดง 여기 중기 และ 정기 พร้อมจำนวนวันที่แต่ละตัวคุมหลังสารทของเดือน (월률분야) 12운성 คือช่วงชีวิตของ 일간 ในแต่ละกิ่ง ส่วน 자좌 คือช่วงของก้านแต่ละตัวในกิ่งของเสาตัวเอง 12신살 นับจากกิ่งปี (년) และจากกิ่งวัน (일)',
+            )}
+            {c.saryeong && (
+              <>
+                {' '}
+                {lang === 'th'
+                  ? `ตอนเกิด ก้านที่คุมเดือน (사령) คือ ${STEM_KO[c.saryeong.stem]}${c.saryeong.stem} (${c.saryeong.role}) วันที่ ${c.saryeong.day} หลัง ${c.saryeong.term}`
+                  : `At birth the ruling stem (사령) was ${STEM_KO[c.saryeong.stem]}${c.saryeong.stem} (${c.saryeong.role}), day ${c.saryeong.day} after ${c.saryeong.term}.`}
+              </>
+            )}
+          </p>
+        </details>
 
-        <h3>오행 · {t('Five elements', 'ห้าธาตุ')}</h3>
+        <h3>
+          {v.elementsTitle} <Term>오행</Term>
+        </h3>
         <div className="saju-elements">
           {c.elements.map((e) => (
             <div key={e.element} className="saju-el">
-              <span className={`el-${EL_CLASS[e.element]}`}>{ELEMENT_KO[e.element]} {ELEMENT_HANJA[e.element]}</span>
+              <span className={`el-${EL_CLASS[e.element]}`}>
+                {el(e.element)} <span className="term-note small muted">{ELEMENT_KO[e.element]} {ELEMENT_HANJA[e.element]}</span>
+              </span>
               <span className="bar"><span className={`fill bg-${EL_CLASS[e.element]}`} style={{ width: `${Math.min(100, e.percent * 2)}%` }} /></span>
-              <span className="small">{e.count}개 · {e.percent}%</span>
+              <span className="small">{v.seen(e.count)} · {e.percent}%</span>
             </div>
           ))}
         </div>
         <p className="small">
-          득령 {c.strength.deukryeong ? '○' : '×'} · 득지 {c.strength.deukji ? '○' : '×'} · 득세 {c.strength.deukse.yes ? '○' : '×'}
-          {c.strength.deuksi !== null && <> · 득시 {c.strength.deuksi ? '○' : '×'}</>} · {t('support', 'แรงหนุน')} {c.strength.supportPercent}% → <b>{c.strength.ko}</b>. {t('조후 (climate) stems:', 'ก้าน 조후 (ปรับอากาศ):')} {y.johu.map((s) => `${STEM_KO[s]}${s}`).join(' ')}{lang === 'th' ? '' : '.'}
+          {v.tests.season}: {c.strength.deukryeong ? v.tests.yes : v.tests.no} · {v.tests.seat}: {c.strength.deukji ? v.tests.yes : v.tests.no} · {v.tests.numbers}:{' '}
+          {c.strength.deukse.yes ? v.tests.yes : v.tests.no}
+          {c.strength.deuksi !== null && <> · {v.tests.hour}: {c.strength.deuksi ? v.tests.yes : v.tests.no}</>} · {v.support(c.strength.supportPercent)}
+          {v.stop} {v.johu}: {v.list(Array.from(new Set(y.johu.map((s) => el(STEM_INFO[s].element)))))}
+          {v.stop}{' '}
+          <Term>
+            득령 {c.strength.deukryeong ? '○' : '×'} · 득지 {c.strength.deukji ? '○' : '×'} · 득세 {c.strength.deukse.yes ? '○' : '×'}
+            {c.strength.deuksi !== null && <> · 득시 {c.strength.deuksi ? '○' : '×'}</>} → {c.strength.ko} · 조후 {y.johu.map((s) => `${STEM_KO[s]}${s}`).join(' ')}
+          </Term>
         </p>
 
-        <h3>대운 · {t('Ten-year luck', 'ดวงรอบสิบปี')}</h3>
+        <h3>
+          {v.daeunTitle} <Term>대운</Term>
+        </h3>
         <div className="saju-strip">
           {c.daeun.pillars.map((p) => {
             const cur = p.startYear <= yNow && yNow <= p.endYear
             return (
               <div key={p.index} className={`saju-cell v-${p.verdict}${cur ? ' current' : ''}`}>
+                <div className="small">{v.age(p.ageMan)}</div>
                 <div className="small muted">만 {p.ageMan} · 세는 {p.ageKorean}</div>
-                <div className="small">{TEN_GOD_KO[p.stemGod].ko}</div>
+                <div className="small" title={TEN_GOD_KO[p.stemGod].ko}>{pl.godShort[p.stemGod]}</div>
                 <div className="gz"><span className={`el-${EL_CLASS[STEM_INFO[p.stem].element]}`}>{p.stem}</span><span className={`el-${EL_CLASS[BRANCH_INFO[p.branch].element]}`}>{p.branch}</span></div>
-                <div className="small">{STEM_KO[p.stem]}{BRANCH_KO[p.branch]}</div>
-                <div className="small">{TEN_GOD_KO[p.branchGod].ko}</div>
-                <div className="small muted">{STAGE_KO[p.stage].ko}</div>
+                <div className="small muted">{STEM_KO[p.stem]}{BRANCH_KO[p.branch]}</div>
+                <div className="small" title={TEN_GOD_KO[p.branchGod].ko}>{pl.godShort[p.branchGod]}</div>
+                <div className="small muted" title={STAGE_KO[p.stage].ko}>{pl.phase[p.stage]}</div>
                 <div className="small muted">{p.startYear}</div>
               </div>
             )
           })}
         </div>
         <p className="small muted">
+          {v.daeunNote}{' '}
           {lang === 'th'
-            ? `대운 ${c.daeun.forward ? '순행 (เดินหน้า)' : '역행 (ถอยหลัง)'} 대운수 ${c.daeun.daeunsu} ขอบสีเขียวคือช่วงที่ดี ขอบสีแดงคือช่วงที่ต้องระวัง ช่องที่มีกรอบคือช่วงปัจจุบัน`
-            : `대운 ${c.daeun.forward ? '순행 (forwards)' : '역행 (backwards)'}, 대운수 ${c.daeun.daeunsu}. Green edges are helpful periods, red ones need care; the outlined one is now.`}
+            ? `(대운 ${c.daeun.forward ? '순행 เดินหน้า' : '역행 ถอยหลัง'} 대운수 ${c.daeun.daeunsu})`
+            : `(대운 ${c.daeun.forward ? '순행, forwards' : '역행, backwards'}; 대운수 ${c.daeun.daeunsu}.)`}
         </p>
 
-        <h3>세운 · {t('The next five years', 'ห้าปีข้างหน้า')}</h3>
+        <h3>
+          {v.seunTitle} <Term>세운</Term>
+        </h3>
         <table className="saju-years">
+          <thead>
+            <tr className="small">
+              {v.seunCols.map((h) => (
+                <th key={h}>{h}</th>
+              ))}
+            </tr>
+          </thead>
           <tbody>
             {years.map((s) => (
               <tr key={s.year} className={`v-${s.verdict}`}>
                 <td>{s.year}</td>
-                <td>{gzKo(s.stem, s.branch)}</td>
-                <td className="small">{TEN_GOD_KO[s.stemGod].ko} / {TEN_GOD_KO[s.branchGod].ko}</td>
-                <td className="small">{STAGE_KO[s.stage].ko} · {s.byYear}</td>
-                <td className="small">{s.samjae ?? ''}</td>
-                <td className="small">{w.verdictKo[s.verdict]}</td>
+                <td>
+                  {v.sign(el(STEM_INFO[s.stem].element), w.animal[s.branch])} <span className="saju-term">{gzKo(s.stem, s.branch)}</span>
+                </td>
+                <td className="small">
+                  {v.then(pl.godShort[s.stemGod], pl.godShort[s.branchGod])} · {pl.phase[s.stage]} · {v.shinsal[s.byYear]}
+                  {s.samjae && <div>{v.samjae[s.samjae]}</div>}
+                  <span className="saju-term">
+                    {TEN_GOD_KO[s.stemGod].ko} / {TEN_GOD_KO[s.branchGod].ko} · {STAGE_KO[s.stage].ko} · {s.byYear}
+                    {s.samjae ? ` · ${s.samjae}` : ''}
+                  </span>
+                </td>
+                <td className="small">
+                  {w.verdictPlain[s.verdict]} <span className="saju-term">{koOnly(w.verdictKo[s.verdict])}</span>
+                </td>
               </tr>
             ))}
           </tbody>
@@ -186,6 +279,8 @@ export default function SajuView({ chart: base, name }: { chart: ChartResult; na
             </>
           )}
         </p>
+        <details className="tech">
+          <summary>{v.details}</summary>
         <p className="small muted">
           {lang === 'th' ? (
             <>
@@ -197,7 +292,21 @@ export default function SajuView({ chart: base, name }: { chart: ChartResult; na
             </>
           )}
         </p>
+        </details>
       </section>
+  )
+}
+
+export default function SajuView({ chart: base, name }: { chart: ChartResult; name?: string }) {
+  const c = useMemo(() => sajuChart(base), [base])
+  const [now] = useState(() => new Date())
+  const [lang] = useLang()
+  const reading = useMemo(() => sajuReading(c, now, lang), [c, now, lang])
+  const yNow = sajuYearOf(now)
+  const years = useMemo(() => seun(c, yNow, 5), [c, yNow])
+  return (
+    <>
+      <SajuChartCard c={c} years={years} yNow={yNow} lang={lang} />
       <ReadingView reading={reading} title={tr({ en: 'Profile reading', th: 'คำทำนายดวงกำเนิด' })} />
       <CopyText text={sajuText(c, name, now)} />
     </>
