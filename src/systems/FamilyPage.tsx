@@ -1,14 +1,12 @@
 // One family of traditions on one page: the family's story, then each of its
 // cultures with that culture's own look, summary and arts.
-import { useEffect } from 'react'
+import { useState } from 'react'
 import type { ChartResult } from '../chart/engine/chart'
 import { tr } from '../i18n/lang'
 import GroupPage from './GroupPage'
 import { groupInfo, groupText, type FamilyInfo, type GroupId } from './groups'
 import type { SystemId } from './systems'
 import { groupThemeStyle } from './themes'
-
-const scrollTo = (id: string) => requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
 
 export default function FamilyPage({
   family,
@@ -20,7 +18,7 @@ export default function FamilyPage({
   onFocused,
 }: {
   family: FamilyInfo
-  /** The culture asked for; the page scrolls to it when it is not the first. */
+  /** The culture asked for; when it is not the first, the page starts filtered to it. */
   group: GroupId
   chart: ChartResult
   name?: string
@@ -28,10 +26,10 @@ export default function FamilyPage({
   focus?: SystemId | null
   onFocused?: () => void
 }) {
-  useEffect(() => {
-    if (group !== family.groups[0] && !focus) scrollTo(`group-${group}`)
-  }, [group, family, focus])
+  // A filter, not a jump: choosing a culture shows only that culture, so there is no long scroll.
+  const [only, setOnly] = useState<GroupId | 'all'>(() => (group !== family.groups[0] && !focus ? group : 'all'))
   const cultures = family.groups.map(groupInfo)
+  const shown = only === 'all' ? cultures : cultures.filter((g) => g.id === only)
   const label = (g: (typeof cultures)[number]) => groupText(g).name
   return (
     <div className="family-page">
@@ -42,18 +40,27 @@ export default function FamilyPage({
         <p>{tr(family.origin)}</p>
         {cultures.length > 1 && (
           <nav className="jump-bar" aria-label={tr(family.name)}>
-            <span className="small muted">{tr({ en: 'Jump to:', th: 'ไปที่:' })}</span>
+            <span className="small muted">{tr({ en: 'Show:', th: 'แสดง:' })}</span>
+            <button className={`person-chip${only === 'all' ? ' active' : ''}`} aria-pressed={only === 'all'} onClick={() => setOnly('all')}>
+              {tr({ en: 'All', th: 'ทั้งหมด' })}
+            </button>
             {cultures.map((g) => (
-              <button key={g.id} className="person-chip" style={groupThemeStyle(g.id)} onClick={() => scrollTo(`group-${g.id}`)}>
+              <button
+                key={g.id}
+                className={`person-chip${only === g.id ? ' active' : ''}`}
+                aria-pressed={only === g.id}
+                style={groupThemeStyle(g.id)}
+                onClick={() => setOnly(g.id)}
+              >
                 {label(g)} <span className="small">{g.native}</span>
               </button>
             ))}
           </nav>
         )}
       </header>
-      {cultures.map((g) => (
+      {shown.map((g) => (
         <div key={g.id} id={`group-${g.id}`} className="family-culture">
-          <GroupPage group={g} chart={chart} name={name} personId={personId} focus={focus} onFocused={onFocused} />
+          <GroupPage group={g} chart={chart} name={name} personId={personId} focus={focus} onFocused={onFocused} onPickArt={() => setOnly(g.id)} />
         </div>
       ))}
     </div>

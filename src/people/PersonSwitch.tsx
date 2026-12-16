@@ -2,7 +2,7 @@
 // active person, which Readings, Today, Year ahead, Calendar, Good days,
 // Compatibility and Export all follow.
 import { activePerson, personLabel, setActive, usePeople } from './people'
-import { tr } from '../i18n/lang'
+import { tr, getLang } from '../i18n/lang'
 
 const EDIT = '__edit'
 
@@ -21,7 +21,7 @@ export default function PersonSwitch({ onEdit }: { onEdit: () => void }) {
       >
         {s.people.map((p, i) => (
           <option key={p.id} value={p.id}>
-            {personLabel(p, i)}
+            {personLabel(p, i, getLang())}
             {p.id === s.meId ? tr({ en: ' (me)', th: ' (ฉัน)' }) : ''}
           </option>
         ))}

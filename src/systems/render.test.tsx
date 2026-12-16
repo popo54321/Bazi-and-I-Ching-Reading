@@ -36,12 +36,19 @@ const po = computeChart({
 describe('group pages render', () => {
   for (const g of GROUPS) {
     it(g.id, () => {
-      const html = renderToString(<GroupPage group={g} chart={po} name="Po" personId="p1" focus={g.arts[0]} />)
+      const html = renderToString(<GroupPage group={g} chart={po} name="Po" personId="p1" />)
       expect(html).toContain(`together-${g.id}`)
       for (const a of g.arts) expect(html).toContain(`id="art-${a}"`)
       expect(html).toContain('--accent:')
     })
   }
+  it('an art asked for is shown on its own, open, with no long scroll', () => {
+    const g = GROUPS[0]
+    const html = renderToString(<GroupPage group={g} chart={po} name="Po" personId="p1" focus={g.arts[1]} />)
+    expect(html).toContain(`id="art-body-${g.arts[1]}"`)
+    for (const a of g.arts.filter((x) => x !== g.arts[1])) expect(html).not.toContain(`id="art-${a}"`)
+    expect(html).not.toContain(`together-${g.id}`)
+  })
   it('closed sections leave the art out', () => {
     mem.set('bazi.groupOpen.v1', JSON.stringify(['ziwei']))
     const html = renderToString(<GroupPage group={GROUPS[0]} chart={po} personId="p1" />)

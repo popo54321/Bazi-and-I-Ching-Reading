@@ -73,3 +73,4 @@ tr.this-year { background: color-mix(in srgb, var(--accent) 7%, transparent); }
 .art-time-row { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; }
 .art-time-row label { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
 .art-time select { max-width: 100%; }
+.art-time-now { margin: 0.4rem 0 0.2rem; }

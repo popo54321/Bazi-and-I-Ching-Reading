@@ -9,7 +9,7 @@ import { useZiHourRule, type ZiHourRule } from '../shared/settings'
 import { useNameEntry } from '../systems/numerology/names'
 import { usePageArt } from '../systems/pageTheme'
 import CopyText from '../systems/CopyText'
-import { tr, useLang, type Lang } from '../i18n/lang'
+import { tr, useLang, type Lang, getLang } from '../i18n/lang'
 import { tFor } from '../core/text'
 import { thaiList } from '../i18n/thai'
 import { compare, matchText, type Match } from './match'
@@ -182,7 +182,7 @@ export default function MatchPage() {
       {people.map((p, i) =>
         p.id === other?.id ? null : (
           <option key={p.id} value={p.id}>
-            {personLabel(p, i)} · {p.form.date}
+            {personLabel(p, i, getLang())} · {p.form.date}
           </option>
         ),
       )}
@@ -204,7 +204,7 @@ export default function MatchPage() {
         <>
           <div className="controls">
             <p className="small">
-              {t('First person:', 'คนแรก:')} <b>{personLabel(pa, people.indexOf(pa))}</b> <span className="muted">{t('(change at the top of the page)', '(เปลี่ยนได้ที่ด้านบนของหน้า)')}</span>
+              {t('First person:', 'คนแรก:')} <b>{personLabel(pa, people.indexOf(pa), getLang())}</b> <span className="muted">{t('(change at the top of the page)', '(เปลี่ยนได้ที่ด้านบนของหน้า)')}</span>
             </p>
             <label>
               {t('Second person', 'คนที่สอง')} {pick('b', pb.id, pa)}
