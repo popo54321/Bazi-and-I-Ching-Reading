@@ -1,0 +1,87 @@
+// Plain words for the Nine Star Ki chart card on the Readings page: what each
+// number stands for, what the squares mean and why a direction is bad, so the
+// card makes sense without knowing the art. The Japanese terms stay as small notes.
+import type { Lang } from '../../i18n/lang'
+import type { DirectionInfo } from './ninestar'
+
+export interface PlainNineStarView {
+  intro: string
+  /** [plain label, small term] for each number. */
+  main: [string, string]
+  month: [string, string]
+  day: [string, string]
+  tilt: [string, string]
+  boards: string
+  birthYear: (y: number) => string
+  birthMonth: string
+  thisYear: (y: number) => string
+  thisMonth: string
+  status: Record<DirectionInfo['status'], string>
+  you: string
+  good: string
+  avoid: string
+  noGood: string
+  /** Why a direction is bad, keyed by the term at the start of the reason. */
+  why: Record<string, string>
+}
+
+const EN: PlainNineStarView = {
+  intro:
+    'This Japanese art gives everyone a number from one to nine for the year, the month and the day they were born. Each number has its own character. The year starts on 4 February, so a birthday in January or early February counts in the year before.',
+  main: ['How others see you', 'birth-year star 本命星'],
+  month: ['Your inner side', 'birth-month star 月命星'],
+  day: ['Your daily habits', 'birth-day star 日命星'],
+  tilt: ['What drives you underneath', 'tilt palace 傾斜宮'],
+  boards:
+    'Each square below is a direction, with south at the top as on Japanese charts. The number in a square is the star sitting in that direction. Your own number has a gold outline. On the boards for this year and this month, green squares are good directions for trips or a move, and red squares are directions to avoid.',
+  birthYear: (y) => `The year you were born (${y})`,
+  birthMonth: 'The month you were born',
+  thisYear: (y) => `This year (from 4 February ${y})`,
+  thisMonth: 'This month',
+  status: { best: 'best', good: 'good', bad: 'avoid', neutral: '' },
+  you: 'you',
+  good: 'Good directions',
+  avoid: 'Avoid',
+  noGood: 'none',
+  why: {
+    五黄殺: 'the worst direction',
+    暗剣殺: 'trouble from other people',
+    本命殺: 'trouble you bring on yourself',
+    本命的殺: 'plans go off target',
+    歳破: 'clashes with the year',
+    月破: 'clashes with the month',
+  },
+}
+
+const TH: PlainNineStarView = {
+  intro:
+    'ศาสตร์ญี่ปุ่นนี้ให้ทุกคนมีเลขหนึ่งถึงเก้าจากปี เดือน และวันที่เกิด เลขแต่ละตัวมีนิสัยของตัวเอง ปีเริ่มวันที่ 4 กุมภาพันธ์ คนที่เกิดเดือนมกราคมหรือต้นกุมภาพันธ์จึงนับเป็นปีก่อนหน้า',
+  main: ['คนอื่นเห็นคุณแบบไหน', 'ดาวปีเกิด 本命星'],
+  month: ['ตัวตนข้างใน', 'ดาวเดือนเกิด 月命星'],
+  day: ['นิสัยในชีวิตประจำวัน', 'ดาววันเกิด 日命星'],
+  tilt: ['แรงขับลึกๆ ในใจ', 'วังเอียง 傾斜宮'],
+  boards:
+    'แต่ละช่องด้านล่างคือทิศ ทิศใต้อยู่ด้านบนเหมือนผังของญี่ปุ่น เลขในช่องคือดาวที่อยู่ทิศนั้น เลขของคุณมีกรอบสีทอง ในผังปีนี้และเดือนนี้ ช่องสีเขียวคือทิศที่ดีสำหรับเดินทางหรือย้ายบ้าน ช่องสีแดงคือทิศที่ควรเลี่ยง',
+  birthYear: (y) => `ปีที่คุณเกิด (${y})`,
+  birthMonth: 'เดือนที่คุณเกิด',
+  thisYear: (y) => `ปีนี้ (ตั้งแต่ 4 กุมภาพันธ์ ${y})`,
+  thisMonth: 'เดือนนี้',
+  status: { best: 'ดีมาก', good: 'ดี', bad: 'เลี่ยง', neutral: '' },
+  you: 'คุณ',
+  good: 'ทิศที่ดี',
+  avoid: 'ควรเลี่ยง',
+  noGood: 'ไม่มี',
+  why: {
+    五黄殺: 'ทิศที่แย่ที่สุด',
+    暗剣殺: 'เรื่องร้ายจากคนอื่น',
+    本命殺: 'เรื่องร้ายที่ก่อเอง',
+    本命的殺: 'แผนพลาดเป้า',
+    歳破: 'ชงกับปี',
+    月破: 'ชงกับเดือน',
+  },
+}
+
+export const PLAIN_NS_VIEW: Record<Lang, PlainNineStarView> = { en: EN, th: TH }
+
+/** A bad direction's reasons in plain words, from the term each reason starts with. */
+export const plainWhy = (d: DirectionInfo, w: PlainNineStarView) => d.reasons.map((r) => w.why[r.split(' ')[0]] ?? r)

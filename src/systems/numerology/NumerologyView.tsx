@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import type { ChartResult } from '../../chart/engine/chart'
 import ReadingView from '../../reading/ReadingView'
 import CopyText from '../CopyText'
@@ -8,6 +8,7 @@ import { essenceRuns, numerologyChart, numerologyReading, numerologyText } from 
 import { THAI_TABLE, pairKey, phoneCheck, plateCheck } from './thaiNumbers'
 import { pick, tr, useLang } from '../../i18n/lang'
 import { NUMEROLOGY_WORDS, type NumerologyWords } from './words'
+import { PLAIN_NU_VIEW, type PlainNumerologyView, type TileKey } from './plainView'
 import './numerology.css'
 
 const GRID = [
@@ -16,19 +17,19 @@ const GRID = [
   [7, 8, 9],
 ]
 
-function Tile({ title, r, sub, w }: { title: string; r: Reduced; sub: string; w: NumerologyWords }) {
+/** A number tile: the plain title first, the number and what it is about, then the numerologists' name in small grey type. */
+function Tile({ k, r, sub, w, pv }: { k: TileKey; r: Reduced; sub: string; w: NumerologyWords; pv: PlainNumerologyView }) {
   return (
     <div className={`nu-tile${r.master ? ' master' : ''}`}>
-      <span className="nu-tile-title">{title}</span>
+      <span className="nu-tile-title">{pv.tile[k][0]}</span>
       <span className="nu-tile-num">{label(r)}</span>
       <span className="nu-tile-name">{w.bare(r.value)}</span>
-      <span className="small muted">{sub}</span>
-      {r.master && <span className="nu-badge gold">{tr({ en: 'master', th: 'มาสเตอร์' })}</span>}
-      {r.karmic && (
-        <span className="nu-badge red">
-          {tr({ en: 'karmic', th: 'หนี้กรรม' })} {r.karmic}
-        </span>
-      )}
+      <span className="small">{w.theme[r.value]}</span>
+      <span className="nu-term">
+        {pv.tile[k][1]} · {sub}
+      </span>
+      {r.master && <span className="nu-badge gold">{pv.master}</span>}
+      {r.karmic && <span className="nu-badge red">{pv.karmic(r.karmic)}</span>}
     </div>
   )
 }
@@ -42,6 +43,7 @@ export default function NumerologyView({ chart: base, name, personId }: { chart:
   const names = useMemo(() => ({ ...entry, birth: birthField }), [entry, birthField])
   const [lang] = useLang()
   const w = pick(NUMEROLOGY_WORDS, lang)
+  const pv = PLAIN_NU_VIEW[lang]
   const c = useMemo(() => numerologyChart(base, names, new Date(nowMs)), [base, names, nowMs])
   const reading = useMemo(() => numerologyReading(c, lang), [c, lang])
   const f = c.full
@@ -71,7 +73,7 @@ export default function NumerologyView({ chart: base, name, personId }: { chart:
             <input value={entry.thai ?? ''} placeholder="ชื่อ นามสกุล" lang="th" onChange={(e) => save({ thai: e.target.value })} />
           </label>
           <label>
-            {tr({ en: 'Letter Y', th: 'ตัวอักษร Y' })}
+            {pv.yLabel}
             <select value={entry.y ?? 'auto'} onChange={(e) => save({ y: e.target.value as YRule })}>
               <option value="auto">{tr({ en: 'by the usual rule', th: 'ตามหลักทั่วไป' })}</option>
               <option value="vowel">{tr({ en: 'always a vowel', th: 'นับเป็นสระเสมอ' })}</option>
@@ -90,27 +92,22 @@ export default function NumerologyView({ chart: base, name, personId }: { chart:
       </section>
 
       <section className="card nu-chart">
-        <h3>{tr({ en: 'Core numbers', th: 'เลขหลัก' })}</h3>
+        <h3>{pv.coreTitle}</h3>
         <div className="nu-tiles">
-          <Tile w={w} title={w.pos.lifePath} r={c.date.lifePath} sub={tr({ en: 'birth date', th: 'วันเดือนปีเกิด' })} />
+          <Tile w={w} pv={pv} k="lifePath" r={c.date.lifePath} sub={pv.from.date} />
           {f && (
             <>
-              <Tile w={w} title={w.pos.expression} r={f.expression} sub={tr({ en: 'all letters', th: 'ทุกตัวอักษร' })} />
-              <Tile w={w} title={w.pos.soul} r={f.soul} sub={tr({ en: 'vowels', th: 'สระ' })} />
-              <Tile w={w} title={w.pos.personality} r={f.personality} sub={tr({ en: 'consonants', th: 'พยัญชนะ' })} />
-              <Tile w={w} title={tr({ en: 'Maturity', th: 'เลขวุฒิภาวะ' })} r={c.maturity!} sub={tr({ en: 'Life Path + Expression', th: 'เส้นทางชีวิต + แสดงออก' })} />
+              <Tile w={w} pv={pv} k="expression" r={f.expression} sub={pv.from.letters} />
+              <Tile w={w} pv={pv} k="soul" r={f.soul} sub={pv.from.vowels} />
+              <Tile w={w} pv={pv} k="personality" r={f.personality} sub={pv.from.consonants} />
+              <Tile w={w} pv={pv} k="maturity" r={c.maturity!} sub={pv.from.maturity} />
             </>
           )}
-          <Tile w={w} title={w.pos.birthday} r={c.date.birthday} sub={tr({ en: `day ${c.birth.day}`, th: `วันที่ ${c.birth.day}` })} />
-          <Tile w={w} title={tr({ en: 'Attitude', th: 'เลขทัศนคติ' })} r={c.date.attitude} sub={tr({ en: 'month + day', th: 'เดือน + วัน' })} />
-          {f && <Tile w={w} title={tr({ en: 'Balance', th: 'เลขสมดุล' })} r={f.balance} sub={tr({ en: 'initials', th: 'อักษรตัวแรกของแต่ละชื่อ' })} />}
+          <Tile w={w} pv={pv} k="birthday" r={c.date.birthday} sub={pv.from.day(c.birth.day)} />
+          <Tile w={w} pv={pv} k="attitude" r={c.date.attitude} sub={pv.from.attitude} />
+          {f && <Tile w={w} pv={pv} k="balance" r={f.balance} sub={pv.from.initials} />}
         </div>
-        <p className="small muted">
-          {tr({
-            en: 'Master numbers 11, 22 and 33 are kept unreduced (gold). A red mark shows a karmic debt number (13, 14, 16, 19) met on the way down. Month, day and year are reduced separately before adding, and each name is reduced on its own, as Hans Decoz teaches.',
-            th: 'เลขมาสเตอร์ 11, 22 และ 33 เก็บไว้โดยไม่ลดทอน (สีทอง) ป้ายสีแดงคือเลขหนี้กรรม (13, 14, 16, 19) ที่เจอระหว่างลดเลข เดือน วัน และปีลดแยกกันก่อนบวก และแต่ละชื่อลดแยกกัน ตามที่ฮันส์ เดโคซสอน',
-          })}
-        </p>
+        <p className="small muted">{pv.coreNote}</p>
 
         {f && (
           <>
@@ -127,7 +124,7 @@ export default function NumerologyView({ chart: base, name, personId }: { chart:
                     ))}
                   </div>
                   <span className="small muted">
-                    {tr({ en: 'all', th: 'ทั้งหมด' })} {p.all} → {label(p.allR)} · {tr({ en: 'vowels', th: 'สระ' })} {p.vowels} → {label(p.vowelsR)} · {tr({ en: 'consonants', th: 'พยัญชนะ' })} {p.consonants} → {label(p.consonantsR)}
+                    {pv.allLetters} {p.all} → {label(p.allR)} · {tr({ en: 'vowels', th: 'สระ' })} {p.vowels} → {label(p.vowelsR)} · {tr({ en: 'consonants', th: 'พยัญชนะ' })} {p.consonants} → {label(p.consonantsR)}
                   </span>
                 </div>
               ))}
@@ -141,7 +138,9 @@ export default function NumerologyView({ chart: base, name, personId }: { chart:
 
             <div className="nu-row">
               <div>
-                <h3>{tr({ en: 'Inclusion grid', th: 'ตารางนับเลขในชื่อ' })}</h3>
+                <h3>
+                  {pv.gridTitle[0]} <span className="nu-term">{pv.gridTitle[1]}</span>
+                </h3>
                 <div className="nu-grid">
                   {GRID.flat().map((n) => (
                     <div key={n} className={`nu-cell${f.counts[n] === 0 ? ' empty' : ''}${f.hiddenPassion.includes(n) ? ' passion' : ''}`}>
@@ -150,29 +149,26 @@ export default function NumerologyView({ chart: base, name, personId }: { chart:
                     </div>
                   ))}
                 </div>
-                <p className="small muted">
-                  {tr({
-                    en: 'How many letters of each number your name holds. Empty squares are Karmic Lessons; the outlined square is your Hidden Passion.',
-                    th: 'ชื่อของคุณมีตัวอักษรของแต่ละเลขกี่ตัว ช่องว่างคือบทเรียนกรรม ช่องที่มีกรอบคือเลขความหลงใหลซ่อนเร้น',
-                  })}
-                </p>
+                <p className="small muted">{pv.gridNote}</p>
               </div>
               <div className="nu-facts small">
-                <p>
-                  {tr({ en: 'Karmic Lessons', th: 'บทเรียนกรรม' })}: <b>{f.karmicLessons.join(', ') || tr({ en: 'none', th: 'ไม่มี' })}</b>
-                </p>
-                <p>
-                  {tr({ en: 'Hidden Passion', th: 'เลขความหลงใหลซ่อนเร้น' })}: <b>{f.hiddenPassion.join(', ')}</b>
-                </p>
-                <p>
-                  {tr({ en: 'Subconscious Self', th: 'เลขจิตใต้สำนึก' })}: <b>{f.subconscious}</b>
-                </p>
-                <p>
-                  {tr({ en: 'Cornerstone', th: 'อักษรเปิด' })} <b>{f.cornerstone.letter}</b> · {tr({ en: 'Capstone', th: 'อักษรปิด' })} <b>{f.capstone.letter}</b> · {tr({ en: 'First vowel', th: 'สระตัวแรก' })} <b>{f.firstVowel?.letter ?? '–'}</b>
-                </p>
+                <Fact label={pv.lessons}>
+                  {f.karmicLessons.length ? w.list(f.karmicLessons.map((n) => `${n} (${w.lessonBrief(n)})`)) : tr({ en: 'none', th: 'ไม่มี' })}
+                </Fact>
+                <Fact label={pv.passion}>{w.list(f.hiddenPassion.map((n) => `${n} (${w.theme[n]})`))}</Fact>
+                <Fact label={pv.subconscious}>{pv.subconsciousValue(f.subconscious)}</Fact>
+                <Fact label={pv.start}>
+                  {f.cornerstone.letter}
+                </Fact>
+                <Fact label={pv.finish}>
+                  {f.capstone.letter}
+                </Fact>
+                <Fact label={pv.instinct}>
+                  {f.firstVowel?.letter ?? '–'}
+                </Fact>
                 {c.minor && (
                   <p>
-                    {tr({ en: 'Name you use now', th: 'ชื่อที่ใช้อยู่' })}: {w.pos.expression} <b>{label(c.minor.expression)}</b>, {w.pos.soul} <b>{label(c.minor.soul)}</b>, {w.pos.personality} <b>{label(c.minor.personality)}</b>
+                    <b>{pv.nameNow}</b>: {pv.tile.expression[0]} <b>{label(c.minor.expression)}</b>, {pv.tile.soul[0]} <b>{label(c.minor.soul)}</b>, {pv.tile.personality[0]} <b>{label(c.minor.personality)}</b>
                   </p>
                 )}
               </div>
@@ -180,13 +176,19 @@ export default function NumerologyView({ chart: base, name, personId }: { chart:
           </>
         )}
 
-        <h3>{tr({ en: 'Life chapters: Pinnacles and Challenges', th: 'บทชีวิต: ช่วงรุ่งและบททดสอบ' })}</h3>
+        <h3>
+          {pv.chaptersTitle[0]} <span className="nu-term">{pv.chaptersTitle[1]}</span>
+        </h3>
         <table className="nu-table">
           <thead>
             <tr>
-              <th>{tr({ en: 'Ages', th: 'อายุ' })}</th>
-              <th>{tr({ en: 'Pinnacle', th: 'ช่วงรุ่ง' })}</th>
-              <th>{tr({ en: 'Challenge', th: 'บททดสอบ' })}</th>
+              <th>{pv.ages}</th>
+              <th>
+                {pv.brings[0]} <span className="nu-term">{pv.brings[1]}</span>
+              </th>
+              <th>
+                {pv.workOn[0]} <span className="nu-term">{pv.workOn[1]}</span>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -196,74 +198,79 @@ export default function NumerologyView({ chart: base, name, personId }: { chart:
                 <td>
                   <b>{label(p.number)}</b> {w.theme[p.number.value]}
                 </td>
-                <td>{c.date.challenges[i].number.value}</td>
+                <td>
+                  <b>{c.date.challenges[i].number.value}</b> {w.challengeBrief(c.date.challenges[i].number.value)}
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
 
-        <h3>{tr({ en: 'Personal Years', th: 'เลขปีส่วนตัว' })}</h3>
+        <h3>
+          {pv.yearsTitle[0]} <span className="nu-term">{pv.yearsTitle[1]}</span>
+        </h3>
         <div className="nu-years">
           {Array.from({ length: 9 }, (_, k) => c.today.year - 1 + k).map((y) => {
             const py = personalYear(c.birth, y)
             return (
-              <div key={y} className={`nu-year${y === c.today.year ? ' now' : ''}`}>
+              <div key={y} className={`nu-year${y === c.today.year ? ' now' : ''}`} title={w.personalYear[py.value]?.theme}>
                 <span className="small">{y}</span>
                 <b>{cycleLabel(py)}</b>
+                <span className="nu-year-theme">{w.personalYear[py.value]?.theme}</span>
               </div>
             )
           })}
         </div>
-        <p className="small muted">
-          {tr({
-            en: `The Personal Year runs from 1 January (the most common method). This year is ${cycleLabel(c.years[0].py)}; this month is ${cycleLabel(c.pm)}.`,
-            th: `เลขปีส่วนตัวเริ่มนับที่ 1 มกราคม (วิธีที่ใช้กันมากที่สุด) ปีนี้เป็น ${cycleLabel(c.years[0].py)} เดือนนี้เป็น ${cycleLabel(c.pm)}`,
-          })}
-        </p>
+        <p className="small muted">{pv.yearsNote(cycleLabel(c.years[0].py), cycleLabel(c.pm))}</p>
 
         {c.essence.length > 0 && (
           <>
-            <h3>{tr({ en: 'Letter transits and Essence', th: 'อักษรจรและเลขแก่นปี' })}</h3>
-            <table className="nu-table">
-              <thead>
-                <tr>
-                  <th>{tr({ en: 'Age', th: 'อายุ' })}</th>
-                  <th>{tr({ en: 'Physical', th: 'กาย' })}</th>
-                  <th>{tr({ en: 'Mental', th: 'ความคิด' })}</th>
-                  <th>{tr({ en: 'Spiritual', th: 'จิตวิญญาณ' })}</th>
-                  <th>{tr({ en: 'Essence', th: 'แก่นปี' })}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {essenceRuns(c.essence).map((r) => (
-                  <tr key={r.from} className={r.from <= c.age && c.age <= r.to ? 'now' : ''}>
-                    <td>{r.from === r.to ? r.from : `${r.from}–${r.to}`}</td>
-                    <td>{r.e.physical.letter} ({r.e.physical.value})</td>
-                    <td>{r.e.mental.letter} ({r.e.mental.value})</td>
-                    <td>{r.e.spiritual.letter} ({r.e.spiritual.value})</td>
-                    <td>
-                      <b>{label(r.e.essence)}</b>
-                      {r.e.essence.karmic && (
-                        <span className="nu-badge red">
-                          {tr({ en: 'karmic', th: 'หนี้กรรม' })} {r.e.essence.karmic}
-                        </span>
-                      )}
-                    </td>
+            <h3>
+              {pv.essenceTitle[0]} <span className="nu-term">{pv.essenceTitle[1]}</span>
+            </h3>
+            <p className="small muted">{pv.essenceNote}</p>
+            <div className="nu-scroll">
+              <table className="nu-table">
+                <thead>
+                  <tr>
+                    <th>{tr({ en: 'Age', th: 'อายุ' })}</th>
+                    <th>{pv.body}</th>
+                    <th>{pv.mind}</th>
+                    <th>{pv.spirit}</th>
+                    <th>
+                      {pv.yearTheme[0]} <span className="nu-term">{pv.yearTheme[1]}</span>
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {essenceRuns(c.essence).map((r) => (
+                    <tr key={r.from} className={r.from <= c.age && c.age <= r.to ? 'now' : ''}>
+                      <td>{r.from === r.to ? r.from : `${r.from}–${r.to}`}</td>
+                      <td>{r.e.physical.letter} ({r.e.physical.value})</td>
+                      <td>{r.e.mental.letter} ({r.e.mental.value})</td>
+                      <td>{r.e.spiritual.letter} ({r.e.spiritual.value})</td>
+                      <td>
+                        <b>{label(r.e.essence)}</b> {w.theme[r.e.essence.value]}
+                        {r.e.essence.karmic && <span className="nu-badge red">{pv.karmic(r.e.essence.karmic)}</span>}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </>
         )}
       </section>
 
       <section className="card nu-chart">
-        <h3>{tr({ en: 'Chaldean (Cheiro)', th: 'แคลเดียน (ไคโร)' })}</h3>
+        <h3>
+          {pv.chaldeanTitle[0]} <span className="nu-term">{pv.chaldeanTitle[1]}</span>
+        </h3>
         <p>
-          {tr({ en: 'Birth number', th: 'เลขเกิด' })} <b>{c.chaldean.birth.birthNumber}</b> · {tr({ en: 'birth date', th: 'วันเดือนปีเกิด' })} <b>{c.chaldean.birth.destinyCompound}/{c.chaldean.birth.destiny}</b>
+          {pv.fromDay} <b>{c.chaldean.birth.birthNumber}</b> ({w.theme[c.chaldean.birth.birthNumber]}) · {pv.fromDate} <b>{c.chaldean.birth.destinyCompound}/{c.chaldean.birth.destiny}</b> ({w.theme[c.chaldean.birth.destiny]})
           {c.chaldean.name && (
             <>
-              {' '}· {tr({ en: 'name', th: 'ชื่อ' })} {c.chaldean.name.name.toLowerCase().replace(/\b[a-z]/g, (x) => x.toUpperCase())} <b>{c.chaldean.name.compound}/{c.chaldean.name.single}</b>
+              {' '}· {pv.fromName} {c.chaldean.name.name.toLowerCase().replace(/\b[a-z]/g, (x) => x.toUpperCase())} <b>{c.chaldean.name.compound}/{c.chaldean.name.single}</b> ({w.theme[c.chaldean.name.single]})
               {c.chaldean.name.compound !== c.chaldean.name.total && <span className="muted">
                   {' '}
                   ({tr({ en: 'total', th: 'รวม' })} {c.chaldean.name.total})
@@ -272,8 +279,7 @@ export default function NumerologyView({ chart: base, name, personId }: { chart:
           )}
         </p>
         <p className="small muted">
-          {tr({ en: 'Chaldean values', th: 'ค่าแบบแคลเดียน' })}: 1 A I J Q Y · 2 B K R · 3 C G L S · 4 D M T · 5 E H N X · 6 U V W · 7 O Z · 8 F P.{' '}
-          {tr({ en: 'It reads the name you use now; totals over 52 are reduced by adding their digits.', th: 'อ่านจากชื่อที่ใช้อยู่ ผลรวมที่เกิน 52 ลดลงโดยบวกเลขแต่ละหลัก' })}
+          {tr({ en: 'Chaldean values', th: 'ค่าแบบแคลเดียน' })}: 1 A I J Q Y · 2 B K R · 3 C G L S · 4 D M T · 5 E H N X · 6 U V W · 7 O Z · 8 F P. {pv.chaldeanNote}
         </p>
       </section>
 
@@ -287,6 +293,7 @@ export default function NumerologyView({ chart: base, name, personId }: { chart:
 
 function ThaiCard({ c, w }: { c: ReturnType<typeof numerologyChart>; w: NumerologyWords }) {
   const THAI_TOTAL = w.thaiTotal
+  const [lang] = useLang()
   const [kind, setKind] = useState<'phone' | 'plate'>('phone')
   const [value, setValue] = useState('')
   const phone = kind === 'phone' ? phoneCheck(value) : null
@@ -295,7 +302,7 @@ function ThaiCard({ c, w }: { c: ReturnType<typeof numerologyChart>; w: Numerolo
   const meaning = total !== undefined ? THAI_TOTAL[total] : undefined
   return (
     <section className="card nu-chart">
-      <h3>{tr({ en: 'Thai เลขศาสตร์', th: 'เลขศาสตร์แบบไทย' })}</h3>
+      <h3>{tr({ en: 'Thai name numbers', th: 'เลขศาสตร์แบบไทย' })} {lang === 'en' && <span className="nu-term" lang="th">เลขศาสตร์</span>}</h3>
       <p className="small muted">
         {tr({
           en: 'Thai popular practice, separate from Western numerology: every Thai letter, vowel and tone mark has a value from 1 to 9.',
@@ -327,7 +334,7 @@ function ThaiCard({ c, w }: { c: ReturnType<typeof numerologyChart>; w: Numerolo
             </p>
           )}
           <p className="small">
-            {tr({ en: `กาลกิณี letters for a ${w.day(c.thai.kalakini.dayTh)} birth`, th: `อักษรกาลกิณีของคนเกิด${w.day(c.thai.kalakini.dayTh)}` })}: {[...c.thai.kalakini.letters].join(' ')}.{' '}
+            {tr({ en: `Letters a ${w.day(c.thai.kalakini.dayTh)} child should not have in their name (กาลกิณี)`, th: `ตัวอักษรที่คนเกิด${w.day(c.thai.kalakini.dayTh)}ไม่ควรมีในชื่อ (อักษรกาลกิณี)` })}: {[...c.thai.kalakini.letters].join(' ')}.{' '}
             {c.thai.kalakini.found.length ? (
               <span className="bad-text">
                 {tr({ en: 'Found in the name', th: 'พบในชื่อ' })}: {c.thai.kalakini.found.join(' ')}
@@ -338,7 +345,7 @@ function ThaiCard({ c, w }: { c: ReturnType<typeof numerologyChart>; w: Numerolo
           </p>
         </>
       ) : (
-        <p className="small">{tr({ en: 'Enter a Thai name above to see its เลขศาสตร์ sum.', th: 'ใส่ชื่อภาษาไทยด้านบนเพื่อดูผลรวมเลขศาสตร์' })}</p>
+        <p className="small">{tr({ en: 'Enter a Thai name above to see what its letters add up to.', th: 'ใส่ชื่อภาษาไทยด้านบนเพื่อดูว่าตัวอักษรในชื่อรวมได้เท่าไร' })}</p>
       )}
       <details className="small">
         <summary>{tr({ en: 'The letter table', th: 'ตารางค่าตัวอักษร' })}</summary>
@@ -379,7 +386,7 @@ function ThaiCard({ c, w }: { c: ReturnType<typeof numerologyChart>; w: Numerolo
       {total !== undefined && (
         <div className="nu-check">
           <p>
-            {tr({ en: 'Sum', th: 'ผลรวม' })} <b>{total}</b>
+            {tr({ en: 'Total', th: 'ผลรวม' })} <b>{total}</b>
             {plate && plate.letters.length > 0 && (
               <span className="muted">
                 {' '}
@@ -421,5 +428,15 @@ function ThaiCard({ c, w }: { c: ReturnType<typeof numerologyChart>; w: Numerolo
         {tr({ en: 'This is Thai popular practice, for fun and reflection.', th: 'เป็นความเชื่อแบบไทย ไว้ดูเล่นและคิดตาม' })}
       </p>
     </section>
+  )
+}
+
+/** One line of the name facts: the plain label, the value, then the numerologists' name in small grey type. */
+function Fact({ label, children }: { label: [string, string]; children: ReactNode }) {
+  return (
+    <p>
+      <b>{label[0]}</b>: {children}
+      <span className="nu-term">{label[1]}</span>
+    </p>
   )
 }

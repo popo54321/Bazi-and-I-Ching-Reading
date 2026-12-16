@@ -20,3 +20,12 @@
 .ns-cal .day.feel-bad { border-left: 4px solid var(--fire); }
 .ns-month { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: 0.8rem; }
 .ns-month p { flex: 1; min-width: 220px; }
+.ns-grid.plain .ns-big { font-size: 1.2rem; line-height: 1.1; }
+.ns-grid.plain .ns-ja { font-size: 0.6rem; color: var(--muted); font-family: var(--cjk); }
+.ns-grid.plain .ns-word { font-size: 0.6rem; font-weight: 600; line-height: 1.1; }
+.ns-facts { list-style: none; padding: 0; margin: 0.4rem 0; }
+.ns-facts li { margin: 0.25rem 0; }
+.ns-term { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 400; }
+.ns-dirs { margin: 0.3rem 0 0; max-width: 13rem; }
+.ns-dirs .good-text { color: var(--wood); }
+.ns-dirs .bad-text { color: var(--fire); }

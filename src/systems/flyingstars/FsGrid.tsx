@@ -3,6 +3,7 @@ import { MOUNTAINS, ROWS, mountainLabel, norm, type NatalChart } from './flyings
 import type { Sector } from './home'
 import { pick, tr, useLang } from '../../i18n/lang'
 import { FLYINGSTARS_WORDS } from './words'
+import { PLAIN_FS_VIEW, cellKind } from './plainView'
 
 
 const col = (s: Star) => ({ color: STARS[s].hex })
@@ -11,6 +12,7 @@ const col = (s: Star) => ({ color: STARS[s].hex })
 export function NatalGrid({ chart, sectors, year, month, selected, onPick }: { chart: NatalChart; sectors?: Sector[]; year?: Board; month?: Board; selected?: Palace; onPick?: (p: Palace) => void }) {
   const [lang] = useLang()
   const P = pick(FLYINGSTARS_WORDS, lang).palace
+  const pv = PLAIN_FS_VIEW[lang]
   const th = lang === 'th'
   return (
     <div className="fs-grid" role="grid" aria-label={tr({ en: 'Flying star chart, south at the top', th: 'ผังดาวเหิน ทิศใต้อยู่ด้านบน' }, lang)}>
@@ -18,12 +20,19 @@ export function NatalGrid({ chart, sectors, year, month, selected, onPick }: { c
         const s = sectors?.find((x) => x.palace === p)
         const side = p === chart.facing.palace ? 'facing' : p === chart.sitting.palace ? 'sitting' : ''
         return (
-          <button key={p} type="button" className={`fs-cell ${s ? `v-${s.tone}` : ''} ${side} ${selected === p ? 'selected' : ''}`} onClick={() => onPick?.(p)} title={P[p]}>
-            <span className="fs-dir">{p === 'C' ? tr({ en: 'centre', th: 'กลาง' }, lang) : P[p]}{side === 'facing' ? tr({ en: ' · front', th: ' · หน้า' }, lang) : side === 'sitting' ? tr({ en: ' · back', th: ' · หลัง' }, lang) : ''}</span>
+          <button key={p} type="button" className={`fs-cell ${s ? `v-${s.tone}` : ''} ${side} ${selected === p ? 'selected' : ''}`} onClick={() => onPick?.(p)} title={s ? `${P[p]}: ${pv.cellSentence[cellKind(s, p)]}` : P[p]}>
+            <span className="fs-dir">{p === 'C' ? tr({ en: 'centre', th: 'กลาง' }, lang) : P[p]}{side === 'facing' ? ` · ${pv.front}` : side === 'sitting' ? ` · ${pv.back}` : ''}</span>
             <span className="fs-top">
               <b className="fs-m" style={col(chart.mountainStars[p])} title={tr({ en: 'mountain star 山星', th: 'ดาวภูเขา 山星' }, lang)}>{chart.mountainStars[p]}</b>
               <b className="fs-f" style={col(chart.facingStars[p])} title={tr({ en: 'facing star 向星', th: 'ดาวหน้าบ้าน 向星' }, lang)}>{chart.facingStars[p]}</b>
             </span>
+            {s && (
+              <span className="fs-word">
+                {pv.cell[cellKind(s, p)][0]}
+                {pv.cell[cellKind(s, p)][1] && <br />}
+                {pv.cell[cellKind(s, p)][1]}
+              </span>
+            )}
             <span className="fs-base" title={tr({ en: 'base star 運星', th: 'ดาวยุค 運星' }, lang)}>{chart.base[p]}</span>
             {(year || month) && (
               <span className="fs-visit">
