@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { renderToString } from 'react-dom/server'
 import LearnPage from './LearnPage'
 import { ARTICLES, ARTICLES_TH, articlesFor } from './articles'
+import { itemText } from './types'
 
 // Server rendering reads the language from the server snapshot (always English), so the page test forces Thai here.
 vi.mock('../i18n/lang', async (orig) => {
@@ -35,7 +36,7 @@ describe('About the arts in Thai', () => {
   it('is written in Thai', () => {
     for (const a of ARTICLES_TH) {
       expect(thai(a.name), a.id).toBeGreaterThan(0)
-      for (const s of [a.summary, ...a.sections.flatMap((x) => [x.heading, ...(x.list ?? [])]), ...a.terms.map((t) => t.meaning)]) {
+      for (const s of [a.summary, ...a.sections.flatMap((x) => [x.heading, ...(x.list ?? []).map(itemText)]), ...a.terms.flatMap((t) => [t.plain, t.meaning])]) {
         expect(s, a.id).not.toMatch(ENGLISH)
         expect(thai(s), `${a.id}: ${s}`).toBeGreaterThan(0)
       }

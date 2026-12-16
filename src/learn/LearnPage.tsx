@@ -54,15 +54,28 @@ function ArticleView({ a, lang }: { a: Article; lang: Lang }) {
 
       {a.sections.map((s, k) => (
         <section key={k} id={anchor(a, k)} className="card learn-section">
-          <h3>{s.heading}</h3>
+          <h3>
+            {s.heading}
+            {s.term ? <span className="small muted learn-term learn-head-term">{s.term}</span> : null}
+          </h3>
           {s.paras.map((p, j) => (
             <p key={j}>{p}</p>
           ))}
           {s.list && (
             <ul>
-              {s.list.map((x, j) => (
-                <li key={j}>{x}</li>
-              ))}
+              {s.list.map((x, j) =>
+                typeof x === 'string' ? (
+                  <li key={j}>{x}</li>
+                ) : (
+                  <li key={j}>
+                    <span className="learn-lead">
+                      <b>{x.lead}</b>
+                      {x.term ? <span className="small muted learn-term"> {x.term}</span> : null}
+                    </span>
+                    {x.text}
+                  </li>
+                ),
+              )}
             </ul>
           )}
         </section>
@@ -74,7 +87,9 @@ function ArticleView({ a, lang }: { a: Article; lang: Lang }) {
           <dl className="learn-terms">
             {a.terms.map((t) => (
               <div key={t.term}>
-                <dt>{t.term}</dt>
+                <dt>
+                  {t.plain} <span className="small muted learn-term">{t.term}</span>
+                </dt>
                 <dd>{t.meaning}</dd>
               </div>
             ))}
