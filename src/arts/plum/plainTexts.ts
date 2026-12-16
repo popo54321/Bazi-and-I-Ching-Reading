@@ -16,9 +16,6 @@ export function gistPlain(gist: string, name: string): string {
   const body = m && strip(m[1]) === strip(name) ? m[2] : gist
   return sentences(body.charAt(0).toUpperCase() + body.slice(1))
 }
-const low = (t: string) => t.charAt(0).toLowerCase() + t.slice(1)
-/** The first clause of an advice line, lower-cased, for use mid-sentence. */
-export const firstClause = (t: string) => low(t.split(/[;.]/)[0].trim())
 
 export const OUTLOOK_PLAIN: Record<Tone, { word: string; line: string }> = {
   good: { word: 'good', line: 'Overall, the signs are good.' },

@@ -79,7 +79,7 @@ export const ART_ORDER: ArtId[] = [...ORDER.info]
 export const GRADE_POINTS: Record<Grade, number> = { Excellent: 3, Good: 2, Fair: 1, Avoid: -2 }
 
 /** A grade from a score: blocked days are Avoid whatever the score. */
-export function gradeOf(score: number, blocked: boolean, cut: [number, number, number]): Grade {
+function gradeOf(score: number, blocked: boolean, cut: [number, number, number]): Grade {
   if (blocked) return 'Avoid'
   return score >= cut[0] ? 'Excellent' : score >= cut[1] ? 'Good' : score >= cut[2] ? 'Fair' : 'Avoid'
 }

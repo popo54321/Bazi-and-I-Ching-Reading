@@ -11,7 +11,7 @@ import { ASPECT_TEXT, DIGNITY_TEXT, DIRECTION_EN, HOUSE_TEXT, KALA_TEXT, LETTERS
 import { TH } from './words.th.ts'
 import type { Point, ThaiWords } from './words.types.ts'
 
-export type { Point, PlainLink, TransitHit, WeekdayWords, ThaiWords } from './words.types.ts'
+export type { Point, PlainLink, ThaiWords } from './words.types.ts'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const fmtDate = (d: YMD) => `${d.day} ${MONTHS[d.month - 1]} ${d.year}`

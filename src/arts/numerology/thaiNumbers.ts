@@ -18,14 +18,14 @@ const ROWS: [number, string][] = [
   [8, 'ยผฝพฟ' + '็'],
   [9, 'ฏฐ' + 'ไ' + '์'],
 ]
-export const THAI_VALUE: Record<string, number> = {}
+const THAI_VALUE: Record<string, number> = {}
 for (const [v, chars] of ROWS) for (const c of chars) THAI_VALUE[c] = v
 export const THAI_TABLE = ROWS.map(([v, chars]) => ({ value: v, chars: [...chars] }))
 
 /** Thai letters with no agreed value in the common tables (left out of the sum, and shown). */
 const isThaiLetter = (c: string) => /[ก-๎]/.test(c) && !/[๐-๙]/.test(c)
 
-export interface ThaiWord {
+interface ThaiWord {
   word: string
   letters: { ch: string; value: number }[]
   total: number
@@ -64,7 +64,7 @@ export function thaiName(name: string): ThaiName | null {
 // ---------- กาลกิณี letters ----------
 
 /** Thai letters of each weekday planet in ทักษา. Group 1 (Sun) is all vowels and อ. */
-export const PLANET_LETTERS: Record<S.DayPlanet, string> = {
+const PLANET_LETTERS: Record<S.DayPlanet, string> = {
   1: 'อะาำิีึืุูเแโใไัฤฦ',
   2: 'กขฃคฅฆง',
   3: 'จฉชซฌญ',

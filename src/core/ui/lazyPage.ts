@@ -10,7 +10,7 @@ const RELOAD_KEY = 'atlas-page-reload'
  * A tab left open across a deploy asks for page files that no longer exist.
  * Reload once to fetch the new version; a second failure shows the error box.
  */
-export function reloadOnce<T>(load: () => Promise<T>): Promise<T> {
+function reloadOnce<T>(load: () => Promise<T>): Promise<T> {
   return load().then(
     (m) => {
       sessionStorage.removeItem(RELOAD_KEY)

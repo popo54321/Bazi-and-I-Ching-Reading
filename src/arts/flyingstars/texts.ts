@@ -3,7 +3,6 @@ import type { FormationId, MansionStar, Timeliness } from './flyingstars.ts'
 
 export const PALACE_EN: Record<Palace, string> = { C: 'centre', NW: 'north-west', W: 'west', NE: 'north-east', S: 'south', N: 'north', SW: 'south-west', E: 'east', SE: 'south-east' }
 export const PALACE_ZH: Record<Palace, string> = { C: '中宮', NW: '乾', W: '兌', NE: '艮', S: '離', N: '坎', SW: '坤', E: '震', SE: '巽' }
-export const ELEMENT_EN: Record<Element, string> = { water: 'Water', wood: 'Wood', fire: 'Fire', earth: 'Earth', metal: 'Metal' }
 
 export interface FlyingStarText {
   zh: string
@@ -86,7 +85,6 @@ export const PAIR_TEXT: Record<string, string> = {
   '8-9': 'Fire feeds earth: celebrations, weddings and good news',
   '9-9': 'Double fire: brightness and fame, but too much heat brings temper and fire risk',
 }
-export const pairText = (a: Star, b: Star) => PAIR_TEXT[`${Math.min(a, b)}-${Math.max(a, b)}`]
 
 export const FORMATION_TEXT: Record<FormationId, { zh: string; en: string; text: string; good: boolean | null }> = {
   wangShanWangXiang: { zh: '旺山旺向', en: 'Prosperous mountain, prosperous facing', good: true, text: 'The period\'s star sits as mountain star at the back and as facing star at the front, exactly where each belongs. This is the best layout: health and people at the back, money at the front. Keep the back solid (a wall or higher ground) and the front open.' },

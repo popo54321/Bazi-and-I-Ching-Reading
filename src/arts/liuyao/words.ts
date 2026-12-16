@@ -7,7 +7,7 @@ import { ORACLE_TONE_WORD, wordsIn } from '../../core/tone/index.ts'
 import { TH } from './words.th.ts'
 import type { LiuyaoWords } from './words.types.ts'
 
-export type { Season, KeyName, LiuyaoWords } from './words.types.ts'
+export type { LiuyaoWords } from './words.types.ts'
 
 export const EN: LiuyaoWords = {
   element: { Wood: 'Wood', Fire: 'Fire', Earth: 'Earth', Metal: 'Metal', Water: 'Water' },

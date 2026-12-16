@@ -8,10 +8,10 @@ import { EN, PLUM_WORDS } from './words.ts'
 
 const GEN_BY: Record<Element, Element> = { Wood: 'Water', Fire: 'Wood', Earth: 'Fire', Metal: 'Earth', Water: 'Metal' }
 const tri = (t: Trigram) => `${t.zh} ${t.en} (${t.element} ${ELEMENT_CN[t.element]})`
-export const hexName = (h: Hexagram) => `${h.fullZh} (No. ${h.num}, ${h.en})`
+const hexName = (h: Hexagram) => `${h.fullZh} (No. ${h.num}, ${h.en})`
 const toneOf = (r: Relation) => ({ good: 'favourable', mixed: 'mixed', poor: 'challenging' } as const)[RELATION_INFO[r].tone]
 
-export const OUTLOOK_EN = EN.outlook
+const OUTLOOK_EN = EN.outlook
 
 export function plumReading(r: PlumReading, topic: Topic = 'general', question?: string, lang: Lang = 'en'): Reading {
   const w = pick(PLUM_WORDS, lang)

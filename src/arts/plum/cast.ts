@@ -10,7 +10,7 @@ import type { OracleTone } from '../../core/tone/index.ts'
 
 export type CastMethod = CastInput['method']
 
-export interface TimeCastInput {
+interface TimeCastInput {
   method: 'time'
   /** Local clock time where the question is asked. */
   year: number
@@ -20,7 +20,7 @@ export interface TimeCastInput {
   minute: number
 }
 
-export interface NumbersCastInput {
+interface NumbersCastInput {
   method: 'numbers'
   /** First number gives the upper trigram, second the lower. */
   a: number
@@ -29,7 +29,7 @@ export interface NumbersCastInput {
   addHour?: { year: number; month: number; day: number; hour: number; minute: number }
 }
 
-export interface ThreeNumbersCastInput {
+interface ThreeNumbersCastInput {
   method: 'three-numbers'
   /** Upper trigram, lower trigram, moving line. */
   a: number
@@ -37,7 +37,7 @@ export interface ThreeNumbersCastInput {
   c: number
 }
 
-export interface CountCastInput {
+interface CountCastInput {
   method: 'count'
   /** How many things were seen, or sounds heard (物數占, 聲音占). */
   n: number
@@ -45,7 +45,7 @@ export interface CountCastInput {
   addHour: Moment
 }
 
-export interface SignCastInput {
+interface SignCastInput {
   method: 'sign'
   /** A sign from SIGN_GROUPS, as "group:index". */
   sign: string
@@ -54,7 +54,7 @@ export interface SignCastInput {
   addHour: Moment
 }
 
-export interface WordCastInput {
+interface WordCastInput {
   method: 'word'
   /** A word, name or phrase (字占). */
   text: string
@@ -63,7 +63,7 @@ export interface WordCastInput {
 export type CastInput = TimeCastInput | NumbersCastInput | ThreeNumbersCastInput | CountCastInput | SignCastInput | WordCastInput
 
 /** The sign a "group:index" key names. */
-export function signOf(key: string) {
+function signOf(key: string) {
   const [g, i] = key.split(':')
   return SIGN_GROUPS.find((x) => x.id === g)?.signs[Number(i)]
 }
@@ -76,7 +76,7 @@ export const mod = (n: number, m: number): number => {
 /** Branch number 子=1 … 亥=12. */
 export const branchNumber = (b: Branch): number => BRANCHES.indexOf(b) + 1
 
-export interface LunarTime {
+interface LunarTime {
   yearBranch: Branch
   /** Lunar month 1–12 (a leap month counts as its ordinary month). */
   lunarMonth: number
@@ -85,7 +85,7 @@ export interface LunarTime {
   label: string
 }
 
-export function lunarTime(t: { year: number; month: number; day: number; hour: number; minute: number }): LunarTime {
+function lunarTime(t: { year: number; month: number; day: number; hour: number; minute: number }): LunarTime {
   const lunar = Solar.fromYmdHms(t.year, t.month, t.day, t.hour, t.minute, 0).getLunar()
   const yearBranch = lunar.getYearZhi() as Branch
   const hourBranch = lunar.getTimeZhi() as Branch
@@ -223,7 +223,7 @@ const CONTROLS: Record<Element, Element> = { Wood: 'Earth', Earth: 'Water', Wate
 
 export type Relation = 'same' | 'other-generates-body' | 'body-generates-other' | 'body-controls-other' | 'other-controls-body'
 
-export function relationToBody(body: Element, other: Element): Relation {
+function relationToBody(body: Element, other: Element): Relation {
   if (body === other) return 'same'
   if (GENERATES[other] === body) return 'other-generates-body'
   if (GENERATES[body] === other) return 'body-generates-other'
@@ -252,7 +252,7 @@ export const STRENGTH_EN: Record<Strength, string> = {
   死: 'Weak (controlled by the season)',
 }
 
-export function seasonalStrength(element: Element, seasonElement: Element): Strength {
+function seasonalStrength(element: Element, seasonElement: Element): Strength {
   if (element === seasonElement) return '旺'
   if (GENERATES[seasonElement] === element) return '相'
   if (GENERATES[element] === seasonElement) return '休'
@@ -260,16 +260,7 @@ export function seasonalStrength(element: Element, seasonElement: Element): Stre
   return '死'
 }
 
-/** Lunar month 1 = 寅 month. */
-export const monthBranch = (lunarMonth: number): Branch => BRANCHES[(lunarMonth + 1) % 12]
-
 // ---- Full reading ----
-
-export interface TrigramRole {
-  trigram: Trigram
-  role: 'body' | 'use' | 'mutual-lower' | 'mutual-upper' | 'changed'
-  relation?: Relation
-}
 
 export interface PlumReading {
   input: CastInput
@@ -295,7 +286,7 @@ export interface PlumReading {
 export type Moment = { year: number; month: number; day: number; hour: number; minute: number }
 
 /** Month branch by the solar terms, which sets each element's seasonal strength. */
-export function seasonBranch(t: Moment): Branch {
+function seasonBranch(t: Moment): Branch {
   return Solar.fromYmdHms(t.year, t.month, t.day, t.hour, t.minute, 0).getLunar().getMonthZhiExact() as Branch
 }
 

@@ -34,12 +34,12 @@ import { mod, type MainStar } from '../arts/ziwei/stars.ts'
 import { periodFor } from '../arts/ziwei/flow.ts'
 import type { ArtId } from '../arts/types.ts'
 
-export interface Fact {
+interface Fact {
   label: string
   value: string
 }
 
-export interface ArtSummary {
+interface ArtSummary {
   id: ArtId
   name: string
   native: string
@@ -49,7 +49,7 @@ export interface ArtSummary {
 
 export type NoteKind = 'agree' | 'differ' | 'note'
 
-export interface TogetherNote {
+interface TogetherNote {
   kind: NoteKind
   title: string
   text: string

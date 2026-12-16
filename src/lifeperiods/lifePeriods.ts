@@ -20,7 +20,6 @@ import { safe } from '../core/text/index.ts'
 import type { YMD } from '../core/time/index.ts'
 import { LP_WORDS, type LpArt, type LpTone, type LpWords } from './words.ts'
 
-export type { LpArt, LpTone } from './words.ts'
 
 /** One stretch, from and to in decimal years (2026.5 is about the start of July 2026). */
 export interface LpSpan {

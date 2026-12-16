@@ -5,19 +5,19 @@ import { GANA_TH, TARA_TH } from './texts.th.ts'
 import type { Graha } from './vedic.ts'
 import type { VedicMatchPlainWords, VedicMatchWords } from './matchWords.ts'
 
-export const VARNA = ['กษัตริย์', 'แพศย์', 'ศูทร', 'พราหมณ์']
-export const VASHYA = ['สัตว์สี่เท้า', 'มนุษย์', 'สัตว์น้ำ', 'สัตว์ป่า', 'แมลง']
+const VARNA = ['กษัตริย์', 'แพศย์', 'ศูทร', 'พราหมณ์']
+const VASHYA = ['สัตว์สี่เท้า', 'มนุษย์', 'สัตว์น้ำ', 'สัตว์ป่า', 'แมลง']
 /** The ตารา names as the Vedic calendar writes them (ชันมะ, สัมปัต and so on). */
-export const TARA = TARA_TH.map((t) => t.name)
-export const YONI = ['ม้า', 'ช้าง', 'แกะ', 'งู', 'สุนัข', 'แมว', 'หนู', 'วัว', 'ควาย', 'เสือ', 'กวาง', 'ลิง', 'พังพอน', 'สิงโต']
+const TARA = TARA_TH.map((t) => t.name)
+const YONI = ['ม้า', 'ช้าง', 'แกะ', 'งู', 'สุนัข', 'แมว', 'หนู', 'วัว', 'ควาย', 'เสือ', 'กวาง', 'ลิง', 'พังพอน', 'สิงโต']
 /** "เทวคณะ (นิสัยแบบเทวดา)" and so on: the name and gloss from the Vedic word set, without its description. */
-export const GANA = (['Deva', 'Manushya', 'Rakshasa'] as const).map((g) => GANA_TH[g].slice(0, GANA_TH[g].indexOf(')') + 1))
-export const NADI = ['อาทิ', 'มัธยะ', 'อันตยะ']
+const GANA = (['Deva', 'Manushya', 'Rakshasa'] as const).map((g) => GANA_TH[g].slice(0, GANA_TH[g].indexOf(')') + 1))
+const NADI = ['อาทิ', 'มัธยะ', 'อันตยะ']
 const NAKSHATRA = NAKSHATRA_TH
 const GRAHA: Record<Graha, string> = {
   Sun: 'ดาวอาทิตย์', Moon: 'ดาวจันทร์', Mars: 'ดาวอังคาร', Mercury: 'ดาวพุธ', Jupiter: 'ดาวพฤหัสบดี', Venus: 'ดาวศุกร์', Saturn: 'ดาวเสาร์', Rahu: 'ราหู', Ketu: 'เกตุ',
 } as Record<Graha, string>
-export const KOOTA = { Varna: 'วรรณะ', Vashya: 'วัศยะ', Tara: 'ตารา', Yoni: 'โยนิ', 'Graha Maitri': 'เคราะห์ไมตรี', Gana: 'คณะ', Bhakoot: 'ภกูฏ', Nadi: 'นาฑี' } as const
+const KOOTA = { Varna: 'วรรณะ', Vashya: 'วัศยะ', Tara: 'ตารา', Yoni: 'โยนิ', 'Graha Maitri': 'เคราะห์ไมตรี', Gana: 'คณะ', Bhakoot: 'ภกูฏ', Nadi: 'นาฑี' } as const
 /** The Moon-sign lords in the plain words (the seven planets that rule signs). */
 const PLAIN_GRAHA: Record<string, string> = { Sun: 'ดาวอาทิตย์', Moon: 'ดาวจันทร์', Mars: 'ดาวอังคาร', Mercury: 'ดาวพุธ', Jupiter: 'ดาวพฤหัสบดี', Venus: 'ดาวศุกร์', Saturn: 'ดาวเสาร์' }
 const grahaTh = (g: Graha) => PLAIN_GRAHA[g] ?? g

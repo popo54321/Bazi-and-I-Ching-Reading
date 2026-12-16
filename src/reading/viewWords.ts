@@ -2,9 +2,8 @@
 import type { ReadingViewWords } from './viewWords.types.ts'
 import { TH } from './viewWords.th.ts'
 
-export type { ReadingViewWords } from './viewWords.types.ts'
 
-export const EN: ReadingViewWords = {
+const EN: ReadingViewWords = {
   howToShowThe: 'How to show the reading',
   plainEnglish: 'Plain English',
   fullDetail: 'Full detail',

@@ -2,9 +2,8 @@
 import type { YearaheadPageWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
-export type { YearaheadPageWords } from './words.types.ts'
 
-export const EN: YearaheadPageWords = {
+const EN: YearaheadPageWords = {
   thisMonth: ' (this month)',
   ofSayGood: (good, rated, x) => `${good} of ${rated} say good${x}`,
   howToReadThe: 'How to read the marks.',

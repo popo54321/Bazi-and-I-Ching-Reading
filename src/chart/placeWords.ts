@@ -2,9 +2,8 @@
 import type { PlaceWords } from './placeWords.types.ts'
 import { TH } from './placeWords.th.ts'
 
-export type { PlaceWords } from './placeWords.types.ts'
 
-export const EN: PlaceWords = {
+const EN: PlaceWords = {
   searching: 'Searching…',
 }
 

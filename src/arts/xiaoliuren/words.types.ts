@@ -2,7 +2,7 @@
 // from here, so the English and Thai files no longer import each other.
 import type { PalaceName, XlrResult, XlrTone, XlrTopic } from './xiaoliuren.ts'
 
-export interface XlrPalaceWords {
+interface XlrPalaceWords {
   /** How the name sounds: pinyin in English, a Thai reading in Thai. */
   sound: string
   /** The name's meaning, e.g. "Great Peace". */

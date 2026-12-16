@@ -14,10 +14,10 @@ export const MAX_ONE = 400
 export type Choice = ArtId | 'all' | `group:${FamilyId}`
 
 /** The good-day arts of one culture, in the order the reading page uses. */
-export const groupArts = (f: FamilyId): ArtId[] => ART_ORDER.filter((a) => familyOf(groupOfArt(a)).id === f)
+const groupArts = (f: FamilyId): ArtId[] => ART_ORDER.filter((a) => familyOf(groupOfArt(a)).id === f)
 /** The three families of arts, each with the Good days arts it holds. */
 export const GD_GROUPS = FAMILIES.map((f) => ({ id: f.id, name: f.name, native: f.native, gdArts: groupArts(f.id) })).filter((g) => g.gdArts.length)
-export const isChoice = (v: string): v is Choice =>
+const isChoice = (v: string): v is Choice =>
   v === 'all' || (ART_ORDER as string[]).includes(v) || GD_GROUPS.some((g) => `group:${g.id}` === v)
 export const artsOf = (c: Choice): ArtId[] => (c === 'all' ? ART_ORDER : c.startsWith('group:') ? groupArts(c.slice(6) as FamilyId) : [c as ArtId])
 /** The name of an art inside its culture's row (the Chinese almanac row would otherwise just say "Chinese"). */

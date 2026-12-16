@@ -37,7 +37,6 @@ import { vedicPlain } from './plainTexts.ts'
 import { EN, VEDIC_WORDS } from './words.ts'
 import type { VedicWords } from './words.types.ts'
 
-export { houseName } from './words.ts'
 
 /** Build the Vedic chart from the shared birth chart. */
 export function vedicFromChart(base: ChartResult): VedicChart {
@@ -54,7 +53,7 @@ export function vedicFromChart(base: ChartResult): VedicChart {
 
 const nakName = (n: number) => NAKSHATRAS[n]
 
-export function flags(c: VedicChart, p: Graha, w: VedicWords = EN): string[] {
+function flags(c: VedicChart, p: Graha, w: VedicWords = EN): string[] {
   const x = g(c, p)
   const out: string[] = []
   if (x.retro && p !== 'Rahu' && p !== 'Ketu') out.push(w.flag.retro)
@@ -385,7 +384,7 @@ export function vedicReading(c: VedicChart, opts: { gender?: 'male' | 'female'; 
   return { system: 'vedic', headline, plainHeadline: plain.headline, sections }
 }
 
-export function dashaLine(m: Period, tz: string) {
+function dashaLine(m: Period, tz: string) {
   return `${m.lord} ${fmtDate(m.start, tz)} to ${fmtDate(m.end, tz)}`
 }
 

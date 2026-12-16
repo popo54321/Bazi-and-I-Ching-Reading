@@ -5,7 +5,7 @@ import type { DignityKey, ReukGroup } from 'suriyayatra'
 import type { Lang } from '../../i18n/lang.ts'
 
 /** A label in everyday words and the art's own term for it ('' when there is none). */
-export type Labelled = [string, string]
+type Labelled = [string, string]
 
 export interface ThaiViewWords {
   title: Labelled

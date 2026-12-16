@@ -10,7 +10,7 @@ import { cheiroCompound } from './texts.ts'
 import type { PlainWords } from './words.types.ts'
 import type { PlainNumber, PlainPart, PlainTables } from './plainTexts.types.ts'
 
-export type { PlainNumber, PlainPart, PlainTables } from './plainTexts.types.ts'
+export type { PlainPart, PlainTables } from './plainTexts.types.ts'
 
 const P: Record<number, PlainNumber> = {
   1: {

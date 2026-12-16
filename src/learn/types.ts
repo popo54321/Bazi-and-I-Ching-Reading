@@ -17,7 +17,7 @@ export interface ListItem {
   text: string
 }
 
-export interface ArticleSection {
+interface ArticleSection {
   /** The heading, in everyday words. */
   heading: string
   /** The art's own word for the heading's subject, shown in small grey type under it. */
@@ -29,7 +29,7 @@ export interface ArticleSection {
 }
 
 /** One of the art's words a reader will meet. */
-export interface ArticleTerm {
+interface ArticleTerm {
   /** The word as the art writes it. Shown in small grey type. */
   term: string
   /** A short label in everyday words, shown first. */

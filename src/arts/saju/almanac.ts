@@ -41,7 +41,7 @@ export function dayPillar(y: number, m: number, d: number): { stem: Stem; branch
 
 // ---------- 24 solar terms (24절기) ----------
 
-export interface TermInfo {
+interface TermInfo {
   ko: string
   hanja: string
   en: string
@@ -50,7 +50,7 @@ export interface TermInfo {
   monthBranch?: Branch
 }
 /** In order from 소한, the first term of the Gregorian year (sun at 285°). */
-export const TERMS: TermInfo[] = [
+const TERMS: TermInfo[] = [
   { ko: '소한', hanja: '小寒', en: 'Minor Cold', jie: true, monthBranch: '丑' },
   { ko: '대한', hanja: '大寒', en: 'Major Cold', jie: false },
   { ko: '입춘', hanja: '立春', en: 'Start of Spring', jie: true, monthBranch: '寅' },
@@ -106,7 +106,7 @@ export function termsAround(year: number): TermMoment[] {
 }
 
 /** Saju month branch in force on a Korean civil day: set by the last 절 term on or before it. */
-export function monthBranchOn(dayNum: number, terms: TermMoment[]): Branch {
+function monthBranchOn(dayNum: number, terms: TermMoment[]): Branch {
   let b: Branch = '子'
   for (const t of terms) if (t.jie && t.day <= dayNum) b = t.monthBranch!
   return b
@@ -114,7 +114,7 @@ export function monthBranchOn(dayNum: number, terms: TermMoment[]): Branch {
 
 // ---------- Korean lunisolar months ----------
 
-export interface LunarMonth {
+interface LunarMonth {
   /** Lunar year the month belongs to (changes at 설날). */
   year: number
   month: number
@@ -185,7 +185,7 @@ function sui(year: number): LunarMonth[] {
 
 const monthCache = new Map<number, LunarMonth[]>()
 /** Lunar months covering the whole Gregorian `year` (and a little either side). */
-export function lunarMonthsFor(year: number): LunarMonth[] {
+function lunarMonthsFor(year: number): LunarMonth[] {
   const hit = monthCache.get(year)
   if (hit) return hit
   const ms = [...sui(year), ...sui(year + 1)]
@@ -242,7 +242,7 @@ export const OFFICERS: Officer[] = [
 ]
 
 /** 12직 of a day: counted from the month branch (건 when the day branch equals it). */
-export const officerIndex = (dayBranch: Branch, monthBranch: Branch): number =>
+const officerIndex = (dayBranch: Branch, monthBranch: Branch): number =>
   (BRANCHES.indexOf(dayBranch) - BRANCHES.indexOf(monthBranch) + 12) % 12
 
 // ---------- Holidays ----------

@@ -44,7 +44,7 @@ export interface ChartInput {
   artTime?: Partial<ArtTime>
 }
 
-export interface HiddenStem {
+interface HiddenStem {
   stem: Stem
   element: Element
   tenGod: TenGod
@@ -52,7 +52,7 @@ export interface HiddenStem {
   role: 'main' | 'middle' | 'residual'
 }
 
-export interface Pillar {
+interface Pillar {
   key: 'year' | 'month' | 'day' | 'hour'
   stem: Stem
   branch: Branch
@@ -65,7 +65,7 @@ export interface Pillar {
   lifeStage: string
 }
 
-export interface LuckPillar {
+interface LuckPillar {
   index: number // 1-based
   stem: Stem
   branch: Branch
@@ -77,7 +77,7 @@ export interface LuckPillar {
   startAge: number
 }
 
-export interface ElementScore {
+interface ElementScore {
   element: Element
   count: number // visible characters (stems + branches)
   weighted: number // including hidden stems

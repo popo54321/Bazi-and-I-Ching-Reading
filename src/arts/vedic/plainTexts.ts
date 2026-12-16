@@ -8,7 +8,7 @@ import type { VedicWords } from './words.types.ts'
 type Strength = 'strong' | 'weak' | 'mixed'
 type StrengthFn = (c: VedicChart, p: Graha) => Strength
 
-export interface PlainPart {
+interface PlainPart {
   title: string
   plain: string[]
 }

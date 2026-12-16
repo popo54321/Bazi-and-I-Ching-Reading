@@ -9,9 +9,9 @@ import type { SimplePillar } from './pillars.ts'
 // because it sets the season. This is a widely used teaching scheme and the one
 // the bazi.fengshuix.com chart uses, so results line up with it.
 
-export const HIDDEN_SHARE: Record<number, number[]> = { 1: [10], 2: [7, 3], 3: [6, 3, 1] }
+const HIDDEN_SHARE: Record<number, number[]> = { 1: [10], 2: [7, 3], 3: [6, 3, 1] }
 
-export const TEN_GODS: TenGod[] = ['比肩', '劫财', '食神', '伤官', '偏财', '正财', '七杀', '正官', '偏印', '正印']
+const TEN_GODS: TenGod[] = ['比肩', '劫财', '食神', '伤官', '偏财', '正财', '七杀', '正官', '偏印', '正印']
 
 export type Structure = 'Companion' | 'Output' | 'Wealth' | 'Influence' | 'Resource'
 export const STRUCTURE_OF: Record<TenGod, Structure> = {
@@ -33,7 +33,7 @@ export const STRUCTURE_ZH: Record<Structure, string> = {
   Influence: '官殺',
   Resource: '印',
 }
-export const STRUCTURES: Structure[] = ['Companion', 'Output', 'Wealth', 'Influence', 'Resource']
+const STRUCTURES: Structure[] = ['Companion', 'Output', 'Wealth', 'Influence', 'Resource']
 
 export interface Score<K extends string> {
   key: K

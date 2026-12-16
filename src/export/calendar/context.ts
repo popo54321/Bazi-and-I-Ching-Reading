@@ -61,7 +61,7 @@ export function byMonths<T>(ctx: Pick<ExportCtx, 'from' | 'to'>, month: (year: n
 // ---------- Text helpers ----------
 
 /** 24-hour "HH:MM" of a moment in a time zone. */
-export function hhmmIn(ms: number, timeZone: string): string {
+function hhmmIn(ms: number, timeZone: string): string {
   return new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ms))
 }
 /** "YYYY-MM-DD" of a moment in a time zone. */

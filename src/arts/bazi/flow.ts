@@ -1,6 +1,6 @@
 // How an outside pillar (a luck pillar, a year, a month or a day) acts on a natal chart.
 // Used by the luck and annual tables, the reading and the good-day finder.
-import { BRANCH_INFO, BRANCHES, STEMS, STEM_INFO, TEN_GOD_EN, tenGod, type Branch, type Element, type Stem, type TenGod, interact, type Relation } from '../../core/ganzhi/index.ts'
+import { BRANCH_INFO, BRANCHES, STEMS, STEM_INFO, tenGod, type Branch, type Element, type Stem, type TenGod, interact, type Relation } from '../../core/ganzhi/index.ts'
 import type { PillarKey, SimplePillar } from './pillars.ts'
 import type { StrengthResult } from './strength.ts'
 import type { ReadingTone } from '../../core/tone/index.ts'
@@ -88,4 +88,3 @@ export function flowYears(from: number, to: number, birthYear: number, natal: Si
   return out
 }
 
-export const godLabel = (g: TenGod) => `${TEN_GOD_EN[g]} ${g}`

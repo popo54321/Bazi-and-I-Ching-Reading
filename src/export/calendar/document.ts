@@ -15,7 +15,6 @@ import type { ArtId } from '../../arts/types.ts'
 
 /** The arts in the app's group order (Chinese, Japanese, Korean, Thai, Indian, Western). */
 export const EXPORT_ARTS: ArtExport[] = ORDER.culture.map((id) => ARTS[id].export)
-export const artExport = (id: ArtId) => ARTS[id].export
 
 export interface Include {
   /** Each art's full chart data (its "Copy chart data" text). */

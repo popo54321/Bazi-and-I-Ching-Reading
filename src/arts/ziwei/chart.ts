@@ -105,14 +105,14 @@ const SHEN_ZHU: Record<Branch, string> = { 子: '火星', 丑: '天相', 寅: '�
 
 export const CHANGSHENG = ['長生', '沐浴', '冠帶', '臨官', '帝旺', '衰', '病', '死', '墓', '絕', '胎', '養']
 const CS_START: Record<number, Branch> = { 2: '申', 3: '亥', 4: '巳', 5: '申', 6: '寅' }
-export const BOSHI = ['博士', '力士', '青龍', '小耗', '將軍', '奏書', '飛廉', '喜神', '病符', '大耗', '伏兵', '官府']
+const BOSHI = ['博士', '力士', '青龍', '小耗', '將軍', '奏書', '飛廉', '喜神', '病符', '大耗', '伏兵', '官府']
 
 /** Stem of the palace in a branch, by year stem (五虎遁). */
-export function palaceStem(yearStem: Stem, pos: number): Stem {
+function palaceStem(yearStem: Stem, pos: number): Stem {
   return STEMS[mod(S(TIGER_STEM[S(yearStem) % 5]) + mod(pos - 2), 10)]
 }
 
-export function bureauOf(stem: Stem, branch: Branch): Bureau {
+function bureauOf(stem: Stem, branch: Branch): Bureau {
   const ny = naYinOf(stem + branch)
   return BUREAU[ny.charAt(ny.length - 1)]
 }

@@ -2,9 +2,8 @@
 import type { PlumPageWords } from './pageWords.types.ts'
 import { TH } from './pageWords.th.ts'
 
-export type { PlumPageWords } from './pageWords.types.ts'
 
-export const EN: PlumPageWords = {
+const EN: PlumPageWords = {
   situation: 'Situation',
   unfolding: 'Unfolding',
   outcome: 'Outcome',

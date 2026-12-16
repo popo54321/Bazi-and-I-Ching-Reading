@@ -18,7 +18,7 @@ import { andList as list } from '../../core/text/index.ts'
 import { TH } from './words.th.ts'
 import type { SeasonState, BaziWords } from './words.types.ts'
 
-export type { SeasonState, Polarity, StrengthCase, StrengthFacts, PatternFacts, RelFacts, FlowNoteFacts, Nature, BaziWords } from './words.types.ts'
+export type { StrengthFacts, PatternFacts, RelFacts, FlowNoteFacts, BaziWords } from './words.types.ts'
 
 const semi = (xs: string[]) => xs.join('; ')
 const firstItems = (s: string, n: number) => list(s.split(/, | and /).slice(0, n))

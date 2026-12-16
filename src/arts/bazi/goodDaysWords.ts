@@ -32,7 +32,7 @@ export interface ChineseDayFacts {
 }
 
 /** Why a Chinese hour makes the best-time list. */
-export interface ChineseHourWhy {
+interface ChineseHourWhy {
   lucky: boolean
   god: string
   fits: string[]

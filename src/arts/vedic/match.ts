@@ -77,7 +77,7 @@ const GANA_TABLE = [
 
 const NADI_OF = (nak: number) => [0, 1, 2, 2, 1, 0][nak % 6]
 
-export interface Koota {
+interface Koota {
   /** The koota's own name, which the rules and the English use; Thai shows it through the word set. */
   name: KootaId
   max: number

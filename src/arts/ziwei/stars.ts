@@ -5,12 +5,8 @@ import { BRANCHES, STEMS, type Branch, type Stem } from '../../core/ganzhi/index
 
 export type MainStar = '紫微' | '天機' | '太陽' | '武曲' | '天同' | '廉貞' | '天府' | '太陰' | '貪狼' | '巨門' | '天相' | '天梁' | '七殺' | '破軍'
 export const MAIN_STARS: MainStar[] = ['紫微', '天機', '太陽', '武曲', '天同', '廉貞', '天府', '太陰', '貪狼', '巨門', '天相', '天梁', '七殺', '破軍']
-export type LuckyStar = '左輔' | '右弼' | '文昌' | '文曲' | '天魁' | '天鉞'
-export const LUCKY_STARS: LuckyStar[] = ['左輔', '右弼', '文昌', '文曲', '天魁', '天鉞']
-export type MaleficStar = '擎羊' | '陀羅' | '火星' | '鈴星' | '地空' | '地劫'
-export const MALEFIC_STARS: MaleficStar[] = ['擎羊', '陀羅', '火星', '鈴星', '地空', '地劫']
 
-export type StarKind = 'main' | 'lucky' | 'malefic' | 'lu' | 'horse' | 'minor'
+type StarKind = 'main' | 'lucky' | 'malefic' | 'lu' | 'horse' | 'minor'
 export type Brightness = '廟' | '旺' | '得' | '利' | '平' | '不' | '陷'
 export type Hua = '祿' | '權' | '科' | '忌'
 export const HUAS: Hua[] = ['祿', '權', '科', '忌']
@@ -69,7 +65,7 @@ const BRIGHT_FROM_YIN: Record<string, string> = {
   陀羅: '陷-廟陷-廟陷-廟陷-廟',
 }
 
-export function brightness(star: string, pos: number): Brightness | undefined {
+function brightness(star: string, pos: number): Brightness | undefined {
   const t = BRIGHT_FROM_YIN[star]
   if (!t) return undefined
   const c = [...t][mod(pos - 2)]

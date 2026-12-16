@@ -2,9 +2,8 @@
 import type { ThaiViewWords } from './viewWords.types.ts'
 import { TH } from './viewWords.th.ts'
 
-export type { ThaiViewWords } from './viewWords.types.ts'
 
-export const EN: ThaiViewWords = {
+const EN: ThaiViewWords = {
   thaiBirthChartDrawing: 'Thai birth chart drawing',
   yourReading: 'Your reading',
 }

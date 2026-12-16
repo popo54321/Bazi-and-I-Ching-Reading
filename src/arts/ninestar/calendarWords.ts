@@ -2,9 +2,8 @@
 import type { NinestarCalendarWords } from './calendarWords.types.ts'
 import { TH } from './calendarWords.th.ts'
 
-export type { NinestarCalendarWords } from './calendarWords.types.ts'
 
-export const EN: NinestarCalendarWords = {
+const EN: NinestarCalendarWords = {
   you: 'you',
   japaneseCalendar: 'Japanese calendar',
   and: 'and',

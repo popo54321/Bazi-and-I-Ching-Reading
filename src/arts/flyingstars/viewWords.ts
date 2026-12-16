@@ -2,9 +2,8 @@
 import type { FlyingstarsViewWords } from './viewWords.types.ts'
 import { TH } from './viewWords.th.ts'
 
-export type { FlyingstarsViewWords } from './viewWords.types.ts'
 
-export const EN: FlyingstarsViewWords = {
+const EN: FlyingstarsViewWords = {
   fengShuiFlyingStars: 'Feng shui Flying Stars',
   yourHomes: 'Your homes',
   saveThePlacesYou: 'Save the places you spend time in, such as home and office. They are kept in this browser for this person only.',

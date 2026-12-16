@@ -38,10 +38,10 @@ export interface NineStarGdWords {
   slotsNote: (r: Rokuyo) => string
 }
 
-export const ROKUYO_EN: Record<Rokuyo, string> = { 大安: 'Great peace', 赤口: 'Red mouth', 先勝: 'Win first', 友引: 'Pull a friend', 先負: 'Lose first', 仏滅: 'Buddha’s death' }
+const ROKUYO_EN: Record<Rokuyo, string> = { 大安: 'Great peace', 赤口: 'Red mouth', 先勝: 'Win first', 友引: 'Pull a friend', 先負: 'Lose first', 仏滅: 'Buddha’s death' }
 const rk = (r: Rokuyo) => `${r} ${ROKUYO_EN[r]}`
 /** The twelve 刻 (two-hour periods on the modern clock, 子 from 23:00). */
-export const KOKU = ['子 Rat', '丑 Ox', '寅 Tiger', '卯 Rabbit', '辰 Dragon', '巳 Snake', '午 Horse', '未 Goat', '申 Monkey', '酉 Rooster', '戌 Dog', '亥 Pig']
+const KOKU = ['子 Rat', '丑 Ox', '寅 Tiger', '卯 Rabbit', '辰 Dragon', '巳 Snake', '午 Horse', '未 Goat', '申 Monkey', '酉 Rooster', '戌 Dog', '亥 Pig']
 const dirs = (ps: Palace[]) => ps.map((p) => PALACE_EN[p]).join(', ')
 
 export const NINESTAR_GD_EN: NineStarGdWords = {

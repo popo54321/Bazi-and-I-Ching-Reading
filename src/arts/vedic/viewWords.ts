@@ -2,9 +2,8 @@
 import type { VedicViewWords } from './viewWords.types.ts'
 import { TH } from './viewWords.th.ts'
 
-export type { VedicViewWords } from './viewWords.types.ts'
 
-export const EN: VedicViewWords = {
+const EN: VedicViewWords = {
   lagna: 'Lagna',
   yourReading: 'Your reading',
 }

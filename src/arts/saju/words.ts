@@ -48,7 +48,7 @@ import { TH } from './words.th.ts'
 import { andList as list } from '../../core/text/index.ts'
 import type { SajuWords } from './words.types.ts'
 
-export type { StrengthFacts, Season, YongsinFacts, PatternFacts, LuckLine, SajuWords } from './words.types.ts'
+export type { StrengthFacts, Season, YongsinFacts, PatternFacts, SajuWords } from './words.types.ts'
 
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
 const pk = (k: PillarKey) => `${PILLAR_KO[k].ko} (${PILLAR_KO[k].en.toLowerCase()} pillar)`

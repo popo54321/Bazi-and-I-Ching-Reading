@@ -26,15 +26,15 @@ export const SELF_PUNISH = new Set(['辰', '午', '酉', '亥'])
 /** 원진 (怨嗔), counted in Korean saju. */
 export const WONJIN = pairSet(['子未', '丑午', '寅酉', '卯申', '辰亥', '巳戌'])
 /** 귀문관 (鬼門關), counted in Korean saju. */
-export const GWIMUN = pairSet(['子酉', '丑午', '寅未', '卯申', '辰亥', '巳戌'])
+const GWIMUN = pairSet(['子酉', '丑午', '寅未', '卯申', '辰亥', '巳戌'])
 
 export const THREE_HARMONY: [Branch[], string][] = [
   [['申', '子', '辰'], 'Water'], [['亥', '卯', '未'], 'Wood'], [['寅', '午', '戌'], 'Fire'], [['巳', '酉', '丑'], 'Metal'],
 ]
-export const DIRECTIONAL: [Branch[], string][] = [
+const DIRECTIONAL: [Branch[], string][] = [
   [['寅', '卯', '辰'], 'Wood'], [['巳', '午', '未'], 'Fire'], [['申', '酉', '戌'], 'Metal'], [['亥', '子', '丑'], 'Water'],
 ]
-export const FULL_PUNISHMENT: Branch[][] = [['寅', '巳', '申'], ['丑', '戌', '未']]
+const FULL_PUNISHMENT: Branch[][] = [['寅', '巳', '申'], ['丑', '戌', '未']]
 
 // ---------- Pairs ----------
 

@@ -26,7 +26,7 @@ export function shinsal12(base: Branch, target: Branch): Shinsal12 {
   return SHINSAL12[(branchIndex(target) - geop + 24) % 12]
 }
 /** The branch that carries a given 신살 for a base branch. */
-export function shinsal12Branch(base: Branch, s: Shinsal12): Branch {
+function shinsal12Branch(base: Branch, s: Shinsal12): Branch {
   return branchAt(branchIndex(TRINE_START[base]) - 3 + SHINSAL12.indexOf(s))
 }
 

@@ -2,9 +2,8 @@
 import type { NumerologyViewWords } from './viewWords.types.ts'
 import { TH } from './viewWords.th.ts'
 
-export type { NumerologyViewWords } from './viewWords.types.ts'
 
-export const EN: NumerologyViewWords = {
+const EN: NumerologyViewWords = {
   numerology: 'Numerology',
   numerologyNeedsTheFull: 'Numerology needs the full name on your birth certificate: every given name and the family name, spelled as it was then. Names are kept in this browser for each person.',
   fullNameAtBirth: 'Full name at birth',

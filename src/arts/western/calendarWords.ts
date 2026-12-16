@@ -2,9 +2,8 @@
 import type { WesternCalendarWords } from './calendarWords.types.ts'
 import { TH } from './calendarWords.th.ts'
 
-export type { WesternCalendarWords } from './calendarWords.types.ts'
 
-export const EN: WesternCalendarWords = {
+const EN: WesternCalendarWords = {
   westernAstrologyCalendar: 'Western astrology calendar',
   year: 'Year',
   month: 'Month',

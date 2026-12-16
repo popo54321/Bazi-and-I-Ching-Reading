@@ -2,9 +2,8 @@
 import type { LearnPageWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
-export type { LearnPageWords } from './words.types.ts'
 
-export const EN: LearnPageWords = {
+const EN: LearnPageWords = {
   sections: 'Sections',
   onThisPage: 'On this page',
   wordsToKnow: 'Words to know',

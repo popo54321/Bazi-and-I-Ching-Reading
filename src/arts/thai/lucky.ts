@@ -12,7 +12,7 @@ const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
 export type ThaiPlanet = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8
 
 /** The colour of each weekday planet, as Thai almanacs give it. */
-export const THAI_COLOUR: Record<ThaiPlanet, Swatch> = {
+const THAI_COLOUR: Record<ThaiPlanet, Swatch> = {
   1: sw('#c8312b', 'red', 'แดง'),
   2: sw('#e8c547', 'yellow', 'เหลือง'),
   3: sw('#e07fa8', 'pink', 'ชมพู'),
@@ -118,7 +118,7 @@ const PLACE_TODAY: Record<S.TaksaPlace, Tr> = {
  * their birth planet); today's planet says which place the day falls on for them; any colour that
  * is today's กาลกิณี (counted from the day's planet) or the person's own กาลกิณี is set aside.
  */
-export function thaiPersonDayLuck(dayPlanet: ThaiPlanet, birthPlanet: ThaiPlanet): ArtLuck {
+function thaiPersonDayLuck(dayPlanet: ThaiPlanet, birthPlanet: ThaiPlanet): ArtLuck {
   const mine = S.taksa(birthPlanet) as Record<S.TaksaPlace, ThaiPlanet>
   const todayBad = (S.taksa(dayPlanet) as Record<S.TaksaPlace, ThaiPlanet>)['กาลกิณี']
   const myBad = mine['กาลกิณี']

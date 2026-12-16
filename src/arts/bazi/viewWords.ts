@@ -2,9 +2,8 @@
 import type { BaziViewWords } from './viewWords.types.ts'
 import { TH } from './viewWords.th.ts'
 
-export type { BaziViewWords } from './viewWords.types.ts'
 
-export const EN: BaziViewWords = {
+const EN: BaziViewWords = {
   fourPillars: 'Four pillars',
   dayMaster: 'Day Master',
   dayAndHourPillars: '. Day and hour pillars use ',

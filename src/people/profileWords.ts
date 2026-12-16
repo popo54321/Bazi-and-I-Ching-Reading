@@ -2,9 +2,8 @@
 import type { ProfileWords } from './profileWords.types.ts'
 import { TH } from './profileWords.th.ts'
 
-export type { ProfileWords } from './profileWords.types.ts'
 
-export const EN: ProfileWords = {
+const EN: ProfileWords = {
   loadedFrom: (n, x, name) => `Loaded ${n} ${x} from ${name}.`,
   addPerson: '+ Add person',
   downloadAll: 'Download all',

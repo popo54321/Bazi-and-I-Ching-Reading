@@ -37,15 +37,11 @@ export function shiftOffset(t: LocalDateTime, fromOffset: number, toOffset: numb
   return fromMs(utcMs(t) + (toOffset - fromOffset) * 3_600_000)
 }
 
-export function addDays(t: LocalDateTime, days: number): LocalDateTime {
-  return fromMs(utcMs(t) + days * 86_400_000)
-}
-
 export const compare = (a: LocalDateTime, b: LocalDateTime): number => utcMs(a) - utcMs(b)
 
 const pad = (n: number, w = 2) => String(n).padStart(w, '0')
 export const formatDate = (t: Pick<LocalDateTime, 'year' | 'month' | 'day'>) => `${pad(t.year, 4)}-${pad(t.month)}-${pad(t.day)}`
-export const formatTime = (t: LocalDateTime) => `${pad(t.hour)}:${pad(t.minute)}`
+const formatTime = (t: LocalDateTime) => `${pad(t.hour)}:${pad(t.minute)}`
 export const formatDateTime = (t: LocalDateTime) => `${formatDate(t)} ${formatTime(t)}`
 
 export { daysInMonth } from '../time/date.ts'

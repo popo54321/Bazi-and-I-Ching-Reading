@@ -14,7 +14,7 @@ const NUM_COLOUR: Record<number, Swatch> = {
 }
 const single = (n: number): number => (n > 9 ? single(String(n).split('').reduce((a, d) => a + Number(d), 0)) : n)
 
-export function numerologyLuck(lifePath: number, birthday: number): ArtLuck {
+function numerologyLuck(lifePath: number, birthday: number): ArtLuck {
   const lp = single(lifePath)
   const bd = single(birthday)
   return {
@@ -30,7 +30,7 @@ export function numerologyLuck(lifePath: number, birthday: number): ArtLuck {
 }
 
 /** Today's numerology colour for one person: their personal day number (personal month + the day). */
-export function numerologyDayLuck(personalDayValue: number): ArtLuck {
+function numerologyDayLuck(personalDayValue: number): ArtLuck {
   const n = single(personalDayValue)
   return {
     art: 'numerology',

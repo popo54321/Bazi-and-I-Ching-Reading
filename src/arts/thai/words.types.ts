@@ -11,7 +11,7 @@ export interface PlainLink {
   good: boolean | null
 }
 
-export interface TransitHit {
+interface TransitHit {
   aspect: string
   point: string
 }

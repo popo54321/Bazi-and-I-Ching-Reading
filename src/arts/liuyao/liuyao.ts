@@ -13,9 +13,9 @@ import type { LiuyaoWords, Season } from './words.types.ts'
 import { YAO_TOPICS, type Relative, type Spirit, type YaoTopic } from './terms.ts'
 import type { Throw, PalaceStage, YaoLine, Moment, YaoCast, YaoJudgement } from './liuyao.types.ts'
 
-export type { Throw, PalaceStage, YaoLine, Moment, YaoCast, YaoTone, YaoJudgement } from './liuyao.types.ts'
+export type { Throw, PalaceStage, Moment, YaoCast, YaoJudgement } from './liuyao.types.ts'
 
-export { RELATIVE_EN, SPIRIT_EN, YAO_TOPICS, type Relative, type Spirit, type YaoTopic } from './terms.ts'
+export { YAO_TOPICS, type YaoTopic } from './terms.ts'
 
 /** The line a throw gives: 6 old yin (moving), 7 young yang, 8 young yin, 9 old yang (moving). */
 export const throwValue = (heads: Throw): 6 | 7 | 8 | 9 => (6 + heads) as 6 | 7 | 8 | 9
@@ -78,7 +78,7 @@ export function palaceOf(hex: Hexagram): { palace: Trigram; stage: PalaceStage; 
 
 // ---------- 六親 and 六神 ----------
 
-export function relativeOf(palace: Element, line: Element): Relative {
+function relativeOf(palace: Element, line: Element): Relative {
   if (palace === line) return '兄弟'
   if (GENERATES[line] === palace) return '父母'
   if (GENERATES[palace] === line) return '子孫'
@@ -93,7 +93,7 @@ const FIRST_SPIRIT: Record<Stem, number> = { 甲: 0, 乙: 0, 丙: 1, 丁: 1, 戊
 // ---------- Branch relations ----------
 
 const bi = (b: Branch) => BRANCHES.indexOf(b)
-export const clashes = (a: Branch, b: Branch) => Math.abs(bi(a) - bi(b)) === 6
+const clashes = (a: Branch, b: Branch) => Math.abs(bi(a) - bi(b)) === 6
 /** 六合, from the shared table. */
 export const combines = (a: Branch, b: Branch) => SIX_COMBINE.has(pairKey(a, b))
 /** The two void branches (旬空) of the ten-day week a day pillar is in. */

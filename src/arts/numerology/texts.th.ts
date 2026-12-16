@@ -437,7 +437,7 @@ export const CHEIRO_SINGLE_TH: Record<number, string> = {
 }
 
 /** Cheiro's compound numbers in Thai, keyed like CHEIRO_BASE in texts.ts. */
-export const CHEIRO_TH: Record<number, CheiroCompound> = {
+const CHEIRO_TH: Record<number, CheiroCompound> = {
   10: { symbol: 'วงล้อแห่งโชคชะตา', text: 'เกียรติ ศรัทธา และความมั่นใจในตัวเอง มีขึ้นมีลง ชื่อจะเป็นที่รู้จักในทางดีหรือร้ายตามเจตนา แผนมักสำเร็จ จึงนับเป็นเลขดี', tone: 'favourable' },
   11: { symbol: 'มือกำแน่นกับสิงโตถูกครอบปาก', text: 'อันตรายแอบแฝง การทดสอบ และการถูกหักหลัง มีอุปสรรคต้องฝ่า เป็นเลขเตือน', tone: 'challenging' },
   12: { symbol: 'ผู้ถูกบูชายัญ', text: 'ความกังวล และการตกเป็นเครื่องมือในแผนของคนอื่น ระวังว่ารับใช้ใคร', tone: 'challenging' },

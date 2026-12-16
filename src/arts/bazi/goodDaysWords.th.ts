@@ -9,15 +9,15 @@ import type { Element, PillarName } from '../../core/ganzhi/index.ts'
 import { thaiList as list } from '../../i18n/thai.ts'
 import type { BaziGdWords } from './goodDaysWords.ts'
 
-export const act = thActivity
+const act = thActivity
 export const acts = (terms: string[]) => list(terms.map(act))
 
 export const god = (g: string) => (GOD_TH[g] ? `${g} (${GOD_TH[g]})` : g)
 export const EL: Record<Element, string> = { Wood: 'ไม้', Fire: 'ไฟ', Earth: 'ดิน', Metal: 'ทอง', Water: 'น้ำ' }
-export const PILLAR: Record<PillarName, string> = { year: 'ปี', month: 'เดือน', day: 'วัน', hour: 'ยาม' }
-export const ROLE: Record<Role, string> = { Wealth: 'ธาตุทรัพย์', Output: 'ธาตุแสดงออก', Influence: 'ธาตุอำนาจ', Resource: 'ธาตุอุปถัมภ์', Companion: 'ธาตุเพื่อน' }
+const PILLAR: Record<PillarName, string> = { year: 'ปี', month: 'เดือน', day: 'วัน', hour: 'ยาม' }
+const ROLE: Record<Role, string> = { Wealth: 'ธาตุทรัพย์', Output: 'ธาตุแสดงออก', Influence: 'ธาตุอำนาจ', Resource: 'ธาตุอุปถัมภ์', Companion: 'ธาตุเพื่อน' }
 /** The twelve day officers (建除), keyed as lunar-typescript writes them. */
-export const OFFICER: Record<string, string> = { 建: 'ตั้ง', 除: 'ขจัด', 满: 'เต็ม', 平: 'ราบ', 定: 'มั่น', 执: 'ยึด', 破: 'แตก', 危: 'ภัย', 成: 'สำเร็จ', 收: 'เก็บ', 开: 'เปิด', 闭: 'ปิด' }
+const OFFICER: Record<string, string> = { 建: 'ตั้ง', 除: 'ขจัด', 满: 'เต็ม', 平: 'ราบ', 定: 'มั่น', 执: 'ยึด', 破: 'แตก', 危: 'ภัย', 成: 'สำเร็จ', 收: 'เก็บ', 开: 'เปิด', 闭: 'ปิด' }
 export const officer = (zh: string) => (OFFICER[zh] ? `${zh} (${OFFICER[zh]})` : zh)
 
 export const BAZI_GD_TH: BaziGdWords = {

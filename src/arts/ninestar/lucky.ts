@@ -14,7 +14,7 @@ const NS_COLOUR: Record<number, Swatch> = {
 const NS_ELEMENT: Record<number, Element> = { 1: 'Water', 2: 'Earth', 3: 'Wood', 4: 'Wood', 5: 'Earth', 6: 'Metal', 7: 'Metal', 8: 'Earth', 9: 'Fire' }
 
 /** The main star’s own colour and number, and the colours of the stars that feed it. */
-export function nineStarLuck(honmei: number, starName: string | Tr): ArtLuck {
+function nineStarLuck(honmei: number, starName: string | Tr): ArtLuck {
   const name: Tr = typeof starName === 'string' ? { en: starName, th: starName } : starName
   const feeder = generatedBy(NS_ELEMENT[honmei])
   const feeders = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((s) => NS_ELEMENT[s] === feeder)

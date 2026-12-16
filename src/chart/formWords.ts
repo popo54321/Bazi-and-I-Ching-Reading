@@ -2,9 +2,8 @@
 import type { FormWords } from './formWords.types.ts'
 import { TH } from './formWords.th.ts'
 
-export type { FormWords } from './formWords.types.ts'
 
-export const EN: FormWords = {
+const EN: FormWords = {
   name: 'Name',
   optional: '(optional)',
   eGPo: 'e.g. Po',

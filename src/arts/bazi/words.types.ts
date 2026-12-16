@@ -10,7 +10,7 @@ export type SeasonState = '旺' | '相' | '休' | '囚' | '死'
 export type Polarity = 'Yang' | 'Yin'
 
 /** Why the Day Master gets its useful elements: which case of the rule applied. */
-export type StrengthCase =
+type StrengthCase =
   | { kind: 'resource'; resource: Element; wealth: Element; output: Element; influence: Element }
   | { kind: 'companion'; dmEl: Element; influence: Element; output: Element; wealth: Element }
   | { kind: 'wealthDrain'; wealth: Element; dmEl: Element; resource: Element }

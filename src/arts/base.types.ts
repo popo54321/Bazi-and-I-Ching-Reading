@@ -27,7 +27,7 @@ export interface ArtTheme {
 }
 
 /** Names kept per page, so no page's wording changes when it reads the registry. */
-export interface ArtNames {
+interface ArtNames {
   /** Good days and Today: the short name ("Korean", "Feng shui", "Hindu"), English and Thai. */
   short: Tr
   /** Good days and Today: the native name shown in grey ("택일", "मुहूर्त"). */

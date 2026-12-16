@@ -2,9 +2,8 @@
 import type { TodayPageWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
-export type { TodayPageWords } from './words.types.ts'
 
-export const EN: TodayPageWords = {
+const EN: TodayPageWords = {
   todayOverall: 'Today overall:',
   theDayOverall: 'The day overall:',
   ofArtsSayGood: (agree, length, x) => `${agree} of ${length} arts say good${x}`,

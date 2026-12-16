@@ -2,8 +2,8 @@
 // without importing artTime.ts, which itself computes charts.
 import type { ZiHourRule } from '../../shared/settings.ts'
 
-export type SolarChoice = 'bazi' | 'on' | 'off'
-export type ZiChoice = 'bazi' | ZiHourRule
+type SolarChoice = 'bazi' | 'on' | 'off'
+type ZiChoice = 'bazi' | ZiHourRule
 /** When the Thai birth day starts: 06:00 (the textbook), sunrise at the birth place, or midnight. */
 export type ThaiDayStart = 'six' | 'sunrise' | 'midnight'
 

@@ -2,9 +2,8 @@
 import type { AppWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
-export type { AppWords } from './words.types.ts'
 
-export const EN: AppWords = {
+const EN: AppWords = {
   destinyAtlasBackTo: 'Destiny Atlas: back to the map',
   yourChartAndYour: 'Your chart and your good days, from six traditions',
   loading: 'Loading…',

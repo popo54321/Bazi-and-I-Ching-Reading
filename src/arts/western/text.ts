@@ -1,7 +1,7 @@
 import { fmtDeg } from '../../astro/ephemeris.ts'
 import type { WesternChart } from './western.ts'
 
-export const label = (k: string) => (k === 'Node' ? 'North Node' : k === 'Lilith' ? 'Lilith' : k)
+const label = (k: string) => (k === 'Node' ? 'North Node' : k === 'Lilith' ? 'Lilith' : k)
 
 export function westernText(c: WesternChart, name?: string): string {
   const lines = [`Western natal chart (tropical${c.houseSystem ? `, ${c.houseSystem} houses` : ''})${name ? ` for ${name}` : ''}`, `Birth (UTC): ${c.utc.toISOString().slice(0, 16).replace('T', ' ')}`]

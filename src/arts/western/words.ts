@@ -10,7 +10,7 @@ import { TH } from './words.th.ts'
 import { andList as list } from '../../core/text/index.ts'
 import type { Key, WesternWords } from './words.types.ts'
 
-export type { Key, Deg, SignText, AspectFacts, WesternWords } from './words.types.ts'
+export type { Key, AspectFacts, WesternWords } from './words.types.ts'
 
 const kwOf = (x: string) => x.replace(/, ([^,]+)$/, ' and $1')
 const kw = (s: Sign) => kwOf(SIGN_TEXT[s].keywords)

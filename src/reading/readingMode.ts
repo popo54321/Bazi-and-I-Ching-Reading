@@ -5,13 +5,13 @@ import { KEYS, createStore, read, useStore, write } from '../core/store/index.ts
 
 export type ReadingMode = 'plain' | 'detail'
 
-export function getReadingMode(): ReadingMode {
+function getReadingMode(): ReadingMode {
   return read(KEYS.readingMode) === 'detail' ? 'detail' : 'plain'
 }
 
 const store = createStore(getReadingMode)
 
-export function setReadingMode(m: ReadingMode): void {
+function setReadingMode(m: ReadingMode): void {
   write(KEYS.readingMode, m) // if storage is blocked, the choice holds until reload
   store.notify()
 }

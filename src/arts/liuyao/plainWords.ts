@@ -23,7 +23,7 @@ const REL_EN: Record<Relative, string> = {
   官鬼: 'work and worries',
 }
 
-export const VIEW_EN: YaoView = {
+const VIEW_EN: YaoView = {
   rel: REL_EN,
   spirit: { 青龍: 'good news', 朱雀: 'talk and gossip', 勾陳: 'delays', 螣蛇: 'worry', 白虎: 'harm and loss', 玄武: 'secrets' },
   mark: { you: 'You', them: 'Them', moving: 'Changing', empty: 'Not yet', key: 'Your question' },
@@ -53,7 +53,7 @@ export const VIEW_EN: YaoView = {
 const name = (k: KeyName) => (k.world ? 'Your own line' : `The line for ${REL_EN[k.relative as Relative]}`)
 
 /** The judgement in everyday words, for the screen. Same shape and weights as EN. */
-export const PLAIN_EN: LiuyaoWords = {
+const PLAIN_EN: LiuyaoWords = {
   element: EN.element,
   // Getters, as in words.ts: the tables in liuyao.ts may not be ready when this file first runs.
   get relative() {

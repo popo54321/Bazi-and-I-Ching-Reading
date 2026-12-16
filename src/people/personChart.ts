@@ -10,7 +10,7 @@ import type { Lang } from '../i18n/lang.ts'
 import { tFor } from '../core/text/index.ts'
 import { pad2, type Place } from '../core/time/index.ts'
 
-export function personInput(form: FormState, ziHourRule: ZiHourRule): ChartInput {
+function personInput(form: FormState, ziHourRule: ZiHourRule): ChartInput {
   return formToInput({ ...form, ziHourRule })
 }
 

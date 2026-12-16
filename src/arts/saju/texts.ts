@@ -52,7 +52,7 @@ export const GROUP_TEXT: Record<Structure, { heavy: string; none: string; work: 
 }
 
 /** 십성 one-liners in Korean practice. */
-export const GOD_TEXT: Record<TenGod, string> = {
+const GOD_TEXT: Record<TenGod, string> = {
   比肩: 'self, peers, independence and equal partners',
   劫财: 'rivals, bold moves, competition and money that comes and goes',
   食神: 'talent, food, enjoyment, steady creative output and health',

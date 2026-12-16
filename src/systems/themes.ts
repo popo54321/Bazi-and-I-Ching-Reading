@@ -63,11 +63,11 @@ const channel = (c: number) => {
   const s = c / 255
   return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
 }
-export function hexRgb(hex: string): [number, number, number] {
+function hexRgb(hex: string): [number, number, number] {
   const h = hex.replace('#', '')
   return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)) as [number, number, number]
 }
-export function luminance(hex: string): number {
+function luminance(hex: string): number {
   const [r, g, b] = hexRgb(hex)
   return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)
 }

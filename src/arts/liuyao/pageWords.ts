@@ -2,9 +2,8 @@
 import type { LiuyaoPageWords } from './pageWords.types.ts'
 import { TH } from './pageWords.th.ts'
 
-export type { LiuyaoPageWords } from './pageWords.types.ts'
 
-export const EN: LiuyaoPageWords = {
+const EN: LiuyaoPageWords = {
   noHeads: 'no heads',
   n1Head: '1 head',
   n2Heads: '2 heads',

@@ -88,7 +88,7 @@ export function presetRange(id: PresetId, today: YMD): { from: YMD; to: YMD } {
 }
 
 /** The same day some months later (the last day of the month when it has fewer days). */
-export function addMonths(d: YMD, n: number): YMD {
+function addMonths(d: YMD, n: number): YMD {
   const k = d.year * 12 + (d.month - 1) + n
   const year = Math.floor(k / 12)
   const month = (k % 12) + 1

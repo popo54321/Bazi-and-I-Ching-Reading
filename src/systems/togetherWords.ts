@@ -31,7 +31,7 @@ const describe = (ds: DirEl[]) => list(ds.map((d) => `${dirName(d.p)} (${d.e})`)
 /** Cheiro's planets for the single numbers. */
 const CHEIRO_PLANET: Record<number, string> = { 1: 'Sun', 2: 'Moon', 3: 'Jupiter', 4: 'Uranus', 5: 'Mercury', 6: 'Venus', 7: 'Neptune', 8: 'Saturn', 9: 'Mars' }
 
-export const EN: TogetherWords = {
+const EN: TogetherWords = {
   list,
   couldNot: (msg) => `Could not summarise: ${msg}`,
   bazi: BAZI_TOGETHER_EN,

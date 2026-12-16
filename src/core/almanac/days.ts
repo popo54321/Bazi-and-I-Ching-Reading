@@ -68,7 +68,7 @@ export function hourPillars(dayStem: Stem, rule: ZiHourRule = 'next-day'): HourP
   return out
 }
 
-export function checkYear(year: number): void {
+function checkYear(year: number): void {
   if (!Number.isInteger(year) || year < MIN_YEAR || year > MAX_YEAR) {
     throw new Error(`Year must be a whole number from ${MIN_YEAR} to ${MAX_YEAR}, got ${year}`)
   }

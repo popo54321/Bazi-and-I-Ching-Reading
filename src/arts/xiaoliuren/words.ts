@@ -8,7 +8,7 @@ import { BRANCH_INFO } from '../../core/ganzhi/index.ts'
 import { XLR_TONE_WORD, wordsIn } from '../../core/tone/index.ts'
 import type { XlrWords } from './words.types.ts'
 
-export type { XlrPalaceWords, XlrWords } from './words.types.ts'
+export type { XlrWords } from './words.types.ts'
 
 const PLAIN_NAME = Object.fromEntries(PALACES.map((p) => [p.name, p.en])) as Record<PalaceName, string>
 

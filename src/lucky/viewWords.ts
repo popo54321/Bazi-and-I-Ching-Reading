@@ -2,9 +2,8 @@
 import type { LuckViewWords } from './viewWords.types.ts'
 import { TH } from './viewWords.th.ts'
 
-export type { LuckViewWords } from './viewWords.types.ts'
 
-export const EN: LuckViewWords = {
+const EN: LuckViewWords = {
   number: 'Number',
   numbers: 'Numbers',
 }

@@ -102,4 +102,3 @@ const EN: MatchPlainWords = {
 }
 
 export const MATCH_PLAIN: Record<Lang, MatchPlainWords> = { en: EN, th: TH }
-export { EN as PLAIN_EN }

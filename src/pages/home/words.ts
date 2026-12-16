@@ -2,9 +2,8 @@
 import type { HomePageWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
-export type { HomePageWords } from './words.types.ts'
 
-export const EN: HomePageWords = {
+const EN: HomePageWords = {
   theWest: 'The West',
   astrologyNumerology: 'Astrology · Numerology',
   india: 'India',

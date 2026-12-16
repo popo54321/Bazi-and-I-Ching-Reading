@@ -5,12 +5,10 @@ import { DIGNITY_TEXT, WEEKDAY_TEXT } from './texts.ts'
 import { EN, THAI_WORDS, type PlainLink, type Point, type ThaiWords } from './words.ts'
 
 export const fmtDate = (d: YMD) => EN.date(d)
-export const bodyName = (b: Body, w: ThaiWords = EN) => w.bodyName(b)
-export const dayPlanetName = (p: DayPlanet, w: ThaiWords = EN) => w.dayPlanetName(p)
 
 const bodyOf = (p: DayPlanet): Body => DAY_PLANET_BODY[p]
 
-export function dignityScore(p: ThaiPlanet): number {
+function dignityScore(p: ThaiPlanet): number {
   return p.dignities.reduce((s, d) => s + DIGNITY_TEXT[d].strength, 0)
 }
 

@@ -23,7 +23,7 @@ import { TH } from './words.th.ts'
 import { andList as list } from '../../core/text/index.ts'
 import type { GoodFor, FlyingStarsWords } from './words.types.ts'
 
-export type { Group, GoodFor, Activity, SectorFacts, AfflictionFacts, FlyingStarsWords } from './words.types.ts'
+export type { GoodFor, Activity, FlyingStarsWords } from './words.types.ts'
 
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
 /** A bearing to one decimal place, "182.5°". */

@@ -1,4 +1,4 @@
-import { A, BODIES, SIGNS, placePoint, pointLon, sunTimes, type Body, type Point, type Sign } from '../../astro/ephemeris.ts'
+import { A, SIGNS, placePoint, pointLon, sunTimes, type Body, type Point, type Sign } from '../../astro/ephemeris.ts'
 
 const HOUR = 3600_000
 const signIdx = (lon: number) => Math.floor((((lon % 360) + 360) % 360) / 30)
@@ -174,4 +174,3 @@ export const HOUR_USE: Record<string, string> = {
   Saturn: 'property, planning, discipline and finishing old tasks',
 }
 
-export const ALL_BODIES = BODIES

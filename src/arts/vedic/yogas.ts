@@ -25,7 +25,7 @@ const TRIKONA = [1, 5, 9]
 const DUSTHANA = [6, 8, 12]
 
 /** How two grahas are linked: same sign, mutual aspect, or exchange of signs (parivartana). */
-export function linkOf(c: VedicChart, a: Graha, b: Graha, w: VedicWords = EN): string | null {
+function linkOf(c: VedicChart, a: Graha, b: Graha, w: VedicWords = EN): string | null {
   const A = g(c, a)
   const B = g(c, b)
   if (A.sign === B.sign) return w.yoga.link.together
@@ -292,7 +292,7 @@ export function kaalSarp(c: VedicChart, w: VedicWords = EN): KaalSarp {
 // ---------- Sade Sati and Saturn transits ----------
 
 /** Saturn's sidereal sign changes between two moments (scanning every 10 days, refined to the hour). */
-export function saturnIngresses(from: number, to: number): { at: number; sign: number }[] {
+function saturnIngresses(from: number, to: number): { at: number; sign: number }[] {
   const step = 10 * 86400000
   const sign = (t: number) => Math.floor(siderealLon('Saturn', t) / 30)
   const out: { at: number; sign: number }[] = []

@@ -41,7 +41,7 @@ export function useMyChart(): MyChart | null {
   return useStore(store, () => null)
 }
 
-export function myChartPillars(c: MyChart): SimplePillar[] {
+function myChartPillars(c: MyChart): SimplePillar[] {
   const out: SimplePillar[] = []
   for (const key of ['year', 'month', 'day', 'hour'] as PillarKey[]) {
     const gz = c.pillars[key]

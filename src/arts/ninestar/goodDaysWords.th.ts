@@ -6,7 +6,7 @@ import type { Palace, Rokuyo } from './ninestar.ts'
 import type { NineStarGdWords } from './goodDaysWords.ts'
 import { TH as NS } from './words.th.ts'
 
-export const ROKUYO: Record<Rokuyo, string> = { 大安: 'สงบสุขใหญ่', 赤口: 'ปากแดง', 先勝: 'ชนะก่อน', 友引: 'ดึงเพื่อน', 先負: 'แพ้ก่อน', 仏滅: 'วันพระพุทธเจ้าดับ' }
+const ROKUYO: Record<Rokuyo, string> = { 大安: 'สงบสุขใหญ่', 赤口: 'ปากแดง', 先勝: 'ชนะก่อน', 友引: 'ดึงเพื่อน', 先負: 'แพ้ก่อน', 仏滅: 'วันพระพุทธเจ้าดับ' }
 const rk = (r: Rokuyo) => `${r} (${ROKUYO[r]})`
 const dir = (p: Palace) => `ทิศ${NS.palace[p]}`
 const dirs = (ps: Palace[]) => list(ps.map(dir))

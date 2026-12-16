@@ -518,7 +518,3 @@ export const PALACE_TEXT: Record<PalaceName, PalaceText> = {
   },
 }
 
-export const CHANGSHENG_TEXT: Record<string, string> = {
-  長生: 'birth', 沐浴: 'bathing', 冠帶: 'capping', 臨官: 'office', 帝旺: 'peak', 衰: 'decline',
-  病: 'sickness', 死: 'death', 墓: 'tomb', 絕: 'end', 胎: 'conception', 養: 'nurture',
-}

@@ -20,7 +20,7 @@ export const WEEK: Tr[] = [
   { en: 'Saturday', th: 'วันเสาร์' },
 ]
 export const WORD: Record<SlotRating, Tr> = { good: { en: 'Good', th: 'ดี' }, fair: { en: 'Fair', th: 'พอใช้' }, poor: { en: 'Poor', th: 'ไม่ดี' } }
-export const IN_GROUP: Partial<Record<ArtId, Tr>> = TODAY_IN_GROUP
+const IN_GROUP: Partial<Record<ArtId, Tr>> = TODAY_IN_GROUP
 export const end = (m: number) => (m >= 1440 ? '24:00' : hm(m))
 
 export interface Saved {

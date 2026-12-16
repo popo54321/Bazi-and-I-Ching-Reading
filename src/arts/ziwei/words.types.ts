@@ -8,7 +8,7 @@ import type { Brightness, Hua, MainStar } from './stars.ts'
 import type { DayReason } from './flow.ts'
 
 /** A lunar date, as the chart input holds it. */
-export interface LunarFacts {
+interface LunarFacts {
   yearStem: string
   yearBranch: string
   month: number

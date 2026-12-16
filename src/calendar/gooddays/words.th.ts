@@ -7,7 +7,6 @@
 // กิ่งดิน from Bazi, the 12직 and holidays from src/arts/saju/almanac.th.ts.
 import { thaiList } from '../../i18n/thai.ts'
 import { THAI_GD_TH } from '../../arts/thai/goodDaysWords.th.ts'
-import { PALACE_TH as DIR_TH, type Palace } from '../../core/luoshu/index.ts'
 import { NINESTAR_GD_TH } from '../../arts/ninestar/goodDaysWords.th.ts'
 import { FLYINGSTARS_GD_TH } from '../../arts/flyingstars/goodDaysWords.th.ts'
 import { NUMEROLOGY_GD_TH } from '../../arts/numerology/goodDaysWords.th.ts'
@@ -19,17 +18,12 @@ import { SAJU_GD_TH } from '../../arts/saju/goodDaysWords.th.ts'
 import { BAZI_GD_TH } from '../../arts/bazi/goodDaysWords.th.ts'
 
 export const list = thaiList
-export const semi = (xs: string[]) => xs.join(' · ')
+const semi = (xs: string[]) => xs.join(' · ')
 
 // The almanac's own Thai activity words, so Good days and the almanac card say the same thing.
 export { ACTIVITY_TH } from '../../core/almanac/almanac.ts'
 
-export { DAY_TH as DAY } from './weekdays.ts'
-export { ANIMAL, GOD_TH, hourName } from './hours.th.ts'
 
-
-export const dir = (p: Palace) => `ทิศ${DIR_TH[p]}`
-export const dirs = (ps: Palace[]) => list(ps.map(dir))
 
 
 export const TH: GoodDaysWords = {

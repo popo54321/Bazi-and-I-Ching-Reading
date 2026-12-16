@@ -2,9 +2,8 @@
 import type { FortunePageWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
-export type { FortunePageWords } from './words.types.ts'
 
-export const EN: FortunePageWords = {
+const EN: FortunePageWords = {
   fortuneTellingArts: 'Fortune-telling arts',
 }
 

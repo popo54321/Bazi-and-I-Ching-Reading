@@ -16,7 +16,6 @@ import type { MatchWords } from './words.types.ts'
 
 export type { MatchWords } from './words.types.ts'
 
-export type { BranchKind } from './kinds.ts'
 
 export const EN: MatchWords = {
   list,

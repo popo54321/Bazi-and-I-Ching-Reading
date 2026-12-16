@@ -8,8 +8,8 @@ import { assessPillar } from '../flow.ts'
 import { dateAtOffset } from '../../../core/time/index.ts'
 
 // Tables are shared with the chart generator so both use the same hidden stems.
-export const STEMS = STEM_INFO
-export const BRANCHES = BRANCH_INFO
+const STEMS = STEM_INFO
+const BRANCHES = BRANCH_INFO
 
 const STEM_ORDER = Object.keys(STEMS) as Stem[]
 const BRANCH_ORDER = Object.keys(BRANCHES) as Branch[]
@@ -46,7 +46,7 @@ export interface DerivedPillar {
   hiddenStems: { stem: Stem; element: string; tenGod: TenGod }[]
 }
 
-export function derivePillar(p: PillarInput, dm: Stem, isDay = false): DerivedPillar {
+function derivePillar(p: PillarInput, dm: Stem, isDay = false): DerivedPillar {
   const s = STEMS[p.stem], b = BRANCHES[p.branch]
   return {
     stem: p.stem,
@@ -101,7 +101,7 @@ export function yearPillarFor(date: Date): PillarInput {
 }
 
 /** The Gregorian year whose Start of Spring began the Bazi year in force at `date`. */
-export function baziYearFor(date: Date): number {
+function baziYearFor(date: Date): number {
   const y = date.getUTCFullYear()
   const p = yearPillarFor(date)
   const sameAsCalendar = STEM_ORDER[(((y - 4) % 10) + 10) % 10] === p.stem && BRANCH_ORDER[(((y - 4) % 12) + 12) % 12] === p.branch
@@ -112,7 +112,7 @@ export function baziYearFor(date: Date): number {
  * Current 10-year luck pillar. Uses exact start dates when every pillar has one,
  * otherwise the start year.
  */
-export function currentLuckPillar(luck: LuckPillarInput[] | undefined, asOf: Date): LuckPillarInput | null {
+function currentLuckPillar(luck: LuckPillarInput[] | undefined, asOf: Date): LuckPillarInput | null {
   if (!luck?.length) return null
   const sorted = [...luck].sort((a, b) => a.startYear - b.startYear)
   const byDate = sorted.every((l) => l.startDate)

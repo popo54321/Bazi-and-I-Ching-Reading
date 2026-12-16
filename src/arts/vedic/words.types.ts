@@ -6,7 +6,7 @@ export type Strength = 'strong' | 'weak' | 'mixed'
 
 export type DoshaStatus = 'present' | 'cancelled' | 'absent' | 'partial'
 
-export type SaturnKind = 'sade-sati' | 'ashtama' | 'kantaka'
+type SaturnKind = 'sade-sati' | 'ashtama' | 'kantaka'
 
 /** Where a planet is counted from in the Mars check. */
 export type FromPoint = 'lagna' | 'moon' | 'venus'
@@ -83,7 +83,7 @@ export interface PlanetPlain {
 }
 
 /** Saturn phase for a sentence: kind, dates and Sade Sati parts. */
-export interface PhaseFacts {
+interface PhaseFacts {
   kind: SaturnKind
   start: number
   end: number

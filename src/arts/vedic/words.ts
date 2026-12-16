@@ -40,7 +40,7 @@ import { TH } from './words.th.ts'
 import { andList as list } from '../../core/text/index.ts'
 import type { Strength, FromPoint, VedicWords } from './words.types.ts'
 
-export type { Strength, DoshaStatus, SaturnKind, FromPoint, RescueRule, WeakNote, Cancel, SignText, NakText, GrahaText, SignPlain, PlanetPlain, PhaseFacts, VedicWords } from './words.types.ts'
+export type { DoshaStatus, VedicWords } from './words.types.ts'
 
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
 const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
@@ -48,7 +48,7 @@ const num = (n: number) => NUM[n] ?? String(n)
 const verdict = (s: Strength, good: string, bad: string, mid: string) => (s === 'strong' ? good : s === 'weak' ? bad : mid)
 const norm = (x: number) => ((x % 360) + 360) % 360
 const fmtPos = (lon: number) => `${fmtDm(norm(lon) % 30)} ${SIGN_EN[Math.floor(norm(lon) / 30)]}`
-export const houseName = (h: number) => `${ordinal(h)} house (${HOUSE_TEXT[h - 1].sa}, ${HOUSE_TEXT[h - 1].en})`
+const houseName = (h: number) => `${ordinal(h)} house (${HOUSE_TEXT[h - 1].sa}, ${HOUSE_TEXT[h - 1].en})`
 const dig = (d: Dignity) => DIGNITY_EN[d]
 const ord = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`
 const fromWord: Record<FromPoint, string> = { lagna: 'the lagna', moon: 'the Moon', venus: 'Venus' }

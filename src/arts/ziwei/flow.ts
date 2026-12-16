@@ -176,5 +176,3 @@ export function flowMonth(c: ZiweiChart, year: number, month: number): FlowDay[]
   return Array.from({ length: n }, (_, i) => flowDay(c, year, month, i + 1))
 }
 
-/** The lunar year in force on a Gregorian date. */
-export const lunarYearOn = (y: number, m: number, d: number) => lunarOf(y, m, d).year

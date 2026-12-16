@@ -7,7 +7,7 @@ import type { Tr } from '../i18n/lang.ts'
 import type { PageLook } from '../systems/pageTheme.ts'
 
 /** The sections. Step 13 adds its own ids here. */
-export type SectionId = 'charts' | 'fortune'
+type SectionId = 'charts' | 'fortune'
 
 /** What the shell gives every tab's page. */
 export interface TabProps {

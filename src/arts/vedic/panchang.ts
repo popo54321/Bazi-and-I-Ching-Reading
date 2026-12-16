@@ -3,7 +3,7 @@
 // months, special days, and the personal Tara Bala and Chandra Bala.
 import { localToUtc } from '../../chart/engine/time.ts'
 import { A } from '../../astro/ephemeris.ts'
-import { BAD_YOGAS, nakshatraOf, panchangIndices, sunMoon, type Graha } from './vedic.ts'
+import { BAD_YOGAS, nakshatraOf, panchangIndices, sunMoon } from './vedic.ts'
 import { daysInMonth, pad2, type Place } from '../../core/time/index.ts'
 
 export { BANGKOK, type Place } from '../../core/time/index.ts'
@@ -14,7 +14,7 @@ export interface Limb {
   ends: number | null
 }
 
-export type Special = 'Ekadashi' | 'Purnima' | 'Amavasya' | 'Sankranti' | 'Pradosha'
+type Special = 'Ekadashi' | 'Purnima' | 'Amavasya' | 'Sankranti' | 'Pradosha'
 
 export interface PanchangDay {
   iso: string
@@ -226,4 +226,3 @@ export function personalDay(birthNak: number, natalMoonSign: number, d: Panchang
   return { tara, cb, feel: feel as 'good' | 'bad' | 'neutral' }
 }
 
-export const DAY_LORD_EN: Graha[] = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn']

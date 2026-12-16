@@ -2,9 +2,8 @@
 import type { PeopleWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
-export type { PeopleWords } from './words.types.ts'
 
-export const EN: PeopleWords = {
+const EN: PeopleWords = {
   me: 'me',
   locked: 'Locked',
   me2: ' (me)',

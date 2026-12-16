@@ -1,23 +1,6 @@
 // Reading a home's chart sector by sector, and the saved homes.
 import type { Star } from '../../core/luoshu/index.ts'
-import {
-  CTRL,
-  FLIGHT,
-  GEN,
-  elementOf,
-  houseGua,
-  groupOf,
-  natalChart,
-  timeliness,
-  timely,
-  type Afflictions,
-  type KuaProfile,
-  type MansionStar,
-  type NatalChart,
-  type Overlay,
-  type Palace,
-  type Timeliness,
-} from './flyingstars.ts'
+import { CTRL, FLIGHT, GEN, elementOf, houseGua, groupOf, natalChart, timeliness, timely, type Afflictions, type KuaProfile, type MansionStar, type NatalChart, type Palace, type Timeliness } from './flyingstars.ts'
 import { pick, type Lang } from '../../i18n/lang.ts'
 import { FLYINGSTARS_WORDS } from './words.ts'
 import { KEYS, readJson, writeJson } from '../../core/store/index.ts'
@@ -147,7 +130,6 @@ export function houseFit(k: KuaProfile, c: NatalChart): { houseGua: Star; houseG
   return { houseGua: hg, houseGroup: groupOf(hg), fits: groupOf(hg) === k.group, sittingMansion: find(c.sitting.palace), facingMansion: find(c.facing.palace) }
 }
 
-export type { Overlay }
 
 // ---------- Saved homes (per person) ----------
 

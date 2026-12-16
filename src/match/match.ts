@@ -7,7 +7,7 @@ import { safeOr } from '../core/text/index.ts'
 import { MATCH_TONE_WORD, matchNetTone } from '../core/tone/index.ts'
 import { ARTS, ORDER } from '../arts/registry.ts'
 
-export interface Highlight extends MatchPoint {
+interface Highlight extends MatchPoint {
   art: string
 }
 

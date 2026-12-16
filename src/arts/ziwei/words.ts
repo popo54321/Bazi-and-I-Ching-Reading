@@ -11,7 +11,7 @@ import { TH } from './words.th.ts'
 import { andList as list } from '../../core/text/index.ts'
 import type { ZiweiWords } from './words.types.ts'
 
-export type { LunarFacts, ZiweiWords } from './words.types.ts'
+export type { ZiweiWords } from './words.types.ts'
 
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
 const lc = (x: string) => x.charAt(0).toLowerCase() + x.slice(1)

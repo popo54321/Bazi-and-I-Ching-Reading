@@ -52,8 +52,7 @@ export interface ArtMatch {
   method: string
 }
 
-export const clamp = (n: number) => Math.max(0, Math.min(100, Math.round(n)))
-export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+const clamp = (n: number) => Math.max(0, Math.min(100, Math.round(n)))
 
 export const good = (text: string, weight: number): MatchPoint => ({ tone: 'good', text, weight })
 export const hard = (text: string, weight: number, topic?: Topic): MatchPoint => ({ tone: 'hard', text, weight: -Math.abs(weight), ...(topic ? { topic } : {}) })
@@ -62,7 +61,7 @@ export const note = (text: string): MatchPoint => ({ tone: 'note', text, weight:
 export const say = (p: MatchPoint, plain: string, term = ''): MatchPoint => ({ ...p, plain, ...(term ? { term } : {}) })
 
 /** The usual reading of a score: good from 60, hard at 40 or below. */
-export const toneOf = (score: number): MatchTone => (score >= 60 ? 'good' : score <= 40 ? 'hard' : 'mixed')
+const toneOf = (score: number): MatchTone => (score >= 60 ? 'good' : score <= 40 ? 'hard' : 'mixed')
 
 /** Builds an art's result from its points: 50 plus the weights, kept within 0 to 100. The headline comes from the word set. */
 export function finish(art: Omit<ArtMatch, 'score' | 'tone' | 'headline'> & { headline?: string; purpose: Purpose; score?: number; tone?: MatchTone }, w: MatchWords = EN): ArtMatch {

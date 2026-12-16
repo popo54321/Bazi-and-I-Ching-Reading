@@ -8,12 +8,12 @@ import type { Element, TenGod } from '../../core/ganzhi/index.ts'
 import type { Lang } from '../../i18n/lang.ts'
 import { BAZI_WORDS } from './words.ts'
 
-export type Tone = 'good' | 'bad' | null
+type Tone = 'good' | 'bad' | null
 
 /** What a year or period does to the chart, in kinds that plain words can carry. */
-export type EventKind = 'shake' | 'change' | 'friction' | 'hurt' | 'break' | 'disagree' | 'self' | 'repeat' | 'help'
+type EventKind = 'shake' | 'change' | 'friction' | 'hurt' | 'break' | 'disagree' | 'self' | 'repeat' | 'help'
 
-export interface PlainEvent {
+interface PlainEvent {
   kind: EventKind
   areas: PillarKey[]
 }

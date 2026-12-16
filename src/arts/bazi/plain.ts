@@ -4,7 +4,7 @@
 import type { Element, Stem, TenGod } from '../../core/ganzhi/index.ts'
 import type { PillarKey } from './pillars.ts'
 import type { Verdict } from './flow.ts'
-import { DAY_MASTER, ELEMENT_LIFE } from './texts.ts'
+import { DAY_MASTER } from './texts.ts'
 import { andList as list } from '../../core/text/index.ts'
 
 /** Joins phrases that may hold "and" themselves, e.g. "x, as well as y". */
@@ -23,11 +23,6 @@ export const ELEMENT_PLAIN: Record<Element, { means: string; short: string }> = 
   Metal: { means: 'order and clear rules', short: 'structure' },
   Water: { means: 'rest, reflection and flow', short: 'calm' },
 }
-/** An element name with its everyday meaning, e.g. "Wood (growth and learning)". */
-export const elx = (e: Element) => `${e} (${ELEMENT_PLAIN[e].means})`
-
-/** The first few items of a comma list such as ELEMENT_LIFE.work. */
-export const firstItems = (s: string, n: number) => list(s.split(/, | and /).slice(0, n))
 
 /** The nature of each day stem, split into a short trait and the rest. */
 export function selfNature(stem: Stem): { image: string; trait: string; rest: string; gifts: string } {
@@ -159,5 +154,4 @@ export const PALACE_PLAIN: Record<string, string> = {
   身宮: 'what you build later in life',
 }
 
-export const colours = (es: Element[]) => es.map((e) => ELEMENT_LIFE[e].colours).join(', or ')
 export const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`

@@ -4,8 +4,6 @@ import { dateAtOffset, type YMD } from '../time/index.ts'
 import { wrap, type Star } from './board.ts'
 
 const jdn = (d: YMD) => Math.floor(Date.UTC(d.year, d.month - 1, d.day) / 86400000) + 2440588
-/** 0 is 甲子. */
-export const dayCycle = (d: YMD) => (((jdn(d) + 49) % 60) + 60) % 60
 
 function jstJdn(date: Date) {
   const t = dateAtOffset(date.getTime(), 9)

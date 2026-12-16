@@ -21,7 +21,7 @@ function Detail({ s }: { s: ReadingSection }) {
   )
 }
 
-export function ModeSwitch() {
+function ModeSwitch() {
   const [mode, setMode] = useReadingMode()
   return (
     <div className="mode-switch small" role="group" aria-label={pick(W).howToShowThe}>

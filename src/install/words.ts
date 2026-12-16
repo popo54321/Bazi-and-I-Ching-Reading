@@ -2,9 +2,8 @@
 import type { InstallWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
-export type { InstallWords } from './words.types.ts'
 
-export const EN: InstallWords = {
+const EN: InstallWords = {
   installedAsAnApp: 'Installed as an app on this device. It works with no connection.',
   installTheApp: 'Install the app',
   itOpensFullScreen: 'It opens full screen from your home screen and works with no connection.',

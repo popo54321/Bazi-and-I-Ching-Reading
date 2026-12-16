@@ -2,11 +2,11 @@
 // Pure functions: the 24 mountains, the natal chart of a home (下卦 and 替卦),
 // its formations, the annual and monthly overlay, the yearly afflictions, and
 // the personal Ming Gua (命卦).
-import { FLIGHT, OPPOSITE, STARS, board, monthStar, yearStar, type Board, type Element, type Palace, type Star } from '../../core/luoshu/index.ts'
+import { FLIGHT, STARS, board, monthStar, yearStar, type Board, type Element, type Palace, type Star } from '../../core/luoshu/index.ts'
 
-export { FLIGHT, OPPOSITE, STARS, board, type Board, type Palace, type Star }
+export { FLIGHT, type Palace, type Star }
 
-export type Yuan = 'earth' | 'heaven' | 'man'
+type Yuan = 'earth' | 'heaven' | 'man'
 
 export interface Mountain {
   /** 0 to 23, clockwise from 壬. */
@@ -73,13 +73,13 @@ export const ROWS: Palace[][] = [
 ]
 
 /** Home palace (Lo Shu number) of each palace. */
-export const PALACE_NUM: Record<Palace, Star> = { C: 5, NW: 6, W: 7, NE: 8, S: 9, N: 1, SW: 2, E: 3, SE: 4 }
+const PALACE_NUM: Record<Palace, Star> = { C: 5, NW: 6, W: 7, NE: 8, S: 9, N: 1, SW: 2, E: 3, SE: 4 }
 const NUM_PALACE = Object.fromEntries(Object.entries(PALACE_NUM).map(([p, n]) => [n, p])) as Record<Star, Palace>
 
 const wrap = (n: number): Star => ((((n - 1) % 9) + 9) % 9 + 1) as Star
 
 /** Fly a star through the nine palaces from the centre, forwards (順飛) or backwards (逆飛). */
-export function fly(center: Star, forward: boolean): Board {
+function fly(center: Star, forward: boolean): Board {
   const b = {} as Board
   FLIGHT.forEach((p, i) => (b[p] = wrap(forward ? center + i : center - i)))
   return b
@@ -100,7 +100,7 @@ export function periodStart(period: Star, nearYear: number): number {
 
 export type ChartMethod = 'normal' | 'replacement'
 
-export interface StarFlight {
+interface StarFlight {
   /** The base star found in the sitting or facing palace. */
   original: Star
   /** The star that goes into the centre (the replacement star in 替卦). */
@@ -148,9 +148,9 @@ export interface NatalChart {
 }
 
 /** Degrees from the middle of the mountain beyond which the replacement chart is used (only the middle 9° use the normal chart). */
-export const REPLACEMENT_FROM = 4.5
+const REPLACEMENT_FROM = 4.5
 /** Degrees from the middle beyond which the facing sits on the void line between mountains. */
-export const VOID_FROM = 6
+const VOID_FROM = 6
 
 /**
  * How one star flies. The base star `n` found at the sitting (or facing) goes back to its
@@ -160,7 +160,7 @@ export const VOID_FROM = 6
  * replacement star of that same mountain, but the direction still follows the original
  * mountain (替星入中，陰陽仍依原山). Five is never replaced (五黃無替).
  */
-export function starFlight(n: Star, yuan: Yuan, period: Star, method: ChartMethod): StarFlight {
+function starFlight(n: Star, yuan: Yuan, period: Star, method: ChartMethod): StarFlight {
   const home = n === 5 ? NUM_PALACE[period] : NUM_PALACE[n]
   if (home === 'C') return { original: n, center: n, forward: true, ruler: null } // only in period 5, where 5 never reaches a side palace
   const ruler = MOUNTAINS.find((m) => m.palace === home && m.yuan === yuan)!
@@ -212,7 +212,7 @@ function consecutive(a: Star, b: Star, c: Star) {
 }
 
 /** The named patterns (格局) of a natal chart. */
-export function formations(c: Pick<NatalChart, 'period' | 'sitting' | 'facing' | 'base' | 'mountainStars' | 'facingStars'>): FormationId[] {
+function formations(c: Pick<NatalChart, 'period' | 'sitting' | 'facing' | 'base' | 'mountainStars' | 'facingStars'>): FormationId[] {
   const out: FormationId[] = []
   const p = c.period
   const S = c.sitting.palace
@@ -259,28 +259,16 @@ export const GEN: Record<Element, Element> = { water: 'wood', wood: 'fire', fire
 export const CTRL: Record<Element, Element> = { water: 'fire', fire: 'metal', metal: 'wood', wood: 'earth', earth: 'water' }
 export const elementOf = (s: Star): Element => STARS[s].element
 
-/** How star `a` (mountain) and star `b` (facing) meet. */
-export type Meeting = 'same' | 'a-feeds-b' | 'b-feeds-a' | 'a-controls-b' | 'b-controls-a'
-export function meeting(a: Star, b: Star): Meeting {
-  const x = elementOf(a)
-  const y = elementOf(b)
-  if (x === y) return 'same'
-  if (GEN[x] === y) return 'a-feeds-b'
-  if (GEN[y] === x) return 'b-feeds-a'
-  if (CTRL[x] === y) return 'a-controls-b'
-  return 'b-controls-a'
-}
-
 // ---------- Annual and monthly overlay, afflictions ----------
 
 export const BRANCHES = '子丑寅卯辰巳午未申酉戌亥'
 export const BRANCH_ANIMAL = ['Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig']
 export const yearBranchOf = (solarYear: number) => BRANCHES[(((solarYear - 4) % 12) + 12) % 12]
 /** Solar month 1 is the 寅 month from 立春. */
-export const monthBranchOfSolar = (solarMonth: number) => BRANCHES[(solarMonth + 1) % 12]
+const monthBranchOfSolar = (solarMonth: number) => BRANCHES[(solarMonth + 1) % 12]
 
 /** Three Killings (三煞): the side of the compass opposite the branch's frame. */
-export function sanSha(branch: string): { palace: Palace; mountains: string } {
+function sanSha(branch: string): { palace: Palace; mountains: string } {
   const i = BRANCHES.indexOf(branch)
   if ([8, 0, 4].includes(i)) return { palace: 'S', mountains: '巳午未' } // 申子辰 water frame
   if ([2, 6, 10].includes(i)) return { palace: 'N', mountains: '亥子丑' } // 寅午戌 fire frame
@@ -364,7 +352,7 @@ export function mansions(gua: Star): Record<MansionStar, Palace> {
   return out
 }
 
-export const EAST_GROUP: Star[] = [1, 3, 4, 9]
+const EAST_GROUP: Star[] = [1, 3, 4, 9]
 export const groupOf = (gua: Star): 'East' | 'West' => (EAST_GROUP.includes(gua) ? 'East' : 'West')
 
 /**

@@ -18,7 +18,6 @@ export const GRAHA_DEV: Record<Graha, string> = { Sun: 'सूर्य', Moon: 
 export const GRAHA_ABBR: Record<Graha, string> = { Sun: 'Su', Moon: 'Mo', Mars: 'Ma', Mercury: 'Me', Jupiter: 'Ju', Venus: 'Ve', Saturn: 'Sa', Rahu: 'Ra', Ketu: 'Ke' }
 
 export const RASHI = ['Mesha', 'Vrishabha', 'Mithuna', 'Karka', 'Simha', 'Kanya', 'Tula', 'Vrishchika', 'Dhanu', 'Makara', 'Kumbha', 'Meena']
-export const RASHI_DEV = ['मेष', 'वृषभ', 'मिथुन', 'कर्क', 'सिंह', 'कन्या', 'तुला', 'वृश्चिक', 'धनु', 'मकर', 'कुम्भ', 'मीन']
 export const SIGN_EN = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces']
 export const signName = (s: number) => `${RASHI[s]} (${SIGN_EN[s]})`
 export const SIGN_LORD: Graha[] = ['Mars', 'Venus', 'Mercury', 'Moon', 'Sun', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Saturn', 'Jupiter']
@@ -29,8 +28,8 @@ export const NAKSHATRAS = [
   'Mula', 'Purva Ashadha', 'Uttara Ashadha', 'Shravana', 'Dhanishtha', 'Shatabhisha', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati',
 ]
 /** Vimshottari order of nakshatra lords, repeating from Ashwini. */
-export const DASHA_ORDER: Graha[] = ['Ketu', 'Venus', 'Sun', 'Moon', 'Mars', 'Rahu', 'Jupiter', 'Saturn', 'Mercury']
-export const DASHA_YEARS: Record<Graha, number> = { Ketu: 7, Venus: 20, Sun: 6, Moon: 10, Mars: 7, Rahu: 18, Jupiter: 16, Saturn: 19, Mercury: 17 }
+const DASHA_ORDER: Graha[] = ['Ketu', 'Venus', 'Sun', 'Moon', 'Mars', 'Rahu', 'Jupiter', 'Saturn', 'Mercury']
+const DASHA_YEARS: Record<Graha, number> = { Ketu: 7, Venus: 20, Sun: 6, Moon: 10, Mars: 7, Rahu: 18, Jupiter: 16, Saturn: 19, Mercury: 17 }
 export const nakLord = (n: number): Graha => DASHA_ORDER[n % 9]
 const NAK_SPAN = 40 / 3
 
@@ -112,12 +111,11 @@ export const EXALT: Partial<Record<Graha, { sign: number; deg: number }>> = {
   // The nodes: the most common modern view (Taurus and Scorpio); schools differ.
   Rahu: { sign: 1, deg: 20 }, Ketu: { sign: 7, deg: 20 },
 }
-export const debilSign = (g: Graha) => (EXALT[g] ? (EXALT[g]!.sign + 6) % 12 : -1)
+const debilSign = (g: Graha) => (EXALT[g] ? (EXALT[g]!.sign + 6) % 12 : -1)
 /** Moolatrikona sign and degree range. */
 const MOOLA: Partial<Record<Graha, [number, number, number]>> = {
   Sun: [4, 0, 20], Moon: [1, 3, 30], Mars: [0, 0, 12], Mercury: [5, 15, 20], Jupiter: [8, 0, 10], Venus: [6, 0, 15], Saturn: [10, 0, 20],
 }
-export const ownSigns = (g: Graha): number[] => SIGN_LORD.map((l, i) => (l === g ? i : -1)).filter((i) => i >= 0)
 
 type Rel = 1 | 0 | -1
 /** Natural (naisargika) relationships, Brihat Parashara Hora Shastra ch. 3. */
@@ -130,14 +128,14 @@ const NATURAL: Record<string, { friends: Graha[]; enemies: Graha[] }> = {
   Venus: { friends: ['Mercury', 'Saturn'], enemies: ['Sun', 'Moon'] },
   Saturn: { friends: ['Mercury', 'Venus'], enemies: ['Sun', 'Moon', 'Mars'] },
 }
-export function naturalRel(a: Graha, b: Graha): Rel {
+function naturalRel(a: Graha, b: Graha): Rel {
   const n = NATURAL[a]
   if (!n || a === b) return 0
   return n.friends.includes(b) ? 1 : n.enemies.includes(b) ? -1 : 0
 }
-export type Compound = 'great friend' | 'friend' | 'neutral' | 'enemy' | 'great enemy'
+type Compound = 'great friend' | 'friend' | 'neutral' | 'enemy' | 'great enemy'
 /** Compound (panchadha) relationship: natural plus temporary (2nd, 3rd, 4th, 10th, 11th, 12th from each other = temporary friends). */
-export function compoundRel(a: Graha, b: Graha, signOf: (g: Graha) => number): Compound {
+function compoundRel(a: Graha, b: Graha, signOf: (g: Graha) => number): Compound {
   const h = ((signOf(b) - signOf(a) + 12) % 12) + 1
   const temp = [2, 3, 4, 10, 11, 12].includes(h) ? 1 : -1
   const sum = naturalRel(a, b) + temp
@@ -146,7 +144,7 @@ export function compoundRel(a: Graha, b: Graha, signOf: (g: Graha) => number): C
 
 export type Dignity = 'exalted' | 'moolatrikona' | 'own sign' | 'debilitated' | Compound
 
-export function dignityOf(g: Graha, lon: number, signOf: (g: Graha) => number): Dignity {
+function dignityOf(g: Graha, lon: number, signOf: (g: Graha) => number): Dignity {
   const s = Math.floor(norm(lon) / 30)
   const deg = norm(lon) - s * 30
   const ex = EXALT[g]
@@ -170,14 +168,14 @@ export const isStrongDignity = (d: Dignity) => d === 'exalted' || d === 'moolatr
 const COMBUST: Partial<Record<Graha, [number, number]>> = { Moon: [12, 12], Mars: [17, 17], Mercury: [14, 12], Jupiter: [11, 11], Venus: [10, 8], Saturn: [15, 15] }
 
 /** Graha drishti: which houses (counted from the planet, the planet's own house = 1) it aspects. */
-export const ASPECT_HOUSES: Record<Graha, number[]> = {
+const ASPECT_HOUSES: Record<Graha, number[]> = {
   Sun: [7], Moon: [7], Mercury: [7], Venus: [7], Mars: [4, 7, 8], Jupiter: [5, 7, 9], Saturn: [3, 7, 10], Rahu: [5, 7, 9], Ketu: [5, 7, 9],
 }
 export const aspects = (g: Graha, from: number, to: number) => ASPECT_HOUSES[g].includes(((to - from + 12) % 12) + 1)
 
 // ---------- Chart ----------
 
-export interface GrahaPos {
+interface GrahaPos {
   key: Graha
   lon: number
   sign: number
@@ -196,7 +194,7 @@ export interface GrahaPos {
   vargottama: boolean
 }
 
-export interface HouseRow {
+interface HouseRow {
   house: number
   sign: number
   lord: Graha
@@ -213,7 +211,7 @@ export interface Maha extends Period {
   antars: Period[]
 }
 
-export interface Panchang {
+interface Panchang {
   tithi: number // 1 to 30
   paksha: 'Shukla' | 'Krishna'
   tithiName: string
@@ -244,7 +242,7 @@ export const houseFrom = (fromSign: number, sign: number) => ((sign - fromSign +
 export const lordOfHouse = (c: VedicChart, h: number) => SIGN_LORD[(c.lagna.sign + h - 1) % 12]
 export const housesRuled = (c: VedicChart, p: Graha) => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter((h) => lordOfHouse(c, h) === p)
 
-export const TITHI_NAMES = ['Pratipada', 'Dwitiya', 'Tritiya', 'Chaturthi', 'Panchami', 'Shashthi', 'Saptami', 'Ashtami', 'Navami', 'Dashami', 'Ekadashi', 'Dwadashi', 'Trayodashi', 'Chaturdashi']
+const TITHI_NAMES = ['Pratipada', 'Dwitiya', 'Tritiya', 'Chaturthi', 'Panchami', 'Shashthi', 'Saptami', 'Ashtami', 'Navami', 'Dashami', 'Ekadashi', 'Dwadashi', 'Trayodashi', 'Chaturdashi']
 export const tithiName = (t: number) => (t === 15 ? 'Purnima' : t === 30 ? 'Amavasya' : TITHI_NAMES[(t - 1) % 15])
 export const YOGAS = [
   'Vishkambha', 'Priti', 'Ayushman', 'Saubhagya', 'Shobhana', 'Atiganda', 'Sukarma', 'Dhriti', 'Shula', 'Ganda', 'Vriddhi', 'Dhruva', 'Vyaghata', 'Harshana',
@@ -259,7 +257,6 @@ export function karanaName(k: number): string {
   return MOVABLE_KARANAS[(k - 1) % 7]
 }
 export const VARA = ['Ravivara', 'Somavara', 'Mangalavara', 'Budhavara', 'Guruvara', 'Shukravara', 'Shanivara']
-export const VARA_LORD: Graha[] = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn']
 export const WEEKDAY_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 
 export function panchangIndices(ms: number) {
@@ -277,7 +274,7 @@ export function panchangIndices(ms: number) {
 }
 
 /** Last sunrise at or before a moment, or null where the Sun does not rise (polar day or night). */
-export function sunriseBefore(ms: number, latitude: number, longitude: number): number | null {
+function sunriseBefore(ms: number, latitude: number, longitude: number): number | null {
   const obs = new A.Observer(latitude, longitude, 0)
   for (const back of [1, 2]) {
     const r = A.SearchRiseSet(A.Body.Sun, obs, +1, new Date(ms - back * 86400000), 1)
@@ -291,9 +288,9 @@ export function sunriseBefore(ms: number, latitude: number, longitude: number): 
 }
 
 /** Weekday (0 Sunday) of a moment on the local clock of a time zone offset. */
-export const weekdayAt = (ms: number, offsetMinutes: number) => new Date(ms + offsetMinutes * 60000).getUTCDay()
+const weekdayAt = (ms: number, offsetMinutes: number) => new Date(ms + offsetMinutes * 60000).getUTCDay()
 
-export function birthPanchang(ms: number, place: VedicChart['place'], offsetMinutes: number): Panchang {
+function birthPanchang(ms: number, place: VedicChart['place'], offsetMinutes: number): Panchang {
   const p = panchangIndices(ms)
   const sunrise = place ? sunriseBefore(ms, place.latitude, place.longitude) : null
   // The Hindu day (vara) runs from sunrise to sunrise.

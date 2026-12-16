@@ -11,7 +11,7 @@ import type { Bond, Purpose, Topic } from './kinds.ts'
 import { ADVICE_WORDS, type AdviceWords } from './advice.words.ts'
 import type { Role, Advice } from './advice.types.ts'
 
-export type { Role, Advice } from './advice.types.ts'
+export type { Advice } from './advice.types.ts'
 
 type Vote = { who: 0 | 1; role: Role }
 

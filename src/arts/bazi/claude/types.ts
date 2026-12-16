@@ -4,7 +4,7 @@
 // counts) is derived in ./derive.ts so the two pieces stay loosely coupled.
 
 import type { Stem, Branch } from '../../../core/ganzhi/index.ts'
-export type { Stem, Branch, Element, Polarity } from '../../../core/ganzhi/index.ts'
+export type { Stem, Branch, Element } from '../../../core/ganzhi/index.ts'
 
 export interface PillarInput {
   stem: Stem

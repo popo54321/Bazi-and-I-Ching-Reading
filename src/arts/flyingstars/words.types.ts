@@ -12,7 +12,7 @@ export type GoodFor = 'both' | 'work' | 'rest' | 'everyday'
 export type Activity = 'move' | 'renovate' | 'start'
 
 /** The facts one sector line is written from. */
-export interface SectorFacts {
+interface SectorFacts {
   palace: Palace
   base: Star
   mountain: Star
@@ -29,7 +29,7 @@ export interface SectorFacts {
   cures: string[]
 }
 
-export interface AfflictionFacts {
+interface AfflictionFacts {
   what: 'year' | 'month'
   branch: string
   /** Index of the branch, 0 for 子. */

@@ -2,9 +2,8 @@
 import type { SajuCalendarWords } from './calendarWords.types.ts'
 import { TH } from './calendarWords.th.ts'
 
-export type { SajuCalendarWords } from './calendarWords.types.ts'
 
-export const EN: SajuCalendarWords = {
+const EN: SajuCalendarWords = {
   your: 'your',
   s: (name) => `${name}'s`,
   koreanCalendarAnd: 'Korean calendar 만세력 · 음력, 일진 and 손 없는 날',

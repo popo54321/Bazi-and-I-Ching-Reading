@@ -2,7 +2,7 @@
 // balances, progressions and current transits.
 import { angles, houseOf, houses, moonPhase, norm, place, placePoint, BODIES, SIGNS, type HouseSystem, type Placed, type Point, type Sign } from '../../astro/ephemeris.ts'
 
-export const POINTS: Point[] = [...BODIES, 'Node', 'Lilith']
+const POINTS: Point[] = [...BODIES, 'Node', 'Lilith']
 
 export type ElementW = 'Fire' | 'Earth' | 'Air' | 'Water'
 export type Modality = 'Cardinal' | 'Fixed' | 'Mutable'
@@ -10,12 +10,12 @@ export const SIGN_ELEMENT: Record<Sign, ElementW> = {
   Aries: 'Fire', Leo: 'Fire', Sagittarius: 'Fire', Taurus: 'Earth', Virgo: 'Earth', Capricorn: 'Earth',
   Gemini: 'Air', Libra: 'Air', Aquarius: 'Air', Cancer: 'Water', Scorpio: 'Water', Pisces: 'Water',
 }
-export const SIGN_MODALITY: Record<Sign, Modality> = {
+const SIGN_MODALITY: Record<Sign, Modality> = {
   Aries: 'Cardinal', Cancer: 'Cardinal', Libra: 'Cardinal', Capricorn: 'Cardinal', Taurus: 'Fixed', Leo: 'Fixed',
   Scorpio: 'Fixed', Aquarius: 'Fixed', Gemini: 'Mutable', Virgo: 'Mutable', Sagittarius: 'Mutable', Pisces: 'Mutable',
 }
 /** Traditional rulers, with modern rulers where they differ. */
-export const RULER: Record<Sign, { traditional: Point; modern?: Point }> = {
+const RULER: Record<Sign, { traditional: Point; modern?: Point }> = {
   Aries: { traditional: 'Mars' }, Taurus: { traditional: 'Venus' }, Gemini: { traditional: 'Mercury' }, Cancer: { traditional: 'Moon' },
   Leo: { traditional: 'Sun' }, Virgo: { traditional: 'Mercury' }, Libra: { traditional: 'Venus' }, Scorpio: { traditional: 'Mars', modern: 'Pluto' },
   Sagittarius: { traditional: 'Jupiter' }, Capricorn: { traditional: 'Saturn' }, Aquarius: { traditional: 'Saturn', modern: 'Uranus' }, Pisces: { traditional: 'Jupiter', modern: 'Neptune' },
@@ -24,7 +24,7 @@ const EXALT: Partial<Record<Point, Sign>> = { Sun: 'Aries', Moon: 'Taurus', Merc
 const opposite = (s: Sign) => SIGNS[(SIGNS.indexOf(s) + 6) % 12]
 
 export type Dignity = 'domicile' | 'exaltation' | 'detriment' | 'fall'
-export function dignity(p: Point, s: Sign): Dignity | null {
+function dignity(p: Point, s: Sign): Dignity | null {
   const rules = (SIGNS as readonly Sign[]).filter((x) => RULER[x].traditional === p || RULER[x].modern === p)
   if (rules.includes(s)) return 'domicile'
   if (EXALT[p] === s) return 'exaltation'
@@ -33,7 +33,7 @@ export function dignity(p: Point, s: Sign): Dignity | null {
   return null
 }
 
-export const ASPECTS = [
+const ASPECTS = [
   { name: 'Conjunction', angle: 0, orb: 8, nature: 'blend', glyph: '☌' },
   { name: 'Opposition', angle: 180, orb: 8, nature: 'tension', glyph: '☍' },
   { name: 'Trine', angle: 120, orb: 7, nature: 'harmony', glyph: '△' },
@@ -79,7 +79,7 @@ export function findAspects(items: Item[], others?: Item[], orbScale = 1): Aspec
   return out.sort((p, q) => p.orb - q.orb)
 }
 
-export interface PlanetRow extends Placed {
+interface PlanetRow extends Placed {
   key: Point
   house: number | null
   dignity: Dignity | null

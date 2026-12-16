@@ -2,9 +2,8 @@
 import type { XiaoliurenPageWords } from './pageWords.types.ts'
 import { TH } from './pageWords.th.ts'
 
-export type { XiaoliurenPageWords } from './pageWords.types.ts'
 
-export const EN: XiaoliurenPageWords = {
+const EN: XiaoliurenPageWords = {
   countedTo: (name) => `Counted to ${name}`,
   theOldVerseAs: 'The old verse, as commonly printed (the wording varies a little between books):',
   copyTheAnswer: 'Copy the answer',

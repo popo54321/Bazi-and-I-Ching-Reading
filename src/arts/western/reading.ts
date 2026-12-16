@@ -1,7 +1,7 @@
 import { type Point, type Sign } from '../../astro/ephemeris.ts'
 import type { Reading, ReadingSection } from '../../reading/types.ts'
 import { pick, type Lang } from '../../i18n/lang.ts'
-import { SIGN_ELEMENT, progressed, returns, transits, type ElementW, type Modality, type WesternChart } from './western.ts'
+import { progressed, returns, transits, type ElementW, type Modality, type WesternChart } from './western.ts'
 import { WESTERN_WORDS, type AspectFacts, type Key, type WesternWords } from './words.ts'
 
 const SIGN_ORDER = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'] as const
@@ -167,4 +167,3 @@ function nowPlain(c: WesternChart, progMoon: Sign, tr: AspectFacts[], sat: Date[
   return out
 }
 
-export { SIGN_ELEMENT }

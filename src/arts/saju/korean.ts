@@ -68,7 +68,7 @@ export const JIJANGGAN: Record<Branch, HiddenKo[]> = {
 /** A branch's 정기 (main hidden stem). */
 export const mainQi = (b: Branch): Stem => JIJANGGAN[b][JIJANGGAN[b].length - 1].stem
 
-export const ko = (s: Stem | Branch): string => (STEMS as readonly string[]).includes(s) ? STEM_KO[s as Stem] : BRANCH_KO[s as Branch]
+const ko = (s: Stem | Branch): string => (STEMS as readonly string[]).includes(s) ? STEM_KO[s as Stem] : BRANCH_KO[s as Branch]
 /** "갑술(甲戌)" */
 export const gzKo = (stem: Stem, branch: Branch): string => `${STEM_KO[stem]}${BRANCH_KO[branch]}(${stem}${branch})`
 /** "신(辛)" */

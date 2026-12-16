@@ -12,7 +12,7 @@ import { flowLinks, flowRelations } from './relations.ts'
 import { samjaeOf, shinsal12 } from './sinsal.ts'
 import type { Daeun, SeunYear } from './daeun.types.ts'
 
-export type { DaeunPillar, Daeun, SeunYear } from './daeun.types.ts'
+export type { Daeun, SeunYear } from './daeun.types.ts'
 
 /** A period is only called helpful when it brings the 용신 or 희신 itself, not just combinations. */
 function capVerdict(v: Verdict, stem: Stem, branch: Branch, y: Yongsin): Verdict {

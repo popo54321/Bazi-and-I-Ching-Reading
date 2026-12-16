@@ -34,7 +34,7 @@ export const TEN_GOD: Record<TenGod, string> = {
 }
 const god = (g: TenGod) => `${TEN_GOD[g]} (${g})`
 
-export const STRUCTURE: Record<Structure, string> = {
+const STRUCTURE: Record<Structure, string> = {
   Companion: 'ธาตุเพื่อน',
   Output: 'ธาตุแสดงออก',
   Wealth: 'ธาตุทรัพย์',

@@ -15,7 +15,7 @@ const THAI_PLANET: Record<DayPlanet, [string, string]> = {
   5: ['พฤหัสบดี', 'Jupiter'], 6: ['ศุกร์', 'Venus'], 7: ['เสาร์', 'Saturn'], 8: ['ราหู', 'Rahu'],
 }
 
-export const EN: LpWords = {
+const EN: LpWords = {
   title: ['Life periods', 'every art’s long periods side by side'],
   intro:
     'Most arts split a life into long stretches, each with its own theme. Here they are side by side, from your birth onwards, with the stretch you are in now marked. The arts count in different ways, so their stretches start and end in different years.',

@@ -123,7 +123,7 @@ function plain(v: unknown, seen: Set<unknown>): unknown {
 export const stable = (v: unknown): string => JSON.stringify(plain(v, new Set()), null, 2) ?? 'undefined'
 
 /** A ChartResult is large and is already frozen by the reading snapshot; show it by its pillars only. */
-export const chartTag = (c: ChartResult) => c.pillars.map((p) => `${p.stem}${p.branch}`).join(' ')
+const chartTag = (c: ChartResult) => c.pillars.map((p) => `${p.stem}${p.branch}`).join(' ')
 
 /** Stable JSON with every embedded birth chart (and GdPerson) shown by its pillars, to keep the files readable. */
 export function stableLite(v: unknown): string {

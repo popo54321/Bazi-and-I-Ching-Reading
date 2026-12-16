@@ -2,9 +2,8 @@
 import type { GooddaysPageWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
-export type { GooddaysPageWords } from './words.types.ts'
 
-export const EN: GooddaysPageWords = {
+const EN: GooddaysPageWords = {
   whatFor: 'What for',
   from: 'From',
   daysToSearch: 'Days to search',

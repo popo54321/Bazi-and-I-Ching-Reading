@@ -40,7 +40,7 @@ function pillarCell(p: DerivedPillar | null): string[] {
   ]
 }
 
-export function readingPrompt(opts: ExportOptions = {}): string {
+function readingPrompt(opts: ExportOptions = {}): string {
   const lang = LANG_NAME[opts.replyLanguage ?? 'en']
   const lines = [
     'You are an experienced Bazi (Four Pillars of Destiny) reader. Below is my chart, calculated by my Bazi app.',

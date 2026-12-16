@@ -2,7 +2,7 @@
 // The rules live here; every word comes from a word set in words.ts.
 import type { ChartResult } from '../../chart/engine/chart.ts'
 import { BRANCH_INFO, CONTROLS, ELEMENTS, ELEMENT_CN, GENERATES, STEM_INFO, tenGod, type Element, type TenGod } from '../../core/ganzhi/index.ts'
-import { STRUCTURE_OF, type StrengthResult } from './strength.ts'
+import { type StrengthResult } from './strength.ts'
 import type { ChartAnalysis } from './analysis.ts'
 import type { PillarKey, SimplePillar } from './pillars.ts'
 import { assessPillar, yearGanZhi, type FlowAssessment } from './flow.ts'
@@ -406,5 +406,4 @@ export function baziReading(chart: ChartResult, today = new Date(), lang: Lang =
   return { system: 'bazi', headline, plainHeadline, sections }
 }
 
-export const STRUCTURE_OF_GOD = STRUCTURE_OF
 export type { Element }

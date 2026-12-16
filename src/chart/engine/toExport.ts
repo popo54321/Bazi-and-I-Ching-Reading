@@ -5,7 +5,7 @@ import type { Branch, Stem } from '../../core/ganzhi/index.ts'
 import type { ChartResult } from './chart.ts'
 import { pad2 } from '../../core/time/index.ts'
 
-export interface ExportPillar {
+interface ExportPillar {
   stem: Stem
   branch: Branch
 }

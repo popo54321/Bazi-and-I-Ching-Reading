@@ -18,7 +18,7 @@ import { relationsOf } from './relations.ts'
 import { samjaeBranches, shinsal12, specialShinsal } from './sinsal.ts'
 import type { SajuPillar, Saryeong, StrengthKo, Yongsin, SajuChart } from './chart.types.ts'
 
-export type { SajuPillar, Saryeong, StrengthKo, Yongsin, SajuChart } from './chart.types.ts'
+export type { StrengthKo, SajuChart } from './chart.types.ts'
 
 export const PILLAR_KO: Record<PillarKey, { ko: string; hanja: string; en: string; palace: string }> = {
   hour: { ko: '시주', hanja: '時柱', en: 'Hour', palace: 'children, ideas and later life' },
@@ -62,8 +62,8 @@ const supports = (dm: Stem, s: Stem) => {
   const g = STRUCTURE_OF[tenGod(dm, s)]
   return g === 'Companion' || g === 'Resource'
 }
-export const generatorOf = (e: Element): Element => ELEMENTS.find((x) => GENERATES[x] === e)!
-export const controllerOf = (e: Element): Element => ELEMENTS.find((x) => CONTROLS[x] === e)!
+const generatorOf = (e: Element): Element => ELEMENTS.find((x) => GENERATES[x] === e)!
+const controllerOf = (e: Element): Element => ELEMENTS.find((x) => CONTROLS[x] === e)!
 
 /** 월령 사령: which hidden stem of the month branch rules on the day of birth, counted from the month's 절. */
 function saryeongAt(utcMs: number, monthBranch: Branch): Saryeong | null {

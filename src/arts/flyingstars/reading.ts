@@ -21,7 +21,7 @@ import { homeChart, houseFit, readSectors, visitNote, type Home, type Sector } f
 import { KUA_TEXT, MANSION_TEXT, FORMATION_TEXT, PALACE_EN, STAR_FS } from './texts.ts'
 import { FLYINGSTARS_WORDS, deg, type FlyingStarsWords, type GoodFor } from './words.ts'
 
-export const starName = (s: Star) => `${s} ${STAR_FS[s].zh.slice(0, 2)}`
+const starName = (s: Star) => `${s} ${STAR_FS[s].zh.slice(0, 2)}`
 const uniq = <T,>(xs: T[]) => [...new Set(xs)]
 /** What a part of the home is good for: a rule, worded by the word set. */
 function goodFor(s: Sector): GoodFor {
@@ -30,7 +30,7 @@ function goodFor(s: Sector): GoodFor {
   return work && rest ? 'both' : work ? 'work' : rest ? 'rest' : 'everyday'
 }
 
-export function kuaSections(k: KuaProfile, lang: Lang = 'en'): ReadingSection[] {
+function kuaSections(k: KuaProfile, lang: Lang = 'en'): ReadingSection[] {
   const w = pick(FLYINGSTARS_WORDS, lang)
   const d = k.dirs
   const core: ReadingSection = {
@@ -108,7 +108,7 @@ function monthPlain(mo: Overlay, yo: Overlay, start: number, w: FlyingStarsWords
   return w.monthPlain({ start, five: mo.afflictions.five, two: mo.afflictions.two, overlap })
 }
 
-export function homeSections(h: Home, k: KuaProfile, today: Date, lang: Lang = 'en'): ReadingSection[] {
+function homeSections(h: Home, k: KuaProfile, today: Date, lang: Lang = 'en'): ReadingSection[] {
   const w = pick(FLYINGSTARS_WORDS, lang)
   const c = homeChart(h)
   const sectors = readSectors(c, lang)

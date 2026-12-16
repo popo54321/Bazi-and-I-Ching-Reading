@@ -24,7 +24,7 @@ import { TH } from './words.th.ts'
 import { andList as list } from '../../core/text/index.ts'
 import type { Pos, NumerologyWords, PlainWords } from './words.types.ts'
 
-export type { Pos, Level, NumerologyWords, PlainWords } from './words.types.ts'
+export type { NumerologyWords } from './words.types.ts'
 
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
 const lower = (x: string) => x.charAt(0).toLowerCase() + x.slice(1)

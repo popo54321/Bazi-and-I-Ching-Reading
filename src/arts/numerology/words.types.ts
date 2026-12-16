@@ -7,7 +7,7 @@ import type { CheiroCompound, NumberText, YearText } from './texts.ts'
 /** The core positions, as karmic debts and master numbers name them. */
 export type Pos = 'lifePath' | 'expression' | 'soul' | 'personality' | 'birthday'
 
-export type Level = 'high' | 'mid' | 'low'
+type Level = 'high' | 'mid' | 'low'
 
 export interface NumerologyWords {
   /** "a, b and c" in this language. */

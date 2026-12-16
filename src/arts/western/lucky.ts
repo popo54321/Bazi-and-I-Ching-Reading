@@ -26,7 +26,7 @@ const W_SIGN: Tr[] = [
 ]
 
 /** Colours of the planets that rule the Sun sign and, when known, the rising sign. */
-export function westernLuck(sunSign: number, ascSign: number | null): ArtLuck {
+function westernLuck(sunSign: number, ascSign: number | null): ArtLuck {
   const sr = W_RULER[sunSign]
   const rows: LuckRow[] = [
     { occasion: { en: 'Every day, your Sun sign', th: 'ทุกวัน ตามราศีอาทิตย์' }, colours: W_COLOURS[sr], why: { en: `${W_SIGN[sunSign].en} is ruled by ${W_NAME[sr].en}`, th: `ราศี${W_SIGN[sunSign].th}มีดาว${W_NAME[sr].th}เป็นเจ้าราศี` } },

@@ -9,7 +9,7 @@ import { assessPillar, type Verdict } from './flow.ts'
 import { almanacFor, enActivity, type Almanac, type AlmanacHour } from '../../core/almanac/almanac.ts'
 import type { Purpose } from '../../calendar/purposes.ts'
 
-export interface HourPick {
+interface HourPick {
   hour: AlmanacHour
   score: number
   reasons: string[]
@@ -125,7 +125,7 @@ export function rateDay(a: Almanac, stem: Stem, branch: Branch, opts: FindOption
   return { stem, branch, score: blocked ? -99 : Math.round(score * 10) / 10, grade, reasons, warnings, personal, hours }
 }
 
-export function bestHours(a: Almanac, purpose: Purpose, chart?: FindOptions['chart'], daytimeOnly = true): HourPick[] {
+function bestHours(a: Almanac, purpose: Purpose, chart?: FindOptions['chart'], daytimeOnly = true): HourPick[] {
   const picks: HourPick[] = []
   for (const h of a.hours) {
     if (daytimeOnly && !DAYTIME.includes(h.branch)) continue

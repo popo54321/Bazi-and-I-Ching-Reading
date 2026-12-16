@@ -12,8 +12,8 @@ const isMain = (s: StarPlacement): s is StarPlacement & { name: MainStar } => s.
 
 export const SCHOOL_NOTE = EN.schoolNote
 
-export const palaceLabel = (p: ZiweiPalace, w: ZiweiWords = EN) => w.palaceLabel(p.name)
-export const starLabel = (s: StarPlacement, w: ZiweiWords = EN) => {
+const palaceLabel = (p: ZiweiPalace, w: ZiweiWords = EN) => w.palaceLabel(p.name)
+const starLabel = (s: StarPlacement, w: ZiweiWords = EN) => {
   const en = isMain(s) ? w.mainStar[s.name].en : w.aux[s.name]?.en
   return `${s.name}${en ? ` (${en})` : ''}`
 }

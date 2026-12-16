@@ -2,9 +2,8 @@
 import type { CalendarPageWords } from './words.types.ts'
 import { TH } from './words.th.ts'
 
-export type { CalendarPageWords } from './words.types.ts'
 
-export const EN: CalendarPageWords = {
+const EN: CalendarPageWords = {
   calendarOf: 'Calendar of:',
   sunday: 'Sunday',
   monday: 'Monday',

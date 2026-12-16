@@ -9,10 +9,9 @@ import { daysInMonth } from '../../core/time/index.ts'
 import type { AlmanacVerdict } from '../../core/tone/index.ts'
 
 export type { Activity }
-export type Verdict = AlmanacVerdict
+type Verdict = AlmanacVerdict
 
 export const ACTIVITY_EN: Record<Activity, string> = EN.calendar.activity
-export const ACTIVITY_SHORT: Record<Activity, string> = EN.calendar.activityShort
 
 /** Almanac words (simplified, as lunar-typescript gives them) that count for each activity. */
 const WORDS: Record<Activity, string[]> = {

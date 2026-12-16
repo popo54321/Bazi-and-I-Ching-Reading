@@ -4,7 +4,7 @@ import './lucky.css'
 import { LUCK_VIEW_WORDS as W } from './viewWords.ts'
 
 /** One art’s lucky colours and numbers, occasion by occasion. */
-export function LuckCard({ luck }: { luck: ArtLuck }) {
+function LuckCard({ luck }: { luck: ArtLuck }) {
   return (
     <section className="card luck-card">
       <h3>

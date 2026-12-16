@@ -462,5 +462,3 @@ export function cheiroCompound(n: number): CheiroCompound | null {
   return null
 }
 
-/** Plain-English names of the letters' positions. */
-export const TRANSIT_NAME = { physical: 'Physical', mental: 'Mental', spiritual: 'Spiritual' } as const

@@ -23,7 +23,7 @@ export function sajuYearOf(d: Date): number {
   return ipchun && d.getTime() < ipchun.utcMs ? y - 1 : y
 }
 
-export function shinsalLine(h: ShinsalHit, lang: Lang = 'en'): string {
+function shinsalLine(h: ShinsalHit, lang: Lang = 'en'): string {
   const w = pick(SAJU_WORDS, lang)
   return w.shinsalLine(h, w.list(h.pillars.map(w.pillar)))
 }

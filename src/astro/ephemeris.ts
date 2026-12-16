@@ -47,7 +47,7 @@ export const fmtDeg = (p: { degree: number; minute: number; sign: Sign }) => `${
 /** Julian centuries from J2000 (TT approximated by UT; under a minute of arc of difference here). */
 const centuries = (d: Date) => (d.getTime() / 86400000 + 2440587.5 - 2451545.0) / 36525
 
-export function obliquity(d: Date): number {
+function obliquity(d: Date): number {
   const T = centuries(d)
   return 23.4392911 - 0.0130042 * T - 1.64e-7 * T * T + 5.036e-7 * T * T * T
 }
@@ -64,7 +64,7 @@ export function meanNode(d: Date): number {
 }
 
 /** Mean lunar apogee (Black Moon Lilith). */
-export function meanLilith(d: Date): number {
+function meanLilith(d: Date): number {
   const T = centuries(d)
   return norm(83.3532465 + 4069.0137287 * T - 0.01032 * T * T - (T * T * T) / 80053)
 }

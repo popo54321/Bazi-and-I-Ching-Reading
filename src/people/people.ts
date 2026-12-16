@@ -128,7 +128,7 @@ export function setMe(id: string | null): void {
 
 // ---------- Download and load ----------
 
-export const FILE_KIND = 'bazi-iching-people'
+const FILE_KIND = 'bazi-iching-people'
 
 export function exportPeople(s: PeopleState = load()): string {
   return JSON.stringify({ kind: FILE_KIND, version: 1, exported: now(), ...s }, null, 2)

@@ -15,7 +15,7 @@ import type { ChogNote, NakClass, VedicBar, VedicGdWords } from './goodDaysWords
 import { WAKING, addDays } from '../../core/time/index.ts'
 
 const cache = new Map<string, PanchangDay[]>()
-export function panchangDay(d: { year: number; month: number; day: number }, place: Place): PanchangDay {
+function panchangDay(d: { year: number; month: number; day: number }, place: Place): PanchangDay {
   const k = `${place.latitude},${place.longitude},${place.timeZone},${d.year}-${d.month}`
   let days = cache.get(k)
   if (!days) {

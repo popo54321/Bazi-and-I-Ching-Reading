@@ -13,7 +13,7 @@ import { gdWords } from '../../calendar/gooddays/wordSet.ts'
 import type { GoodDaysWords } from '../../calendar/gooddays/words.types.ts'
 
 const cache = new Map<string, KoreanDay[]>()
-export function koreanDayOf(y: number, m: number, d: number): KoreanDay {
+function koreanDayOf(y: number, m: number, d: number): KoreanDay {
   const k = `${y}-${m}`
   let days = cache.get(k)
   if (!days) {

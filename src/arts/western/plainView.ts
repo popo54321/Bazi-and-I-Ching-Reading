@@ -4,7 +4,7 @@
 import type { Lang } from '../../i18n/lang.ts'
 import type { Dignity } from './western.ts'
 
-export type Labelled = [string, string]
+type Labelled = [string, string]
 
 export interface WesternViewWords {
   title: Labelled

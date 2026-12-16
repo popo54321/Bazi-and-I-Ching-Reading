@@ -2,9 +2,8 @@
 import type { ThaiCalendarWords } from './calendarWords.types.ts'
 import { TH } from './calendarWords.th.ts'
 
-export type { ThaiCalendarWords } from './calendarWords.types.ts'
 
-export const EN: ThaiCalendarWords = {
+const EN: ThaiCalendarWords = {
   you: 'you',
   thaiCalendar: 'Thai calendar ปฏิทินโหราศาสตร์ไทย',
   year: 'Year',

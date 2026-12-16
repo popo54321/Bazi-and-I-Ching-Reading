@@ -2,9 +2,8 @@
 import type { ZiweiCalendarWords } from './calendarWords.types.ts'
 import { TH } from './calendarWords.th.ts'
 
-export type { ZiweiCalendarWords } from './calendarWords.types.ts'
 
-export const EN: ZiweiCalendarWords = {
+const EN: ZiweiCalendarWords = {
   thisPerson: 'this person',
   ziWeiCalendarAnd: 'Zi Wei calendar 紫微 · 流月 and 流日',
   year: 'Year',
