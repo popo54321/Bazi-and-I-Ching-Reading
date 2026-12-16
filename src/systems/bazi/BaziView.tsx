@@ -4,12 +4,13 @@ import type { ChartResult } from '../../chart/engine/chart'
 import { toExportChart } from '../../chart/engine/toExport'
 import { CopyForClaudeButton } from '../../components/CopyForClaudeButton'
 import { baziReading } from '../../reading/baziReading'
-import { tr } from '../../i18n/lang'
+import { tr, useLang } from '../../i18n/lang'
 import ReadingView from '../../reading/ReadingView'
 
 export default function BaziView({ chart, name }: { chart: ChartResult; name?: string }) {
   const [currentYear] = useState(() => new Date().getFullYear())
-  const reading = useMemo(() => baziReading(chart), [chart])
+  const [lang] = useLang()
+  const reading = useMemo(() => baziReading(chart, undefined, lang), [chart, lang])
   return (
     <>
       <ChartView chart={chart} currentYear={currentYear} />

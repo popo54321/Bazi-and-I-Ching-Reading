@@ -1,12 +1,11 @@
 import type { Reading, ReadingSection } from '../../reading/types'
+import { pick, type Lang } from '../../i18n/lang'
 import { solarYearMonth } from '../ninestar/ninestar'
 import {
   BAD_MANSIONS,
-  BRANCH_ANIMAL,
   BRANCHES,
   FLIGHT,
   GOOD_MANSIONS,
-  mountainLabel,
   monthOverlay,
   timely,
   periodStart,
@@ -19,226 +18,149 @@ import {
   type Star,
 } from './flyingstars'
 import { homeChart, houseFit, readSectors, visitNote, type Home, type Sector } from './home'
-import { PLAIN_FORMATION, PLAIN_KUA, PLAIN_NOTES } from './plainTexts'
-import { FORMATION_TEXT, KUA_TEXT, MANSION_TEXT, PALACE_EN, PALACE_ZH, SOLAR_MONTH_START, STAR_FS, TIMELINESS_TEXT } from './texts'
+import { KUA_TEXT, MANSION_TEXT, FORMATION_TEXT, PALACE_EN, STAR_FS } from './texts'
+import { FLYINGSTARS_WORDS, deg, type FlyingStarsWords, type GoodFor } from './words'
 
-const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
-const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
 export const starName = (s: Star) => `${s} ${STAR_FS[s].zh.slice(0, 2)}`
-const deg = (n: number) => `${Math.round(n * 10) / 10}°`
 const uniq = <T,>(xs: T[]) => [...new Set(xs)]
-/** "the south and the north-west": parts of a home in plain words. */
-const spots = (ps: Palace[]) => list(uniq(ps).map((p) => `the ${PALACE_EN[p]}`))
-/** What a part of the home is good for, in plain words. */
-function goodFor(s: Sector): string {
+/** What a part of the home is good for: a rule, worded by the word set. */
+function goodFor(s: Sector): GoodFor {
   const work = timely(s.facingState)
   const rest = timely(s.mountainState)
-  return work && rest ? 'work or a busy living area, and also for sleep' : work ? 'work or a busy living area' : rest ? 'sleep or quiet study' : 'everyday living'
+  return work && rest ? 'both' : work ? 'work' : rest ? 'rest' : 'everyday'
 }
-/** "is the best place" or "are the best places". */
-const bestPlace = (ps: Palace[]) => (uniq(ps).length > 1 ? 'are the best places' : 'is the best place')
-const MONTH_FULL: Record<string, string> = { Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April', May: 'May', Jun: 'June', Jul: 'July', Aug: 'August', Sep: 'September', Oct: 'October', Nov: 'November', Dec: 'December' }
-const fullDate = (d: string) => d.replace(/[A-Z][a-z]{2}$/, (m) => MONTH_FULL[m] ?? m)
 
-export function kuaSections(k: KuaProfile): ReadingSection[] {
-  const t = KUA_TEXT[k.kua]
+export function kuaSections(k: KuaProfile, lang: Lang = 'en'): ReadingSection[] {
+  const w = pick(FLYINGSTARS_WORDS, lang)
   const d = k.dirs
-  const dirLine = (m: keyof typeof d) => `${MANSION_TEXT[m].zh} ${MANSION_TEXT[m].en}: ${PALACE_EN[d[m]]}`
   const core: ReadingSection = {
     id: 'kua',
-    title: 'Your Gua number',
+    title: w.kuaCore.title,
     native: '命卦 · 八宅',
     tone: 'favourable',
-    paragraphs: [
-      `Your Gua (命卦, life trigram) is ${k.kua}, ${t.trigram}, worked out from your solar birth year ${k.solarYear} (the Chinese solar year starts at 立春, about 4 February) and your sex. ${cap(t.nature)}.`,
-      ...(k.raw === 5 ? [`Your number first came out as 5, which has no trigram. By the usual rule a man with 5 takes 2 (坤) and a woman takes 8 (艮); a few schools use 2 for both or 8 for both, so treat this as the common choice, not the only one.`] : []),
-      `You belong to the ${k.group} group (${k.group === 'East' ? '東四命: Gua 1, 3, 4 and 9' : '西四命: Gua 2, 6, 7 and 8'}). In the Eight Mansions school (八宅) your four good directions are the four ${k.group === 'East' ? 'east-group directions, north, south, east and south-east' : 'west-group directions, north-west, west, north-east and south-west'}; the other four are your bad directions.`,
-    ],
-    bullets: [...GOOD_MANSIONS.map((m) => `${dirLine(m)}, ${MANSION_TEXT[m].text}.`), ...BAD_MANSIONS.map((m) => `${dirLine(m)}, ${MANSION_TEXT[m].text}.`)],
-    plainTitle: 'Your lucky directions',
-    plain: [
-      `${PLAIN_KUA[k.kua].image} Worked out from your birth year, your luckiest direction is ${PALACE_EN[d.shengQi]}, for success and money.`,
-      `${cap(PALACE_EN[d.tianYi])} helps health and rest, ${PALACE_EN[d.yanNian]} helps relationships, and ${PALACE_EN[d.fuWei]} helps calm focus. Try to avoid ${PALACE_EN[d.jueMing]}, your least lucky direction.`,
-      ...(k.raw === 5 ? ['Your birth year needs a tie-break rule that teachers disagree on, so treat these as the most common answer rather than the only one.'] : []),
-    ],
+    paragraphs: [w.kuaCore.p1({ kua: k.kua, solarYear: k.solarYear }), ...(k.raw === 5 ? [w.kuaCore.tie] : []), w.kuaCore.group(k.group)],
+    bullets: [...GOOD_MANSIONS, ...BAD_MANSIONS].map((m) => w.kuaCore.bullet(m, d[m])),
+    plainTitle: w.kuaCore.plainTitle,
+    plain: [w.kuaCore.plain1(k.kua, d.shengQi), w.kuaCore.plain2(d), ...(k.raw === 5 ? [w.kuaCore.plainTie] : [])],
   }
   const use: ReadingSection = {
     id: 'kua-use',
-    title: 'How to use your directions',
+    title: w.kuaUse.title,
     native: '坐向 · 床頭 · 門',
-    paragraphs: [
-      `Desk: sit so that you face ${PALACE_EN[d.shengQi]} (生氣) for work and money, or ${PALACE_EN[d.fuWei]} (伏位) for calm study. Facing ${PALACE_EN[d.tianYi]} (天醫) helps when you need support from others.`,
-      `Bed: point the head of the bed towards ${PALACE_EN[d.tianYi]} (天醫) for rest and health or ${PALACE_EN[d.yanNian]} (延年) for harmony with a partner. Avoid the head towards ${PALACE_EN[d.jueMing]} (絕命) or ${PALACE_EN[d.wuGui]} (五鬼).`,
-      `Front door: a door that faces ${PALACE_EN[d.shengQi]}, ${PALACE_EN[d.tianYi]} or ${PALACE_EN[d.yanNian]} suits you best. If yours faces a bad direction, you do not need to move: use a good direction for the desk and bed, and keep the entrance bright and tidy.`,
-      `Meetings and travel: when you can choose where you sit, face ${PALACE_EN[d.shengQi]}. On a long day, a chair facing ${PALACE_EN[d.yanNian]} keeps talks friendly.`,
-      'Directions are measured with a compass from where you sit or lie, not from the street. Use the direction your face (or the top of your head in bed) points to.',
-      'This is the Eight Mansions part. It is personal and does not change with time. The Flying Star part below is about the home and changes with every year and month; when the two disagree, most teachers let Flying Stars decide which room to use and Eight Mansions decide which way to face inside it.',
-    ],
-    plainTitle: 'Putting your directions to work',
-    plain: [
-      `At a desk, sit facing ${PALACE_EN[d.shengQi]} for work and money, or ${PALACE_EN[d.fuWei]} for calm study.`,
-      `In bed, point the top of your head towards ${PALACE_EN[d.tianYi]} for rest, or ${PALACE_EN[d.yanNian]} for harmony with a partner. Avoid pointing it towards the ${PALACE_EN[d.jueMing]} or the ${PALACE_EN[d.wuGui]}.`,
-      'Check with a phone compass from where you sit or lie. If your front door faces a less lucky way, there is no need to move: the desk and bed matter more.',
-    ],
+    paragraphs: w.kuaUse.paragraphs(d),
+    plainTitle: w.kuaUse.plainTitle,
+    plain: w.kuaUse.plain(d),
   }
   return [core, use]
 }
 
-function sectorLine(s: Sector): string {
-  const where = s.palace === 'C' ? 'Centre' : `${cap(PALACE_EN[s.palace])} (${PALACE_ZH[s.palace]})`
-  const head = `${where}: mountain ${s.mountain}, facing ${s.facing} (base ${s.base}).`
-  const bothIn = timely(s.mountainState) && timely(s.facingState)
-  const people = `People star ${s.mountain} is ${TIMELINESS_TEXT[s.mountainState].en}: ${s.mountainState === 'prosperous' || s.mountainState === 'growing' ? STAR_FS[s.mountain].timely : STAR_FS[s.mountain].untimely}.`
-  const money = `Money star ${s.facing} is ${TIMELINESS_TEXT[s.facingState].en}: ${s.facingState === 'prosperous' || s.facingState === 'growing' ? STAR_FS[s.facing].timely : STAR_FS[s.facing].untimely}.`
-  const suits = s.suits.length ? ` Suits: ${list(s.suits)}.` : ''
-  const cure = s.cures.length ? ` ${s.cures.join(' ')}` : ''
-  return `${head} ${s.pair}${bothIn && s.mountain !== s.facing ? ' (both stars are in season now, so the good side of the pair shows more than the warning)' : ''}. ${people} ${money}${suits}${cure}`
-}
-
-function overlayLines(c: NatalChart, o: Overlay): string[] {
-  return FLIGHT.filter((p) => p !== 'C').map((p) => {
-    const v = o.board[p]
-    const notes = visitNote(c, p, v, o.afflictions, o.solarMonth ? 'month' : 'year')
-    return `${cap(PALACE_EN[p])}: visiting star ${starName(v)}${notes.length ? `; ${notes.join('; ')}` : ''}.`
+function sectorLine(s: Sector, w: FlyingStarsWords): string {
+  return w.sectorLine({
+    palace: s.palace,
+    base: s.base,
+    mountain: s.mountain,
+    facing: s.facing,
+    mountainState: s.mountainState,
+    facingState: s.facingState,
+    mountainText: timely(s.mountainState) ? w.starFs[s.mountain].timely : w.starFs[s.mountain].untimely,
+    facingText: timely(s.facingState) ? w.starFs[s.facing].timely : w.starFs[s.facing].untimely,
+    pair: s.pair,
+    bothNote: timely(s.mountainState) && timely(s.facingState) && s.mountain !== s.facing,
+    suits: s.suits,
+    cures: s.cures,
   })
 }
 
-function afflictionLine(o: Overlay, what: 'year' | 'month'): string {
+function overlayLines(c: NatalChart, o: Overlay, w: FlyingStarsWords, lang: Lang): string[] {
+  return FLIGHT.filter((p) => p !== 'C').map((p) => {
+    const v = o.board[p]
+    return w.overlayLine(p, starName(v), visitNote(c, p, v, o.afflictions, o.solarMonth ? 'month' : 'year', lang))
+  })
+}
+
+function afflictionLine(o: Overlay, what: 'year' | 'month', w: FlyingStarsWords): string {
   const a = o.afflictions
-  const i = BRANCHES.indexOf(a.branch)
-  return `${what === 'year' ? `Year of the ${BRANCH_ANIMAL[i]} (${a.branch})` : `${a.branch} month`}: ${starName(o.center)} in the centre. Five Yellow (五黃) is in the ${PALACE_EN[a.five]}, the Sickness Star (二黑) in the ${PALACE_EN[a.two]}. ${what === 'year' ? `Grand Duke 太歲 at ${a.taiSui.zh} (${mountainLabel(a.taiSui)}, ${deg(a.taiSui.centre)}), ` : ''}${what === 'year' ? '歲破 Year Breaker' : '月破 Month Breaker'} at ${a.breaker.zh} (${mountainLabel(a.breaker)}), Three Killings 三煞 in the ${PALACE_EN[a.sanSha.palace]} (${a.sanSha.mountains}).`
+  return w.affliction({ what, branch: a.branch, branchIndex: BRANCHES.indexOf(a.branch), centre: starName(o.center), five: a.five, two: a.two, taiSui: a.taiSui, breaker: a.breaker, sanSha: a.sanSha })
 }
 
-export function chartSummary(c: NatalChart): string {
-  const f = c.facing
-  const s = c.sitting
-  return `${s.zh}山${f.zh}向 (sitting ${mountainLabel(s)} ${s.pinyin}, facing ${mountainLabel(f)} ${f.pinyin}), Period ${c.period}, ${c.method === 'replacement' ? '替卦 replacement chart' : '下卦 normal chart'}`
+export function chartSummary(c: NatalChart, lang: Lang = 'en'): string {
+  return pick(FLYINGSTARS_WORDS, lang).chartSummary(c)
 }
 
-function sectorsPlain(sectors: Sector[]): string[] {
+function sectorsPlain(sectors: Sector[], w: FlyingStarsWords): string[] {
   const ranked = sectors.filter((s) => s.palace !== 'C').sort((a, b) => b.score - a.score)
   const [b1, b2] = ranked
-  const w = ranked[ranked.length - 1]
-  const heavy = w.mountain === 5 || w.facing === 5 || w.mountain === 2 || w.facing === 2
-  return [
-    `The luckiest parts of this home are the ${PALACE_EN[b1.palace]} and the ${PALACE_EN[b2.palace]}. The ${PALACE_EN[b1.palace]} is good for ${goodFor(b1)}.`,
-    w.tone === 'challenging'
-      ? `The ${PALACE_EN[w.palace]} is the weakest spot, so it suits storage, a bathroom or a room you rarely use. ${heavy ? 'Metal things you already own, like a brass bowl or a metal lamp, help calm it; avoid red, candles and drilling there.' : 'Keep it tidy and calm; the detail gives a simple traditional fix.'}`
-      : `The ${PALACE_EN[w.palace]} is the least lucky spot, though nothing there is serious.`,
-    'Keep the middle of the home open, tidy and uncluttered.',
-  ]
+  const x = ranked[ranked.length - 1]
+  const heavy = x.mountain === 5 || x.facing === 5 || x.mountain === 2 || x.facing === 2
+  return w.sectorsPlain({ b1: b1.palace, b2: b2.palace, use: goodFor(b1), weakest: x.palace, weak: x.tone === 'challenging', heavy })
 }
 
-function yearPlain(c: NatalChart, o: Overlay, year: number): string[] {
+function yearPlain(c: NatalChart, o: Overlay, year: number, w: FlyingStarsWords): string[] {
   const a = o.afflictions
   const avoid = uniq([a.sanSha.palace, a.breaker.palace]).filter((p) => p !== a.five)
   const lift = FLIGHT.filter((p) => p !== 'C' && o.board[p] === c.period)
-  return [
-    `From 4 February ${year}, the ${PALACE_EN[a.five]} of the home carries the year’s heaviest bad luck, so avoid building work or drilling there. The ${PALACE_EN[a.two]} has low energy this year, so keep it bright, airy and calm.`,
-    [
-      avoid.length ? `Also avoid starting building work in ${spots(avoid)}.` : '',
-      `At a desk, sit with your back to the ${PALACE_EN[a.taiSui.palace]} rather than facing it, and face the ${PALACE_EN[a.sanSha.palace]} rather than having it behind you.`,
-    ].filter(Boolean).join(' '),
-    ...(lift.length ? [`${cap(spots(lift))} gets a lift this year, so it is a good time to use it more.`] : []),
-  ]
+  return w.yearPlain({ year, five: a.five, two: a.two, avoid, taiSui: a.taiSui.palace, sanSha: a.sanSha.palace, lift })
 }
 
-function monthPlain(mo: Overlay, yo: Overlay, from: string): string[] {
+function monthPlain(mo: Overlay, yo: Overlay, start: number, w: FlyingStarsWords): string[] {
   const touchy = [yo.afflictions.five, yo.afflictions.two]
   const overlap = uniq([mo.afflictions.five, mo.afflictions.two]).filter((p) => touchy.includes(p))
-  return [
-    `From ${fullDate(from)}, this month’s touchiest spot is the ${PALACE_EN[mo.afflictions.five]}, and the ${PALACE_EN[mo.afflictions.two]} is low on energy. Monthly effects are light compared with the year’s.`,
-    overlap.length ? `They land on this year’s touchy spots in ${spots(overlap)}, so take extra care to keep things calm there.` : 'They do not land on this year’s touchy spots, so this is an easy month for the home.',
-  ]
+  return w.monthPlain({ start, five: mo.afflictions.five, two: mo.afflictions.two, overlap })
 }
 
-export function homeSections(h: Home, k: KuaProfile, today: Date): ReadingSection[] {
+export function homeSections(h: Home, k: KuaProfile, today: Date, lang: Lang = 'en'): ReadingSection[] {
+  const w = pick(FLYINGSTARS_WORDS, lang)
   const c = homeChart(h)
-  const sectors = readSectors(c)
+  const sectors = readSectors(c, lang)
   const id = `home-${h.id}`
   const out: ReadingSection[] = []
-  const forms = c.formations.map((f) => FORMATION_TEXT[f])
+  const forms = c.formations.map((f) => w.formation[f])
   const start = periodStart(c.period, h.year ?? today.getFullYear())
-  const overview: string[] = [
-    `${h.name} faces ${deg(c.facingDeg)}, in the mountain ${c.facing.zh} (${c.facing.pinyin}, ${mountainLabel(c.facing)}), so it sits ${c.sitting.zh} (${c.sitting.pinyin}, ${mountainLabel(c.sitting)}) at the back. The chart is for Period ${c.period} (${start} to ${start + 19}), when the home was built or moved into.`,
-    c.method === 'replacement'
-      ? `The facing is ${deg(Math.abs(c.offset))} from the middle of ${c.facing.zh}, leaning towards ${c.leansTo.zh}, so the replacement chart (替卦) is used: the stars that enter the centre are swapped by the replacement verse.${c.replacementSame ? ' For this facing the swap changes nothing, so it matches the normal chart.' : ` The normal chart would put ${c.mountainFlight.original} and ${c.facingFlight.original} in the centre; the replacement chart uses ${c.mountainFlight.center} and ${c.facingFlight.center}.`}`
-      : `The facing is ${deg(Math.abs(c.offset))} from the middle of ${c.facing.zh}, inside the middle 9°, so the normal chart (下卦) applies.`,
-    ...(c.voidLine ? [`The facing is on the line between ${c.facing.zh} and ${c.leansTo.zh} (${c.voidLine === 'major' ? '大空亡, between two palaces' : '小空亡, between two mountains of one palace'}). Teachers read this as mixed, unsettled qi. Check the compass again from a few spots; if it really sits on the line, read both charts and favour the quieter one.`] : []),
-    forms.length ? `Formations: ${forms.map((f) => `${f.zh} (${f.en})`).join(', ')}.` : 'No special formation, so read the sectors one by one.',
-  ]
+  const overview: string[] = [w.natal.facing({ name: h.name, c, start }), w.natal.method(c), ...(c.voidLine ? [w.natal.voidLine(c)] : []), w.natal.forms(c.formations)]
   const natalTone: ReadingSection['tone'] = forms.some((f) => f.good === false) ? 'challenging' : forms.some((f) => f.good) ? 'favourable' : 'mixed'
   out.push({
     id,
-    title: `${h.name}: the natal chart`,
+    title: w.natal.title(h.name),
     native: `${c.sitting.zh}山${c.facing.zh}向 · ${c.period}運`,
-    paragraphs: [...overview, ...forms.map((f) => `${f.zh}: ${f.text}`)],
+    paragraphs: [...overview, ...c.formations.map((f) => w.natal.formLine(f))],
     tone: natalTone,
-    plainTitle: `${h.name}: the big picture`,
-    plain: [
-      [
-        `${h.name} faces ${PALACE_EN[c.facing.palace]}.`,
-        c.voidLine ? 'Its front sits right on a boundary line, so check the compass again from a few spots.' : '',
-        natalTone === 'favourable' ? 'Overall it is a supportive home.' : natalTone === 'challenging' ? 'Its layout has some weak spots, but simple changes help.' : 'It is an ordinary, workable home, so the room-by-room notes matter most.',
-      ].filter(Boolean).join(' '),
-      ...c.formations.slice(0, 2).map((f) => PLAIN_FORMATION[f]),
-    ],
+    plainTitle: w.natal.plainTitle(h.name),
+    plain: [w.natal.plain({ name: h.name, facing: c.facing.palace, voidLine: !!c.voidLine, tone: natalTone }), ...c.formations.slice(0, 2).map((f) => w.plainFormation[f])],
   })
 
   out.push({
     id: `${id}-sectors`,
-    title: `${h.name}: room by room`,
+    title: w.rooms.title(h.name),
     native: '九宮',
-    paragraphs: [
-      'Each sector carries three stars: the base (運星) shows the period, the mountain star (山星) rules people, health and relationships, and the facing star (向星) rules money and activity. A star in season helps; one out of season shows the risks. Rooms are read from the centre of the home, on a compass grid.',
-    ],
-    bullets: sectors.map((s) => sectorLine(s)),
-    plainTitle: `${h.name}: room by room`,
-    plain: sectorsPlain(sectors),
+    paragraphs: [w.rooms.intro],
+    bullets: sectors.map((s) => sectorLine(s, w)),
+    plainTitle: w.rooms.plainTitle(h.name),
+    plain: sectorsPlain(sectors, w),
   })
 
-  const best = [...sectors].filter((s) => s.palace !== 'C').sort((a, b) => b.score - a.score)
-  const moneyBest = sectors.filter((s) => s.palace !== 'C' && s.facingState === 'prosperous').map((s) => PALACE_EN[s.palace])
-  const peopleBest = sectors.filter((s) => s.palace !== 'C' && s.mountainState === 'prosperous').map((s) => PALACE_EN[s.palace])
-  const worst = sectors.filter((s) => s.palace !== 'C' && (s.mountain === 5 || s.facing === 5)).map((s) => PALACE_EN[s.palace])
-  const layout: string[] = [
-    `Money and activity: the period's facing star ${c.period} sits in the ${list(moneyBest) || 'centre'}. ${moneyBest.length ? 'A door, a busy living room, a desk or anything that moves (people walking through, a fan, running water) there wakes it up.' : 'It is locked in the centre, so keep the centre open and use the next best sector.'}`,
-    `Health and relationships: the period's mountain star ${c.period} sits in the ${list(peopleBest) || 'centre'}. ${peopleBest.length ? 'A bedroom there, or something solid and still (a tall cupboard, a wall, a bookcase), supports it.' : 'It is locked in the centre, so use the next best sector for sleep.'}`,
-    `Keep quiet: ${list(worst) || 'no sector'} ${worst.length > 1 ? 'hold' : 'holds'} the natal Five Yellow. Avoid noisy work there and keep it tidy and calm.`,
-    `Overall the strongest sectors are ${list(best.slice(0, 3).map((s) => PALACE_EN[s.palace]))}; the weakest are ${list(best.slice(-2).map((s) => PALACE_EN[s.palace]))}.`,
-  ]
+  const outer = sectors.filter((s) => s.palace !== 'C')
+  const best = [...outer].sort((a, b) => b.score - a.score)
+  const money = outer.filter((s) => s.facingState === 'prosperous').map((s) => s.palace)
+  const people = outer.filter((s) => s.mountainState === 'prosperous').map((s) => s.palace)
+  const worst = outer.filter((s) => s.mountain === 5 || s.facing === 5).map((s) => s.palace)
   const fit = houseFit(k, c)
-  layout.push(
-    `Eight Mansions check: the house sits in ${PALACE_EN[c.sitting.palace]}, so it is ${fit.houseGroup === 'East' ? 'an' : 'a'} ${fit.houseGroup} house (宅卦 ${fit.houseGua}). You are ${k.group} group, so it ${fit.fits ? 'suits you' : 'is not your group; it still works, but lean on your good directions inside it'}. Its back is your ${MANSION_TEXT[fit.sittingMansion].zh} ${MANSION_TEXT[fit.sittingMansion].en} side and its front your ${MANSION_TEXT[fit.facingMansion].zh} ${MANSION_TEXT[fit.facingMansion].en} side.`,
-  )
-  const bedOk = sectors.filter((s) => s.palace !== 'C' && (s.mountainState === 'prosperous' || s.mountainState === 'growing') && GOOD_MANSIONS.some((m) => k.dirs[m] === s.palace)).map((s) => PALACE_EN[s.palace])
-  const deskOk = sectors.filter((s) => s.palace !== 'C' && (s.facingState === 'prosperous' || s.facingState === 'growing') && GOOD_MANSIONS.some((m) => k.dirs[m] === s.palace)).map((s) => PALACE_EN[s.palace])
-  layout.push(`Rooms that suit both your Gua and the stars: for sleep, ${list(bedOk) || 'none fully, so pick the best mountain star and point the bed head to your 天醫'}; for work, ${list(deskOk) || 'none fully, so pick the best facing star and face your 生氣'}.`)
-  const bedOkP = sectors.filter((s) => s.palace !== 'C' && (s.mountainState === 'prosperous' || s.mountainState === 'growing') && GOOD_MANSIONS.some((m) => k.dirs[m] === s.palace)).map((s) => s.palace)
-  const deskOkP = sectors.filter((s) => s.palace !== 'C' && (s.facingState === 'prosperous' || s.facingState === 'growing') && GOOD_MANSIONS.some((m) => k.dirs[m] === s.palace)).map((s) => s.palace)
-  const moneyP = sectors.filter((s) => s.palace !== 'C' && s.facingState === 'prosperous').map((s) => s.palace)
-  const peopleP = sectors.filter((s) => s.palace !== 'C' && s.mountainState === 'prosperous').map((s) => s.palace)
-  const worstP = sectors.filter((s) => s.palace !== 'C' && (s.mountain === 5 || s.facing === 5)).map((s) => s.palace)
+  const mine = (s: Sector) => GOOD_MANSIONS.some((m) => k.dirs[m] === s.palace)
+  const bed = outer.filter((s) => (s.mountainState === 'prosperous' || s.mountainState === 'growing') && mine(s)).map((s) => s.palace)
+  const desk = outer.filter((s) => (s.facingState === 'prosperous' || s.facingState === 'growing') && mine(s)).map((s) => s.palace)
   out.push({
     id: `${id}-layout`,
-    title: `${h.name}: how to use the rooms`,
+    title: w.layout.title(h.name),
     native: '佈局',
-    paragraphs: layout,
-    plainTitle: `${h.name}: how to use the rooms`,
-    plain: [
-      [
-        moneyP.length ? `For money and activity, keep ${spots(moneyP)} busy: a door, a desk or people passing through all help.` : 'The best money luck sits in the middle of the home, so keep the middle open and work in the next best spot.',
-        deskOkP.length ? `For you personally, ${spots(deskOkP)} ${bestPlace(deskOkP)} to work.` : '',
-      ].filter(Boolean).join(' '),
-      [
-        peopleP.length ? `For rest and relationships, ${spots(peopleP)} is best for a bedroom, or for something solid and still like a tall bookcase.` : 'The best luck for rest sits in the middle of the home, so sleep in the next best spot.',
-        bedOkP.length ? `For you personally, ${spots(bedOkP)} ${bestPlace(bedOkP)} to sleep.` : '',
-      ].filter(Boolean).join(' '),
-      [
-        worstP.length ? `Keep ${spots(worstP)} calm and quiet, with no noisy work there.` : '',
-        fit.fits ? 'This home also suits your personal directions.' : 'This home is not a natural match for your personal directions, but it still works if you face your good directions inside it.',
-      ].filter(Boolean).join(' '),
+    paragraphs: [
+      w.layout.money(c.period, money),
+      w.layout.people(c.period, people),
+      w.layout.quiet(worst),
+      w.layout.overall(best.slice(0, 3).map((s) => s.palace), best.slice(-2).map((s) => s.palace)),
+      w.layout.house({ sitting: c.sitting.palace, houseGroup: fit.houseGroup, houseGua: fit.houseGua, group: k.group, fits: fit.fits, back: fit.sittingMansion, front: fit.facingMansion }),
+      w.layout.both(bed, desk),
     ],
+    plainTitle: w.layout.plainTitle(h.name),
+    plain: w.layout.plain({ money, desk, people, bed, quiet: worst, fits: fit.fits }),
   })
 
   const now = solarYearMonth(today.getTime())
@@ -247,36 +169,34 @@ export function homeSections(h: Home, k: KuaProfile, today: Date): ReadingSectio
   const ny = yearOverlay(now.year + 1)
   out.push({
     id: `${id}-year`,
-    title: `${h.name}: this year (from 4 February ${now.year})`,
+    title: w.year.title(h.name, now.year),
     native: `${now.year} 流年`,
     tone: 'mixed',
-    paragraphs: [
-      afflictionLine(yo, 'year'),
-      `The yearly stars visit each sector and change what it brings for the year. Do not start renovation in the sectors of the Five Yellow, the Year Breaker or the Three Killings, and at work do not face the Grand Duke (sit with it behind you) and do not sit with your back to the Three Killings (face them instead).`,
-    ],
-    bullets: overlayLines(c, yo),
-    plainTitle: `${h.name}: this year`,
-    plain: yearPlain(c, yo, now.year),
+    paragraphs: [afflictionLine(yo, 'year', w), w.year.intro],
+    bullets: overlayLines(c, yo, w, lang),
+    plainTitle: w.year.plainTitle(h.name),
+    plain: yearPlain(c, yo, now.year, w),
   })
   out.push({
     id: `${id}-month`,
-    title: `${h.name}: this month (from ${SOLAR_MONTH_START[now.month - 1]})`,
-    native: `${mo.afflictions.branch}月 流月`,
-    paragraphs: [afflictionLine(mo, 'month'), 'Monthly stars are lighter than yearly ones. They matter most where they land on top of the yearly Five Yellow or Sickness Star.'],
-    bullets: overlayLines(c, mo),
-    plainTitle: `${h.name}: this month`,
-    plain: monthPlain(mo, yo, SOLAR_MONTH_START[now.month - 1]),
+    title: w.month.title(h.name, now.month - 1),
+    native: w.month.native(mo.afflictions.branch),
+    paragraphs: [afflictionLine(mo, 'month', w), w.month.intro],
+    bullets: overlayLines(c, mo, w, lang),
+    plainTitle: w.month.plainTitle(h.name),
+    plain: monthPlain(mo, yo, now.month - 1, w),
   })
+  const n = ny.afflictions
   out.push({
     id: `${id}-next`,
-    title: `${h.name}: next year (from 4 February ${now.year + 1})`,
+    title: w.next.title(h.name, now.year + 1),
     native: `${now.year + 1} 流年`,
-    paragraphs: [afflictionLine(ny, 'year'), `In the home that means the Five Yellow moves to the ${PALACE_EN[ny.afflictions.five]} sector (natal stars ${c.mountainStars[ny.afflictions.five]} and ${c.facingStars[ny.afflictions.five]}) and the Sickness Star to the ${PALACE_EN[ny.afflictions.two]} (natal ${c.mountainStars[ny.afflictions.two]} and ${c.facingStars[ny.afflictions.two]}). Plan any building work for sectors clear of both, and of the ${PALACE_EN[ny.afflictions.sanSha.palace]} (三煞).`],
-    plainTitle: `${h.name}: next year`,
-    plain: [
-      `From 4 February ${now.year + 1}, the heaviest bad luck moves to the ${PALACE_EN[ny.afflictions.five]} of the home, and a low-energy influence to the ${PALACE_EN[ny.afflictions.two]}.`,
-      `Plan any building work for other parts of the home${[ny.afflictions.five, ny.afflictions.two].includes(ny.afflictions.sanSha.palace) ? '' : `, and away from the ${PALACE_EN[ny.afflictions.sanSha.palace]} too`}.`,
+    paragraphs: [
+      afflictionLine(ny, 'year', w),
+      w.next.p({ five: n.five, two: n.two, m5: c.mountainStars[n.five], f5: c.facingStars[n.five], m2: c.mountainStars[n.two], f2: c.facingStars[n.two], sanSha: n.sanSha.palace }),
     ],
+    plainTitle: w.next.plainTitle(h.name),
+    plain: w.next.plain({ year: now.year + 1, five: n.five, two: n.two, sanSha: n.sanSha.palace, sanShaCovered: [n.five, n.two].includes(n.sanSha.palace) }),
   })
   return out
 }
@@ -287,36 +207,29 @@ export interface FlyingStarsReadingInput {
   today?: Date
 }
 
-export function flyingStarsReading({ kua, homes, today = new Date() }: FlyingStarsReadingInput): Reading {
+export function flyingStarsReading({ kua, homes, today = new Date() }: FlyingStarsReadingInput, lang: Lang = 'en'): Reading {
+  const w = pick(FLYINGSTARS_WORDS, lang)
   const sections: ReadingSection[] = []
-  sections.push(...kuaSections(kua))
+  sections.push(...kuaSections(kua, lang))
   if (!homes.length) {
-    sections.push({ id: 'home-none', title: 'Your home', native: '玄空飛星', paragraphs: ['Add a home above (its facing direction and when it was built or moved into) to see its Flying Star chart, what each room suits, and this year\'s and month\'s changes.'], plainTitle: 'Your home', plain: ['Add your home above, with the direction its front faces and when you built it or moved in. You will then see which rooms suit what, and what changes this year.'] })
+    sections.push({ id: 'home-none', title: w.none.title, native: '玄空飛星', paragraphs: [w.none.p], plainTitle: w.none.plainTitle, plain: [w.none.plain] })
   }
-  for (const h of homes) sections.push(...homeSections(h, kua, today))
+  for (const h of homes) sections.push(...homeSections(h, kua, today, lang))
   const now = solarYearMonth(today.getTime())
   const yo = yearOverlay(now.year)
   sections.push({
     id: 'notes',
-    title: 'How this was worked out',
+    title: w.notes.title,
     native: '說明',
-    paragraphs: [
-      'Natal charts follow the Shen school (沈氏玄空), the most widely used method today: the period star goes to the centre, the base stars at the sitting and facing go to the centre of their own charts, and the yin or yang of their mountain (same 元龍) decides whether they fly forwards or backwards. Five borrows the period\'s palace.',
-      `When the facing is more than 4.5° from the middle of its mountain, the replacement chart (替卦) is used, with the replacement verse 子癸並甲申，貪狼一路行… The replacement star keeps the flight direction of the original mountain, and Five is not replaced. Some schools only use 替卦 past 3° or only across palace lines; this app uses the 9° middle band.`,
-      `Yearly stars change at 立春 (about 4 February) and monthly stars at each solar month (about the 4th to 8th). This year ${starName(yo.center)} is in the centre.`,
-      'Cures here use the five elements with things most homes already have. Nothing needs to be bought: moving a bed, a desk or a noisy appliance usually does more than any object.',
-    ],
-    plainTitle: 'How this was worked out',
-    plain: PLAIN_NOTES,
+    paragraphs: w.notes.paragraphs(starName(yo.center)),
+    plainTitle: w.notes.plainTitle,
+    plain: w.plainNotes,
   })
-  const head = [`Gua ${kua.kua} (${kua.group} group), best direction ${PALACE_EN[kua.dirs.shengQi]}`, ...homes.map((h) => {
-    const c = homeChart(h)
-    return `${h.name}: ${c.sitting.zh}山${c.facing.zh}向, Period ${c.period}${c.formations.length ? `, ${c.formations.map((f) => FORMATION_TEXT[f].zh).join(' ')}` : ''}`
-  })]
+  const head = [w.headKua({ kua: kua.kua, group: kua.group, best: kua.dirs.shengQi }), ...homes.map((h) => w.headHome({ name: h.name, c: homeChart(h) }))]
   const firstHome = homes[0]
   const bestSpot = firstHome ? readSectors(homeChart(firstHome)).filter((s) => s.palace !== 'C').sort((a, b) => b.score - a.score)[0] : undefined
-  const plainHeadline = `You are ${PLAIN_KUA[kua.kua].short}, and your luckiest direction is ${PALACE_EN[kua.dirs.shengQi]}${firstHome && bestSpot ? `; in ${firstHome.name}, the ${PALACE_EN[bestSpot.palace]} is the luckiest spot` : ''}.`
-  return { system: 'flyingstars', headline: head.join('; '), plainHeadline, sections }
+  const plainHeadline = w.plainHeadline({ kua: kua.kua, best: kua.dirs.shengQi, home: firstHome && bestSpot ? { name: firstHome.name, spot: bestSpot.palace } : undefined })
+  return { system: 'flyingstars', headline: w.headJoin(head), plainHeadline, sections }
 }
 
 const grid = (b: Record<Palace, Star>) => ROWS.map((r) => r.map((p) => b[p]).join(' ')).join(' / ')

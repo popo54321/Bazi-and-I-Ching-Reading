@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { BRANCHES } from '../../shared/ganzhi'
-import { PALACE_TEXT } from './texts'
+import { pick, tr, useLang } from '../../i18n/lang'
+import { ZIWEI_WORDS } from './words'
 import type { StarPlacement, ZiweiChart } from './ziwei'
 
 /** The standard ring layout: 巳午未申 on top, 寅丑子亥 at the bottom. */
@@ -30,6 +31,8 @@ export interface BoardMarks {
 }
 
 export default function Board({ chart, marks = {}, selected, onSelect, centre }: { chart: ZiweiChart; marks?: BoardMarks; selected?: number; onSelect?: (pos: number) => void; centre: ReactNode }) {
+  const [lang] = useLang()
+  const w = pick(ZIWEI_WORDS, lang)
   return (
     <div className="zw-board-wrap">
       <div className="zw-board">
@@ -40,9 +43,9 @@ export default function Board({ chart, marks = {}, selected, onSelect, centre }:
           const aux = p.stars.filter((s) => s.kind !== 'main' && s.kind !== 'minor')
           const minor = p.stars.filter((s) => s.kind === 'minor')
           return (
-            <button key={pos} className={cls} style={{ gridRow: row, gridColumn: col }} onClick={() => onSelect?.(pos)} title={PALACE_TEXT[p.name].theme}>
+            <button key={pos} className={cls} style={{ gridRow: row, gridColumn: col }} onClick={() => onSelect?.(pos)} title={w.palace[p.name].theme}>
               <div className="zw-stars">
-                <div className="zw-mains">{main.length ? main.map((s) => <Star key={s.name} s={s} />) : <span className="zw-empty">no main star</span>}</div>
+                <div className="zw-mains">{main.length ? main.map((s) => <Star key={s.name} s={s} />) : <span className="zw-empty">{tr({ en: 'no main star', th: 'ไม่มีดาวหลัก' })}</span>}</div>
                 <div className="zw-auxs">{aux.map((s) => <Star key={s.name} s={s} />)}</div>
                 <div className="zw-minor">{minor.map((s) => s.name).join(' ')}</div>
               </div>
@@ -57,7 +60,7 @@ export default function Board({ chart, marks = {}, selected, onSelect, centre }:
                 <span className="zw-life">{[p.changsheng, p.boshi].filter(Boolean).join(' ')}</span>
                 <span className="zw-name">
                   <b>{p.name}</b>
-                  {p.isBody && <span className="zw-body">身</span>} <span className="zw-en">{PALACE_TEXT[p.name].en}</span>
+                  {p.isBody && <span className="zw-body">身</span>} <span className="zw-en">{w.palace[p.name].en}</span>
                 </span>
                 <span className="zw-gz">
                   {p.stem}

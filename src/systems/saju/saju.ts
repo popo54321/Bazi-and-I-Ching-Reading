@@ -104,12 +104,20 @@ export interface Saryeong {
   term: string
 }
 
+/** What a special 신살 is counted from, as facts for the word sets. */
+export type ShinsalBasis = 'day-stem' | 'year-stem' | 'pillar' | 'day-pillar' | 'pair' | 'needles'
+/** Which side note a special 신살 carries. */
+export type ShinsalNote = 'year-stem' | 'yin-yangin' | 'mujin' | 'near-day' | 'adjacent' | 'far' | 'needle'
+
 export interface ShinsalHit {
   ko: string
   hanja: string
   pillars: PillarKey[]
   base: string
   note?: string
+  /** The same base and note as facts: what it is counted from and the characters involved. */
+  basis: { by: ShinsalBasis; chars: string }
+  noteId?: ShinsalNote
 }
 
 export interface SajuRelation {
@@ -118,6 +126,17 @@ export interface SajuRelation {
   pillars: PillarKey[]
   detail: string
   tone: 'harmony' | 'tension' | 'mixed'
+  /** The characters involved, e.g. "甲己", and for a combination the element it leans to. */
+  chars: string
+  toward?: string
+  punish?: 'ungrateful' | 'bullying' | 'rude'
+}
+
+/** How an outside pillar meets one or more natal pillars, as facts (the English is in `relations`). */
+export interface FlowLink {
+  /** The shared engine's Chinese name for the relation, or 怨嗔 for 원진. */
+  zh: string
+  with: PillarKey[]
 }
 
 export type StrengthKo = '극신강' | '신강' | '중화' | '신약' | '극신약'
@@ -153,6 +172,7 @@ export interface DaeunPillar {
   ageKorean: number
   verdict: Verdict
   relations: string[]
+  links: FlowLink[]
 }
 
 export interface SeunYear {
@@ -167,6 +187,7 @@ export interface SeunYear {
   samjae: '들삼재' | '눌삼재' | '날삼재' | null
   verdict: Verdict
   relations: string[]
+  links: FlowLink[]
   ageKorean: number
 }
 
@@ -244,20 +265,20 @@ function relationsOf(pillars: SimplePillar[]): SajuRelation[] {
       const b = pillars[j]
       const both: PillarKey[] = [a.key, b.key]
       const sk = pairKey(a.stem, b.stem)
-      if (STEM_COMBINE.has(sk)) out.push({ ko: '천간합', hanja: '天干合', pillars: both, detail: `${a.stem}${b.stem} combine towards ${STEM_COMBINE.get(sk)}`, tone: 'harmony' })
-      if (STEM_CLASH.has(sk)) out.push({ ko: '천간충', hanja: '天干沖', pillars: both, detail: `${a.stem}${b.stem} clash`, tone: 'tension' })
+      if (STEM_COMBINE.has(sk)) out.push({ ko: '천간합', hanja: '天干合', pillars: both, detail: `${a.stem}${b.stem} combine towards ${STEM_COMBINE.get(sk)}`, tone: 'harmony', chars: a.stem + b.stem, toward: STEM_COMBINE.get(sk) })
+      if (STEM_CLASH.has(sk)) out.push({ ko: '천간충', hanja: '天干沖', pillars: both, detail: `${a.stem}${b.stem} clash`, tone: 'tension', chars: a.stem + b.stem })
       const bk = pairKey(a.branch, b.branch)
-      if (SIX_COMBINE.has(bk)) out.push({ ko: '육합', hanja: '六合', pillars: both, detail: `${a.branch}${b.branch} combine towards ${SIX_COMBINE.get(bk)}`, tone: 'harmony' })
-      if (SIX_CLASH.has(bk)) out.push({ ko: '충', hanja: '沖', pillars: both, detail: `${a.branch}${b.branch} clash`, tone: 'tension' })
+      if (SIX_COMBINE.has(bk)) out.push({ ko: '육합', hanja: '六合', pillars: both, detail: `${a.branch}${b.branch} combine towards ${SIX_COMBINE.get(bk)}`, tone: 'harmony', chars: a.branch + b.branch, toward: SIX_COMBINE.get(bk) })
+      if (SIX_CLASH.has(bk)) out.push({ ko: '충', hanja: '沖', pillars: both, detail: `${a.branch}${b.branch} clash`, tone: 'tension', chars: a.branch + b.branch })
       if (PUNISHMENT.has(bk)) {
         const kind = PUNISHMENT.get(bk)
         const name = kind === 'ungrateful' ? '무은지형 (無恩之刑, ungrateful)' : kind === 'bullying' ? '지세지형 (持勢之刑, power)' : '무례지형 (無禮之刑, rude)'
-        out.push({ ko: '형', hanja: '刑', pillars: both, detail: `${a.branch}${b.branch} punishment: ${name}`, tone: 'tension' })
+        out.push({ ko: '형', hanja: '刑', pillars: both, detail: `${a.branch}${b.branch} punishment: ${name}`, tone: 'tension', chars: a.branch + b.branch, punish: kind === 'ungrateful' ? 'ungrateful' : kind === 'bullying' ? 'bullying' : 'rude' })
       }
-      if (a.branch === b.branch && SELF_PUNISH.has(a.branch)) out.push({ ko: '자형', hanja: '自刑', pillars: both, detail: `${a.branch}${b.branch} self-punishment`, tone: 'tension' })
-      if (DESTRUCTION.has(bk)) out.push({ ko: '파', hanja: '破', pillars: both, detail: `${a.branch}${b.branch} break`, tone: 'tension' })
-      if (SIX_HARM.has(bk)) out.push({ ko: '해', hanja: '害', pillars: both, detail: `${a.branch}${b.branch} harm`, tone: 'tension' })
-      if (WONJIN.has(bk)) out.push({ ko: '원진', hanja: '怨嗔', pillars: both, detail: `${a.branch}${b.branch} resentment`, tone: 'tension' })
+      if (a.branch === b.branch && SELF_PUNISH.has(a.branch)) out.push({ ko: '자형', hanja: '自刑', pillars: both, detail: `${a.branch}${b.branch} self-punishment`, tone: 'tension', chars: a.branch + b.branch })
+      if (DESTRUCTION.has(bk)) out.push({ ko: '파', hanja: '破', pillars: both, detail: `${a.branch}${b.branch} break`, tone: 'tension', chars: a.branch + b.branch })
+      if (SIX_HARM.has(bk)) out.push({ ko: '해', hanja: '害', pillars: both, detail: `${a.branch}${b.branch} harm`, tone: 'tension', chars: a.branch + b.branch })
+      if (WONJIN.has(bk)) out.push({ ko: '원진', hanja: '怨嗔', pillars: both, detail: `${a.branch}${b.branch} resentment`, tone: 'tension', chars: a.branch + b.branch })
     }
   for (const [groups, ko, hanja] of [
     [THREE_HARMONY, '삼합', '三合'],
@@ -266,14 +287,14 @@ function relationsOf(pillars: SimplePillar[]): SajuRelation[] {
     for (const [trio, element] of groups) {
       const at = trio.map((t) => pillars.filter((p) => p.branch === t).map((p) => p.key))
       const present = at.filter((x) => x.length).length
-      if (present === 3) out.push({ ko, hanja, pillars: [...new Set(at.flat())], detail: `${trio.join('')} complete ${element} frame`, tone: 'harmony' })
+      if (present === 3) out.push({ ko, hanja, pillars: [...new Set(at.flat())], detail: `${trio.join('')} complete ${element} frame`, tone: 'harmony', chars: trio.join(''), toward: element })
       else if (ko === '삼합' && present === 2 && at[1].length)
-        out.push({ ko: '반합', hanja: '半合', pillars: at.flat(), detail: `${trio.filter((_, i) => at[i].length).join('')} half ${element} frame`, tone: 'harmony' })
+        out.push({ ko: '반합', hanja: '半合', pillars: at.flat(), detail: `${trio.filter((_, i) => at[i].length).join('')} half ${element} frame`, tone: 'harmony', chars: trio.filter((_, i) => at[i].length).join(''), toward: element })
     }
   }
   for (const trio of [['寅', '巳', '申'], ['丑', '戌', '未']] as Branch[][]) {
     const at = trio.map((t) => pillars.filter((p) => p.branch === t).map((p) => p.key))
-    if (at.every((x) => x.length)) out.push({ ko: '삼형', hanja: '三刑', pillars: at.flat(), detail: `${trio.join('')} full punishment`, tone: 'tension' })
+    if (at.every((x) => x.length)) out.push({ ko: '삼형', hanja: '三刑', pillars: at.flat(), detail: `${trio.join('')} full punishment`, tone: 'tension', chars: trio.join('') })
   }
   return out
 }
@@ -296,16 +317,16 @@ function specialShinsal(pillars: SimplePillar[]): ShinsalHit[] {
   const year = pillars.find((p) => p.key === 'year')!
   const dm = day.stem
   const where = (test: (p: SimplePillar) => boolean) => pillars.filter(test).map((p) => p.key)
-  const add = (ko: string, hanja: string, ps: PillarKey[], base: string, note?: string) => {
-    if (ps.length) out.push({ ko, hanja, pillars: ps, base, note })
+  const add = (ko: string, hanja: string, ps: PillarKey[], base: string, basis: ShinsalHit['basis'], note?: string, noteId?: ShinsalNote) => {
+    if (ps.length) out.push({ ko, hanja, pillars: ps, base, note, basis, noteId })
   }
-  add('천을귀인', '天乙貴人', where((p) => NOBLE[dm].includes(p.branch)), `day stem ${dm} → ${[...NOBLE[dm]].join(' ')}`)
-  if (year.stem !== dm) add('천을귀인', '天乙貴人', where((p) => p.key !== 'year' && NOBLE[year.stem].includes(p.branch)), `year stem ${year.stem} → ${[...NOBLE[year.stem]].join(' ')}`, 'Counted from the year stem, a secondary base.')
-  add('문창귀인', '文昌貴人', where((p) => p.branch === MUNCHANG[dm]), `day stem ${dm} → ${MUNCHANG[dm]}`)
+  add('천을귀인', '天乙貴人', where((p) => NOBLE[dm].includes(p.branch)), `day stem ${dm} → ${[...NOBLE[dm]].join(' ')}`, { by: 'day-stem', chars: `${dm} → ${[...NOBLE[dm]].join(' ')}` })
+  if (year.stem !== dm) add('천을귀인', '天乙貴人', where((p) => p.key !== 'year' && NOBLE[year.stem].includes(p.branch)), `year stem ${year.stem} → ${[...NOBLE[year.stem]].join(' ')}`, { by: 'year-stem', chars: `${year.stem} → ${[...NOBLE[year.stem]].join(' ')}` }, 'Counted from the year stem, a secondary base.', 'year-stem')
+  add('문창귀인', '文昌貴人', where((p) => p.branch === MUNCHANG[dm]), `day stem ${dm} → ${MUNCHANG[dm]}`, { by: 'day-stem', chars: `${dm} → ${MUNCHANG[dm]}` })
   const yin = STEM_INFO[dm].polarity === 'Yin'
-  add('양인살', '羊刃殺', where((p) => p.branch === YANGIN[dm]), `day stem ${dm} → ${YANGIN[dm]}`, yin ? 'This is the yin-stem form; many Korean teachers count 양인 for yang stems only, so read it lightly.' : undefined)
-  add('백호살', '白虎殺', where((p) => BAEKHO.includes(p.stem + p.branch)), 'the pillar itself: 갑진 을미 병술 정축 무진 임술 계축')
-  add('괴강살', '魁罡殺', GOEGANG.includes(dm + day.branch) ? ['day'] : [], 'the day pillar: 경진 경술 임진 임술 무술', 'Some schools also add 무진.')
+  add('양인살', '羊刃殺', where((p) => p.branch === YANGIN[dm]), `day stem ${dm} → ${YANGIN[dm]}`, { by: 'day-stem', chars: `${dm} → ${YANGIN[dm]}` }, yin ? 'This is the yin-stem form; many Korean teachers count 양인 for yang stems only, so read it lightly.' : undefined, yin ? 'yin-yangin' : undefined)
+  add('백호살', '白虎殺', where((p) => BAEKHO.includes(p.stem + p.branch)), 'the pillar itself: 갑진 을미 병술 정축 무진 임술 계축', { by: 'pillar', chars: '갑진 을미 병술 정축 무진 임술 계축' })
+  add('괴강살', '魁罡殺', GOEGANG.includes(dm + day.branch) ? ['day'] : [], 'the day pillar: 경진 경술 임진 임술 무술', { by: 'day-pillar', chars: '경진 경술 임진 임술 무술' }, 'Some schools also add 무진.', 'mujin')
   for (const [set, ko, hanja] of [[GWIMUN, '귀문관살', '鬼門關殺'], [WONJIN, '원진살', '怨嗔殺']] as const) {
     for (let i = 0; i < pillars.length; i++)
       for (let j = i + 1; j < pillars.length; j++) {
@@ -314,14 +335,14 @@ function specialShinsal(pillars: SimplePillar[]): ShinsalHit[] {
         if (set.has(pairKey(a.branch, b.branch))) {
           const adjacent = Math.abs(i - j) === 1
           const touchesDay = a.key === 'day' || b.key === 'day'
-          add(ko, hanja, [a.key, b.key], `branch pair ${a.branch}${b.branch}`, adjacent && touchesDay ? 'Next to the day branch, so it is felt most.' : adjacent ? 'Adjacent pillars, so it is clearly felt.' : 'Pillars far apart, so it is mild.')
+          add(ko, hanja, [a.key, b.key], `branch pair ${a.branch}${b.branch}`, { by: 'pair', chars: a.branch + b.branch }, adjacent && touchesDay ? 'Next to the day branch, so it is felt most.' : adjacent ? 'Adjacent pillars, so it is clearly felt.' : 'Pillars far apart, so it is mild.', adjacent && touchesDay ? 'near-day' : adjacent ? 'adjacent' : 'far')
         }
       }
   }
-  add('홍염살', '紅艶殺', where((p) => p.branch === HONGYEOM[dm]), `day stem ${dm} → ${HONGYEOM[dm]}`)
+  add('홍염살', '紅艶殺', where((p) => p.branch === HONGYEOM[dm]), `day stem ${dm} → ${HONGYEOM[dm]}`, { by: 'day-stem', chars: `${dm} → ${HONGYEOM[dm]}` })
   const needles = pillars.flatMap((p) => [p.stem, p.branch].filter((c) => HYEONCHIM.includes(c)).map((c) => ({ c, key: p.key })))
   if (needles.length >= 2 || needles.some((n) => n.key === 'day'))
-    add('현침살', '懸針殺', [...new Set(needles.map((n) => n.key))], `needle-shaped characters 甲 辛 卯 午 申: ${needles.map((n) => n.c).join(' ')}`, 'Counted when it sits in the day pillar or appears twice or more. Some teachers also count 未.')
+    add('현침살', '懸針殺', [...new Set(needles.map((n) => n.key))], `needle-shaped characters 甲 辛 卯 午 申: ${needles.map((n) => n.c).join(' ')}`, { by: 'needles', chars: needles.map((n) => n.c).join(' ') }, 'Counted when it sits in the day pillar or appears twice or more. Some teachers also count 未.', 'needle')
   return out
 }
 
@@ -445,6 +466,7 @@ export function sajuChart(bazi: ChartResult): SajuChart {
         ageKorean: l.startYear - y + 1,
         verdict: capVerdict(a.verdict, l.stem, l.branch, yong),
         relations: flowRelations(l.branch, a.relations, simple),
+        links: flowLinks(l.branch, a.relations, simple),
       }
     }),
   }
@@ -486,6 +508,13 @@ function flowRelations(branch: Branch, rel: { zh: string; detail: string; with: 
   return out
 }
 
+/** The same meetings as flowRelations, as facts. */
+function flowLinks(branch: Branch, rel: { zh: string; with: PillarKey[] }[], natal: SimplePillar[]): FlowLink[] {
+  const out: FlowLink[] = rel.map((r) => ({ zh: r.zh, with: r.with }))
+  for (const p of natal) if (WONJIN.has(pairKey(branch, p.branch))) out.push({ zh: '怨嗔', with: [p.key] })
+  return out
+}
+
 const GROUP_PLAIN: Record<Structure, string> = { Companion: '비겁 (peer)', Output: '식상 (output)', Wealth: '재성 (wealth)', Influence: '관성 (authority)', Resource: '인성 (resource)' }
 function tenGodKoPlain(dm: Stem, s: Stem): string {
   return GROUP_PLAIN[STRUCTURE_OF[tenGod(dm, s)]]
@@ -514,6 +543,7 @@ export function seun(c: SajuChart, from: number, count: number): SeunYear[] {
       samjae: samjaeOf(yearB, branch),
       verdict: capVerdict(a.verdict, stem, branch, c.yongsin),
       relations: flowRelations(branch, a.relations, simple),
+      links: flowLinks(branch, a.relations, simple),
       ageKorean: y - y0 + 1,
     })
   }

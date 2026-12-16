@@ -176,3 +176,15 @@ export const VERDICT_KO = {
   mixed: '보통 (mixed)',
   challenging: '주의 (take care)',
 } as const
+
+/** Fields of work for each element, for the work section. */
+export const ELEMENT_FIELDS: Record<Element, string> = {
+  Wood: 'education, publishing, design, fashion, plants, wellness and social work',
+  Fire: 'media, marketing, IT and electronics, energy, food, beauty and entertainment',
+  Earth: 'property, construction, agriculture, HR, consulting, insurance and administration',
+  Metal: 'finance, law, engineering, machinery, cars, jewellery and management',
+  Water: 'trade, logistics, travel, communication, research and drinks',
+}
+
+export const NUMBER_WORDS: Record<number, string> = { 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven' }
+export const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
