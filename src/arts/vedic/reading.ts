@@ -1,7 +1,7 @@
-import type { ChartResult } from '../../chart/engine/chart'
-import { zoneOffsetMinutes } from '../../chart/engine/time'
-import { pick, type Lang } from '../../i18n/lang'
-import type { Reading, ReadingSection } from '../../reading/types'
+import type { ChartResult } from '../../chart/engine/chart.ts'
+import { zoneOffsetMinutes } from '../../chart/engine/time.ts'
+import { pick, type Lang } from '../../i18n/lang.ts'
+import type { Reading, ReadingSection } from '../../reading/types.ts'
 import {
   DASHA_YEAR_DAYS,
   GRAHAS,
@@ -29,15 +29,13 @@ import {
   type Graha,
   type Period,
   type VedicChart,
-} from './vedic'
-import { findYogas, kaalSarp, kemadruma, kujaDosha, saturnNow, saturnPhases } from './yogas'
-import type { SaturnPhase } from './yogas.types'
-import type { VedicExtras } from './reading.types'
-import { vedicPlain } from './plainTexts'
-import { EN, VEDIC_WORDS } from './words'
-import type { VedicWords } from './words.types'
-
-export { houseName } from './words'
+} from './vedic.ts'
+import { findYogas, kaalSarp, kemadruma, kujaDosha, saturnNow, saturnPhases } from './yogas.ts'
+import type { SaturnPhase } from './yogas.types.ts'
+import type { VedicExtras } from './reading.types.ts'
+import { vedicPlain } from './plainTexts.ts'
+import { EN, VEDIC_WORDS } from './words.ts'
+import type { VedicWords } from './words.types.ts'
 
 /** Build the Vedic chart from the shared birth chart. */
 export function vedicFromChart(base: ChartResult): VedicChart {
@@ -54,7 +52,7 @@ export function vedicFromChart(base: ChartResult): VedicChart {
 
 const nakName = (n: number) => NAKSHATRAS[n]
 
-export function flags(c: VedicChart, p: Graha, w: VedicWords = EN): string[] {
+function flags(c: VedicChart, p: Graha, w: VedicWords = EN): string[] {
   const x = g(c, p)
   const out: string[] = []
   if (x.retro && p !== 'Rahu' && p !== 'Ketu') out.push(w.flag.retro)
@@ -95,7 +93,7 @@ function periodMeaning(c: VedicChart, p: Graha, w: VedicWords): string {
 
 const phaseLine = (p: SaturnPhase, tz: string, w: VedicWords = EN) => w.phaseLine(p, tz)
 
-export type { VedicExtras } from './reading.types'
+export type { VedicExtras } from './reading.types.ts'
 
 export function vedicExtras(c: VedicChart, today: Date = new Date(), lang: Lang = 'en'): VedicExtras {
   const moon = g(c, 'Moon')
@@ -385,7 +383,7 @@ export function vedicReading(c: VedicChart, opts: { gender?: 'male' | 'female'; 
   return { system: 'vedic', headline, plainHeadline: plain.headline, sections }
 }
 
-export function dashaLine(m: Period, tz: string) {
+function dashaLine(m: Period, tz: string) {
   return `${m.lord} ${fmtDate(m.start, tz)} to ${fmtDate(m.end, tz)}`
 }
 

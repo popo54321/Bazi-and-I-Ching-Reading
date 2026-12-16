@@ -4,16 +4,16 @@
 export interface YearaheadPageWords {
   thisMonth: string
   ofSayGood: (good: string | number, rated: string | number, x: string | number, x2: string | number) => string
-  howToReadThe: string
+  howToReadMarks: string
   eachArtGivesIts: string
-  theArtSaysThe: string
+  favourMeaning: string
   theArtSeesHelp: string
-  theArtWarnsOf: string
+  warnMeaning: string
   theArtSaysWhat: string
-  theMarkBesideEach: string
+  marksHelp: string
   yearAhead: string
-  theYearAheadIs: string
-  twelveMonthsForFrom: (name: string | number, name2: string | number) => string
+  needsChart: string
+  intro: (name: string | number, name2: string | number) => string
   starting: string
   artsToShow: string
   show: string

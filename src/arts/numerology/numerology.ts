@@ -1,10 +1,10 @@
 // Numerology calculations: Pythagorean (main method, after Hans Decoz's procedures),
 // Chaldean (after Cheiro) and the shared date cycles. Pure functions, no state.
-import type { YMD } from '../../core/time'
+import type { YMD } from '../../core/time/index.ts'
 
-export const MASTERS = [11, 22, 33] as const
-export const KARMIC_DEBTS = [13, 14, 16, 19] as const
-export type KarmicDebt = (typeof KARMIC_DEBTS)[number]
+const MASTERS = [11, 22, 33] as const
+const KARMIC_DEBTS = [13, 14, 16, 19] as const
+type KarmicDebt = (typeof KARMIC_DEBTS)[number]
 
 /** A number and the way it reduced. */
 export interface Reduced {
@@ -19,7 +19,7 @@ export interface Reduced {
   karmic?: KarmicDebt
 }
 
-export const digitSum = (n: number): number => {
+const digitSum = (n: number): number => {
   let s = 0
   for (const c of String(Math.abs(Math.trunc(n)))) s += Number(c)
   return s
@@ -68,7 +68,7 @@ const CHALDEAN: Record<string, number> = {}
     [8, 'FP'],
   ] as const
 ).forEach(([v, ls]) => [...ls].forEach((l) => (CHALDEAN[l] = v)))
-export const chaldeanValue = (ch: string): number => CHALDEAN[ch] ?? 0
+const chaldeanValue = (ch: string): number => CHALDEAN[ch] ?? 0
 
 const SUFFIX = /^(JR|SR|II|III|IV)$/
 
@@ -109,7 +109,7 @@ export function isVowelAt(word: string, i: number, y: YRule = 'auto'): boolean {
   return true
 }
 
-export interface PartNumbers {
+interface PartNumbers {
   part: string
   all: number
   vowels: number
@@ -121,7 +121,7 @@ export interface PartNumbers {
   vowelIdx: number[]
 }
 
-export interface Letter {
+interface Letter {
   letter: string
   value: number
 }
@@ -204,7 +204,7 @@ export function nameNumbers(name: string, y: YRule = 'auto'): NameNumbers | null
 
 // ---------- Birth date ----------
 
-export type { YMD } from '../../core/time'
+export type { YMD } from '../../core/time/index.ts'
 
 export interface Cycle {
   number: Reduced

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dayPlanetOf, taksaFeel, thaiMonth, thaiTime, yamAttakan } from './thaiDays'
+import { dayPlanetOf, taksaFeel, thaiMonth, thaiTime, yamAttakan } from './thaiDays.ts'
 
 describe('Thai calendar days', () => {
   it('lists a month with lunar dates and day rules', () => {

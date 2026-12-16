@@ -1,20 +1,20 @@
 import { useMemo, useState } from 'react'
-import { KEYS, useMonthState } from '../../core/store'
-import NumberInput from '../../shared/NumberInput'
-import { usePerson } from '../../people/usePerson'
-import Board from './Board'
-import { ziweiChart, type ZiweiChart } from './chart'
-import { flowMonth, periodFor, type FlowDay } from './flow'
-import { pick, useLang, type Lang } from '../../i18n/lang'
-import { thaiList } from '../../i18n/thai'
-import { ZIWEI_WORDS } from './words'
-import { ZW_CAL } from './plainCalendar'
-import Tech from '../../calendar/Tech'
+import { KEYS, useMonthState } from '../../core/store/index.ts'
+import NumberInput from '../../shared/NumberInput.tsx'
+import { usePerson } from '../../people/usePerson.ts'
+import Board from './Board.tsx'
+import { ziweiChart, type ZiweiChart } from './chart.ts'
+import { flowMonth, periodFor, type FlowDay } from './flow.ts'
+import { pick, useLang, type Lang } from '../../i18n/lang.ts'
+import { thaiList } from '../../i18n/thai.ts'
+import { ZIWEI_WORDS } from './words.ts'
+import { ZW_CAL } from './plainCalendar.ts'
+import Tech from '../../calendar/Tech.tsx'
 import '../../calendar/calendar.css'
 import './ziwei.css'
-import type { CalendarDayHook } from '../types'
-import { isoOf } from '../../core/time'
-import { ZIWEI_CALENDAR_WORDS as W } from './calendarWords'
+import type { CalendarDayHook } from '../types.ts'
+import { isoOf } from '../../core/time/index.ts'
+import { ZIWEI_CALENDAR_WORDS as W } from './calendarWords.ts'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
@@ -55,7 +55,7 @@ export default function ZiweiCalendar({ day: hook }: { day?: CalendarDayHook }) 
 
   return (
     <div className="calendar zw-cal">
-      <h2>{pick(W).ziWeiCalendarAnd}</h2>
+      <h2>{pick(W).calendarTitle}</h2>
       <div className="controls">
         <label>
           {pick(W).year} <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
@@ -69,10 +69,10 @@ export default function ZiweiCalendar({ day: hook }: { day?: CalendarDayHook }) 
           </select>
         </label>
       </div>
-      {!ok && <p className="error">{pick(W).thisCalendarCovers1901}</p>}
+      {!ok && <p className="error">{pick(W).yearRange}</p>}
       {!c && (
         <p className="error">
-          {pick(W).thisCalendarReadsA}
+          {pick(W).needsBirthTime}
         </p>
       )}
       {c && who && (
@@ -108,7 +108,7 @@ export default function ZiweiCalendar({ day: hook }: { day?: CalendarDayHook }) 
       {c && (
         <p className="small">
           <span className="zw-key good">{pick(W).goodDay}</span> <span className="zw-key bad">{pick(W).takeCare}</span> ·{' '}
-          {pick(W).theWordInEach}
+          {pick(W).squareHelp}
         </p>
       )}
       {sel && c && <DayDetail d={sel} c={c} lang={lang} />}

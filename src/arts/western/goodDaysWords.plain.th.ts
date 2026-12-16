@@ -1,9 +1,9 @@
 // Plain Thai for Western astrology on the Good days screen. Same shape as WESTERN_GD_TH, with the
 // everyday words first and the art's term after the TERM mark (src/calendar/gooddays/term.ts).
-import { DAY_TH as DAY } from '../../calendar/gooddays/weekdays'
-import { termOf, textOf, withTerm } from '../../calendar/gooddays/term'
-import type { WesternGdWords } from './goodDaysWords'
-import { ASPECT, WESTERN_GD_TH, GLOSS, MOD, PLANET, SIGN, TARGET } from './goodDaysWords.th'
+import { DAY_TH as DAY } from '../../calendar/gooddays/weekdays.ts'
+import { termOf, textOf, withTerm } from '../../calendar/gooddays/term.ts'
+import type { WesternGdWords } from './goodDaysWords.ts'
+import { ASPECT, WESTERN_GD_TH, GLOSS, MOD, PLANET, SIGN, TARGET } from './goodDaysWords.th.ts'
 
 const MOD_WORD = { cardinal: 'เหมาะกับเรื่องที่อยากเริ่มให้เร็ว', fixed: 'เหมาะกับเรื่องที่อยากให้อยู่ยาว', mutable: 'เหมาะกับเรื่องที่อาจเปลี่ยนได้' }
 

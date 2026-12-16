@@ -1,7 +1,7 @@
 // Plain words for the numerology calendar's day cells (ROADMAP 8e): each day number
 // as one or two everyday words for what the day suits. "Personal Day" and
 // "Universal Day" stay as small notes; the full meaning is in the day detail.
-import type { Lang } from '../../i18n/lang'
+import type { Lang } from '../../i18n/lang.ts'
 
 export interface NumerologyCalendarWords {
   art: string

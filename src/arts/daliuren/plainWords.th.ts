@@ -1,5 +1,5 @@
 // Thai everyday words for the 大六壬 page. Same shape as VIEW_EN in plainWords.ts.
-import type { LiurenView } from './plainWords.types'
+import type { LiurenView } from './plainWords.types.ts'
 
 export const STAGE_TH: [string, string, string] = ['ช่วงเริ่ม', 'ช่วงกลาง', 'ช่วงท้าย']
 

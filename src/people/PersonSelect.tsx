@@ -1,8 +1,8 @@
 // One picker for saved people: the header's "Reading for", the second person on Compatibility and
 // Export (drop-downs) and the row of people on Birth details (buttons).
-import { type Lang, pick } from '../i18n/lang'
-import { personLabel, usePeople } from './people'
-import { PEOPLE_WORDS as W } from './words'
+import { type Lang, pick } from '../i18n/lang.ts'
+import { personLabel, usePeople } from './people.ts'
+import { PEOPLE_WORDS as W } from './words.ts'
 
 interface Props {
   value: string
@@ -50,7 +50,7 @@ export default function PersonSelect({ value, onChange, lang, exclude, showDate,
         ) : (
           <option key={p.id} value={p.id}>
             {personLabel(p, i, lang)}
-            {markMe && p.id === s.meId ? pick(W, lang).me2 : ''}
+            {markMe && p.id === s.meId ? pick(W, lang).meSuffix : ''}
           </option>
         ),
       )}

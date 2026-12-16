@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart, type ChartInput } from '../../chart/engine/chart'
-import { baziReading } from './reading'
-import { plainProblems } from '../../reading/plainCheck'
-import type { Reading } from '../../reading/types'
+import { computeChart, type ChartInput } from '../../chart/engine/chart.ts'
+import { baziReading } from './reading.ts'
+import { plainProblems } from '../../reading/plainCheck.ts'
+import type { Reading } from '../../reading/types.ts'
 
 // Art terms a newcomer would not know. Plain mode must not use any of them.
 const BANNED = [

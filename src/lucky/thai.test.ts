@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart } from '../chart/engine/chart'
-import { gdPerson } from '../calendar/gooddays/person'
-import type { Tr } from '../i18n/lang'
-import { dayLuck, personLuck } from './forPerson'
-import type { ArtLuck } from './lucky'
+import { computeChart } from '../chart/engine/chart.ts'
+import { gdPerson } from '../calendar/gooddays/person.ts'
+import type { Tr } from '../i18n/lang.ts'
+import { dayLuck, personLuck } from './forPerson.ts'
+import type { ArtLuck } from './lucky.ts'
 
 const ENGLISH = /\b(the|and|your|you|of|is|day|colour|number|Sun|Moon|Mars|Mercury|Jupiter|Venus|Saturn|Rahu|Wood|Fire|Earth|Metal|Water|White|Black|Red|undefined)\b/
 

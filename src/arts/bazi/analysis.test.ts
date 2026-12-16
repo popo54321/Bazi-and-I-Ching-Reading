@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { Solar } from 'lunar-typescript'
-import { analyseChart } from './analysis'
-import { kongWang } from './stars'
-import { mingGua } from './mingGua'
-import { palaces } from './palaces'
-import type { SimplePillar } from './pillars'
-import { splitGanZhi } from '../../core/ganzhi'
-import { flowYears, yearGanZhi } from './flow'
+import { analyseChart } from './analysis.ts'
+import { kongWang } from './stars.ts'
+import { mingGua } from './mingGua.ts'
+import { palaces } from './palaces.ts'
+import type { SimplePillar } from './pillars.ts'
+import { splitGanZhi } from '../../core/ganzhi/index.ts'
+import { flowYears, yearGanZhi } from './flow.ts'
 
 // Reference chart: 15 April 1994, 09:31, Bangkok, male. 甲戌 戊辰 辛未 癸巳.
 // The Ten Gods percentages, strength and useful elements below match bazi.fengshuix.com.

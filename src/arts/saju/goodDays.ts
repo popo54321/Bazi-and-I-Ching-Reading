@@ -1,19 +1,19 @@
 // Korean 택일: 손 없는 날 for moving, the 12직 (建除十二神) good-for and avoid lists, the day's clash
 // (충) with the person's day and year branches, 윤달 (leap month) customs, 삼재 years and holidays.
-import { CLASH_USE, godUse } from '../../calendar/gooddays/hourUse'
-import { SIX_CLASH, pairKey, BRANCHES, STEMS, type Branch, type Stem } from '../../core/ganzhi'
-import { koreanMonth, type KoreanDay } from './almanac'
-import { samjaeOf } from './sinsal'
-import { solarYearMonth } from '../../core/luoshu'
-import { zoneOffsetMinutes } from '../../chart/engine/time'
-import { doubleHours } from '../../calendar/gooddays/doubleHours'
-import { Tally, type ArtDay, type DayCtx, type Place, type SlotRating, type TimeSlot, type YMD } from '../../calendar/gooddays/types'
-import { ruleId } from '../../calendar/purposes'
-import { gdWords } from '../../calendar/gooddays/wordSet'
-import type { GoodDaysWords } from '../../calendar/gooddays/words.types'
+import { CLASH_USE, godUse } from '../../calendar/gooddays/hourUse.ts'
+import { SIX_CLASH, pairKey, BRANCHES, STEMS, type Branch, type Stem } from '../../core/ganzhi/index.ts'
+import { koreanMonth, type KoreanDay } from './almanac.ts'
+import { samjaeOf } from './sinsal.ts'
+import { solarYearMonth } from '../../core/luoshu/index.ts'
+import { zoneOffsetMinutes } from '../../chart/engine/time.ts'
+import { doubleHours } from '../../calendar/gooddays/doubleHours.ts'
+import { Tally, type ArtDay, type DayCtx, type Place, type SlotRating, type TimeSlot, type YMD } from '../../calendar/gooddays/types.ts'
+import { ruleId } from '../../calendar/purposes.ts'
+import { gdWords } from '../../calendar/gooddays/wordSet.ts'
+import type { GoodDaysWords } from '../../calendar/gooddays/words.types.ts'
 
 const cache = new Map<string, KoreanDay[]>()
-export function koreanDayOf(y: number, m: number, d: number): KoreanDay {
+function koreanDayOf(y: number, m: number, d: number): KoreanDay {
   const k = `${y}-${m}`
   let days = cache.get(k)
   if (!days) {

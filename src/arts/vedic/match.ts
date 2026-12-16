@@ -1,16 +1,16 @@
 // Compatibility in Hindu astrology: the Vedic Ashtakoota (Guna Milan, 36 points) with the
 // Mangal dosha check.
-import { vedicFromChart } from './reading'
-import { kujaDosha } from './yogas'
-import { SIGN_LORD, type Graha, type VedicChart } from './vedic'
-import { TARAS, taraOf } from './panchang'
-import { pick, type Lang } from '../../i18n/lang'
-import { MATCH_WORDS } from '../../match/words'
-import { VARNA, type KootaId } from './matchWords'
-import { MATCH_PLAIN } from '../../match/plainView'
-import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, bondOf } from '../../match/types'
-import type { MatchTone } from '../../core/tone/index'
-import type { Purpose, Topic } from '../../match/kinds'
+import { vedicFromChart } from './reading.ts'
+import { kujaDosha } from './yogas.ts'
+import { SIGN_LORD, type Graha, type VedicChart } from './vedic.ts'
+import { TARAS, taraOf } from './panchang.ts'
+import { pick, type Lang } from '../../i18n/lang.ts'
+import { MATCH_WORDS } from '../../match/words.ts'
+import { VARNA, type KootaId } from './matchWords.ts'
+import { MATCH_PLAIN } from '../../match/plainView.ts'
+import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, bondOf } from '../../match/types.ts'
+import type { MatchTone } from '../../core/tone/index.ts'
+import type { Purpose, Topic } from '../../match/kinds.ts'
 
 // ---------- Vedic Ashtakoota ----------
 // Tables follow the North Indian practice as coded in the open-source PyJHora (after saravali.de)
@@ -77,7 +77,7 @@ const GANA_TABLE = [
 
 const NADI_OF = (nak: number) => [0, 1, 2, 2, 1, 0][nak % 6]
 
-export interface Koota {
+interface Koota {
   /** The koota's own name, which the rules and the English use; Thai shows it through the word set. */
   name: KootaId
   max: number

@@ -9,18 +9,18 @@ vi.hoisted(() => {
   vi.setSystemTime(new Date('2026-12-15T05:00:00Z'))
 })
 import { renderToString } from 'react-dom/server'
-import { getCalendar, getSolarTerms, parseChart, toCsv, toMarkdown } from '../core/almanac'
-import CalendarPage from '../pages/calendar/CalendarPage'
-import { fsMonth } from '../arts/flyingstars/calendarDays'
-import { nineStarMonth } from '../arts/ninestar/ninestar'
-import { numerologyMonth } from '../arts/numerology/calendarDays'
-import { koreanMonth } from '../arts/saju/almanac'
-import { thaiMonth, yamAttakan } from '../arts/thai/thaiDays'
-import { BANGKOK, panchangMonth, type Place } from '../arts/vedic/panchang'
-import { planetaryHours, retroPeriods, westernMonth } from '../arts/western/westernDays'
-import { ziweiChart } from '../arts/ziwei/chart'
-import { dayReasonText, flowMonth } from '../arts/ziwei/flow'
-import { LANGS, PEOPLE, chartOf, gdOf, head, htmlLines, inLang, savePeople, stable } from './fixtures'
+import { getCalendar, getSolarTerms, parseChart, toCsv, toMarkdown } from '../core/almanac/index.ts'
+import CalendarPage from '../pages/calendar/CalendarPage.tsx'
+import { fsMonth } from '../arts/flyingstars/calendarDays.ts'
+import { nineStarMonth } from '../arts/ninestar/ninestar.ts'
+import { numerologyMonth } from '../arts/numerology/calendarDays.ts'
+import { koreanMonth } from '../arts/saju/almanac.ts'
+import { thaiMonth, yamAttakan } from '../arts/thai/thaiDays.ts'
+import { BANGKOK, panchangMonth, type Place } from '../arts/vedic/panchang.ts'
+import { planetaryHours, retroPeriods, westernMonth } from '../arts/western/westernDays.ts'
+import { ziweiChart } from '../arts/ziwei/chart.ts'
+import { dayReasonText, flowMonth } from '../arts/ziwei/flow.ts'
+import { LANGS, PEOPLE, chartOf, gdOf, head, htmlLines, inLang, savePeople, stable } from './fixtures.ts'
 
 const MONTHS = [
   { year: 2026, month: 12 },

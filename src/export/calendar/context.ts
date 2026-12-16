@@ -1,12 +1,12 @@
 // Shared pieces of the calendar export: the person, the place, the range and small text helpers.
-import type { ChartResult } from '../../chart/engine/chart'
-import type { Reading } from '../../reading/types'
-import type { Home } from '../../arts/flyingstars/home'
-import type { NameEntry } from '../../arts/numerology/names'
-import { BANGKOK, type Place, type YMD } from '../../core/time'
-import type { DayRef } from './range'
-import { monthsOf } from './range'
-import { birthPlace } from '../../people/personChart'
+import type { ChartResult } from '../../chart/engine/chart.ts'
+import type { Reading } from '../../reading/types.ts'
+import type { Home } from '../../arts/flyingstars/home.ts'
+import type { NameEntry } from '../../arts/numerology/names.ts'
+import { BANGKOK, type Place, type YMD } from '../../core/time/index.ts'
+import type { DayRef } from './range.ts'
+import { monthsOf } from './range.ts'
+import { birthPlace } from '../../people/personChart.ts'
 
 export interface ExportPerson {
   id: string
@@ -61,7 +61,7 @@ export function byMonths<T>(ctx: Pick<ExportCtx, 'from' | 'to'>, month: (year: n
 // ---------- Text helpers ----------
 
 /** 24-hour "HH:MM" of a moment in a time zone. */
-export function hhmmIn(ms: number, timeZone: string): string {
+function hhmmIn(ms: number, timeZone: string): string {
   return new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ms))
 }
 /** "YYYY-MM-DD" of a moment in a time zone. */

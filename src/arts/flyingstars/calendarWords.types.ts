@@ -5,16 +5,16 @@ export interface FlyingstarsCalendarWords {
   flyingStarCalendar: string
   year: string
   month: string
-  thisCalendarCovers1901: string
+  yearRange: string
   avoid: string
   whereTheBadStars: string
   suitable: string
-  avoid2: string
+  avoidVerdict: string
   neitherListedNorBarred: string
   nothingListed: string
-  thisDayClashesYour: string
+  clashesBirthAnimal: string
   almanacSuits: string
-  avoid3: string
+  avoidLabel: string
   dayBoard: string
   fengShui: string
 }

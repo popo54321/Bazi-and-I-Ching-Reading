@@ -1,8 +1,8 @@
 // Everyday-English texts for the Saju reading's plain mode: no Korean terms, no jargon.
-import type { PillarKey } from '../bazi/pillars'
-import type { Structure } from '../bazi/strength'
-import type { Verdict } from '../bazi/flow'
-import type { Element, Stem, TenGod } from '../../core/ganzhi'
+import type { PillarKey } from '../bazi/pillars.ts'
+import type { Structure } from '../bazi/strength.ts'
+import type { Verdict } from '../bazi/flow.ts'
+import type { Element, Stem, TenGod } from '../../core/ganzhi/index.ts'
 
 /** The person's core image and a short trait, in everyday words. */
 export const STEM_PLAIN: Record<Stem, { image: string; trait: string; watch: string }> = {

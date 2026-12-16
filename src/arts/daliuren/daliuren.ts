@@ -6,16 +6,16 @@
 // (孟 before 仲 before 季; on a tie, a yang day takes the stem's lesson and a yin day the branch's)
 // rather than by counting each step of harm.
 import { Solar } from 'lunar-typescript'
-import { BRANCHES, BRANCH_INFO, CONTROLS, GENERATES, STEMS, STEM_INFO, type Branch, type Element, type Stem } from '../../core/ganzhi'
-import { pick, type Lang } from '../../i18n/lang'
-import { LIUREN_WORDS } from './words'
-import type { LiurenWords } from './words.types'
-import { GENERAL_EN, GENERAL_NAME, type GeneralName, type Kin, type Method } from './terms'
-import type { Rel, Lesson, Transmission, Moment, LiurenChart, LrTone, LrPoint } from './daliuren.types'
+import { BRANCHES, BRANCH_INFO, CONTROLS, GENERATES, STEMS, STEM_INFO, type Branch, type Element, type Stem } from '../../core/ganzhi/index.ts'
+import { pick, type Lang } from '../../i18n/lang.ts'
+import { LIUREN_WORDS } from './words.ts'
+import type { LiurenWords } from './words.types.ts'
+import { GENERAL_EN, GENERAL_NAME, type GeneralName, type Kin, type Method } from './terms.ts'
+import type { Rel, Lesson, Transmission, Moment, LiurenChart, LrTone, LrPoint } from './daliuren.types.ts'
 
-export type { Rel, Lesson, Transmission, Moment, LiurenChart, LrTone, LrPoint } from './daliuren.types'
+export type { Moment, LiurenChart, LrTone, LrPoint } from './daliuren.types.ts'
 
-export { GENERAL_EN, GENERAL_NAME, KIN_EN, METHOD_EN, type GeneralName, type Kin, type Method } from './terms'
+export { GENERAL_EN, GENERAL_NAME, METHOD_EN, type Method } from './terms.ts'
 
 const bi = (b: Branch) => BRANCHES.indexOf(b)
 const br = (n: number) => BRANCHES[((n % 12) + 12) % 12]
@@ -24,7 +24,7 @@ const yangB = (b: Branch) => bi(b) % 2 === 0
 const yangS = (s: Stem) => STEMS.indexOf(s) % 2 === 0
 
 /** Where each day stem lodges on the earth plate (寄宮). */
-export const LODGE: Record<Stem, Branch> = { 甲: '寅', 乙: '辰', 丙: '巳', 丁: '未', 戊: '巳', 己: '未', 庚: '申', 辛: '戌', 壬: '亥', 癸: '丑' }
+const LODGE: Record<Stem, Branch> = { 甲: '寅', 乙: '辰', 丙: '巳', 丁: '未', 戊: '巳', 己: '未', 庚: '申', 辛: '戌', 壬: '亥', 癸: '丑' }
 
 /** The monthly general (月將): set by the last 中氣 solar term. Names as lunar-typescript gives them. */
 const GENERAL_BY_QI: Record<string, Branch> = { 雨水: '亥', 春分: '戌', 谷雨: '酉', 小满: '申', 夏至: '未', 大暑: '午', 处暑: '巳', 秋分: '辰', 霜降: '卯', 小雪: '寅', 冬至: '丑', 大寒: '子' }
@@ -67,7 +67,7 @@ function kinOf(day: Element, e: Element): Kin {
 }
 
 /** The three transmissions as branches and the method that chose them. */
-export function chooseTransmissions(stem: Stem, dayBranch: Branch, plate: Record<Branch, Branch>, lessons: Lesson[]): { method: Method; also: Method[]; chain: [Branch, Branch, Branch] } {
+function chooseTransmissions(stem: Stem, dayBranch: Branch, plate: Record<Branch, Branch>, lessons: Lesson[]): { method: Method; also: Method[]; chain: [Branch, Branch, Branch] } {
   const dayEl = STEM_INFO[stem].element
   const yang = yangS(stem)
   const ganUp = lessons[0].upper

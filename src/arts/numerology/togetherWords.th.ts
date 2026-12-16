@@ -1,5 +1,5 @@
 // Numerology's Read together words in Thai (see togetherWords.ts).
-import type { NumerologyTogetherWords } from './togetherWords'
+import type { NumerologyTogetherWords } from './togetherWords.ts'
 
 /** Cheiro's planets for the single numbers, with the Indian shadow planets he paired with 4 and 7. */
 const CHEIRO_PLANET: Record<number, string> = {

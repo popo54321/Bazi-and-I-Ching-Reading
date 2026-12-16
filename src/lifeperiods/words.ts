@@ -3,19 +3,19 @@
 // English is here; Thai is in words.th.ts. Short themes reuse the arts' plain sets where they
 // have one (Bazi's godShort, the Vedic planetPlain, numerology's shortTheme, Nine Star Ki's
 // PERIOD_PLAIN); the rest are written here.
-import type { DayPlanet } from '../arts/thai/thai'
-import type { Lang } from '../i18n/lang'
-import { TH } from './words.th'
-import type { LpWords } from './words.types'
+import type { DayPlanet } from '../arts/thai/thai.ts'
+import type { Lang } from '../i18n/lang.ts'
+import { TH } from './words.th.ts'
+import type { LpWords } from './words.types.ts'
 
-export type { LpArt, LpTone, LpWords } from './words.types'
+export type { LpArt, LpTone, LpWords } from './words.types.ts'
 
 const THAI_PLANET: Record<DayPlanet, [string, string]> = {
   1: ['อาทิตย์', 'Sun'], 2: ['จันทร์', 'Moon'], 3: ['อังคาร', 'Mars'], 4: ['พุธ', 'Mercury'],
   5: ['พฤหัสบดี', 'Jupiter'], 6: ['ศุกร์', 'Venus'], 7: ['เสาร์', 'Saturn'], 8: ['ราหู', 'Rahu'],
 }
 
-export const EN: LpWords = {
+const EN: LpWords = {
   title: ['Life periods', 'every art’s long periods side by side'],
   intro:
     'Most arts split a life into long stretches, each with its own theme. Here they are side by side, from your birth onwards, with the stretch you are in now marked. The arts count in different ways, so their stretches start and end in different years.',

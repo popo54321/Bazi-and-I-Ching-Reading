@@ -1,8 +1,8 @@
-import type { ArtId } from '../../arts/types'
-import { tr, type Lang, pick } from '../../i18n/lang'
-import { ART_PLAIN, artMethod } from './artWords'
-import { artInGroup } from './choices'
-import { GOODDAYS_PAGE_WORDS as W } from './words'
+import type { ArtId } from '../../arts/types.ts'
+import { tr, type Lang, pick } from '../../i18n/lang.ts'
+import { ART_PLAIN, artMethod } from './artWords.ts'
+import { artInGroup } from './choices.ts'
+import { GOODDAYS_PAGE_WORDS as W } from './words.ts'
 
 /** The plain words for the chosen arts, with each art's own terms under a Details toggle. */
 export default function ArtMethods({ arts, lang }: { arts: ArtId[]; lang: Lang }) {

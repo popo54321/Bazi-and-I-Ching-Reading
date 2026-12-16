@@ -1,5 +1,5 @@
 // Numerology's words on the Read together card (systems/togetherWords.ts puts them under `numerology`).
-import { CHEIRO_SINGLE } from './texts'
+import { CHEIRO_SINGLE } from './texts.ts'
 
 export interface NumerologyTogetherWords {
   lifePath: string

@@ -1,11 +1,11 @@
 // The person every page reads for, chosen once in the header. It sets the
 // active person, which Readings, Today, Year ahead, Calendar, Good days,
 // Compatibility and Export all follow.
-import { setActive } from './people'
-import PersonSelect from './PersonSelect'
-import { useActivePerson } from './usePerson'
-import { getLang, pick } from '../i18n/lang'
-import { PEOPLE_WORDS as W } from './words'
+import { setActive } from './people.ts'
+import PersonSelect from './PersonSelect.tsx'
+import { useActivePerson } from './usePerson.ts'
+import { getLang, pick } from '../i18n/lang.ts'
+import { PEOPLE_WORDS as W } from './words.ts'
 
 const EDIT = '__edit'
 

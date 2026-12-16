@@ -1,9 +1,9 @@
 // The shapes of 대운 and 세운, as types only, so the chart's types can name them without
 // importing daeun.ts.
-import type { Verdict } from '../bazi/flow'
-import type { Branch, Stem, TenGod } from '../../core/ganzhi'
-import type { FlowLink } from './relations'
-import type { Samjae, Shinsal12 } from './sinsal'
+import type { Verdict } from '../bazi/flow.ts'
+import type { Branch, Stem, TenGod } from '../../core/ganzhi/index.ts'
+import type { FlowLink } from './relations.ts'
+import type { Samjae, Shinsal12 } from './sinsal.ts'
 
 export interface DaeunPillar {
   index: number

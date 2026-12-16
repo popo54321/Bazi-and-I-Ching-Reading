@@ -1,9 +1,9 @@
 // The shapes of a 六爻 cast (lines, the cast and its judgement), as types only, so the words can
 // name them without importing liuyao.ts, which imports the words.
-import type { Branch, Element, Stem } from '../../core/ganzhi'
-import type { Hexagram, Trigram } from '../plum/data'
-import type { OracleTone } from '../../core/tone'
-import type { YAO_TOPICS, Relative, Spirit } from './terms'
+import type { Branch, Element, Stem } from '../../core/ganzhi/index.ts'
+import type { Hexagram, Trigram } from '../plum/data.ts'
+import type { OracleTone } from '../../core/tone/index.ts'
+import type { YAO_TOPICS, Relative, Spirit } from './terms.ts'
 
 /** A coin throw: how many of the three coins landed heads (heads count 3, tails 2). */
 export type Throw = 0 | 1 | 2 | 3

@@ -1,5 +1,5 @@
 // The short "t(en, th)" helper the views use for inline interface text.
-import { pick, tr, useLang, type Lang } from '../../i18n/lang'
+import { pick, tr, useLang, type Lang } from '../../i18n/lang.ts'
 
 /** A `t(en, th)` for a fixed language; Thai falls back to English when empty, as `tr` does. */
 export const tFor = (lang: Lang) => (en: string, th: string): string => tr({ en, th }, lang)

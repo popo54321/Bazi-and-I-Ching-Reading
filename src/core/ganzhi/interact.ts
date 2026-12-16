@@ -103,9 +103,3 @@ export function interact(day: Pillar, chart: NatalChart): DayInteraction {
   }
 }
 
-/** Short one-line summary, e.g. "Direct Wealth · clashes day (子–午)". */
-export function summarise(i: DayInteraction): string {
-  const parts = [`${i.stemTenGod}/${i.branchTenGods[0].tenGod}`]
-  for (const r of i.relations) parts.push(`${r.zh} ${r.with.join('+')}`)
-  return parts.join(' · ')
-}

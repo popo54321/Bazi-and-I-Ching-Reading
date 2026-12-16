@@ -1,9 +1,9 @@
 // Korean Saju's 신살 (神殺): the 12신살 counted from the year or day branch, the special 신살 read
 // off the pillars, and the 삼재 years, which are the 역마, 육해 and 화개 branches of the birth year's
 // group. chart.ts puts them on the chart, daeun.ts on each 대운 and 세운.
-import { STEM_INFO, chartPairs, type Branch, type Stem } from '../../core/ganzhi'
-import type { PillarKey, SimplePillar } from '../bazi/pillars'
-import { branchAt, branchIndex } from './korean'
+import { STEM_INFO, chartPairs, type Branch, type Stem } from '../../core/ganzhi/index.ts'
+import type { PillarKey, SimplePillar } from '../bazi/pillars.ts'
+import { branchAt, branchIndex } from './korean.ts'
 
 // ---------- 12신살 ----------
 
@@ -26,7 +26,7 @@ export function shinsal12(base: Branch, target: Branch): Shinsal12 {
   return SHINSAL12[(branchIndex(target) - geop + 24) % 12]
 }
 /** The branch that carries a given 신살 for a base branch. */
-export function shinsal12Branch(base: Branch, s: Shinsal12): Branch {
+function shinsal12Branch(base: Branch, s: Shinsal12): Branch {
   return branchAt(branchIndex(TRINE_START[base]) - 3 + SHINSAL12.indexOf(s))
 }
 

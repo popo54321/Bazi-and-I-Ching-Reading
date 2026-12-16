@@ -1,5 +1,5 @@
 // The Thai words of the Flying Stars reading views. The English is in viewWords.ts.
-import type { FlyingstarsViewWords } from './viewWords.types'
+import type { FlyingstarsViewWords } from './viewWords.types.ts'
 
 export const TH: FlyingstarsViewWords = {
   fengShuiFlyingStars: 'ฮวงจุ้ยดาวเหิน',
@@ -8,17 +8,17 @@ export const TH: FlyingstarsViewWords = {
   office: 'ที่ทำงาน',
   home: 'บ้าน',
   addAHome: 'เพิ่มบ้าน',
-  remove: (name) => `ลบ ${name} ใช่ไหม`,
+  removeConfirm: (name) => `ลบ ${name} ใช่ไหม`,
   profileReading: 'คำทำนายดวงกำเนิด',
-  yourDirectionsSouthAt: 'ทิศของคุณ ทิศใต้อยู่ด้านบน',
+  yourDirections: 'ทิศของคุณ ทิศใต้อยู่ด้านบน',
   name: 'ชื่อ',
   facingDegrees: 'องศาหน้าบ้าน',
   yearBuiltOrMoved: 'ปีที่สร้างหรือย้ายเข้า',
-  eG2019: 'เช่น 2019',
+  yearExample: 'เช่น 2019',
   save: 'บันทึก',
   cancel: 'ยกเลิก',
   edit: 'แก้ไข',
-  remove2: 'ลบ',
+  remove: 'ลบ',
   peopleAndHealth: 'คนและสุขภาพ',
   moneyAndActivity: 'เงินและความเคลื่อนไหว',
   suits: 'เหมาะกับ:',
@@ -29,5 +29,5 @@ export const TH: FlyingstarsViewWords = {
   baseStar: 'ดาวยุค 運星',
   yearStar: 'ดาวประจำปี 年星',
   monthStar: 'ดาวประจำเดือน 月星',
-  compassOfThe24: (x) => `เข็มทิศ 24 ทิศย่อย หน้าบ้านหัน ${x} องศา`,
+  compassLabel: (x) => `เข็มทิศ 24 ทิศย่อย หน้าบ้านหัน ${x} องศา`,
 }

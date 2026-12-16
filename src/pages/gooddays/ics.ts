@@ -1,9 +1,9 @@
 // Calendar files (.ics, the iCalendar format of RFC 5545) that a phone or computer
 // calendar can open: good days and good times as events.
-import type { ArtDay, TimeSlot, YMD } from '../../calendar/gooddays/types'
-import { combinedSlots } from '../today/today'
-import { download } from '../../core/text'
-import { WAKING, addDays, pad2 } from '../../core/time'
+import type { ArtDay, TimeSlot, YMD } from '../../calendar/gooddays/types.ts'
+import { combinedSlots } from '../today/today.ts'
+import { download } from '../../core/text/index.ts'
+import { WAKING, addDays, pad2 } from '../../core/time/index.ts'
 
 export interface IcsEvent {
   /** Stable id, so opening the same file twice updates the event instead of adding a copy. */

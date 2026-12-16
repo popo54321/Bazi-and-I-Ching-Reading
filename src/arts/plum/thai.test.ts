@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { plainProblems } from '../../reading/plainCheck'
-import type { Reading } from '../../reading/types'
-import { readPlumBlossom, type CastInput } from './cast'
-import { HEXAGRAMS } from './data'
-import { plumReading } from './reading'
-import { SIGN_GROUPS } from './signs'
-import { TOPICS } from './texts'
-import { EN } from './words'
-import { HEX_NAME_TH, TH } from './words.th'
+import { plainProblems } from '../../reading/plainCheck.ts'
+import type { Reading } from '../../reading/types.ts'
+import { readPlumBlossom, type CastInput } from './cast.ts'
+import { HEXAGRAMS } from './data.ts'
+import { plumReading } from './reading.ts'
+import { SIGN_GROUPS } from './signs.ts'
+import { TOPICS } from './texts.ts'
+import { EN } from './words.ts'
+import { HEX_NAME_TH, TH } from './words.th.ts'
 
 const ENGLISH = /\b(the|and|you|your|is|of|to|with|line|trigram|hexagram|body|use|month|days?|undefined)\b/i
 const lines = (r: Reading) => [r.headline, r.plainHeadline!, ...r.sections.flatMap((s) => [s.title, s.plainTitle!, ...s.paragraphs, ...(s.bullets ?? []), ...(s.plain ?? [])])]

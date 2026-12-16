@@ -1,9 +1,9 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { renderToString } from 'react-dom/server'
-import type { ArtDay, TimeSlot } from '../../calendar/gooddays/types'
-import { ART_NAMES, ART_NAMES_TH, artNameIn } from '../../calendar/gooddays/types'
-import TodayPage from './TodayPage'
-import { combinedSlots, tallyLabel } from './today'
+import type { ArtDay, TimeSlot } from '../../calendar/gooddays/types.ts'
+import { ART_NAMES, ART_NAMES_TH, artNameIn } from '../../calendar/gooddays/types.ts'
+import TodayPage from './TodayPage.tsx'
+import { combinedSlots, tallyLabel } from './today.ts'
 
 const mem = new Map<string, string>()
 beforeAll(() => {

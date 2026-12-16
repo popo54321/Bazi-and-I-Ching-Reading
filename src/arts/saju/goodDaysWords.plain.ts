@@ -1,9 +1,9 @@
 // Plain English for Korean Saju on the Good days screen (ROADMAP 8e). Same shape as SAJU_GD_EN:
 // each reason leads with everyday words, and the art's own term follows after the TERM mark
 // (src/calendar/gooddays/term.ts). Entries left as SAJU_GD_EN were plain already.
-import { BRANCH_INFO } from '../../core/ganzhi'
-import { withTerm } from '../../calendar/gooddays/term'
-import { SAJU_GD_EN, SI_KO, type SajuGdWords } from './goodDaysWords'
+import { BRANCH_INFO } from '../../core/ganzhi/index.ts'
+import { withTerm } from '../../calendar/gooddays/term.ts'
+import { SAJU_GD_EN, SI_KO, type SajuGdWords } from './goodDaysWords.ts'
 
 export const SAJU_GD_PLAIN_EN: SajuGdWords = {
   ...SAJU_GD_EN,

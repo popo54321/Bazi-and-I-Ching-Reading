@@ -1,7 +1,7 @@
-import { purposeById, type Purpose } from '../../calendar/purposes'
-import { activityWord } from '../../core/almanac/almanac'
-import type { Lang } from '../../i18n/lang'
-import { thaiList } from '../../i18n/thai'
+import { purposeById, type Purpose } from '../../calendar/purposes.ts'
+import { activityWord } from '../../core/almanac/almanac.ts'
+import type { Lang } from '../../i18n/lang.ts'
+import { thaiList } from '../../i18n/thai.ts'
 
 /** What the chosen purpose is judged by: the almanac's own words for it, and the broader purpose other arts fall back on. */
 export default function PurposeNote({ purpose, lang }: { purpose: Purpose; lang: Lang }) {

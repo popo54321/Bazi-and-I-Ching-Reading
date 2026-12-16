@@ -1,13 +1,13 @@
 // The shapes of a Saju chart (pillars, 사령, strength, 용신), as types only, so daeun.ts can
 // name them without importing chart.ts, which imports daeun.ts.
-import type { ChartResult } from '../../chart/engine/chart'
-import type { Structure } from '../bazi/strength'
-import type { PillarKey } from '../bazi/pillars'
-import type { Branch, Element, Stem, TenGod } from '../../core/ganzhi'
-import type { Daeun } from './daeun.types'
-import type { HiddenKo } from './korean'
-import type { SajuRelation } from './relations'
-import type { ShinsalHit, Shinsal12 } from './sinsal'
+import type { ChartResult } from '../../chart/engine/chart.ts'
+import type { Structure } from '../bazi/strength.ts'
+import type { PillarKey } from '../bazi/pillars.ts'
+import type { Branch, Element, Stem, TenGod } from '../../core/ganzhi/index.ts'
+import type { Daeun } from './daeun.types.ts'
+import type { HiddenKo } from './korean.ts'
+import type { SajuRelation } from './relations.ts'
+import type { ShinsalHit, Shinsal12 } from './sinsal.ts'
 
 export interface SajuPillar {
   key: PillarKey

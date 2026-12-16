@@ -62,7 +62,7 @@ export function utcToFixedOffset(utcMillis: number, offsetMinutes: number): Loca
  * Equation of time in minutes (apparent solar time minus mean solar time),
  * NOAA approximation. Accurate to about half a minute.
  */
-export function equationOfTimeMinutes(utcMillis: number): number {
+function equationOfTimeMinutes(utcMillis: number): number {
   const d = new Date(utcMillis)
   const start = Date.UTC(d.getUTCFullYear(), 0, 1)
   const dayOfYear = Math.floor((utcMillis - start) / 86400000) + 1

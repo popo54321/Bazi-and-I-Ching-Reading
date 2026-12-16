@@ -2,9 +2,9 @@
 // Chinese star and palace names stay in Chinese in the detailed reading.
 // The `in`, palace `hua` and `period` lines are also used in plain mode, so
 // they carry no art terms (only the 疾厄 lines, which plain mode replaces).
-import type { AuxText, MainStarText, PalaceText } from './texts'
-import type { PalaceName } from './chart'
-import type { Brightness, Hua, MainStar } from './stars'
+import type { AuxText, MainStarText, PalaceText } from './texts.ts'
+import type { PalaceName } from './chart.ts'
+import type { Brightness, Hua, MainStar } from './stars.ts'
 
 export const MAIN_STAR_TH: Record<MainStar, MainStarText> = {
   紫微: {

@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { ART_NAMES, type ArtDay } from '../../calendar/gooddays/types'
-import { tr, type Tr, pick } from '../../i18n/lang'
-import { GRADE_WORD } from '../../core/tone'
-import TodayTimeline from './TodayTimeline'
-import { artDayLine, splitBest } from './plainToday'
-import { artName } from './dayParts'
-import { TODAY_PAGE_WORDS as W } from './words'
+import { ART_NAMES, type ArtDay } from '../../calendar/gooddays/types.ts'
+import { tr, type Tr, pick } from '../../i18n/lang.ts'
+import { GRADE_WORD } from '../../core/tone/index.ts'
+import TodayTimeline from './TodayTimeline.tsx'
+import { artDayLine, splitBest } from './plainToday.ts'
+import { artName } from './dayParts.ts'
+import { TODAY_PAGE_WORDS as W } from './words.ts'
 
 /** One art through the day: its verdict, best time, hours and, opened, its reasons. */
 export default function TodayArt({ a, aim, waking, now, today }: { a: ArtDay; aim: Tr; waking: boolean; now?: number; today: boolean }) {
@@ -28,10 +28,10 @@ export default function TodayArt({ a, aim, waking, now, today }: { a: ArtDay; ai
       {hasSlots ? (
         <TodayTimeline slots={a.slots} waking={waking} now={now} />
       ) : (
-        <p className="small muted gd-noslots">{pick(W).thisArtReadsThe}</p>
+        <p className="small muted gd-noslots">{pick(W).wholeDayOnly}</p>
       )}
       <button className="link-btn small" onClick={() => setOpen(!open)}>
-        {open ? pick(W).hideTheReasons : pick(W).whyThisRating2}
+        {open ? pick(W).hideTheReasons : pick(W).whyThisRating}
       </button>
       {open && (
         <div className="today-term">

@@ -9,8 +9,8 @@ vi.hoisted(() => {
 })
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
-import CalendarPage from './CalendarPage'
-import { ART_IDS } from '../../arts/registry'
+import CalendarPage from './CalendarPage.tsx'
+import { ART_IDS } from '../../arts/registry.ts'
 
 let root: Root | null = null
 let box: HTMLDivElement

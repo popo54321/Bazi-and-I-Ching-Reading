@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart, type ChartInput } from '../../chart/engine/chart'
-import { plainProblems } from '../../reading/plainCheck'
-import type { NameEntry } from './names'
-import { numerologyChart, numerologyReading } from './reading'
-import { EN } from './words'
-import { TH } from './words.th'
+import { computeChart, type ChartInput } from '../../chart/engine/chart.ts'
+import { plainProblems } from '../../reading/plainCheck.ts'
+import type { NameEntry } from './names.ts'
+import { numerologyChart, numerologyReading } from './reading.ts'
+import { EN } from './words.ts'
+import { TH } from './words.th.ts'
 
 /** Numerology words a Thai newcomer would not know; plain mode must not use them. */
 const BANNED_TH = [

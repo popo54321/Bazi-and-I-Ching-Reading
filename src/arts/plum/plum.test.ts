@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { DIRECTIONS, SIGN_GROUPS, splitWords } from './signs'
-import { HEXAGRAMS } from './data'
-import { castNumbers, readPlumBlossom } from './cast'
-import { plumReading, plumText } from './reading'
-import { HEX_TEXT } from './texts'
+import { DIRECTIONS, SIGN_GROUPS, splitWords } from './signs.ts'
+import { HEXAGRAMS } from './data.ts'
+import { castNumbers, readPlumBlossom } from './cast.ts'
+import { plumReading, plumText } from './reading.ts'
+import { HEX_TEXT } from './texts.ts'
 
 describe('Plum Blossom I Ching', () => {
   it('has all 64 hexagrams with texts, each line pattern once', () => {

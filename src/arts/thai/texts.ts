@@ -1,4 +1,4 @@
-import type { Body, DayPlanet } from './thai'
+import type { Body, DayPlanet } from './thai.ts'
 import type { DignityKey, ReukGroup, TaksaPlace, AspectKind, PairKind, KalaKey, Direction } from 'suriyayatra'
 
 /** What each body stands for in Thai astrology (โหราศาสตร์ไทย). */

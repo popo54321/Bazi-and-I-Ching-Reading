@@ -1,14 +1,12 @@
 // The English words of the numerology reading views. The Thai is in viewWords.th.ts.
-import type { NumerologyViewWords } from './viewWords.types'
-import { TH } from './viewWords.th'
+import type { NumerologyViewWords } from './viewWords.types.ts'
+import { TH } from './viewWords.th.ts'
 
-export type { NumerologyViewWords } from './viewWords.types'
-
-export const EN: NumerologyViewWords = {
+const EN: NumerologyViewWords = {
   numerology: 'Numerology',
   numerologyNeedsTheFull: 'Numerology needs the full name on your birth certificate: every given name and the family name, spelled as it was then. Names are kept in this browser for each person.',
   fullNameAtBirth: 'Full name at birth',
-  eGSomchaiDavid: 'e.g. Somchai David Jaidee',
+  nameExample: 'e.g. Somchai David Jaidee',
   nameYouUseNow: 'Name you use now',
   optional: '(optional)',
   nicknameOrMarriedName: 'nickname or married name',
@@ -39,15 +37,15 @@ export const EN: NumerologyViewWords = {
   digits: 'digits',
   none: 'none',
   beyondThe1To: ': beyond the 1 to 100 table.',
-  theCommonThaiMethod: 'The common Thai method: add all the digits, and read the six pairs of neighbouring digits in the last seven (the first three belong to the network). Pairs count more than the sum.',
-  theCommonThaiMethod2: 'The common Thai method: add the letter values of the plate’s Thai letters and every digit. The province is not counted.',
+  phoneMethod: 'The common Thai method: add all the digits, and read the six pairs of neighbouring digits in the last seven (the first three belong to the network). Pairs count more than the sum.',
+  plateMethod: 'The common Thai method: add the letter values of the plate’s Thai letters and every digit. The province is not counted.',
   thisIsThaiPopular: 'This is Thai popular practice, for fun and reflection.',
   yourNameInNumbers: 'Your name in numbers',
   vowels: 'vowels',
   consonants: 'consonants',
   shadedLettersAreCounted: 'Shaded letters are counted as vowels. Y follows the usual rule: a vowel when it carries the vowel sound (Lynn, Mary), a consonant after a vowel (Murray) or before one at the start (Yolanda).',
-  none2: 'none',
-  total2: 'total',
+  noLessons: 'none',
+  totalLower: 'total',
   chaldeanValues: 'Chaldean values',
   profileReading: 'Profile reading',
   age: 'Age',

@@ -1,8 +1,8 @@
 // Plain words for the Nine Star Ki chart card on the Readings page: what each
 // number stands for, what the squares mean and why a direction is bad, so the
 // card makes sense without knowing the art. The Japanese terms stay as small notes.
-import type { Lang } from '../../i18n/lang'
-import type { CycleKind, DirectionInfo } from './ninestar'
+import type { Lang } from '../../i18n/lang.ts'
+import type { CycleKind, DirectionInfo } from './ninestar.ts'
 
 export interface PlainNineStarView {
   intro: string

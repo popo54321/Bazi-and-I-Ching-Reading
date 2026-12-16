@@ -1,19 +1,19 @@
 import { Lunar } from 'lunar-typescript'
-import { pick, type Lang } from '../../i18n/lang'
-import type { Reading, ReadingSection } from '../../reading/types'
-import { findPatterns } from './patterns'
-import { NOTABLE_MINOR } from './texts'
-import { EN, ZIWEI_WORDS, type ZiweiWords } from './words'
-import { PALACE_NAMES, lunarOf, sanFang, type ZiweiChart, type ZiweiPalace } from './chart'
-import { HUAS, MAIN_STARS, mod, type MainStar, type StarPlacement } from './stars'
-import { huaOf, periodFor, type HuaPlace, type Period } from './flow'
+import { pick, type Lang } from '../../i18n/lang.ts'
+import type { Reading, ReadingSection } from '../../reading/types.ts'
+import { findPatterns } from './patterns.ts'
+import { NOTABLE_MINOR } from './texts.ts'
+import { EN, ZIWEI_WORDS, type ZiweiWords } from './words.ts'
+import { PALACE_NAMES, lunarOf, sanFang, type ZiweiChart, type ZiweiPalace } from './chart.ts'
+import { HUAS, MAIN_STARS, mod, type MainStar, type StarPlacement } from './stars.ts'
+import { huaOf, periodFor, type HuaPlace, type Period } from './flow.ts'
 
 const isMain = (s: StarPlacement): s is StarPlacement & { name: MainStar } => s.kind === 'main'
 
 export const SCHOOL_NOTE = EN.schoolNote
 
-export const palaceLabel = (p: ZiweiPalace, w: ZiweiWords = EN) => w.palaceLabel(p.name)
-export const starLabel = (s: StarPlacement, w: ZiweiWords = EN) => {
+const palaceLabel = (p: ZiweiPalace, w: ZiweiWords = EN) => w.palaceLabel(p.name)
+const starLabel = (s: StarPlacement, w: ZiweiWords = EN) => {
   const en = isMain(s) ? w.mainStar[s.name].en : w.aux[s.name]?.en
   return `${s.name}${en ? ` (${en})` : ''}`
 }

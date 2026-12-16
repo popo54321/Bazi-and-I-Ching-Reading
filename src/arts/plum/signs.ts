@@ -6,7 +6,7 @@
 // for where a sign appears: 離 south, 坎 north, 震 east, 兌 west, 乾 north-west,
 // 坤 south-west, 艮 north-east, 巽 south-east.
 
-export interface Sign {
+interface Sign {
   /** Early Heaven number of the trigram (乾1 兌2 離3 震4 巽5 坎6 艮7 坤8). */
   trigram: number
   en: string
@@ -113,7 +113,7 @@ export const DIRECTIONS: Direction[] = [
 ]
 
 /** Letters in a piece of text: any script's letters, not spaces, digits, marks or punctuation. */
-export const letterCount = (s: string) => (s.match(/\p{L}/gu) ?? []).length
+const letterCount = (s: string) => (s.match(/\p{L}/gu) ?? []).length
 
 /**
  * A word or name split for casting. The classic splits a phrase in two with the

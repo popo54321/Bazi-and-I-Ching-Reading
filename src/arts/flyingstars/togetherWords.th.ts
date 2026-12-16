@@ -1,9 +1,9 @@
 // Flying Stars feng shui's Read together words in Thai (see togetherWords.ts).
-import { PALACE_TH as DIR_TH } from '../../core/luoshu'
-import { thaiList as list } from '../../i18n/thai'
-import type { Palace } from './flyingstars'
-import type { FlyingStarsTogetherWords } from './togetherWords'
-import { TH as FS } from './words.th'
+import { PALACE_TH as DIR_TH } from '../../core/luoshu/index.ts'
+import { thaiList as list } from '../../i18n/thai.ts'
+import type { Palace } from './flyingstars.ts'
+import type { FlyingStarsTogetherWords } from './togetherWords.ts'
+import { TH as FS } from './words.th.ts'
 
 /** "ทิศเหนือ", or the middle. */
 const dir = (p: Palace) => (p === 'C' ? 'ตรงกลาง' : `ทิศ${DIR_TH[p]}`)

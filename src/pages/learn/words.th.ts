@@ -1,5 +1,5 @@
 // The Thai words of the About the arts page. The English is in words.ts.
-import type { LearnPageWords } from './words.types'
+import type { LearnPageWords } from './words.types.ts'
 
 export const TH: LearnPageWords = {
   sections: 'หัวข้อ',

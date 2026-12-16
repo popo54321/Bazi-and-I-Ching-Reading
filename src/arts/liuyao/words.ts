@@ -1,13 +1,13 @@
 // Every word of the 六爻 judgement and page, kept apart from the rules in
 // liuyao.ts. English is here; Thai is in words.th.ts with the same shape.
 // The rules pick one set with pick(LIUYAO_WORDS, lang).
-import type { Lang } from '../../i18n/lang'
-import { RELATIVE_EN, SPIRIT_EN, YAO_TOPICS } from './terms'
-import { ORACLE_TONE_WORD, wordsIn } from '../../core/tone'
-import { TH } from './words.th'
-import type { LiuyaoWords } from './words.types'
+import type { Lang } from '../../i18n/lang.ts'
+import { RELATIVE_EN, SPIRIT_EN, YAO_TOPICS } from './terms.ts'
+import { ORACLE_TONE_WORD, wordsIn } from '../../core/tone/index.ts'
+import { TH } from './words.th.ts'
+import type { LiuyaoWords } from './words.types.ts'
 
-export type { Season, KeyName, LiuyaoWords } from './words.types'
+export type { LiuyaoWords } from './words.types.ts'
 
 export const EN: LiuyaoWords = {
   element: { Wood: 'Wood', Fire: 'Fire', Earth: 'Earth', Metal: 'Metal', Water: 'Water' },

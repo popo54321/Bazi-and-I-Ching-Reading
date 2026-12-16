@@ -1,9 +1,9 @@
 // Thai astrology's words on the Compatibility page. match/words.ts and match/plainView.ts
 // take these fields into their word sets (MatchWords, MatchPlainWords).
-import { DAY_PLANET_EN, DAY_PLANET_TH, SIGN_EN as THAI_SIGN_EN, S } from './thai'
+import { DAY_PLANET_EN, DAY_PLANET_TH, SIGN_EN as THAI_SIGN_EN, S } from './thai.ts'
 
 export type TaksaPlace = (typeof S.TAKSA_PLACES)[number]
-export type PairKind = 'mit' | 'sompon' | 'thatu' | 'sattru'
+type PairKind = 'mit' | 'sompon' | 'thatu' | 'sattru'
 export type SignKind = 'kum' | 'trikon' | 'yok' | 'leng' | 'hard' | 'next'
 
 export interface ThaiMatchWords {
@@ -63,7 +63,7 @@ export const THAI_MATCH_EN: ThaiMatchWords = {
 }
 
 const WEEKDAY: Record<S.DayPlanet, string> = { 1: 'Sunday', 2: 'Monday', 3: 'Tuesday', 4: 'Wednesday', 5: 'Thursday', 6: 'Friday', 7: 'Saturday', 8: 'Wednesday night' }
-export const SIGN_TERM: Record<SignKind, string> = { kum: 'กุม', trikon: 'ตรีโกณ', yok: 'โยค', leng: 'เล็ง', hard: '6/8', next: '2/12' }
+const SIGN_TERM: Record<SignKind, string> = { kum: 'กุม', trikon: 'ตรีโกณ', yok: 'โยค', leng: 'เล็ง', hard: '6/8', next: '2/12' }
 
 export const THAI_MATCH_PLAIN_EN: ThaiMatchPlainWords = {
   sameDay: (p) => `You were both born on a ${WEEKDAY[p]}, so you think alike.`,

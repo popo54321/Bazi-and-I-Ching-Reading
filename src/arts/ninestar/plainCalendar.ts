@@ -1,7 +1,7 @@
 // Plain words for the Japanese calendar's day cells and day detail (ROADMAP 8e):
 // the six-day luck cycle (六曜) and the special days as a short everyday word, so a
 // cell reads without knowing the kanji. The kanji stay as small grey notes.
-import type { Lang, Tr } from '../../i18n/lang'
+import type { Lang, Tr } from '../../i18n/lang.ts'
 
 /** 六曜 as two or three words for a day cell. */
 export const ROKUYO_SHORT: Record<string, { word: Tr; tone: 'good' | 'bad' | '' }> = {

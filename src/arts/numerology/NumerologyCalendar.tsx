@@ -1,17 +1,17 @@
 import { useMemo, useState } from 'react'
-import { KEYS, useMonthState } from '../../core/store'
-import NumberInput from '../../shared/NumberInput'
-import { useActivePerson } from '../../people/usePerson'
-import { ageOn, cycleAt, cycleLabel, dateNumbers, label, personalMonth, personalYear, single, universalMonth, universalYear, type DateNumbers, type YMD } from './numerology'
-import { numerologyMonth, type NumDay } from './calendarDays'
-import { pick, tr, useLang } from '../../i18n/lang'
-import { NUMEROLOGY_WORDS, type NumerologyWords } from './words'
-import { NU_CAL } from './plainCalendar'
+import { KEYS, useMonthState } from '../../core/store/index.ts'
+import NumberInput from '../../shared/NumberInput.tsx'
+import { useActivePerson } from '../../people/usePerson.ts'
+import { ageOn, cycleAt, cycleLabel, dateNumbers, label, personalMonth, personalYear, single, universalMonth, universalYear, type DateNumbers, type YMD } from './numerology.ts'
+import { numerologyMonth, type NumDay } from './calendarDays.ts'
+import { pick, tr, useLang } from '../../i18n/lang.ts'
+import { NUMEROLOGY_WORDS, type NumerologyWords } from './words.ts'
+import { NU_CAL } from './plainCalendar.ts'
 import '../../calendar/calendar.css'
 import './numerology.css'
-import type { CalendarDayHook } from '../types'
-import { isoOf } from '../../core/time'
-import { NUMEROLOGY_CALENDAR_WORDS as W } from './calendarWords'
+import type { CalendarDayHook } from '../types.ts'
+import { isoOf } from '../../core/time/index.ts'
+import { NUMEROLOGY_CALENDAR_WORDS as W } from './calendarWords.ts'
 
 const WEEK = { en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], th: ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'] }
 
@@ -88,8 +88,8 @@ export default function NumerologyCalendar({ day: hook }: { day?: CalendarDayHoo
       <p className="small muted">
         {pick(W).eachDayShowsIts}{' '}
         {me
-          ? pick(W).theLargeNumberIs(me.name)
-          : pick(W).chooseAPersonIn}
+          ? pick(W).personalDayHelp(me.name)
+          : pick(W).choosePerson}
       </p>
       <div className="grid">
         {WEEK[lang].map((d) => (
@@ -126,7 +126,7 @@ export function DayDetail({ d, me, w }: { d: NumDay; me: Me | null; w: Numerolog
         {d.date.day} {MONTHS[d.date.month - 1]} {d.date.year}
       </h3>
       <p>
-        <b>{pick(W).forEveryone}</b> {pick(W).aGeneralMoodFor(u.suits)}{' '}
+        <b>{pick(W).forEveryone}</b> {pick(W).generalMood(u.suits)}{' '}
         <span className="cal-term">{pick(W).universalDay(cycleLabel(d.ud))} ({w.theme[d.ud.value]})</span>
       </p>
       {me && d.pd && (
@@ -135,14 +135,14 @@ export function DayDetail({ d, me, w }: { d: NumDay; me: Me | null; w: Numerolog
             <b>{pick(W).for(me.name)}</b>
             {pick(W).goodForLessGood(w.theme[d.pd.value], w.daySuits[d.pd.value].suits, w.daySuits[d.pd.value].avoid)}{' '}
             <span className="cal-term">{pick(W).personalDay(cycleLabel(d.pd))}</span>
-            {d.pd.master && pick(W).itPassesThroughThe(d.pd.master)}
+            {d.pd.master && pick(W).passesMaster(d.pd.master)}
           </p>
           {d.feel === 'mine' && <p className="good-text">
-              {pick(W).thisDayCarriesYour(single(me.date.lifePath.value))}
+              {pick(W).lifePathDay(single(me.date.lifePath.value))}
             </p>}
-          {d.feel === 'good' && <p className="good-text">{pick(W).thisDayIsIn}</p>}
+          {d.feel === 'good' && <p className="good-text">{pick(W).sameFamilyDay}</p>}
           {d.feel === 'test' && <p className="bad-text">
-              {pick(W).thisDayMatchesYour(ch, w.challenge[ch])}
+              {pick(W).challengeDay(ch, w.challenge[ch])}
             </p>}
         </>
       )}

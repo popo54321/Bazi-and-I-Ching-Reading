@@ -1,12 +1,12 @@
 // The header's tabs: the shell's own (the atlas, About the arts, Birth details)
 // and every section's, in TAB_ORDER, and which tab an address opens.
-import { lazyPage } from '../core/ui/lazyPage'
-import { tr, useLang } from '../i18n/lang'
-import { SECTIONS, TAB_ORDER } from '../sections/registry'
-import type { SectionModule, TabEntry, TabProps } from '../sections/types'
-import type { PageLook } from '../systems/pageTheme'
-import { ATLAS_LOOK } from '../systems/pageTheme'
-import { APP_WORDS as W } from './words'
+import { lazyPage } from '../core/ui/lazyPage.ts'
+import { tr, useLang } from '../i18n/lang.ts'
+import { SECTIONS, TAB_ORDER } from '../sections/registry.ts'
+import type { SectionModule, TabEntry, TabProps } from '../sections/types.ts'
+import type { PageLook } from '../systems/pageTheme.ts'
+import { ATLAS_LOOK } from '../systems/pageTheme.ts'
+import { APP_WORDS as W } from './words.ts'
 
 /** The shell's own tabs, which belong to no section. They wear the atlas look. */
 export const SHELL_TABS: readonly TabEntry[] = [
@@ -14,10 +14,10 @@ export const SHELL_TABS: readonly TabEntry[] = [
     id: 'home',
     label: { en: W.en.atlas, th: W.th.atlas },
     icon: '🧭',
-    note: { en: W.en.theMapOfEvery, th: W.th.theMapOfEvery },
+    note: { en: W.en.atlasNote, th: W.th.atlasNote },
     onHome: false,
     Page: lazyPage(() =>
-      import('../pages/home/AtlasHome').then(({ default: AtlasHome }) => ({
+      import('../pages/home/AtlasHome.tsx').then(({ default: AtlasHome }) => ({
         default: function AtlasTab({ go, tabs }: TabProps) {
           const [lang] = useLang()
           const links = tabs.filter((t) => t.onHome !== false).map(({ id, label, note, icon }) => ({ id, label: tr(label, lang), note: tr(note, lang), icon }))
@@ -26,14 +26,14 @@ export const SHELL_TABS: readonly TabEntry[] = [
       })),
     ),
   },
-  { id: 'learn', label: { en: W.en.aboutTheArts, th: W.th.aboutTheArts }, icon: '📚', note: { en: W.en.whereEachArtComes, th: W.th.whereEachArtComes }, Page: lazyPage(() => import('../pages/learn/LearnPage')) },
+  { id: 'learn', label: { en: W.en.aboutTheArts, th: W.th.aboutTheArts }, icon: '📚', note: { en: W.en.whereEachArtComes, th: W.th.whereEachArtComes }, Page: lazyPage(() => import('../pages/learn/LearnPage.tsx')) },
   {
     id: 'people',
     label: { en: W.en.birthDetails, th: W.th.birthDetails },
     icon: '✍️',
-    note: { en: W.en.enterAndSaveThe, th: W.th.enterAndSaveThe },
+    note: { en: W.en.birthDetailsNote, th: W.th.birthDetailsNote },
     Page: lazyPage(() =>
-      import('../people/ProfilePage').then(({ default: ProfilePage }) => ({
+      import('../people/ProfilePage.tsx').then(({ default: ProfilePage }) => ({
         default: ({ go }: TabProps) => <ProfilePage onRead={() => go('read')} />,
       })),
     ),

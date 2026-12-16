@@ -1,7 +1,7 @@
 // Zi Wei Dou Shu's words on the Year ahead page (yearahead/words.ts puts them under `ziwei`). The
 // palace themes come from the art's own word set (PALACE_TEXT), so the page says what Readings says.
-import type { PalaceName } from './chart'
-import { PALACE_TEXT } from './texts'
+import type { PalaceName } from './chart.ts'
+import { PALACE_TEXT } from './texts.ts'
 
 export interface ZiweiYaWords {
   monthTitle: (name: PalaceName) => string

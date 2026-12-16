@@ -1,18 +1,17 @@
 // The Flying Star calendar: daily star, Tong Shu officer and good or bad days
 // for moving, renovating and starting work.
-import { almanacFor } from '../../core/almanac/almanac'
-import { dayStar, type Star, type YMD } from '../../core/luoshu'
-import { pick, type Lang } from '../../i18n/lang'
-import { BRANCHES } from './flyingstars'
-import { EN, FLYINGSTARS_WORDS, type Activity, type FlyingStarsWords } from './words'
-import { daysInMonth } from '../../core/time'
-import type { AlmanacVerdict } from '../../core/tone'
+import { almanacFor } from '../../core/almanac/almanac.ts'
+import { dayStar, type Star, type YMD } from '../../core/luoshu/index.ts'
+import { pick, type Lang } from '../../i18n/lang.ts'
+import { BRANCHES } from './flyingstars.ts'
+import { EN, FLYINGSTARS_WORDS, type Activity, type FlyingStarsWords } from './words.ts'
+import { daysInMonth } from '../../core/time/index.ts'
+import type { AlmanacVerdict } from '../../core/tone/index.ts'
 
 export type { Activity }
-export type Verdict = AlmanacVerdict
+type Verdict = AlmanacVerdict
 
 export const ACTIVITY_EN: Record<Activity, string> = EN.calendar.activity
-export const ACTIVITY_SHORT: Record<Activity, string> = EN.calendar.activityShort
 
 /** Almanac words (simplified, as lunar-typescript gives them) that count for each activity. */
 const WORDS: Record<Activity, string[]> = {

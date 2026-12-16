@@ -1,7 +1,7 @@
-import { label } from './numerology'
-import type { numerologyChart } from './reading'
-import type { NumerologyWords } from './words'
-import type { PlainNumerologyView } from './plainView'
+import { label } from './numerology.ts'
+import type { numerologyChart } from './reading.ts'
+import type { NumerologyWords } from './words.ts'
+import type { PlainNumerologyView } from './plainView.ts'
 
 type NumerologyChart = ReturnType<typeof numerologyChart>
 

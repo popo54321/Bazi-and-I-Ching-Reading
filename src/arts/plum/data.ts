@@ -1,5 +1,5 @@
 // Trigrams and the 64 hexagrams for Plum Blossom I Ching (梅花易數).
-import type { Element } from '../../core/ganzhi'
+import type { Element } from '../../core/ganzhi/index.ts'
 
 export type Line = 0 | 1 // 0 = yin (broken), 1 = yang (solid)
 
@@ -18,7 +18,7 @@ export interface Trigram {
   lines: [Line, Line, Line]
 }
 
-export const TRIGRAMS: Trigram[] = [
+const TRIGRAMS: Trigram[] = [
   { num: 1, zh: '乾', pinyin: 'Qián', en: 'Heaven', image: '天', imageEn: 'Heaven', imageTh: 'ฟ้า', element: 'Metal', lines: [1, 1, 1] },
   { num: 2, zh: '兌', pinyin: 'Duì', en: 'Lake', image: '澤', imageEn: 'Lake', imageTh: 'บึง', element: 'Metal', lines: [1, 1, 0] },
   { num: 3, zh: '離', pinyin: 'Lí', en: 'Fire', image: '火', imageEn: 'Fire', imageTh: 'ไฟ', element: 'Fire', lines: [1, 0, 1] },

@@ -1,7 +1,7 @@
 // Plain words for the Thai calendar's day cells and day detail (ROADMAP 8e): one
 // word for the day in each cell, and the day detail led by what to do. The
 // textbook's names (กาลโยค, ดิถี, ทักษา, ฤกษ์) stay as small grey notes or under "Details".
-import type { Lang } from '../../i18n/lang'
+import type { Lang } from '../../i18n/lang.ts'
 
 export interface ThaiCalendarWords {
   art: string

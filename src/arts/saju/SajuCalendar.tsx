@@ -1,23 +1,23 @@
 import { useMemo, useState } from 'react'
-import { KEYS, useMonthState } from '../../core/store'
-import NumberInput from '../../shared/NumberInput'
-import { lifeStage, naYinOf } from '../../chart/engine/chart'
-import { usePerson } from '../../people/usePerson'
-import { pairKey, SIX_CLASH, tenGod, type Branch, type Stem } from '../../core/ganzhi'
-import { koreanMonth, type KoreanDay } from './almanac'
-import { BRANCH_KO, BRANCH_TTI, STAGE_KO, STEM_KO, TEN_GOD_KO, gzKo } from './korean'
-import { pick, useLang, type Lang } from '../../i18n/lang'
-import { HOLIDAY_TH, OFFICER_TH, TERM_TH } from './almanac.th'
-import { SAJU_WORDS } from './words'
-import { EXTRA_HOLIDAY_TH, SAJU_CAL } from './plainCalendar'
-import { CN_DAY, officerWord } from '../../calendar/plainDay'
-import Tech from '../../calendar/Tech'
-import { BAZI_WORDS } from '../bazi/words'
+import { KEYS, useMonthState } from '../../core/store/index.ts'
+import NumberInput from '../../shared/NumberInput.tsx'
+import { lifeStage, naYinOf } from '../../chart/engine/chart.ts'
+import { usePerson } from '../../people/usePerson.ts'
+import { pairKey, SIX_CLASH, tenGod, type Branch, type Stem } from '../../core/ganzhi/index.ts'
+import { koreanMonth, type KoreanDay } from './almanac.ts'
+import { BRANCH_KO, BRANCH_TTI, STAGE_KO, STEM_KO, TEN_GOD_KO, gzKo } from './korean.ts'
+import { pick, useLang, type Lang } from '../../i18n/lang.ts'
+import { HOLIDAY_TH, OFFICER_TH, TERM_TH } from './almanac.th.ts'
+import { SAJU_WORDS } from './words.ts'
+import { EXTRA_HOLIDAY_TH, SAJU_CAL } from './plainCalendar.ts'
+import { CN_DAY, officerWord } from '../../calendar/plainDay.ts'
+import Tech from '../../calendar/Tech.tsx'
+import { BAZI_WORDS } from '../bazi/words.ts'
 import '../../calendar/calendar.css'
 import './saju.css'
-import type { CalendarDayHook } from '../types'
-import { isoOf } from '../../core/time'
-import { SAJU_CALENDAR_WORDS as W } from './calendarWords'
+import type { CalendarDayHook } from '../types.ts'
+import { isoOf } from '../../core/time/index.ts'
+import { SAJU_CALENDAR_WORDS as W } from './calendarWords.ts'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const MONTHS_TH = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม']
@@ -73,7 +73,7 @@ export default function SajuCalendar({ day: hook }: { day?: CalendarDayHook }) {
 
   return (
     <div className="calendar saju-cal">
-      <h2>{ui.koreanCalendarAnd}</h2>
+      <h2>{ui.calendarTitle}</h2>
       <div className="controls">
         <label>
           {ui.year} <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
@@ -88,7 +88,7 @@ export default function SajuCalendar({ day: hook }: { day?: CalendarDayHook }) {
         </label>
         <button className="btn" onClick={() => set({ year: today.year, month: today.month })}>{ui.thisMonth}</button>
       </div>
-      {!ok && <p className="error">{pick(W, lang).thisCalendarCoversTo(MIN, MAX)}</p>}
+      {!ok && <p className="error">{pick(W, lang).yearRange(MIN, MAX)}</p>}
       <p className="small muted">
         {ui.lunarDatesAndSolar}
         {me && (

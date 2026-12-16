@@ -1,6 +1,6 @@
 // Thai tables for plain mode, the same shape as the English ones in plainTexts.ts.
 // Everyday Thai for someone who has never heard of numerology: no art terms.
-import type { PlainNumber, PlainTables } from './plainTexts.types'
+import type { PlainNumber, PlainTables } from './plainTexts.types.ts'
 
 const P: Record<number, PlainNumber> = {
   1: {

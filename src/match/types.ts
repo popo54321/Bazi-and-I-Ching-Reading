@@ -1,13 +1,13 @@
 // Shared types and helpers for the Compatibility page: two people compared in each art.
-import type { GdPerson } from '../calendar/gooddays/person'
-import type { NameEntry } from '../arts/numerology/names'
-import { EN } from './words'
-import type { MatchWords } from './words.types'
-import type { MatchTone } from '../core/tone'
-import type { ArtId } from '../arts/ids'
-import type { Bond, Purpose, Topic } from './kinds'
+import type { GdPerson } from '../calendar/gooddays/person.ts'
+import type { NameEntry } from '../arts/numerology/names.ts'
+import { EN } from './words.ts'
+import type { MatchWords } from './words.types.ts'
+import type { MatchTone } from '../core/tone/index.ts'
+import type { ArtId } from '../arts/ids.ts'
+import type { Bond, Purpose, Topic } from './kinds.ts'
 
-export type { Bond, Purpose, Topic } from './kinds'
+export type { Bond, Purpose, Topic } from './kinds.ts'
 
 export const PURPOSES: Purpose[] = ['love', 'business', 'coworker', 'friend', 'parent', 'siblings']
 export const bondOf = (p: Purpose): Bond => (p === 'love' ? 'love' : p === 'business' || p === 'coworker' ? 'work' : 'kin')
@@ -17,7 +17,7 @@ export const byPurpose = (purpose: Purpose, love: number, business: number) => {
   return b === 'love' ? love : b === 'work' ? business : (love + business) / 2
 }
 export const isPurpose = (x: unknown): x is Purpose => PURPOSES.includes(x as Purpose)
-export type { MatchTone } from '../core/tone'
+export type { MatchTone } from '../core/tone/index.ts'
 
 export interface MatchPerson extends GdPerson {
   /** The names saved on the Numerology page, when there are any. */
@@ -52,8 +52,7 @@ export interface ArtMatch {
   method: string
 }
 
-export const clamp = (n: number) => Math.max(0, Math.min(100, Math.round(n)))
-export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+const clamp = (n: number) => Math.max(0, Math.min(100, Math.round(n)))
 
 export const good = (text: string, weight: number): MatchPoint => ({ tone: 'good', text, weight })
 export const hard = (text: string, weight: number, topic?: Topic): MatchPoint => ({ tone: 'hard', text, weight: -Math.abs(weight), ...(topic ? { topic } : {}) })
@@ -62,7 +61,7 @@ export const note = (text: string): MatchPoint => ({ tone: 'note', text, weight:
 export const say = (p: MatchPoint, plain: string, term = ''): MatchPoint => ({ ...p, plain, ...(term ? { term } : {}) })
 
 /** The usual reading of a score: good from 60, hard at 40 or below. */
-export const toneOf = (score: number): MatchTone => (score >= 60 ? 'good' : score <= 40 ? 'hard' : 'mixed')
+const toneOf = (score: number): MatchTone => (score >= 60 ? 'good' : score <= 40 ? 'hard' : 'mixed')
 
 /** Builds an art's result from its points: 50 plus the weights, kept within 0 to 100. The headline comes from the word set. */
 export function finish(art: Omit<ArtMatch, 'score' | 'tone' | 'headline'> & { headline?: string; purpose: Purpose; score?: number; tone?: MatchTone }, w: MatchWords = EN): ArtMatch {

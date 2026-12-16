@@ -1,6 +1,6 @@
 // Korean Saju's Year ahead words in Thai (see yearAheadWords.ts).
-import type { Samjae } from './sinsal'
-import type { SajuYaWords } from './yearAheadWords'
+import type { Samjae } from './sinsal.ts'
+import type { SajuYaWords } from './yearAheadWords.ts'
 
 const SAMJAE_TITLE: Record<Samjae, string> = {
   들삼재: 'เข้าปีแรกในสามปีที่ต้องระวัง',

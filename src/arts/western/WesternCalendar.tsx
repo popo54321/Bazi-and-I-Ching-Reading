@@ -1,18 +1,18 @@
 import { useMemo, useState } from 'react'
-import { KEYS, useMonthState } from '../../core/store'
-import NumberInput from '../../shared/NumberInput'
-import { usePerson } from '../../people/usePerson'
-import { POINT_GLYPH, SIGN_GLYPH, placePoint, BODIES, type Point } from '../../astro/ephemeris'
-import { pick, useLang } from '../../i18n/lang'
-import { transits, westernChart } from './western'
-import { planetaryHours, retroPeriods, westernMonth, type WDay, type WEvent } from './westernDays'
-import { WESTERN_WORDS, type Key, type WesternWords } from './words'
-import { WESTERN_CAL } from './plainCalendar'
-import Tech from '../../calendar/Tech'
+import { KEYS, useMonthState } from '../../core/store/index.ts'
+import NumberInput from '../../shared/NumberInput.tsx'
+import { usePerson } from '../../people/usePerson.ts'
+import { POINT_GLYPH, SIGN_GLYPH, placePoint, BODIES, type Point } from '../../astro/ephemeris.ts'
+import { pick, useLang } from '../../i18n/lang.ts'
+import { transits, westernChart } from './western.ts'
+import { planetaryHours, retroPeriods, westernMonth, type WDay, type WEvent } from './westernDays.ts'
+import { WESTERN_WORDS, type Key, type WesternWords } from './words.ts'
+import { WESTERN_CAL } from './plainCalendar.ts'
+import Tech from '../../calendar/Tech.tsx'
 import '../../calendar/calendar.css'
 import './western.css'
-import type { CalendarDayHook } from '../types'
-import { WESTERN_CALENDAR_WORDS as W } from './calendarWords'
+import type { CalendarDayHook } from '../types.ts'
+import { WESTERN_CALENDAR_WORDS as W } from './calendarWords.ts'
 
 /** Bangkok as this calendar has always placed it, a little finer than core's BANGKOK, so its planetary hours stay where they were. */
 const WESTERN_BANGKOK = { latitude: 13.7563, longitude: 100.5018 }
@@ -74,9 +74,9 @@ export default function WesternCalendar({ day: hook }: { day?: CalendarDayHook }
           </select>
         </label>
       </div>
-      {!ok && <p className="error">{pick(W).thisCalendarCovers1700}</p>}
+      {!ok && <p className="error">{pick(W).yearRange}</p>}
       <p className="small muted">
-        {pick(W).timesAreInThis}
+        {pick(W).timesHelp}
         {me && sunSign && (
           <>
             {' '}
@@ -112,7 +112,7 @@ export default function WesternCalendar({ day: hook }: { day?: CalendarDayHook }
       {sel && <WesternDayDetail d={sel} me={me} w={w} />}
       {sel && hook?.panel(sel.iso)}
       <section>
-        <h3>{pick(W).retrogradePeriodsIn(ym.year)}</h3>
+        <h3>{pick(W).retrogradesIn(ym.year)}</h3>
         <p className="small muted">
           {pick(W).whenAPlanetSeems}
         </p>

@@ -7,7 +7,7 @@ export interface VedicCalendarWords {
   month: string
   place: string
   bangkok: string
-  thisCalendarCovers1800: string
+  yearRange: string
   today: string
   generallyGoodForNew: string
   avoidNewStartsEmpty: string

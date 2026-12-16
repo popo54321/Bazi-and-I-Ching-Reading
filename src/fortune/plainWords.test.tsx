@@ -4,19 +4,19 @@
 // have no English left in them.
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { castYao, YAO_TOPICS } from '../arts/liuyao/liuyao'
-import { YaoResult } from '../arts/liuyao/LiuYaoPage'
-import { buildChart, castLiuren } from '../arts/daliuren/daliuren'
-import { LiurenResult } from '../arts/daliuren/DaLiuRenPage'
-import { castByTime, countPalaces, XLR_TOPICS } from '../arts/xiaoliuren/xiaoliuren'
-import { XlrAnswer } from '../arts/xiaoliuren/XiaoLiuRenPage'
-import { readPlumBlossom } from '../arts/plum/cast'
-import { PlumResult } from '../arts/plum/PlumPage'
-import type { Lang } from '../i18n/lang'
+import { castYao, YAO_TOPICS } from '../arts/liuyao/liuyao.ts'
+import { YaoResult } from '../arts/liuyao/LiuYaoPage.tsx'
+import { buildChart, castLiuren } from '../arts/daliuren/daliuren.ts'
+import { LiurenResult } from '../arts/daliuren/DaLiuRenPage.tsx'
+import { castByTime, countPalaces, XLR_TOPICS } from '../arts/xiaoliuren/xiaoliuren.ts'
+import { XlrAnswer } from '../arts/xiaoliuren/XiaoLiuRenPage.tsx'
+import { readPlumBlossom } from '../arts/plum/cast.ts'
+import { PlumResult } from '../arts/plum/PlumPage.tsx'
+import type { Lang } from '../i18n/lang.ts'
 
 const state = vi.hoisted(() => ({ lang: 'en' as 'en' | 'th' }))
-vi.mock('../i18n/lang', async (orig) => {
-  const m = await orig<typeof import('../i18n/lang')>()
+vi.mock('../i18n/lang.ts', async (orig) => {
+  const m = await orig<typeof import('../i18n/lang.ts')>()
   return {
     ...m,
     getLang: () => state.lang,

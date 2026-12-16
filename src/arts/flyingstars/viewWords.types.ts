@@ -8,17 +8,17 @@ export interface FlyingstarsViewWords {
   office: string
   home: string
   addAHome: string
-  remove: (name: string | number) => string
+  removeConfirm: (name: string | number) => string
   profileReading: string
-  yourDirectionsSouthAt: string
+  yourDirections: string
   name: string
   facingDegrees: string
   yearBuiltOrMoved: string
-  eG2019: string
+  yearExample: string
   save: string
   cancel: string
   edit: string
-  remove2: string
+  remove: string
   peopleAndHealth: string
   moneyAndActivity: string
   suits: string
@@ -29,5 +29,5 @@ export interface FlyingstarsViewWords {
   baseStar: string
   yearStar: string
   monthStar: string
-  compassOfThe24: (x: string | number) => string
+  compassLabel: (x: string | number) => string
 }

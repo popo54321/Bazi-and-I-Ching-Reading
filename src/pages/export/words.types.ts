@@ -3,9 +3,9 @@
 
 export interface ExportPageWords {
   enterBothDates: string
-  copyingFailedSelectThe: string
+  copyFailed: string
   exportForClaude: string
-  oneMarkdownDocumentWith: string
+  intro: string
   makeItAgain: string
   makeTheExport: string
   stop: string
@@ -15,33 +15,33 @@ export interface ExportPageWords {
   timeFrame: string
   custom: string
   from: string
+  toLabel: string
   to: string
-  to2: string
-  upToDaysAt: (x: string | number, MAX_DAYS: string | number, x2: string | number) => string
+  maxDays: (x: string | number, MAX_DAYS: string | number, x2: string | number) => string
   timesOnTheCalendar: string
   theBirthPlace: string
   bangkok: string
   thisBirthPlaceHas: string
   person: string
   whoseCalendar: string
-  changeThePersonAt: string
+  changePersonHint: string
   secondPersonForCompatibility: string
   none: string
   theSecondPersonS: string
   include: string
-  profileChartDataFor: string
-  profileReadingForEach: string
+  includeChartData: string
+  includeReading: string
   periodsInTheRange: string
   dayByDayCalendar: string
-  goodDaysVerdictsFor: string
+  includeGoodDays: string
   charactersLines: (x: string | number, x2: string | number) => string
   copied: string
   copy: string
   downloadMd: string
   theChoicesHaveChanged: string
-  theSuggestedPromptAt: string
+  promptHint: string
   arts: string
   tickOnlyTheArts: (tr: string | number, tr2: string | number) => string
   all: string
-  none2: string
+  noArts: string
 }

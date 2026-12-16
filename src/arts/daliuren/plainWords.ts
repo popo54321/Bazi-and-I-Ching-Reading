@@ -2,20 +2,20 @@
 // The screen leads with these; the art's terms (四課, 三傳, 天將, 六親 ...) sit beside
 // them in small grey type or under "Details". The copied text keeps the classic
 // English in words.ts. Thai is in plainWords.th.ts with the same shape.
-import type { Lang } from '../../i18n/lang'
-import { EN } from './words'
-import type { LiurenWords } from './words.types'
-import { TH } from './words.th'
-import { VIEW_TH } from './plainWords.th'
-import type { LiurenView } from './plainWords.types'
+import type { Lang } from '../../i18n/lang.ts'
+import { EN } from './words.ts'
+import type { LiurenWords } from './words.types.ts'
+import { TH } from './words.th.ts'
+import { VIEW_TH } from './plainWords.th.ts'
+import type { LiurenView } from './plainWords.types.ts'
 
-export type { LiurenView } from './plainWords.types'
+export type { LiurenView } from './plainWords.types.ts'
 
-export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 const STAGE_EN: [string, string, string] = ['How it starts', 'How it turns', 'How it ends']
 const STAGE_IN = ['the start', 'the middle', 'the end']
 
-export const VIEW_EN: LiurenView = {
+const VIEW_EN: LiurenView = {
   title: 'How it looks',
   advice: {
     good: 'On the whole this leans your way. Go ahead, and watch the step that looks weakest.',
@@ -37,7 +37,7 @@ export const VIEW_EN: LiurenView = {
 }
 
 /** The leaning in everyday words, for the screen. Same shape and weights as EN. */
-export const PLAIN_EN: LiurenWords = {
+const PLAIN_EN: LiurenWords = {
   element: EN.element,
   // Getters, as in words.ts: the tables in daliuren.ts may not be ready when this file first runs.
   get method() {

@@ -1,11 +1,11 @@
 // Bazi's Year ahead words in Thai (see yearAheadWords.ts). The Ten Gods' themes come from the Bazi
 // reading's Thai word set (words.th.ts) and the plain words from PLAIN_LUCK.
-import { thaiList as list } from '../../i18n/thai'
-import { areasOf } from './areas'
-import type { Verdict } from './flow'
-import { PLAIN_LUCK, type PlainFacts } from './plainLuck'
-import type { BaziYaWords } from './yearAheadWords'
-import { TH as BAZI_TH } from './words.th'
+import { thaiList as list } from '../../i18n/thai.ts'
+import { areasOf } from './areas.ts'
+import type { Verdict } from './flow.ts'
+import { PLAIN_LUCK, type PlainFacts } from './plainLuck.ts'
+import type { BaziYaWords } from './yearAheadWords.ts'
+import { TH as BAZI_TH } from './words.th.ts'
 
 const VERDICT: Record<Verdict, string> = { favourable: 'ปีที่ดี', mixed: 'ปีกลาง ๆ มีทั้งดีและไม่ดี', challenging: 'ปีที่ต้องระวัง' }
 

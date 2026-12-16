@@ -1,9 +1,9 @@
 // Thai words for the 小六壬 (เสี่ยวลิ่วเหริน) answer and page. Same shape as EN in words.ts.
 // The six places keep their Chinese names, with a Thai reading and meaning beside them.
-import type { XlrWords } from './words.types'
-import type { PalaceName } from './xiaoliuren'
-import { ANIMAL_TH } from '../../fortune/terms.th'
-import { XLR_TONE_WORD, wordsIn } from '../../core/tone'
+import type { XlrWords } from './words.types.ts'
+import type { PalaceName } from './xiaoliuren.ts'
+import { ANIMAL_TH } from '../../fortune/terms.th.ts'
+import { XLR_TONE_WORD, wordsIn } from '../../core/tone/index.ts'
 
 export const TH: XlrWords = {
   palace: {

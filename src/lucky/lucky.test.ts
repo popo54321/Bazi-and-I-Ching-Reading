@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart, type ChartInput } from '../chart/engine/chart'
-import { chineseLuck } from '../arts/bazi/lucky'
-import { thaiDayLuck, thaiPersonLuck } from '../arts/thai/lucky'
-import { vedicLuck } from '../arts/vedic/lucky'
-import { dayLuck, personLuck } from './forPerson'
-import { gdPerson } from '../calendar/gooddays/person'
+import { computeChart, type ChartInput } from '../chart/engine/chart.ts'
+import { chineseLuck } from '../arts/bazi/lucky.ts'
+import { thaiDayLuck, thaiPersonLuck } from '../arts/thai/lucky.ts'
+import { vedicLuck } from '../arts/vedic/lucky.ts'
+import { dayLuck, personLuck } from './forPerson.ts'
+import { gdPerson } from '../calendar/gooddays/person.ts'
 
 const row = (rows: { occasion: { en: string }; colours: { name: { en: string } }[] }[], start: string) => rows.find((r) => r.occasion.en.startsWith(start))!.colours.map((c) => c.name.en)
 

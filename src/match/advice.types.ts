@@ -1,6 +1,6 @@
 // The shapes of the Compatibility advice (roles and the advice itself), as types only, so the
 // advice words can name them without importing advice.ts, which imports the words.
-import type { Topic } from './kinds'
+import type { Topic } from './kinds.ts'
 
 export type Role = 'lead' | 'care' | 'manage' | 'ideas' | 'advise'
 

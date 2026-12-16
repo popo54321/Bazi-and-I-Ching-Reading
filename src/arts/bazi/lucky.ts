@@ -2,16 +2,16 @@
 // (from the favourable elements and the Ten Gods) and for a day (the day stem's element against the
 // person's chart), for the lucky colours card (src/lucky).
 import { Solar } from 'lunar-typescript'
-import type { GdPerson } from '../../calendar/gooddays/person'
-import { CONTROLS, GENERATES, STEM_INFO, splitGanZhi, type Element } from '../../core/ganzhi'
-import type { Tr } from '../../i18n/lang'
-import { generatedBy, sw, type ArtLuck, type LuckRow, type Swatch } from '../../lucky/lucky'
-import type { StrengthResult } from './strength'
-import type { YMD } from '../../core/time'
+import type { GdPerson } from '../../calendar/gooddays/person.ts'
+import { CONTROLS, GENERATES, STEM_INFO, splitGanZhi, type Element } from '../../core/ganzhi/index.ts'
+import type { Tr } from '../../i18n/lang.ts'
+import { generatedBy, sw, type ArtLuck, type LuckRow, type Swatch } from '../../lucky/lucky.ts'
+import type { StrengthResult } from './strength.ts'
+import type { YMD } from '../../core/time/index.ts'
 
 // ---------- Chinese: the five elements ----------
 
-export const ELEMENT_COLOURS: Record<Element, Swatch[]> = {
+const ELEMENT_COLOURS: Record<Element, Swatch[]> = {
   Wood: [sw('#2f8a4f', 'green', 'เขียว'), sw('#2c7a7b', 'teal', 'เขียวอมฟ้า')],
   Fire: [sw('#c8312b', 'red', 'แดง'), sw('#e07fa8', 'pink', 'ชมพู'), sw('#6b3fa0', 'purple', 'ม่วง')],
   Earth: [sw('#d9b13b', 'yellow', 'เหลือง'), sw('#8a5a2b', 'brown', 'น้ำตาล'), sw('#d8c8a8', 'beige', 'ครีม')],
@@ -19,7 +19,7 @@ export const ELEMENT_COLOURS: Record<Element, Swatch[]> = {
   Water: [sw('#1d1d22', 'black', 'ดำ'), sw('#203a6b', 'navy blue', 'น้ำเงินเข้ม')],
 }
 /** The 河圖 (Yellow River Map) numbers of each element. */
-export const ELEMENT_NUMBERS: Record<Element, number[]> = { Water: [1, 6], Fire: [2, 7], Wood: [3, 8], Metal: [4, 9], Earth: [5, 0] }
+const ELEMENT_NUMBERS: Record<Element, number[]> = { Water: [1, 6], Fire: [2, 7], Wood: [3, 8], Metal: [4, 9], Earth: [5, 0] }
 const ELEMENT_NAME: Record<Element, Tr> = {
   Wood: { en: 'Wood', th: 'ไม้' }, Fire: { en: 'Fire', th: 'ไฟ' }, Earth: { en: 'Earth', th: 'ดิน' }, Metal: { en: 'Metal', th: 'ทอง' }, Water: { en: 'Water', th: 'น้ำ' },
 }
@@ -80,7 +80,7 @@ export function chineseLuck(dayMaster: Element, strength: StrengthResult, gender
 }
 
 /** Today in the Chinese way: is the day’s element one the person needs? */
-export function chineseDayLuck(dayStemElement: Element, dayGanZhi: string, strength: StrengthResult): ArtLuck {
+function chineseDayLuck(dayStemElement: Element, dayGanZhi: string, strength: StrengthResult): ArtLuck {
   const good = strength.favourable.includes(dayStemElement)
   const bad = strength.unfavourable.includes(dayStemElement)
   const best = strength.favourable[0]

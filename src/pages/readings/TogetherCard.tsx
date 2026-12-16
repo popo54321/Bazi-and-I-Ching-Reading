@@ -1,8 +1,8 @@
-import type { GroupInfo } from '../../systems/groups'
-import { tr, useLang, pick } from '../../i18n/lang'
-import { GROUP_THEME, groupThemeStyle, themeStyle } from '../../systems/themes'
-import type { NoteKind, Together } from '../../systems/together'
-import { READINGS_PAGE_WORDS as W } from './words'
+import type { GroupInfo } from '../../systems/groups.ts'
+import { tr, useLang, pick } from '../../i18n/lang.ts'
+import { GROUP_THEME, groupThemeStyle, themeStyle } from '../../systems/themes.ts'
+import type { NoteKind, Together } from '../../systems/together.ts'
+import { READINGS_PAGE_WORDS as W } from './words.ts'
 
 const TAG: Record<NoteKind, { en: string; th: string }> = {
   agree: { en: W.en.agree, th: W.th.agree },
@@ -16,11 +16,11 @@ export default function TogetherCard({ group, together, onJump }: { group: Group
   const single = together.arts.length === 1
   return (
     <section className="card together art-theme" id={`together-${group.id}`} style={groupThemeStyle(group.id)} data-art={GROUP_THEME[group.id]}>
-      <h2>{single ? pick(W).atAGlance : pick(W).readTogether}</h2>
+      <h2>{single ? pick(W).atAGlance : pick(W).readTogetherTitle}</h2>
       <p className="muted small">
         {single
-          ? pick(W).theHeadlineResultsWith
-          : pick(W).theHeadlineResultsOf(group.name)}
+          ? pick(W).allSystemsNote
+          : pick(W).groupNote(group.name)}
       </p>
       <div className="together-grid">
         {together.arts.map((a) => (

@@ -1,10 +1,10 @@
 // Compatibility in Western astrology: synastry, the planets of one chart against the other.
-import { findAspects, SIGN_ELEMENT, type Aspect, type WesternChart } from './western'
-import { pick, type Lang } from '../../i18n/lang'
-import { MATCH_WORDS } from '../../match/words'
-import { MATCH_PLAIN } from '../../match/plainView'
-import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, bondOf } from '../../match/types'
-import type { Purpose, Topic } from '../../match/kinds'
+import { findAspects, SIGN_ELEMENT, type Aspect, type WesternChart } from './western.ts'
+import { pick, type Lang } from '../../i18n/lang.ts'
+import { MATCH_WORDS } from '../../match/words.ts'
+import { MATCH_PLAIN } from '../../match/plainView.ts'
+import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, bondOf } from '../../match/types.ts'
+import type { Purpose, Topic } from '../../match/kinds.ts'
 
 type Key = Aspect['a']
 const PERSONAL = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto']

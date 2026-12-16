@@ -1,18 +1,18 @@
 // Korean Saju's 대운 (大運, ten-year luck) and 세운 (歲運, the year's pillar): how each outside
 // pillar meets the chart, judged against the 용신 and 희신 (via arts/bazi/flow.ts), with its 십성,
 // 12운성, 신살, relations and, for a year, 삼재. chart.ts builds the 대운 list with daeunOf.
-import type { ChartResult } from '../../chart/engine/chart'
-import { lifeStage } from '../../chart/engine/chart'
-import type { SimplePillar } from '../bazi/pillars'
-import { assessPillar, yearGanZhi, type Verdict } from '../bazi/flow'
-import { STEM_INFO, tenGod, type Branch, type Stem } from '../../core/ganzhi'
-import type { SajuChart, Yongsin } from './chart.types'
-import { JIJANGGAN, mainQi } from './korean'
-import { flowLinks, flowRelations } from './relations'
-import { samjaeOf, shinsal12 } from './sinsal'
-import type { Daeun, SeunYear } from './daeun.types'
+import type { ChartResult } from '../../chart/engine/chart.ts'
+import { lifeStage } from '../../chart/engine/chart.ts'
+import type { SimplePillar } from '../bazi/pillars.ts'
+import { assessPillar, yearGanZhi, type Verdict } from '../bazi/flow.ts'
+import { STEM_INFO, tenGod, type Branch, type Stem } from '../../core/ganzhi/index.ts'
+import type { SajuChart, Yongsin } from './chart.types.ts'
+import { JIJANGGAN, mainQi } from './korean.ts'
+import { flowLinks, flowRelations } from './relations.ts'
+import { samjaeOf, shinsal12 } from './sinsal.ts'
+import type { Daeun, SeunYear } from './daeun.types.ts'
 
-export type { DaeunPillar, Daeun, SeunYear } from './daeun.types'
+export type { Daeun, SeunYear } from './daeun.types.ts'
 
 /** A period is only called helpful when it brings the 용신 or 희신 itself, not just combinations. */
 function capVerdict(v: Verdict, stem: Stem, branch: Branch, y: Yongsin): Verdict {

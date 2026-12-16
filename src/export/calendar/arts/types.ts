@@ -1,6 +1,6 @@
-import type { Reading } from '../../../reading/types'
-import type { ExportCtx, ExportPerson } from '../context'
-import type { ArtId } from '../../../arts/ids'
+import type { Reading } from '../../../reading/types.ts'
+import type { ExportCtx, ExportPerson } from '../context.ts'
+import type { ArtId } from '../../../arts/ids.ts'
 
 /** Scratch space an art keeps while its day lines are built in chunks (e.g. terms for a glossary). */
 export type ArtState = Record<string, unknown>

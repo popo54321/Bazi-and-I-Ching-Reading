@@ -3,15 +3,15 @@
 // hold only Chinese or Korean, and the Thai view has no English left in it.
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { computeChart, type ChartInput } from '../chart/engine/chart'
-import type { Lang } from '../i18n/lang'
-import BaziView from '../arts/bazi/BaziView'
-import SajuView from '../arts/saju/SajuView'
-import ZiweiView from '../arts/ziwei/ZiweiView'
+import { computeChart, type ChartInput } from '../chart/engine/chart.ts'
+import type { Lang } from '../i18n/lang.ts'
+import BaziView from '../arts/bazi/BaziView.tsx'
+import SajuView from '../arts/saju/SajuView.tsx'
+import ZiweiView from '../arts/ziwei/ZiweiView.tsx'
 
 const state = vi.hoisted(() => ({ lang: 'en' as 'en' | 'th' }))
-vi.mock('../i18n/lang', async (orig) => {
-  const m = await orig<typeof import('../i18n/lang')>()
+vi.mock('../i18n/lang.ts', async (orig) => {
+  const m = await orig<typeof import('../i18n/lang.ts')>()
   return {
     ...m,
     useLang: () => [state.lang, () => {}],

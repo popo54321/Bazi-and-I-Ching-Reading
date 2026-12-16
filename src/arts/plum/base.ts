@@ -1,7 +1,7 @@
 // Plum Blossom (梅花易數): its button name and the I Ching article, with no art code.
-import type { OracleBase } from '../types'
-import { iching } from './article'
-import { iching as ichingTh } from './article.th'
+import type { OracleBase } from '../types.ts'
+import { iching } from './article.ts'
+import { iching as ichingTh } from './article.th.ts'
 
 export const base: OracleBase = {
   id: 'plum',

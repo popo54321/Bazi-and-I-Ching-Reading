@@ -10,16 +10,16 @@ export interface NumerologyCalendarWords {
   forLifePathPersonal: (name: string | number, label: string | number) => string
   personalMonth: (x: string | number) => string
   eachDayShowsIts: string
-  theLargeNumberIs: (name: string | number) => string
-  chooseAPersonIn: string
+  personalDayHelp: (name: string | number) => string
+  choosePerson: string
   forEveryone: string
-  aGeneralMoodFor: (suits: string | number) => string
+  generalMood: (suits: string | number) => string
   universalDay: (cycleLabel: string | number) => string
   for: (name: string | number) => string
   goodForLessGood: (x: string | number, x2: string | number, x3: string | number) => string
   personalDay: (cycleLabel: string | number) => string
-  itPassesThroughThe: (master: string | number) => string
-  thisDayCarriesYour: (single: string | number) => string
-  thisDayIsIn: string
-  thisDayMatchesYour: (ch: string | number, x: string | number) => string
+  passesMaster: (master: string | number) => string
+  lifePathDay: (single: string | number) => string
+  sameFamilyDay: string
+  challengeDay: (ch: string | number, x: string | number) => string
 }

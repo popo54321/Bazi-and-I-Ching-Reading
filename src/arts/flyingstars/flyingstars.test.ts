@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart } from '../../chart/engine/chart'
-import { mingGua } from '../bazi/mingGua'
-import { solarYearMonth } from '../../core/luoshu'
-import { avoidDay, clashesPerson, dayGanzhi, fsDay, fsMonth } from './calendarDays'
+import { computeChart } from '../../chart/engine/chart.ts'
+import { mingGua } from '../bazi/mingGua.ts'
+import { solarYearMonth } from '../../core/luoshu/index.ts'
+import { avoidDay, clashesPerson, dayGanzhi, fsDay, fsMonth } from './calendarDays.ts'
 import {
   MOUNTAINS,
   afflictions,
@@ -19,9 +19,9 @@ import {
   timeliness,
   yearOverlay,
   type NatalChart,
-} from './flyingstars'
-import { readSector, readSectors, type Home } from './home'
-import { flyingStarsReading, flyingStarsText } from './reading'
+} from './flyingstars.ts'
+import { readSector, readSectors, type Home } from './home.ts'
+import { flyingStarsReading, flyingStarsText } from './reading.ts'
 
 const po = computeChart({
   date: { year: 1994, month: 4, day: 15 },

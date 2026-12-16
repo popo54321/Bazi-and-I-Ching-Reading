@@ -1,16 +1,16 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import type { ChartResult } from '../../chart/engine/chart'
-import { ART_VIEWS } from '../../arts/views'
-import { groupText, readyArts, useOpenSections, type GroupInfo } from '../../systems/groups'
-import { useLang, pick } from '../../i18n/lang'
-import { useNameEntry } from '../../arts/numerology/names'
-import { systemText } from '../../systems/systems'
-import { GROUP_THEME, groupThemeStyle, themeStyle } from '../../systems/themes'
-import TogetherCard from './TogetherCard'
-import { readTogether } from '../../systems/together'
-import type { ArtId } from '../../arts/types'
+import type { ChartResult } from '../../chart/engine/chart.ts'
+import { ART_VIEWS } from '../../arts/views.ts'
+import { groupText, readyArts, useOpenSections, type GroupInfo } from '../../systems/groups.ts'
+import { useLang, pick } from '../../i18n/lang.ts'
+import { useNameEntry } from '../../arts/personData.ts'
+import { systemText } from '../../systems/systems.ts'
+import { GROUP_THEME, groupThemeStyle, themeStyle } from '../../systems/themes.ts'
+import TogetherCard from './TogetherCard.tsx'
+import { readTogether } from '../../systems/together.ts'
+import type { ArtId } from '../../arts/types.ts'
 import '../../systems/themes.css'
-import { READINGS_PAGE_WORDS as W } from './words'
+import { READINGS_PAGE_WORDS as W } from './words.ts'
 
 /** One art's full existing view. */
 function ArtView({ id, chart, name, personId }: { id: ArtId; chart: ChartResult; name?: string; personId: string }): ReactNode {
@@ -83,12 +83,12 @@ export default function GroupPage({
 
       {arts.length > 1 && (
         <nav className="jump-bar" aria-label={pick(W).arts(g.name)}>
-          <span className="small muted">{pick(W).show}</span>
+          <span className="small muted">{pick(W).filterLabel}</span>
           <button className={chip(show === 'all')} aria-pressed={show === 'all'} onClick={() => setShow('all')}>
-            {pick(W).all}
+            {pick(W).filterAll}
           </button>
           <button className={chip(show === 'together')} aria-pressed={show === 'together'} onClick={() => setShow('together')}>
-            {pick(W).readTogether2}
+            {pick(W).readTogether}
           </button>
           {arts.map((id) => {
             const s = systemText(id, lang)
@@ -113,7 +113,7 @@ export default function GroupPage({
                 {s.name} <span className="native">{s.native.split(' · ')[0]}</span>
               </h2>
               <button className="btn secondary art-toggle" aria-expanded={open} aria-controls={`art-body-${id}`} onClick={() => setOpen(id, !open)}>
-                {open ? pick(W).hide : pick(W).show2}
+                {open ? pick(W).hide : pick(W).show}
               </button>
             </div>
             {open && (

@@ -1,5 +1,5 @@
 // The Thai words of the Bazi reading views. The English is in viewWords.ts.
-import type { BaziViewWords } from './viewWords.types'
+import type { BaziViewWords } from './viewWords.types.ts'
 
 export const TH: BaziViewWords = {
   fourPillars: 'สี่เสา',
@@ -17,7 +17,7 @@ export const TH: BaziViewWords = {
   showTheTenYears: 'ดูสิบปีในวัยจรนี้',
   age: 'อายุ',
   now: 'ตอนนี้',
-  tapAPeriodTo: 'แตะช่วงไหนก็ได้เพื่อดูทีละปีในช่วงนั้น คำบนคือเรื่องเด่นของห้าปีแรก คำล่างคือเรื่องเด่นของห้าปีหลัง สีเขียวคือช่วงที่ดีสำหรับคุณ สีทองคือมีทั้งดีและไม่ดี สีแดงคือช่วงที่ต้องออกแรงมาก',
+  periodTapHelp: 'แตะช่วงไหนก็ได้เพื่อดูทีละปีในช่วงนั้น คำบนคือเรื่องเด่นของห้าปีแรก คำล่างคือเรื่องเด่นของห้าปีหลัง สีเขียวคือช่วงที่ดีสำหรับคุณ สีทองคือมีทั้งดีและไม่ดี สีแดงคือช่วงที่ต้องออกแรงมาก',
   yearByYear: (startYear, endYear) => `ทีละปี ${startYear}–${endYear}`,
   yearlyPillarsIn: 'ปีจร 流年 ในวัยจร',
   year: 'ปี',

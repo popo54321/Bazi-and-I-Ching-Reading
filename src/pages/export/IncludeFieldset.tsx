@@ -1,8 +1,8 @@
-import type { Include } from '../../export/calendar/document'
-import type { Lang } from '../../i18n/lang'
-import { PurposeOptions } from '../gooddays/PurposeOptions'
-import { EXPORT_PAGE_WORDS as W } from './words'
-import { pick } from '../../i18n/lang'
+import type { Include } from '../../export/calendar/document.ts'
+import type { Lang } from '../../i18n/lang.ts'
+import { PurposeOptions } from '../gooddays/PurposeOptions.tsx'
+import { EXPORT_PAGE_WORDS as W } from './words.ts'
+import { pick } from '../../i18n/lang.ts'
 
 /** What goes in the document: chart data, readings, periods, days and Good days verdicts. */
 export default function IncludeFieldset({ include, setInclude, lang }: { include: Include; setInclude: (i: Partial<Include>) => void; lang: Lang }) {
@@ -12,10 +12,10 @@ export default function IncludeFieldset({ include, setInclude, lang }: { include
       <legend>{w.include}</legend>
       <div className="export-includes small">
         <label>
-          <input type="checkbox" checked={include.profile} onChange={(e) => setInclude({ profile: e.target.checked })} /> {w.profileChartDataFor}
+          <input type="checkbox" checked={include.profile} onChange={(e) => setInclude({ profile: e.target.checked })} /> {w.includeChartData}
         </label>
         <label>
-          <input type="checkbox" checked={include.reading} onChange={(e) => setInclude({ reading: e.target.checked })} /> {w.profileReadingForEach}
+          <input type="checkbox" checked={include.reading} onChange={(e) => setInclude({ reading: e.target.checked })} /> {w.includeReading}
         </label>
         <label>
           <input type="checkbox" checked={include.periods} onChange={(e) => setInclude({ periods: e.target.checked })} /> {w.periodsInTheRange}
@@ -24,7 +24,7 @@ export default function IncludeFieldset({ include, setInclude, lang }: { include
           <input type="checkbox" checked={include.days} onChange={(e) => setInclude({ days: e.target.checked })} /> {w.dayByDayCalendar}
         </label>
         <label>
-          <input type="checkbox" checked={include.goodDays !== null} onChange={(e) => setInclude({ goodDays: e.target.checked ? 'any' : null })} /> {w.goodDaysVerdictsFor}{' '}
+          <input type="checkbox" checked={include.goodDays !== null} onChange={(e) => setInclude({ goodDays: e.target.checked ? 'any' : null })} /> {w.includeGoodDays}{' '}
           <select value={include.goodDays ?? 'any'} disabled={include.goodDays === null} onChange={(e) => setInclude({ goodDays: e.target.value })}>
             <PurposeOptions thai={false} />
           </select>

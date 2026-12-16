@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { renderToString } from 'react-dom/server'
-import LearnPage from './LearnPage'
-import { ARTICLES } from '../../learn/articles'
-import { SYSTEMS } from '../../systems/systems'
-import { itemText } from '../../learn/types'
+import LearnPage from './LearnPage.tsx'
+import { ARTICLES } from '../../learn/articles/index.ts'
+import { SYSTEMS } from '../../systems/systems.ts'
+import { itemText } from '../../learn/types.ts'
 
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length
 const textOf = (a: (typeof ARTICLES)[number]) =>

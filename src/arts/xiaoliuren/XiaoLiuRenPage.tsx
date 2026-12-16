@@ -1,15 +1,15 @@
 // The 小六壬 page: count the lunar month, day and hour round six places on the hand.
 import { useState } from 'react'
-import CopyText from '../../systems/CopyText'
-import { pick, useLang } from '../../i18n/lang'
-import { Note } from '../../systems/PlainTerm'
-import { castByTime, countPalaces, PALACES, XLR_TOPICS, type Moment, type XlrResult, type XlrTopic } from './xiaoliuren'
-import { EN, XLR_WORDS } from './words'
+import CopyText from '../../systems/CopyText.tsx'
+import { pick, useLang } from '../../i18n/lang.ts'
+import { Note } from '../../systems/PlainTerm.tsx'
+import { castByTime, countPalaces, PALACES, XLR_TOPICS, type Moment, type XlrResult, type XlrTopic } from './xiaoliuren.ts'
+import { EN, XLR_WORDS } from './words.ts'
 import '../plum/plum.css'
 import '../../people/people.css'
 import './xiaoliuren.css'
-import { pad2 } from '../../core/time'
-import { XIAOLIUREN_PAGE_WORDS as W } from './pageWords'
+import { pad2 } from '../../core/time/index.ts'
+import { XIAOLIUREN_PAGE_WORDS as W } from './pageWords.ts'
 
 function nowMoment(): Moment {
   const d = new Date()
@@ -110,7 +110,7 @@ export function XlrAnswer({ r, topic, question }: { r: XlrResult; topic: XlrTopi
           {r.label ? `${w.timeLabel(r)}${lang === 'th' ? ' · ' : '. '}` : ''}
           {w.steps(r)}
         </p>
-        <p className="small muted">{pick(W).theOldVerseAs}</p>
+        <p className="small muted">{pick(W).oldVerseIntro}</p>
         <p className="small xlr-verse">{r.palace.verse}</p>
       </section>
       <CopyText text={resultText(r, topic, question)} label={pick(W).copyTheAnswer} />
@@ -133,7 +133,7 @@ export default function XiaoLiuRenPage() {
     setError('')
     if (method === 'time') {
       const m = fromLocal(when)
-      if (!m) return setError(pick(W).pickADateAnd)
+      if (!m) return setError(pick(W).pickDateTime)
       return setShown({ r: castByTime(m), topic, question: question.trim() })
     }
     const n = [nums.a, nums.b, nums.c].map((x) => Math.trunc(Number(x)))
@@ -153,7 +153,7 @@ export default function XiaoLiuRenPage() {
           {pick(W).aQuickAnswerCounted}
         </p>
         <p className="small muted">
-          {pick(W).traditionCreditsItTo}
+          {pick(W).origin}
         </p>
         <div className="plum-form">
           <label>

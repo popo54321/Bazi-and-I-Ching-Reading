@@ -1,7 +1,7 @@
 // Interpretation texts for the Korean Saju reading. Traditional meanings, plain English.
-import type { Structure } from '../bazi/strength'
-import type { Element, Stem, TenGod } from '../../core/ganzhi'
-import type { Shinsal12 } from './sinsal'
+import type { Structure } from '../bazi/strength.ts'
+import type { Element, Stem, TenGod } from '../../core/ganzhi/index.ts'
+import type { Shinsal12 } from './sinsal.ts'
 
 /** The Korean image of each day stem (일간), as Korean teachers describe it. */
 export const ILGAN: Record<Stem, { ko: string; image: string }> = {
@@ -52,7 +52,7 @@ export const GROUP_TEXT: Record<Structure, { heavy: string; none: string; work: 
 }
 
 /** 십성 one-liners in Korean practice. */
-export const GOD_TEXT: Record<TenGod, string> = {
+const GOD_TEXT: Record<TenGod, string> = {
   比肩: 'self, peers, independence and equal partners',
   劫财: 'rivals, bold moves, competition and money that comes and goes',
   食神: 'talent, food, enjoyment, steady creative output and health',

@@ -1,6 +1,6 @@
 // Korean Saju's words on the Year ahead page (yearahead/words.ts puts them under `saju`): the
 // 입춘 that opens each of the three 삼재 years.
-import type { Samjae } from './sinsal'
+import type { Samjae } from './sinsal.ts'
 
 export interface SajuYaWords {
   title: (kind: Samjae) => string

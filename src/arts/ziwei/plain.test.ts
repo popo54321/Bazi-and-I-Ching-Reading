@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart, type ChartInput } from '../../chart/engine/chart'
-import { plainProblems } from '../../reading/plainCheck'
-import { BRANCHES } from '../../core/ganzhi'
-import { ziweiReading } from './reading'
-import { buildZiwei, ziweiChart, type ZiweiChart } from './chart'
+import { computeChart, type ChartInput } from '../../chart/engine/chart.ts'
+import { plainProblems } from '../../reading/plainCheck.ts'
+import { BRANCHES } from '../../core/ganzhi/index.ts'
+import { ziweiReading } from './reading.ts'
+import { buildZiwei, ziweiChart, type ZiweiChart } from './chart.ts'
 
 const BANNED = [
   'palace', 'palaces', 'star', 'stars', 'trine', 'trines', 'bureau', 'transformation', 'transformations',

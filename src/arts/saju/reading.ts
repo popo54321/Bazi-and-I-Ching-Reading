@@ -1,18 +1,18 @@
 // Rule-based Korean Saju reading, with Korean terms glossed. The rules live here;
 // every word comes from the word set in words.ts (English) or words.th.ts (Thai).
-import { pick, type Lang } from '../../i18n/lang'
-import type { Reading, ReadingSection } from '../../reading/types'
-import { STRUCTURE_OF, type Structure } from '../bazi/strength'
-import type { PillarKey } from '../bazi/pillars'
-import { BRANCH_INFO, STEM_INFO, tenGod, type Branch, type Element, type Stem, type TenGod } from '../../core/ganzhi'
-import { dayNumber, termsAround } from './almanac'
-import { BRANCH_TTI, JIJANGGAN, TEN_GOD_KO, STAGE_KO, charKo, elKo, godKo, gzKo } from './korean'
-import { PILLAR_KO, type SajuChart } from './chart'
-import { seun, type SeunYear } from './daeun'
-import { SHINSAL12_HANJA, type ShinsalHit } from './sinsal'
-import { SPECIAL_ORDER } from './plainTexts'
-import { VERDICT_KO } from './texts'
-import { SAJU_WORDS, type PatternFacts, type Season, type StrengthFacts, type SajuWords, type YongsinFacts } from './words'
+import { pick, type Lang } from '../../i18n/lang.ts'
+import type { Reading, ReadingSection } from '../../reading/types.ts'
+import { STRUCTURE_OF, type Structure } from '../bazi/strength.ts'
+import type { PillarKey } from '../bazi/pillars.ts'
+import { BRANCH_INFO, STEM_INFO, tenGod, type Branch, type Element, type Stem, type TenGod } from '../../core/ganzhi/index.ts'
+import { dayNumber, termsAround } from './almanac.ts'
+import { BRANCH_TTI, JIJANGGAN, TEN_GOD_KO, STAGE_KO, charKo, elKo, godKo, gzKo } from './korean.ts'
+import { PILLAR_KO, type SajuChart } from './chart.ts'
+import { seun, type SeunYear } from './daeun.ts'
+import { SHINSAL12_HANJA, type ShinsalHit } from './sinsal.ts'
+import { SPECIAL_ORDER } from './plainTexts.ts'
+import { VERDICT_KO } from './texts.ts'
+import { SAJU_WORDS, type PatternFacts, type Season, type StrengthFacts, type SajuWords, type YongsinFacts } from './words.ts'
 
 const STRUCTURES: Structure[] = ['Companion', 'Output', 'Wealth', 'Influence', 'Resource']
 const mainQi = (b: Branch): Stem => JIJANGGAN[b][JIJANGGAN[b].length - 1].stem
@@ -23,7 +23,7 @@ export function sajuYearOf(d: Date): number {
   return ipchun && d.getTime() < ipchun.utcMs ? y - 1 : y
 }
 
-export function shinsalLine(h: ShinsalHit, lang: Lang = 'en'): string {
+function shinsalLine(h: ShinsalHit, lang: Lang = 'en'): string {
   const w = pick(SAJU_WORDS, lang)
   return w.shinsalLine(h, w.list(h.pillars.map(w.pillar)))
 }

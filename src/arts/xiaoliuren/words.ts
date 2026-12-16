@@ -1,14 +1,14 @@
 // Every word of the 小六壬 answer and page, kept apart from the counting in
 // xiaoliuren.ts. English is here; Thai is in words.th.ts with the same shape.
 // The page picks one set with pick(XLR_WORDS, lang).
-import type { Lang } from '../../i18n/lang'
-import { PALACES, XLR_TOPICS, type PalaceName } from './xiaoliuren'
-import { TH } from './words.th'
-import { BRANCH_INFO } from '../../core/ganzhi'
-import { XLR_TONE_WORD, wordsIn } from '../../core/tone'
-import type { XlrWords } from './words.types'
+import type { Lang } from '../../i18n/lang.ts'
+import { PALACES, XLR_TOPICS, type PalaceName } from './xiaoliuren.ts'
+import { TH } from './words.th.ts'
+import { BRANCH_INFO } from '../../core/ganzhi/index.ts'
+import { XLR_TONE_WORD, wordsIn } from '../../core/tone/index.ts'
+import type { XlrWords } from './words.types.ts'
 
-export type { XlrPalaceWords, XlrWords } from './words.types'
+export type { XlrWords } from './words.types.ts'
 
 const PLAIN_NAME = Object.fromEntries(PALACES.map((p) => [p.name, p.en])) as Record<PalaceName, string>
 

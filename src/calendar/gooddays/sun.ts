@@ -1,7 +1,7 @@
 // Local midnight, sunrise and sunset of a calendar day at a place.
-import { A } from '../../astro/ephemeris'
-import { localToUtc } from '../../chart/engine/time'
-import type { Place, YMD } from './types'
+import { A } from '../../astro/ephemeris.ts'
+import { localToUtc } from '../../chart/engine/time.ts'
+import type { Place, YMD } from './types.ts'
 
 const H = 3_600_000
 export interface SunDay {

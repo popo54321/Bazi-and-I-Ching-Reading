@@ -3,13 +3,13 @@
 // reading; plain mode has none. Terms used throughout:
 // 卦 กว้า, trigram ลักษณ์ (as in the Flying Stars and Nine Star Ki words),
 // 動爻 เส้นเคลื่อน, 體 ตัว, 用 เรื่อง, 本卦 กว้าหลัก, 互卦 กว้าซ้อน, 變卦 กว้าแปร.
-import { thaiList } from '../../i18n/thai'
-import { ELEMENT_CN, type Element } from '../../core/ganzhi'
-import { RELATION_INFO, branchNumber, mod, type CastInput, type CastSteps, type Relation, type Strength, type Tone } from './cast'
-import type { Hexagram, Trigram } from './data'
-import { DIRECTIONS, splitWords, SIGN_GROUPS } from './signs'
-import type { Topic } from './texts'
-import type { PlumWords } from './words.types'
+import { thaiList } from '../../i18n/thai.ts'
+import { ELEMENT_CN, type Element } from '../../core/ganzhi/index.ts'
+import { RELATION_INFO, branchNumber, mod, type CastInput, type CastSteps, type Relation, type Strength, type Tone } from './cast.ts'
+import type { Hexagram, Trigram } from './data.ts'
+import { DIRECTIONS, splitWords, SIGN_GROUPS } from './signs.ts'
+import type { Topic } from './texts.ts'
+import type { PlumWords } from './words.types.ts'
 
 const ELEMENT: Record<Element, string> = { Wood: 'ไม้', Fire: 'ไฟ', Earth: 'ดิน', Metal: 'ทอง', Water: 'น้ำ' }
 

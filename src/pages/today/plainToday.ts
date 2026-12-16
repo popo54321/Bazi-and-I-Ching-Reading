@@ -1,8 +1,8 @@
 // Plain words for the Today page (ROADMAP 8e): what the day and the hour mean
 // for the person and what to do, in everyday English and Thai. The arts' own
 // terms stay as small grey notes beside these words.
-import type { Grade, SlotRating, TimeSlot } from '../../calendar/gooddays/types'
-import { tr, type Tr } from '../../i18n/lang'
+import type { Grade, SlotRating, TimeSlot } from '../../calendar/gooddays/types.ts'
+import { tr, type Tr } from '../../i18n/lang.ts'
 
 /**
  * Words for "today" in the day lines. `today` is false when the Calendar tab

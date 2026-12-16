@@ -17,25 +17,25 @@ export interface ReadingsPageWords {
   differ: string
   note: string
   atAGlance: string
-  readTogether: string
-  theHeadlineResultsWith: string
-  theHeadlineResultsOf: (name: string | number) => string
+  readTogetherTitle: string
+  allSystemsNote: string
+  groupNote: (name: string | number) => string
   acrossTraditions: string
   whereTheyMeet: string
   tradition: (name: string | number) => string
   openTheIChing: string
   arts: (name: string | number) => string
-  show: string
-  all: string
-  readTogether2: string
+  filterLabel: string
+  filterAll: string
+  readTogether: string
   hide: string
-  show2: string
+  show: string
   editDetails: string
   allSystems: string
-  luckyColoursAndNumbers: string
+  luckyTitle: string
   lifePeriods: string
   fixTheBirthDetails: string
-  luckyColoursAndNumbers2: string
-  show3: string
-  all2: string
+  luckyNote: string
+  familyFilterLabel: string
+  familyFilterAll: string
 }

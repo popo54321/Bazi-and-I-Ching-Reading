@@ -1,10 +1,8 @@
 // The English words of the Bazi reading views. The Thai is in viewWords.th.ts.
-import type { BaziViewWords } from './viewWords.types'
-import { TH } from './viewWords.th'
+import type { BaziViewWords } from './viewWords.types.ts'
+import { TH } from './viewWords.th.ts'
 
-export type { BaziViewWords } from './viewWords.types'
-
-export const EN: BaziViewWords = {
+const EN: BaziViewWords = {
   fourPillars: 'Four pillars',
   dayMaster: 'Day Master',
   dayAndHourPillars: '. Day and hour pillars use ',
@@ -20,7 +18,7 @@ export const EN: BaziViewWords = {
   showTheTenYears: 'Show the ten years in this luck pillar',
   age: 'age',
   now: 'now',
-  tapAPeriodTo: 'Tap a period to see each of its ten years. The top word is what the first five years are about, the bottom word the last five. Green means a good stretch for you, gold a mix, red a harder one.',
+  periodTapHelp: 'Tap a period to see each of its ten years. The top word is what the first five years are about, the bottom word the last five. Green means a good stretch for you, gold a mix, red a harder one.',
   yearByYear: (startYear, endYear) => `Year by year, ${startYear}–${endYear}`,
   yearlyPillarsIn: 'yearly pillars 流年 in',
   year: 'Year',

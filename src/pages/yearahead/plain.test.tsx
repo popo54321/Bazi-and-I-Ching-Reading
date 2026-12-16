@@ -3,10 +3,10 @@
 // "How each art reads the year".
 import { beforeAll, describe, expect, it } from 'vitest'
 import { renderToString } from 'react-dom/server'
-import { computeChart } from '../../chart/engine/chart'
-import { gdPerson } from '../../calendar/gooddays/person'
-import YearAheadPage from './YearAheadPage'
-import { yearAhead } from '../../yearahead/yearAhead'
+import { computeChart } from '../../chart/engine/chart.ts'
+import { gdPerson } from '../../calendar/gooddays/person.ts'
+import YearAheadPage from './YearAheadPage.tsx'
+import { yearAhead } from '../../yearahead/yearAhead.ts'
 
 /** Chinese, Korean or Devanagari characters: the arts' own script. */
 const SCRIPT = /\p{Script=Han}|\p{Script=Hangul}|\p{Script=Devanagari}/u

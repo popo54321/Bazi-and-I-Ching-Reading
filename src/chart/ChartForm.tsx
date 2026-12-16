@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
-import type { Gender, ZiHourRule } from './engine/chart'
-import { BUILT_IN_PLACES } from './engine/places'
-import PlaceSearch from './PlaceSearch'
-import type { FormState } from './formState'
-import { artTimeOf, type ArtTime } from './engine/artTime'
-import { useT, useWords } from '../core/text'
-import { FORM_WORDS as W } from './formWords'
+import type { Gender, ZiHourRule } from './engine/chart.ts'
+import { BUILT_IN_PLACES } from './engine/places.ts'
+import PlaceSearch from './PlaceSearch.tsx'
+import type { FormState } from './formState.ts'
+import { artTimeOf, type ArtTime } from './engine/artTime.ts'
+import { useT, useWords } from '../core/text/index.ts'
+import { FORM_WORDS as W } from './formWords.ts'
 
 /** One line on what a choice does to this birth: plain words, and the art's own terms for the small grey note. */
 export interface TimeNote {
@@ -60,7 +60,7 @@ export default function ChartForm({ value: f, onChange, timeNotes, locked = fals
       <div className="row">
         <label>
           {w.name} <span className="muted small">{w.optional}</span>
-          <input value={f.name} onChange={(e) => set('name', e.target.value)} placeholder={w.eGPo} />
+          <input value={f.name} onChange={(e) => set('name', e.target.value)} placeholder={w.nameExample} />
         </label>
         <label>
           {w.birthDate}
@@ -95,7 +95,7 @@ export default function ChartForm({ value: f, onChange, timeNotes, locked = fals
         <div className="place">
           <PlaceSearch
             label={w.birthPlace}
-            placeholder={f.place ? `${f.place.name}, ${f.place.country}` : w.typeATownOr}
+            placeholder={f.place ? `${f.place.name}, ${f.place.country}` : w.townPlaceholder}
             onPick={(p) => onChange({ ...f, place: p })}
           />
           <div className="small muted">
@@ -104,7 +104,7 @@ export default function ChartForm({ value: f, onChange, timeNotes, locked = fals
           <div className="small muted">
             {f.place ? (
               <>
-                {w.using} <b>{f.place.name}</b> · {w.timeZone} {f.place.timeZone} · {lonText} ·{' '}
+                {w.using} <b>{f.place.name}</b> · {w.timeZoneLower} {f.place.timeZone} · {lonText} ·{' '}
                 <button type="button" className="link" onClick={() => set('place', null)}>
                   {w.enterTheTimeZone}
                 </button>
@@ -118,18 +118,18 @@ export default function ChartForm({ value: f, onChange, timeNotes, locked = fals
           {manual && (
             <div className="row">
               <label>
-                {w.timeZone2}
+                {w.timeZone}
                 <Term>{w.writtenRegionCityE}</Term>
                 <input value={f.manualZone} onChange={(e) => set('manualZone', e.target.value)} placeholder="Asia/Bangkok" />
               </label>
               <label>
-                {w.howFarEastOr}
-                <Term>{w.longitudeDegreesEastWith}</Term>
+                {w.eastWestLabel}
+                <Term>{w.longitudeHint}</Term>
                 <input value={f.manualLongitude} onChange={(e) => set('manualLongitude', e.target.value)} placeholder="100.5" />
               </label>
               <label>
-                {w.howFarNorthOr}
-                <Term>{w.latitudeDegreesNorthWith}</Term>
+                {w.northSouthLabel}
+                <Term>{w.latitudeHint}</Term>
                 <input value={f.manualLatitude ?? ''} onChange={(e) => set('manualLatitude', e.target.value)} placeholder="13.75" />
               </label>
             </div>
@@ -139,9 +139,9 @@ export default function ChartForm({ value: f, onChange, timeNotes, locked = fals
           </div>
         </div>
         <fieldset className="time-options">
-          <legend>{w.howToCountThe}</legend>
+          <legend>{w.birthTimeRules}</legend>
           <p className="small form-intro">
-            {w.theseOnlyChangeA}
+            {w.rulesHelp}
           </p>
           <div className="option-block">
             <span className="check">
@@ -153,7 +153,7 @@ export default function ChartForm({ value: f, onChange, timeNotes, locked = fals
               <Term>{w.trueSolarTime}</Term>
             </span>
             <details className="explain small">
-              <summary>{w.whatIsThisAnd}</summary>
+              <summary>{w.whatIsThis}</summary>
               <p>
                 {w.clocksFollowATime}
               </p>
@@ -169,19 +169,19 @@ export default function ChartForm({ value: f, onChange, timeNotes, locked = fals
           <div className="option-block">
             <label className="small">
               <span>
-                <b>{w.birthsBetween2300}</b> {w.countAs}
+                <b>{w.lateBirths}</b> {w.countAs}
               </span>
               <select value={f.ziHourRule} onChange={(e) => set('ziHourRule', e.target.value as ZiHourRule)}>
-                <option value="next-day">{w.theNextDayThe}</option>
-                <option value="same-day">{w.theSameDayA}</option>
+                <option value="next-day">{w.nextDayRule}</option>
+                <option value="same-day">{w.sameDayRule}</option>
               </select>
             </label>
             <span className="small">
-              {w.decidesWhichDayA}
+              {w.lateBirthHelp}
               <Term>{w.ratHourRuleEarly}</Term>
             </span>
             <details className="explain small">
-              <summary>{w.whyIsThereA}</summary>
+              <summary>{w.whyAChoice}</summary>
               <p>
                 {w.theChineseDayStarts}
               </p>
@@ -217,13 +217,13 @@ function ArtTimeChoices({
       solar: 'on',
       zi: 'same-day',
       solarWhy: w.usualInKorea,
-      ziWhy: w.usualInKoreaThe,
+      ziWhy: w.usualInKoreaYaja,
     },
     ziwei: {
       solar: 'off',
       zi: 'next-day',
       solarWhy: w.usualForZiWei,
-      ziWhy: w.usualForZiWei2,
+      ziWhy: w.usualForZiWeiClassical,
     },
   }
   const sameAs = (art: 'saju' | 'ziwei', label: string, term: string, short: string, explain: string) => {
@@ -242,18 +242,18 @@ function ArtTimeChoices({
             {w.countTheBirthTime}
             <select value={at[`${art}Solar`]} onChange={(e) => onChange(`${art}Solar`, e.target.value as ArtTime['sajuSolar'])}>
               <option value="on">
-                {w.theSunAtThe}
+                {w.localSunTime}
                 {mark(u.solar === 'on', u.solarWhy)}
               </option>
               <option value="off">
                 {w.theClock}
                 {mark(u.solar === 'off', u.solarWhy)}
               </option>
-              <option value="bazi">{w.theSameAsThe(solarWord(bazi.solar))}</option>
+              <option value="bazi">{w.sameAsBoxAbove(solarWord(bazi.solar))}</option>
             </select>
           </label>
           <label>
-            {w.aBirthFrom23}
+            {w.lateBirthCountsAs}
             <select value={at[`${art}Zi`]} onChange={(e) => onChange(`${art}Zi`, e.target.value as ArtTime['sajuZi'])}>
               <option value="next-day">
                 {w.theNextDay}
@@ -263,14 +263,14 @@ function ArtTimeChoices({
                 {w.theSameDay}
                 {mark(u.zi === 'same-day', u.ziWhy)}
               </option>
-              <option value="bazi">{w.theSameAsThe2(ziWord(bazi.zi))}</option>
+              <option value="bazi">{w.sameAsChoiceAbove(ziWord(bazi.zi))}</option>
             </select>
           </label>
         </div>
         <p className="art-time-now small">
           {w.nowCountsTheBirth(short, solarWord(solarNow), ziWord(ziNow))}
           {(solarNow !== (u.solar === 'on') || ziNow !== u.zi) &&
-            w.theUsualWayIn(solarWord(u.solar === 'on'), ziWord(u.zi))}
+            w.usualWayForArt(solarWord(u.solar === 'on'), ziWord(u.zi))}
         </p>
         <details className="explain small">
           <summary>{w.whyDoTheArts}</summary>
@@ -282,7 +282,7 @@ function ArtTimeChoices({
   }
   return (
     <fieldset className="art-time">
-      <legend>{w.eachArtSOwn}</legend>
+      <legend>{w.eachArtsOwnWay}</legend>
       <p className="small form-intro">
         {w.koreanSajuZiWei}
       </p>
@@ -318,13 +318,13 @@ function ArtTimeChoices({
         <details className="explain small">
           <summary>{w.whyDoesThisMatter}</summary>
           <p>
-            {w.thaiAstrologyReadsYour}
+            {w.thaiNote}
           </p>
         </details>
         <NoteLine note={notes?.thai} />
       </div>
       <p className="small muted">
-        {w.nothingToChooseFor}
+        {w.othersNote}
       </p>
     </fieldset>
   )

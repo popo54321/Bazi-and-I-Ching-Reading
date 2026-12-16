@@ -2,7 +2,7 @@
 // browser. Thai is the default for anyone who has not chosen (Po, 16 December
 // 2026); a saved choice always wins. Tests run in English, so their saved
 // output stays the same. Any text with no Thai falls back to English.
-import { KEYS, createStore, read, useStore, write } from '../core/store'
+import { KEYS, createStore, read, useStore, write } from '../core/store/index.ts'
 
 export type Lang = 'en' | 'th'
 export const LANGS: { id: Lang; label: string }[] = [

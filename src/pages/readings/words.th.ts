@@ -1,5 +1,5 @@
 // The Thai words of the Readings pages. The English is in words.ts.
-import type { ReadingsPageWords } from './words.types'
+import type { ReadingsPageWords } from './words.types.ts'
 
 export const TH: ReadingsPageWords = {
   chooseATradition: 'เลือกสายศาสตร์',
@@ -17,25 +17,25 @@ export const TH: ReadingsPageWords = {
   differ: 'ต่างกัน',
   note: 'ข้อสังเกต',
   atAGlance: 'ดูสรุป',
-  readTogether: 'อ่านรวมกัน',
-  theHeadlineResultsWith: 'ผลหลักของศาสตร์นี้ พร้อมจุดที่ศาสตร์สายอื่นอ่านเรื่องเดียวกัน',
-  theHeadlineResultsOf: (name) => `ผลหลักของศาสตร์${name}แต่ละวิชาวางเทียบกัน และตรงไหนที่ตรงกันหรือต่างกัน`,
+  readTogetherTitle: 'อ่านรวมกัน',
+  allSystemsNote: 'ผลหลักของศาสตร์นี้ พร้อมจุดที่ศาสตร์สายอื่นอ่านเรื่องเดียวกัน',
+  groupNote: (name) => `ผลหลักของศาสตร์${name}แต่ละวิชาวางเทียบกัน และตรงไหนที่ตรงกันหรือต่างกัน`,
   acrossTraditions: 'เทียบกับสายอื่น',
   whereTheyMeet: 'จุดที่มาบรรจบกัน',
   tradition: (name) => `ศาสตร์${name}`,
   openTheIChing: 'เปิดแท็บอี้จิง',
   arts: (name) => `ศาสตร์${name}`,
-  show: 'แสดง:',
-  all: 'ทั้งหมด',
-  readTogether2: 'อ่านรวมกัน',
+  filterLabel: 'แสดง:',
+  filterAll: 'ทั้งหมด',
+  readTogether: 'อ่านรวมกัน',
   hide: 'ซ่อน',
-  show2: 'แสดง',
+  show: 'แสดง',
   editDetails: 'แก้ไขข้อมูล',
   allSystems: 'ทุกศาสตร์',
-  luckyColoursAndNumbers: 'สีมงคลและเลขมงคล',
+  luckyTitle: 'สีมงคลและเลขมงคล',
   lifePeriods: 'ช่วงชีวิต',
   fixTheBirthDetails: 'แก้ข้อมูลวันเกิด',
-  luckyColoursAndNumbers2: 'สีมงคลและเลขมงคลของคนนี้ แยกตามศาสตร์ แต่ละศาสตร์ใช้ตำราของตัวเองจึงอาจไม่ตรงกัน ศาสตร์ที่ไม่มีเรื่องนี้ในตำรา (จื่อเวย ฮวงจุ้ยดาวเหิน และศาสตร์เสี่ยงทาย) ไม่ได้ใส่ไว้',
-  show3: 'แสดง:',
-  all2: 'ทั้งหมด',
+  luckyNote: 'สีมงคลและเลขมงคลของคนนี้ แยกตามศาสตร์ แต่ละศาสตร์ใช้ตำราของตัวเองจึงอาจไม่ตรงกัน ศาสตร์ที่ไม่มีเรื่องนี้ในตำรา (จื่อเวย ฮวงจุ้ยดาวเหิน และศาสตร์เสี่ยงทาย) ไม่ได้ใส่ไว้',
+  familyFilterLabel: 'แสดง:',
+  familyFilterAll: 'ทั้งหมด',
 }

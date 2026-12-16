@@ -2,14 +2,12 @@
 // square of the home is good for, what each personal direction brings and
 // what the year's visiting stars mean, so the cards make sense without
 // knowing feng shui. The Chinese terms and star numbers stay as small notes.
-import type { Lang } from '../../i18n/lang'
-import { timely, type FormationId, type MansionStar, type Palace } from './flyingstars'
-import type { Sector, VisitKind } from './home'
+import type { Lang } from '../../i18n/lang.ts'
+import { timely, type FormationId, type MansionStar, type Palace } from './flyingstars.ts'
+import type { Sector, VisitKind } from './home.ts'
 
 /** What a square of the home is good for, decided from its two stars. */
 export type CellKind = 'both' | 'money' | 'rest' | 'weak' | 'everyday' | 'centre'
-
-export type { VisitKind } from './home'
 
 export interface PlainFlyingStarsView {
   intro: string

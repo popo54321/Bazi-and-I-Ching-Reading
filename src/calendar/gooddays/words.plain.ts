@@ -3,17 +3,17 @@
 // this, and what to do), and the art's own term follows after the TERM mark (term.ts), for the
 // screen to show in small grey type. Entries left as EN were plain already. Calendar files,
 // Export and Today keep using EN, so their text does not change.
-import { THAI_GD_PLAIN_EN } from '../../arts/thai/goodDaysWords'
-import { NINESTAR_GD_PLAIN_EN } from '../../arts/ninestar/goodDaysWords'
-import { FLYINGSTARS_GD_PLAIN_EN } from '../../arts/flyingstars/goodDaysWords'
-import { NUMEROLOGY_GD_PLAIN_EN } from '../../arts/numerology/goodDaysWords'
-import { EN, type GoodDaysWords } from './words'
-import { joinTermed } from './term'
-import { WESTERN_GD_PLAIN_EN } from '../../arts/western/goodDaysWords.plain'
-import { VEDIC_GD_PLAIN_EN } from '../../arts/vedic/goodDaysWords.plain'
-import { ZIWEI_GD_PLAIN_EN } from '../../arts/ziwei/goodDaysWords.plain'
-import { SAJU_GD_PLAIN_EN } from '../../arts/saju/goodDaysWords.plain'
-import { BAZI_GD_PLAIN_EN } from '../../arts/bazi/goodDaysWords.plain'
+import { THAI_GD_PLAIN_EN } from '../../arts/thai/goodDaysWords.ts'
+import { NINESTAR_GD_PLAIN_EN } from '../../arts/ninestar/goodDaysWords.ts'
+import { FLYINGSTARS_GD_PLAIN_EN } from '../../arts/flyingstars/goodDaysWords.ts'
+import { NUMEROLOGY_GD_PLAIN_EN } from '../../arts/numerology/goodDaysWords.ts'
+import { EN, type GoodDaysWords } from './words.ts'
+import { joinTermed } from './term.ts'
+import { WESTERN_GD_PLAIN_EN } from '../../arts/western/goodDaysWords.plain.ts'
+import { VEDIC_GD_PLAIN_EN } from '../../arts/vedic/goodDaysWords.plain.ts'
+import { ZIWEI_GD_PLAIN_EN } from '../../arts/ziwei/goodDaysWords.plain.ts'
+import { SAJU_GD_PLAIN_EN } from '../../arts/saju/goodDaysWords.plain.ts'
+import { BAZI_GD_PLAIN_EN } from '../../arts/bazi/goodDaysWords.plain.ts'
 
 export const PLAIN_EN: GoodDaysWords = {
   ...EN,

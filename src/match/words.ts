@@ -1,22 +1,20 @@
 // The words of the Compatibility page, kept apart from the matching rules (ROADMAP step 10).
 // EN is the English; words.th.ts holds the Thai in the same shape. Weights and tones stay in
 // east.ts and each art's match.ts: only the text lives here.
-import { NUMEROLOGY_MATCH_EN } from '../arts/numerology/matchWords'
-import { THAI_MATCH_EN } from '../arts/thai/matchWords'
-import { VEDIC_MATCH_EN } from '../arts/vedic/matchWords'
-import { ZIWEI_MATCH_EN } from '../arts/ziwei/matchWords'
-import { NINESTAR_MATCH_EN } from '../arts/ninestar/matchWords'
-import { FLYINGSTARS_MATCH_EN } from '../arts/flyingstars/matchWords'
-import type { Lang } from '../i18n/lang'
-import { SAJU_MATCH_EN } from '../arts/saju/matchWords'
-import { BAZI_MATCH_EN } from '../arts/bazi/matchWords'
-import { TH } from './words.th'
-import { andList as list } from '../core/text'
-import type { MatchWords } from './words.types'
+import { NUMEROLOGY_MATCH_EN } from '../arts/numerology/matchWords.ts'
+import { THAI_MATCH_EN } from '../arts/thai/matchWords.ts'
+import { VEDIC_MATCH_EN } from '../arts/vedic/matchWords.ts'
+import { ZIWEI_MATCH_EN } from '../arts/ziwei/matchWords.ts'
+import { NINESTAR_MATCH_EN } from '../arts/ninestar/matchWords.ts'
+import { FLYINGSTARS_MATCH_EN } from '../arts/flyingstars/matchWords.ts'
+import type { Lang } from '../i18n/lang.ts'
+import { SAJU_MATCH_EN } from '../arts/saju/matchWords.ts'
+import { BAZI_MATCH_EN } from '../arts/bazi/matchWords.ts'
+import { TH } from './words.th.ts'
+import { andList as list } from '../core/text/index.ts'
+import type { MatchWords } from './words.types.ts'
 
-export type { MatchWords } from './words.types'
-
-export type { BranchKind } from './kinds'
+export type { MatchWords } from './words.types.ts'
 
 export const EN: MatchWords = {
   list,

@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
-import NumberInput from '../../shared/NumberInput';
-import '../../calendar/calendar.css';
+import { useMemo, useState } from 'react'
+import NumberInput from '../../shared/NumberInput.tsx'
+import '../../calendar/calendar.css'
 import {
   MAX_YEAR,
   MIN_YEAR,
@@ -17,48 +17,48 @@ import {
   type Stem,
   toCsv,
   toMarkdown,
-} from '../../core/almanac/index.ts';
-import { useZiHourRule, type ZiHourRule } from '../../shared/settings';
-import { atDefaults, defaultSettings, resetCalendar, resetLoses, type ResetUndo, type Settings } from './calendarSettings';
-import { analyseMyChart, myChartText, useMyChart } from './myChart';
-import { assessPillar, type Verdict } from './flow';
-import type { PillarKey, SimplePillar } from './pillars';
-import type { StrengthResult } from './strength';
-import { activityWord, almanacFor, directionWord, OFFICER_TH } from '../../core/almanac/almanac';
-import { tr, useLang, type Lang, pick } from '../../i18n/lang';
-import { thaiList } from '../../i18n/thai';
-import { TEN_GOD as TEN_GOD_TH, TH as BAZI_TH } from './words.th';
-import type { Relation } from '../../core/ganzhi';
-import { MONTHS_SHORT_TH, MONTHS_TH, SOLAR_TERM_TH, WEEKDAY_TH } from '../../calendar/words.th';
-import { download } from '../../core/text';
-import { KEYS, readJson, writeJson } from '../../core/store';
-import { CAL_WORDS, CN_DAY, SHA_DIRECTION, officerTone, officerWord } from '../../calendar/plainDay';
-import Tech from '../../calendar/Tech';
-import { PLAIN_LUCK, plainFacts } from './plainLuck';
-import { PLAIN_CHART } from './plainChart';
-import { BAZI_WORDS } from './words';
-import { godUse } from '../../calendar/gooddays/hourUse';
-import { OFFICERS } from '../saju/almanac';
-import { OFFICER_TH as OFFICER_TH_KO } from '../saju/almanac.th';
-import type { CalendarDayHook } from '../types';
-import { BAZI_CALENDAR_WORDS as W } from './calendarWords'
+} from '../../core/almanac/index.ts'
+import { useZiHourRule, type ZiHourRule } from '../../shared/settings.ts'
+import { atDefaults, defaultSettings, resetCalendar, resetLoses, type ResetUndo, type Settings } from './calendarSettings.ts'
+import { analyseMyChart, myChartText, useMyChart } from './myChart.ts'
+import { assessPillar, type Verdict } from './flow.ts'
+import type { PillarKey, SimplePillar } from './pillars.ts'
+import type { StrengthResult } from './strength.ts'
+import { activityWord, almanacFor, directionWord, OFFICER_TH } from '../../core/almanac/almanac.ts'
+import { tr, useLang, type Lang, pick } from '../../i18n/lang.ts'
+import { thaiList } from '../../i18n/thai.ts'
+import { TEN_GOD as TEN_GOD_TH, TH as BAZI_TH } from './words.th.ts'
+import type { Relation } from '../../core/ganzhi/index.ts'
+import { MONTHS_SHORT_TH, MONTHS_TH, SOLAR_TERM_TH, WEEKDAY_TH } from '../../calendar/words.th.ts'
+import { download } from '../../core/text/index.ts'
+import { KEYS, readJson, writeJson } from '../../core/store/index.ts'
+import { CAL_WORDS, CN_DAY, SHA_DIRECTION, officerTone, officerWord } from '../../calendar/plainDay.ts'
+import Tech from '../../calendar/Tech.tsx'
+import { PLAIN_LUCK, plainFacts } from './plainLuck.ts'
+import { PLAIN_CHART } from './plainChart.ts'
+import { BAZI_WORDS } from './words.ts'
+import { godUse } from '../../calendar/gooddays/hourUse.ts'
+import { OFFICERS } from '../saju/almanac.ts'
+import { OFFICER_TH as OFFICER_TH_KO } from '../saju/almanac.th.ts'
+import type { CalendarDayHook } from '../types.ts'
+import { BAZI_CALENDAR_WORDS as W } from './calendarWords.ts'
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
 function loadSettings(): Settings {
-  return { ...defaultSettings(), ...readJson<Partial<Settings> | null>(KEYS.calendarSettings, {}) };
+  return { ...defaultSettings(), ...readJson<Partial<Settings> | null>(KEYS.calendarSettings, {}) }
 }
 
 function parseChartText(text: string, lang: Lang): { chart?: NatalChart; error?: string } {
-  const parts = text.trim().split(/\s+/).filter(Boolean);
-  if (!parts.length) return {};
-  if (parts.length < 3) return { error: pick(W, lang).enterAtLeastYear };
+  const parts = text.trim().split(/\s+/).filter(Boolean)
+  if (!parts.length) return {}
+  if (parts.length < 3) return { error: pick(W, lang).enterAtLeastYear }
   try {
-    const [year, month, day, hour] = parts;
-    return { chart: parseChart({ year, month, day, hour }) };
+    const [year, month, day, hour] = parts
+    return { chart: parseChart({ year, month, day, hour }) }
   } catch (e) {
-    return { error: tr({ en: (e as Error).message, th: `อ่านดวงที่ใส่ไม่ได้ ลองตรวจตัวอักษรจีนอีกครั้ง (${(e as Error).message})` }, lang) };
+    return { error: tr({ en: (e as Error).message, th: `อ่านดวงที่ใส่ไม่ได้ ลองตรวจตัวอักษรจีนอีกครั้ง (${(e as Error).message})` }, lang) }
   }
 }
 
@@ -71,34 +71,34 @@ const relTh = (r: Relation) =>
     sub: r.type === 'punishment' ? r.note : undefined,
     outside: true,
     detail: r.detail,
-  });
-const pillarsTh = (ks: string[]) => thaiList(ks.map((k) => `เสา${BAZI_TH.pillarCap[k as keyof typeof BAZI_TH.pillarCap]}`));
+  })
+const pillarsTh = (ks: string[]) => thaiList(ks.map((k) => `เสา${BAZI_TH.pillarCap[k as keyof typeof BAZI_TH.pillarCap]}`))
 
 /** Why a day suits the person or not, in Thai, from the same facts as the English notes in shared/flow. */
 function flowNotesTh(f: ReturnType<typeof assessPillar>, strength: StrengthResult): string[] {
-  const out: string[] = [];
+  const out: string[] = []
   const weigh = (el: typeof f.stemElement, what: string) => {
-    if (strength.favourable.includes(el)) out.push(`${what}ธาตุ${BAZI_TH.element[el]}เป็นคุณ`);
-    else if (strength.unfavourable.includes(el)) out.push(`${what}ธาตุ${BAZI_TH.element[el]}เป็นโทษ`);
-  };
-  weigh(f.stemElement, 'ก้านฟ้า');
-  weigh(f.branchElement, 'กิ่งดิน');
-  for (const r of f.relations) if (r.type === 'clash') out.push(`ชงกิ่งดินของ${pillarsTh(r.with)}ของคุณ (${relTh(r)})`);
-  return out;
+    if (strength.favourable.includes(el)) out.push(`${what}ธาตุ${BAZI_TH.element[el]}เป็นคุณ`)
+    else if (strength.unfavourable.includes(el)) out.push(`${what}ธาตุ${BAZI_TH.element[el]}เป็นโทษ`)
+  }
+  weigh(f.stemElement, 'ก้านฟ้า')
+  weigh(f.branchElement, 'กิ่งดิน')
+  for (const r of f.relations) if (r.type === 'clash') out.push(`ชงกิ่งดินของ${pillarsTh(r.with)}ของคุณ (${relTh(r)})`)
+  return out
 }
 
-const el = (s: Stem) => `el-${stemElement(s).toLowerCase()}`;
+const el = (s: Stem) => `el-${stemElement(s).toLowerCase()}`
 
-type Personal = { pillars: SimplePillar[]; strength: StrengthResult };
+type Personal = { pillars: SimplePillar[]; strength: StrengthResult }
 
 function DayCell({ d, chart, personal, selected, onSelect, lang }: { d: CalendarDay; chart?: NatalChart; personal?: Personal; selected: boolean; onSelect: () => void; lang: Lang }) {
-  const i = chart ? interact(d.day, chart) : undefined;
-  const v: Verdict | undefined = personal ? assessPillar(d.day.stem, d.day.branch, personal.pillars, personal.strength).verdict : undefined;
-  const tension = i?.relations.some((r) => r.tone === 'tension');
-  const harmony = i?.relations.some((r) => r.tone === 'harmony');
-  const tone = officerTone(d.officer);
-  const you = CAL_WORDS[lang].cellYou;
-  const lunar = d.lunar.day === '初一' ? `${d.lunar.leap ? '闰' : ''}${d.lunar.month}月` : d.lunar.day;
+  const i = chart ? interact(d.day, chart) : undefined
+  const v: Verdict | undefined = personal ? assessPillar(d.day.stem, d.day.branch, personal.pillars, personal.strength).verdict : undefined
+  const tension = i?.relations.some((r) => r.tone === 'tension')
+  const harmony = i?.relations.some((r) => r.tone === 'harmony')
+  const tone = officerTone(d.officer)
+  const you = CAL_WORDS[lang].cellYou
+  const lunar = d.lunar.day === '初一' ? `${d.lunar.leap ? '闰' : ''}${d.lunar.month}月` : d.lunar.day
   return (
     <button className={`day ${selected ? 'selected' : ''} ${v ? `v-${v}` : ''}`} onClick={onSelect} title={v ? pick(W, lang).forYou(v, BAZI_TH.verdict[v]) : undefined}>
       <span className="date">{Number(d.date.slice(8))}</span>
@@ -118,27 +118,27 @@ function DayCell({ d, chart, personal, selected, onSelect, lang }: { d: Calendar
         {lunar} <span className={el(d.day.stem)}>{pillarText(d.day)}</span>
       </span>
     </button>
-  );
+  )
 }
 
-const OFFICER_ORDER = '建除满平定执破危成收开闭';
+const OFFICER_ORDER = '建除满平定执破危成收开闭'
 
 export function DayDetail({ d, chart, personal, rule, lang }: { d: CalendarDay; chart?: NatalChart; personal?: Personal; rule: ZiHourRule; lang: Lang }) {
-  const i = chart ? interact(d.day, chart) : undefined;
-  const [y, m, dd] = d.date.split('-').map(Number);
-  const a = almanacFor(y, m, dd);
-  const f = personal ? assessPillar(d.day.stem, d.day.branch, personal.pillars, personal.strength) : undefined;
-  const th = lang === 'th';
-  const w = CN_DAY[lang];
-  const join = (xs: string[]) => (th ? thaiList(xs) : xs.join(', '));
-  const acts = (xs: string[]) => (xs.length ? join(xs.map((x) => activityWord(x, lang))) : w.none);
-  const dir = (en: string) => (th ? directionWord(en, 'th') : en.toLowerCase());
-  const area = (ks: string[]) => join(ks.map((k) => PLAIN_LUCK[lang].area[k as PillarKey]));
-  const ko = OFFICERS[OFFICER_ORDER.indexOf(d.officer)];
-  const officer = ko && (th ? { g: OFFICER_TH_KO[ko.ko].goodFor, a: OFFICER_TH_KO[ko.ko].avoid } : { g: ko.goodFor, a: ko.avoid });
-  const sha = SHA_DIRECTION[a.shaDirection];
-  const animal = BAZI_WORDS[lang].animal[a.clashBranch] ?? a.clashBranch;
-  const pf = f && personal ? plainFacts(f, personal.strength) : undefined;
+  const i = chart ? interact(d.day, chart) : undefined
+  const [y, m, dd] = d.date.split('-').map(Number)
+  const a = almanacFor(y, m, dd)
+  const f = personal ? assessPillar(d.day.stem, d.day.branch, personal.pillars, personal.strength) : undefined
+  const th = lang === 'th'
+  const w = CN_DAY[lang]
+  const join = (xs: string[]) => (th ? thaiList(xs) : xs.join(', '))
+  const acts = (xs: string[]) => (xs.length ? join(xs.map((x) => activityWord(x, lang))) : w.none)
+  const dir = (en: string) => (th ? directionWord(en, 'th') : en.toLowerCase())
+  const area = (ks: string[]) => join(ks.map((k) => PLAIN_LUCK[lang].area[k as PillarKey]))
+  const ko = OFFICERS[OFFICER_ORDER.indexOf(d.officer)]
+  const officer = ko && (th ? { g: OFFICER_TH_KO[ko.ko].goodFor, a: OFFICER_TH_KO[ko.ko].avoid } : { g: ko.goodFor, a: ko.avoid })
+  const sha = SHA_DIRECTION[a.shaDirection]
+  const animal = BAZI_WORDS[lang].animal[a.clashBranch] ?? a.clashBranch
+  const pf = f && personal ? plainFacts(f, personal.strength) : undefined
   return (
     <section className="detail">
       <h3>
@@ -187,14 +187,14 @@ export function DayDetail({ d, chart, personal, rule, lang }: { d: CalendarDay; 
       <p className="small muted">{w.hoursHelp}</p>
       <div className="hours">
         {hourPillars(d.day.stem, rule).map((h) => {
-          const ah = a.hours.find((x) => x.branch === h.pillar.branch);
-          const use = ah && godUse(ah.god);
+          const ah = a.hours.find((x) => x.branch === h.pillar.branch)
+          const use = ah && godUse(ah.god)
           return (
             <span key={h.range} title={use ? tr(use, lang) : undefined}>
               {h.range} <b className={ah?.lucky ? 'lucky' : 'muted'}>{ah?.lucky ? w.goodHour : w.weakHour}</b> <small className="cal-term">{pillarText(h.pillar)} {ah?.lucky ? '黃道' : '黑道'}</small>
               {h.nextDay && <small>{w.nextDay}</small>}
             </span>
-          );
+          )
         })}
       </div>
       <Tech art={w.art}>
@@ -227,69 +227,69 @@ export function DayDetail({ d, chart, personal, rule, lang }: { d: CalendarDay; 
         {f && personal && <p>{th ? flowNotesTh(f, personal.strength).join(' ') : `${f.notes.join('; ')}.`}</p>}
       </Tech>
     </section>
-  );
+  )
 }
 
 export function CalendarView({ day: hook }: { day?: CalendarDayHook }) {
-  const [s, setS] = useState<Settings>(loadSettings);
-  const [ziHourRule, setZiHourRule] = useZiHourRule();
-  const [selected, setSelected] = useState<string>();
-  const [note, setNote] = useState('');
-  const [undo, setUndo] = useState<ResetUndo | null>(null);
-  const [resetNote, setResetNote] = useState('');
-  const [lang] = useLang();
-  const th = lang === 'th';
-  const monthName = (k: number) => (th ? MONTHS_TH[k] : MONTHS[k]);
+  const [s, setS] = useState<Settings>(loadSettings)
+  const [ziHourRule, setZiHourRule] = useZiHourRule()
+  const [selected, setSelected] = useState<string>()
+  const [note, setNote] = useState('')
+  const [undo, setUndo] = useState<ResetUndo | null>(null)
+  const [resetNote, setResetNote] = useState('')
+  const [lang] = useLang()
+  const th = lang === 'th'
+  const monthName = (k: number) => (th ? MONTHS_TH[k] : MONTHS[k])
   const update = (patch: Partial<Settings>) => {
-    const next = { ...s, ...patch };
-    setS(next);
-    writeJson(KEYS.calendarSettings, next);
-    setUndo(null);
-    setResetNote('');
-  };
+    const next = { ...s, ...patch }
+    setS(next)
+    writeJson(KEYS.calendarSettings, next)
+    setUndo(null)
+    setResetNote('')
+  }
   const reset = () => {
-    const before = { settings: s, rule: ziHourRule };
-    setS(resetCalendar(setZiHourRule));
-    setUndo(resetLoses(s, ziHourRule) ? before : null);
+    const before = { settings: s, rule: ziHourRule }
+    setS(resetCalendar(setZiHourRule))
+    setUndo(resetLoses(s, ziHourRule) ? before : null)
     setResetNote(
       s.chart.trim()
-        ? pick(W, lang).backToTheDefaults(s.chart.trim())
-        : pick(W, lang).backToTheDefaults2,
-    );
-  };
+        ? pick(W, lang).defaultsChartCleared(s.chart.trim())
+        : pick(W, lang).defaultsRestored,
+    )
+  }
   const undoReset = () => {
-    if (!undo) return;
-    setS(undo.settings);
-    writeJson(KEYS.calendarSettings, undo.settings);
-    setZiHourRule(undo.rule);
-    setUndo(null);
-    setResetNote('');
-  };
+    if (!undo) return
+    setS(undo.settings)
+    writeJson(KEYS.calendarSettings, undo.settings)
+    setZiHourRule(undo.rule)
+    setUndo(null)
+    setResetNote('')
+  }
 
-  const my = useMyChart();
-  const mine = useMemo(() => (my ? analyseMyChart(my) : null), [my]);
+  const my = useMyChart()
+  const mine = useMemo(() => (my ? analyseMyChart(my) : null), [my])
   // An empty box means "use my chart" when one is saved.
-  const chartText = s.chart.trim() || (my ? myChartText(my) : '');
-  const usingMine = !!my && chartText === myChartText(my);
-  const personal: Personal | undefined = usingMine && mine ? { pillars: mine.pillars, strength: mine.analysis.strength } : undefined;
-  const { chart, error: chartError } = parseChartText(chartText, lang);
-  const yearOk = Number.isInteger(s.year) && s.year >= MIN_YEAR && s.year <= MAX_YEAR;
-  const days = useMemo(() => (yearOk ? getCalendar(s.year, { utcOffset: s.utcOffset, month: s.month }) : []), [s.year, s.month, s.utcOffset, yearOk]);
-  const terms = useMemo(() => (yearOk ? getSolarTerms(s.year, s.utcOffset) : []), [s.year, s.utcOffset, yearOk]);
-  const lead = days.length ? WEEK.indexOf(days[0].weekday) : 0;
-  const sel = days.find((d) => d.date === selected);
+  const chartText = s.chart.trim() || (my ? myChartText(my) : '')
+  const usingMine = !!my && chartText === myChartText(my)
+  const personal: Personal | undefined = usingMine && mine ? { pillars: mine.pillars, strength: mine.analysis.strength } : undefined
+  const { chart, error: chartError } = parseChartText(chartText, lang)
+  const yearOk = Number.isInteger(s.year) && s.year >= MIN_YEAR && s.year <= MAX_YEAR
+  const days = useMemo(() => (yearOk ? getCalendar(s.year, { utcOffset: s.utcOffset, month: s.month }) : []), [s.year, s.month, s.utcOffset, yearOk])
+  const terms = useMemo(() => (yearOk ? getSolarTerms(s.year, s.utcOffset) : []), [s.year, s.utcOffset, yearOk])
+  const lead = days.length ? WEEK.indexOf(days[0].weekday) : 0
+  const sel = days.find((d) => d.date === selected)
 
   const exportInput = (whole: boolean) => {
-    const ds = whole ? getCalendar(s.year, { utcOffset: s.utcOffset }) : days;
-    const ts = whole ? terms : terms.filter((t) => t.at.month === s.month);
-    return { year: s.year, utcOffset: s.utcOffset, days: ds, terms: ts, chart, ziHourRule };
-  };
+    const ds = whole ? getCalendar(s.year, { utcOffset: s.utcOffset }) : days
+    const ts = whole ? terms : terms.filter((t) => t.at.month === s.month)
+    return { year: s.year, utcOffset: s.utcOffset, days: ds, terms: ts, chart, ziHourRule }
+  }
   const copy = async (whole: boolean) => {
-    await navigator.clipboard.writeText(toMarkdown(exportInput(whole)));
+    await navigator.clipboard.writeText(toMarkdown(exportInput(whole)))
     setNote(
       pick(W, lang).copiedAsMarkdownPaste(whole ? 'the whole year' : MONTHS[s.month - 1], whole ? 'ทั้งปี' : `เดือน${MONTHS_TH[s.month - 1]}`),
-    );
-  };
+    )
+  }
 
   return (
     <div className="calendar">
@@ -310,7 +310,7 @@ export function CalendarView({ day: hook }: { day?: CalendarDayHook }) {
           {pick(W, lang).timeZoneUtcHours} <NumberInput value={s.utcOffset} min={-12} max={14} step={0.5} size={5} onValue={(utcOffset) => update({ utcOffset })} />
         </label>
         <label>
-          {pick(W, lang).hour230000}
+          {pick(W, lang).lateHourBelongsTo}
           <select value={ziHourRule} onChange={(e) => setZiHourRule(e.target.value as ZiHourRule)}>
             <option value="next-day">{pick(W, lang).theNextDay}</option>
             <option value="same-day">{pick(W, lang).theSameDay}</option>
@@ -350,7 +350,7 @@ export function CalendarView({ day: hook }: { day?: CalendarDayHook }) {
           </>
         )}
       </p>
-      {!yearOk && <p className="error">{pick(W, lang).yearMustBeFrom(MIN_YEAR, MAX_YEAR)}</p>}
+      {!yearOk && <p className="error">{pick(W, lang).yearOutOfRange(MIN_YEAR, MAX_YEAR)}</p>}
       {chartError && <p className="error">{chartError}</p>}
       {usingMine && (
         <p className="small muted">
@@ -399,5 +399,5 @@ export function CalendarView({ day: hook }: { day?: CalendarDayHook }) {
         </table>
       </section>
     </div>
-  );
+  )
 }

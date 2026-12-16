@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { thaiList } from './thai'
+import { thaiList } from './thai.ts'
 
 describe('thaiList', () => {
   it('joins single words with spaces and dates with commas', () => {

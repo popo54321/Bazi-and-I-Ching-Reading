@@ -1,8 +1,8 @@
 // Zi Wei Dou Shu's words on the Compatibility page (合盤). match/words.ts and match/plainView.ts
 // take these fields into their word sets (MatchWords, MatchPlainWords).
-import { PALACE_TEXT } from './texts'
-import type { PalaceName } from './chart'
-import type { Hua } from './stars'
+import { PALACE_TEXT } from './texts.ts'
+import type { PalaceName } from './chart.ts'
+import type { Hua } from './stars.ts'
 
 export interface ZiweiMatchWords {
   palaceGloss: (p: PalaceName) => string

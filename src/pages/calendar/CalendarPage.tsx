@@ -1,20 +1,19 @@
 import { useState } from 'react'
-import { ART_BASE, ART_IDS } from '../../arts/registry'
-import { ART_CALENDARS } from '../../arts/calendars'
-import type { ArtId, CalendarDayHook } from '../../arts/types'
-import { DayReading } from '../today/TodayPage'
-import { MONTHS_TH } from '../../calendar/words.th'
-import { FAMILIES, familyArts, familyOf, groupOfArt } from '../../systems/groups'
-import { tr, useLang, type Lang } from '../../i18n/lang'
-import { groupThemeStyle, themeStyle } from '../../systems/themes'
-import { usePageArt } from '../../systems/pageTheme'
-import { KEYS, read, write } from '../../core/store'
-import '../../arts/thai/thai.css'
+import { ART_BASE, ART_IDS } from '../../arts/registry.ts'
+import { ART_CALENDARS } from '../../arts/calendars.ts'
+import type { ArtId, CalendarDayHook } from '../../arts/types.ts'
+import { DayReading } from '../today/TodayPage.tsx'
+import { MONTHS_TH } from '../../calendar/words.th.ts'
+import { FAMILIES, familyArts, familyOf, groupOfArt } from '../../systems/groups.ts'
+import { tr, useLang, type Lang } from '../../i18n/lang.ts'
+import { groupThemeStyle, themeStyle } from '../../systems/themes.ts'
+import { usePageArt } from '../../systems/pageTheme.ts'
+import { KEYS, read, write } from '../../core/store/index.ts'
 import '../../systems/themes.css'
 import '../../people/people.css'
 import '../today/today.css'
-import { CALENDAR_PAGE_WORDS as W } from './words'
-import { pick as pickWords } from '../../i18n/lang'
+import { CALENDAR_PAGE_WORDS as W } from './words.ts'
+import { pick as pickWords } from '../../i18n/lang.ts'
 
 /** The calendars in the registry's order, each with the Calendar tab's own name for it. */
 const ARTS = ART_IDS.map((id) => ({ id, ...ART_BASE[id].names.calendar }))
@@ -99,10 +98,10 @@ function DayPanel({ iso, open, setOpen, lang }: { iso: string; open: boolean; se
       </p>
     )
   return (
-    <section className="cal-day-reading card" aria-label={pickWords(W, lang).yourDay(when)}>
+    <section className="cal-day-reading card" aria-label={pickWords(W, lang).yourDayWhen(when)}>
       <div className="cal-day-head">
         <h3>
-          {pickWords(W, lang).yourDay2} <span className="cal-day-date">{when}</span>
+          {pickWords(W, lang).yourDay} <span className="cal-day-date">{when}</span>
         </h3>
         <button className="btn secondary" onClick={() => setOpen(false)}>
           {pickWords(W, lang).close}

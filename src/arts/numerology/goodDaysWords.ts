@@ -1,7 +1,7 @@
 // Numerology's words on the Good days page (calendar/gooddays/words.ts and words.plain.ts
 // put them under `numerology`). The plain set keeps the art's term after an invisible mark.
-import { addTerm, pt, withTerm } from '../../calendar/gooddays/term'
-import { DAY_SUITS } from './texts'
+import { addTerm, pt, withTerm } from '../../calendar/gooddays/term.ts'
+import { DAY_SUITS } from './texts.ts'
 
 export interface NumerologyGdWords {
   name: (who: 'Personal' | 'Universal', label: string) => string

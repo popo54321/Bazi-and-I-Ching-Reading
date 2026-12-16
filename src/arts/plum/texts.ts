@@ -1,4 +1,4 @@
-import type { Relation } from './cast'
+import type { Relation } from './cast.ts'
 
 export interface HexText {
   /** The classic judgement (卦辭), in the original. */

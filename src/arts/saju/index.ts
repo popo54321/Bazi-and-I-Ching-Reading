@@ -1,16 +1,16 @@
 // Korean Saju's registry entry (docs/architecture.md, section 8): everything the pages read about
 // the art. No React here: the view and the calendar are in arts/views.ts and arts/calendars.ts, so
 // the registry stays free of React and the built style sheet keeps its order.
-import { systemInfo } from '../../systems/systems'
-import { SYSTEMS_TH } from '../../systems/systems.th'
-import type { ArtModule } from '../types'
-import { saju as articleEn } from './article'
-import { saju as articleTh } from './article.th'
-import { sajuBase } from './base'
-import { sajuExport } from './export'
-import { koreanDay } from './goodDays'
-import { sajuMatch } from './match'
-import { yearEvents } from './yearAhead'
+import { systemInfo } from '../../systems/systems.ts'
+import { SYSTEMS_TH } from '../../systems/systems.th.ts'
+import type { ArtModule } from '../types.ts'
+import { saju as articleEn } from './article.ts'
+import { saju as articleTh } from './article.th.ts'
+import { sajuBase } from './base.ts'
+import { sajuExport } from './export.ts'
+import { koreanDay } from './goodDays.ts'
+import { sajuMatch } from './match.ts'
+import { yearEvents } from './yearAhead.ts'
 
 export const saju: ArtModule = {
   ...sajuBase,

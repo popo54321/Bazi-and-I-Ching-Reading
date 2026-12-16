@@ -1,4 +1,4 @@
-import type { ArtId } from '../arts/ids'
+import type { ArtId } from '../arts/ids.ts'
 // The shape of one article on the About the arts page.
 //
 // Po's rule (ROADMAP 8e): everyday words come first, and the art's own word
@@ -17,7 +17,7 @@ export interface ListItem {
   text: string
 }
 
-export interface ArticleSection {
+interface ArticleSection {
   /** The heading, in everyday words. */
   heading: string
   /** The art's own word for the heading's subject, shown in small grey type under it. */
@@ -29,7 +29,7 @@ export interface ArticleSection {
 }
 
 /** One of the art's words a reader will meet. */
-export interface ArticleTerm {
+interface ArticleTerm {
   /** The word as the art writes it. Shown in small grey type. */
   term: string
   /** A short label in everyday words, shown first. */

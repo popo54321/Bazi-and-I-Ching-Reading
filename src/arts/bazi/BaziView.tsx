@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react'
-import ChartView from './ChartView'
-import type { ChartResult } from '../../chart/engine/chart'
-import { toExportChart } from '../../chart/engine/toExport'
-import { CopyForClaudeButton } from './CopyForClaudeButton'
-import { baziReading } from './reading'
-import { useLang, pick } from '../../i18n/lang'
-import ReadingView from '../../reading/ReadingView'
-import { BAZI_VIEW_WORDS as W } from './viewWords'
+import ChartView from './ChartView.tsx'
+import type { ChartResult } from '../../chart/engine/chart.ts'
+import { toExportChart } from '../../chart/engine/toExport.ts'
+import { CopyForClaudeButton } from './CopyForClaudeButton.tsx'
+import { baziReading } from './reading.ts'
+import { useLang, pick } from '../../i18n/lang.ts'
+import ReadingView from '../../reading/ReadingView.tsx'
+import { BAZI_VIEW_WORDS as W } from './viewWords.ts'
 
 export default function BaziView({ chart, name }: { chart: ChartResult; name?: string }) {
   const [currentYear] = useState(() => new Date().getFullYear())

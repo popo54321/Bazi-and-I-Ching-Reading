@@ -1,11 +1,9 @@
 // The English words of the page guard. The Thai is in pageGuardWords.th.ts.
-import type { PageGuardWords } from './pageGuardWords.types'
-import { TH } from './pageGuardWords.th'
+import type { PageGuardWords } from './pageGuardWords.types.ts'
+import { TH } from './pageGuardWords.th.ts'
 
-export type { PageGuardWords } from './pageGuardWords.types'
-
-export const EN: PageGuardWords = {
-  thisPageHitAn: 'This page hit an error',
+const EN: PageGuardWords = {
+  pageError: 'This page hit an error',
   theOtherTabsStill: 'The other tabs still work, and your saved people are safe. Try again first. If the page stays broken, copy the error and send it to whoever looks after the app.',
   tryAgain: 'Try again',
   resetThisPageS: 'Reset this page’s view and try again',

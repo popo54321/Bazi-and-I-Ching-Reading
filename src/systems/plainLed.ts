@@ -3,7 +3,7 @@
 // beside it as the small grey note, and the headline is the everyday one.
 // The reading object itself is not changed, so Export and "Copy for Claude"
 // keep their English titles.
-import type { Reading } from '../reading/types'
+import type { Reading } from '../reading/types.ts'
 
 export function plainLed(r: Reading): Reading {
   return {

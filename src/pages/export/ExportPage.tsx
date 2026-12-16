@@ -3,28 +3,27 @@
 // The form's parts are PersonFieldset, ArtsFieldset, TimeFrameFieldset and
 // IncludeFieldset; the finished document is ExportResult.
 import { useMemo, useRef, useState } from 'react'
-import { personFor, usePersonChart } from '../../people/usePerson'
-import { useZiHourRule } from '../../shared/settings'
-import { useLang } from '../../i18n/lang'
-import { copyText, download, tFor } from '../../core/text'
-import { usePageArt } from '../../systems/pageTheme'
-import { loadHomes } from '../../arts/flyingstars/home'
-import { useNameEntry } from '../../arts/numerology/names'
-import { birthPlace, type ExportPerson } from '../../export/calendar/context'
-import { checkRequest, estimateChars, exportTasks, type ExportRequest, type Include } from '../../export/calendar/document'
-import { MAX_DAYS, parseIso, presetRange, spanDays } from '../../export/calendar/range'
-import { isoOf } from '../../core/time'
-import type { ArtId } from '../../arts/types'
-import { ALL_ARTS, BIG, exportPerson, fileSafe, loadOptions, saveOptions, todayYmd, type Options, type Part } from './options'
-import PersonFieldset from './PersonFieldset'
-import ArtsFieldset from './ArtsFieldset'
-import TimeFrameFieldset from './TimeFrameFieldset'
-import IncludeFieldset from './IncludeFieldset'
-import ExportResult from './ExportResult'
+import { personFor, usePersonChart } from '../../people/usePerson.ts'
+import { useZiHourRule } from '../../shared/settings.ts'
+import { useLang } from '../../i18n/lang.ts'
+import { copyText, download, tFor } from '../../core/text/index.ts'
+import { usePageArt } from '../../systems/pageTheme.ts'
+import { loadHomes, useNameEntry } from '../../arts/personData.ts'
+import { birthPlace, type ExportPerson } from '../../export/calendar/context.ts'
+import { checkRequest, estimateChars, exportTasks, type ExportRequest, type Include } from '../../export/calendar/document.ts'
+import { MAX_DAYS, parseIso, presetRange, spanDays } from '../../export/calendar/range.ts'
+import { isoOf } from '../../core/time/index.ts'
+import type { ArtId } from '../../arts/types.ts'
+import { ALL_ARTS, BIG, exportPerson, fileSafe, loadOptions, saveOptions, todayYmd, type Options, type Part } from './options.ts'
+import PersonFieldset from './PersonFieldset.tsx'
+import ArtsFieldset from './ArtsFieldset.tsx'
+import TimeFrameFieldset from './TimeFrameFieldset.tsx'
+import IncludeFieldset from './IncludeFieldset.tsx'
+import ExportResult from './ExportResult.tsx'
 import '../../systems/themes.css'
 import './export.css'
-import { EXPORT_PAGE_WORDS as W } from './words'
-import { pick as pickWords } from '../../i18n/lang'
+import { EXPORT_PAGE_WORDS as W } from './words.ts'
+import { pick as pickWords } from '../../i18n/lang.ts'
 
 export default function ExportPage() {
   const who = usePersonChart()
@@ -120,7 +119,7 @@ export default function ExportPage() {
       await copyText(text)
       setCopied(true)
     } catch {
-      setError(w.copyingFailedSelectThe)
+      setError(w.copyFailed)
     }
   }
   const saveFile = () => {
@@ -136,7 +135,7 @@ export default function ExportPage() {
       <div className="card">
         <h2>{w.exportForClaude}</h2>
         <p className="small muted">
-          {w.oneMarkdownDocumentWith}
+          {w.intro}
         </p>
 
         <PersonFieldset mainP={mainP} mainIndex={index(mainP.id)} secondP={secondP} setSecondId={setSecondId} lang={lang} />

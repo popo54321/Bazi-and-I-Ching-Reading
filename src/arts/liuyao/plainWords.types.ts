@@ -1,7 +1,7 @@
 // The shapes of the words in plainWords.ts, as types only. The Thai words import them
 // from here, so the English and Thai files no longer import each other.
-import type { YaoTone } from './liuyao.types'
-import type { Relative, Spirit } from './terms'
+import type { YaoTone } from './liuyao.types.ts'
+import type { Relative, Spirit } from './terms.ts'
 
 export interface YaoView {
   /** What each relative (六親) stands for, as it reads inside a sentence: "money and things". */

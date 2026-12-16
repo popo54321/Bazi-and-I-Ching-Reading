@@ -1,6 +1,6 @@
 // Symbolic stars (神煞) and the void branches (空亡, Kong Wang) of a Bazi chart.
-import { BRANCHES, STEMS, type Branch, type Stem } from '../../core/ganzhi'
-import type { PillarKey, SimplePillar } from './pillars'
+import { BRANCHES, STEMS, type Branch, type Stem } from '../../core/ganzhi/index.ts'
+import type { PillarKey, SimplePillar } from './pillars.ts'
 
 // ---------- Symbolic stars (神煞) ----------
 // Stem-based stars are looked up from the Day stem and the Year stem; branch-based

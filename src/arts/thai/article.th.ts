@@ -1,4 +1,4 @@
-import type { Article } from '../../learn/types'
+import type { Article } from '../../learn/types.ts'
 
 // Years in this article are in พ.ศ., as the Thai art itself writes them.
 export const thai: Article = {

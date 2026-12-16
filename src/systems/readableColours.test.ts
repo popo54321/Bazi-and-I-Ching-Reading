@@ -5,7 +5,7 @@
 // check, which looks at every page in a real browser, is `npm run contrast`
 // (scripts/contrast.ts); HANDOVER.md, "Readable colours".
 import { describe, expect, it } from 'vitest'
-import { ATLAS, THEMES, contrast, mix, type ArtTheme } from './themes'
+import { ATLAS, THEMES, contrast, mix, type ArtTheme } from './themes.ts'
 
 // Every style sheet under src/, read from disk (a CSS import gives no text in tests). The
 // module name is in a variable so the app's own types stay browser-only.

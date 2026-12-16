@@ -1,34 +1,32 @@
 // The English words of the Compatibility page. The Thai is in words.th.ts.
-import type { MatchPageWords } from './words.types'
-import { TH } from './words.th'
+import type { MatchPageWords } from './words.types.ts'
+import { TH } from './words.th.ts'
 
-export type { MatchPageWords } from './words.types'
-
-export const EN: MatchPageWords = {
+const EN: MatchPageWords = {
   partnerOrMarriage: 'Partner or marriage',
   businessPartners: 'Business partners',
   coworkerOrBoss: 'Coworker or boss',
   friends: 'Friends',
   parentAndChild: 'Parent and child',
   brothersAndSisters: 'Brothers and sisters',
-  onTheWholeThe: 'On the whole, the arts favour this match.',
-  onTheWholeThe2: 'On the whole, the arts favour working together.',
-  onTheWholeThe3: 'On the whole, the arts favour working side by side.',
-  onTheWholeThe4: 'On the whole, the arts favour this friendship.',
-  onTheWholeThe5: 'On the whole, the arts see a warm bond between parent and child.',
-  onTheWholeThe6: 'On the whole, the arts see siblings who get on well.',
-  theArtsAreSplit: 'The arts are split: real ease in some places, work needed in others.',
-  theArtsAreSplit2: 'The arts are split: it works best with clear roles and agreed rules.',
-  theArtsAreSplit3: 'The arts are split: it goes best when each of you knows your part.',
-  theArtsAreSplit4: 'The arts are split: a good friendship, with some give and take.',
-  theArtsAreSplit5: 'The arts are split: a loving bond with some friction to handle.',
-  theArtsAreSplit6: 'The arts are split: close, with the usual rivalry.',
-  onTheWholeThe7: 'On the whole, the arts see more friction than ease. It calls for patience and care, and does not rule the match out.',
-  onTheWholeThe8: 'On the whole, the arts see friction in working together. Put roles and money in writing.',
-  onTheWholeThe9: 'On the whole, the arts see friction in working side by side. Clear roles and written decisions help most.',
-  onTheWholeThe10: 'On the whole, the arts see a friendship that takes effort. It can still last with patience on both sides.',
-  onTheWholeThe11: 'On the whole, the arts see a bond that takes patience. It shows where friction comes from, not a lack of love.',
-  onTheWholeThe12: 'On the whole, the arts see siblings who clash easily. Knowing where helps you avoid it.',
+  goodLove: 'On the whole, the arts favour this match.',
+  goodBusiness: 'On the whole, the arts favour working together.',
+  goodCoworker: 'On the whole, the arts favour working side by side.',
+  goodFriend: 'On the whole, the arts favour this friendship.',
+  goodParent: 'On the whole, the arts see a warm bond between parent and child.',
+  goodSiblings: 'On the whole, the arts see siblings who get on well.',
+  mixedLove: 'The arts are split: real ease in some places, work needed in others.',
+  mixedBusiness: 'The arts are split: it works best with clear roles and agreed rules.',
+  mixedCoworker: 'The arts are split: it goes best when each of you knows your part.',
+  mixedFriend: 'The arts are split: a good friendship, with some give and take.',
+  mixedParent: 'The arts are split: a loving bond with some friction to handle.',
+  mixedSiblings: 'The arts are split: close, with the usual rivalry.',
+  hardLove: 'On the whole, the arts see more friction than ease. It calls for patience and care, and does not rule the match out.',
+  hardBusiness: 'On the whole, the arts see friction in working together. Put roles and money in writing.',
+  hardCoworker: 'On the whole, the arts see friction in working side by side. Clear roles and written decisions help most.',
+  hardFriend: 'On the whole, the arts see a friendship that takes effort. It can still last with patience on both sides.',
+  hardParent: 'On the whole, the arts see a bond that takes patience. It shows where friction comes from, not a lack of love.',
+  hardSiblings: 'On the whole, the arts see siblings who clash easily. Knowing where helps you avoid it.',
   of100: (score) => `${score} of 100`,
   helps: 'helps',
   strains: 'strains',
@@ -46,12 +44,12 @@ export const EN: MatchPageWords = {
   oneOfThesePeople: 'One of these people has incomplete birth details. Check them on the Birth details tab.',
   copyTheComparison: 'Copy the comparison',
   howTheScoresWork: 'How the scores work',
-  eachArtStartsAt: 'Each art starts at 50 of 100. What helps the match adds points and what strains it takes them away. An art scoring 60 or more says good, 40 or less says hard, and anything between is mixed.',
+  scoreHelp: 'Each art starts at 50 of 100. What helps the match adds points and what strains it takes them away. An art scoring 60 or more says good, 40 or less says hard, and anything between is mixed.',
   inEachArtS: 'In each art’s list, + is something that helps the match, − is something that strains it, and · is background with no effect on the score. The small grey words after each line are the art’s own terms; open “Details” under a card for the full traditional reading.',
   theHinduScoreAdds: 'The Hindu score adds up eight checks on where your Moons were at birth, out of 36 points: 21 or more is good and 17 to 20 is middling. If both Moons fall in the same group, or only one of you has the Mars mark that the old rules check before marriage, a good result drops to mixed.',
   ashtakootaOnDrikPanchang: '(Ashtakoota on Drik Panchang’s scale; Nadi dosha; Mangal dosha)',
-  overallTheMatchIs: 'Overall, the match is called good or hard when clearly more arts lean that way, by at least a third of them.',
-  ziWeiNeedsA: 'Zi Wei needs a birth time for at least one person. With no birth time, Western and Thai leave out how you come across (the rising sign).',
+  overallHelp: 'Overall, the match is called good or hard when clearly more arts lean that way, by at least a third of them.',
+  ziweiNeedsTime: 'Zi Wei needs a birth time for at least one person. With no birth time, Western and Thai leave out how you come across (the rising sign).',
   forTwoMenTwo: 'For two men, two women or any match other than a couple, the arts that read a bride and a groom put the first person on the groom’s side.',
 }
 

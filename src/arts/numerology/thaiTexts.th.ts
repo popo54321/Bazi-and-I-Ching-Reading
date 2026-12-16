@@ -1,5 +1,5 @@
 // Thai wording of the Thai เลขศาสตร์ meanings in thaiTexts.ts (same list, same grades).
-import type { ThaiMeaning, Verdict } from './thaiTexts'
+import type { ThaiMeaning, Verdict } from './thaiTexts.ts'
 
 const g = (title: string, text: string): ThaiMeaning => ({ v: 'good', title, text })
 const m = (title: string, text: string): ThaiMeaning => ({ v: 'mixed', title, text })

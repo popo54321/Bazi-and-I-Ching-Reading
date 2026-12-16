@@ -6,12 +6,12 @@
 // Each test file starts with the same vi.hoisted block (clock fixed at
 // 2026-12-15 05:00 UTC, time zone UTC), then imports this file, which puts an
 // in-memory localStorage in place before any app code reads it.
-import { computeChart, type ChartInput, type ChartResult } from '../chart/engine/chart'
-import { gdPerson, type GdPerson } from '../calendar/gooddays/person'
-import type { FormState } from '../chart/formState'
-import type { Lang } from '../i18n/lang'
-import { _resetPeopleCache } from '../people/people'
-import type { Reading } from '../reading/types'
+import { computeChart, type ChartInput, type ChartResult } from '../chart/engine/chart.ts'
+import { gdPerson, type GdPerson } from '../calendar/gooddays/person.ts'
+import type { FormState } from '../chart/formState.ts'
+import type { Lang } from '../i18n/lang.ts'
+import { _resetPeopleCache } from '../people/people.ts'
+import type { Reading } from '../reading/types.ts'
 
 export const TODAY = new Date('2026-12-15T05:00:00Z')
 
@@ -123,7 +123,7 @@ function plain(v: unknown, seen: Set<unknown>): unknown {
 export const stable = (v: unknown): string => JSON.stringify(plain(v, new Set()), null, 2) ?? 'undefined'
 
 /** A ChartResult is large and is already frozen by the reading snapshot; show it by its pillars only. */
-export const chartTag = (c: ChartResult) => c.pillars.map((p) => `${p.stem}${p.branch}`).join(' ')
+const chartTag = (c: ChartResult) => c.pillars.map((p) => `${p.stem}${p.branch}`).join(' ')
 
 /** Stable JSON with every embedded birth chart (and GdPerson) shown by its pillars, to keep the files readable. */
 export function stableLite(v: unknown): string {

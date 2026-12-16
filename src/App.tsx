@@ -1,11 +1,11 @@
 import { Suspense, useEffect, useState } from 'react'
-import { PageArtContext, applyLook } from './systems/pageTheme'
-import PageGuard from './shared/PageGuard'
-import { useSyncMe } from './people/useSyncMe'
-import PersonSwitch from './people/PersonSwitch'
-import { LANGS, tr, useLang, pick } from './i18n/lang'
-import { HOME, TABS, tabOf } from './app/tabs'
-import { APP_WORDS as UI_WORDS } from './app/words'
+import { PageArtContext, applyLook } from './systems/pageTheme.ts'
+import PageGuard from './shared/PageGuard.tsx'
+import { useSyncMe } from './people/useSyncMe.ts'
+import PersonSwitch from './people/PersonSwitch.tsx'
+import { LANGS, tr, useLang, pick } from './i18n/lang.ts'
+import { HOME, TABS, tabOf } from './app/tabs.tsx'
+import { APP_WORDS as UI_WORDS } from './app/words.ts'
 
 // The tabs, their order, their atlas links, their pages and their looks all come
 // from the registry: the shell's own tabs in src/app/tabs.tsx and each section's
@@ -44,11 +44,11 @@ export default function App() {
     <div className="app">
       <header className="app-header">
         <h1>
-          <button className="brand" onClick={() => choose(HOME)} aria-label={pick(UI_WORDS, lang).destinyAtlasBackTo}>
+          <button className="brand" onClick={() => choose(HOME)} aria-label={pick(UI_WORDS, lang).backToMap}>
             <span className="seal seal-atlas" aria-hidden="true">命</span>
             <span>
               Destiny Atlas
-              <small>{pick(UI_WORDS, lang).yourChartAndYour}</small>
+              <small>{pick(UI_WORDS, lang).tagline}</small>
               <small className="culture-marks" aria-hidden="true">
                 中 · 日 · 한 · ไทย · भा · W
               </small>
@@ -81,8 +81,8 @@ export default function App() {
         </PageGuard>
       </main>
       <footer className="app-footer">
-        <b>{pick(UI_WORDS, lang).forEntertainmentOnlyThis}</b>{' '}
-        {pick(UI_WORDS, lang).everythingIsCalculatedIn}
+        <b>{pick(UI_WORDS, lang).entertainmentOnly}</b>{' '}
+        {pick(UI_WORDS, lang).allInBrowser}
       </footer>
     </div>
     </PageArtContext.Provider>

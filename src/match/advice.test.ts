@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart } from '../chart/engine/chart'
-import { gdPerson } from '../calendar/gooddays/person'
-import { compare, matchText } from './match'
-import { adviceText, matchAdvice } from './advice'
-import { ADVICE_WORDS } from './advice.words'
-import { PURPOSES, bondOf, type MatchPerson, type Topic } from './types'
+import { computeChart } from '../chart/engine/chart.ts'
+import { gdPerson } from '../calendar/gooddays/person.ts'
+import { compare, matchText } from './match.ts'
+import { adviceText, matchAdvice } from './advice.ts'
+import { ADVICE_WORDS } from './advice.words.ts'
+import { PURPOSES, bondOf, type MatchPerson, type Topic } from './types.ts'
 
 const person = (name: string, date: [number, number, number], time: [number, number], gender: 'male' | 'female'): MatchPerson => {
   const chart = computeChart({ date: { year: date[0], month: date[1], day: date[2] }, time: { hour: time[0], minute: time[1] }, timeZone: 'Asia/Bangkok', longitude: 100.5, latitude: 13.75, gender, useTrueSolarTime: false, ziHourRule: 'next-day' })

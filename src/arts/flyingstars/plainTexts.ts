@@ -1,6 +1,6 @@
 // Everyday-English building blocks for the plain mode of a Flying Stars reading.
 // No art terms, no Chinese script: these are read by people who know nothing about feng shui.
-import type { FormationId, Star } from './flyingstars'
+import type { FormationId, Star } from './flyingstars.ts'
 
 /** The personal number as a picture: a sentence, and a short phrase for the headline. */
 export const PLAIN_KUA: Record<Star, { image: string; short: string }> = {

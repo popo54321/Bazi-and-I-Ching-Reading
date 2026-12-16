@@ -3,10 +3,10 @@
 // goodDaysWords.th.ts and the plain screen words in goodDaysWords.plain(.th).ts.
 // src/calendar/gooddays/words.ts puts these in GoodDaysWords as its ziwei part, so the text is
 // exactly as before.
-import { BRANCH_INFO, type Branch, type Stem } from '../../core/ganzhi'
-import type { PalaceName } from './chart'
-import type { Hua } from './stars'
-import { PALACE_TEXT } from './texts'
+import { BRANCH_INFO, type Branch, type Stem } from '../../core/ganzhi/index.ts'
+import type { PalaceName } from './chart.ts'
+import type { Hua } from './stars.ts'
+import { PALACE_TEXT } from './texts.ts'
 
 export interface ZiweiGdWords {
   palace: (n: PalaceName) => string

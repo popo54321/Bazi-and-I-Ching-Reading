@@ -1,10 +1,10 @@
 // ภาษาไทยแบบเข้าใจง่ายสำหรับดวงเกาหลีในหน้าหาฤกษ์ (ROADMAP 8e). Same shape as SAJU_GD_TH: each
 // reason leads with everyday Thai, and the art's own term follows after the TERM mark
 // (src/calendar/gooddays/term.ts). Entries left as SAJU_GD_TH were plain already.
-import { withTerm } from '../../calendar/gooddays/term'
-import { HOLIDAY_TH, OFFICER_TH } from './almanac.th'
-import type { SajuGdWords } from './goodDaysWords'
-import { ANIMAL_LIST, SAJU_GD_TH, SON_DIR, ko } from './goodDaysWords.th'
+import { withTerm } from '../../calendar/gooddays/term.ts'
+import { HOLIDAY_TH, OFFICER_TH } from './almanac.th.ts'
+import type { SajuGdWords } from './goodDaysWords.ts'
+import { ANIMAL_LIST, SAJU_GD_TH, SON_DIR, ko } from './goodDaysWords.th.ts'
 
 /** Korean holidays that HOLIDAY_TH does not name. */
 const HOLIDAY_MORE: Record<string, string> = { 섣달그믐: 'วันสิ้นปีตามจันทรคติ (วันหยุด)', 동지: 'วันเหมายัน (กินโจ๊กถั่วแดง)', 한식: 'วันฮันชิก (กินอาหารเย็น ไปไหว้หลุมศพ)' }

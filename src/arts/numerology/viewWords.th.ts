@@ -1,11 +1,11 @@
 // The Thai words of the numerology reading views. The English is in viewWords.ts.
-import type { NumerologyViewWords } from './viewWords.types'
+import type { NumerologyViewWords } from './viewWords.types.ts'
 
 export const TH: NumerologyViewWords = {
   numerology: 'เลขศาสตร์',
   numerologyNeedsTheFull: 'เลขศาสตร์ต้องใช้ชื่อเต็มตามสูติบัตร ทั้งชื่อตัวทุกชื่อและนามสกุล สะกดแบบตอนนั้น ชื่อจะเก็บไว้ในเบราว์เซอร์นี้แยกตามแต่ละคน',
   fullNameAtBirth: 'ชื่อเต็มตอนเกิด (ตัวอักษรอังกฤษ)',
-  eGSomchaiDavid: 'เช่น Somchai David Jaidee',
+  nameExample: 'เช่น Somchai David Jaidee',
   nameYouUseNow: 'ชื่อที่ใช้อยู่ตอนนี้',
   optional: '(ไม่ใส่ก็ได้)',
   nicknameOrMarriedName: 'ชื่อเล่น หรือชื่อหลังแต่งงาน',
@@ -36,15 +36,15 @@ export const TH: NumerologyViewWords = {
   digits: 'ตัวเลข',
   none: 'ไม่มี',
   beyondThe1To: ': เกินตำรา 1 ถึง 100',
-  theCommonThaiMethod: 'วิธีที่นิยมกันในไทย รวมทุกหลัก แล้วอ่านเลขคู่ติดกันหกคู่ในเจ็ดหลักท้าย (สามหลักแรกเป็นของเครือข่าย) เลขคู่มีน้ำหนักมากกว่าผลรวม',
-  theCommonThaiMethod2: 'วิธีที่นิยมกันในไทย รวมค่าตัวอักษรไทยบนป้ายกับตัวเลขทุกตัว ไม่นับชื่อจังหวัด',
+  phoneMethod: 'วิธีที่นิยมกันในไทย รวมทุกหลัก แล้วอ่านเลขคู่ติดกันหกคู่ในเจ็ดหลักท้าย (สามหลักแรกเป็นของเครือข่าย) เลขคู่มีน้ำหนักมากกว่าผลรวม',
+  plateMethod: 'วิธีที่นิยมกันในไทย รวมค่าตัวอักษรไทยบนป้ายกับตัวเลขทุกตัว ไม่นับชื่อจังหวัด',
   thisIsThaiPopular: 'เป็นความเชื่อแบบไทย ไว้ดูเล่นและคิดตาม',
   yourNameInNumbers: 'ชื่อของคุณเป็นตัวเลข',
   vowels: 'สระ',
   consonants: 'พยัญชนะ',
   shadedLettersAreCounted: 'ตัวที่แรเงานับเป็นสระ ตัว Y ใช้หลักทั่วไป นับเป็นสระเมื่อเป็นเสียงสระ (Lynn, Mary) นับเป็นพยัญชนะเมื่ออยู่หลังสระ (Murray) หรือขึ้นต้นหน้าสระ (Yolanda)',
-  none2: 'ไม่มี',
-  total2: 'รวม',
+  noLessons: 'ไม่มี',
+  totalLower: 'รวม',
   chaldeanValues: 'ค่าแบบแคลเดียน',
   profileReading: 'คำทำนายดวงกำเนิด',
   age: 'อายุ',

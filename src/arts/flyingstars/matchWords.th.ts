@@ -1,9 +1,9 @@
 // Flying Stars feng shui's Compatibility words in Thai (see matchWords.ts).
-import { PALACE_TH as DIR_TH } from '../../core/luoshu'
-import { thaiList as list } from '../../i18n/thai'
-import type { MansionStar } from './flyingstars'
-import type { FlyingStarsMatchPlainWords, FlyingStarsMatchWords } from './matchWords'
-import { TH as FS } from './words.th'
+import { PALACE_TH as DIR_TH } from '../../core/luoshu/index.ts'
+import { thaiList as list } from '../../i18n/thai.ts'
+import type { MansionStar } from './flyingstars.ts'
+import type { FlyingStarsMatchPlainWords, FlyingStarsMatchWords } from './matchWords.ts'
+import { TH as FS } from './words.th.ts'
 
 /** What each Eight Mansions star is about, written to follow "ดาวแห่ง". */
 const MANSION_ABOUT: Record<MansionStar, string> = {

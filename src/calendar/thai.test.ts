@@ -1,13 +1,13 @@
 // The shared calendar pages in Thai: every almanac word, officer, direction, solar term
 // and purpose has Thai, and none of it is left in English.
 import { describe, expect, it } from 'vitest'
-import { ACTIVITY_EN, ACTIVITY_TH, activityWord, almanacFor, DIRECTION_TH, OFFICER_EN, OFFICER_TH, thActivity } from '../core/almanac/almanac'
-import { PURPOSES, PURPOSE_GROUPS } from './purposes'
-import { SOLAR_TERMS } from '../core/almanac/solarTerms'
-import { interact, parseChart, BRANCHES, STEMS } from '../core/ganzhi'
-import { MONTHS_SHORT_TH, MONTHS_TH, SOLAR_TERM_TH, WEEKDAY_TH } from './words.th'
-import { TH as BAZI_TH } from '../arts/bazi/words.th'
-import { GRADE_WORD } from '../core/tone'
+import { ACTIVITY_EN, ACTIVITY_TH, activityWord, almanacFor, DIRECTION_TH, OFFICER_EN, OFFICER_TH, thActivity } from '../core/almanac/almanac.ts'
+import { PURPOSES, PURPOSE_GROUPS } from './purposes.ts'
+import { SOLAR_TERMS } from '../core/almanac/solarTerms.ts'
+import { interact, parseChart, BRANCHES, STEMS } from '../core/ganzhi/index.ts'
+import { MONTHS_SHORT_TH, MONTHS_TH, SOLAR_TERM_TH, WEEKDAY_TH } from './words.th.ts'
+import { TH as BAZI_TH } from '../arts/bazi/words.th.ts'
+import { GRADE_WORD } from '../core/tone/index.ts'
 
 const LATIN = /[A-Za-z]/
 

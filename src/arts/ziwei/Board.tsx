@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react'
-import { BRANCHES } from '../../core/ganzhi'
-import { pick, useLang } from '../../i18n/lang'
-import { ZIWEI_WORDS } from './words'
-import type { ZiweiChart } from './chart'
-import type { StarPlacement } from './stars'
-import { brightMark, starPlain, ZIWEI_VIEW } from './plainView'
-import { ZIWEI_VIEW_WORDS as W } from './viewWords'
+import { BRANCHES } from '../../core/ganzhi/index.ts'
+import { pick, useLang } from '../../i18n/lang.ts'
+import { ZIWEI_WORDS } from './words.ts'
+import type { ZiweiChart } from './chart.ts'
+import type { StarPlacement } from './stars.ts'
+import { brightMark, starPlain, ZIWEI_VIEW } from './plainView.ts'
+import { ZIWEI_VIEW_WORDS as W } from './viewWords.ts'
 
 /** The standard ring layout: 巳午未申 on top, 寅丑子亥 at the bottom. */
 const GRID: { pos: number; row: number; col: number }[] = [

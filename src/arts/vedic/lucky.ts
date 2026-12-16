@@ -1,21 +1,21 @@
 // Hindu astrology's lucky colours and numbers: the colours of the house lords for a person, and the
 // weekday planet's colour for a day, for the lucky colours card (src/lucky). Numbers are the planets'
 // numbers in Indian numerology.
-import type { Tr } from '../../i18n/lang'
-import type { ChartResult } from '../../chart/engine/chart'
-import type { GdPerson } from '../../calendar/gooddays/person'
-import type { YMD } from '../../core/time'
-import { safe } from '../../core/text'
-import { sw, type ArtLuck, type LuckRow, type Swatch } from '../../lucky/lucky'
-import { vedicFromChart } from './reading'
+import type { Tr } from '../../i18n/lang.ts'
+import type { ChartResult } from '../../chart/engine/chart.ts'
+import type { GdPerson } from '../../calendar/gooddays/person.ts'
+import type { YMD } from '../../core/time/index.ts'
+import { safe } from '../../core/text/index.ts'
+import { sw, type ArtLuck, type LuckRow, type Swatch } from '../../lucky/lucky.ts'
+import { vedicFromChart } from './reading.ts'
 
-export type Graha = 'Sun' | 'Moon' | 'Mars' | 'Mercury' | 'Jupiter' | 'Venus' | 'Saturn' | 'Rahu' | 'Ketu'
+type Graha = 'Sun' | 'Moon' | 'Mars' | 'Mercury' | 'Jupiter' | 'Venus' | 'Saturn' | 'Rahu' | 'Ketu'
 const GRAHA_NAME: Record<Graha, Tr> = {
   Sun: { en: 'Sun (Surya)', th: 'อาทิตย์' }, Moon: { en: 'Moon (Chandra)', th: 'จันทร์' }, Mars: { en: 'Mars (Mangala)', th: 'อังคาร' },
   Mercury: { en: 'Mercury (Budha)', th: 'พุธ' }, Jupiter: { en: 'Jupiter (Guru)', th: 'พฤหัสบดี' }, Venus: { en: 'Venus (Shukra)', th: 'ศุกร์' },
   Saturn: { en: 'Saturn (Shani)', th: 'เสาร์' }, Rahu: { en: 'Rahu', th: 'ราหู' }, Ketu: { en: 'Ketu', th: 'เกตุ' },
 }
-export const GRAHA_COLOURS: Record<Graha, Swatch[]> = {
+const GRAHA_COLOURS: Record<Graha, Swatch[]> = {
   Sun: [sw('#e0822b', 'orange', 'ส้ม'), sw('#c8312b', 'copper red', 'แดงอิฐ')],
   Moon: [sw('#f4f1ea', 'white', 'ขาว'), sw('#b8bcc4', 'silver', 'เงิน')],
   Mars: [sw('#c8312b', 'red', 'แดง')],
@@ -27,7 +27,7 @@ export const GRAHA_COLOURS: Record<Graha, Swatch[]> = {
   Ketu: [sw('#8a7a68', 'grey-brown', 'น้ำตาลเทา')],
 }
 /** Numbers of the planets in Indian numerology (अंक ज्योतिष). */
-export const GRAHA_NUMBER: Record<Graha, number> = { Sun: 1, Moon: 2, Jupiter: 3, Rahu: 4, Mercury: 5, Venus: 6, Ketu: 7, Saturn: 8, Mars: 9 }
+const GRAHA_NUMBER: Record<Graha, number> = { Sun: 1, Moon: 2, Jupiter: 3, Rahu: 4, Mercury: 5, Venus: 6, Ketu: 7, Saturn: 8, Mars: 9 }
 const SIGN_LORD: Graha[] = ['Mars', 'Venus', 'Mercury', 'Moon', 'Sun', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Saturn', 'Jupiter']
 
 const grahaRow = (occasion: Tr, ps: Graha[], why: Tr, avoid = false): LuckRow => ({
@@ -73,7 +73,7 @@ export function vedicLuck(firstSign: number, lagnaKnown: boolean): ArtLuck {
 }
 
 /** Hindu colour of the day: the weekday lord’s colour (0 Sunday). */
-export function vedicDayLuck(weekday: number): ArtLuck {
+function vedicDayLuck(weekday: number): ArtLuck {
   const p: Graha = (['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'] as Graha[])[weekday]
   return {
     art: 'vedic',
@@ -88,7 +88,7 @@ export function vedicDayLuck(weekday: number): ArtLuck {
  * chart. Lord of the 1st, 5th or 9th: wear it. Lord only of the 6th, 8th or 12th: leave it and wear
  * the lagna lord instead. Anything else: the lagna lord's colour, with the day's colour also fine.
  */
-export function vedicPersonDayLuck(weekday: number, firstSign: number, lagnaKnown: boolean): ArtLuck {
+function vedicPersonDayLuck(weekday: number, firstSign: number, lagnaKnown: boolean): ArtLuck {
   const p: Graha = (['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'] as Graha[])[weekday]
   const lord = (h: number) => SIGN_LORD[(firstSign + h - 1) % 12]
   const l1 = lord(1)

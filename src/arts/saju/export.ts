@@ -1,19 +1,19 @@
 // Korean Saju's section of the calendar export (src/export/calendar): the chart and reading, the
 // 대운 and 세운 in the range, and one line per day from the Korean almanac (만세력).
-import { lifeStage } from '../../chart/engine/chart'
-import { pairKey, SIX_CLASH, tenGod, type Branch } from '../../core/ganzhi'
-import { koreanMonth, type KoreanDay } from './almanac'
-import { BRANCH_KO, BRANCH_TTI, STAGE_KO, TEN_GOD_KO, gzKo } from './korean'
-import { sajuReading, sajuText, sajuYearOf, seunLine } from './reading'
-import { sajuChart } from './chart'
-import type { SajuChart } from './chart.types'
-import { seun } from './daeun'
-import { VERDICT_KO } from './texts'
-import { byMonths, cached, type ExportPerson } from '../../export/calendar/context'
-import { dashList as list } from '../../core/text'
-import { WEEKDAY, type DayRef } from '../../export/calendar/range'
-import { isoOf } from '../../core/time'
-import type { ArtExport } from '../../export/calendar/arts/types'
+import { lifeStage } from '../../chart/engine/chart.ts'
+import { pairKey, SIX_CLASH, tenGod, type Branch } from '../../core/ganzhi/index.ts'
+import { koreanMonth, type KoreanDay } from './almanac.ts'
+import { BRANCH_KO, BRANCH_TTI, STAGE_KO, TEN_GOD_KO, gzKo } from './korean.ts'
+import { sajuReading, sajuText, sajuYearOf, seunLine } from './reading.ts'
+import { sajuChart } from './chart.ts'
+import type { SajuChart } from './chart.types.ts'
+import { seun } from './daeun.ts'
+import { VERDICT_KO } from './texts.ts'
+import { byMonths, cached, type ExportPerson } from '../../export/calendar/context.ts'
+import { dashList as list } from '../../core/text/index.ts'
+import { WEEKDAY, type DayRef } from '../../export/calendar/range.ts'
+import { isoOf } from '../../core/time/index.ts'
+import type { ArtExport } from '../../export/calendar/arts/types.ts'
 
 const wd = (d: DayRef) => `${d.iso} ${WEEKDAY[d.weekday]}`
 

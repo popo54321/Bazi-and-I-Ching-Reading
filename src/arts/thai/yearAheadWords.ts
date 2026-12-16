@@ -1,8 +1,8 @@
 // Thai astrology's words on the Year ahead page (yearahead/words.ts puts them under `thai`).
-import type { YMD } from '../../core/time'
-import { andList as list } from '../../core/text'
-import { BODY_EN, SIGN_EN, type Body } from './thai'
-import { HOUSE_TEXT as THAI_HOUSE } from './texts'
+import type { YMD } from '../../core/time/index.ts'
+import { andList as list } from '../../core/text/index.ts'
+import { BODY_EN, SIGN_EN, type Body } from './thai.ts'
+import { HOUSE_TEXT as THAI_HOUSE } from './texts.ts'
 
 export type ThaiPoint = Body | 'ascendant'
 

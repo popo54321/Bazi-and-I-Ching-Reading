@@ -1,8 +1,8 @@
-import type { Lang } from '../../i18n/lang'
-import { themeStyle } from '../../systems/themes'
-import { blocks, type Part } from './options'
-import { EXPORT_PAGE_WORDS as W } from './words'
-import { pick } from '../../i18n/lang'
+import type { Lang } from '../../i18n/lang.ts'
+import { themeStyle } from '../../systems/themes.ts'
+import { blocks, type Part } from './options.ts'
+import { EXPORT_PAGE_WORDS as W } from './words.ts'
+import { pick } from '../../i18n/lang.ts'
 
 /** The finished document: its size, copy and download buttons, and a preview coloured by art. */
 export default function ExportResult({ parts, text, copied, stale, copy, saveFile, lang }: { parts: Part[]; text: string; copied: boolean; stale: boolean; copy: () => void; saveFile: () => void; lang: Lang }) {
@@ -21,7 +21,7 @@ export default function ExportResult({ parts, text, copied, stale, copy, saveFil
         </button>
         {stale && <span className="small muted">{w.theChoicesHaveChanged}</span>}
       </div>
-      <p className="small muted">{w.theSuggestedPromptAt}</p>
+      <p className="small muted">{w.promptHint}</p>
       <div className="export-preview">
         {blocks(parts).map((b, i) => (
           <pre key={i} className={b.art ? 'art-theme export-block' : 'export-block'} style={b.art ? themeStyle(b.art) : undefined}>

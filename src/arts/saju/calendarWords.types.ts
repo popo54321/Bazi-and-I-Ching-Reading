@@ -4,11 +4,11 @@
 export interface SajuCalendarWords {
   your: string
   s: (name: string | number) => string
-  koreanCalendarAnd: string
+  calendarTitle: string
   year: string
   month: string
   thisMonth: string
-  thisCalendarCoversTo: (MIN: string | number, MAX: string | number) => string
+  yearRange: (MIN: string | number, MAX: string | number) => string
   lunarDatesAndSolar: string
   daysWhoseBranchClashes: (whose: string | null, x: string | number, dayBranch: string | number) => string
   today: string

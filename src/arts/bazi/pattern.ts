@@ -1,6 +1,6 @@
 // The chart pattern (格局), set by the month branch.
-import { BRANCH_INFO, TEN_GOD_EN, tenGod, type TenGod } from '../../core/ganzhi'
-import type { SimplePillar } from './pillars'
+import { BRANCH_INFO, TEN_GOD_EN, tenGod, type TenGod } from '../../core/ganzhi/index.ts'
+import type { SimplePillar } from './pillars.ts'
 
 // ---------- Chart pattern (格局) ----------
 // The month branch sets the pattern. A hidden stem of the month branch that is

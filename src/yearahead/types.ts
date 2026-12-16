@@ -1,8 +1,8 @@
 // The Year ahead page's shapes, as types only, so the arts' readers and the registry's types
 // can name them without importing the page's code.
-import type { YMD } from '../core/time'
-import type { Tone } from '../core/tone'
-import type { ArtId } from '../arts/ids'
+import type { YMD } from '../core/time/index.ts'
+import type { Tone } from '../core/tone/index.ts'
+import type { ArtId } from '../arts/ids.ts'
 
 /** One art's word on a month: a title and text in everyday words, and the art's own term for it. */
 export interface ArtMonth {

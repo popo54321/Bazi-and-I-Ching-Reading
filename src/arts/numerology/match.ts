@@ -1,12 +1,12 @@
 // Compatibility in numerology: Life Path, Birthday and name numbers, and this year's Personal Years.
-import { pick, type Lang } from '../../i18n/lang'
-import { MATCH_WORDS } from '../../match/words'
-import type { MatchWords } from '../../match/words.types'
-import { MATCH_PLAIN } from '../../match/plainView'
-import type { MatchPlainWords } from '../../match/plainView.types'
-import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, bondOf } from '../../match/types'
-import type { Purpose } from '../../match/kinds'
-import { FAMILY, label, nameNumbers, personalYear, single, type Reduced } from './numerology'
+import { pick, type Lang } from '../../i18n/lang.ts'
+import { MATCH_WORDS } from '../../match/words.ts'
+import type { MatchWords } from '../../match/words.types.ts'
+import { MATCH_PLAIN } from '../../match/plainView.ts'
+import type { MatchPlainWords } from '../../match/plainView.types.ts'
+import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, bondOf } from '../../match/types.ts'
+import type { Purpose } from '../../match/kinds.ts'
+import { FAMILY, label, nameNumbers, personalYear, single, type Reduced } from './numerology.ts'
 
 const num = (r: Reduced) => label(r)
 const sameFamily = (x: number, y: number) => FAMILY[single(x)].includes(single(y))

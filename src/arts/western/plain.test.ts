@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart, type ChartInput } from '../../chart/engine/chart'
-import { plainProblems } from '../../reading/plainCheck'
-import { westernChart } from './western'
-import { westernReading } from './reading'
+import { computeChart, type ChartInput } from '../../chart/engine/chart.ts'
+import { plainProblems } from '../../reading/plainCheck.ts'
+import { westernChart } from './western.ts'
+import { westernReading } from './reading.ts'
 
 const BANNED = [
   'ascendant', 'rising', 'descendant', 'midheaven', 'house', 'houses', 'cusp', 'aspect', 'aspects', 'conjunction', 'opposition', 'trine', 'sextile', 'quincunx',

@@ -1,10 +1,10 @@
-import { FAMILIES, familyArts } from '../../systems/groups'
-import { tr, type Lang, pick } from '../../i18n/lang'
-import { groupThemeStyle, themeStyle } from '../../systems/themes'
-import { ART_BASE } from '../../arts/registry'
-import type { ArtId } from '../../arts/types'
-import { ALL_ARTS } from './options'
-import { EXPORT_PAGE_WORDS as W } from './words'
+import { FAMILIES, familyArts } from '../../systems/groups.ts'
+import { tr, type Lang, pick } from '../../i18n/lang.ts'
+import { groupThemeStyle, themeStyle } from '../../systems/themes.ts'
+import { ART_BASE } from '../../arts/registry.ts'
+import type { ArtId } from '../../arts/types.ts'
+import { ALL_ARTS } from './options.ts'
+import { EXPORT_PAGE_WORDS as W } from './words.ts'
 
 /** The arts to export: a button per culture, all or none, and a box per art. */
 export default function ArtsFieldset({ arts, pickOnly, toggleArt, lang }: { arts: ArtId[]; pickOnly: (ids: ArtId[]) => void; toggleArt: (id: ArtId, on: boolean) => void; lang: Lang }) {
@@ -22,7 +22,7 @@ export default function ArtsFieldset({ arts, pickOnly, toggleArt, lang }: { arts
           {w.all}
         </button>
         <button type="button" className="person-chip" onClick={() => pickOnly([])}>
-          {w.none2}
+          {w.noArts}
         </button>
       </div>
       <div className="export-arts">

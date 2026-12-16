@@ -1,13 +1,13 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import { renderToString } from 'react-dom/server'
-import { computeChart } from '../../chart/engine/chart'
-import { gdPerson } from '../../calendar/gooddays/person'
-import { _resetPeopleCache } from '../../people/people'
-import MatchPage from './MatchPage'
-import { branchRelation } from '../../match/branches'
-import { compare, matchText, overallTone } from '../../match/match'
-import { ashtakoota, vashyaOf, vedicMatch } from '../../arts/vedic/match'
-import type { ArtMatch } from '../../match/types'
+import { computeChart } from '../../chart/engine/chart.ts'
+import { gdPerson } from '../../calendar/gooddays/person.ts'
+import { _resetPeopleCache } from '../../people/people.ts'
+import MatchPage from './MatchPage.tsx'
+import { branchRelation } from '../../match/branches.ts'
+import { compare, matchText, overallTone } from '../../match/match.ts'
+import { ashtakoota, vashyaOf, vedicMatch } from '../../arts/vedic/match.ts'
+import type { ArtMatch } from '../../match/types.ts'
 
 const mem = new Map<string, string>()
 beforeAll(() => {

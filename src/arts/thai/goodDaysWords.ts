@@ -1,9 +1,9 @@
 // Thai astrology's words on the Good days page (calendar/gooddays/words.ts and words.plain.ts
 // put them under `thai`). The plain set keeps the art's term after an invisible mark.
-import { termOf, textOf, withTerm } from '../../calendar/gooddays/term'
-import { DAY_NAME } from '../../calendar/gooddays/weekdays'
-import { DAY_PLANET_EN, DAY_PLANET_TH, S, type DayPlanet } from './thai'
-import { REUK_TEXT, TAKSA_TEXT } from './texts'
+import { termOf, textOf, withTerm } from '../../calendar/gooddays/term.ts'
+import { DAY_NAME } from '../../calendar/gooddays/weekdays.ts'
+import { DAY_PLANET_EN, DAY_PLANET_TH, S, type DayPlanet } from './thai.ts'
+import { REUK_TEXT, TAKSA_TEXT } from './texts.ts'
 
 type Taksa = S.TaksaPlace
 type Reuk = S.ReukGroup

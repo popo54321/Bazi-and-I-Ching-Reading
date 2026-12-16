@@ -1,19 +1,19 @@
 // The Year ahead page: twelve months for the person marked "me", read by every art with a monthly
 // cycle, with the dates in the window when something bigger turns over.
 import { useMemo, useState } from 'react'
-import type { ArtId } from '../../arts/types'
+import type { ArtId } from '../../arts/types.ts'
 import '../../calendar/calendar.css'
 import './yearahead.css'
-import { usePerson } from '../../people/usePerson'
-import { usePageArt } from '../../systems/pageTheme'
-import { filterYear, fmtYmd, yearAhead, yearArts, type YaMonth } from '../../yearahead/yearAhead'
-import { YA_WORDS } from '../../yearahead/words'
-import { pick, tr, useLang, type Lang } from '../../i18n/lang'
-import { dateAtOffset } from '../../core/time'
-import { KEYS, readJson, writeJson } from '../../core/store'
-import { YEAR_TONE_WORD, type Tone } from '../../core/tone'
-import { Head } from '../../systems/PlainTerm'
-import { YEARAHEAD_PAGE_WORDS as W } from './words'
+import { usePerson } from '../../people/usePerson.ts'
+import { usePageArt } from '../../systems/pageTheme.ts'
+import { filterYear, fmtYmd, yearAhead, yearArts, type YaMonth } from '../../yearahead/yearAhead.ts'
+import { YA_WORDS } from '../../yearahead/words.ts'
+import { pick, tr, useLang, type Lang } from '../../i18n/lang.ts'
+import { dateAtOffset } from '../../core/time/index.ts'
+import { KEYS, readJson, writeJson } from '../../core/store/index.ts'
+import { YEAR_TONE_WORD, type Tone } from '../../core/tone/index.ts'
+import { Head } from '../../systems/PlainTerm.tsx'
+import { YEARAHEAD_PAGE_WORDS as W } from './words.ts'
 
 const toneWord = (t: Tone) => tr(YEAR_TONE_WORD[t])
 
@@ -95,19 +95,19 @@ function ToneKey() {
   return (
     <div className="card ya-key small">
       <p>
-        <b>{pick(W).howToReadThe}</b>{' '}
+        <b>{pick(W).howToReadMarks}</b>{' '}
         {pick(W).eachArtGivesIts}
       </p>
       <ul>
         <li>
-          <span className="ya-tone good">{toneWord('good')}</span> {pick(W).theArtSaysThe}
+          <span className="ya-tone good">{toneWord('good')}</span> {pick(W).favourMeaning}
         </li>
         <li>
           <span className="ya-tone mixed">{toneWord('mixed')}</span>{' '}
           {pick(W).theArtSeesHelp}
         </li>
         <li>
-          <span className="ya-tone hard">{toneWord('hard')}</span> {pick(W).theArtWarnsOf}
+          <span className="ya-tone hard">{toneWord('hard')}</span> {pick(W).warnMeaning}
         </li>
         <li>
           <span className="ya-tone neutral">{toneWord('neutral')}</span>{' '}
@@ -115,7 +115,7 @@ function ToneKey() {
         </li>
       </ul>
       <p>
-        {pick(W).theMarkBesideEach}
+        {pick(W).marksHelp}
       </p>
     </div>
   )
@@ -147,7 +147,7 @@ export default function YearAheadPage() {
       <div className="calendar year-ahead">
         <h2>{title}</h2>
         <p className="card">
-          {pick(W).theYearAheadIs}
+          {pick(W).needsChart}
         </p>
       </div>
     )
@@ -158,7 +158,7 @@ export default function YearAheadPage() {
     <div className="calendar year-ahead">
       <h2>{title}</h2>
       <p className="muted">
-        {pick(W).twelveMonthsForFrom(who.name, start.name)}
+        {pick(W).intro(who.name, start.name)}
       </p>
       <div className="controls">
         <label>

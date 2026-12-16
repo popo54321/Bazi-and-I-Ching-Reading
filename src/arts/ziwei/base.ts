@@ -1,6 +1,6 @@
 // Zi Wei Dou Shu's light part for the registry: its culture, the names each page gives it and its
 // look. No art code, so arts/base.ts can read it without pulling in the art.
-import type { ArtBase } from '../base.types'
+import type { ArtBase } from '../base.types.ts'
 
 export const ziweiBase: ArtBase = {
   id: 'ziwei',

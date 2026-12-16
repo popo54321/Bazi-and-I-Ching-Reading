@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart, type ChartInput } from '../../chart/engine/chart'
-import { plainProblems } from '../../reading/plainCheck'
-import { thaiChart } from './thai'
-import { thaiReading } from './reading'
+import { computeChart, type ChartInput } from '../../chart/engine/chart.ts'
+import { plainProblems } from '../../reading/plainCheck.ts'
+import { thaiChart } from './thai.ts'
+import { thaiReading } from './reading.ts'
 
 const BANNED = [
   'lagna', 'rising', 'ascendant', 'house', 'houses', 'lord', 'nakshatra', 'mansion', 'taksa', 'maha', 'tanusesh', 'dasha',

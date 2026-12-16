@@ -1,17 +1,17 @@
 // Flying Stars feng shui's section of the calendar export: the year and month charts, the
 // person's Gua directions, their homes and the daily star with the almanac's verdicts.
-import { localToUtc } from '../../chart/engine/time'
-import { byMonths, cached, type ExportPerson } from '../../export/calendar/context'
-import { WEEKDAY, type DayRef } from '../../export/calendar/range'
-import type { ArtExport } from '../../export/calendar/arts/types'
-import { solarYearMonth } from '../../core/luoshu'
-import { dashList as list } from '../../core/text'
-import { isoOf } from '../../core/time'
-import { ACTIVITY_EN as FS_ACTIVITY, fsMonth, type Activity, type FsDay } from './calendarDays'
-import { BAD_MANSIONS, BRANCH_ANIMAL, BRANCHES, GOOD_MANSIONS, kuaProfile, monthOverlay, yearOverlay, type Overlay, type Palace } from './flyingstars'
-import { homeChart } from './home'
-import { flyingStarsReading, flyingStarsText } from './reading'
-import { MANSION_TEXT, OFFICER_TEXT, PALACE_EN, STAR_FS } from './texts'
+import { localToUtc } from '../../chart/engine/time.ts'
+import { byMonths, cached, type ExportPerson } from '../../export/calendar/context.ts'
+import { WEEKDAY, type DayRef } from '../../export/calendar/range.ts'
+import type { ArtExport } from '../../export/calendar/arts/types.ts'
+import { solarYearMonth } from '../../core/luoshu/index.ts'
+import { dashList as list } from '../../core/text/index.ts'
+import { isoOf } from '../../core/time/index.ts'
+import { ACTIVITY_EN as FS_ACTIVITY, fsMonth, type Activity, type FsDay } from './calendarDays.ts'
+import { BAD_MANSIONS, BRANCH_ANIMAL, BRANCHES, GOOD_MANSIONS, kuaProfile, monthOverlay, yearOverlay, type Overlay, type Palace } from './flyingstars.ts'
+import { homeChart } from './home.ts'
+import { flyingStarsReading, flyingStarsText } from './reading.ts'
+import { MANSION_TEXT, OFFICER_TEXT, PALACE_EN, STAR_FS } from './texts.ts'
 
 const wd = (d: DayRef) => `${d.iso} ${WEEKDAY[d.weekday]}`
 const kuaOf = (p: ExportPerson) => cached(p.chart, 'kua', () => kuaProfile(solarYearMonth(p.chart.utcMillis).year, p.chart.input.gender))

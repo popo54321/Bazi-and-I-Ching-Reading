@@ -1,13 +1,13 @@
 // The shapes of the words in words.ts, as types only. The Thai words import them
 // from here, so the English and Thai files no longer import each other.
-import type { PlainTables } from './plainTexts.types'
-import type { ThaiMeaning, Verdict } from './thaiTexts'
-import type { CheiroCompound, NumberText, YearText } from './texts'
+import type { PlainTables } from './plainTexts.types.ts'
+import type { ThaiMeaning, Verdict } from './thaiTexts.ts'
+import type { CheiroCompound, NumberText, YearText } from './texts.ts'
 
 /** The core positions, as karmic debts and master numbers name them. */
 export type Pos = 'lifePath' | 'expression' | 'soul' | 'personality' | 'birthday'
 
-export type Level = 'high' | 'mid' | 'low'
+type Level = 'high' | 'mid' | 'low'
 
 export interface NumerologyWords {
   /** "a, b and c" in this language. */

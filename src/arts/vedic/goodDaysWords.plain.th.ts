@@ -1,11 +1,11 @@
 // ภาษาไทยแบบเข้าใจง่ายสำหรับโหราศาสตร์ฮินดูในหน้าหาฤกษ์ (ROADMAP 8e). Same shape as VEDIC_GD_TH:
 // each reason leads with everyday Thai, and the art's own term follows after the TERM mark
 // (src/calendar/gooddays/term.ts). Entries left as VEDIC_GD_TH were plain already.
-import { addTerm, pt, termOf, textOf, withTerm } from '../../calendar/gooddays/term'
-import { KARANA_NAME_TH, LUNAR_MONTH_TH, TARA_TH, WEEKDAY_TH, YOGA_NAME_TH, tithiNameTh } from './texts.th'
-import { karanaName } from './vedic'
-import type { NakClass, VedicGdWords } from './goodDaysWords'
-import { CHOG, CHOG_GLOSS, NAK, VEDIC_GD_TH } from './goodDaysWords.th'
+import { addTerm, pt, termOf, textOf, withTerm } from '../../calendar/gooddays/term.ts'
+import { KARANA_NAME_TH, LUNAR_MONTH_TH, TARA_TH, WEEKDAY_TH, YOGA_NAME_TH, tithiNameTh } from './texts.th.ts'
+import { karanaName } from './vedic.ts'
+import type { NakClass, VedicGdWords } from './goodDaysWords.ts'
+import { CHOG, CHOG_GLOSS, NAK, VEDIC_GD_TH } from './goodDaysWords.th.ts'
 
 const NAK_PLAIN: Record<NakClass, string> = { fixed: 'มั่นคง', movable: 'เคลื่อนไหว', fierce: 'ดุ', mixed: 'ผสม', swift: 'ว่องไว', soft: 'อ่อนโยน', sharp: 'แข็งกร้าว' }
 

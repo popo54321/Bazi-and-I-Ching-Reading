@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react'
-import { KEYS, read, write } from '../../core/store'
-import type { ChartResult } from '../../chart/engine/chart'
-import ReadingView from '../../reading/ReadingView'
-import CopyText from '../../systems/CopyText'
-import { NorthChart, SouthChart, type ChartMark } from './Charts'
-import { extrasIn, strength, vedicExtras, vedicFromChart, vedicReading, vedicText } from './reading'
-import { VEDIC_WORDS } from './words'
-import { DIGNITY_SHORT_TH } from './texts.th'
+import { KEYS, read, write } from '../../core/store/index.ts'
+import type { ChartResult } from '../../chart/engine/chart.ts'
+import ReadingView from '../../reading/ReadingView.tsx'
+import CopyText from '../../systems/CopyText.tsx'
+import { NorthChart, SouthChart, type ChartMark } from './Charts.tsx'
+import { extrasIn, strength, vedicExtras, vedicFromChart, vedicReading, vedicText } from './reading.ts'
+import { VEDIC_WORDS } from './words.ts'
+import { DIGNITY_SHORT_TH } from './texts.th.ts'
 import {
   GRAHAS,
   GRAHA_ABBR,
@@ -23,14 +23,14 @@ import {
   karanaName,
   ordinal,
   type VedicChart,
-} from './vedic'
-import { pick, useLang, type Lang } from '../../i18n/lang'
-import { VEDIC_VIEW, type Labelled } from './plainView'
-import { plainLed } from '../../systems/plainLed'
-import { Head, Note } from '../../systems/PlainTerm'
+} from './vedic.ts'
+import { pick, useLang, type Lang } from '../../i18n/lang.ts'
+import { VEDIC_VIEW, type Labelled } from './plainView.ts'
+import { plainLed } from '../../systems/plainLed.ts'
+import { Head, Note } from '../../systems/PlainTerm.tsx'
 import '../western/western.css'
 import './vedic.css'
-import { VEDIC_VIEW_WORDS as W } from './viewWords'
+import { VEDIC_VIEW_WORDS as W } from './viewWords.ts'
 
 type Style = 'north' | 'south'
 

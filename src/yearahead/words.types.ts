@@ -1,15 +1,15 @@
 // The shapes of the words in words.ts, as types only. The Thai words import them
 // from here, so the English and Thai files no longer import each other.
-import type { YMD } from '../calendar/gooddays/types'
-import type { Aspect } from '../arts/western/western'
-import type { NineStarYaWords } from '../arts/ninestar/yearAheadWords'
-import type { NumerologyYaWords } from '../arts/numerology/yearAheadWords'
-import type { ThaiYaWords } from '../arts/thai/yearAheadWords'
-import type { VedicYaWords } from '../arts/vedic/yearAheadWords'
-import type { ZiweiYaWords } from '../arts/ziwei/yearAheadWords'
-import type { SajuYaWords } from '../arts/saju/yearAheadWords'
-import type { ArtId } from '../arts/ids'
-import type { BaziYaWords } from '../arts/bazi/yearAheadWords'
+import type { YMD } from '../calendar/gooddays/types.ts'
+import type { Aspect } from '../arts/western/western.ts'
+import type { NineStarYaWords } from '../arts/ninestar/yearAheadWords.ts'
+import type { NumerologyYaWords } from '../arts/numerology/yearAheadWords.ts'
+import type { ThaiYaWords } from '../arts/thai/yearAheadWords.ts'
+import type { VedicYaWords } from '../arts/vedic/yearAheadWords.ts'
+import type { ZiweiYaWords } from '../arts/ziwei/yearAheadWords.ts'
+import type { SajuYaWords } from '../arts/saju/yearAheadWords.ts'
+import type { ArtId } from '../arts/ids.ts'
+import type { BaziYaWords } from '../arts/bazi/yearAheadWords.ts'
 
 /**
  * Every month row and date on the page has a title and text in everyday words,

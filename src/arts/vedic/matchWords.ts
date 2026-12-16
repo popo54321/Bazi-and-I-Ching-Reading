@@ -1,18 +1,18 @@
 // Hindu astrology's words on the Compatibility page. match/words.ts and match/plainView.ts
 // take these fields into their word sets (MatchWords, MatchPlainWords).
-import type { MatchTone } from '../../core/tone/index'
-import { TARAS } from './panchang'
-import { NAKSHATRAS, RASHI, SIGN_EN as V_SIGN_EN, type Graha } from './vedic'
+import type { MatchTone } from '../../core/tone/index.ts'
+import { TARAS } from './panchang.ts'
+import { NAKSHATRAS, RASHI, SIGN_EN as V_SIGN_EN, type Graha } from './vedic.ts'
 
 export type KootaId = 'Varna' | 'Vashya' | 'Tara' | 'Yoni' | 'Graha Maitri' | 'Gana' | 'Bhakoot' | 'Nadi'
 
 export const VARNA = ['Kshatriya', 'Vaishya', 'Shudra', 'Brahmin'] as const
-export const VASHYA = ['Chatushpada', 'Manava', 'Jalachara', 'Vanachara', 'Keeta'] as const
+const VASHYA = ['Chatushpada', 'Manava', 'Jalachara', 'Vanachara', 'Keeta'] as const
 const VASHYA_EN = ['four-footed', 'human', 'water', 'wild', 'insect'] as const
-export const YONI = ['Horse', 'Elephant', 'Sheep', 'Serpent', 'Dog', 'Cat', 'Rat', 'Cow', 'Buffalo', 'Tiger', 'Deer', 'Monkey', 'Mongoose', 'Lion'] as const
-export const GANA = ['Deva', 'Manushya', 'Rakshasa'] as const
+const YONI = ['Horse', 'Elephant', 'Sheep', 'Serpent', 'Dog', 'Cat', 'Rat', 'Cow', 'Buffalo', 'Tiger', 'Deer', 'Monkey', 'Mongoose', 'Lion'] as const
+const GANA = ['Deva', 'Manushya', 'Rakshasa'] as const
 const GANA_EN = ['divine', 'human', 'fierce'] as const
-export const NADI = ['Adi', 'Madhya', 'Antya'] as const
+const NADI = ['Adi', 'Madhya', 'Antya'] as const
 
 export interface VedicMatchWords {
   kootaName: (k: KootaId) => string

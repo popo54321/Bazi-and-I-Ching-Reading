@@ -1,10 +1,10 @@
 // Plain words for the Bazi analysis cards under the four pillars (strength,
 // roles, signs, clashes and deeper layers), so each card leads with everyday
 // words. The Chinese terms stay as small grey notes or under "Details".
-import type { Element } from '../../core/ganzhi'
-import type { Lang } from '../../i18n/lang'
-import type { StrengthLabel, Structure } from './strength'
-import { ELEMENT_PLAIN } from './plain'
+import type { Element } from '../../core/ganzhi/index.ts'
+import type { Lang } from '../../i18n/lang.ts'
+import type { StrengthLabel, Structure } from './strength.ts'
+import { ELEMENT_PLAIN } from './plain.ts'
 
 export interface PlainAnalysisWords {
   strengthTitle: string

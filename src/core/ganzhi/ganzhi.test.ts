@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { chartPairs, findFrames, fullPunishments, interact, PAIR_KINDS, pairRelations, parseChart, parsePillar, tenGod, type Branch, type Pillar } from '.'
-import { natalInteractions } from '../../arts/bazi/natal'
-import type { PillarKey, SimplePillar } from '../../arts/bazi/pillars'
-import { relationsOf } from '../../arts/saju/relations'
-import { combines } from '../../arts/liuyao/liuyao'
-import { tenGod as exportTenGod } from '../../arts/bazi/claude/derive'
+import { natalInteractions } from '../../arts/bazi/natal.ts'
+import type { PillarKey, SimplePillar } from '../../arts/bazi/pillars.ts'
+import { relationsOf } from '../../arts/saju/relations.ts'
+import { combines } from '../../arts/liuyao/liuyao.ts'
+import { tenGod as exportTenGod } from '../../arts/bazi/claude/derive.ts'
 
 const P = (gz: string): Pillar => parsePillar(gz)
 const chart = (year: string, month: string, day: string, hour: string): SimplePillar[] =>

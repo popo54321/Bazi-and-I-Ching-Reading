@@ -1,11 +1,11 @@
 // Numerology's lucky colours and numbers: the Life Path and Birthday numbers for a
 // person, and the personal day number for a day (lucky/forPerson.ts gathers every art's).
-import type { GdPerson } from '../../calendar/gooddays/person'
-import type { YMD } from '../../core/time'
-import { sw, type ArtLuck, type Swatch } from '../../lucky/lucky'
-import { personalDay } from './numerology'
-import { DAY_SUITS } from './texts'
-import { DAY_SUITS_TH } from './texts.th'
+import type { GdPerson } from '../../calendar/gooddays/person.ts'
+import type { YMD } from '../../core/time/index.ts'
+import { sw, type ArtLuck, type Swatch } from '../../lucky/lucky.ts'
+import { personalDay } from './numerology.ts'
+import { DAY_SUITS } from './texts.ts'
+import { DAY_SUITS_TH } from './texts.th.ts'
 
 /** Colours often given for the numbers 1–9 in Western numerology; books differ. */
 const NUM_COLOUR: Record<number, Swatch> = {
@@ -14,7 +14,7 @@ const NUM_COLOUR: Record<number, Swatch> = {
 }
 const single = (n: number): number => (n > 9 ? single(String(n).split('').reduce((a, d) => a + Number(d), 0)) : n)
 
-export function numerologyLuck(lifePath: number, birthday: number): ArtLuck {
+function numerologyLuck(lifePath: number, birthday: number): ArtLuck {
   const lp = single(lifePath)
   const bd = single(birthday)
   return {
@@ -30,7 +30,7 @@ export function numerologyLuck(lifePath: number, birthday: number): ArtLuck {
 }
 
 /** Today's numerology colour for one person: their personal day number (personal month + the day). */
-export function numerologyDayLuck(personalDayValue: number): ArtLuck {
+function numerologyDayLuck(personalDayValue: number): ArtLuck {
   const n = single(personalDayValue)
   return {
     art: 'numerology',

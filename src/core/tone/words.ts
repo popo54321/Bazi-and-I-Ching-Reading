@@ -1,7 +1,7 @@
 // The "good or bad" vocabularies and the words each page shows for them, in
 // English and Thai. Pages whose words differ keep their own table here, so no
 // page's wording changes (docs/architecture.md, PR 6).
-import type { Lang, Tr } from '../../i18n/lang'
+import type { Lang, Tr } from '../../i18n/lang.ts'
 
 /** A day's grade on Good days and Today. */
 export type Grade = 'Excellent' | 'Good' | 'Fair' | 'Avoid'

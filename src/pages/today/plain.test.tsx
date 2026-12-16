@@ -8,10 +8,10 @@ vi.hoisted(() => {
   vi.setSystemTime(new Date('2026-12-15T05:00:00Z'))
 })
 import { renderToString } from 'react-dom/server'
-import TodayPage from './TodayPage'
-import { HOUR_ADVICE, plainUse, slotWords, splitBest } from './plainToday'
-import { PEOPLE, inLang, savePeople } from '../../golden/fixtures'
-import type { Lang } from '../../i18n/lang'
+import TodayPage from './TodayPage.tsx'
+import { HOUR_ADVICE, plainUse, slotWords, splitBest } from './plainToday.ts'
+import { PEOPLE, inLang, savePeople } from '../../golden/fixtures.ts'
+import type { Lang } from '../../i18n/lang.ts'
 
 /** Classes that mark a small grey note, where the arts' terms may sit. */
 const NOTE = /\b(today-term|luck-term|muted)\b/

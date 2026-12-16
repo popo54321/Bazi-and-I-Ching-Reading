@@ -3,15 +3,15 @@
 // sit beside them in small grey type or under "Details". The copied text for an
 // AI chat keeps the classic English in words.ts, so it does not change.
 // Thai is in plainWords.th.ts with the same shape.
-import type { Lang } from '../../i18n/lang'
-import type { Relative } from './terms'
-import { EN } from './words'
-import type { KeyName, LiuyaoWords } from './words.types'
-import { VIEW_TH } from './plainWords.th'
-import { TH } from './words.th'
-import type { YaoView } from './plainWords.types'
+import type { Lang } from '../../i18n/lang.ts'
+import type { Relative } from './terms.ts'
+import { EN } from './words.ts'
+import type { KeyName, LiuyaoWords } from './words.types.ts'
+import { VIEW_TH } from './plainWords.th.ts'
+import { TH } from './words.th.ts'
+import type { YaoView } from './plainWords.types.ts'
 
-export type { YaoView } from './plainWords.types'
+export type { YaoView } from './plainWords.types.ts'
 
 export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
@@ -23,7 +23,7 @@ const REL_EN: Record<Relative, string> = {
   官鬼: 'work and worries',
 }
 
-export const VIEW_EN: YaoView = {
+const VIEW_EN: YaoView = {
   rel: REL_EN,
   spirit: { 青龍: 'good news', 朱雀: 'talk and gossip', 勾陳: 'delays', 螣蛇: 'worry', 白虎: 'harm and loss', 玄武: 'secrets' },
   mark: { you: 'You', them: 'Them', moving: 'Changing', empty: 'Not yet', key: 'Your question' },
@@ -53,7 +53,7 @@ export const VIEW_EN: YaoView = {
 const name = (k: KeyName) => (k.world ? 'Your own line' : `The line for ${REL_EN[k.relative as Relative]}`)
 
 /** The judgement in everyday words, for the screen. Same shape and weights as EN. */
-export const PLAIN_EN: LiuyaoWords = {
+const PLAIN_EN: LiuyaoWords = {
   element: EN.element,
   // Getters, as in words.ts: the tables in liuyao.ts may not be ready when this file first runs.
   get relative() {

@@ -1,21 +1,20 @@
 // The calendar export: one Markdown document for Claude to read, with a person's birth
 // details, each chosen art's profile, the periods and a day-by-day calendar over a range.
 // Every number comes from the arts' own calculation and text functions.
-import { PURPOSES } from '../../calendar/purposes'
-import { findDays, rankDays } from '../../calendar/gooddays/finder'
-import { gdPerson } from '../../calendar/gooddays/person'
-import { ART_NAMES } from '../../calendar/gooddays/types'
-import type { ArtExport, ArtState } from './arts/types'
-import { demote, offsetLabel, pickPlace, readingText, type ExportCtx, type ExportPerson, type PlaceChoice } from './context'
-import { dashList as list } from '../../core/text'
-import { daysInMonth, isoOf, pad2, type YMD } from '../../core/time'
-import { MAX_DAYS, WEEKDAY, daysBetween, monthsOf, spanDays } from './range'
-import { ARTS, ORDER } from '../../arts/registry'
-import type { ArtId } from '../../arts/types'
+import { PURPOSES } from '../../calendar/purposes.ts'
+import { findDays, rankDays } from '../../calendar/gooddays/finder.ts'
+import { gdPerson } from '../../calendar/gooddays/person.ts'
+import { ART_NAMES } from '../../calendar/gooddays/types.ts'
+import type { ArtExport, ArtState } from './arts/types.ts'
+import { demote, offsetLabel, pickPlace, readingText, type ExportCtx, type ExportPerson, type PlaceChoice } from './context.ts'
+import { dashList as list } from '../../core/text/index.ts'
+import { daysInMonth, isoOf, pad2, type YMD } from '../../core/time/index.ts'
+import { MAX_DAYS, WEEKDAY, daysBetween, monthsOf, spanDays } from './range.ts'
+import { ARTS, ORDER } from '../../arts/registry.ts'
+import type { ArtId } from '../../arts/types.ts'
 
 /** The arts in the app's group order (Chinese, Japanese, Korean, Thai, Indian, Western). */
 export const EXPORT_ARTS: ArtExport[] = ORDER.culture.map((id) => ARTS[id].export)
-export const artExport = (id: ArtId) => ARTS[id].export
 
 export interface Include {
   /** Each art's full chart data (its "Copy chart data" text). */

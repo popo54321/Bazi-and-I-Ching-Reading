@@ -1,4 +1,4 @@
-import type { Palace, Relation, Star } from './ninestar'
+import type { Palace, Relation, Star } from './ninestar.ts'
 
 export interface StarText {
   nature: string

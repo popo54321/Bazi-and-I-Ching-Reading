@@ -3,19 +3,19 @@
 // Tara Bala and Chandra Bala for the person, the season bars on weddings and house-warming
 // (Kharmas, Chaturmas, Adhika masa, Venus or Jupiter combust), Panchaka, and the best window of
 // the day in good choghadiya (or Abhijit), clear of Rahu Kalam, Yamaganda, Gulika and Vishti (Bhadra).
-import { ABHIJIT_USE, CHOG_USE, RAHU_KALAM_USE } from '../../calendar/gooddays/hourUse'
-import { TARAS, panchangMonth, personalDay, type Limb, type PanchangDay } from './panchang'
-import { fmtTime, siderealLon, sunMoon } from './vedic'
-import { sunDay } from '../../calendar/gooddays/sun'
-import { Tally, type ArtDay, type DayCtx, type Place, type SlotRating, type TimeSlot } from '../../calendar/gooddays/types'
-import { forPurpose, ruleId } from '../../calendar/purposes'
-import { gdWords } from '../../calendar/gooddays/wordSet'
-import { appendText } from '../../calendar/gooddays/term'
-import type { ChogNote, NakClass, VedicBar, VedicGdWords } from './goodDaysWords'
-import { WAKING, addDays } from '../../core/time'
+import { ABHIJIT_USE, CHOG_USE, RAHU_KALAM_USE } from '../../calendar/gooddays/hourUse.ts'
+import { TARAS, panchangMonth, personalDay, type Limb, type PanchangDay } from './panchang.ts'
+import { fmtTime, siderealLon, sunMoon } from './vedic.ts'
+import { sunDay } from '../../calendar/gooddays/sun.ts'
+import { Tally, type ArtDay, type DayCtx, type Place, type SlotRating, type TimeSlot } from '../../calendar/gooddays/types.ts'
+import { forPurpose, ruleId } from '../../calendar/purposes.ts'
+import { gdWords } from '../../calendar/gooddays/wordSet.ts'
+import { appendText } from '../../calendar/gooddays/term.ts'
+import type { ChogNote, NakClass, VedicBar, VedicGdWords } from './goodDaysWords.ts'
+import { WAKING, addDays } from '../../core/time/index.ts'
 
 const cache = new Map<string, PanchangDay[]>()
-export function panchangDay(d: { year: number; month: number; day: number }, place: Place): PanchangDay {
+function panchangDay(d: { year: number; month: number; day: number }, place: Place): PanchangDay {
   const k = `${place.latitude},${place.longitude},${place.timeZone},${d.year}-${d.month}`
   let days = cache.get(k)
   if (!days) {

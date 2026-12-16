@@ -1,8 +1,8 @@
 // "Install the app" button with the steps each kind of phone needs.
 import { useState } from 'react'
-import { useLang, pick } from '../i18n/lang'
-import { promptInstall, useInstallState } from './install'
-import { INSTALL_WORDS as W } from './words'
+import { useLang, pick } from '../i18n/lang.ts'
+import { promptInstall, useInstallState } from './install.ts'
+import { INSTALL_WORDS as W } from './words.ts'
 
 export default function InstallButton({ compact = false }: { compact?: boolean }) {
   const state = useInstallState()

@@ -10,26 +10,26 @@ export interface LiuyaoPageWords {
   solidLine: string
   brokenLine: string
   copyTheCast: string
-  pickADateAnd: string
+  pickDateTime: string
   enterAllSixThrows: string
   threeCoinsAYes: string
   askOneQuestionThen: string
-  thisIsTheI: string
+  najiaIntro: string
   yourQuestionOptionalKept: string
-  willIGetThis: string
+  questionExample: string
   kindOfQuestion: string
   timeYouAsk: string
   now: string
-  throwTheCoinsFor: string
+  throwForMe: string
   iThrewRealCoins: string
   holdThreeCoinsThink: string
   throw: (x: string | number) => string
   bottom: string
   top: string
-  throw2: (x: string | number, x2: string | number, x3: string | number) => string
+  throwN: (x: string | number, x2: string | number, x3: string | number) => string
   noHeadsABroken: string
   readMyThrows: string
   howTheReadingWorks: string
-  pastCastsInThis: string
+  pastCasts: string
   clearHistory: string
 }

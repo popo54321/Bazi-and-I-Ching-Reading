@@ -1,6 +1,6 @@
 // Bazi's light part for the registry: its culture, the names each page gives it and its look (the
 // app's own look). No art code, so arts/base.ts can read it without pulling in the art.
-import type { ArtBase } from '../base.types'
+import type { ArtBase } from '../base.types.ts'
 
 const CHINESE_SERIF = "'Noto Serif SC', 'Noto Serif TC', 'Songti SC', 'SimSun', serif"
 

@@ -1,16 +1,16 @@
 // Thai words for the Korean Saju reading. Same shape as EN in words.ts.
 // Korean terms stay in Hangul and Hanja in the detailed reading, as in English;
 // plain mode is everyday Thai with no foreign script.
-import { thaiList } from '../../i18n/thai'
-import type { PillarKey } from '../bazi/pillars'
-import type { Structure } from '../bazi/strength'
-import type { Verdict } from '../bazi/flow'
-import { STEM_INFO, type Branch, type Element, type Stem, type TenGod } from '../../core/ganzhi'
-import { BRANCH_TTI, GROUP_KO, STAGE_KO, elKo, godKo, gzKo, stageKo } from './korean'
-import type { FlowLink, SajuRelation } from './relations'
-import type { Shinsal12, ShinsalBasis, ShinsalNote } from './sinsal'
-import { PILLAR_KO } from './chart'
-import type { LuckLine, SajuWords, Season } from './words.types'
+import { thaiList } from '../../i18n/thai.ts'
+import type { PillarKey } from '../bazi/pillars.ts'
+import type { Structure } from '../bazi/strength.ts'
+import type { Verdict } from '../bazi/flow.ts'
+import { STEM_INFO, type Branch, type Element, type Stem, type TenGod } from '../../core/ganzhi/index.ts'
+import { BRANCH_TTI, GROUP_KO, STAGE_KO, elKo, godKo, gzKo, stageKo } from './korean.ts'
+import type { FlowLink, SajuRelation } from './relations.ts'
+import type { Shinsal12, ShinsalBasis, ShinsalNote } from './sinsal.ts'
+import { PILLAR_KO } from './chart.ts'
+import type { LuckLine, SajuWords, Season } from './words.types.ts'
 
 const list = thaiList
 

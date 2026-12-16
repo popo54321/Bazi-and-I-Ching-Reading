@@ -2,8 +2,8 @@
 // English tables in texts.ts. Signs, houses and planets use the words Thai
 // astrology already uses (ราศีเมษ, ภพ, ดาวพฤหัสบดี, ฤกษ์), as in
 // src/arts/thai/words.th.ts; Sanskrit terms are written in Thai script.
-import type { Graha } from './vedic'
-import type { GrahaText, NakText, SignText } from './words.types'
+import type { Graha } from './vedic.ts'
+import type { GrahaText, NakText, SignText } from './words.types.ts'
 
 export const SIGN_TEXT_TH: SignText[] = [
   { element: 'ไฟ', quality: 'จรราศี', lagna: 'ตรงไปตรงมา ลงมือเร็ว และชอบนำหน้า เจออะไรก็ชนตรงๆ ฟื้นตัวเร็ว และทนรอไม่เก่ง', moon: 'อารมณ์มาเร็วไปเร็วและซื่อตรง รู้สึกอะไรก็พูดออกมาแล้วก็จบ ต้องมีอิสระและมีเรื่องท้าทายถึงจะรู้สึกมีชีวิตชีวา', sun: 'วิญญาณของผู้บุกเบิกที่อยากเริ่มก่อนและเป็นที่หนึ่ง ดาวอาทิตย์เป็นอุจในราศีนี้ ความมั่นใจและพลังใจจึงแรง' },
@@ -153,7 +153,7 @@ export const KARANA_GLOSS_TH: Record<string, string> = {
   Shakuni: 'เหมาะกับการรักษาโรคและการวางแผน', Chatushpada: 'เหมาะกับงานเกี่ยวกับสัตว์และที่ดิน', Naga: 'แข็งและแรง เหมาะกับงานที่ต้องเด็ดขาดหรืองานยาก', Kimstughna: 'เหมาะกับงานมงคลและการให้ทาน',
 }
 
-export const TITHI_NAME_TH = ['ประติปทา', 'ทวิตียา', 'ตฤตียา', 'จตุรถี', 'ปัญจมี', 'ษัษฐี', 'สัปตมี', 'อัษฏมี', 'นวมี', 'ทศมี', 'เอกาทศี', 'ทวาทศี', 'ตรโยทศี', 'จตุรทศี']
+const TITHI_NAME_TH = ['ประติปทา', 'ทวิตียา', 'ตฤตียา', 'จตุรถี', 'ปัญจมี', 'ษัษฐี', 'สัปตมี', 'อัษฏมี', 'นวมี', 'ทศมี', 'เอกาทศี', 'ทวาทศี', 'ตรโยทศี', 'จตุรทศี']
 export const tithiNameTh = (t: number) => (t === 15 ? 'ปูรณิมา' : t === 30 ? 'อมาวสยา' : TITHI_NAME_TH[(t - 1) % 15])
 
 export const VARA_TH = ['รวิวาร', 'โสมวาร', 'มังคลวาร', 'พุธวาร', 'คุรุวาร', 'ศุกรวาร', 'ศนิวาร']

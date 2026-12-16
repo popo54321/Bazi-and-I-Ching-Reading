@@ -1,5 +1,5 @@
 // The Ming Gua (命卦, life trigram) from the birth year, and the year of a year pillar.
-import { BRANCHES, STEMS, type Branch, type Stem } from '../../core/ganzhi'
+import { BRANCHES, STEMS, type Branch, type Stem } from '../../core/ganzhi/index.ts'
 
 // ---------- Ming Gua (命卦, life trigram) ----------
 

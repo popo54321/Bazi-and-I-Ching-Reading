@@ -1,16 +1,16 @@
 // Every word of the Western astrology reading, kept apart from the rules in
 // reading.ts. English is here; Thai is in words.th.ts with the same shape.
 // The reading code picks one set with pick(WESTERN_WORDS, lang).
-import { POINT_GLYPH, SIGN_GLYPH, fmtDeg, type Sign } from '../../astro/ephemeris'
-import type { Lang } from '../../i18n/lang'
-import { PLAIN_ELEMENT, PLAIN_FORCE, PLAIN_LINK, PLAIN_MODE, PLAIN_MOON_NEED, PLAIN_PHASE, PLAIN_POINT, PLAIN_TRANSIT_VERB } from './plainTexts'
-import { ASPECT_TEXT, DIGNITY_TEXT, ELEMENT_TEXT, HOUSE_TEXT, MODALITY_TEXT, POINT_TEXT, SIGN_TEXT } from './texts'
-import { HOUR_USE, QUARTER } from './westernDays'
-import { TH } from './words.th'
-import { andList as list } from '../../core/text'
-import type { Key, WesternWords } from './words.types'
+import { POINT_GLYPH, SIGN_GLYPH, fmtDeg, type Sign } from '../../astro/ephemeris.ts'
+import type { Lang } from '../../i18n/lang.ts'
+import { PLAIN_ELEMENT, PLAIN_FORCE, PLAIN_LINK, PLAIN_MODE, PLAIN_MOON_NEED, PLAIN_PHASE, PLAIN_POINT, PLAIN_TRANSIT_VERB } from './plainTexts.ts'
+import { ASPECT_TEXT, DIGNITY_TEXT, ELEMENT_TEXT, HOUSE_TEXT, MODALITY_TEXT, POINT_TEXT, SIGN_TEXT } from './texts.ts'
+import { HOUR_USE, QUARTER } from './westernDays.ts'
+import { TH } from './words.th.ts'
+import { andList as list } from '../../core/text/index.ts'
+import type { Key, WesternWords } from './words.types.ts'
 
-export type { Key, Deg, SignText, AspectFacts, WesternWords } from './words.types'
+export type { Key, AspectFacts, WesternWords } from './words.types.ts'
 
 const kwOf = (x: string) => x.replace(/, ([^,]+)$/, ' and $1')
 const kw = (s: Sign) => kwOf(SIGN_TEXT[s].keywords)

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart } from '../../chart/engine/chart'
+import { computeChart } from '../../chart/engine/chart.ts'
 import {
   ageOn,
   chaldeanBirth,
@@ -18,11 +18,11 @@ import {
   transitAt,
   universalDay,
   universalYear,
-} from './numerology'
-import { kalakini, phoneCheck, plateCheck, thaiName } from './thaiNumbers'
-import { numerologyChart, numerologyReading, numerologyText } from './reading'
-import { THAI_PAIR, THAI_TOTAL } from './thaiTexts'
-import { cheiroCompound } from './texts'
+} from './numerology.ts'
+import { kalakini, phoneCheck, plateCheck, thaiName } from './thaiNumbers.ts'
+import { numerologyChart, numerologyReading, numerologyText } from './reading.ts'
+import { THAI_PAIR, THAI_TOTAL } from './thaiTexts.ts'
+import { cheiroCompound } from './texts.ts'
 
 describe('reduction, master numbers and karmic debt', () => {
   it('keeps 11, 22 and 33 and records karmic debts on the way down', () => {
@@ -231,7 +231,7 @@ describe("Po's numbers", () => {
 
 describe('numerology calendar', () => {
   it('marks Personal Days against the Life Path', async () => {
-    const { numerologyMonth, dayFeel } = await import('./calendarDays')
+    const { numerologyMonth, dayFeel } = await import('./calendarDays.ts')
     const birth = { year: 1994, month: 4, day: 15 }
     const days = numerologyMonth(2026, 12, { birth, date: dateNumbers(birth) })
     expect(days).toHaveLength(31)

@@ -1,6 +1,6 @@
 // The twelve Chinese double hours (時辰) laid over the civil day, for the Good days scorers that
 // split a day into them (Bazi, Korean Saju, Zi Wei and Flying Stars).
-import { BRANCHES, type Branch } from '../../core/ganzhi'
+import { BRANCHES, type Branch } from '../../core/ganzhi/index.ts'
 
 /** One piece of a double hour inside the civil day. */
 export interface HourPiece {

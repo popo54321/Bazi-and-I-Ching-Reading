@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { HEXAGRAMS } from '../plum/data'
-import { castYao, judge, najia, palaceOf, throwValue, tossCoins, voidOf } from './liuyao'
+import { HEXAGRAMS } from '../plum/data.ts'
+import { castYao, judge, najia, palaceOf, throwValue, tossCoins, voidOf } from './liuyao.ts'
 
 const at = { year: 2026, month: 12, day: 15, hour: 10, minute: 0 }
 const hex = (name: string) => HEXAGRAMS.find((h) => h.fullZh === name)!
@@ -63,7 +63,7 @@ describe('六爻', () => {
 
 describe('六爻 page text', () => {
   it('writes the cast as plain text, top line first', async () => {
-    const { yaoText } = await import('./text')
+    const { yaoText } = await import('./text.ts')
     const c = castYao([7, 8, 7, 6, 8, 8], at)
     const t = yaoText(c, judge(c, 'career'), 'New job?')
     expect(t).toContain('六爻 cast: New job?')

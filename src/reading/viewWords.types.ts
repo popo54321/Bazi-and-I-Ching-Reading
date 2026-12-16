@@ -2,7 +2,7 @@
 // need not import each other.
 
 export interface ReadingViewWords {
-  howToShowThe: string
+  howToShow: string
   plainEnglish: string
   fullDetail: string
   yourReading: string

@@ -1,13 +1,13 @@
 // Western astrology on the Year ahead page: each month's slow transits to the birth chart,
 // and the dates in the window when a planet returns, the birthday comes or Mercury turns
 // retrograde. yearAhead.ts reads these through the registry (ARTS.western.yearAhead).
-import type { GdPerson } from '../../calendar/gooddays/person'
-import type { Tone } from '../../core/tone'
-import { msOf, ymdOf } from '../../yearahead/dates'
-import type { ArtMonth, YaEvent } from '../../yearahead/types'
-import type { YaWords } from '../../yearahead/words.types'
-import { returns, transits, type Aspect } from './western'
-import { retroPeriods } from './westernDays'
+import type { GdPerson } from '../../calendar/gooddays/person.ts'
+import type { Tone } from '../../core/tone/index.ts'
+import { msOf, ymdOf } from '../../yearahead/dates.ts'
+import type { ArtMonth, YaEvent } from '../../yearahead/types.ts'
+import type { YaWords } from '../../yearahead/words.types.ts'
+import { returns, transits, type Aspect } from './western.ts'
+import { retroPeriods } from './westernDays.ts'
 
 const PERSONAL = new Set(['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Ascendant', 'Midheaven'])
 const SLOW = new Set(['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'])

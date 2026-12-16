@@ -1,9 +1,9 @@
-import { useLang, pick } from '../../i18n/lang'
-import NumberCheck from './NumberCheck'
-import type { numerologyChart } from './reading'
-import { THAI_TABLE } from './thaiNumbers'
-import type { NumerologyWords } from './words'
-import { NUMEROLOGY_VIEW_WORDS as W } from './viewWords'
+import { useLang, pick } from '../../i18n/lang.ts'
+import NumberCheck from './NumberCheck.tsx'
+import type { numerologyChart } from './reading.ts'
+import { THAI_TABLE } from './thaiNumbers.ts'
+import type { NumerologyWords } from './words.ts'
+import { NUMEROLOGY_VIEW_WORDS as W } from './viewWords.ts'
 
 /** Thai name numbers: each letter's value, the whole name, the กาลกิณี letters, the letter table and the number check. */
 export default function ThaiCard({ c, w }: { c: ReturnType<typeof numerologyChart>; w: NumerologyWords }) {

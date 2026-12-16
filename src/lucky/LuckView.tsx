@@ -1,10 +1,10 @@
-import { tr, pick } from '../i18n/lang'
-import type { ArtLuck } from './lucky'
+import { tr, pick } from '../i18n/lang.ts'
+import type { ArtLuck } from './lucky.ts'
 import './lucky.css'
-import { LUCK_VIEW_WORDS as W } from './viewWords'
+import { LUCK_VIEW_WORDS as W } from './viewWords.ts'
 
 /** One art’s lucky colours and numbers, occasion by occasion. */
-export function LuckCard({ luck }: { luck: ArtLuck }) {
+function LuckCard({ luck }: { luck: ArtLuck }) {
   return (
     <section className="card luck-card">
       <h3>

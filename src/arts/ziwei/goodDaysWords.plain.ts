@@ -1,11 +1,11 @@
 // Plain English for Zi Wei Dou Shu on the Good days screen (ROADMAP 8e). Same shape as ZIWEI_GD_EN:
 // each reason leads with everyday words, and the art's own term follows after the TERM mark
 // (src/calendar/gooddays/term.ts). Entries left as ZIWEI_GD_EN were plain already.
-import { BRANCH_INFO, type Branch } from '../../core/ganzhi'
-import { addTerm, cap, pt, termOf, textOf, withTerm } from '../../calendar/gooddays/term'
-import type { PalaceName } from './chart'
-import { ZIWEI_GD_EN, type ZiweiGdWords } from './goodDaysWords'
-import type { Hua } from './stars'
+import { BRANCH_INFO, type Branch } from '../../core/ganzhi/index.ts'
+import { addTerm, cap, pt, termOf, textOf, withTerm } from '../../calendar/gooddays/term.ts'
+import type { PalaceName } from './chart.ts'
+import { ZIWEI_GD_EN, type ZiweiGdWords } from './goodDaysWords.ts'
+import type { Hua } from './stars.ts'
 
 const animal = (b: Branch) => BRANCH_INFO[b].animal
 /** The 子 hour's two halves, in words. */

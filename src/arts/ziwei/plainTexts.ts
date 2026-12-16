@@ -1,9 +1,9 @@
 // Everyday-English building blocks for the plain mode of a Zi Wei reading.
 // No art terms, no Chinese script: these are read by people who have never heard of Zi Wei.
-import type { Pattern } from './patterns'
-import { MAIN_STAR_TEXT, PALACE_TEXT } from './texts'
-import type { PalaceName } from './chart'
-import type { MainStar } from './stars'
+import type { Pattern } from './patterns.ts'
+import { MAIN_STAR_TEXT, PALACE_TEXT } from './texts.ts'
+import type { PalaceName } from './chart.ts'
+import type { MainStar } from './stars.ts'
 
 export interface PlainStar {
   /** A short picture of the person, used after "you're" ("a natural leader"). */

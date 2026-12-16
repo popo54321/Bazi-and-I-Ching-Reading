@@ -9,15 +9,15 @@ vi.hoisted(() => {
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(new Date('2026-12-15T05:00:00Z'))
 })
-import { dayEvents } from '../pages/gooddays/calendarFile'
-import { rankDays } from '../calendar/gooddays/finder'
-import { TERM } from '../calendar/gooddays/term'
-import { ART_ORDER } from '../calendar/gooddays/types'
-import { toIcs } from '../pages/gooddays/ics'
-import { purposeById } from '../calendar/purposes'
-import { BANGKOK } from '../arts/vedic/panchang'
-import { LANGS, TODAY, head } from './fixtures'
-import { PURPOSE_IDS, dayText, rankedText, run } from './gooddaysText'
+import { dayEvents } from '../pages/gooddays/calendarFile.ts'
+import { rankDays } from '../calendar/gooddays/finder.ts'
+import { TERM } from '../calendar/gooddays/term.ts'
+import { ART_ORDER } from '../calendar/gooddays/types.ts'
+import { toIcs } from '../pages/gooddays/ics.ts'
+import { purposeById } from '../calendar/purposes.ts'
+import { BANGKOK } from '../arts/vedic/panchang.ts'
+import { LANGS, TODAY, head } from './fixtures.ts'
+import { PURPOSE_IDS, dayText, rankedText, run } from './gooddaysText.ts'
 
 /** A term after its words, up to the next field (" | ") or the end of the line. */
 const TERM_RE = new RegExp(`${TERM}([^|\\n]*?)(?= \\| |$)`, 'gm')

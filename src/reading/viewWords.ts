@@ -1,11 +1,9 @@
 // The English words of the reading view. The Thai is in viewWords.th.ts.
-import type { ReadingViewWords } from './viewWords.types'
-import { TH } from './viewWords.th'
+import type { ReadingViewWords } from './viewWords.types.ts'
+import { TH } from './viewWords.th.ts'
 
-export type { ReadingViewWords } from './viewWords.types'
-
-export const EN: ReadingViewWords = {
-  howToShowThe: 'How to show the reading',
+const EN: ReadingViewWords = {
+  howToShow: 'How to show the reading',
   plainEnglish: 'Plain English',
   fullDetail: 'Full detail',
   yourReading: 'Your reading',

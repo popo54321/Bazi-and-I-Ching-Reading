@@ -1,7 +1,7 @@
 // Interactions inside the natal chart: combinations, clashes, harms, punishments and frames
 // between the four pillars, with the chart's own words for each.
-import { chartPairs, findFrames, fullPunishments, type Branch, type PairKind } from '../../core/ganzhi'
-import type { PillarKey, SimplePillar } from './pillars'
+import { chartPairs, findFrames, fullPunishments, type Branch, type PairKind } from '../../core/ganzhi/index.ts'
+import type { PillarKey, SimplePillar } from './pillars.ts'
 
 // ---------- Interactions inside the natal chart ----------
 

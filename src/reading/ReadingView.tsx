@@ -1,8 +1,8 @@
-import type { Reading, ReadingSection } from './types'
-import { useReadingMode } from './readingMode'
-import { pick } from '../i18n/lang'
+import type { Reading, ReadingSection } from './types.ts'
+import { useReadingMode } from './readingMode.ts'
+import { pick } from '../i18n/lang.ts'
 import './reading.css'
-import { READING_VIEW_WORDS as W } from './viewWords'
+import { READING_VIEW_WORDS as W } from './viewWords.ts'
 
 function Detail({ s }: { s: ReadingSection }) {
   return (
@@ -21,10 +21,10 @@ function Detail({ s }: { s: ReadingSection }) {
   )
 }
 
-export function ModeSwitch() {
+function ModeSwitch() {
   const [mode, setMode] = useReadingMode()
   return (
-    <div className="mode-switch small" role="group" aria-label={pick(W).howToShowThe}>
+    <div className="mode-switch small" role="group" aria-label={pick(W).howToShow}>
       <button type="button" className={mode === 'plain' ? 'on' : ''} aria-pressed={mode === 'plain'} onClick={() => setMode('plain')}>
         {pick(W).plainEnglish}
       </button>

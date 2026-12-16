@@ -1,7 +1,7 @@
 // Zi Wei Dou Shu's Compatibility words in Thai (see matchWords.ts). Palaces are ตำหนัก, as in the
 // Zi Wei word set (texts.th.ts).
-import { HUA_TH, PALACE_TH } from './texts.th'
-import type { ZiweiMatchPlainWords, ZiweiMatchWords } from './matchWords'
+import { HUA_TH, PALACE_TH } from './texts.th.ts'
+import type { ZiweiMatchPlainWords, ZiweiMatchWords } from './matchWords.ts'
 
 export const ZIWEI_MATCH_TH: ZiweiMatchWords = {
   palaceGloss: (p) => PALACE_TH[p].en,

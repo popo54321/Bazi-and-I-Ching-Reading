@@ -12,6 +12,6 @@ export interface ThaiCalendarWords {
   watchesOfTheDay: string
   each1HourWatch: string
   forThisLunarMonth: string
-  moonSMansionThai: string
+  moonMansion: string
   planetsChangingSign: string
 }

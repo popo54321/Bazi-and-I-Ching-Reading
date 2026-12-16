@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import AtlasHome from './AtlasHome'
-import { GROUPS } from '../../systems/groups'
+import AtlasHome from './AtlasHome.tsx'
+import { GROUPS } from '../../systems/groups.ts'
 
 describe('Atlas home', () => {
   it('draws every culture as a place on the map and as a button', () => {

@@ -1,10 +1,10 @@
-import { pick } from '../../i18n/lang'
-import Fact from './Fact'
-import { isVowelAt, label, pythValue } from './numerology'
-import type { numerologyChart } from './reading'
-import type { NumerologyWords } from './words'
-import type { PlainNumerologyView } from './plainView'
-import { NUMEROLOGY_VIEW_WORDS as W } from './viewWords'
+import { pick } from '../../i18n/lang.ts'
+import Fact from './Fact.tsx'
+import { isVowelAt, label, pythValue } from './numerology.ts'
+import type { numerologyChart } from './reading.ts'
+import type { NumerologyWords } from './words.ts'
+import type { PlainNumerologyView } from './plainView.ts'
+import { NUMEROLOGY_VIEW_WORDS as W } from './viewWords.ts'
 
 type NumerologyChart = ReturnType<typeof numerologyChart>
 
@@ -57,7 +57,7 @@ export default function NameNumbers({ c, f, w, pv }: { c: NumerologyChart; f: No
         </div>
         <div className="nu-facts small">
           <Fact label={pv.lessons}>
-            {f.karmicLessons.length ? w.list(f.karmicLessons.map((n) => `${n} (${w.lessonBrief(n)})`)) : pick(W).none2}
+            {f.karmicLessons.length ? w.list(f.karmicLessons.map((n) => `${n} (${w.lessonBrief(n)})`)) : pick(W).noLessons}
           </Fact>
           <Fact label={pv.passion}>{w.list(f.hiddenPassion.map((n) => `${n} (${w.theme[n]})`))}</Fact>
           <Fact label={pv.subconscious}>{pv.subconsciousValue(f.subconscious)}</Fact>

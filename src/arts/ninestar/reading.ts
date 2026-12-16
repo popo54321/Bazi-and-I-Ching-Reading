@@ -1,4 +1,4 @@
-import type { Reading, ReadingSection } from '../../reading/types'
+import type { Reading, ReadingSection } from '../../reading/types.ts'
 import {
   FLIGHT,
   PALACE_EN,
@@ -13,10 +13,10 @@ import {
   type NineStarChart,
   type Palace,
   type Star,
-} from './ninestar'
-import { PALACE_TONE } from './texts'
-import { EN, NINESTAR_WORDS, type NineStarWords, type PeriodDirs } from './words'
-import { pick, type Lang } from '../../i18n/lang'
+} from './ninestar.ts'
+import { PALACE_TONE } from './texts.ts'
+import { EN, NINESTAR_WORDS, type NineStarWords, type PeriodDirs } from './words.ts'
+import { pick, type Lang } from '../../i18n/lang.ts'
 
 const list = EN.list
 export const starName = (s: Star, w: NineStarWords = EN) => `${STARS[s].ja} (${w.starEn[s]})`

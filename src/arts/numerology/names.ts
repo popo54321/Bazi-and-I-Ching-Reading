@@ -1,6 +1,6 @@
 // The full name at birth (and the name in use now) for each saved person, kept in this browser.
-import { KEYS, createStore, readJson, useStore, writeJson } from '../../core/store'
-import type { YRule } from './numerology'
+import { KEYS, createStore, readJson, useStore, writeJson } from '../../core/store/index.ts'
+import type { YRule } from './numerology.ts'
 
 export interface NameEntry {
   /** Full name at birth, as on the birth certificate. */

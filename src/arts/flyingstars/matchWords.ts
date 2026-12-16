@@ -1,11 +1,11 @@
 // Flying Stars feng shui's words on the Compatibility page: the Eight Mansions Gua match.
 // match/words.ts and match/plainView.ts take these fields into their word sets (MatchWords,
 // MatchPlainWords).
-import { PALACE_EN, type Palace } from '../../core/luoshu'
-import { andList as list } from '../../core/text'
-import type { Bond } from '../../match/kinds'
-import type { MansionStar } from './flyingstars'
-import { MANSION_TEXT } from './texts'
+import { PALACE_EN, type Palace } from '../../core/luoshu/index.ts'
+import { andList as list } from '../../core/text/index.ts'
+import type { Bond } from '../../match/kinds.ts'
+import type { MansionStar } from './flyingstars.ts'
+import { MANSION_TEXT } from './texts.ts'
 
 export interface FlyingStarsMatchWords {
   mansionMeet: (a: string, ka: number, b: string, kb: number, m: MansionStar) => string

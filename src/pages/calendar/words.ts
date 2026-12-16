@@ -1,10 +1,8 @@
 // The English words of the Calendar tab. The Thai is in words.th.ts.
-import type { CalendarPageWords } from './words.types'
-import { TH } from './words.th'
+import type { CalendarPageWords } from './words.types.ts'
+import { TH } from './words.th.ts'
 
-export type { CalendarPageWords } from './words.types'
-
-export const EN: CalendarPageWords = {
+const EN: CalendarPageWords = {
   calendarOf: 'Calendar of:',
   sunday: 'Sunday',
   monday: 'Monday',
@@ -14,8 +12,8 @@ export const EN: CalendarPageWords = {
   friday: 'Friday',
   saturday: 'Saturday',
   showYourDay: (when) => `Show your day: ${when}`,
-  yourDay: (when) => `Your day: ${when}`,
-  yourDay2: 'Your day',
+  yourDayWhen: (when) => `Your day: ${when}`,
+  yourDay: 'Your day',
   close: 'Close',
 }
 

@@ -1,8 +1,8 @@
 // Nine Star Ki's Read together words in Thai (see togetherWords.ts).
-import { thaiList as list } from '../../i18n/thai'
-import { PALACE_JA, STARS, type Palace } from './ninestar'
-import type { NineStarTogetherWords } from './togetherWords'
-import { TH as NS } from './words.th'
+import { thaiList as list } from '../../i18n/thai.ts'
+import { PALACE_JA, STARS, type Palace } from './ninestar.ts'
+import type { NineStarTogetherWords } from './togetherWords.ts'
+import { TH as NS } from './words.th.ts'
 
 /** "ทิศเหนือ", or the middle. */
 const dir = (p: Palace) => (p === 'C' ? 'ตรงกลาง' : `ทิศ${NS.palace[p]}`)

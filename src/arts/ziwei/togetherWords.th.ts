@@ -1,9 +1,9 @@
 // Zi Wei Dou Shu's Read together words in Thai (see togetherWords.ts). Palaces are named as the
 // art's own Thai word set names them (words.th.ts). zwStars and tam are also used by the notes in
 // systems/togetherWords.th.ts that compare Zi Wei with Bazi.
-import type { PalaceName } from './chart'
-import type { ZiweiTogetherWords, ZwMains } from './togetherWords'
-import { TH as ZW } from './words.th'
+import type { PalaceName } from './chart.ts'
+import type { ZiweiTogetherWords, ZwMains } from './togetherWords.ts'
+import { TH as ZW } from './words.th.ts'
 
 export const zwStars = (m: ZwMains) => (m.stars.length ? `${m.stars.join(' ')}${m.borrowed ? ' (ยืมจากตำหนักตรงข้าม)' : ''}` : 'ไม่มีดาวหลัก')
 export const tam = (p: PalaceName) => ZW.palaceLabel(p)

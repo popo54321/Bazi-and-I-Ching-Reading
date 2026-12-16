@@ -1,9 +1,9 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import { renderToString } from 'react-dom/server'
-import { computeChart } from '../../chart/engine/chart'
-import { gdPerson } from '../../calendar/gooddays/person'
-import YearAheadPage from './YearAheadPage'
-import { filterYear, monthTone, yearAhead, yearArts, type ArtMonth } from '../../yearahead/yearAhead'
+import { computeChart } from '../../chart/engine/chart.ts'
+import { gdPerson } from '../../calendar/gooddays/person.ts'
+import YearAheadPage from './YearAheadPage.tsx'
+import { filterYear, monthTone, yearAhead, yearArts, type ArtMonth } from '../../yearahead/yearAhead.ts'
 
 const mem = new Map<string, string>()
 beforeAll(() => {

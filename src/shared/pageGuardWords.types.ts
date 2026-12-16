@@ -2,7 +2,7 @@
 // need not import each other.
 
 export interface PageGuardWords {
-  thisPageHitAn: string
+  pageError: string
   theOtherTabsStill: string
   tryAgain: string
   resetThisPageS: string

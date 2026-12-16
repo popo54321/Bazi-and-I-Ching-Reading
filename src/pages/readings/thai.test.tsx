@@ -1,16 +1,16 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { renderToString } from 'react-dom/server'
-import { computeChart } from '../../chart/engine/chart'
-import AtlasHome from '../home/AtlasHome'
-import GroupPage from './GroupPage'
-import { GROUPS, groupText } from '../../systems/groups'
-import { SYSTEMS, systemText } from '../../systems/systems'
-import SystemsPage from './SystemsPage'
-import { readTogether } from '../../systems/together'
+import { computeChart } from '../../chart/engine/chart.ts'
+import AtlasHome from '../home/AtlasHome.tsx'
+import GroupPage from './GroupPage.tsx'
+import { GROUPS, groupText } from '../../systems/groups.ts'
+import { SYSTEMS, systemText } from '../../systems/systems.ts'
+import SystemsPage from './SystemsPage.tsx'
+import { readTogether } from '../../systems/together.ts'
 
 // Server rendering reads the language from the server snapshot (always English), so the page tests force Thai here.
-vi.mock('../../i18n/lang', async (orig) => {
-  const real = await orig<typeof import('../../i18n/lang')>()
+vi.mock('../../i18n/lang.ts', async (orig) => {
+  const real = await orig<typeof import('../../i18n/lang.ts')>()
   return { ...real, useLang: () => ['th', real.setLang] as const }
 })
 

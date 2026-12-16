@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react'
-import NumberInput from '../../shared/NumberInput'
-import type { ChartResult } from '../../chart/engine/chart'
-import { activePerson, usePeople } from '../../people/people'
-import ReadingView from '../../reading/ReadingView'
-import CopyText from '../../systems/CopyText'
-import { solarYearMonth } from '../../core/luoshu'
+import NumberInput from '../../shared/NumberInput.tsx'
+import type { ChartResult } from '../../chart/engine/chart.ts'
+import { activePerson, usePeople } from '../../people/people.ts'
+import ReadingView from '../../reading/ReadingView.tsx'
+import CopyText from '../../systems/CopyText.tsx'
+import { solarYearMonth } from '../../core/luoshu/index.ts'
 import {
   BAD_MANSIONS,
   GOOD_MANSIONS,
@@ -23,16 +23,16 @@ import {
   type MansionStar,
   type Palace,
   type Star,
-} from './flyingstars'
-import { MountainRing, NatalGrid } from './FsGrid'
-import { homeChart, loadHomes, newHomeId, readSectors, saveHomes, visitKinds, type Home, type Sector } from './home'
-import { chartSummary, flyingStarsReading, flyingStarsText } from './reading'
-import { PALACE_ZH } from './texts'
-import { FLYINGSTARS_WORDS } from './words'
-import { PLAIN_FS_VIEW, cellKind } from './plainView'
-import { pick, useLang } from '../../i18n/lang'
+} from './flyingstars.ts'
+import { MountainRing, NatalGrid } from './FsGrid.tsx'
+import { homeChart, loadHomes, newHomeId, readSectors, saveHomes, visitKinds, type Home, type Sector } from './home.ts'
+import { chartSummary, flyingStarsReading, flyingStarsText } from './reading.ts'
+import { PALACE_ZH } from './texts.ts'
+import { FLYINGSTARS_WORDS } from './words.ts'
+import { PLAIN_FS_VIEW, cellKind } from './plainView.ts'
+import { pick, useLang } from '../../i18n/lang.ts'
 import './flyingstars.css'
-import { FLYINGSTARS_VIEW_WORDS as W } from './viewWords'
+import { FLYINGSTARS_VIEW_WORDS as W } from './viewWords.ts'
 
 const PERIODS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as Star[]
 
@@ -105,7 +105,7 @@ export default function FlyingStarsView({ chart: base, name }: { chart: ChartRes
             today={today}
             onEdit={() => setEditing(open)}
             onDelete={() => {
-              if (!confirm(pick(W).remove(open.name))) return
+              if (!confirm(pick(W).removeConfirm(open.name))) return
               setHomes(homes.filter((h) => h.id !== open.id))
               setOpenId(null)
             }}
@@ -150,7 +150,7 @@ function KuaBody({ kua }: { kua: KuaProfile }) {
           {BAD_MANSIONS.map((m) => item(m, 'bad-text'))}
         </ul>
       </div>
-      <div className="fs-sgrid fs-kgrid" aria-label={pick(W).yourDirectionsSouthAt}>
+      <div className="fs-sgrid fs-kgrid" aria-label={pick(W).yourDirections}>
         {ROWS.flat().map((p) => {
           const m = at(p)
           const good = m && GOOD_MANSIONS.includes(m)
@@ -208,7 +208,7 @@ function HomeForm({ home, onSave, onCancel }: { home: Home; onSave: (h: Home) =>
           <input
             type="text"
             inputMode="numeric"
-            placeholder={pick(W).eG2019}
+            placeholder={pick(W).yearExample}
             value={yearText}
             onChange={(e) => {
               const t = e.target.value.replace(/\D/g, '').slice(0, 4)
@@ -293,7 +293,7 @@ function HomeChart({ home, kua, today, onEdit, onDelete }: { home: Home; kua: Ku
     <div className="fs-home">
       <p>
         <b>{pv.summary({ back: w.palace[c.sitting.palace], front: w.palace[c.facing.palace], from: start, to: start + 19 })}</b>{' '}
-        <button className="link" onClick={onEdit}>{pick(W).edit}</button> · <button className="link" onClick={onDelete}>{pick(W).remove2}</button>
+        <button className="link" onClick={onEdit}>{pick(W).edit}</button> · <button className="link" onClick={onDelete}>{pick(W).remove}</button>
         <span className="fs-term">{chartSummary(c, lang)}</span>
       </p>
       {c.formations.length > 0 && (

@@ -5,20 +5,20 @@
 // 원진) are in relations.ts, the 12신살, special 신살 and 삼재 in sinsal.ts, and 대운 and 세운 in
 // daeun.ts.
 import * as A from 'astronomy-engine'
-import type { ChartResult } from '../../chart/engine/chart'
-import { lifeStage } from '../../chart/engine/chart'
-import { chartForArt } from '../../chart/engine/artTime'
-import { STRUCTURE_OF, type Structure } from '../bazi/strength'
-import { kongWang } from '../bazi/stars'
-import type { PillarKey, SimplePillar } from '../bazi/pillars'
-import { CONTROLS, ELEMENTS, GENERATES, STEM_INFO, tenGod, type Branch, type Element, type Stem } from '../../core/ganzhi'
-import { daeunOf } from './daeun'
-import { JIJANGGAN, mainQi } from './korean'
-import { relationsOf } from './relations'
-import { samjaeBranches, shinsal12, specialShinsal } from './sinsal'
-import type { SajuPillar, Saryeong, StrengthKo, Yongsin, SajuChart } from './chart.types'
+import type { ChartResult } from '../../chart/engine/chart.ts'
+import { lifeStage } from '../../chart/engine/chart.ts'
+import { chartForArt } from '../../chart/engine/artTime.ts'
+import { STRUCTURE_OF, type Structure } from '../bazi/strength.ts'
+import { kongWang } from '../bazi/stars.ts'
+import type { PillarKey, SimplePillar } from '../bazi/pillars.ts'
+import { CONTROLS, ELEMENTS, GENERATES, STEM_INFO, tenGod, type Branch, type Element, type Stem } from '../../core/ganzhi/index.ts'
+import { daeunOf } from './daeun.ts'
+import { JIJANGGAN, mainQi } from './korean.ts'
+import { relationsOf } from './relations.ts'
+import { samjaeBranches, shinsal12, specialShinsal } from './sinsal.ts'
+import type { SajuPillar, Saryeong, StrengthKo, Yongsin, SajuChart } from './chart.types.ts'
 
-export type { SajuPillar, Saryeong, StrengthKo, Yongsin, SajuChart } from './chart.types'
+export type { StrengthKo, SajuChart } from './chart.types.ts'
 
 export const PILLAR_KO: Record<PillarKey, { ko: string; hanja: string; en: string; palace: string }> = {
   hour: { ko: '시주', hanja: '時柱', en: 'Hour', palace: 'children, ideas and later life' },
@@ -62,8 +62,8 @@ const supports = (dm: Stem, s: Stem) => {
   const g = STRUCTURE_OF[tenGod(dm, s)]
   return g === 'Companion' || g === 'Resource'
 }
-export const generatorOf = (e: Element): Element => ELEMENTS.find((x) => GENERATES[x] === e)!
-export const controllerOf = (e: Element): Element => ELEMENTS.find((x) => CONTROLS[x] === e)!
+const generatorOf = (e: Element): Element => ELEMENTS.find((x) => GENERATES[x] === e)!
+const controllerOf = (e: Element): Element => ELEMENTS.find((x) => CONTROLS[x] === e)!
 
 /** 월령 사령: which hidden stem of the month branch rules on the day of birth, counted from the month's 절. */
 function saryeongAt(utcMs: number, monthBranch: Branch): Saryeong | null {

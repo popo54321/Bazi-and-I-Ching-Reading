@@ -1,7 +1,7 @@
 // The shape of a worked-out numerology chart, as a type only, so the plain texts can name it
 // without importing reading.ts, which imports them.
-import type { chaldeanBirth, ChaldeanName, CycleNumber, DateNumbers, Essence, NameNumbers, Reduced, YMD, YRule } from './numerology'
-import type { Kalakini, ThaiName } from './thaiNumbers'
+import type { chaldeanBirth, ChaldeanName, CycleNumber, DateNumbers, Essence, NameNumbers, Reduced, YMD, YRule } from './numerology.ts'
+import type { Kalakini, ThaiName } from './thaiNumbers.ts'
 
 export interface NumerologyChart {
   birth: YMD

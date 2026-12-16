@@ -1,8 +1,8 @@
 // Plain words for the Western calendar's day cells and day detail (ROADMAP 8e):
 // the mood the Moon's sign gives a day, as a short word for the cell and a line
 // for the detail. The sign names and degrees stay as small notes or under "Details".
-import type { Lang } from '../../i18n/lang'
-import type { Sign } from '../../astro/ephemeris'
+import type { Lang } from '../../i18n/lang.ts'
+import type { Sign } from '../../astro/ephemeris.ts'
 
 export interface WesternCalendarWords {
   art: string

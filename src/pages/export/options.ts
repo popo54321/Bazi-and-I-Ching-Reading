@@ -1,14 +1,14 @@
 // The Export page's saved choices (arts, time frame, place, what to include)
 // and the small helpers its parts share.
-import type { PersonResult } from '../../people/usePerson'
-import type { NameEntry } from '../../arts/numerology/names'
-import type { ExportPerson, PlaceChoice } from '../../export/calendar/context'
-import { DEFAULT_INCLUDE, EXPORT_ARTS, type Include } from '../../export/calendar/document'
-import { PRESETS, presetRange, type PresetId } from '../../export/calendar/range'
-import { isoOf, type YMD } from '../../core/time'
-import { KEYS, readJson, writeJson } from '../../core/store'
-import { tr } from '../../i18n/lang'
-import type { ArtId } from '../../arts/types'
+import type { PersonResult } from '../../people/usePerson.ts'
+import type { NameEntry } from '../../arts/personData.ts'
+import type { ExportPerson, PlaceChoice } from '../../export/calendar/context.ts'
+import { DEFAULT_INCLUDE, EXPORT_ARTS, type Include } from '../../export/calendar/document.ts'
+import { PRESETS, presetRange, type PresetId } from '../../export/calendar/range.ts'
+import { isoOf, type YMD } from '../../core/time/index.ts'
+import { KEYS, readJson, writeJson } from '../../core/store/index.ts'
+import { tr } from '../../i18n/lang.ts'
+import type { ArtId } from '../../arts/types.ts'
 
 export const PRESET_TH: Record<PresetId, string> = {
   today: 'วันนี้',

@@ -8,7 +8,7 @@ export const BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未',
 export type Stem = (typeof STEMS)[number]
 export type Branch = (typeof BRANCHES)[number]
 export type Element = 'Wood' | 'Fire' | 'Earth' | 'Metal' | 'Water'
-export type Polarity = 'Yang' | 'Yin'
+type Polarity = 'Yang' | 'Yin'
 
 export const ELEMENTS: Element[] = ['Wood', 'Fire', 'Earth', 'Metal', 'Water']
 

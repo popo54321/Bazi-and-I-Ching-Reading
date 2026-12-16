@@ -5,8 +5,8 @@
 // count stops is the answer. Three numbers that come to mind can stand in for month,
 // day and hour.
 import { Solar } from 'lunar-typescript'
-import { BRANCHES, type Branch } from '../../core/ganzhi'
-import type { OracleTone } from '../../core/tone'
+import { BRANCHES, type Branch } from '../../core/ganzhi/index.ts'
+import type { OracleTone } from '../../core/tone/index.ts'
 
 export type PalaceName = '大安' | '留連' | '速喜' | '赤口' | '小吉' | '空亡'
 export type XlrTone = OracleTone

@@ -1,18 +1,18 @@
 // The 大六壬 page: the board for the moment of the question, with its lessons, transmissions and a first reading.
 import { useState } from 'react'
-import CopyText from '../../systems/CopyText'
-import { BRANCH_INFO, type Branch } from '../../core/ganzhi'
-import { Note } from '../../systems/PlainTerm'
-import { ANIMAL_TH } from '../../fortune/terms.th'
-import { LIUREN_PLAIN, LIUREN_VIEW } from './plainWords'
-import { pick, useLang } from '../../i18n/lang'
-import { castLiuren, GENERAL_NAME, leaning, type LiurenChart, type Moment } from './daliuren'
-import { liurenText } from './text'
-import { LIUREN_WORDS } from './words'
+import CopyText from '../../systems/CopyText.tsx'
+import { BRANCH_INFO, type Branch } from '../../core/ganzhi/index.ts'
+import { Note } from '../../systems/PlainTerm.tsx'
+import { ANIMAL_TH } from '../../fortune/terms.th.ts'
+import { LIUREN_PLAIN, LIUREN_VIEW } from './plainWords.ts'
+import { pick, useLang } from '../../i18n/lang.ts'
+import { castLiuren, GENERAL_NAME, leaning, type LiurenChart, type Moment } from './daliuren.ts'
+import { liurenText } from './text.ts'
+import { LIUREN_WORDS } from './words.ts'
 import '../plum/plum.css'
 import './daliuren.css'
-import { pad2 } from '../../core/time'
-import { DALIUREN_PAGE_WORDS as W } from './pageWords'
+import { pad2 } from '../../core/time/index.ts'
+import { DALIUREN_PAGE_WORDS as W } from './pageWords.ts'
 
 function nowMoment(): Moment {
   const d = new Date()
@@ -127,7 +127,7 @@ export function LiurenResult({ c, question }: { c: LiurenChart; question: string
           </p>
           <Plate c={c} />
           <p>
-            {pick(W).eachSquareShowsThe}
+            {pick(W).boardHelp}
           </p>
           {lang === 'th' ? (
             <p>
@@ -157,7 +157,7 @@ export default function DaLiuRenPage() {
   const doCast = () => {
     setError('')
     const m = fromLocal(when)
-    if (!m) return setError(pick(W).pickADateAnd)
+    if (!m) return setError(pick(W).pickDateTime)
     setCast({ c: castLiuren(m), question: question.trim() })
   }
   const c = cast?.c
@@ -201,7 +201,7 @@ export default function DaLiuRenPage() {
       {c && cast && <LiurenResult c={c} question={cast.question} />}
 
       <details className="card small yao-how">
-        <summary>{pick(W).howTheBoardIs}</summary>
+        <summary>{pick(W).howBoardIsSet}</summary>
         <p>
           {pick(W).inShortTheTime}
         </p>

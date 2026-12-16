@@ -1,8 +1,8 @@
 // Zi Wei Dou Shu's words on the Read together card (systems/togetherWords.ts puts them under
 // `ziwei`). zwStars and zwPalace are also used by the notes there that compare Zi Wei with Bazi.
-import type { PalaceName } from './chart'
-import type { MainStar } from './stars'
-import { PALACE_TEXT } from './texts'
+import type { PalaceName } from './chart.ts'
+import type { MainStar } from './stars.ts'
+import { PALACE_TEXT } from './texts.ts'
 
 /** A palace's main stars, or the opposite palace's when it has none. */
 export interface ZwMains {

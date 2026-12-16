@@ -4,5 +4,5 @@
 export interface CopyWords {
   copied: string
   copyChartData: string
-  pasteItIntoAny: string
+  pasteHint: string
 }

@@ -1,11 +1,11 @@
 // Text forms of Good days results, shared by the two Good days golden tests.
-import { findDays, rankDays, type DayResult } from '../calendar/gooddays/finder'
-import { hm, type ArtDay } from '../calendar/gooddays/types'
-import { purposeById } from '../calendar/purposes'
-import { tr } from '../i18n/lang'
-import { BANGKOK } from '../arts/vedic/panchang'
-import { PEOPLE, gdOf, inLang } from './fixtures'
-import type { ArtId } from '../arts/types'
+import { findDays, rankDays, type DayResult } from '../calendar/gooddays/finder.ts'
+import { hm, type ArtDay } from '../calendar/gooddays/types.ts'
+import { purposeById } from '../calendar/purposes.ts'
+import { tr } from '../i18n/lang.ts'
+import { BANGKOK } from '../arts/vedic/panchang.ts'
+import { PEOPLE, gdOf, inLang } from './fixtures.ts'
+import type { ArtId } from '../arts/types.ts'
 
 export const PURPOSE_IDS = ['any', 'wedding', 'move']
 const FROM = { year: 2027, month: 1, day: 1 }

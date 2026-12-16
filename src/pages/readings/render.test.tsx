@@ -2,11 +2,11 @@
 // HTML, to be sure nothing throws. localStorage is a simple in-memory stand-in.
 import { beforeAll, describe, expect, it } from 'vitest'
 import { renderToString } from 'react-dom/server'
-import { computeChart } from '../../chart/engine/chart'
-import CalendarPage from '../calendar/CalendarPage'
-import GroupPage from './GroupPage'
-import { GROUPS } from '../../systems/groups'
-import SystemsPage from './SystemsPage'
+import { computeChart } from '../../chart/engine/chart.ts'
+import CalendarPage from '../calendar/CalendarPage.tsx'
+import GroupPage from './GroupPage.tsx'
+import { GROUPS } from '../../systems/groups.ts'
+import SystemsPage from './SystemsPage.tsx'
 
 const mem = new Map<string, string>()
 beforeAll(() => {

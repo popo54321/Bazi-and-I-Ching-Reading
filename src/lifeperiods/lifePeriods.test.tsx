@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from 'vitest'
 import { renderToString } from 'react-dom/server'
-import { computeChart } from '../chart/engine/chart'
-import { lifePeriods } from './lifePeriods'
-import LifePeriodsView from './LifePeriodsView'
+import { computeChart } from '../chart/engine/chart.ts'
+import { lifePeriods } from './lifePeriods.ts'
+import LifePeriodsView from './LifePeriodsView.tsx'
 
 let lang: 'en' | 'th' = 'en'
-vi.mock('../i18n/lang', async (orig) => {
-  const real = await orig<typeof import('../i18n/lang')>()
+vi.mock('../i18n/lang.ts', async (orig) => {
+  const real = await orig<typeof import('../i18n/lang.ts')>()
   return { ...real, useLang: () => [lang, real.setLang] as const }
 })
 

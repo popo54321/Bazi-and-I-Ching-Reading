@@ -1,9 +1,9 @@
 // Every word of the Flying Stars reading, kept apart from the rules in
 // reading.ts and home.ts. English is here; Thai is in words.th.ts with the
 // same shape. The reading code picks one set with pick(FLYINGSTARS_WORDS, lang).
-import type { Lang } from '../../i18n/lang'
-import { mountainLabel, type MansionStar, type Palace } from './flyingstars'
-import { PLAIN_FORMATION, PLAIN_KUA, PLAIN_NOTES } from './plainTexts'
+import type { Lang } from '../../i18n/lang.ts'
+import { mountainLabel, type MansionStar, type Palace } from './flyingstars.ts'
+import { PLAIN_FORMATION, PLAIN_KUA, PLAIN_NOTES } from './plainTexts.ts'
 import {
   ELEMENT_CURE,
   FORMATION_TEXT,
@@ -18,12 +18,12 @@ import {
   SOLAR_MONTH_START,
   STAR_FS,
   TIMELINESS_TEXT,
-} from './texts'
-import { TH } from './words.th'
-import { andList as list } from '../../core/text'
-import type { GoodFor, FlyingStarsWords } from './words.types'
+} from './texts.ts'
+import { TH } from './words.th.ts'
+import { andList as list } from '../../core/text/index.ts'
+import type { GoodFor, FlyingStarsWords } from './words.types.ts'
 
-export type { Group, GoodFor, Activity, SectorFacts, AfflictionFacts, FlyingStarsWords } from './words.types'
+export type { GoodFor, Activity, FlyingStarsWords } from './words.types.ts'
 
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1)
 /** A bearing to one decimal place, "182.5°". */

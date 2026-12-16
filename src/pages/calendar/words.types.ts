@@ -11,7 +11,7 @@ export interface CalendarPageWords {
   friday: string
   saturday: string
   showYourDay: (when: string | number) => string
-  yourDay: (when: string | number) => string
-  yourDay2: string
+  yourDayWhen: (when: string | number) => string
+  yourDay: string
   close: string
 }

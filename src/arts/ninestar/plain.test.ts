@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart, type ChartInput } from '../../chart/engine/chart'
-import { plainProblems } from '../../reading/plainCheck'
-import { nineStarChart } from './ninestar'
-import { nineStarReading } from './reading'
+import { computeChart, type ChartInput } from '../../chart/engine/chart.ts'
+import { plainProblems } from '../../reading/plainCheck.ts'
+import { nineStarChart } from './ninestar.ts'
+import { nineStarReading } from './reading.ts'
 
 /** Nine Star Ki words a newcomer would not know. */
 const BANNED = [

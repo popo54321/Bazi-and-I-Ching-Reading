@@ -1,15 +1,15 @@
 // The "What for" list: every purpose is well formed, every art judges every purpose, and the arts'
 // own rules for the narrower purposes fire on the right days.
 import { describe, expect, it } from 'vitest'
-import { computeChart } from '../../chart/engine/chart'
-import { ACTIVITY_EN } from '../../core/almanac/almanac'
-import { PURPOSES, PURPOSE_GROUPS, forPurpose, purposeById, ruleId } from '../purposes'
-import { BANGKOK } from '../../arts/vedic/panchang'
-import { artDay } from './finder'
-import { gdPerson } from './person'
-import { pad2 } from '../../core/time'
-import { ART_ORDER, type ArtDay } from './types'
-import type { ArtId } from '../../arts/types'
+import { computeChart } from '../../chart/engine/chart.ts'
+import { ACTIVITY_EN } from '../../core/almanac/almanac.ts'
+import { PURPOSES, PURPOSE_GROUPS, forPurpose, purposeById, ruleId } from '../purposes.ts'
+import { BANGKOK } from '../../arts/vedic/panchang.ts'
+import { artDay } from './finder.ts'
+import { gdPerson } from './person.ts'
+import { pad2 } from '../../core/time/index.ts'
+import { ART_ORDER, type ArtDay } from './types.ts'
+import type { ArtId } from '../../arts/types.ts'
 
 const po = gdPerson(
   computeChart({ date: { year: 1994, month: 4, day: 15 }, time: { hour: 9, minute: 31 }, timeZone: 'Asia/Bangkok', longitude: 100.5, latitude: 13.75, gender: 'male', useTrueSolarTime: false, ziHourRule: 'next-day' }),

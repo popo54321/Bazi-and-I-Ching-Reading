@@ -1,13 +1,13 @@
 // Thai astrology's section of the calendar export, with the Thai calendar.
-import { byMonths, cached, type ExportPerson } from '../../export/calendar/context'
-import { WEEKDAY, type DayRef } from '../../export/calendar/range'
-import type { ArtExport } from '../../export/calendar/arts/types'
-import { dashList as list } from '../../core/text'
-import { isoOf } from '../../core/time'
-import { DAY_PLANET_EN, DAY_PLANET_TH, S, lunarEn, thaiChart, type ThaiChart } from './thai'
-import { thaiReading, thaiText } from './reading'
-import { KALA_TEXT, TAKSA_TEXT } from './texts'
-import { taksaFeel, thaiMonth, thaiTime, yamAttakan, type ThaiDay } from './thaiDays'
+import { byMonths, cached, type ExportPerson } from '../../export/calendar/context.ts'
+import { WEEKDAY, type DayRef } from '../../export/calendar/range.ts'
+import type { ArtExport } from '../../export/calendar/arts/types.ts'
+import { dashList as list } from '../../core/text/index.ts'
+import { isoOf } from '../../core/time/index.ts'
+import { DAY_PLANET_EN, DAY_PLANET_TH, S, lunarEn, thaiChart, type ThaiChart } from './thai.ts'
+import { thaiReading, thaiText } from './reading.ts'
+import { KALA_TEXT, TAKSA_TEXT } from './texts.ts'
+import { taksaFeel, thaiMonth, thaiTime, yamAttakan, type ThaiDay } from './thaiDays.ts'
 
 const wd = (d: DayRef) => `${d.iso} ${WEEKDAY[d.weekday]}`
 

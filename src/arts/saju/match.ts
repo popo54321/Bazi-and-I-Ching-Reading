@@ -1,20 +1,20 @@
 // Compatibility in Korean Saju (궁합): 겉궁합 by the year animals, 속궁합 by the day pillars, and
 // whether each chart's strongest element is the 용신 the other needs. The branch relations and
 // their weights are shared with Bazi (match/branches.ts).
-import { STEM_COMBINE, pairKey, type Branch } from '../../core/ganzhi'
-import { pick, type Lang } from '../../i18n/lang'
-import { animalOf, branchRelation, BRANCH_TOPIC } from '../../match/branches'
-import { MATCH_WORDS } from '../../match/words'
-import type { BranchKind } from '../../match/kinds'
-import type { MatchWords } from '../../match/words.types'
-import { MATCH_PLAIN } from '../../match/plainView'
-import type { MatchPlainWords } from '../../match/plainView.types'
-import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, byPurpose } from '../../match/types'
-import type { Purpose } from '../../match/kinds'
-import { sajuChart } from './chart'
-import type { SajuChart } from './chart.types'
-import { BRANCH_KO, BRANCH_TTI, STEM_KO } from './korean'
-import type { SajuNeed } from './matchWords'
+import { STEM_COMBINE, pairKey, type Branch } from '../../core/ganzhi/index.ts'
+import { pick, type Lang } from '../../i18n/lang.ts'
+import { animalOf, branchRelation, BRANCH_TOPIC } from '../../match/branches.ts'
+import { MATCH_WORDS } from '../../match/words.ts'
+import type { BranchKind } from '../../match/kinds.ts'
+import type { MatchWords } from '../../match/words.types.ts'
+import { MATCH_PLAIN } from '../../match/plainView.ts'
+import type { MatchPlainWords } from '../../match/plainView.types.ts'
+import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, byPurpose } from '../../match/types.ts'
+import type { Purpose } from '../../match/kinds.ts'
+import { sajuChart } from './chart.ts'
+import type { SajuChart } from './chart.types.ts'
+import { BRANCH_KO, BRANCH_TTI, STEM_KO } from './korean.ts'
+import type { SajuNeed } from './matchWords.ts'
 
 const GROUP_KO: Partial<Record<BranchKind, string>> = { combine: '육합(六合)', trine: '삼합(三合)', clash: '충(沖)', wonjin: '원진(怨嗔)', punish: '형(刑)', harm: '해(害)', destroy: '파(破)', same: '같은 띠' }
 

@@ -1,14 +1,14 @@
 // Shared parts of the day reading: weekday and rating words, the saved choices,
 // and every art's verdict on one day.
-import type { ArtId } from '../../arts/types'
-import { PURPOSES } from '../../calendar/purposes'
-import { findDays } from '../../calendar/gooddays/finder'
-import { ART_ORDER, artNameIn, hm, type ArtDay, type Place, type SlotRating } from '../../calendar/gooddays/types'
-import type { GdPerson } from '../../calendar/gooddays/person'
-import { BANGKOK } from '../../core/time'
-import { tr, type Lang, type Tr } from '../../i18n/lang'
-import { KEYS, readJson } from '../../core/store'
-import { TODAY_IN_GROUP } from '../../core/tone'
+import type { ArtId } from '../../arts/types.ts'
+import { PURPOSES } from '../../calendar/purposes.ts'
+import { findDays } from '../../calendar/gooddays/finder.ts'
+import { ART_ORDER, artNameIn, hm, type ArtDay, type Place, type SlotRating } from '../../calendar/gooddays/types.ts'
+import type { GdPerson } from '../../calendar/gooddays/person.ts'
+import { BANGKOK } from '../../core/time/index.ts'
+import { tr, type Lang, type Tr } from '../../i18n/lang.ts'
+import { KEYS, readJson } from '../../core/store/index.ts'
+import { TODAY_IN_GROUP } from '../../core/tone/index.ts'
 
 export const WEEK: Tr[] = [
   { en: 'Sunday', th: 'วันอาทิตย์' },
@@ -20,7 +20,7 @@ export const WEEK: Tr[] = [
   { en: 'Saturday', th: 'วันเสาร์' },
 ]
 export const WORD: Record<SlotRating, Tr> = { good: { en: 'Good', th: 'ดี' }, fair: { en: 'Fair', th: 'พอใช้' }, poor: { en: 'Poor', th: 'ไม่ดี' } }
-export const IN_GROUP: Partial<Record<ArtId, Tr>> = TODAY_IN_GROUP
+const IN_GROUP: Partial<Record<ArtId, Tr>> = TODAY_IN_GROUP
 export const end = (m: number) => (m >= 1440 ? '24:00' : hm(m))
 
 export interface Saved {

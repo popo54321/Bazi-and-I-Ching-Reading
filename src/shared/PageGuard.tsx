@@ -1,9 +1,9 @@
 // Catches a crash inside one tab, so the rest of the app stays on screen and the
 // person sees what went wrong instead of a blank page.
 import { Component, type ReactNode } from 'react'
-import { pick } from '../i18n/lang'
-import { KEYS, remove } from '../core/store'
-import { PAGE_GUARD_WORDS as W } from './pageGuardWords'
+import { pick } from '../i18n/lang.ts'
+import { KEYS, remove } from '../core/store/index.ts'
+import { PAGE_GUARD_WORDS as W } from './pageGuardWords.ts'
 
 /** Saved choices for how a page looks. Clearing them never touches saved people. */
 const VIEW_KEYS = [KEYS.group, KEYS.system, KEYS.groupOpen, KEYS.readingMode]
@@ -49,7 +49,7 @@ export default class PageGuard extends Component<Props, State> {
     if (!this.state.error) return this.props.children
     return (
       <div className="card error page-guard" role="alert">
-        <h2>{pick(W).thisPageHitAn}</h2>
+        <h2>{pick(W).pageError}</h2>
         <p>
           {pick(W).theOtherTabsStill}
         </p>

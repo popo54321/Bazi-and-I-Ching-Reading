@@ -4,11 +4,11 @@
 // เล็ง 180°, ตรีโกณ 120°, จตุโกณ 90°, โยค 60° and ควินคันซ์ 150°. Dignities use
 // the Thai names: เกษตร, อุจจ์, ประ and นิจ. Plain mode keeps only the ราศี
 // names, which every Thai reader knows from the newspaper horoscope.
-import type { Sign } from '../../astro/ephemeris'
-import { POINT_GLYPH, SIGN_GLYPH } from '../../astro/ephemeris'
-import { PLANET_HOUR_USE } from '../../calendar/gooddays/hourUse'
-import { thaiList } from '../../i18n/thai'
-import type { AspectFacts, Deg, Key, SignText, WesternWords } from './words.types'
+import type { Sign } from '../../astro/ephemeris.ts'
+import { POINT_GLYPH, SIGN_GLYPH } from '../../astro/ephemeris.ts'
+import { PLANET_HOUR_USE } from '../../calendar/gooddays/hourUse.ts'
+import { thaiList } from '../../i18n/thai.ts'
+import type { AspectFacts, Deg, Key, SignText, WesternWords } from './words.types.ts'
 
 const list = thaiList
 

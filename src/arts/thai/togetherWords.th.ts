@@ -1,6 +1,6 @@
 // Thai astrology's Read together words in Thai (see togetherWords.ts).
-import type { ThaiTogetherWords } from './togetherWords'
-import { TH as TT } from './words.th'
+import type { ThaiTogetherWords } from './togetherWords.ts'
+import { TH as TT } from './words.th.ts'
 
 export const THAI_TOGETHER_TH: ThaiTogetherWords = {
   born: 'วันเกิด',

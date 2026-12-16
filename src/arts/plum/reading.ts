@@ -1,17 +1,17 @@
-import type { Reading, ReadingSection } from '../../reading/types'
-import { ELEMENT_CN, STEM_INFO, BRANCH_INFO, STEMS, BRANCHES, type Element } from '../../core/ganzhi'
-import { pick, type Lang } from '../../i18n/lang'
-import { RELATION_INFO, type PlumReading, type Relation } from './cast'
-import type { Hexagram, Trigram } from './data'
-import { HEX_TEXT, TOPIC_EN, type Topic } from './texts'
-import { EN, PLUM_WORDS } from './words'
+import type { Reading, ReadingSection } from '../../reading/types.ts'
+import { ELEMENT_CN, STEM_INFO, BRANCH_INFO, STEMS, BRANCHES, type Element } from '../../core/ganzhi/index.ts'
+import { pick, type Lang } from '../../i18n/lang.ts'
+import { RELATION_INFO, type PlumReading, type Relation } from './cast.ts'
+import type { Hexagram, Trigram } from './data.ts'
+import { HEX_TEXT, TOPIC_EN, type Topic } from './texts.ts'
+import { EN, PLUM_WORDS } from './words.ts'
 
 const GEN_BY: Record<Element, Element> = { Wood: 'Water', Fire: 'Wood', Earth: 'Fire', Metal: 'Earth', Water: 'Metal' }
 const tri = (t: Trigram) => `${t.zh} ${t.en} (${t.element} ${ELEMENT_CN[t.element]})`
-export const hexName = (h: Hexagram) => `${h.fullZh} (No. ${h.num}, ${h.en})`
+const hexName = (h: Hexagram) => `${h.fullZh} (No. ${h.num}, ${h.en})`
 const toneOf = (r: Relation) => ({ good: 'favourable', mixed: 'mixed', poor: 'challenging' } as const)[RELATION_INFO[r].tone]
 
-export const OUTLOOK_EN = EN.outlook
+const OUTLOOK_EN = EN.outlook
 
 export function plumReading(r: PlumReading, topic: Topic = 'general', question?: string, lang: Lang = 'en'): Reading {
   const w = pick(PLUM_WORDS, lang)

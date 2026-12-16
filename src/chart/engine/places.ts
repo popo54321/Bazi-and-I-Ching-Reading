@@ -1,4 +1,4 @@
-import type { Place as CorePlace } from '../../core/time'
+import type { Place as CorePlace } from '../../core/time/index.ts'
 
 /** A place in the birth-place list: core's Place with its country. */
 export interface Place extends CorePlace {

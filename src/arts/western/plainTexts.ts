@@ -1,6 +1,6 @@
 // Everyday-English wording for the Western reading's plain mode: no astrology
 // terms beyond the star-sign names everyone knows.
-import type { Point, Sign } from '../../astro/ephemeris'
+import type { Point, Sign } from '../../astro/ephemeris.ts'
 
 type Key = Point | 'Ascendant' | 'Midheaven'
 

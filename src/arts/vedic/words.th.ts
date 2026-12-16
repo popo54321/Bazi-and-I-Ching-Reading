@@ -6,8 +6,8 @@
 // Plain mode is everyday Thai and never names Rahu or Ketu. Years stay in the
 // Western count.
 import { NAKSHATRA_TH, SIGN_TH } from 'suriyayatra'
-import { thaiList } from '../../i18n/thai'
-import { SIGN_LORD, fmtDm, fmtTime, type Dignity, type Graha } from './vedic'
+import { thaiList } from '../../i18n/thai.ts'
+import { SIGN_LORD, fmtDm, fmtTime, type Dignity, type Graha } from './vedic.ts'
 import {
   BODY_DETAIL_TH,
   CAREER_BRIEF_TH,
@@ -34,7 +34,7 @@ import {
   YOGA_GLOSS_TH,
   YOGA_NAME_TH,
   tithiNameTh,
-} from './texts.th'
+} from './texts.th.ts'
 import {
   AREA_PLAIN_TH,
   AREA_SHORT_TH,
@@ -47,8 +47,8 @@ import {
   PLANET_PLAIN_TH,
   SIGN_PLAIN_TH,
   TITHI_PLAIN_TH,
-} from './plainTexts.th'
-import type { FromPoint, Strength, VedicWords } from './words.types'
+} from './plainTexts.th.ts'
+import type { FromPoint, Strength, VedicWords } from './words.types.ts'
 
 const list = thaiList
 const MONTH_SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']

@@ -1,18 +1,18 @@
 import { useMemo, useState } from 'react'
-import { personLabel } from '../../people/people'
-import { usePersonChart } from '../../people/usePerson'
-import SystemsPage from './SystemsPage'
-import FamilyPage from './FamilyPage'
-import { FAMILIES, familyOf, groupOfArt, useGroupChoice } from '../../systems/groups'
-import { GROUP_THEME, groupThemeStyle } from '../../systems/themes'
-import { usePageArt } from '../../systems/pageTheme'
-import { tr, getLang, pick } from '../../i18n/lang'
-import { personLuck } from '../../lucky/forPerson'
-import { LuckList } from '../../lucky/LuckView'
-import LifePeriodsView from '../../lifeperiods/LifePeriodsView'
+import { personLabel } from '../../people/people.ts'
+import { usePersonChart } from '../../people/usePerson.ts'
+import SystemsPage from './SystemsPage.tsx'
+import FamilyPage from './FamilyPage.tsx'
+import { FAMILIES, familyOf, groupOfArt, useGroupChoice } from '../../systems/groups.ts'
+import { GROUP_THEME, groupThemeStyle } from '../../systems/themes.ts'
+import { usePageArt } from '../../systems/pageTheme.ts'
+import { tr, getLang, pick } from '../../i18n/lang.ts'
+import { personLuck } from '../../lucky/forPerson.ts'
+import { LuckList } from '../../lucky/LuckView.tsx'
+import LifePeriodsView from '../../lifeperiods/LifePeriodsView.tsx'
 import '../../chart/chart.css'
 import '../../people/people.css'
-import { READINGS_PAGE_WORDS as W } from './words'
+import { READINGS_PAGE_WORDS as W } from './words.ts'
 
 export default function ReadPage({ onEdit }: { onEdit: () => void }) {
   const result = usePersonChart()
@@ -53,7 +53,7 @@ export default function ReadPage({ onEdit }: { onEdit: () => void }) {
             {pick(W).allSystems}
           </button>
           <button className={`person-chip${luck ? ' active' : ''}`} onClick={() => setView('luck')}>
-            {pick(W).luckyColoursAndNumbers}
+            {pick(W).luckyTitle}
           </button>
           <button className={`person-chip${view === 'periods' ? ' active' : ''}`} onClick={() => setView('periods')}>
             {pick(W).lifePeriods}
@@ -64,7 +64,7 @@ export default function ReadPage({ onEdit }: { onEdit: () => void }) {
       {luck && result.chart && (
         <div className="lucky-page">
           <p className="small muted">
-            {pick(W).luckyColoursAndNumbers2}
+            {pick(W).luckyNote}
           </p>
           <LuckList list={lucky} />
         </div>

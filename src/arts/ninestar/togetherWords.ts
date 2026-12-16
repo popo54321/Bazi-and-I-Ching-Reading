@@ -1,7 +1,7 @@
 // Nine Star Ki's words on the Read together card (systems/togetherWords.ts puts them under `ninestar`).
-import { andList as list } from '../../core/text'
-import { PALACE_EN, PALACE_JA, type Palace, type Star } from './ninestar'
-import { starName } from './reading'
+import { andList as list } from '../../core/text/index.ts'
+import { PALACE_EN, PALACE_JA, type Palace, type Star } from './ninestar.ts'
+import { starName } from './reading.ts'
 
 export interface NineStarTogetherWords {
   main: string

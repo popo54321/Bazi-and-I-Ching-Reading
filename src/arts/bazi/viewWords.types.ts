@@ -17,7 +17,7 @@ export interface BaziViewWords {
   showTheTenYears: string
   age: string
   now: string
-  tapAPeriodTo: string
+  periodTapHelp: string
   yearByYear: (startYear: string | number, endYear: string | number) => string
   yearlyPillarsIn: string
   year: string

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { bestStretch, fold, goodStretches, icsText, toIcs, zonedTime } from './ics'
-import { dayEvents, todayEvents } from './calendarFile'
-import type { DayResult } from '../../calendar/gooddays/finder'
-import type { ArtDay, TimeSlot } from '../../calendar/gooddays/types'
+import { bestStretch, fold, goodStretches, icsText, toIcs, zonedTime } from './ics.ts'
+import { dayEvents, todayEvents } from './calendarFile.ts'
+import type { DayResult } from '../../calendar/gooddays/finder.ts'
+import type { ArtDay, TimeSlot } from '../../calendar/gooddays/types.ts'
 
 const BKK = { name: 'Bangkok', latitude: 13.75, longitude: 100.5, timeZone: 'Asia/Bangkok' }
 const now = new Date(Date.UTC(2026, 11, 15, 12, 0))

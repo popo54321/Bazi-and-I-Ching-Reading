@@ -1,7 +1,7 @@
 // The shapes of the words in words.ts, as types only. The Thai words import them
 // from here, so the English and Thai files no longer import each other.
 import type { AspectKind, DignityKey, Direction, KalaKey, PairKind, ReukGroup, TaksaPlace } from 'suriyayatra'
-import type { Body, DayPlanet, ThaiChart, ThaiPlanet, YMD } from './thai'
+import type { Body, DayPlanet, ThaiChart, ThaiPlanet, YMD } from './thai.ts'
 
 export type Point = Body | 'ascendant'
 
@@ -11,7 +11,7 @@ export interface PlainLink {
   good: boolean | null
 }
 
-export interface TransitHit {
+interface TransitHit {
   aspect: string
   point: string
 }

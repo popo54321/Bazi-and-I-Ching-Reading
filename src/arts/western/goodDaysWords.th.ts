@@ -1,8 +1,8 @@
 // Thai words for Western astrology's Good days scorer. Same shape as WESTERN_GD_EN in goodDaysWords.ts.
 // Signs and aspects use the Thai names (ราศีเมษ, กุม, ตรีโกณ…).
-import type { Body, Sign } from '../../astro/ephemeris'
-import { DAY_TH as DAY } from '../../calendar/gooddays/weekdays'
-import type { WesternGdWords } from './goodDaysWords'
+import type { Body, Sign } from '../../astro/ephemeris.ts'
+import { DAY_TH as DAY } from '../../calendar/gooddays/weekdays.ts'
+import type { WesternGdWords } from './goodDaysWords.ts'
 
 export const SIGN: Record<Sign, string> = {
   Aries: 'ราศีเมษ', Taurus: 'ราศีพฤษภ', Gemini: 'ราศีเมถุน', Cancer: 'ราศีกรกฎ', Leo: 'ราศีสิงห์', Virgo: 'ราศีกันย์',

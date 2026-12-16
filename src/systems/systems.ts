@@ -1,9 +1,9 @@
-import { getLang, type Lang } from '../i18n/lang'
-import { SYSTEMS_TH } from './systems.th'
-import type { ArtId } from '../arts/ids'
-import type { SystemInfo } from './systems.types'
+import { getLang, type Lang } from '../i18n/lang.ts'
+import { SYSTEMS_TH } from './systems.th.ts'
+import type { ArtId } from '../arts/ids.ts'
+import type { SystemInfo } from './systems.types.ts'
 
-export type { SystemInfo } from './systems.types'
+export type { SystemInfo } from './systems.types.ts'
 
 export const SYSTEMS: SystemInfo[] = [
   {

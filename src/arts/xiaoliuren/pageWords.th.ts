@@ -1,15 +1,15 @@
 // The Thai words of the 小六壬 page. The English is in pageWords.ts.
-import type { XiaoliurenPageWords } from './pageWords.types'
+import type { XiaoliurenPageWords } from './pageWords.types.ts'
 
 export const TH: XiaoliurenPageWords = {
   countedTo: (name) => `นับมาหยุดที่ ${name}`,
-  theOldVerseAs: 'บทกลอนเก่าตามที่พิมพ์กันทั่วไป (ถ้อยคำในแต่ละเล่มต่างกันเล็กน้อย)',
+  oldVerseIntro: 'บทกลอนเก่าตามที่พิมพ์กันทั่วไป (ถ้อยคำในแต่ละเล่มต่างกันเล็กน้อย)',
   copyTheAnswer: 'คัดลอกคำตอบ',
-  pickADateAnd: 'เลือกวันและเวลาก่อน',
+  pickDateTime: 'เลือกวันและเวลาก่อน',
   enterThreeWholeNumbers: 'ใส่จำนวนเต็มที่มากกว่า 0 สามตัว',
   fingerCountingAQuick: 'นับนิ้ว: คำตอบเร็ว ๆ',
   aQuickAnswerCounted: 'คำตอบเร็วที่นับเอาบนนิ้วมือ บนมือมีหกจุด แต่ละจุดให้คำตอบต่างกัน เดือน วัน และยามตามจันทรคติเป็นตัวกำหนดว่าจะนับไปหยุดที่จุดไหน',
-  traditionCreditsItTo: 'ตำนานว่าเป็นของหลี่ฉุนเฟิง 李淳風 สมัยราชวงศ์ถัง อีกชื่อคือ 馬前課 “ดูหน้าม้า” เพราะนั่งบนหลังม้าก็นับได้',
+  origin: 'ตำนานว่าเป็นของหลี่ฉุนเฟิง 李淳風 สมัยราชวงศ์ถัง อีกชื่อคือ 馬前課 “ดูหน้าม้า” เพราะนั่งบนหลังม้าก็นับได้',
   yourQuestionOptionalNot: 'คำถามของคุณ (ไม่ใส่ก็ได้ ไม่มีการบันทึก)',
   willTheParcelArrive: 'พัสดุจะมาถึงในสัปดาห์นี้ไหม',
   kindOfQuestion: 'เรื่องที่ถาม',

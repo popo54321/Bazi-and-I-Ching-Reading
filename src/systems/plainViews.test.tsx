@@ -2,18 +2,18 @@
 // with everyday words and keep the art's own terms as small notes (ROADMAP 8e).
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { renderToString } from 'react-dom/server'
-import { computeChart } from '../chart/engine/chart'
-import type { Lang } from '../i18n/lang'
-import NineStarView from '../arts/ninestar/NineStarView'
-import FlyingStarsView from '../arts/flyingstars/FlyingStarsView'
-import NumerologyView from '../arts/numerology/NumerologyView'
-import { saveHomes } from '../arts/flyingstars/home'
-import { activePerson, getPeople } from '../people/people'
+import { computeChart } from '../chart/engine/chart.ts'
+import type { Lang } from '../i18n/lang.ts'
+import NineStarView from '../arts/ninestar/NineStarView.tsx'
+import FlyingStarsView from '../arts/flyingstars/FlyingStarsView.tsx'
+import NumerologyView from '../arts/numerology/NumerologyView.tsx'
+import { saveHomes } from '../arts/flyingstars/home.ts'
+import { activePerson, getPeople } from '../people/people.ts'
 
 // Server rendering always reads English, so the language is set here per test.
 const state = vi.hoisted(() => ({ lang: 'en' as Lang }))
-vi.mock('../i18n/lang', async (orig) => {
-  const real = await orig<typeof import('../i18n/lang')>()
+vi.mock('../i18n/lang.ts', async (orig) => {
+  const real = await orig<typeof import('../i18n/lang.ts')>()
   return { ...real, useLang: () => [state.lang, real.setLang] as const }
 })
 

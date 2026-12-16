@@ -1,7 +1,7 @@
 // The solar year and month of a moment (the year starts at 立春), which pick the year and
 // month boards. No React.
 import { Solar } from 'lunar-typescript'
-import { dateAtOffset } from '../time'
+import { dateAtOffset } from '../time/index.ts'
 
 const BRANCHES = '子丑寅卯辰巳午未申酉戌亥'
 

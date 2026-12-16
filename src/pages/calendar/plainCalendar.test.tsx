@@ -8,39 +8,39 @@ vi.hoisted(() => {
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(new Date('2026-12-15T05:00:00Z'))
 })
-vi.mock('../../i18n/lang', async (orig) => {
-  const real = await orig<typeof import('../../i18n/lang')>()
+vi.mock('../../i18n/lang.ts', async (orig) => {
+  const real = await orig<typeof import('../../i18n/lang.ts')>()
   return { ...real, useLang: () => [real.getLang(), real.setLang] as const }
 })
 import type { ReactElement } from 'react'
 import { renderToString } from 'react-dom/server'
-import { LANGS, PEOPLE, chartOf, gdOf, inLang, savePeople } from '../../golden/fixtures'
-import CalendarPage from './CalendarPage'
-import { DayDetail as BaziDetail } from '../../arts/bazi/BaziCalendar'
-import { getCalendar, parseChart } from '../../core/almanac/index'
-import { analyseMyChart } from '../../arts/bazi/myChart'
-import { pick, type Lang } from '../../i18n/lang'
-import { ThaiDayDetail } from '../../arts/thai/ThaiCalendar'
-import { thaiMonth } from '../../arts/thai/thaiDays'
-import { WesternDayDetail } from '../../arts/western/WesternCalendar'
-import { westernMonth } from '../../arts/western/westernDays'
-import { WESTERN_WORDS } from '../../arts/western/words'
-import { DayDetail as NineStarDetail } from '../../arts/ninestar/NineStarCalendar'
-import { nineStarChart, nineStarMonth } from '../../arts/ninestar/ninestar'
-import { NINESTAR_WORDS } from '../../arts/ninestar/words'
-import { DayDetail as SajuDetail } from '../../arts/saju/SajuCalendar'
-import { koreanMonth } from '../../arts/saju/almanac'
-import { DayDetail as NumerologyDetail } from '../../arts/numerology/NumerologyCalendar'
-import { numerologyMonth } from '../../arts/numerology/calendarDays'
-import { NUMEROLOGY_WORDS } from '../../arts/numerology/words'
-import { DayDetail as FlyingStarsDetail } from '../../arts/flyingstars/FlyingStarsCalendar'
-import { fsMonth } from '../../arts/flyingstars/calendarDays'
-import { FLYINGSTARS_WORDS } from '../../arts/flyingstars/words'
-import { DayDetail as ZiweiDetail } from '../../arts/ziwei/ZiweiCalendar'
-import { ziweiChart } from '../../arts/ziwei/chart'
-import { flowMonth } from '../../arts/ziwei/flow'
-import { DayDetail as VedicDetail, DayDetailTh as VedicDetailTh } from '../../arts/vedic/VedicCalendar'
-import { BANGKOK, panchangMonth } from '../../arts/vedic/panchang'
+import { LANGS, PEOPLE, chartOf, gdOf, inLang, savePeople } from '../../golden/fixtures.ts'
+import CalendarPage from './CalendarPage.tsx'
+import { DayDetail as BaziDetail } from '../../arts/bazi/BaziCalendar.tsx'
+import { getCalendar, parseChart } from '../../core/almanac/index.ts'
+import { analyseMyChart } from '../../arts/bazi/myChart.ts'
+import { pick, type Lang } from '../../i18n/lang.ts'
+import { ThaiDayDetail } from '../../arts/thai/ThaiCalendar.tsx'
+import { thaiMonth } from '../../arts/thai/thaiDays.ts'
+import { WesternDayDetail } from '../../arts/western/WesternCalendar.tsx'
+import { westernMonth } from '../../arts/western/westernDays.ts'
+import { WESTERN_WORDS } from '../../arts/western/words.ts'
+import { DayDetail as NineStarDetail } from '../../arts/ninestar/NineStarCalendar.tsx'
+import { nineStarChart, nineStarMonth } from '../../arts/ninestar/ninestar.ts'
+import { NINESTAR_WORDS } from '../../arts/ninestar/words.ts'
+import { DayDetail as SajuDetail } from '../../arts/saju/SajuCalendar.tsx'
+import { koreanMonth } from '../../arts/saju/almanac.ts'
+import { DayDetail as NumerologyDetail } from '../../arts/numerology/NumerologyCalendar.tsx'
+import { numerologyMonth } from '../../arts/numerology/calendarDays.ts'
+import { NUMEROLOGY_WORDS } from '../../arts/numerology/words.ts'
+import { DayDetail as FlyingStarsDetail } from '../../arts/flyingstars/FlyingStarsCalendar.tsx'
+import { fsMonth } from '../../arts/flyingstars/calendarDays.ts'
+import { FLYINGSTARS_WORDS } from '../../arts/flyingstars/words.ts'
+import { DayDetail as ZiweiDetail } from '../../arts/ziwei/ZiweiCalendar.tsx'
+import { ziweiChart } from '../../arts/ziwei/chart.ts'
+import { flowMonth } from '../../arts/ziwei/flow.ts'
+import { DayDetail as VedicDetail, DayDetailTh as VedicDetailTh } from '../../arts/vedic/VedicCalendar.tsx'
+import { BANGKOK, panchangMonth } from '../../arts/vedic/panchang.ts'
 
 /** Han, kana, Hangul and Devanagari: the arts' own scripts. */
 const ART_SCRIPT = /\p{Script=Han}|\p{Script=Hiragana}|\p{Script=Katakana}|\p{Script=Hangul}|\p{Script=Devanagari}/u

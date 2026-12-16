@@ -2,12 +2,12 @@
 // place and every art's view of that chart. Pages that need a second person (Compatibility,
 // Export) build it with `personFor`, the same steps without React.
 import { useMemo } from 'react'
-import type { ChartResult } from '../chart/engine/chart'
-import { gdPerson, type GdPerson } from '../calendar/gooddays/person'
-import type { Place } from '../core/time'
-import { useZiHourRule, type ZiHourRule } from '../shared/settings'
-import { activePerson, personLabel, usePeople, type PeopleState, type Person } from './people'
-import { birthPlace, chartFor } from './personChart'
+import type { ChartResult } from '../chart/engine/chart.ts'
+import { gdPerson, type GdPerson } from '../calendar/gooddays/person.ts'
+import type { Place } from '../core/time/index.ts'
+import { useZiHourRule, type ZiHourRule } from '../shared/settings.ts'
+import { activePerson, personLabel, usePeople, type PeopleState, type Person } from './people.ts'
+import { birthPlace, chartFor } from './personChart.ts'
 
 /** A person whose birth details give a chart. */
 export interface PersonView {

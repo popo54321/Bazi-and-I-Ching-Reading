@@ -10,8 +10,8 @@ export interface ProfileWords {
   lock: (label: string | number) => string
   removeFromThisBrowser: (label: string | number) => string
   remove: (label: string | number) => string
-  everythingStaysInThis: string
-  isLockedSoThese: (label: string | number) => string
+  storageNote: string
+  lockedNote: (label: string | number) => string
   yourChineseBirthChart: string
   thisIsYouMarked: string
   thisPersonIsMe: string

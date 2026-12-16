@@ -1,6 +1,6 @@
 // The 六爻 cast as plain text.
-import type { YaoCast, YaoJudgement } from './liuyao'
-import { ORACLE_TONE_WORD } from '../../core/tone'
+import type { YaoCast, YaoJudgement } from './liuyao.ts'
+import { ORACLE_TONE_WORD } from '../../core/tone/index.ts'
 
 /** The whole cast as plain text, for copying into a chat. */
 export function yaoText(c: YaoCast, j: YaoJudgement, question?: string): string {

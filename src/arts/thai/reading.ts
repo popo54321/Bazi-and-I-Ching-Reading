@@ -1,16 +1,14 @@
-import type { Reading, ReadingSection } from '../../reading/types'
-import { pick, type Lang } from '../../i18n/lang'
-import { DAY_PLANET_BODY, DAY_PLANET_TH, S, fmtThaiDeg, upcomingTransits, type Body, type DayPlanet, type ThaiChart, type ThaiPlanet, type YMD } from './thai'
-import { DIGNITY_TEXT, WEEKDAY_TEXT } from './texts'
-import { EN, THAI_WORDS, type PlainLink, type Point, type ThaiWords } from './words'
+import type { Reading, ReadingSection } from '../../reading/types.ts'
+import { pick, type Lang } from '../../i18n/lang.ts'
+import { DAY_PLANET_BODY, DAY_PLANET_TH, S, fmtThaiDeg, upcomingTransits, type Body, type DayPlanet, type ThaiChart, type ThaiPlanet, type YMD } from './thai.ts'
+import { DIGNITY_TEXT, WEEKDAY_TEXT } from './texts.ts'
+import { EN, THAI_WORDS, type PlainLink, type Point, type ThaiWords } from './words.ts'
 
 export const fmtDate = (d: YMD) => EN.date(d)
-export const bodyName = (b: Body, w: ThaiWords = EN) => w.bodyName(b)
-export const dayPlanetName = (p: DayPlanet, w: ThaiWords = EN) => w.dayPlanetName(p)
 
 const bodyOf = (p: DayPlanet): Body => DAY_PLANET_BODY[p]
 
-export function dignityScore(p: ThaiPlanet): number {
+function dignityScore(p: ThaiPlanet): number {
   return p.dignities.reduce((s, d) => s + DIGNITY_TEXT[d].strength, 0)
 }
 

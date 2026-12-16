@@ -1,10 +1,10 @@
 // Thai astrology's Good days words in Thai, normal and plain (see goodDaysWords.ts).
-import { termOf, textOf, withTerm } from '../../calendar/gooddays/term'
-import { DAY_TH as DAY } from '../../calendar/gooddays/weekdays'
-import { thaiList as list } from '../../i18n/thai'
-import { DAY_PLANET_TH, S, type DayPlanet } from './thai'
-import { TH as THAI } from './words.th'
-import type { ThaiGdWords } from './goodDaysWords'
+import { termOf, textOf, withTerm } from '../../calendar/gooddays/term.ts'
+import { DAY_TH as DAY } from '../../calendar/gooddays/weekdays.ts'
+import { thaiList as list } from '../../i18n/thai.ts'
+import { DAY_PLANET_TH, S, type DayPlanet } from './thai.ts'
+import { TH as THAI } from './words.th.ts'
+import type { ThaiGdWords } from './goodDaysWords.ts'
 
 const reukText = (r: S.ReukGroup) => THAI.reuk[r].replace(/^ฤกษ์ของ\S+\s*/, '')
 

@@ -3,12 +3,12 @@
 // flight, year, month and day stars) is in core/luoshu, shared with Flying Stars; it is
 // re-exported here so the art's own files keep one place to import from.
 import { Solar } from 'lunar-typescript'
-import { daysInMonth, type YMD } from '../../core/time'
-import type { ChartResult } from '../../chart/engine/chart'
-import { FLIGHT, OPPOSITE, STARS, board, dayStar, monthStar, palaceOf, solarYearMonth, yearStar, type Board, type Element, type Palace, type Star } from '../../core/luoshu'
+import { daysInMonth, type YMD } from '../../core/time/index.ts'
+import type { ChartResult } from '../../chart/engine/chart.ts'
+import { FLIGHT, OPPOSITE, STARS, board, dayStar, monthStar, palaceOf, solarYearMonth, yearStar, type Board, type Element, type Palace, type Star } from '../../core/luoshu/index.ts'
 
-export { FLIGHT, OPPOSITE, PALACE_EN, PALACE_JA, STARS, board, dayCycle, dayStar, monthStar, palaceOf, solarYearMonth, yearStar, type Board, type Element, type Palace, type Star } from '../../core/luoshu'
-export type { YMD } from '../../core/time'
+export { FLIGHT, PALACE_EN, PALACE_JA, STARS, board, dayStar, monthStar, palaceOf, solarYearMonth, yearStar, type Board, type Palace, type Star } from '../../core/luoshu/index.ts'
+export type { YMD } from '../../core/time/index.ts'
 
 const BRANCHES = '子丑寅卯辰巳午未申酉戌亥'
 const BRANCH_PALACE: Palace[] = ['N', 'NE', 'NE', 'E', 'SE', 'SE', 'S', 'SW', 'SW', 'W', 'NW', 'NW']
@@ -25,7 +25,7 @@ export function relation(you: Star, other: Star): Relation {
   if (CTRL[a] === b) return 'you-control'
   return 'controls-you'
 }
-export const goodRelation = (r: Relation) => r === 'same' || r === 'supports-you' || r === 'you-support'
+const goodRelation = (r: Relation) => r === 'same' || r === 'supports-you' || r === 'you-support'
 
 export interface DirectionInfo {
   palace: Palace
@@ -35,7 +35,7 @@ export interface DirectionInfo {
 }
 
 /** Lucky and unlucky directions on a board for a person. */
-export function directions(b: Board, honmei: Star, getsumei: Star | null, branch: string, breakLabel: string): DirectionInfo[] {
+function directions(b: Board, honmei: Star, getsumei: Star | null, branch: string, breakLabel: string): DirectionInfo[] {
   const five = FLIGHT.find((p) => b[p] === 5)!
   const mine = FLIGHT.find((p) => b[p] === honmei)!
   const bi = BRANCHES.indexOf(branch)
@@ -120,8 +120,8 @@ export function nineStarChart(base: ChartResult): NineStarChart {
   }
 }
 
-export const yearBranch = (solarYear: number) => BRANCHES[(((solarYear - 4) % 12) + 12) % 12]
-export const monthBranchOf = (solarMonth: number) => BRANCHES[(solarMonth + 1) % 12]
+const yearBranch = (solarYear: number) => BRANCHES[(((solarYear - 4) % 12) + 12) % 12]
+const monthBranchOf = (solarMonth: number) => BRANCHES[(solarMonth + 1) % 12]
 /** Solar month 1 (寅) starts at 立春 in early February, so month m starts in Gregorian month m + 1. */
 export const SOLAR_MONTH_START = ['4 Feb', '6 Mar', '5 Apr', '5 May', '6 Jun', '7 Jul', '7 Aug', '8 Sep', '8 Oct', '7 Nov', '7 Dec', '6 Jan']
 

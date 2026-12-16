@@ -2,10 +2,10 @@
 // Birth details and Good days share it. It looks towns up with searchPlaces
 // (Open-Meteo, with the built-in list when offline), so each town comes with its time zone.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { searchPlaces, type Place } from './engine/places'
-import { useWords } from '../core/text'
+import { searchPlaces, type Place } from './engine/places.ts'
+import { useWords } from '../core/text/index.ts'
 import './placeSearch.css'
-import { PLACE_WORDS as W } from './placeWords'
+import { PLACE_WORDS as W } from './placeWords.ts'
 
 interface Props {
   /** The words above the box. */

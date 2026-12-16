@@ -3,11 +3,11 @@
 // reading's part titles are the everyday ones, with the art's title as a note.
 import { beforeAll, describe, expect, it } from 'vitest'
 import { renderToString } from 'react-dom/server'
-import { computeChart, type ChartInput } from '../chart/engine/chart'
-import ThaiView from '../arts/thai/ThaiView'
-import VedicView from '../arts/vedic/VedicView'
-import WesternView from '../arts/western/WesternView'
-import { TERMS_EN, jargonCells } from './plainViews.check'
+import { computeChart, type ChartInput } from '../chart/engine/chart.ts'
+import ThaiView from '../arts/thai/ThaiView.tsx'
+import VedicView from '../arts/vedic/VedicView.tsx'
+import WesternView from '../arts/western/WesternView.tsx'
+import { TERMS_EN, jargonCells } from './plainViews.check.ts'
 
 const mem = new Map<string, string>()
 beforeAll(() => {

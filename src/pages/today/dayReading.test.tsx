@@ -11,8 +11,8 @@ vi.hoisted(() => {
 })
 import type { ReactNode } from 'react'
 import { renderToString } from 'react-dom/server'
-import { inLang, savePeople } from '../../golden/fixtures'
-import TodayPage, { DayReading } from './TodayPage'
+import { inLang, savePeople } from '../../golden/fixtures.ts'
+import TodayPage, { DayReading } from './TodayPage.tsx'
 
 /** 20 December 2026 at 23:30 in Bangkok (UTC+7). */
 const ON_THE_DAY = new Date('2026-12-20T16:30:00Z')

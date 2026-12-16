@@ -1,6 +1,6 @@
 // Korean readings of the Bazi building blocks, as used in Korean 명리학 (命理學).
 // The chart itself comes from the shared Bazi engine; this file only names things the Korean way.
-import { BRANCHES, STEMS, type Branch, type Element, type Stem, type TenGod } from '../../core/ganzhi'
+import { BRANCHES, STEMS, type Branch, type Element, type Stem, type TenGod } from '../../core/ganzhi/index.ts'
 
 export const STEM_KO: Record<Stem, string> = { 甲: '갑', 乙: '을', 丙: '병', 丁: '정', 戊: '무', 己: '기', 庚: '경', 辛: '신', 壬: '임', 癸: '계' }
 export const BRANCH_KO: Record<Branch, string> = { 子: '자', 丑: '축', 寅: '인', 卯: '묘', 辰: '진', 巳: '사', 午: '오', 未: '미', 申: '신', 酉: '유', 戌: '술', 亥: '해' }
@@ -68,7 +68,7 @@ export const JIJANGGAN: Record<Branch, HiddenKo[]> = {
 /** A branch's 정기 (main hidden stem). */
 export const mainQi = (b: Branch): Stem => JIJANGGAN[b][JIJANGGAN[b].length - 1].stem
 
-export const ko = (s: Stem | Branch): string => (STEMS as readonly string[]).includes(s) ? STEM_KO[s as Stem] : BRANCH_KO[s as Branch]
+const ko = (s: Stem | Branch): string => (STEMS as readonly string[]).includes(s) ? STEM_KO[s as Stem] : BRANCH_KO[s as Branch]
 /** "갑술(甲戌)" */
 export const gzKo = (stem: Stem, branch: Branch): string => `${STEM_KO[stem]}${BRANCH_KO[branch]}(${stem}${branch})`
 /** "신(辛)" */

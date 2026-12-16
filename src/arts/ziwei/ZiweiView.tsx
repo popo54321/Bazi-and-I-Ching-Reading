@@ -1,18 +1,18 @@
 import { useMemo, useState } from 'react'
-import type { ChartResult } from '../../chart/engine/chart'
-import { BRANCHES } from '../../core/ganzhi'
-import ReadingView from '../../reading/ReadingView'
-import CopyText from '../../systems/CopyText'
-import Board from './Board'
-import { palaceParagraph, ziweiReading, ziweiText } from './reading'
-import { lunarOf, ziweiChart } from './chart'
-import type { MainStar } from './stars'
-import { periodFor } from './flow'
-import { pick, tr, useLang } from '../../i18n/lang'
-import { ZIWEI_WORDS } from './words'
-import { starFull, starPlain, stagePlain, ZIWEI_VIEW } from './plainView'
+import type { ChartResult } from '../../chart/engine/chart.ts'
+import { BRANCHES } from '../../core/ganzhi/index.ts'
+import ReadingView from '../../reading/ReadingView.tsx'
+import CopyText from '../../systems/CopyText.tsx'
+import Board from './Board.tsx'
+import { palaceParagraph, ziweiReading, ziweiText } from './reading.ts'
+import { lunarOf, ziweiChart } from './chart.ts'
+import type { MainStar } from './stars.ts'
+import { periodFor } from './flow.ts'
+import { pick, tr, useLang } from '../../i18n/lang.ts'
+import { ZIWEI_WORDS } from './words.ts'
+import { starFull, starPlain, stagePlain, ZIWEI_VIEW } from './plainView.ts'
 import './ziwei.css'
-import { ZIWEI_VIEW_WORDS as W } from './viewWords'
+import { ZIWEI_VIEW_WORDS as W } from './viewWords.ts'
 
 export default function ZiweiView({ chart: base, name }: { chart: ChartResult; name?: string }) {
   const chart = useMemo(() => ziweiChart(base), [base])
@@ -33,7 +33,7 @@ export default function ZiweiView({ chart: base, name }: { chart: ChartResult; n
       <section className="card">
         <h2>紫微斗數 · {pick(W).ziWeiDouShu}</h2>
         <p>
-          {pick(W).ziWeiDouShu2}
+          {pick(W).needsBirthTime}
         </p>
       </section>
     )

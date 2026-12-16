@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart } from '../../chart/engine/chart'
-import { rasiSvg, thaiChart } from './thai'
-import { thaiReading, thaiText } from './reading'
-import { plainProblems } from '../../reading/plainCheck'
-import { EN } from './words'
-import { TH } from './words.th'
+import { computeChart } from '../../chart/engine/chart.ts'
+import { rasiSvg, thaiChart } from './thai.ts'
+import { thaiReading, thaiText } from './reading.ts'
+import { plainProblems } from '../../reading/plainCheck.ts'
+import { EN } from './words.ts'
+import { TH } from './words.th.ts'
 
 const po = computeChart({
   date: { year: 1994, month: 4, day: 15 },

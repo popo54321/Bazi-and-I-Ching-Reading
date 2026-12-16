@@ -1,23 +1,23 @@
 import { useMemo, useState } from 'react'
-import { KEYS, read, useMonthState, write } from '../../core/store'
-import NumberInput from '../../shared/NumberInput'
-import { personLabel } from '../../people/people'
-import { usePerson } from '../../people/usePerson'
-import { BANGKOK, LUNAR_MONTHS, TARAS, panchangMonth, personalDay, type Limb, type PanchangDay, type Place } from './panchang'
-import { vedicFromChart } from './reading'
-import { KARANA_GLOSS, SPECIAL_TEXT, YOGA_GLOSS } from './texts'
-import { KARANA_GLOSS_TH, KARANA_NAME_TH, LUNAR_MONTH_TH, SPECIAL_NAME_TH, SPECIAL_TH, TARA_TH, VARA_TH, WEEKDAY_TH, YOGA_GLOSS_TH, YOGA_NAME_TH, tithiNameTh } from './texts.th'
+import { KEYS, read, useMonthState, write } from '../../core/store/index.ts'
+import NumberInput from '../../shared/NumberInput.tsx'
+import { personLabel } from '../../people/people.ts'
+import { usePerson } from '../../people/usePerson.ts'
+import { BANGKOK, LUNAR_MONTHS, TARAS, panchangMonth, personalDay, type Limb, type PanchangDay, type Place } from './panchang.ts'
+import { vedicFromChart } from './reading.ts'
+import { KARANA_GLOSS, SPECIAL_TEXT, YOGA_GLOSS } from './texts.ts'
+import { KARANA_GLOSS_TH, KARANA_NAME_TH, LUNAR_MONTH_TH, SPECIAL_NAME_TH, SPECIAL_TH, TARA_TH, VARA_TH, WEEKDAY_TH, YOGA_GLOSS_TH, YOGA_NAME_TH, tithiNameTh } from './texts.th.ts'
 import { NAKSHATRA_TH, SIGN_TH } from 'suriyayatra'
-import { useLang, getLang, pick } from '../../i18n/lang'
-import { thaiList } from '../../i18n/thai'
-import { VD_CAL } from './plainCalendar'
-import { CAL_WORDS } from '../../calendar/plainDay'
-import Tech from '../../calendar/Tech'
-import { NAKSHATRAS, RASHI, SIGN_EN, VARA, YOGAS, fmtTime, karanaName, nakLord, ordinal, tithiName } from './vedic'
+import { useLang, getLang, pick } from '../../i18n/lang.ts'
+import { thaiList } from '../../i18n/thai.ts'
+import { VD_CAL } from './plainCalendar.ts'
+import { CAL_WORDS } from '../../calendar/plainDay.ts'
+import Tech from '../../calendar/Tech.tsx'
+import { NAKSHATRAS, RASHI, SIGN_EN, VARA, YOGAS, fmtTime, karanaName, nakLord, ordinal, tithiName } from './vedic.ts'
 import '../../calendar/calendar.css'
 import './vedic.css'
-import type { CalendarDayHook } from '../types'
-import { VEDIC_CALENDAR_WORDS as W } from './calendarWords'
+import type { CalendarDayHook } from '../types.ts'
+import { VEDIC_CALENDAR_WORDS as W } from './calendarWords.ts'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
@@ -103,7 +103,7 @@ export default function VedicCalendar({ day: hook }: { day?: CalendarDayHook }) 
           </select>
         </label>
       </div>
-      {!ok && <p className="error">{pick(W).thisCalendarCovers1800}</p>}
+      {!ok && <p className="error">{pick(W).yearRange}</p>}
       <p className="small muted">
         {th
           ? `เวลาทั้งหมดเป็นเวลาของ${placeTh(place.name)} (${place.timeZone}) วันแบบฮินดูนับจากพระอาทิตย์ขึ้นถึงพระอาทิตย์ขึ้นวันถัดไป แต่ละช่องจึงบอกดิถี (วันทางจันทรคติ) และฤกษ์ (ที่อยู่ของดวงจันทร์) ตอนพระอาทิตย์ขึ้น เดือนจันทรคติ (แบบอมานตะ นับจากวันดับถึงวันดับ): ${months.join(' ')}`

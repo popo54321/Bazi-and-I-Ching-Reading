@@ -1,11 +1,11 @@
 // Thai words for the Flying Stars reading. Same shape as EN in words.ts.
 // Chinese terms stay in Chinese in the detailed reading; plain mode has none.
 // Directions come from core/luoshu, as in Nine Star Ki, so both arts name them alike.
-import { thaiList } from '../../i18n/thai'
-import { PALACE_TH, type Element } from '../../core/luoshu'
-import type { FormationId, MansionStar, Mountain, Palace, Star, Timeliness } from './flyingstars'
-import { PALACE_ZH, type FlyingStarText } from './texts'
-import type { FlyingStarsWords, GoodFor, Group } from './words.types'
+import { thaiList } from '../../i18n/thai.ts'
+import { PALACE_TH, type Element } from '../../core/luoshu/index.ts'
+import type { FormationId, MansionStar, Mountain, Palace, Star, Timeliness } from './flyingstars.ts'
+import { PALACE_ZH, type FlyingStarText } from './texts.ts'
+import type { FlyingStarsWords, GoodFor, Group } from './words.types.ts'
 
 const list = thaiList
 const P = PALACE_TH

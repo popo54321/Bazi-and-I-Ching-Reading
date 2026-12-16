@@ -1,10 +1,8 @@
 // The English words of the town search. The Thai is in placeWords.th.ts.
-import type { PlaceWords } from './placeWords.types'
-import { TH } from './placeWords.th'
+import type { PlaceWords } from './placeWords.types.ts'
+import { TH } from './placeWords.th.ts'
 
-export type { PlaceWords } from './placeWords.types'
-
-export const EN: PlaceWords = {
+const EN: PlaceWords = {
   searching: 'Searching…',
 }
 

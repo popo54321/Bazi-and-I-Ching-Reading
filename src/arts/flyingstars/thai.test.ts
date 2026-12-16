@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { plainProblems } from '../../reading/plainCheck'
-import type { Star } from '../../core/luoshu'
-import { fsMonth } from './calendarDays'
-import { kuaProfile } from './flyingstars'
-import type { Home } from './home'
-import { flyingStarsReading } from './reading'
-import { EN } from './words'
-import { TH } from './words.th'
+import { plainProblems } from '../../reading/plainCheck.ts'
+import type { Star } from '../../core/luoshu/index.ts'
+import { fsMonth } from './calendarDays.ts'
+import { kuaProfile } from './flyingstars.ts'
+import type { Home } from './home.ts'
+import { flyingStarsReading } from './reading.ts'
+import { EN } from './words.ts'
+import { TH } from './words.th.ts'
 
 /** Art words a newcomer would not know; plain Thai must not use them. */
 const BANNED_TH = ['ดาว', 'ยุค', 'กัว', 'ห้าเหลือง', 'ไท่ส่วย', 'สามสังหาร', 'ทิศปะทะ', 'ผังกำเนิด', 'ชี่', 'ธาตุ', 'ลักษณ์', 'แปดทิศ']

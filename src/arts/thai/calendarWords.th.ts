@@ -1,5 +1,5 @@
 // The Thai words of the Thai astrology calendar. The English is in calendarWords.ts.
-import type { ThaiCalendarWords } from './calendarWords.types'
+import type { ThaiCalendarWords } from './calendarWords.types.ts'
 
 export const TH: ThaiCalendarWords = {
   you: 'คุณ',
@@ -12,6 +12,6 @@ export const TH: ThaiCalendarWords = {
   watchesOfTheDay: 'ยามอัฐกาล',
   each1HourWatch: 'ยามละชั่วโมงครึ่ง แต่ละยามมีดาวครอง คนไทยนิยมเริ่มเรื่องสำคัญในยามที่ดาวครองเป็นคุณกับตัวเองหรือเข้ากับงานนั้น',
   forThisLunarMonth: 'ดิถีมหาสูญของเดือนนี้ (บางตำราถือเป็นข้อระวังเบาๆ)',
-  moonSMansionThai: 'ฤกษ์ของดวงจันทร์ (เวลาประเทศไทย)',
+  moonMansion: 'ฤกษ์ของดวงจันทร์ (เวลาประเทศไทย)',
   planetsChangingSign: 'ดาวย้ายราศี',
 }

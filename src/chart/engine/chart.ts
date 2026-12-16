@@ -1,7 +1,7 @@
-import type { ArtTime } from './artTime.types'
+import type { ArtTime } from './artTime.types.ts'
 import { LunarUtil, Solar } from 'lunar-typescript'
-import { analyseChart, type ChartAnalysis } from '../../arts/bazi/analysis'
-import { palaces as palacesOf, type Palace } from '../../arts/bazi/palaces'
+import { analyseChart, type ChartAnalysis } from '../../arts/bazi/analysis.ts'
+import { palaces as palacesOf, type Palace } from '../../arts/bazi/palaces.ts'
 import {
   BRANCH_INFO,
   ELEMENTS,
@@ -12,22 +12,22 @@ import {
   type Element,
   type Stem,
   type TenGod,
-} from '../../core/ganzhi'
+} from '../../core/ganzhi/index.ts'
 import {
   localToUtc,
   trueSolarOffsetMinutes,
   utcToFixedOffset,
   zoneOffsetMinutes,
   type LocalDateTime,
-} from './time'
+} from './time.ts'
 
 export type Gender = 'male' | 'female'
 
 /** Reads a stored or imported gender. Anything other than 'female' (old 'unspecified', missing, junk) becomes 'male'. */
 export const normaliseGender = (g: unknown): Gender => (g === 'female' ? 'female' : 'male')
 
-import type { ZiHourRule } from '../../shared/settings'
-export type { ZiHourRule } from '../../shared/settings'
+import type { ZiHourRule } from '../../shared/settings.ts'
+export type { ZiHourRule } from '../../shared/settings.ts'
 
 export interface ChartInput {
   date: { year: number; month: number; day: number }
@@ -44,7 +44,7 @@ export interface ChartInput {
   artTime?: Partial<ArtTime>
 }
 
-export interface HiddenStem {
+interface HiddenStem {
   stem: Stem
   element: Element
   tenGod: TenGod
@@ -52,7 +52,7 @@ export interface HiddenStem {
   role: 'main' | 'middle' | 'residual'
 }
 
-export interface Pillar {
+interface Pillar {
   key: 'year' | 'month' | 'day' | 'hour'
   stem: Stem
   branch: Branch
@@ -65,7 +65,7 @@ export interface Pillar {
   lifeStage: string
 }
 
-export interface LuckPillar {
+interface LuckPillar {
   index: number // 1-based
   stem: Stem
   branch: Branch
@@ -77,7 +77,7 @@ export interface LuckPillar {
   startAge: number
 }
 
-export interface ElementScore {
+interface ElementScore {
   element: Element
   count: number // visible characters (stems + branches)
   weighted: number // including hidden stems

@@ -1,7 +1,7 @@
 // ภาษาไทยของหน้าช่วงชีวิต (Life periods) แบบเดียวกับ words.ts ปีใช้ ค.ศ. เหมือนหน้าอื่น
 // ศัพท์ของแต่ละศาสตร์อยู่ในหมายเหตุสีเทา
-import type { LpWords } from './words.types'
-import { DAY_PLANET_TH } from '../arts/thai/thai'
+import type { LpWords } from './words.types.ts'
+import { DAY_PLANET_TH } from '../arts/thai/thai.ts'
 
 const SIGN_TH: Record<string, string> = {
   Aries: 'เมษ', Taurus: 'พฤษภ', Gemini: 'เมถุน', Cancer: 'กรกฎ', Leo: 'สิงห์', Virgo: 'กันย์',

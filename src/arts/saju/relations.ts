@@ -1,8 +1,8 @@
 // Korean Saju's relations (합충형파해 and 원진): those inside one chart in Korean words and order
 // (relationsOf), and how an outside pillar (a 대운 or 세운) meets the natal pillars. The pair tables
 // and finders are the shared ones in core/ganzhi; only the words and the order are Saju's own.
-import { WONJIN, chartPairs, findFrames, fullPunishments, pairKey, type Branch, type PairKind } from '../../core/ganzhi'
-import type { PillarKey, SimplePillar } from '../bazi/pillars'
+import { WONJIN, chartPairs, findFrames, fullPunishments, pairKey, type Branch, type PairKind } from '../../core/ganzhi/index.ts'
+import type { PillarKey, SimplePillar } from '../bazi/pillars.ts'
 
 export interface SajuRelation {
   ko: string

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { ORACLE_BASE } from './oracleBase'
-import { ORACLES } from './oracles'
+import { ORACLE_BASE } from './oracleBase.ts'
+import { ORACLES } from './oracles.ts'
 
 describe('fortune registry', () => {
   it('lists the four arts once, in the tab order, with a page each', () => {

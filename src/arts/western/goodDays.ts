@@ -2,16 +2,16 @@
 // astrologers use them): the Moon's sign and phase for the purpose, the Moon void of course,
 // Mercury, Venus and Mars retrograde, eclipses, the Moon's and benefics' aspects to the natal
 // Sun, Moon and Ascendant, and the planetary hour.
-import { PLANET_HOUR_USE, VOC_USE } from '../../calendar/gooddays/hourUse'
-import { A, norm, placePoint, pointLon, SIGNS, type Body, type Sign } from '../../astro/ephemeris'
-import { fmtTime } from '../vedic/vedic'
-import { sunDay } from '../../calendar/gooddays/sun'
-import { zoneOffsetMinutes } from '../../chart/engine/time'
-import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from '../../calendar/gooddays/types'
-import { forPurpose, ruleId } from '../../calendar/purposes'
-import { gdWords } from '../../calendar/gooddays/wordSet'
-import type { GoodDaysWords } from '../../calendar/gooddays/words.types'
-import { WAKING } from '../../core/time'
+import { PLANET_HOUR_USE, VOC_USE } from '../../calendar/gooddays/hourUse.ts'
+import { A, norm, placePoint, pointLon, SIGNS, type Body, type Sign } from '../../astro/ephemeris.ts'
+import { fmtTime } from '../vedic/vedic.ts'
+import { sunDay } from '../../calendar/gooddays/sun.ts'
+import { zoneOffsetMinutes } from '../../chart/engine/time.ts'
+import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from '../../calendar/gooddays/types.ts'
+import { forPurpose, ruleId } from '../../calendar/purposes.ts'
+import { gdWords } from '../../calendar/gooddays/wordSet.ts'
+import type { GoodDaysWords } from '../../calendar/gooddays/words.types.ts'
+import { WAKING } from '../../core/time/index.ts'
 
 /** Purposes that involve cutting, which the old Full Moon rule keeps away from. */
 const SURGERY = new Set(['medical', 'surgery', 'dental', 'cosmetic'])

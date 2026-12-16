@@ -1,10 +1,8 @@
 // The English words of the Thai astrology calendar. The Thai is in calendarWords.th.ts.
-import type { ThaiCalendarWords } from './calendarWords.types'
-import { TH } from './calendarWords.th'
+import type { ThaiCalendarWords } from './calendarWords.types.ts'
+import { TH } from './calendarWords.th.ts'
 
-export type { ThaiCalendarWords } from './calendarWords.types'
-
-export const EN: ThaiCalendarWords = {
+const EN: ThaiCalendarWords = {
   you: 'you',
   thaiCalendar: 'Thai calendar ปฏิทินโหราศาสตร์ไทย',
   year: 'Year',
@@ -15,7 +13,7 @@ export const EN: ThaiCalendarWords = {
   watchesOfTheDay: 'Watches of the day (ยามอัฐกาล)',
   each1HourWatch: 'Each 1½-hour watch is ruled by a planet. Thai custom starts important things in a watch ruled by a planet that is good for you or for the task.',
   forThisLunarMonth: 'ดิถีมหาสูญ for this lunar month (a mild warning in some books).',
-  moonSMansionThai: "Moon's mansion ฤกษ์ (Thai time)",
+  moonMansion: "Moon's mansion ฤกษ์ (Thai time)",
   planetsChangingSign: 'Planets changing sign',
 }
 

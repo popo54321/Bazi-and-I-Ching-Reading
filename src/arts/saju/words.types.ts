@@ -1,14 +1,14 @@
 // The shapes of the words in words.ts, as types only. The Thai words import them
 // from here, so the English and Thai files no longer import each other.
-import type { Pattern } from '../bazi/pattern'
-import type { PillarKey } from '../bazi/pillars'
-import type { Structure } from '../bazi/strength'
-import type { Verdict } from '../bazi/flow'
-import type { Branch, Element, Stem, TenGod } from '../../core/ganzhi'
-import type { Yongsin } from './chart.types'
-import type { DaeunPillar, SeunYear } from './daeun.types'
-import type { FlowLink, SajuRelation } from './relations'
-import type { Shinsal12, ShinsalHit } from './sinsal'
+import type { Pattern } from '../bazi/pattern.ts'
+import type { PillarKey } from '../bazi/pillars.ts'
+import type { Structure } from '../bazi/strength.ts'
+import type { Verdict } from '../bazi/flow.ts'
+import type { Branch, Element, Stem, TenGod } from '../../core/ganzhi/index.ts'
+import type { Yongsin } from './chart.types.ts'
+import type { DaeunPillar, SeunYear } from './daeun.types.ts'
+import type { FlowLink, SajuRelation } from './relations.ts'
+import type { Shinsal12, ShinsalHit } from './sinsal.ts'
 
 /** The three tests of strength, as facts. */
 export interface StrengthFacts {

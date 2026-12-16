@@ -1,13 +1,13 @@
 // Time slots for the Western planetary hours, the Japanese 六曜 times of day, and numerology (none).
 import { describe, expect, it } from 'vitest'
-import { computeChart } from '../../chart/engine/chart'
-import { PURPOSES } from '../purposes'
-import { BANGKOK } from '../../arts/vedic/panchang'
-import { artDay, findDays } from './finder'
-import { gdPerson, type GdPerson } from './person'
-import { pad2 } from '../../core/time'
-import { type ArtDay, type Place, type TimeSlot } from './types'
-import type { ArtId } from '../../arts/types'
+import { computeChart } from '../../chart/engine/chart.ts'
+import { PURPOSES } from '../purposes.ts'
+import { BANGKOK } from '../../arts/vedic/panchang.ts'
+import { artDay, findDays } from './finder.ts'
+import { gdPerson, type GdPerson } from './person.ts'
+import { pad2 } from '../../core/time/index.ts'
+import { type ArtDay, type Place, type TimeSlot } from './types.ts'
+import type { ArtId } from '../../arts/types.ts'
 
 const po = gdPerson(
   computeChart({ date: { year: 1994, month: 4, day: 15 }, time: { hour: 9, minute: 31 }, timeZone: 'Asia/Bangkok', longitude: 100.5, latitude: 13.75, gender: 'male', useTrueSolarTime: false, ziHourRule: 'next-day' }),

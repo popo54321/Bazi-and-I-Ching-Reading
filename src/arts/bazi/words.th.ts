@@ -4,12 +4,12 @@
 // Terms: Day Master = ธาตุประจำตัว, Ten Gods = สิบเทพ, luck pillars = วัยจร,
 // 財 = ธาตุทรัพย์, 官 = ธาตุอำนาจ, 印 = ธาตุอุปถัมภ์, 食傷 = ธาตุแสดงออก,
 // 比劫 = ธาตุเพื่อน (the same words as src/lucky/lucky.ts).
-import type { Branch, Element, Stem, TenGod } from '../../core/ganzhi'
-import type { PillarKey } from './pillars'
-import type { StrengthLabel, Structure } from './strength'
-import type { Verdict } from './flow'
-import { thaiList } from '../../i18n/thai'
-import type { BaziWords, Nature, Polarity, RelFacts, SeasonState } from './words.types'
+import type { Branch, Element, Stem, TenGod } from '../../core/ganzhi/index.ts'
+import type { PillarKey } from './pillars.ts'
+import type { StrengthLabel, Structure } from './strength.ts'
+import type { Verdict } from './flow.ts'
+import { thaiList } from '../../i18n/thai.ts'
+import type { BaziWords, Nature, Polarity, RelFacts, SeasonState } from './words.types.ts'
 
 const list = thaiList
 
@@ -34,7 +34,7 @@ export const TEN_GOD: Record<TenGod, string> = {
 }
 const god = (g: TenGod) => `${TEN_GOD[g]} (${g})`
 
-export const STRUCTURE: Record<Structure, string> = {
+const STRUCTURE: Record<Structure, string> = {
   Companion: 'ธาตุเพื่อน',
   Output: 'ธาตุแสดงออก',
   Wealth: 'ธาตุทรัพย์',

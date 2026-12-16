@@ -1,12 +1,12 @@
 import * as S from 'suriyayatra'
-import type { ChartResult } from '../../chart/engine/chart'
-import { artTimeOf, type ThaiDayStart } from '../../chart/engine/artTime'
-import { zoneOffsetMinutes } from '../../chart/engine/time'
-import { addDays, dateAtOffset, pad2, type YMD } from '../../core/time'
+import type { ChartResult } from '../../chart/engine/chart.ts'
+import { artTimeOf, type ThaiDayStart } from '../../chart/engine/artTime.ts'
+import { zoneOffsetMinutes } from '../../chart/engine/time.ts'
+import { addDays, dateAtOffset, pad2, type YMD } from '../../core/time/index.ts'
 
 export type Body = S.Body
 export type DayPlanet = S.DayPlanet
-export type { YMD } from '../../core/time'
+export type { YMD } from '../../core/time/index.ts'
 
 export const BODY_EN: Record<Body, string> = {
   sun: 'Sun',
@@ -20,7 +20,7 @@ export const BODY_EN: Record<Body, string> = {
   ketu: 'Ketu',
   uranus: 'Uranus',
 }
-export const ANIMAL_EN = ['Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig']
+const ANIMAL_EN = ['Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig']
 export const SIGN_EN = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces']
 /** Thai numerals used on a Thai chart, 0 for Uranus. */
 export const THAI_DIGIT = ['๐', '๑', '๒', '๓', '๔', '๕', '๖', '๗', '๘', '๙']
@@ -44,7 +44,7 @@ export interface ThaiPlanet {
   retrograde: boolean
 }
 
-export interface HouseInfo {
+interface HouseInfo {
   house: number
   sign: number
   lord: DayPlanet
@@ -84,7 +84,7 @@ export interface ThaiChart {
 export const fmtThaiDeg = (p: { sign: number; degree: number; minute: number }) => `${p.degree}°${pad2(p.minute)}′ ${SIGN_EN[p.sign]} (${S.SIGN_TH[p.sign]})`
 
 /** Thai calendar date (UTC+7) of a moment in time. */
-export function thaiDateOf(ms: number): YMD & { hour: number; minute: number } {
+function thaiDateOf(ms: number): YMD & { hour: number; minute: number } {
   const d = dateAtOffset(ms, 7)
   return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate(), hour: d.getUTCHours(), minute: d.getUTCMinutes() }
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart } from '../../chart/engine/chart'
-import { BANGKOK, amantaMonth, chandraBala, panchangMonth, taraOf } from './panchang'
-import { vedicExtras, vedicFromChart, vedicReading, vedicText } from './reading'
+import { computeChart } from '../../chart/engine/chart.ts'
+import { BANGKOK, amantaMonth, chandraBala, panchangMonth, taraOf } from './panchang.ts'
+import { vedicExtras, vedicFromChart, vedicReading, vedicText } from './reading.ts'
 import {
   ayanamsa,
   currentDasha,
@@ -18,8 +18,8 @@ import {
   vedicChart,
   vimshottari,
   YOGAS,
-} from './vedic'
-import { findYogas, kaalSarp, kemadruma, kujaDosha, saturnPhases } from './yogas'
+} from './vedic.ts'
+import { findYogas, kaalSarp, kemadruma, kujaDosha, saturnPhases } from './yogas.ts'
 
 const arcsec = (a: number, b: number) => Math.abs(((a - b + 540) % 360) - 180) * 3600
 

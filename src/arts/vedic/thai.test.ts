@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart, type ChartInput } from '../../chart/engine/chart'
-import { plainProblems } from '../../reading/plainCheck'
-import { extrasIn, vedicExtras, vedicFromChart, vedicReading } from './reading'
-import { GRAHAS, NAKSHATRAS } from './vedic'
-import { EN } from './words'
-import { TH } from './words.th'
+import { computeChart, type ChartInput } from '../../chart/engine/chart.ts'
+import { plainProblems } from '../../reading/plainCheck.ts'
+import { extrasIn, vedicExtras, vedicFromChart, vedicReading } from './reading.ts'
+import { GRAHAS, NAKSHATRAS } from './vedic.ts'
+import { EN } from './words.ts'
+import { TH } from './words.th.ts'
 
 /** Art words a Thai newcomer would not know; plain mode must not use them. */
 const BANNED_TH = ['ลัคนา', 'ทศา', 'นวางศ์', 'ทศางศ์', 'ดิถี', 'ปักษ์', 'สาเฑสาตี', 'ราหู', 'เกตุ', 'ภพ', 'เกณฑ์', 'ตรีโกณ', 'เป็นอุจ', 'เป็นนิจ', 'พักร์', 'อัสตังคต', 'มนตร์', 'ฤกษ์', 'โยค', 'โทษ', 'เจ้าเรือน', 'ชโยติษ', 'อยนางศ์', 'คณะ']

@@ -1,8 +1,8 @@
 // Western astrology's lucky colours: the colours of the planets that rule the Sun sign and the
 // rising sign, for the lucky colours card (src/lucky). No lucky numbers: the art has none.
-import type { Tr } from '../../i18n/lang'
-import type { GdPerson } from '../../calendar/gooddays/person'
-import { sw, type ArtLuck, type LuckRow, type Swatch } from '../../lucky/lucky'
+import type { Tr } from '../../i18n/lang.ts'
+import type { GdPerson } from '../../calendar/gooddays/person.ts'
+import { sw, type ArtLuck, type LuckRow, type Swatch } from '../../lucky/lucky.ts'
 
 type WPlanet = 'Sun' | 'Moon' | 'Mercury' | 'Venus' | 'Mars' | 'Jupiter' | 'Saturn'
 const W_NAME: Record<WPlanet, Tr> = {
@@ -26,7 +26,7 @@ const W_SIGN: Tr[] = [
 ]
 
 /** Colours of the planets that rule the Sun sign and, when known, the rising sign. */
-export function westernLuck(sunSign: number, ascSign: number | null): ArtLuck {
+function westernLuck(sunSign: number, ascSign: number | null): ArtLuck {
   const sr = W_RULER[sunSign]
   const rows: LuckRow[] = [
     { occasion: { en: 'Every day, your Sun sign', th: 'ทุกวัน ตามราศีอาทิตย์' }, colours: W_COLOURS[sr], why: { en: `${W_SIGN[sunSign].en} is ruled by ${W_NAME[sr].en}`, th: `ราศี${W_SIGN[sunSign].th}มีดาว${W_NAME[sr].th}เป็นเจ้าราศี` } },

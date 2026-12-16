@@ -1,13 +1,13 @@
 // Zi Wei Dou Shu's section of the calendar export (src/export/calendar): the chart and reading,
 // the periods in force (大限, 流年, 小限 and each 流月) and one line per day (流日 and the day's 四化).
-import { SCHOOL_NOTE, ziweiReading, ziweiText } from './reading'
-import { HUA_TEXT, PALACE_TEXT } from './texts'
-import { lunarOf, ziweiChart, type ZiweiChart } from './chart'
-import { flowMonth, periodFor, type FlowDay } from './flow'
-import { byMonths, cached, type ExportPerson } from '../../export/calendar/context'
-import { WEEKDAY, type DayRef } from '../../export/calendar/range'
-import { isoOf } from '../../core/time'
-import type { ArtExport } from '../../export/calendar/arts/types'
+import { SCHOOL_NOTE, ziweiReading, ziweiText } from './reading.ts'
+import { HUA_TEXT, PALACE_TEXT } from './texts.ts'
+import { lunarOf, ziweiChart, type ZiweiChart } from './chart.ts'
+import { flowMonth, periodFor, type FlowDay } from './flow.ts'
+import { byMonths, cached, type ExportPerson } from '../../export/calendar/context.ts'
+import { WEEKDAY, type DayRef } from '../../export/calendar/range.ts'
+import { isoOf } from '../../core/time/index.ts'
+import type { ArtExport } from '../../export/calendar/arts/types.ts'
 
 const wd = (d: DayRef) => `${d.iso} ${WEEKDAY[d.weekday]}`
 

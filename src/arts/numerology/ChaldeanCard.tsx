@@ -1,8 +1,8 @@
-import { pick } from '../../i18n/lang'
-import type { numerologyChart } from './reading'
-import type { NumerologyWords } from './words'
-import type { PlainNumerologyView } from './plainView'
-import { NUMEROLOGY_VIEW_WORDS as UI_WORDS } from './viewWords'
+import { pick } from '../../i18n/lang.ts'
+import type { numerologyChart } from './reading.ts'
+import type { NumerologyWords } from './words.ts'
+import type { PlainNumerologyView } from './plainView.ts'
+import { NUMEROLOGY_VIEW_WORDS as UI_WORDS } from './viewWords.ts'
 
 type NumerologyChart = ReturnType<typeof numerologyChart>
 
@@ -20,7 +20,7 @@ export default function ChaldeanCard({ c, w, pv }: { c: NumerologyChart; w: Nume
             {' '}· {pv.fromName} {c.chaldean.name.name.toLowerCase().replace(/\b[a-z]/g, (x) => x.toUpperCase())} <b>{c.chaldean.name.compound}/{c.chaldean.name.single}</b> ({w.theme[c.chaldean.name.single]})
             {c.chaldean.name.compound !== c.chaldean.name.total && <span className="muted">
                 {' '}
-                ({pick(UI_WORDS).total2} {c.chaldean.name.total})
+                ({pick(UI_WORDS).totalLower} {c.chaldean.name.total})
               </span>}
           </>
         )}

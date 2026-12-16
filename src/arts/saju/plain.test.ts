@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart, type ChartInput } from '../../chart/engine/chart'
-import { plainProblems } from '../../reading/plainCheck'
-import { sajuChart } from './chart'
-import { sajuReading } from './reading'
+import { computeChart, type ChartInput } from '../../chart/engine/chart.ts'
+import { plainProblems } from '../../reading/plainCheck.ts'
+import { sajuChart } from './chart.ts'
+import { sajuReading } from './reading.ts'
 
 /** Saju words a newcomer would not know. */
 const BANNED = [

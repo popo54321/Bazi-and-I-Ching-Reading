@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { computeChart } from '../chart/engine/chart'
-import { GROUPS, loadGroupChoice } from './groups'
-import { GROUP_THEME, THEMES, contrast, mix } from './themes'
-import { ELEMENT_PALACES, readTogether } from './together'
+import { computeChart } from '../chart/engine/chart.ts'
+import { GROUPS, loadGroupChoice } from './groups.ts'
+import { GROUP_THEME, THEMES, contrast, mix } from './themes.ts'
+import { ELEMENT_PALACES, readTogether } from './together.ts'
 
 const po = computeChart({
   date: { year: 1994, month: 4, day: 15 },

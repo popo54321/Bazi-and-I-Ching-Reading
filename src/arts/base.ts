@@ -2,17 +2,17 @@
 // gives it, and its look. No React and no art code, so low-level files (the Good days
 // types, the themes, the groups) can read it without pulling in the arts.
 // registry.ts adds each art's code and re-exports everything here.
-import type { ArtBase } from './base.types'
-import type { ArtId } from './ids'
-import { baziBase } from './bazi/base'
-import { flyingstarsBase } from './flyingstars/base'
-import { ninestarBase } from './ninestar/base'
-import { numerologyBase } from './numerology/base'
-import { sajuBase } from './saju/base'
-import { thaiBase } from './thai/base'
-import { vedicBase } from './vedic/base'
-import { westernBase } from './western/base'
-import { ziweiBase } from './ziwei/base'
+import type { ArtBase } from './base.types.ts'
+import type { ArtId } from './ids.ts'
+import { baziBase } from './bazi/base.ts'
+import { flyingstarsBase } from './flyingstars/base.ts'
+import { ninestarBase } from './ninestar/base.ts'
+import { numerologyBase } from './numerology/base.ts'
+import { sajuBase } from './saju/base.ts'
+import { thaiBase } from './thai/base.ts'
+import { vedicBase } from './vedic/base.ts'
+import { westernBase } from './western/base.ts'
+import { ziweiBase } from './ziwei/base.ts'
 
 /**
  * Each page's order of the arts, copied from the code as it was so nothing moves.

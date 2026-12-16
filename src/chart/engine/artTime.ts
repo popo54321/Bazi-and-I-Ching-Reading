@@ -2,10 +2,10 @@
 // chart input; Korean Saju and Zi Wei can follow them or set their own, and Thai astrology chooses
 // when the birth day starts. Arts that read the exact moment or the date (Western, Hindu, Nine Star
 // Ki, feng shui, numerology) have nothing to choose.
-import { computeChart, type ChartInput, type ChartResult, type ZiHourRule } from './chart'
-import type { ArtTime } from './artTime.types'
+import { computeChart, type ChartInput, type ChartResult, type ZiHourRule } from './chart.ts'
+import type { ArtTime } from './artTime.types.ts'
 
-export type { ArtTime, SolarChoice, ThaiDayStart, ZiChoice } from './artTime.types'
+export type { ArtTime, ThaiDayStart } from './artTime.types.ts'
 
 /** The defaults keep every art as it was before these choices existed. */
 export const DEFAULT_ART_TIME: ArtTime = { sajuSolar: 'bazi', sajuZi: 'bazi', ziweiSolar: 'bazi', ziweiZi: 'bazi', thaiDayStart: 'six' }
@@ -15,7 +15,7 @@ export function artTimeOf(input: Pick<ChartInput, 'artTime'>): ArtTime {
 }
 
 /** The sun-time and 23:00 choices an art ends up with, after "same as Bazi" is resolved. */
-export function resolvedTime(input: ChartInput, art: 'saju' | 'ziwei'): { useTrueSolarTime: boolean; ziHourRule: ZiHourRule } {
+function resolvedTime(input: ChartInput, art: 'saju' | 'ziwei'): { useTrueSolarTime: boolean; ziHourRule: ZiHourRule } {
   const t = artTimeOf(input)
   const solar = art === 'saju' ? t.sajuSolar : t.ziweiSolar
   const zi = art === 'saju' ? t.sajuZi : t.ziweiZi

@@ -2,17 +2,17 @@
 // own double hours, rated, with the best time always good and the classical cases checked.
 import { describe, expect, it } from 'vitest'
 import { Solar } from 'lunar-typescript'
-import { computeChart } from '../../chart/engine/chart'
-import { PURPOSES } from '../purposes'
-import { BANGKOK } from '../../arts/vedic/panchang'
-import type { Branch } from '../../core/ganzhi'
-import { artDay, findDays } from './finder'
-import { gdPerson, type GdPerson } from './person'
-import { hourGod, lmtShift } from '../../arts/saju/goodDays'
-import { hourStar } from '../../arts/flyingstars/goodDays'
-import { pad2 } from '../../core/time'
-import { type ArtDay, type Place } from './types'
-import type { ArtId } from '../../arts/types'
+import { computeChart } from '../../chart/engine/chart.ts'
+import { PURPOSES } from '../purposes.ts'
+import { BANGKOK } from '../../arts/vedic/panchang.ts'
+import type { Branch } from '../../core/ganzhi/index.ts'
+import { artDay, findDays } from './finder.ts'
+import { gdPerson, type GdPerson } from './person.ts'
+import { hourGod, lmtShift } from '../../arts/saju/goodDays.ts'
+import { hourStar } from '../../arts/flyingstars/goodDays.ts'
+import { pad2 } from '../../core/time/index.ts'
+import { type ArtDay, type Place } from './types.ts'
+import type { ArtId } from '../../arts/types.ts'
 
 const chart = (time: { hour: number; minute: number } | null) =>
   computeChart({ date: { year: 1994, month: 4, day: 15 }, time, timeZone: 'Asia/Bangkok', longitude: 100.5, latitude: 13.75, gender: 'male', useTrueSolarTime: false, ziHourRule: 'next-day' })

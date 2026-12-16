@@ -2,20 +2,20 @@
 // suitable and unsuitable lists, the year breaker (歲破日) and month breaker (月破日), and where
 // 五黃, 二黑, 三煞 and the breakers sit this year and month, which matters most for moving and
 // renovation. With a Ming Gua, it also names the person's good directions that are clear this month.
-import { CLASH_USE, STAR_USE } from '../../calendar/gooddays/hourUse'
-import type { Star } from '../../core/luoshu'
-import { solarYearMonth } from '../../core/luoshu'
-import { fsDay, type Activity } from './calendarDays'
-import { BRANCHES, monthOverlay, yearOverlay, type Palace } from './flyingstars'
-import { A } from '../../astro/ephemeris'
-import type { Branch } from '../../core/ganzhi'
-import { doubleHours } from '../../calendar/gooddays/doubleHours'
-import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot, type YMD } from '../../calendar/gooddays/types'
-import { ruleId } from '../../calendar/purposes'
-import { gdWords } from '../../calendar/gooddays/wordSet'
-import type { GoodDaysWords } from '../../calendar/gooddays/words.types'
-import type { FsAffliction, FsStarWhy } from './goodDaysWords'
-import { dateAtOffset } from '../../core/time'
+import { CLASH_USE, STAR_USE } from '../../calendar/gooddays/hourUse.ts'
+import type { Star } from '../../core/luoshu/index.ts'
+import { solarYearMonth } from '../../core/luoshu/index.ts'
+import { fsDay, type Activity } from './calendarDays.ts'
+import { BRANCHES, monthOverlay, yearOverlay, type Palace } from './flyingstars.ts'
+import { A } from '../../astro/ephemeris.ts'
+import type { Branch } from '../../core/ganzhi/index.ts'
+import { doubleHours } from '../../calendar/gooddays/doubleHours.ts'
+import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot, type YMD } from '../../calendar/gooddays/types.ts'
+import { ruleId } from '../../calendar/purposes.ts'
+import { gdWords } from '../../calendar/gooddays/wordSet.ts'
+import type { GoodDaysWords } from '../../calendar/gooddays/words.types.ts'
+import type { FsAffliction, FsStarWhy } from './goodDaysWords.ts'
+import { dateAtOffset } from '../../core/time/index.ts'
 
 const ACT: Record<string, Activity | undefined> = {
   move: 'move', property: 'move', bed: 'move',

@@ -6,7 +6,7 @@ export interface ChartsSectionWords {
   today: string
   goodAndPoorTimes: string
   readings: string
-  yourChartInEach: string
+  readingsNote: string
   yearAhead: string
   theNextTwelveMonths: string
   compatibility: string
@@ -14,7 +14,7 @@ export interface ChartsSectionWords {
   goodDays: string
   findTheBestDays: string
   calendar: string
-  eachTraditionSAlmanac: string
+  calendarNote: string
   export: string
-  oneDocumentOfYour: string
+  exportNote: string
 }

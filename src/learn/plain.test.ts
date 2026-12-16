@@ -2,8 +2,8 @@
 // list labels and the "Words to know" labels lead with everyday words, and the
 // art's own word in another script only comes after them.
 import { describe, expect, it } from 'vitest'
-import { ARTICLES, ARTICLES_TH } from './articles'
-import type { Article } from './types'
+import { ARTICLES, ARTICLES_TH } from './articles/index.ts'
+import type { Article } from './types.ts'
 
 // Chinese, Japanese kana, Korean and Devanagari are foreign in both languages; Thai script is foreign in English.
 const OTHER = '぀-ヿ㐀-鿿豈-﫿가-힯ᄀ-ᇿऀ-ॿ'

@@ -1,11 +1,11 @@
 // Thai building blocks for the plain mode of a Zi Wei reading, and the Thai
 // names and texts of the chart patterns. Plain lines carry no art terms and
 // no Chinese script.
-import type { Pattern } from './patterns'
-import type { PlainStar } from './plainTexts'
-import { MAIN_STAR_TH, PALACE_TH } from './texts.th'
-import type { PalaceName } from './chart'
-import type { MainStar } from './stars'
+import type { Pattern } from './patterns.ts'
+import type { PlainStar } from './plainTexts.ts'
+import { MAIN_STAR_TH, PALACE_TH } from './texts.th.ts'
+import type { PalaceName } from './chart.ts'
+import type { MainStar } from './stars.ts'
 
 export const PLAIN_STAR_TH: Record<MainStar, PlainStar> = {
   紫微: {

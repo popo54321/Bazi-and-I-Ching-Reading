@@ -1,6 +1,6 @@
 // Nine Star Ki's Year ahead words in Thai (see yearAheadWords.ts).
-import { TH as NINESTAR_TH } from './words.th'
-import type { NineStarYaWords } from './yearAheadWords'
+import { TH as NINESTAR_TH } from './words.th.ts'
+import type { NineStarYaWords } from './yearAheadWords.ts'
 
 export const NINESTAR_YA_TH: NineStarYaWords = {
   monthTitle: (p) => NINESTAR_TH.periodPlain[p].short,

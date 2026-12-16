@@ -1,8 +1,8 @@
 // Everyday-English wording for the Thai reading's plain mode: no astrology terms,
 // no Thai script. Each table mirrors a detailed table in texts.ts.
 import type { ReukGroup } from 'suriyayatra'
-import type { Body, DayPlanet } from './thai'
-import { andList } from '../../core/text'
+import type { Body, DayPlanet } from './thai.ts'
+import { andList } from '../../core/text/index.ts'
 
 /** Each planet as the side of the person it stands for. */
 export const PLAIN_BODY: Record<Body, { label: string; gift: string; watch: string }> = {
