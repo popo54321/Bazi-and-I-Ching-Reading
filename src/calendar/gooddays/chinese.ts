@@ -1,6 +1,8 @@
 // Chinese 擇日: the existing finder (almanac plus the Bazi chart), shaped as an ArtDay,
 // with the day broken into its twelve double hours (時辰), each rated by its hour god
 // (黃道 / 黑道), the almanac's hour lists and, with a chart, clashes and useful elements.
+import { CLASH_USE, godUse } from './hourUse'
+import type { Tr } from '../../i18n/lang'
 import { Solar, type Lunar } from 'lunar-typescript'
 import { almanacFor, enActivity, type Almanac, type AlmanacHour } from '../almanac'
 import { rateDay, type FindOptions, type Purpose } from '../goodDays'
@@ -46,7 +48,8 @@ const clashes = (a: Branch, b: Branch) => SIX_CLASH.has(pairKey(a, b))
  * One hour rated by exactly the points bestHours (goodDays.ts) gives it, so the hours the
  * day's best time names always come out good; the rest are fair or poor.
  */
-function rateHour(h: AlmanacHour, dayClash: Branch, purpose: Purpose, chart: FindOptions['chart']): { rating: SlotRating; note: string } {
+function rateHour(h: AlmanacHour, dayClash: Branch, purpose: Purpose, chart: FindOptions['chart']): { rating: SlotRating; note: string; use?: Tr } {
+  const use = h.branch === dayClash ? CLASH_USE : godUse(h.god)
   const notes: string[] = [`${h.lucky ? 'Yellow' : 'Black'} Path hour, ${h.god} ${HOUR_GOD_EN[h.god] ?? ''}`.trim()]
   let score = h.lucky ? 2 : -1
   let poor = false
@@ -71,7 +74,7 @@ function rateHour(h: AlmanacHour, dayClash: Branch, purpose: Purpose, chart: Fin
   if (chart) {
     const day = chart.pillars.find((p) => p.key === 'day')!
     const year = chart.pillars.find((p) => p.key === 'year')!
-    if (clashes(h.branch, day.branch)) return { rating: 'poor', note: [...notes, `clashes your day branch ${day.branch}`].join('; ') }
+    if (clashes(h.branch, day.branch)) return { rating: 'poor', note: [...notes, `clashes your day branch ${day.branch}`].join('; '), use }
     const el = BRANCH_INFO[h.branch].element
     if (chart.strength.favourable.includes(el)) {
       score += 1
@@ -85,7 +88,7 @@ function rateHour(h: AlmanacHour, dayClash: Branch, purpose: Purpose, chart: Fin
     if (clashes(h.branch, year.branch)) notes.push(`clashes your year branch ${year.branch}`)
   }
   const rating: SlotRating = score >= 2 ? 'good' : poor || score < 0 ? 'poor' : 'fair'
-  return { rating, note: notes.join('; ') }
+  return { rating, note: notes.join('; '), use }
 }
 
 function chineseSlots(a: Almanac, l: Lunar, ctx: DayCtx, chart: FindOptions['chart']): TimeSlot[] {
@@ -99,7 +102,7 @@ function chineseSlots(a: Almanac, l: Lunar, ctx: DayCtx, chart: FindOptions['cha
     const r = rateHour(h, p.part === 1 ? nextClash : a.clashBranch, ctx.purpose, chart)
     const name = `${h.stem}${h.branch} ${BRANCH_INFO[h.branch].animal} hour`
     const label = p.part === 1 ? `${name} (late 子, counted with the next day)` : p.branch === '子' ? `${name} (early 子)` : name
-    return { from: p.from, to: p.to, rating: r.rating, label, note: r.note }
+    return { from: p.from, to: p.to, rating: r.rating, label, note: r.note, use: r.use }
   })
 }
 

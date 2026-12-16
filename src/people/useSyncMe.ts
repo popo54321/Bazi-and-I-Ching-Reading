@@ -1,10 +1,10 @@
 import { useEffect } from 'react'
 import { useZiHourRule } from '../shared/settings'
 import { getMyChart, setMyChart } from '../shared/myChart'
-import { setMe, usePeople } from './people'
+import { activePerson, setMe, usePeople } from './people'
 import { chartFor, toMyChart } from './personChart'
 
-/** Keeps the calendar's "my chart" in step with the person marked as me. */
+/** Keeps the calendar's "my chart" in step with the person chosen in the header. */
 export function useSyncMe(): void {
   const s = usePeople()
   const [zi] = useZiHourRule()
@@ -16,8 +16,9 @@ export function useSyncMe(): void {
       setMe(me.id)
       return
     }
-    if (!me) return
-    const { chart } = chartFor(me.form, zi)
-    if (chart) setMyChart(toMyChart(chart, me.form.name.trim()))
+    const p = activePerson(s)
+    if (!p) return
+    const { chart } = chartFor(p.form, zi)
+    if (chart) setMyChart(toMyChart(chart, p.form.name.trim()))
   }, [s, zi])
 }

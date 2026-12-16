@@ -1,4 +1,5 @@
 // The day broken into an art's own time slots, as a coloured bar and a list.
+import { tr } from '../../i18n/lang'
 import { DAY_FROM, DAY_TO, hm, wakingSlots, type SlotRating, type TimeSlot } from './types'
 
 const WORD: Record<SlotRating, string> = { good: 'Good', fair: 'Fair', poor: 'Poor' }
@@ -36,10 +37,16 @@ export default function SlotTimeline({ slots, note, waking, now }: { slots?: Tim
             </span>
             <span className={`gd-slot-rate ${s.rating}`}>{WORD[s.rating]}</span>
             <span className="gd-slot-label">
-              {now != null && now >= s.from && now < s.to && <b className="gd-now-tag">Now </b>}
+              {now != null && now >= s.from && now < s.to && <b className="gd-now-tag">{tr({ en: 'Now', th: 'ตอนนี้' })} </b>}
               {s.label}
-              {s.note ? <span className="muted">: {s.note}</span> : null}
             </span>
+            {s.use && <span className="gd-slot-use">{tr(s.use)}</span>}
+            {s.note && (
+              <span className="gd-slot-why muted">
+                {tr({ en: 'Why this rating: ', th: 'เหตุผล: ' })}
+                {s.note}
+              </span>
+            )}
           </li>
         ))}
       </ul>

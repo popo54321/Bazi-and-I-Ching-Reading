@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import NumberInput from '../../shared/NumberInput'
-import { usePeople } from '../../people/people'
+import { activePerson, usePeople } from '../../people/people'
 import { ageOn, cycleAt, cycleLabel, dateNumbers, label, personalMonth, personalYear, single, universalMonth, universalYear, type DateNumbers, type YMD } from './numerology'
 import { numerologyMonth, type NumDay } from './calendarDays'
 import { CHALLENGE_TEXT, DAY_SUITS, PERSONAL_MONTH, PERSONAL_YEAR, THEME } from './texts'
@@ -20,8 +20,7 @@ interface Me {
 function useMe(): Me | null {
   const s = usePeople()
   return useMemo(() => {
-    const me = s.people.find((p) => p.id === s.meId)
-    if (!me) return null
+    const me = activePerson(s)
     const [year, month, day] = me.form.date.split('-').map(Number)
     if (!year || !month || !day) return null
     const birth = { year, month, day }

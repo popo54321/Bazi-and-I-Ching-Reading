@@ -151,7 +151,7 @@ Known limits: no hourly stars; no 城門訣, 七星打劫 or 收山出煞; the o
 
 ## Good days 擇日 across every art (added December 2026)
 
-The Good days tab (`src/calendar/GoodDaysView.tsx`) now reads by any of the nine arts, or by **All arts together** (the default; the choice is kept in `localStorage` key `bazi.goodDaysArt`). The code is in `src/calendar/gooddays/`: one scorer per art (`chinese.ts`, `thai.ts`, `western.ts`, `japanese.ts`, `korean.ts`, `numerology.ts`, `flyingstars.ts`, `ziwei.ts`, `vedic.ts`), `person.ts` (each art's view of one birth chart), `finder.ts` (`findDays`, `combine`, `rankDays`) and `types.ts`. `src/calendar/goodDays.ts` (the Chinese finder) is unchanged and is wrapped by `chinese.ts`. It reads for the person marked "me", or else the active person, and gives times for Bangkok or the birth place.
+The Good days tab (`src/calendar/GoodDaysView.tsx`) now reads by any of the nine arts, or by **All arts together** (the default; the choice is kept in `localStorage` key `bazi.goodDaysArt`). The code is in `src/calendar/gooddays/`: one scorer per art (`chinese.ts`, `thai.ts`, `western.ts`, `japanese.ts`, `korean.ts`, `numerology.ts`, `flyingstars.ts`, `ziwei.ts`, `vedic.ts`), `person.ts` (each art's view of one birth chart), `finder.ts` (`findDays`, `combine`, `rankDays`) and `types.ts`. `src/calendar/goodDays.ts` (the Chinese finder) is unchanged and is wrapped by `chinese.ts`. It reads for the person chosen in the header, and gives times for Bangkok or the birth place.
 
 Each scorer returns an `ArtDay`: a score, a grade (Excellent, Good, Fair, Avoid), plain-English reasons and warnings, and a best time where the art has one. A rule that the art treats as a ban (for example วันอุบาทว์ for a wedding, 不成就日 for a start, 歲破日, 化忌 on the purpose's own palace, Naidhana tara) makes the day Avoid outright. "All arts together" counts the arts that say Good or Excellent less those that say Avoid: Excellent when two-thirds agree with at most one against, Good when the net is at least a third of the arts, Fair when it is not negative. Ties are broken by the grade points. "All arts" searches up to 120 days (about 0.7 s for 30 days); a single art up to 400.
 
@@ -199,7 +199,7 @@ Po asked for one page that exports a person's calendar so Claude can read the wh
 
 ## Today 今日 (added 15 December 2026)
 
-The Today tab (`#today`, `src/today/`) reads the current day for the person marked "me" (or the active person; with nobody saved it gives a general reading), using the Good days scorers for every art with the purpose "Any important matter" by default.
+The Today tab (`#today`, `src/today/`) reads the current day for the person chosen in the header (with no usable birth details it gives a general reading), using the Good days scorers for every art with the purpose "Any important matter" by default.
 
 - `today.ts`: `nowIn(timeZone)` gives the date and minute at the chosen place (Bangkok or the birth place); `combinedSlots(arts)` lays every art's rated time slots over each other, rates each piece by (good − poor) ÷ arts with hours (good at a third or more, poor at minus a third or less) and joins neighbouring pieces of the same rating; `nextGood` finds the good stretch running now or next.
 - `TodayPage.tsx`: today's overall grade (the same `combine` rule as Good days), "Right now" from the combined bar, the next good stretch, each art's slot right now, and each art's own bar with a "now" line, grouped by culture. The clock refreshes every 30 seconds; the arts are recomputed on each tick (about 25 ms). Choices (purpose, place, waking hours) are kept in `localStorage` key `bazi.today.v1`.
@@ -217,7 +217,7 @@ Destiny Atlas is a progressive web app: it can be added to a phone or computer h
 
 ## Year ahead 流年 (added 15 December 2026)
 
-Twelve months for the person marked "me", read by every art that has a monthly cycle, plus the dates in the window when something bigger turns over. `src/yearahead/yearAhead.ts` does the sums; `YearAheadPage.tsx` is the page, `yearahead.css` the styling, tab `year` in `src/App.tsx`.
+Twelve months for the person chosen in the header, read by every art that has a monthly cycle, plus the dates in the window when something bigger turns over. `src/yearahead/yearAhead.ts` does the sums; `YearAheadPage.tsx` is the page, `yearahead.css` the styling, tab `year` in `src/App.tsx`.
 
 - Each month, each art reads the 15th at noon Bangkok time and returns a tone (good, mixed, hard or neutral), a title and a plain line:
   - **Bazi**: the Chinese month pillar (`getMonthInGanZhiExact`) through `assessPillar` against the person's chart; theme words from `ROLE_PLAIN`.
@@ -322,4 +322,8 @@ The header has an English | ไทย switch. The choice is stored under `bazi.l
 
 Po asked for colours and numbers only, so no clothing materials.
 
-The Today page also has an art filter (saved in `bazi.today.v1` as `hidden`), which applies to the whole page. Under each art, a "What its hours are good for" key comes from `src/today/hourGuide.ts`.
+The Today page also has an art filter (saved in `bazi.today.v1` as `hidden`), which applies to the whole page. Every hour row says what that kind of hour is good for (`TimeSlot.use`, an English and Thai pair). The words live in `src/calendar/gooddays/hourUse.ts`, and each art's slot builder attaches them; `SlotTimeline` shows them above "Why this rating".
+
+## One person for every page
+
+The header has a "Reading for" list (`src/people/PersonSwitch.tsx`). It sets the active person (`activeId` in `bazi.people.v1`), and every page reads that person: Readings, Today, Year ahead, Good days, the Calendar views, Export (the main person) and Compatibility (the first person; only the second is picked on the page). `useSyncMe` keeps the calendar's saved chart in step with the active person. The "me" mark (`meId`) is now only a label in the list. The Calendar views for Saju, Zi Wei, Feng shui, Thai and Nine Star Ki still prefer "me" until the Thai translation of those files lands; then they switch to the active person too.

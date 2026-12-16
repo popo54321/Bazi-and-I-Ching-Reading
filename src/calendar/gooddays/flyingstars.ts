@@ -2,6 +2,7 @@
 // suitable and unsuitable lists, the year breaker (歲破日) and month breaker (月破日), and where
 // 五黃, 二黑, 三煞 and the breakers sit this year and month, which matters most for moving and
 // renovation. With a Ming Gua, it also names the person's good directions that are clear this month.
+import { CLASH_USE, STAR_USE } from './hourUse'
 import { STARS, type Star } from '../../systems/ninestar/ninestar'
 import { solarYearMonth } from '../../systems/ninestar/ninestar'
 import { fsDay, type Activity } from '../../systems/flyingstars/calendarDays'
@@ -186,6 +187,6 @@ function hourSlots(ctx: DayCtx, dayBranch: string): TimeSlot[] {
     }
     const name = `${p.branch} ${BRANCH_INFO[p.branch as Branch].animal} hour, star ${star} ${STARS[star].ja.slice(0, 2)}`
     const label = late ? `${name} (late 子, the next day's)` : p.branch === '子' ? `${name} (early 子)` : name
-    return { from: p.from, to: p.to, rating, label, note: notes.join('; ') }
+    return { from: p.from, to: p.to, rating, label, note: notes.join('; '), use: BRANCHES[(BRANCHES.indexOf(db) + 6) % 12] === p.branch ? CLASH_USE : STAR_USE[star] }
   })
 }

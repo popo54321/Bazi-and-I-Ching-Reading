@@ -6,16 +6,14 @@
 .today-now h4 { margin: 0.4rem 0 0; }
 .today-right-now { font-size: 1.05rem; }
 .today-label { font-weight: 700; color: var(--heading); }
-.today-arts { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.3rem; }
+.today-arts { list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.3rem; }
 .today-arts li { display: grid; grid-template-columns: 9.5rem 3rem minmax(0, 1fr); gap: 0.5rem; align-items: baseline; }
 .today-art-name { font-weight: 600; }
 @media (max-width: 520px) { .today-arts li { grid-template-columns: 7rem 2.8rem minmax(0, 1fr); } }
 .today-ics { margin: 0.4rem 0; }
 .today-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; margin: 0 0 0.8rem; }
 .today-filter .person-chip:not(.active) { opacity: 0.55; }
-.today-guide { margin: 0.3rem 0; }
-.today-guide summary { cursor: pointer; color: var(--accent); }
-.today-guide ul { margin: 0.3rem 0 0.4rem; padding-left: 1.2rem; }
+.today-use { display: block; }
 .today-luck { margin: 1rem 0; }
 .today-luck > summary { cursor: pointer; list-style: revert; }
 .today-luck > summary h3 { display: inline; }

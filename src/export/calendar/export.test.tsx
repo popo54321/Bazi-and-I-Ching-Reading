@@ -171,7 +171,7 @@ describe('Export page renders', () => {
     setActive(id)
     const html = renderToString(<ExportPage />)
     expect(html).toContain('Export for Claude')
-    expect(html).toMatch(/selected="">Po<!-- --> · <!-- -->1994-04-15<!-- --> 09:31/)
+    expect(html).toMatch(/Whose calendar: <b>Po<\/b> · <!-- -->1994-04-15<!-- --> 09:31/)
     for (const label of ['Bazi', 'Zi Wei', 'Feng shui', 'Nine Star Ki', 'Saju', 'Thai', 'Vedic', 'Western', 'Numerology']) expect(html).toContain(label)
     for (const p of ['This week', 'Next 12 months', 'Custom']) expect(html).toContain(p)
     expect(html).toContain('Make the export')

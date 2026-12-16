@@ -19,7 +19,7 @@ function usePerson() {
   const s = usePeople()
   const [zi] = useZiHourRule()
   return useMemo(() => {
-    const p = s.people.find((x) => x.id === s.meId) ?? activePerson(s)
+    const p = activePerson(s)
     const { chart } = chartFor(p.form, zi)
     if (!chart) return null
     const v = vedicFromChart(chart)

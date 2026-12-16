@@ -1,6 +1,7 @@
 // Thai ฤกษ์ (day choosing): the year's กาลโยค weekdays, the lunar-day (ดิถี) rules of the
 // standard textbook, the person's ทักษา weekday roles (วันกาลกิณี above all), วันพระ customs,
 // the Moon's ฤกษ์ group, and the best ยามอัฐกาล watch.
+import { KALAKINI_USE, THAI_WATCH_USE } from './hourUse'
 import { DAY_PLANET_EN, DAY_PLANET_TH, S, type DayPlanet } from '../../systems/thai/thai'
 import { dayPlanetOf, taksaFeel, yamAttakan, THAI_CLOCK_SHIFT } from '../../systems/thai/thaiDays'
 import { REUK_TEXT, TAKSA_TEXT } from '../../systems/thai/texts'
@@ -204,6 +205,6 @@ function watchSlots(ctx: DayCtx, fit: { places: Place[]; reuk: Reuk[] }, spans: 
     if (w.harsh && rr) bits.push(`harsh ${S.REUK_TH[rr]}`)
     else if (rr && !fit.reuk.includes(rr)) bits.push(S.REUK_TH[rr])
     const label = `${y.night ? 'ยามกลางคืน' : 'ยามกลางวัน'} ${y.night ? 'Night' : 'Day'} watch ${y.index} (${DAY_PLANET_TH[planet]} ${DAY_PLANET_EN[planet]})${prev ? `, ${prevName}'s night` : ''}`
-    return { from, to, rating, label, note: bits.join(', ') }
+    return { from, to, rating, label, note: bits.join(', '), use: w.kalakini ? KALAKINI_USE : THAI_WATCH_USE[planet] }
   })
 }

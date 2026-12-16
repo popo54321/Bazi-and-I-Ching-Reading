@@ -1,5 +1,4 @@
-// The person Good days and Today read for: the one marked "me", or else the
-// active person, with every art's view of their chart and their birth place.
+// The person Good days and Today read for: the one chosen in the header, with every art's view of their chart and their birth place.
 import { useMemo } from 'react'
 import { activePerson, personLabel, usePeople } from '../../people/people'
 import { chartFor } from '../../people/personChart'
@@ -11,7 +10,7 @@ export function useGdPerson() {
   const s = usePeople()
   const [zi] = useZiHourRule()
   return useMemo(() => {
-    const p = s.people.find((x) => x.id === s.meId) ?? activePerson(s)
+    const p = activePerson(s)
     if (!p) return null
     const { chart } = chartFor(p.form, zi)
     if (!chart) return null

@@ -3,6 +3,7 @@
 // Tara Bala and Chandra Bala for the person, the season bars on weddings and house-warming
 // (Kharmas, Chaturmas, Adhika masa, Venus or Jupiter combust), Panchaka, and the best window of
 // the day in good choghadiya (or Abhijit), clear of Rahu Kalam, Yamaganda, Gulika and Vishti (Bhadra).
+import { ABHIJIT_USE, CHOG_USE, RAHU_KALAM_USE } from './hourUse'
 import { LUNAR_MONTHS, TARAS, panchangMonth, personalDay, type Limb, type PanchangDay } from '../../systems/vedic/panchang'
 import { NAKSHATRAS, YOGAS, fmtTime, karanaName, siderealLon, sunMoon, tithiName } from '../../systems/vedic/vedic'
 import { sunDay } from './sun'
@@ -301,9 +302,9 @@ function muhurtaSlots(ctx: DayCtx, d: PanchangDay, prev: PanchangDay, mid: numbe
     const whose = c.vara !== wd ? `, ${WEEKDAY[c.vara]}'s night` : c.night ? ', night' : ''
     const hit = bars.filter((b) => b.at.some((r) => inside(from, r)))
     let slot: TimeSlot
-    if (hit.length) slot = { from, to, rating: 'poor', label: hit.map((b) => b.name).join(' + '), note: hit[0].note }
-    else if (abhijit && inside(from, abhijit)) slot = { from, to, rating: 'good', label: 'Abhijit muhurta', note: 'the victorious midday muhurta, good for any start' }
-    else slot = { from, to, label: `${cName}${whose}`, ...chogRating(c.c, pid) }
+    if (hit.length) slot = { from, to, rating: 'poor', label: hit.map((b) => b.name).join(' + '), note: hit[0].note, use: RAHU_KALAM_USE }
+    else if (abhijit && inside(from, abhijit)) slot = { from, to, rating: 'good', label: 'Abhijit muhurta', note: 'the victorious midday muhurta, good for any start', use: ABHIJIT_USE }
+    else slot = { from, to, label: `${cName}${whose}`, ...chogRating(c.c, pid), use: CHOG_USE[CHOG[c.c].name] }
     const last = out[out.length - 1]
     if (last && last.label === slot.label && last.rating === slot.rating && last.note === slot.note && last.to === from) last.to = to
     else out.push(slot)

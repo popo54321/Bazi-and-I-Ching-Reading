@@ -1,5 +1,6 @@
 // Korean 택일: 손 없는 날 for moving, the 12직 (建除十二神) good-for and avoid lists, the day's clash
 // (충) with the person's day and year branches, 윤달 (leap month) customs, 삼재 years and holidays.
+import { CLASH_USE, godUse } from './hourUse'
 import { SIX_CLASH, pairKey } from '../interactions'
 import { koreanMonth, type KoreanDay } from '../../systems/saju/almanac'
 import { samjaeOf } from '../../systems/saju/saju'
@@ -178,6 +179,6 @@ function koreanSlots(ctx: DayCtx, stem: Stem, branch: Branch, shift: number): Ti
     const rating: SlotRating = poor || score < 0 ? 'poor' : score >= 2 ? 'good' : 'fair'
     const name = `${SI_KO[i]}시 ${hs}${h.branch}時 (${ANIMAL[i]} hour)`
     const label = h.branch === '子' ? (h.part === 1 ? `야자시 夜子時, late ${name}` : `조자시 朝子時, early ${name}`) : name
-    return { from: h.from, to: h.to, rating, label, note: notes.join('; ') }
+    return { from: h.from, to: h.to, rating, label, note: notes.join('; '), use: clash(h.branch, branch) ? CLASH_USE : godUse(god.hanja) }
   })
 }

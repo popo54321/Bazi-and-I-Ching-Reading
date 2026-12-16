@@ -1,6 +1,7 @@
 // Zi Wei Dou Shu day choosing: the day's palace (流日) and the day stem's 四化 measured against the
 // natal palace that governs the purpose (夫妻 for a wedding, 財帛 for money, 遷移 for travel, 官祿
 // for work…), then the hour (流時) whose stem brings 化祿 to that palace.
+import { ZIWEI_USE } from './hourUse'
 import { HOUR_RANGES } from '../almanac'
 import { BRANCHES, BRANCH_INFO, STEMS, type Branch, type Stem } from '../../shared/ganzhi'
 import { flowDay, huaOf, mod, palaceOf, sanFang, type Hua, type PalaceName, type ZiweiChart } from '../../systems/ziwei/ziwei'
@@ -149,7 +150,7 @@ export function ziweiDay(ctx: DayCtx): ArtDay | null {
     const note = [...why, ...bad].join('; ') || 'no transformation touches this matter'
     const name = `${stem}${p.branch} ${BRANCH_INFO[p.branch].animal} hour in your ${pname(c, pos)}`
     const label = p.part === 1 ? `${name} (late 子, the next day's first hour)` : p.branch === '子' ? `${name} (early 子)` : name
-    return { from: p.from, to: p.to, rating, label, note }
+    return { from: p.from, to: p.to, rating, label, note, use: ZIWEI_USE[rating] }
   })
   const palaces = names.map((n) => `${n} ${PALACE_TEXT[n].en}`).join(' and ')
   return t.done('ziwei', [5, 3, -1.5], {

@@ -1,4 +1,5 @@
 // Shared types for the Good days finder across every art.
+import type { Tr } from '../../i18n/lang'
 import type { Purpose } from '../goodDays'
 import type { Almanac } from '../almanac'
 import type { GdPerson } from './person'
@@ -26,6 +27,8 @@ export interface TimeSlot {
   label: string
   /** Why it is rated so, in a few plain words. */
   note?: string
+  /** What this kind of hour is good for, in plain words (hourUse.ts). */
+  use?: Tr
 }
 
 /** One art's verdict on one day. */
