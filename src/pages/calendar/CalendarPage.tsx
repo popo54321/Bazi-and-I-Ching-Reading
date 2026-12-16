@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ART_BASE, ART_IDS } from '../../arts/registry.ts'
 import { ART_CALENDARS } from '../../arts/calendars.ts'
 import type { ArtId, CalendarDayHook } from '../../arts/types.ts'
@@ -12,6 +12,15 @@ import { KEYS, read, write } from '../../core/store/index.ts'
 import '../../systems/themes.css'
 import '../../people/people.css'
 import '../today/today.css'
+import '../../shared/agree/agree.css'
+import { usePerson } from '../../people/usePerson.ts'
+import { useTradition } from '../../shared/tradition.ts'
+import { memoBy } from '../../shared/agree/memo.ts'
+import { artsFor, load as loadToday, weekdayOf, ymdOfIso } from '../today/dayParts.ts'
+import { dayAgree } from '../../calendar/gooddays/agree.ts'
+import { BANGKOK } from '../../core/time/index.ts'
+import { PURPOSES } from '../../calendar/purposes.ts'
+import { AGREE_WORDS } from '../../core/agree/index.ts'
 import { CALENDAR_PAGE_WORDS as W } from './words.ts'
 import { pick as pickWords } from '../../i18n/lang.ts'
 
@@ -38,9 +47,11 @@ export default function CalendarPage() {
   // detail. Closing it leaves a button to open it again; tapping a day opens it.
   // Page state only: nothing new is saved.
   const [closed, setClosed] = useState(false)
+  const split = useSplitDays(lang)
   const day: CalendarDayHook = {
     onPick: () => setClosed(false),
     panel: (iso) => <DayPanel iso={iso} open={!closed} setOpen={(o) => setClosed(!o)} lang={lang} />,
+    mark: split.mark,
   }
   return (
     <>
@@ -64,8 +75,58 @@ export default function CalendarPage() {
       <div className="art-theme cal-theme" style={themeStyle(art)} data-art={art}>
         <Calendar day={day} />
       </div>
+      <p className="small muted cal-split-key">{pickWords(AGREE_WORDS, lang).calendarKey}</p>
     </>
   )
+}
+
+/**
+ * Which days the traditions disagree on, for the two-colour corner. Each day is read as the
+ * "Your day" panel reads it (the Today tab's purpose, place, hours and arts), for the person in the
+ * header, a few days at a time after the calendar is drawn, so the month shows at once and the
+ * corners follow. A day the user's own tradition settles gets no corner.
+ */
+function useSplitDays(lang: 'en' | 'th') {
+  const who = usePerson()
+  const [own] = useTradition()
+  const [, bump] = useState(0)
+  const person = who?.views ?? null
+  const saved = loadToday()
+  const place = saved.place === 'birth' && who?.birthPlace ? who.birthPlace : BANGKOK
+  const purpose = PURPOSES.find((p) => p.id === saved.purpose) ?? PURPOSES[0]
+  const keyOf = (iso: string) => `split|${iso}|${purpose.id}|${place.name}|${saved.waking}|${saved.hidden.join(',')}|${own}`
+  const cache = memoBy(person, 'splitDays', () => new Map<string, boolean>())
+  const asked: string[] = []
+  const mark = (iso: string) => {
+    const k = keyOf(iso)
+    if (!cache.has(k)) {
+      asked.push(iso)
+      return undefined
+    }
+    return cache.get(k) ? 'agree-split' : undefined
+  }
+  useEffect(() => {
+    if (!asked.length) return
+    let stop = false
+    const todo = [...new Set(asked)]
+    const step = () => {
+      if (stop) return
+      for (const iso of todo.splice(0, 3)) {
+        const date = ymdOfIso(iso)
+        const arts = artsFor(iso, purpose.id, place, saved.waking, person, lang).filter((a) => !saved.hidden.includes(a.art))
+        const head = arts.length ? dayAgree({ date, iso, weekday: weekdayOf(date), purpose, person, place, daytimeOnly: saved.waking, lang }, arts, { own }).head : null
+        cache.set(keyOf(iso), !!head && head.raw === 'split' && !head.settledBy)
+      }
+      if (todo.length) setTimeout(step, 0)
+      else bump((n) => n + 1)
+    }
+    const t = setTimeout(step, 50)
+    return () => {
+      stop = true
+      clearTimeout(t)
+    }
+  })
+  return { mark }
 }
 
 const WEEKDAYS: { en: string; th: string }[] = [

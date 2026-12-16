@@ -1,6 +1,7 @@
 // The light part of each art, as types only: names, culture and look. Kept
 // apart from types.ts so the art's base.ts files and the pages' lists need nothing heavier.
 import type { Tr } from '../i18n/lang.ts'
+import type { TraditionId } from '../core/agree/types.ts'
 import type { ArtId, CultureId } from './ids.ts'
 
 /** An art's colours and heading font (its section on the group page and its calendar). */
@@ -47,8 +48,13 @@ interface ArtNames {
 export interface ArtBase {
   id: ArtId
   culture: CultureId
+  /**
+   * The tradition the art is averaged in when the arts are combined (core/agree): Chinese (Bazi,
+   * Zi Wei, Flying Stars, Nine Star Ki), Korean (Saju), Thai and Indian (Thai, Vedic), Western
+   * (Western astrology, numerology). Nine Star Ki counts as Chinese: its boards are the Chinese 九宮.
+   */
+  tradition: TraditionId
   names: ArtNames
   /** The art's colours and heading font. */
   theme: ArtTheme
 }
-

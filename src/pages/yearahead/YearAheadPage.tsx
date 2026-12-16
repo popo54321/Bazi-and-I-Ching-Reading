@@ -14,6 +14,10 @@ import { KEYS, readJson, writeJson } from '../../core/store/index.ts'
 import { YEAR_TONE_WORD, type Tone } from '../../core/tone/index.ts'
 import { Head } from '../../systems/PlainTerm.tsx'
 import { YEARAHEAD_PAGE_WORDS as W } from './words.ts'
+import { AGREE_WORDS, allAgree, DAY_TOPICS, type DayTopic } from '../../core/agree/index.ts'
+import { AgreeHeadline, AgreeRows, TraditionPicker, type FindNearest } from '../../shared/agree/AgreeBlock.tsx'
+import { monthRows, overallSentence } from '../../shared/agree/rows.ts'
+import { useTradition } from '../../shared/tradition.ts'
 
 const toneWord = (t: Tone) => tr(YEAR_TONE_WORD[t])
 
@@ -63,9 +67,42 @@ function Said({ title, text, term, lang }: { title: string; text: string; term: 
   )
 }
 
-function MonthCard({ m, lang }: { m: YaMonth; lang: Lang }) {
+/** The first later month in view where every tradition agrees on a topic (or on the month as a whole). */
+function nearestMonth(months: YaMonth[], from: YaMonth, lang: Lang): FindNearest {
+  return (key) => {
+    const w = pick(AGREE_WORDS, lang)
+    const after = months.slice(months.indexOf(from) + 1)
+    const found = after.find((m) => {
+      const r = DAY_TOPICS.includes(key as DayTopic) ? m.together.topics[key as DayTopic] : m.together.overall.result
+      return !!r && allAgree(r)
+    })
+    return found ? w.nearestMonth(found.label) : w.noNearestMonth
+  }
+}
+
+/** Each split topic of a month, unless the user's tradition settled it: which side sees a good month and which a hard one. */
+function SplitSides({ m, lang }: { m: YaMonth; lang: Lang }) {
+  const w = pick(AGREE_WORDS, lang)
+  const lines = DAY_TOPICS.flatMap((t) => {
+    const r = m.together.topics[t]
+    if (!r || r.verdict !== 'split' || !r.sides) return []
+    const names = (vs: typeof r.sides.yes) => vs.map((v) => w.tradition[v.tradition])
+    return [w.monthSides(w.topic[t], names(r.sides.yes), names(r.sides.no))]
+  })
+  if (!lines.length) return null
+  return (
+    <ul className="agree-sides small">
+      {lines.map((l) => (
+        <li key={l}>{l}</li>
+      ))}
+    </ul>
+  )
+}
+
+function MonthCard({ m, months, lang }: { m: YaMonth; months: YaMonth[]; lang: Lang }) {
   const w = pick(YA_WORDS, lang)
   const rated = m.arts.filter((a) => a.tone !== 'neutral').length
+  const nearest = nearestMonth(months, m, lang)
   return (
     <div className={`card ya-month ya-${m.tone}`}>
       <h3>
@@ -77,6 +114,9 @@ function MonthCard({ m, lang }: { m: YaMonth; lang: Lang }) {
           </span>
         )}
       </h3>
+      <AgreeHeadline r={m.together.overall.result} sentence={overallSentence(m.together.overall, lang)} lang={lang} nearest={nearest} rowKey="overall" />
+      <SplitSides m={m} lang={lang} />
+      <AgreeRows rows={monthRows(m.together.topics, lang)} lang={lang} nearest={nearest} />
       <ul className="ya-arts">
         {m.arts.map((a) => (
           <li key={a.art}>
@@ -130,8 +170,9 @@ export default function YearAheadPage() {
   const [startKey, setStartKey] = useState(choices[0].key)
   const start = choices.find((c) => c.key === startKey) ?? choices[0]
   const person = who?.views ?? null
-  // About half a second of sums, so only when the person or the start month changes.
-  const full = useMemo(() => (person ? yearAhead(person, { year: start.year, month: start.month }, 12, lang) : null), [person, start.year, start.month, lang])
+  const [own] = useTradition()
+  // About half a second of sums, so only when the person, the start month or the tradition changes.
+  const full = useMemo(() => (person ? yearAhead(person, { year: start.year, month: start.month }, 12, lang, own) : null), [person, start.year, start.month, lang, own])
   const [hidden, setHidden] = useState<ArtId[]>(loadHidden)
   const setHide = (next: ArtId[]) => {
     setHidden(next)
@@ -171,6 +212,7 @@ export default function YearAheadPage() {
             ))}
           </select>
         </label>
+        <TraditionPicker lang={lang} compact />
       </div>
 
       <div className="ya-filter" role="group" aria-label={pick(W).artsToShow}>
@@ -234,7 +276,7 @@ export default function YearAheadPage() {
       <h3>{pick(W).monthByMonth}</h3>
       <ToneKey />
       {ya.months.map((m) => (
-        <MonthCard key={m.label} m={m} lang={lang} />
+        <MonthCard key={m.label} m={m} months={ya.months} lang={lang} />
       ))}
 
       <details className="small muted ya-how">

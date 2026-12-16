@@ -5,6 +5,7 @@ import type { ArtBase } from '../base.types.ts'
 export const sajuBase: ArtBase = {
   id: 'saju',
   culture: 'korean',
+  tradition: 'korean',
   names: {
     short: { en: 'Korean', th: 'เกาหลี' },
     native: '택일',

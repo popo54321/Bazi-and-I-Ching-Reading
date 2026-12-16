@@ -11,6 +11,7 @@ import { sajuExport } from './export.ts'
 import { koreanDay } from './goodDays.ts'
 import { sajuMatch } from './match.ts'
 import { yearEvents } from './yearAhead.ts'
+import { sajuTopics } from './topics.ts'
 
 export const saju: ArtModule = {
   ...sajuBase,
@@ -20,5 +21,6 @@ export const saju: ArtModule = {
   export: sajuExport,
   exportSize: { perDay: 210, profile: 2200 },
   yearAhead: { keyDates: yearEvents },
+  topics: sajuTopics,
   article: { en: articleEn, th: articleTh },
 }

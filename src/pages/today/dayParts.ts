@@ -57,3 +57,9 @@ export function artsFor(iso: string, purposeId: string, place: Place, waking: bo
 
 /** The weekday (0 = Sunday) of an ISO date. */
 export const weekdayOf = (d: { year: number; month: number; day: number }) => new Date(Date.UTC(d.year, d.month - 1, d.day)).getUTCDay()
+
+/** An ISO date as year, month and day. */
+export const ymdOfIso = (iso: string) => {
+  const [year, month, day] = iso.split('-').map(Number)
+  return { year, month, day }
+}

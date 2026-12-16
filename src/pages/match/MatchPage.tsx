@@ -11,7 +11,7 @@ import { usePageArt } from '../../systems/pageTheme.ts'
 import CopyText from '../../systems/CopyText.tsx'
 import { tr, useLang, type Lang, getLang, pick } from '../../i18n/lang.ts'
 import { thaiList } from '../../i18n/thai.ts'
-import { compare, matchText, type Match } from '../../match/match.ts'
+import { compare, MATCH_ROWS, matchText, type Match } from '../../match/match.ts'
 import { adviceText, matchAdvice, type Advice } from '../../match/advice.ts'
 import { ADVICE_WORDS } from '../../match/advice.words.ts'
 import { MATCH_PLAIN } from '../../match/plainView.ts'
@@ -20,6 +20,10 @@ import { bondOf, isPurpose, PURPOSES, type ArtMatch, type MatchPerson, type Matc
 import { KEYS, readJson, writeJson } from '../../core/store/index.ts'
 import { MATCH_TONE_WORD } from '../../core/tone/index.ts'
 import { MATCH_PAGE_WORDS as W } from './words.ts'
+import { AGREE_WORDS } from '../../core/agree/index.ts'
+import { AgreeRows } from '../../shared/agree/AgreeBlock.tsx'
+import { matchRows } from '../../shared/agree/rows.ts'
+import { useTradition } from '../../shared/tradition.ts'
 
 const PURPOSE_LABEL: Record<Purpose, { en: string; th: string }> = {
   love: { en: W.en.partnerOrMarriage, th: W.th.partnerOrMarriage },
@@ -179,6 +183,7 @@ function AdviceBlock({ v, lang }: { v: Advice; lang: Lang }) {
 
 function Summary({ m, v, a, b, lang }: { m: Match; v: Advice; a: string; b: string; lang: Lang }) {
   const ui = pick(W, lang)
+  const rows = matchRows(m.together, MATCH_ROWS, lang)
   return (
     <div className={`card mt-summary mt-${m.tone}`}>
       <h3>
@@ -199,6 +204,7 @@ function Summary({ m, v, a, b, lang }: { m: Match; v: Advice; a: string; b: stri
           </div>
         ))}
       </div>
+      <AgreeRows rows={rows} lang={lang} follow={false} note={rows.some((r) => r.result.verdict === 'split') ? <p className="small agree-split-note">{pick(AGREE_WORDS, lang).matchSplit}</p> : null} />
       <AdviceBlock v={v} lang={lang} />
       {m.skipped.length > 0 && (
         <p className="small muted">
@@ -216,6 +222,7 @@ export default function MatchPage() {
   const who = usePersonChart()
   const s = who.people
   const [zi] = useZiHourRule()
+  const [own] = useTradition()
   const [saved, setSaved] = useState<Saved>(loadSaved)
   const update = (x: Saved) => {
     const next = { ...saved, ...x }
@@ -236,11 +243,11 @@ export default function MatchPage() {
     const a = toMatchPerson(who.view, JSON.parse(nA))
     const b = toMatchPerson(whoB?.view, JSON.parse(nB))
     if (!a || !b) return null
-    const m = compare(a, b, purpose, undefined, lang)
+    const m = compare(a, b, purpose, undefined, lang, own)
     // The text for an AI chat stays English, whatever the page shows.
-    const en = lang === 'en' ? m : compare(a, b, purpose, undefined, 'en')
+    const en = lang === 'en' ? m : compare(a, b, purpose, undefined, 'en', own)
     return { a, b, m, en, v: matchAdvice(m, a, b, lang), vEn: matchAdvice(en, a, b, 'en') }
-  }, [who.view, whoB, purpose, nA, nB, lang])
+  }, [who.view, whoB, purpose, nA, nB, lang, own])
 
   return (
     <div className="calendar match-page">

@@ -11,6 +11,31 @@ import type { ArtMonth, YaEvent } from '../../yearahead/types.ts'
 import type { YaWords } from '../../yearahead/words.types.ts'
 import type { ZiweiChart } from './chart.ts'
 import { flowMonth, periodFor } from './flow.ts'
+import type { PalaceName } from './chart.ts'
+import type { DayTopic } from '../../core/agree/types.ts'
+
+/** The topic of each palace; 命宮 (the self) stands for every topic. */
+const PALACE_TOPIC: Record<PalaceName, DayTopic[]> = {
+  命宮: ['work', 'money', 'love', 'health', 'travel', 'study', 'home'],
+  兄弟: ['home'],
+  夫妻: ['love'],
+  子女: ['home'],
+  財帛: ['money'],
+  疾厄: ['health'],
+  遷移: ['travel'],
+  交友: ['work'],
+  官祿: ['work'],
+  田宅: ['home'],
+  福德: ['health'],
+  父母: ['study'],
+}
+
+/** The month's topics: its tone (good +1, hard −1) in every topic, doubled in the month palace's topics. */
+export function ziweiMonthTopics(tone: Tone, palace: PalaceName): Partial<Record<DayTopic, number>> {
+  const s = tone === 'good' ? 1 : tone === 'hard' ? -1 : 0
+  const own = PALACE_TOPIC[palace]
+  return Object.fromEntries((['work', 'money', 'love', 'health', 'travel', 'study', 'home'] as const).map((t) => [t, s * (own.includes(t) ? 2 : 1)]))
+}
 
 function ziweiMonth(c: ZiweiChart, y: number, m: number, w: YaWords): ArtMonth {
   const days = flowMonth(c, y, m)
@@ -19,7 +44,7 @@ function ziweiMonth(c: ZiweiChart, y: number, m: number, w: YaWords): ArtMonth {
   const mid = days[Math.min(14, days.length - 1)]
   const name = c.palaces[mid.monthPos].name
   const tone: Tone = good >= caution * 1.5 && good > 0 ? 'good' : caution >= good * 1.5 && caution > 0 ? 'hard' : 'mixed'
-  return { art: 'ziwei', tone, title: w.ziwei.monthTitle(name), text: w.ziwei.monthText(good, caution), term: w.ziwei.monthTerm(name) }
+  return { art: 'ziwei', tone, title: w.ziwei.monthTitle(name), text: w.ziwei.monthText(good, caution), term: w.ziwei.monthTerm(name), topics: ziweiMonthTopics(tone, name) }
 }
 
 function ziweiEvents(c: ZiweiChart, from: number, to: number, w: YaWords): YaEvent[] {

@@ -92,7 +92,7 @@ export default function ZiweiCalendar({ day: hook }: { day?: CalendarDayHook }) 
             const isToday = `${d.date.year}-${d.date.month}-${d.date.day}` === todayKey
             const monthStart = d.lunar.day === 1
             return (
-              <button key={d.date.day} className={`day feel-${d.feel === 'good' ? 'good' : d.feel === 'caution' ? 'bad' : 'neutral'}${isToday ? ' today' : ''}${selected === d.date.day ? ' selected' : ''}`} onClick={() => { setSelected(d.date.day); hook?.onPick(isoOf(d.date)) }}>
+              <button key={d.date.day} className={`day feel-${d.feel === 'good' ? 'good' : d.feel === 'caution' ? 'bad' : 'neutral'}${isToday ? ' today' : ''}${selected === d.date.day ? ' selected' : ''}${hook?.mark?.(isoOf(d.date)) ? ` ${hook.mark(isoOf(d.date))}` : ''}`} onClick={() => { setSelected(d.date.day); hook?.onPick(isoOf(d.date)) }}>
                 <span className="date">{d.date.day}</span>
                 {d.feel !== 'neutral' && <span className={`plain-word ${d.feel === 'good' ? 'good' : 'bad'}`}>{d.feel === 'good' ? zc.feel.good : zc.feel.caution}</span>}
                 <span className="zw-day-palace plain-word" title={c.palaces[d.dayPos].name}>{w.palace[c.palaces[d.dayPos].name].en}</span>

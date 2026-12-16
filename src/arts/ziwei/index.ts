@@ -12,6 +12,7 @@ import { ziweiDay } from './goodDays.ts'
 import { ziweiMatch } from './match.ts'
 import { purposeFocus } from './purposeFocus.ts'
 import { yearEvents, yearMonth } from './yearAhead.ts'
+import { ziweiTopics } from './topics.ts'
 
 export const ziwei: ArtModule = {
   ...ziweiBase,
@@ -22,5 +23,6 @@ export const ziwei: ArtModule = {
   export: ziweiExport,
   exportSize: { perDay: 190, profile: 1200 },
   yearAhead: { month: yearMonth, keyDates: yearEvents },
+  topics: ziweiTopics,
   article: { en: articleEn, th: articleTh },
 }

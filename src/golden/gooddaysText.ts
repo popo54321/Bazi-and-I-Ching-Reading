@@ -4,7 +4,7 @@ import { hm, type ArtDay } from '../calendar/gooddays/types.ts'
 import { purposeById } from '../calendar/purposes.ts'
 import { tr } from '../i18n/lang.ts'
 import { BANGKOK } from '../arts/vedic/panchang.ts'
-import { PEOPLE, gdOf, inLang } from './fixtures.ts'
+import { PEOPLE, gdOf, inLang, rowText } from './fixtures.ts'
 import type { ArtId } from '../arts/types.ts'
 
 export const PURPOSE_IDS = ['any', 'wedding', 'move']
@@ -22,6 +22,10 @@ function slotLines(a: ArtDay, lang: 'en' | 'th', full: boolean): string[] {
 /** One day as readable lines: the overall verdict, then each art's grade, best time, reasons and warnings (and slots if asked: with labels when full, else times and ratings only). */
 export function dayText(d: DayResult, slots?: 'en' | 'th', full = true): string {
   const out = [`${d.iso} wd${d.weekday}: ${d.grade} score ${d.score} (agree ${d.agree}, against ${d.against})`]
+  if (d.together) {
+    out.push(`  together: ${rowText(d.together.head)}`)
+    for (const [t, r] of Object.entries(d.together.topics)) if (r) out.push(`    ${t}: ${rowText(r)}`)
+  }
   for (const a of d.arts) {
     out.push(`  [${a.art}] ${a.grade} ${a.score}${a.best ? ` best ${a.best}` : ''}`)
     for (const r of a.reasons) out.push(`    + ${r}`)

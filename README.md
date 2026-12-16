@@ -4,6 +4,8 @@ Good fortune from every tradition. Holy Moo (มู as in มูเตลู, wi
 
 Every art has its own calendar and its own light colour theme. Other tabs show today's good and poor hours, the year ahead month by month, compatibility between two people, a good-day finder, and a page on where each art comes from. The Export tab writes a person's charts and calendar for a chosen period as one document for Claude to read. Everything runs in the browser.
 
+Fortune telling (Plum Blossom I Ching, three coins, finger reckoning and Great Six Ren) was taken out on Po's request on 16 December 2026.
+
 On the test version, three more sections are set up and waiting for their content: Herbs and remedies, Charms (lucky stones and a bracelet maker) and Places to pray. Five more are planned and have a placeholder page each: dream meanings, signs and everyday beliefs, lucky names and numbers, the home, and festivals and offerings.
 
 Live: https://popo54321.github.io/Destiny-Atlas/ · Test version: https://popo54321.github.io/Destiny-Atlas/next/ · Full project notes: [HANDOVER.md](HANDOVER.md)

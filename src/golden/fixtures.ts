@@ -12,6 +12,7 @@ import type { FormState } from '../chart/formState.ts'
 import type { Lang } from '../i18n/lang.ts'
 import { _resetPeopleCache } from '../people/people.ts'
 import type { Reading } from '../reading/types.ts'
+import type { RowResult } from '../core/agree/index.ts'
 
 export const TODAY = new Date('2026-12-15T05:00:00Z')
 
@@ -126,6 +127,13 @@ export const stable = (v: unknown): string => JSON.stringify(plain(v, new Set())
 const chartTag = (c: ChartResult) => c.pillars.map((p) => `${p.stem}${p.branch}`).join(' ')
 
 /** Stable JSON with every embedded birth chart (and GdPerson) shown by its pillars, to keep the files readable. */
+/** A combined row (core/agree) on one line: the result, its score, how many agree, each tradition's score, the firm rules and who settled a split. */
+export function rowText(r: RowResult): string {
+  const trads = r.traditions.map((t) => `${t.tradition} ${t.score}${t.weight !== 1 ? `×${t.weight}` : ''}`).join(', ')
+  const raw = r.raw !== r.verdict ? ` (was ${r.raw})` : ''
+  return `${r.verdict ?? 'no view'}${raw} ${r.score}, ${r.agree}/${r.total} agree [${trads}]${r.firm.length ? ` firm: ${r.firm.map((f) => f.art).join(', ')}` : ''}${r.settledBy ? ` settled by ${r.settledBy}` : ''}`
+}
+
 export function stableLite(v: unknown): string {
   const strip = (x: unknown, seen: Set<unknown>): unknown => {
     if (!x || typeof x !== 'object' || x instanceof Date) return x
@@ -133,6 +141,7 @@ export function stableLite(v: unknown): string {
     seen.add(x)
     try {
       if ('utcMillis' in x && 'pillars' in x && 'input' in x) return `[chart ${chartTag(x as ChartResult)}]`
+      if ('verdict' in x && 'traditions' in x && 'firm' in x) return rowText(x as RowResult)
       if (Array.isArray(x)) return x.map((y) => strip(y, seen))
       if (x instanceof Map || x instanceof Set) return x
       return Object.fromEntries(Object.entries(x).map(([k, y]) => [k, strip(y, seen)]))

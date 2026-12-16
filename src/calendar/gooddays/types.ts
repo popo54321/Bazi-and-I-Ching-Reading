@@ -24,6 +24,8 @@ export interface TimeSlot {
   note?: string
   /** What this kind of hour is good for, in plain words (hourUse.ts). */
   use?: Tr
+  /** All arts together: the traditions split on this stretch (drawn half and half). */
+  split?: boolean
 }
 
 /** One art's verdict on one day. */
@@ -33,6 +35,11 @@ export interface ArtDay {
   grade: Grade
   reasons: string[]
   warnings: string[]
+  /**
+   * The warnings the art treats as a ban for this purpose (the day is then Avoid whatever else it
+   * says): a firm don't when the arts are combined (core/agree). Among `warnings` too.
+   */
+  bans?: string[]
   /** Best time of day, where the art has one, in plain words. */
   best?: string
   /**
@@ -93,6 +100,7 @@ export class Tally {
   blocked = false
   reasons: string[] = []
   warnings: string[] = []
+  bans: string[] = []
   good(points: number, text: string) {
     this.score += points
     this.reasons.push(text)
@@ -104,9 +112,10 @@ export class Tally {
   block(text: string) {
     this.blocked = true
     this.warnings.push(text)
+    this.bans.push(text)
   }
   done(art: ArtId, cut: [number, number, number], extra: Partial<ArtDay> = {}): ArtDay {
-    return { art, score: this.blocked ? -99 : round1(this.score), grade: gradeOf(this.score, this.blocked, cut), reasons: this.reasons, warnings: this.warnings, ...extra }
+    return { art, score: this.blocked ? -99 : round1(this.score), grade: gradeOf(this.score, this.blocked, cut), reasons: this.reasons, warnings: this.warnings, ...(this.bans.length ? { bans: this.bans } : {}), ...extra }
   }
 }
 

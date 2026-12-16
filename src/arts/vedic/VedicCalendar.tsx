@@ -132,7 +132,7 @@ export default function VedicCalendar({ day: hook }: { day?: CalendarDayHook }) 
           return (
             <button
               key={d.iso}
-              className={`day ${d.iso === todayIso ? 'today' : ''} ${d.iso === selected ? 'selected' : ''} feel-${pd?.feel ?? 'neutral'} ${d.general === 'good' ? 'v-favourable' : d.general === 'avoid' ? 'v-challenging' : ''}`}
+              className={`day ${d.iso === todayIso ? 'today' : ''} ${d.iso === selected ? 'selected' : ''} feel-${pd?.feel ?? 'neutral'} ${d.general === 'good' ? 'v-favourable' : d.general === 'avoid' ? 'v-challenging' : ''}${hook?.mark?.(d.iso) ? ` ${hook.mark(d.iso)}` : ''}`}
               onClick={() => { setSelected(d.iso); hook?.onPick(d.iso) }}
             >
               <span className="date">{d.date.day}</span>

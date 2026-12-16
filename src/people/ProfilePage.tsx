@@ -12,6 +12,7 @@ import { ANIMAL_TH, ELEMENT_TH } from './thaiNames.ts'
 import '../chart/chart.css'
 import './people.css'
 import { PROFILE_WORDS as W } from './profileWords.ts'
+import { TraditionPicker } from '../shared/agree/AgreeBlock.tsx'
 
 const PILLAR_TH: Record<string, string> = { year: 'ปี', month: 'เดือน', day: 'วัน', hour: 'ยาม' }
 const ELEMENT_EN: Record<string, string> = { Wood: 'wood', Fire: 'fire', Earth: 'earth', Metal: 'metal', Water: 'water' }
@@ -79,6 +80,10 @@ export default function ProfilePage({ onRead }: { onRead: () => void }) {
         </p>
       )}
       <ChartForm value={form} onChange={onChange} timeNotes={notes} locked={locked} />
+
+      <section className="card">
+        <TraditionPicker lang={lang} />
+      </section>
 
       {result.error && <div className="card error">{result.error}</div>}
       {c && (

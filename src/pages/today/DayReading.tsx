@@ -7,8 +7,14 @@ import '../../calendar/calendar.css'
 import '../gooddays/gooddays.css'
 import './today.css'
 import { PURPOSES } from '../../calendar/purposes.ts'
-import { combine } from '../../calendar/gooddays/finder.ts'
-import { hm, wakingSlots, type ArtDay } from '../../calendar/gooddays/types.ts'
+import { gradeOfRow } from '../../calendar/gooddays/finder.ts'
+import { dayAgree, nearestAgreedDay } from '../../calendar/gooddays/agree.ts'
+import { hm, wakingSlots, type ArtDay, type DayCtx } from '../../calendar/gooddays/types.ts'
+import { AGREE_WORDS } from '../../core/agree/index.ts'
+import { useTradition } from '../../shared/tradition.ts'
+import { memoBy } from '../../shared/agree/memo.ts'
+import { AgreeRows, TraditionPicker } from '../../shared/agree/AgreeBlock.tsx'
+import { dayRows, daySentence } from '../../shared/agree/rows.ts'
 import { usePerson } from '../../people/usePerson.ts'
 import { FAMILIES, familyOf, groupOfArt } from '../../systems/groups.ts'
 import { BANGKOK } from '../../core/time/index.ts'
@@ -17,7 +23,7 @@ import { todayEvents } from '../gooddays/calendarFile.ts'
 import { tr, useLang, type Tr } from '../../i18n/lang.ts'
 import { thaiList } from '../../i18n/thai.ts'
 import { KEYS, writeJson } from '../../core/store/index.ts'
-import { WEEK, artName, artsFor, load, placeName, weekdayOf, type Saved } from './dayParts.ts'
+import { WEEK, artName, artsFor, load, placeName, weekdayOf, ymdOfIso, type Saved } from './dayParts.ts'
 import { useClock } from './useClock.ts'
 import DayControls from './DayControls.tsx'
 import DayVerdict from './DayVerdict.tsx'
@@ -61,14 +67,27 @@ export function DayReading({ iso: day, head }: { iso?: string; head?: ReactNode 
   const birthPlace = who?.birthPlace ?? null
   const person = who?.views ?? null
 
-  // About 25 ms for all nine arts, so recomputing on each 30-second clock tick is fine.
+  // The arts and the topics are worked out once per day and choice, not on each 30-second clock tick.
   const atPlace = placeChoice === 'birth' && birthPlace ? birthPlace : BANGKOK
-  const allArts = artsFor(iso, purposeId, atPlace, waking, person, lang)
+  const [own] = useTradition()
+  const hiddenKey = saved.hidden.join(',')
+  const key = `${iso}|${purposeId}|${atPlace.name}|${atPlace.latitude}|${waking}|${lang}`
+  const allArts = memoBy(person, `arts|${key}`, () => artsFor(iso, purposeId, atPlace, waking, person, lang))
   const shownArts = (list: ArtDay[]) => list.filter((a) => !saved.hidden.includes(a.art))
-  const arts = shownArts(allArts)
+  const arts = memoBy(allArts, hiddenKey, () => shownArts(allArts))
   const toggle = (a: ArtId) => set({ hidden: saved.hidden.includes(a) ? saved.hidden.filter((x) => x !== a) : [...saved.hidden, a] })
-  const verdict = arts.length ? combine(arts) : null
-  const together = combinedSlots(arts, lang)
+  const ctx: DayCtx = { date: { year, month, day: dd }, iso, weekday: weekdayOf({ year, month, day: dd }), purpose, person, place: atPlace, daytimeOnly: waking, lang }
+  const ag = arts.length ? memoBy(arts, `agree|${own}`, () => dayAgree(ctx, arts, { own, topics: true })) : null
+  const verdict = ag ? gradeOfRow(ag.head) : null
+  const ids = arts.map((a) => a.art)
+  // The nearest day every tradition agrees on, worked out only when a split is shown, once per row.
+  const nearest = (row: string) =>
+    memoBy(arts, `nearest|${own}|${row}`, () => {
+      const found = nearestAgreedDay(row as 'purpose', ctx, ids, { own })
+      return found ? pickWords(AGREE_WORDS, lang).nearestDay(`${tr(WEEK[weekdayOf(ymdOfIso(found))], lang)} ${found}`) : null
+    })
+  const hourOpts = { person, purpose, own }
+  const together = combinedSlots(arts, lang, hourOpts)
   const here = live ? slotAt(together, now.minute) : undefined
   const next = live ? nextGood(together, now.minute) : undefined
   const goodStretches = (waking ? wakingSlots(together) : together).filter((s) => s.rating === 'good')
@@ -78,7 +97,7 @@ export function DayReading({ iso: day, head }: { iso?: string; head?: ReactNode 
   const fileArts = lang === 'en' ? arts : shownArts(artsFor(iso, purposeId, atPlace, waking, person))
   // A day already gone has no good times left to add; a day ahead keeps all of them.
   const fileFrom = live ? now.minute : iso > now.iso ? -1 : 1440
-  const events = todayEvents(date, lang === 'en' ? together : combinedSlots(fileArts), fileFrom, fileArts, { purpose, place, name: who && person ? who.name : undefined, waking })
+  const events = todayEvents(date, lang === 'en' ? together : combinedSlots(fileArts, 'en', hourOpts), fileFrom, fileArts, { purpose, place, name: who && person ? who.name : undefined, waking })
 
   return (
     <div className="calendar good-days today-page">
@@ -102,10 +121,13 @@ export function DayReading({ iso: day, head }: { iso?: string; head?: ReactNode 
       <DayControls purpose={purpose} saved={saved} set={set} who={who} allArts={allArts} toggle={toggle} />
       {arts.length === 0 && <p className="card small">{pickWords(W).noArtIsChosen}</p>}
 
-      {verdict && (
+      {verdict && ag && (
         <DayVerdict
           verdict={verdict}
-          arts={arts}
+          head={ag.head}
+          sentence={daySentence(ag, lang)}
+          nearest={nearest}
+          lang={lang}
           aim={aim}
           live={live}
           pick={pick}
@@ -121,6 +143,8 @@ export function DayReading({ iso: day, head }: { iso?: string; head?: ReactNode 
           minute={minute}
         />
       )}
+
+      {ag && <AgreeRows rows={dayRows(ag, lang)} lang={lang} nearest={nearest} note={<TraditionPicker lang={lang} compact />} />}
 
       <DayLuck pick={pick} person={person} whoName={who?.name} date={date} weekday={weekday} />
 

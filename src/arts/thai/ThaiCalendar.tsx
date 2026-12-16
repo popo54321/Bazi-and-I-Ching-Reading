@@ -132,7 +132,7 @@ export default function ThaiCalendar({ day: hook }: { day?: CalendarDayHook }) {
           const sc = dayScore(d)
           const cellWord = d.rules.bans.length ? { tone: 'bad', text: pc.cell.noCeremony } : sc >= 1 ? { tone: 'good', text: pc.cell.good } : sc <= -2 ? { tone: 'bad', text: pc.cell.bad } : null
           return (
-            <button key={d.iso} className={`day thai-day feel-${feel} ${sc >= 2 ? 'v-favourable' : sc <= -2 ? 'v-challenging' : ''} ${d.iso === selected ? 'selected' : ''}`} onClick={() => { setSelected(d.iso); hook?.onPick(d.iso) }}>
+            <button key={d.iso} className={`day thai-day feel-${feel} ${sc >= 2 ? 'v-favourable' : sc <= -2 ? 'v-challenging' : ''} ${d.iso === selected ? 'selected' : ''}${hook?.mark?.(d.iso) ? ` ${hook.mark(d.iso)}` : ''}`} onClick={() => { setSelected(d.iso); hook?.onPick(d.iso) }}>
               <span className="date">{d.date.day}</span>
               {cellWord && <span className={`plain-word ${cellWord.tone}`}>{cellWord.text}</span>}
               {feel !== 'neutral' && <span className={`plain-word ${feel}`}>{feel === 'good' ? CAL_WORDS[lang].cellYou.good : CAL_WORDS[lang].cellYou.bad}</span>}

@@ -1,6 +1,7 @@
 // Golden output of every reading in Thai (src/reading/snapshot.test.ts keeps the
 // English), each person's lucky colours, the "read together" summaries per culture
-// in English and Thai.
+// in English and Thai. (The fixed casts of the fortune arts went when fortune
+// telling was taken out, 16 December 2026.)
 // See fixtures.ts for how to update after a meant change.
 import { describe, expect, it, vi } from 'vitest'
 vi.hoisted(() => {

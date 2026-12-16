@@ -14,10 +14,28 @@ import type { Purpose } from '../match/kinds.ts'
 import type { SystemInfo } from '../systems/systems.types.ts'
 import type { SystemText } from '../systems/systems.th.ts'
 import type { ArtBase } from './base.types.ts'
+import type { DayTopic } from '../core/agree/types.ts'
 import type { ArtMonth, YaEvent } from '../yearahead/types.ts'
 import type { YaWords } from '../yearahead/words.types.ts'
 
 export type { ArtId } from './ids.ts'
+
+/**
+ * How an art reads a day topic by topic when the arts are combined (core/agree, HANDOVER
+ * "How the arts are combined"). Kept in the art's own folder (src/arts/<id>/topics.ts).
+ */
+export interface ArtTopics {
+  /**
+   * Days and hours: the purpose each topic is read by, so the art judges the topic with its own
+   * rules for that purpose (core/agree DAY_TOPIC_PURPOSE, with the art's swaps); or 'mood' for an
+   * art that gives one mood for the whole day, which then counts half in every topic.
+   */
+  day: Record<DayTopic, string> | 'mood'
+  /** The art leans on the birth hour, so it counts half when the hour is not known. */
+  hour?: boolean
+  /** One line on how the topics were mapped, for whoever edits it. */
+  why: string
+}
 
 /** One art in the registry: its light part plus the art's own code for each page. */
 export interface ArtModule extends ArtBase {
@@ -52,6 +70,8 @@ export interface ArtModule extends ArtBase {
     month?: (p: GdPerson, ym: { year: number; month: number; mid: number }, w: YaWords) => ArtMonth | null
     keyDates?: (p: GdPerson, from: number, to: number, w: YaWords) => YaEvent[]
   }
+  /** How the art reads a day topic by topic when the arts are combined. */
+  topics: ArtTopics
   /** About the arts: the article in English and Thai. */
   article: { en: Article; th: Article }
 }
@@ -67,8 +87,9 @@ export type ArtView = ComponentType<{ chart: ChartResult; name?: string; personI
 export interface CalendarDayHook {
   onPick: (iso: string) => void
   panel: (iso: string) => ReactNode
+  /** A class for a day's cell, if any: `agree-split` draws a two-colour corner on a day the traditions disagree on. */
+  mark?: (iso: string) => string | undefined
 }
 
 /** An art's calendar on the Calendar tab (calendars.ts). */
 export type ArtCalendar = ComponentType<{ day?: CalendarDayHook }>
-

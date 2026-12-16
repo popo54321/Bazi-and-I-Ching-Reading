@@ -5,6 +5,7 @@ import type { ArtBase } from '../base.types.ts'
 export const flyingstarsBase: ArtBase = {
   id: 'flyingstars',
   culture: 'chinese',
+  tradition: 'chinese',
   names: {
     short: { en: 'Feng shui', th: 'ฮวงจุ้ย' },
     native: '玄空飛星',

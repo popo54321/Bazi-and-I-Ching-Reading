@@ -12,6 +12,7 @@ import { chineseDay } from './goodDays.ts'
 import { baziDay, baziPerson } from './lucky.ts'
 import { baziMatch } from './match.ts'
 import { baziEvents, baziMonth } from './yearAhead.ts'
+import { baziTopics } from './topics.ts'
 
 export const bazi: ArtModule = {
   ...baziBase,
@@ -22,5 +23,6 @@ export const bazi: ArtModule = {
   exportSize: { perDay: 330, profile: 2400 },
   lucky: { person: baziPerson, day: baziDay },
   yearAhead: { month: baziMonth, keyDates: baziEvents },
+  topics: baziTopics,
   article: { en: articleEn, th: articleTh },
 }

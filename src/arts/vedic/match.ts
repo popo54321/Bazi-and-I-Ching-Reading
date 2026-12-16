@@ -8,6 +8,7 @@ import { pick, type Lang } from '../../i18n/lang.ts'
 import { MATCH_WORDS } from '../../match/words.ts'
 import { VARNA, type KootaId } from './matchWords.ts'
 import { MATCH_PLAIN } from '../../match/plainView.ts'
+import type { MatchTopic } from '../../core/agree/types.ts'
 import { finish, good, hard, note, say, type ArtMatch, type MatchPerson, type MatchPoint, bondOf } from '../../match/types.ts'
 import type { MatchTone } from '../../core/tone/index.ts'
 import type { Purpose, Topic } from '../../match/kinds.ts'
@@ -149,6 +150,26 @@ function gunaTone(k: Ashtakoota): MatchTone {
 /** What a low score in each koota is about. */
 const KOOTA_TOPIC: Record<string, Topic> = { Varna: 'pressure', Vashya: 'pressure', Tara: 'luck', Yoni: 'feelings', 'Graha Maitri': 'talk', Gana: 'temper', Bhakoot: 'money', Nadi: 'health' }
 
+/**
+ * What each koota is about when the arts are combined by topic: Graha Maitri (friendship of the
+ * Moon lords) and Gana (temperament) talking, Yoni and Vashya passion, Bhakoot money and family,
+ * Varna, Tara and Nadi family (station, well-being, health and children).
+ */
+const KOOTA_ABOUT: Record<string, MatchTopic[]> = { Varna: ['family'], Vashya: ['passion'], Tara: ['family'], Yoni: ['passion'], 'Graha Maitri': ['talking'], Gana: ['talking'], Bhakoot: ['money', 'family'], Nadi: ['family'] }
+
+/** The topics from the kootas read: each koota's share of its points, half as 0, full as +2, none as −2, averaged per topic; a dosha takes one off its topic. */
+export function kootaTopics(kootas: Koota[], dosha: { nadi?: boolean; bhakoot?: boolean; mangal?: boolean } = {}): Partial<Record<MatchTopic, number>> {
+  const sum: Partial<Record<MatchTopic, number[]>> = {}
+  for (const x of kootas) for (const t of KOOTA_ABOUT[x.name] ?? []) (sum[t] ??= []).push(((x.got / x.max) - 0.5) * 4)
+  const out: Partial<Record<MatchTopic, number>> = {}
+  for (const [t, xs] of Object.entries(sum) as [MatchTopic, number[]][]) out[t] = Math.round((xs.reduce((s, v) => s + v, 0) / xs.length) * 2) / 2
+  const less = (t: MatchTopic) => out[t] != null && (out[t] = Math.max(-2, out[t]! - 1))
+  if (dosha.nadi) less('family')
+  if (dosha.bhakoot) less('money')
+  if (dosha.mangal) out.passion = Math.max(-2, (out.passion ?? 0) - 1)
+  return out
+}
+
 const fmtPts = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1))
 
 export function vedicMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, lang: Lang = 'en'): ArtMatch | null {
@@ -179,7 +200,9 @@ export function vedicMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, lan
   let score: number
   let tone: MatchTone
   let headline: string
+  let read: Koota[]
   if (purpose === 'love') {
+    read = k.kootas
     points.push(...k.kootas.map(kootaPoint))
     if (k.nadiDosha) points.push(say(hard(w.nadiDosha, 8, 'health'), pw.nadiDosha, pw.doshaTerm.nadi))
     if (k.bhakootDosha) points.push(say(hard(w.bhakootDosha, 7, 'money'), pw.bhakootDosha, pw.doshaTerm.bhakoot))
@@ -188,6 +211,7 @@ export function vedicMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, lan
     headline = w.gunaHead(fmtPts(k.total), k.total >= 31 ? 'excellent' : tone)
   } else {
     const workKootas = k.kootas.filter((x) => ['Tara', 'Graha Maitri', 'Gana', 'Bhakoot'].includes(x.name))
+    read = workKootas
     const work = bondOf(purpose) === 'work'
     points.push(say(note(work ? w.workNote : w.kinNote), pw.fourChecks(work), pw.fourChecksTerm))
     points.push(...workKootas.map(kootaPoint))
@@ -199,6 +223,7 @@ export function vedicMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, lan
   // Mangal dosha: matters for marriage; one person with it and the other without is the classic warning.
   const da = kujaDosha(ca).status === 'present'
   const db = kujaDosha(cb).status === 'present'
+  const topics = kootaTopics(read, purpose === 'love' ? { nadi: k.nadiDosha, bhakoot: k.bhakootDosha, mangal: da !== db } : {})
   if (purpose === 'love') {
     if (da && db) points.push(say(note(w.mangalBoth), pw.mangalBoth, pw.doshaTerm.mangal))
     else if (da || db) {
@@ -207,5 +232,5 @@ export function vedicMatch(a: MatchPerson, b: MatchPerson, purpose: Purpose, lan
       if (tone === 'good') tone = 'mixed'
     }
   }
-  return finish({ art: 'vedic', name: w.artName.vedic, native: 'गुण मिलान', method: purpose === 'love' ? w.method.vedic : bondOf(purpose) === 'work' ? w.method.vedicWork : w.method.vedicKin, points, purpose, score, tone, headline }, w)
+  return finish({ art: 'vedic', name: w.artName.vedic, native: 'गुण मिलान', method: purpose === 'love' ? w.method.vedic : bondOf(purpose) === 'work' ? w.method.vedicWork : w.method.vedicKin, points, purpose, score, tone, headline, topics }, w)
 }

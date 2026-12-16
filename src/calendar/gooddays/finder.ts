@@ -2,11 +2,12 @@
 import type { Lang } from '../../i18n/lang.ts'
 import type { Purpose } from '../purposes.ts'
 import type { GdPerson } from './person.ts'
-import { ART_ORDER, GRADE_POINTS, round1, type ArtDay, type DayCtx, type Grade, type Place, type YMD } from './types.ts'
+import { ART_ORDER, round1, type ArtDay, type DayCtx, type Grade, type Place, type YMD } from './types.ts'
 import { isoOf } from '../../core/time/index.ts'
-import { dayNetGrade } from '../../core/tone/index.ts'
+import { combineRow, VERDICT_RANK, type RowResult, type TraditionId, type Verdict } from '../../core/agree/index.ts'
 import { ARTS } from '../../arts/registry.ts'
 import type { ArtId } from '../../arts/types.ts'
+import { dayAgree, scoreOf, type DayAgree } from './agree.ts'
 
 export function artDay(art: ArtId, ctx: DayCtx): ArtDay | null {
   try {
@@ -30,6 +31,10 @@ export interface FinderOptions {
   lang?: Lang
   /** Plain words for the Good days screen (term.ts); calendar files and Export leave it off. */
   plain?: boolean
+  /** The user's own tradition (the Good days and Today screens); null or missing weighs them all the same. */
+  own?: TraditionId | null
+  /** Read every topic of every day, not only the purpose (the purpose's topics are never read twice). */
+  topics?: boolean
 }
 
 export interface DayResult {
@@ -41,21 +46,34 @@ export interface DayResult {
   agree: number
   /** Arts that call it Avoid. */
   against: number
+  /** One art: its own score. Several: the result's rank × 10 plus the combined score, for sorting. */
   score: number
   grade: Grade
+  /** Several arts: the day read topic by topic and combined by tradition (core/agree). */
+  together?: DayAgree
 }
 
-/** Overall verdict of several arts: by how many agree, less how many say avoid. */
-export function combine(arts: ArtDay[]): Pick<DayResult, 'agree' | 'against' | 'score' | 'grade'> {
-  if (arts.length === 1) {
-    const a = arts[0]
-    return { agree: a.grade === 'Good' || a.grade === 'Excellent' ? 1 : 0, against: a.grade === 'Avoid' ? 1 : 0, score: a.score, grade: a.grade }
-  }
-  const n = arts.length
+/** A combined result as a grade, for the calendar file, Export and the colours: Split and Mixed are Fair. */
+export const GRADE_OF: Record<Verdict, Grade> = { veryGood: 'Excellent', good: 'Good', split: 'Fair', mixed: 'Fair', avoid: 'Avoid' }
+
+/** The grade and the sort score of a combined result. */
+export function gradeOfRow(r: RowResult): Pick<DayResult, 'score' | 'grade'> {
+  if (!r.verdict) return { score: 10, grade: 'Fair' }
+  return { score: round1(VERDICT_RANK[r.verdict] * 10 + r.score), grade: GRADE_OF[r.verdict] }
+}
+
+/**
+ * Overall verdict of the arts for a day. One art: its own grade and score. Several: the arts read
+ * topic by topic and combined by tradition (core/agree); the grade is the headline's.
+ */
+export function combine(arts: ArtDay[], ctx?: DayCtx, opts: Pick<FinderOptions, 'own' | 'topics'> = {}): Pick<DayResult, 'agree' | 'against' | 'score' | 'grade' | 'together'> {
   const agree = arts.filter((a) => a.grade === 'Good' || a.grade === 'Excellent').length
   const against = arts.filter((a) => a.grade === 'Avoid').length
-  const points = arts.reduce((s, a) => s + GRADE_POINTS[a.grade], 0)
-  return { agree, against, score: round1(agree - against + points / 100), grade: dayNetGrade(agree, against, n) }
+  if (arts.length === 1) return { agree, against, score: arts[0].score, grade: arts[0].grade }
+  // Without a day (tests, and callers with grades alone): the grades combined as one row, no purpose weights.
+  if (!ctx) return { agree, against, ...gradeOfRow(combineRow(arts.map((a) => scoreOf(a, null)), { own: opts.own })) }
+  const together = dayAgree(ctx, arts, opts)
+  return { agree, against, ...gradeOfRow(together.head), together }
 }
 
 export function findDays(arts: ArtId[], opts: FinderOptions): DayResult[] {
@@ -71,7 +89,7 @@ export function findDays(arts: ArtId[], opts: FinderOptions): DayResult[] {
     const ctx: DayCtx = { date, iso: isoOf(date), weekday, purpose: opts.purpose, person: opts.person, place: opts.place, daytimeOnly: opts.daytimeOnly ?? true, lang: opts.lang, plain: opts.plain }
     const results = list.map((a) => artDay(a, ctx)).filter((x): x is ArtDay => !!x)
     if (!results.length) continue
-    out.push({ date, iso: ctx.iso, weekday, arts: results, ...combine(results) })
+    out.push({ date, iso: ctx.iso, weekday, arts: results, ...combine(results, ctx, opts) })
   }
   return out
 }

@@ -41,9 +41,14 @@ export const KEYS = {
   yearAhead: 'bazi.yearahead.v1',
   match: 'bazi.match.v1',
   calendarExport: 'bazi.calendarExport.v1',
-  // Fortune telling was removed on the test version (16 December 2026), so nothing
-  // reads these three now. They stay in the list so the list, the test version's
-  // one-time copy of the live data and the live app's own keys do not change.
+  /** The tradition the user follows most, when the arts are combined (core/agree); missing means none. Added 16 December 2026. */
+  tradition: 'bazi.tradition.v1',
+  /**
+   * Fortune telling's last art and its cast histories. Fortune telling was taken
+   * out on Po's request (16 December 2026), so nothing reads or writes these now.
+   * They stay listed so the names are never used for something else, and what
+   * people saved under them is left alone.
+   */
   fortuneArt: 'bazi.fortune.art.v1',
   plumHistory: 'bazi.plum.history.v1',
   liuyaoHistory: 'bazi.liuyao.history.v1',

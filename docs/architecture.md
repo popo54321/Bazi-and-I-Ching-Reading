@@ -1,6 +1,8 @@
 # Step 12 review: how `src/` is built today, and a plan to rebuild it
 
-Reviewed 16 December 2026 at commit `2f572d5` (main, #65). Nothing in the repository was changed. All counts come from `wc -l`, `grep` and a small import-graph script run over `src/` (331 `.ts`/`.tsx` files, 58,267 lines: 175 code files with 30,680 lines, 85 word and text tables with 21,186 lines, 70 test files with 6,401 lines; 28 CSS files with 1,247 lines).
+Reviewed 16 December 2026 at commit `2f572d5` (main, #65). Nothing in the repository was changed.
+
+Later note: fortune telling (the oracle arts, `OracleModule`, `ORACLES` and the `fortune` section below) was taken out of the app on Po's request on 16 December 2026. This plan still describes it as it was; see HANDOVER "Fortune telling removed". All counts come from `wc -l`, `grep` and a small import-graph script run over `src/` (331 `.ts`/`.tsx` files, 58,267 lines: 175 code files with 30,680 lines, 85 word and text tables with 21,186 lines, 70 test files with 6,401 lines; 28 CSS files with 1,247 lines).
 
 ---
 

@@ -247,6 +247,7 @@
 </div>
 </div>
 </div>
+<p class="small muted cal-split-key">A two-colour corner marks a day the traditions disagree on.</p>
 
 ==================== th ====================
 
@@ -496,3 +497,4 @@
 </div>
 </div>
 </div>
+<p class="small muted cal-split-key">A two-colour corner marks a day the traditions disagree on.</p>

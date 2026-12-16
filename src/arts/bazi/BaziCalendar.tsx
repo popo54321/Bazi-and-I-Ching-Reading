@@ -91,7 +91,7 @@ const el = (s: Stem) => `el-${stemElement(s).toLowerCase()}`
 
 type Personal = { pillars: SimplePillar[]; strength: StrengthResult }
 
-function DayCell({ d, chart, personal, selected, onSelect, lang }: { d: CalendarDay; chart?: NatalChart; personal?: Personal; selected: boolean; onSelect: () => void; lang: Lang }) {
+function DayCell({ d, chart, personal, selected, onSelect, lang, mark }: { d: CalendarDay; chart?: NatalChart; personal?: Personal; selected: boolean; onSelect: () => void; lang: Lang; mark?: string }) {
   const i = chart ? interact(d.day, chart) : undefined
   const v: Verdict | undefined = personal ? assessPillar(d.day.stem, d.day.branch, personal.pillars, personal.strength).verdict : undefined
   const tension = i?.relations.some((r) => r.tone === 'tension')
@@ -100,7 +100,7 @@ function DayCell({ d, chart, personal, selected, onSelect, lang }: { d: Calendar
   const you = CAL_WORDS[lang].cellYou
   const lunar = d.lunar.day === '初一' ? `${d.lunar.leap ? '闰' : ''}${d.lunar.month}月` : d.lunar.day
   return (
-    <button className={`day ${selected ? 'selected' : ''} ${v ? `v-${v}` : ''}`} onClick={onSelect} title={v ? pick(W, lang).forYou(v, BAZI_TH.verdict[v]) : undefined}>
+    <button className={`day ${selected ? 'selected' : ''} ${v ? `v-${v}` : ''}${mark ? ` ${mark}` : ''}`} onClick={onSelect} title={v ? pick(W, lang).forYou(v, BAZI_TH.verdict[v]) : undefined}>
       <span className="date">{Number(d.date.slice(8))}</span>
       <span className={`plain-word ${tone ?? ''}`} title={`建除 ${d.officer}`}>{officerWord(d.officer, lang)}</span>
       {v && v !== 'mixed' && <span className={`plain-word ${v === 'favourable' ? 'good' : 'bad'}`}>{v === 'favourable' ? you.good : you.bad}</span>}
@@ -370,7 +370,7 @@ export function CalendarView({ day: hook }: { day?: CalendarDayHook }) {
         ))}
         {Array.from({ length: lead }, (_, k) => <div key={`x${k}`} />)}
         {days.map((d) => (
-          <DayCell key={d.date} d={d} chart={chart} personal={personal} selected={d.date === selected} onSelect={() => { setSelected(d.date); hook?.onPick(d.date); }} lang={lang} />
+          <DayCell key={d.date} d={d} chart={chart} personal={personal} selected={d.date === selected} onSelect={() => { setSelected(d.date); hook?.onPick(d.date); }} lang={lang} mark={hook?.mark?.(d.date)} />
         ))}
       </div>
       {sel && <DayDetail d={sel} chart={chart} personal={personal} rule={ziHourRule} lang={lang} />}

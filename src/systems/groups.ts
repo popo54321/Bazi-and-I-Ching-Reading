@@ -127,7 +127,7 @@ export const familyArts = (f: FamilyInfo): ArtId[] => f.groups.flatMap((g) => GR
 
 export const groupInfo = (id: GroupId): GroupInfo => GROUPS.find((g) => g.id === id)!
 
-/** A culture's name, origin and note in the reader's language (the id, native name and arts stay the same). */
+/** A culture's name and origin in the reader's language (the id, native name and arts stay the same). */
 export const groupText = (g: GroupInfo, lang: Lang = getLang()): GroupInfo => {
   if (lang !== 'th') return g
   const t = GROUPS_TH[g.id]
