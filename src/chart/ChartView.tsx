@@ -8,6 +8,7 @@ import { tFor } from '../core/text'
 import { BAZI_WORDS, type BaziWords } from '../reading/baziWords'
 import { flowNoteFacts, relFacts } from '../reading/baziReading'
 import { pad2 } from '../core/time'
+import { PLAIN_LUCK, plainFacts } from './plainLuck'
 
 
 function God({ g, w }: { g: TenGod; w: BaziWords }) {
@@ -33,6 +34,7 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
   const [lang] = useLang()
   const w = pick(BAZI_WORDS, lang)
   const t = tFor(lang)
+  const pl = PLAIN_LUCK[lang]
 
   return (
     <>
@@ -170,17 +172,19 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
 
       {(
         <section className="card">
-          <h2>{t('Luck pillars', 'วัยจร')}</h2>
+          <h2>{t('Your life in ten-year periods (luck pillars 大運)', 'ชีวิตคุณทีละสิบปี (วัยจร 大運)')}</h2>
           {lang === 'th' ? (
             <p className="small muted">
-              {chart.luck.forward ? 'เดินหน้า' : 'เดินถอยหลัง'} วัยจรแรกเริ่มหลังเกิด {chart.luck.startAfter.years} ปี {chart.luck.startAfter.months} เดือน{' '}
-              {chart.luck.startAfter.days} วัน ราววันที่ {chart.luck.startDate.year}-{pad2(chart.luck.startDate.month)}-{pad2(chart.luck.startDate.day)}
+              ช่วงสิบปีแรกของคุณเริ่มหลังเกิด {chart.luck.startAfter.years} ปี {chart.luck.startAfter.months} เดือน{' '}
+              {chart.luck.startAfter.days} วัน ราววันที่ {chart.luck.startDate.year}-{pad2(chart.luck.startDate.month)}-{pad2(chart.luck.startDate.day)} แล้วเปลี่ยนช่วงใหม่ทุกสิบปี
+              (วัยจรของคุณ{chart.luck.forward ? 'เดินหน้า' : 'เดินถอยหลัง'})
             </p>
           ) : (
             <p className="small muted">
-              Running {chart.luck.forward ? 'forward' : 'backward'}. First pillar starts {chart.luck.startAfter.years} years{' '}
+              Your first ten-year period starts {chart.luck.startAfter.years} years{' '}
               {chart.luck.startAfter.months} months {chart.luck.startAfter.days} days after birth, around{' '}
-              {chart.luck.startDate.year}-{pad2(chart.luck.startDate.month)}-{pad2(chart.luck.startDate.day)}.
+              {chart.luck.startDate.year}-{pad2(chart.luck.startDate.month)}-{pad2(chart.luck.startDate.day)}, and each new one starts ten years later.
+              (The periods run {chart.luck.forward ? 'forward' : 'backward'} through the cycle.)
             </p>
           )}
           <div className="luck">
@@ -204,12 +208,12 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
                   <div className="small">
                     {t('age', 'อายุ')} {l.startAge}
                   </div>
-                  <div className="small">{w.tenGod[l.stemTenGod]}</div>
+                  <div className="small" title={w.tenGod[l.stemTenGod]}>{pl.godShort[l.stemTenGod]}</div>
                   <div className={`cn big el-${STEM_INFO[l.stem].element}`}>{l.stem}</div>
                   <div className={`cn big el-${BRANCH_INFO[l.branch].element}`}>{l.branch}</div>
-                  <div className="small">{w.tenGod[l.branchTenGod]}</div>
+                  <div className="small" title={w.tenGod[l.branchTenGod]}>{pl.godShort[l.branchTenGod]}</div>
                   <div className={`verdict-tag ${luckAssess[i]?.verdict}`}>{luckAssess[i] && w.verdict[luckAssess[i].verdict]}</div>
-                  <div className="small muted cn">{lifeStage(chart.dayMaster.stem, l.branch)}</div>
+                  <div className="small muted" title={lifeStage(chart.dayMaster.stem, l.branch)}>{pl.phase[lifeStage(chart.dayMaster.stem, l.branch)]}</div>
                   {now && <div className="small now-tag">{t('now', 'ตอนนี้')}</div>}
                 </div>
               )
@@ -217,8 +221,8 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
           </div>
           <p className="small muted">
             {t(
-              'Tap a luck pillar to see its ten yearly pillars. Colours: green favourable, gold mixed, red challenging, judged against your useful elements and clashes with your chart.',
-              'แตะวัยจรเพื่อดูปีจรทั้งสิบปีในช่วงนั้น สีเขียวคือเป็นคุณ สีทองคือกลางๆ สีแดงคือท้าทาย ตัดสินจากธาตุที่เป็นคุณและการชงกับดวงของคุณ',
+              'Tap a period to see each of its ten years. The top word is what the first five years are about, the bottom word the last five. Green means a good stretch for you, gold a mix, red a harder one.',
+              'แตะช่วงไหนก็ได้เพื่อดูทีละปีในช่วงนั้น คำบนคือเรื่องเด่นของห้าปีแรก คำล่างคือเรื่องเด่นของห้าปีหลัง สีเขียวคือช่วงที่ดีสำหรับคุณ สีทองคือมีทั้งดีและไม่ดี สีแดงคือช่วงที่ต้องออกแรงมาก',
             )}
           </p>
           {(() => {
@@ -229,17 +233,20 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
             return (
               <>
                 <h3>
-                  {t('Yearly pillars 流年 in ', 'ปีจร 流年 ในวัยจร ')}
-                  <span className="cn">{l.stem + l.branch}</span> ({l.startYear}–{l.endYear})
+                  {t(`Year by year, ${l.startYear}–${l.endYear}`, `ทีละปี ${l.startYear}–${l.endYear}`)}{' '}
+                  <span className="small muted">
+                    ({t('yearly pillars 流年 in', 'ปีจร 流年 ในวัยจร')} <span className="cn">{l.stem + l.branch}</span>)
+                  </span>
                 </h3>
-                <table className="table small">
+                {luckAssess[idx] && (
+                  <p className="plain-period">{pl.period(plainFacts(luckAssess[idx], a.strength), { from: l.startYear, to: l.endYear, mid: l.startYear + 5 })}</p>
+                )}
+                <table className="table small luck-years">
                   <thead>
                     <tr>
                       <th>{t('Year', 'ปี')}</th>
-                      <th>{t('Pillar', 'เสา')}</th>
-                      <th>{t('Ten Gods', 'สิบเทพ')}</th>
-                      <th>{t('Outlook', 'แนวโน้ม')}</th>
-                      <th>{t('Why', 'เหตุผล')}</th>
+                      <th>{t('Overall', 'ภาพรวม')}</th>
+                      <th>{t('What to expect', 'สิ่งที่น่าจะเกิด')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -251,20 +258,22 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
                             {t('age', 'อายุ')} {y.age}
                           </span>
                         </td>
-                        <td className="cn">
-                          <span className={`el-${y.stemElement}`}>{y.stem}</span>
-                          <span className={`el-${y.branchElement}`}>{y.branch}</span>
-                        </td>
-                        <td>
-                          {w.tenGod[y.stemTenGod]} / {w.tenGod[y.branchTenGod]}
-                        </td>
                         <td>
                           <span className={`verdict-tag ${y.verdict}`}>{w.verdict[y.verdict]}</span>
                         </td>
                         <td>
-                          {[...w.flowNotes(flowNoteFacts(y, a.strength)), ...y.relations.filter((r) => r.type !== 'clash').map((r) => `${r.zh} ${w.relDetail(relFacts(r))}`)].join(
-                            lang === 'th' ? ' / ' : '; ',
-                          )}
+                          {pl.year(plainFacts(y, a.strength))}
+                          <details className="tech">
+                            <summary>{t('Details for Bazi readers', 'รายละเอียดสำหรับคนที่อ่านดวงจีนเป็น')}</summary>
+                            <span className="cn">
+                              <span className={`el-${y.stemElement}`}>{y.stem}</span>
+                              <span className={`el-${y.branchElement}`}>{y.branch}</span>
+                            </span>{' '}
+                            · {w.tenGod[y.stemTenGod]} / {w.tenGod[y.branchTenGod]} ·{' '}
+                            {[...w.flowNotes(flowNoteFacts(y, a.strength)), ...y.relations.filter((r) => r.type !== 'clash').map((r) => `${r.zh} ${w.relDetail(relFacts(r))}`)].join(
+                              lang === 'th' ? ' / ' : '; ',
+                            )}
+                          </details>
                         </td>
                       </tr>
                     ))}
