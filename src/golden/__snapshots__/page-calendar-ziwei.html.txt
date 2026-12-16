@@ -225,6 +225,7 @@
 <span class="zw-key good">good day</span> <span class="zw-key bad">take care</span> ·<!-- --> <!-- -->The word in each square is the part of your life the day touches (its palace in your chart). 初一 marks the first day of a lunar month, when the month palace moves on.</p>
 </div>
 </div>
+<p class="small muted cal-split-key">A two-colour corner marks a day the traditions disagree on.</p>
 
 ==================== th ====================
 
@@ -452,3 +453,4 @@
 <span class="zw-key good">วันดี</span> <span class="zw-key bad">ต้องระวัง</span> ·<!-- --> <!-- -->คำในแต่ละช่องคือเรื่องในชีวิตที่วันนั้นแตะ (ตำหนักที่วันนั้นตกในดวงของคุณ) 初一 คือวันแรกของเดือนจันทรคติ ซึ่งเป็นวันที่ตำหนักของเดือนขยับไป</p>
 </div>
 </div>
+<p class="small muted cal-split-key">A two-colour corner marks a day the traditions disagree on.</p>

@@ -11,6 +11,9 @@
       "native": "合婚",
       "points": [
         {
+          "about": [
+            "passion"
+          ],
           "plain": "Tokyo 2000, no time drives Po hard, with pressure and deadlines.",
           "term": "Ten Gods: Tokyo 2000, no time is Po's Seven Killings 七杀",
           "text": "To Po, Tokyo 2000, no time's day master is Seven Killings 七杀: Tokyo 2000, no time drives Po hard, with pressure and deadlines.",
@@ -19,6 +22,9 @@
           "weight": -2
         },
         {
+          "about": [
+            "money"
+          ],
           "plain": "Tokyo 2000, no time can turn Po's work into income, and leads.",
           "term": "Ten Gods: Po is Tokyo 2000, no time's Indirect Wealth 偏财",
           "text": "To Tokyo 2000, no time, Po's day master is Indirect Wealth 偏财: Tokyo 2000, no time can turn Po's work into income, and leads.",
@@ -26,6 +32,9 @@
           "weight": 6
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "Tokyo 2000, no time brings more of what Po already has too much of, so Po can feel crowded or drained.",
           "term": "Tokyo 2000, no time's strongest element, Fire 火, is too much for Po (忌神)",
           "text": "Tokyo 2000, no time's chart is rich in Fire 火, which Po's chart already has too much of: Po can feel crowded or drained.",
@@ -34,6 +43,9 @@
           "weight": -6
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "Po brings what Tokyo 2000, no time lacks, so time together tops Tokyo 2000, no time up.",
           "term": "Po's strongest element, Earth 土, is useful to Tokyo 2000, no time (喜用神)",
           "text": "Po's chart is rich in Earth 土, which Tokyo 2000, no time's chart needs: being together tops up what Tokyo 2000, no time lacks.",
@@ -41,6 +53,9 @@
           "weight": 8
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "By your birth-year animals, the Dog and the Dragon, your instincts pull opposite ways, so expect sparks and sudden changes.",
           "term": "year branches 戌 + 辰: 六沖",
           "text": "Birth-year animals 戌 Dog and 辰 Dragon clash (六沖): opposite instincts, so expect sparks and sudden changes.",
@@ -50,7 +65,12 @@
         }
       ],
       "score": 50,
-      "tone": "mixed"
+      "tone": "mixed",
+      "topics": {
+        "family": -0.5,
+        "money": 1,
+        "passion": -0.5
+      }
     },
     {
       "art": "ziwei",
@@ -60,6 +80,9 @@
       "native": "合盤",
       "points": [
         {
+          "about": [
+            "family"
+          ],
           "plain": "Tokyo 2000, no time brings Po luck and money when it comes to siblings and peers.",
           "term": "庚 turns 太陽 into 化祿, in Po's 兄弟 palace",
           "text": "Tokyo 2000, no time's birth-year stem 庚 turns 太陽 into 化祿 (blessing and money) in Po's 兄弟 palace (siblings).",
@@ -67,6 +90,9 @@
           "weight": 3
         },
         {
+          "about": [
+            "talking"
+          ],
           "plain": "Tokyo 2000, no time helps Po's good name when it comes to friendships.",
           "term": "庚 turns 太陰 into 化科, in Po's 交友 palace",
           "text": "Tokyo 2000, no time's birth-year stem 庚 turns 太陰 into 化科 (reputation) in Po's 交友 palace (friends).",
@@ -74,6 +100,9 @@
           "weight": 4
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "Tokyo 2000, no time can be a source of worry for Po when it comes to children.",
           "term": "庚 turns 天同 into 化忌, in Po's 子女 palace",
           "text": "Tokyo 2000, no time's birth-year stem 庚 turns 天同 into 化忌 (trouble and worry) in Po's 子女 palace (children).",
@@ -89,7 +118,11 @@
         }
       ],
       "score": 55,
-      "tone": "mixed"
+      "tone": "mixed",
+      "topics": {
+        "family": 0,
+        "talking": 0.5
+      }
     },
     {
       "art": "flyingstars",
@@ -99,6 +132,9 @@
       "native": "八宅",
       "points": [
         {
+          "about": [
+            "family"
+          ],
           "plain": "Your personal feng shui numbers make a poor pair: they can stir up loss, illness and broken plans.",
           "term": "Gua 6 + 9: 絕命 Total Loss, 八宅",
           "text": "Po is Gua 6 and Tokyo 2000, no time is Gua 9: they meet as 絕命 (Total Loss), the star of the worst direction, for loss, illness and broken plans.",
@@ -107,6 +143,9 @@
           "weight": -18
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "A direction that suits one of you rarely suits the other, so give each person their own spot.",
           "term": "Po West group, Tokyo 2000, no time East group (東四命, 西四命)",
           "text": "Po is in the West group and Tokyo 2000, no time in the East: what suits one direction-wise rarely suits the other.",
@@ -122,12 +161,16 @@
         }
       ],
       "score": 26,
-      "tone": "hard"
+      "tone": "hard",
+      "topics": {
+        "family": -2
+      }
     },
     {
       "art": "ninestar",
       "headline": "A hard working match",
       "method": "the elements of the two main stars and the two month stars",
+      "mood": true,
       "name": "Nine Star Ki",
       "native": "相性",
       "points": [
@@ -159,6 +202,9 @@
       "native": "궁합",
       "points": [
         {
+          "about": [
+            "family"
+          ],
           "plain": "By your birth-year animals, the Dog and the Dragon, your instincts pull opposite ways, so expect sparks and sudden changes.",
           "term": "겉궁합 (outer match): 술(戌) 개띠 + 진(辰) 용띠, 충(沖)",
           "text": "겉궁합 (the outer match, by birth-year animal): 술(戌) 개띠 and 진(辰) 용띠 are 충(沖).",
@@ -167,6 +213,10 @@
           "weight": -10
         },
         {
+          "about": [
+            "money",
+            "family"
+          ],
           "plain": "Po brings more of what wears Tokyo 2000, no time down.",
           "term": "Po's strongest element 토(土) is Tokyo 2000, no time's 기신",
           "text": "Po's chart is strongest in 토(土), Tokyo 2000, no time's 기신 (the element that works against): Tokyo 2000, no time can feel worn down.",
@@ -176,7 +226,11 @@
         }
       ],
       "score": 32,
-      "tone": "hard"
+      "tone": "hard",
+      "topics": {
+        "family": -2,
+        "money": -1.5
+      }
     },
     {
       "art": "thai",
@@ -186,6 +240,10 @@
       "native": "ดวงคู่",
       "points": [
         {
+          "about": [
+            "talking",
+            "passion"
+          ],
           "plain": "Your birth days make a friendly pair: you help each other.",
           "term": "คู่มิตร: Friday ศุกร์, Tuesday อังคาร",
           "text": "Born on Venus (ศุกร์) and Mars (อังคาร): คู่มิตร, the two planets are friends.",
@@ -193,6 +251,10 @@
           "weight": 15
         },
         {
+          "about": [
+            "money",
+            "passion"
+          ],
           "plain": "Tokyo 2000, no time brings Po luck and good fortune.",
           "term": "ทักษา: Tokyo 2000, no time's birth day is Po's ศรี",
           "text": "In Po's ทักษา, Tokyo 2000, no time's birth day falls on ศรี (luck and charm): Tokyo 2000, no time brings luck and good fortune.",
@@ -200,6 +262,9 @@
           "weight": 8
         },
         {
+          "about": [
+            "money"
+          ],
           "plain": "Po and Tokyo 2000, no time work hard together.",
           "term": "ทักษา: Po's birth day is Tokyo 2000, no time's อุตสาหะ",
           "text": "In Tokyo 2000, no time's ทักษา, Po's birth day falls on อุตสาหะ (effort and work): Po makes for hard work together.",
@@ -207,6 +272,10 @@
           "weight": 8
         },
         {
+          "about": [
+            "talking",
+            "passion"
+          ],
           "plain": "In your feelings, your styles grate, so expect friction.",
           "term": "Moon signs (the rising sign needs both birth times): Taurus พฤษภ + Sagittarius ธนู, 6/8",
           "text": "Moon signs (the rising sign needs both birth times): Po Taurus (พฤษภ), Tokyo 2000, no time Sagittarius (ธนู), six and eight signs apart: a hard angle that brings friction.",
@@ -216,7 +285,12 @@
         }
       ],
       "score": 75,
-      "tone": "good"
+      "tone": "good",
+      "topics": {
+        "money": 2,
+        "passion": 2,
+        "talking": 1.5
+      }
     },
     {
       "art": "vedic",
@@ -278,7 +352,12 @@
         }
       ],
       "score": 10,
-      "tone": "hard"
+      "tone": "hard",
+      "topics": {
+        "family": -1,
+        "money": -2,
+        "talking": -2
+      }
     },
     {
       "art": "western",
@@ -288,6 +367,10 @@
       "native": "☉ ☽",
       "points": [
         {
+          "about": [
+            "money",
+            "family"
+          ],
           "plain": "Po's generosity flows easily with Tokyo 2000, no time's core self.",
           "term": "Jupiter trine Sun, 1.9°",
           "text": "Po's Jupiter flows with Tokyo 2000, no time's Sun (trine, 1.9° from exact).",
@@ -295,6 +378,10 @@
           "weight": 8
         },
         {
+          "about": [
+            "money",
+            "talking"
+          ],
           "plain": "Po's generosity flows easily with Tokyo 2000, no time's way of thinking.",
           "term": "Jupiter trine Mercury, 1.2°",
           "text": "Po's Jupiter flows with Tokyo 2000, no time's Mercury (trine, 1.2° from exact).",
@@ -302,6 +389,10 @@
           "weight": 7
         },
         {
+          "about": [
+            "money",
+            "family"
+          ],
           "plain": "Po's career direction is bound up with Tokyo 2000, no time's core self.",
           "term": "Midheaven (career point) conjunction Sun, 0.1°",
           "text": "Po's Midheaven (career point) meets Tokyo 2000, no time's Sun (conjunction, 0.1° from exact).",
@@ -309,6 +400,10 @@
           "weight": 6
         },
         {
+          "about": [
+            "family",
+            "passion"
+          ],
           "plain": "Po's emotional side grates against Tokyo 2000, no time's core self.",
           "term": "Moon square Sun, 0.6°",
           "text": "Po's Moon squares Tokyo 2000, no time's Sun (square, 0.6° from exact).",
@@ -317,6 +412,10 @@
           "weight": -6
         },
         {
+          "about": [
+            "money",
+            "family"
+          ],
           "plain": "Po's career direction gets on well with Tokyo 2000, no time's sense of duty.",
           "term": "Midheaven (career point) sextile Saturn, 2.6°",
           "text": "Po's Midheaven (career point) helps Tokyo 2000, no time's Saturn (sextile, 2.6° from exact).",
@@ -324,6 +423,10 @@
           "weight": 5
         },
         {
+          "about": [
+            "family",
+            "passion"
+          ],
           "plain": "Po's core self flows easily with Tokyo 2000, no time's emotional side.",
           "term": "Sun trine Moon, 6.2°",
           "text": "Po's Sun flows with Tokyo 2000, no time's Moon (trine, 6.2° from exact).",
@@ -331,6 +434,10 @@
           "weight": 5
         },
         {
+          "about": [
+            "family",
+            "money"
+          ],
           "plain": "Po's core self is bound up with Tokyo 2000, no time's generosity.",
           "term": "Sun conjunction Jupiter, 7.6°",
           "text": "Po's Sun meets Tokyo 2000, no time's Jupiter (conjunction, 7.6° from exact).",
@@ -338,6 +445,10 @@
           "weight": 4
         },
         {
+          "about": [
+            "money",
+            "passion"
+          ],
           "plain": "Po's generosity grates against Tokyo 2000, no time's way of loving.",
           "term": "Jupiter square Venus, 1.8°",
           "text": "Po's Jupiter squares Tokyo 2000, no time's Venus (square, 1.8° from exact).",
@@ -360,12 +471,19 @@
         }
       ],
       "score": 77,
-      "tone": "good"
+      "tone": "good",
+      "topics": {
+        "family": 2,
+        "money": 2,
+        "passion": -0.5,
+        "talking": 1
+      }
     },
     {
       "art": "numerology",
       "headline": "Workable with clear roles",
       "method": "Life Path and birthday numbers, name numbers where saved, and this year’s Personal Years",
+      "mood": true,
       "name": "Numerology",
       "native": "1–9",
       "points": [
@@ -406,6 +524,9 @@
   ],
   "cautions": [
     {
+      "about": [
+        "family"
+      ],
       "art": "Feng shui",
       "plain": "Your personal feng shui numbers make a poor pair: they can stir up loss, illness and broken plans.",
       "term": "Gua 6 + 9: 絕命 Total Loss, 八宅",
@@ -424,6 +545,9 @@
       "weight": -12
     },
     {
+      "about": [
+        "family"
+      ],
       "art": "Korean",
       "plain": "By your birth-year animals, the Dog and the Dragon, your instincts pull opposite ways, so expect sparks and sudden changes.",
       "term": "겉궁합 (outer match): 술(戌) 개띠 + 진(辰) 용띠, 충(沖)",
@@ -433,6 +557,9 @@
       "weight": -10
     },
     {
+      "about": [
+        "family"
+      ],
       "art": "Bazi",
       "plain": "Tokyo 2000, no time brings more of what Po already has too much of, so Po can feel crowded or drained.",
       "term": "Tokyo 2000, no time's strongest element, Fire 火, is too much for Po (忌神)",
@@ -449,6 +576,10 @@
   "skipped": [],
   "strengths": [
     {
+      "about": [
+        "talking",
+        "passion"
+      ],
       "art": "Thai",
       "plain": "Your birth days make a friendly pair: you help each other.",
       "term": "คู่มิตร: Friday ศุกร์, Tuesday อังคาร",
@@ -465,6 +596,9 @@
       "weight": 11
     },
     {
+      "about": [
+        "family"
+      ],
       "art": "Bazi",
       "plain": "Po brings what Tokyo 2000, no time lacks, so time together tops Tokyo 2000, no time up.",
       "term": "Po's strongest element, Earth 土, is useful to Tokyo 2000, no time (喜用神)",
@@ -473,6 +607,10 @@
       "weight": 8
     },
     {
+      "about": [
+        "money",
+        "family"
+      ],
       "art": "Western",
       "plain": "Po's generosity flows easily with Tokyo 2000, no time's core self.",
       "term": "Jupiter trine Sun, 1.9°",
@@ -481,6 +619,13 @@
       "weight": 8
     }
   ],
+  "together": {
+    "family": "avoid -0.71, 3/4 agree [chinese -1.08, korean -2, thaiIndian -1, western 1.25]",
+    "money": "split 0.15, 2/4 agree [chinese 0.17, korean -1.5, thaiIndian 0.67, western 1.25]",
+    "overall": "split -0.32, 2/4 agree [chinese -0.93, korean -2, thaiIndian 0.67, western 1]",
+    "passion": "mixed 0.39, 1/3 agree [chinese -0.83, thaiIndian 2, western 0]",
+    "talking": "mixed 0.19, 1/3 agree [chinese -0.5, thaiIndian 0.33, western 0.75]"
+  },
   "tone": "mixed"
 }
 
@@ -562,6 +707,9 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
       "native": "合婚",
       "points": [
         {
+          "about": [
+            "passion"
+          ],
           "plain": "Tokyo 2000, no time เร่ง Po หนัก มีทั้งแรงกดดันและเส้นตาย",
           "term": "สิบเทพ: Tokyo 2000, no time เป็นเจ็ดสังหาร (七杀) ของ Po",
           "text": "สำหรับ Po ธาตุประจำตัวของ Tokyo 2000, no time เป็นเจ็ดสังหาร (七杀) Tokyo 2000, no time เร่ง Po หนัก มีทั้งแรงกดดันและเส้นตาย",
@@ -570,6 +718,9 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
           "weight": -2
         },
         {
+          "about": [
+            "money"
+          ],
           "plain": "Tokyo 2000, no time เปลี่ยนงานของ Po ให้เป็นรายได้ได้ และเป็นฝ่ายนำ",
           "term": "สิบเทพ: Po เป็นทรัพย์จร (偏财) ของ Tokyo 2000, no time",
           "text": "สำหรับ Tokyo 2000, no time ธาตุประจำตัวของ Po เป็นทรัพย์จร (偏财) Tokyo 2000, no time เปลี่ยนงานของ Po ให้เป็นรายได้ได้ และเป็นฝ่ายนำ",
@@ -577,6 +728,9 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
           "weight": 6
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "Tokyo 2000, no time มีสิ่งที่ Po มีเกินอยู่แล้ว Po จึงอาจรู้สึกอึดอัดหรือหมดแรง",
           "term": "ธาตุเด่นของ Tokyo 2000, no time คือธาตุไฟ (火) ธาตุที่ดวงของ Po มีเกิน (忌神)",
           "text": "ดวงของ Tokyo 2000, no time มีธาตุไฟ (火) มาก ซึ่งดวงของ Po มีเกินอยู่แล้ว Po อาจรู้สึกอึดอัดหรือหมดแรง",
@@ -585,6 +739,9 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
           "weight": -6
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "Po มีสิ่งที่ Tokyo 2000, no time ขาด อยู่ด้วยกันแล้ว Tokyo 2000, no time ได้แรงเติม",
           "term": "ธาตุเด่นของ Po คือธาตุดิน (土) ธาตุที่ดวงของ Tokyo 2000, no time ต้องการ (喜用神)",
           "text": "ดวงของ Po มีธาตุดิน (土) มาก ซึ่งดวงของ Tokyo 2000, no time ต้องการ อยู่ด้วยกันแล้วช่วยเติมสิ่งที่ Tokyo 2000, no time ขาด",
@@ -592,6 +749,9 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
           "weight": 8
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "ปีเกิดของทั้งคู่ (ปีจอกับปีมะโรง) สัญชาตญาณสวนทางกัน จึงมีปะทะและเรื่องเปลี่ยนกะทันหันได้",
           "term": "กิ่งปี 戌 กับ 辰 六沖",
           "text": "นักษัตรปีเกิด 戌 (จอ) กับ 辰 (มะโรง) ชงกัน (六沖) สัญชาตญาณสวนทางกัน จึงมีปะทะและเรื่องเปลี่ยนกะทันหันได้",
@@ -601,7 +761,12 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
         }
       ],
       "score": 50,
-      "tone": "mixed"
+      "tone": "mixed",
+      "topics": {
+        "family": -0.5,
+        "money": 1,
+        "passion": -0.5
+      }
     },
     {
       "art": "ziwei",
@@ -611,6 +776,9 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
       "native": "合盤",
       "points": [
         {
+          "about": [
+            "family"
+          ],
           "plain": "Tokyo 2000, no time นำโชคและเงินทองมาให้ Po ในเรื่องพี่น้องและเพื่อนสนิท",
           "term": "ก้าน 庚 ทำให้ 太陽 เป็น 化祿 ในตำหนัก兄弟ของ Po",
           "text": "ก้านปีเกิด 庚 ของ Tokyo 2000, no time ทำให้ดาว 太陽 เป็น 化祿 (ลาภและเงินทอง) ในตำหนัก兄弟 (พี่น้อง) ของ Po",
@@ -618,6 +786,9 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
           "weight": 3
         },
         {
+          "about": [
+            "talking"
+          ],
           "plain": "Tokyo 2000, no time ช่วยให้ Po มีชื่อเสียงดีในเรื่องเพื่อน",
           "term": "ก้าน 庚 ทำให้ 太陰 เป็น 化科 ในตำหนัก交友ของ Po",
           "text": "ก้านปีเกิด 庚 ของ Tokyo 2000, no time ทำให้ดาว 太陰 เป็น 化科 (ชื่อเสียง) ในตำหนัก交友 (มิตรสหาย) ของ Po",
@@ -625,6 +796,9 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
           "weight": 4
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "Tokyo 2000, no time อาจทำให้ Po กังวลในเรื่องลูก",
           "term": "ก้าน 庚 ทำให้ 天同 เป็น 化忌 ในตำหนัก子女ของ Po",
           "text": "ก้านปีเกิด 庚 ของ Tokyo 2000, no time ทำให้ดาว 天同 เป็น 化忌 (อุปสรรคและความกังวล) ในตำหนัก子女 (บุตร) ของ Po",
@@ -640,7 +814,11 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
         }
       ],
       "score": 55,
-      "tone": "mixed"
+      "tone": "mixed",
+      "topics": {
+        "family": 0,
+        "talking": 0.5
+      }
     },
     {
       "art": "flyingstars",
@@ -650,6 +828,9 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
       "native": "八宅",
       "points": [
         {
+          "about": [
+            "family"
+          ],
           "plain": "เลขฮวงจุ้ยประจำตัวของทั้งคู่เป็นคู่ที่ไม่ดี อาจนำความสูญเสีย ความเจ็บป่วย และแผนพังมาให้",
           "term": "กัว 6 กับ 9 เป็น 絕命 (สิ้นชีพ) 八宅",
           "text": "Po เป็นกัว 6 และ Tokyo 2000, no time เป็นกัว 9 เจอกันเป็น 絕命 (สิ้นชีพ) ดาวแห่งความสูญเสีย ความเจ็บป่วย และแผนพัง",
@@ -658,6 +839,9 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
           "weight": -18
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "ทิศที่ดีกับคนหนึ่งมักไม่ดีกับอีกคน ให้แต่ละคนมีมุมของตัวเอง",
           "term": "Po กลุ่มตะวันตก Tokyo 2000, no time กลุ่มตะวันออก (東四命 กับ 西四命)",
           "text": "Po อยู่กลุ่มตะวันตก ส่วน Tokyo 2000, no time อยู่กลุ่มตะวันออก ทิศที่ดีกับคนหนึ่งจึงไม่ค่อยดีกับอีกคน",
@@ -673,12 +857,16 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
         }
       ],
       "score": 26,
-      "tone": "hard"
+      "tone": "hard",
+      "topics": {
+        "family": -2
+      }
     },
     {
       "art": "ninestar",
       "headline": "คู่ทำงานที่ยาก",
       "method": "ธาตุของดาวประจำปีเกิดและดาวประจำเดือนเกิดของทั้งคู่",
+      "mood": true,
       "name": "ดาวเก้าดวง",
       "native": "相性",
       "points": [
@@ -710,6 +898,9 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
       "native": "궁합",
       "points": [
         {
+          "about": [
+            "family"
+          ],
           "plain": "ปีเกิดของทั้งคู่ (ปีจอกับปีมะโรง) สัญชาตญาณสวนทางกัน จึงมีปะทะและเรื่องเปลี่ยนกะทันหันได้",
           "term": "겉궁합 (ดวงคู่ภายนอก) 술(戌) 개띠 กับ 진(辰) 용띠 เป็น 충(沖)",
           "text": "겉궁합 (ดวงคู่ภายนอก ดูจากนักษัตรปีเกิด) 술(戌) 개띠 กับ 진(辰) 용띠 เป็น 충(沖)",
@@ -718,6 +909,10 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
           "weight": -10
         },
         {
+          "about": [
+            "money",
+            "family"
+          ],
           "plain": "Po เติมสิ่งที่ทำให้ Tokyo 2000, no time เหนื่อยล้า",
           "term": "ธาตุเด่นของ Po คือธาตุดิน 토(土) เป็น 기신 ของ Tokyo 2000, no time",
           "text": "ดวงของ Po เด่นที่สุดในธาตุดิน 토(土) ซึ่งเป็น 기신 ของ Tokyo 2000, no time (ธาตุที่ให้โทษ) Tokyo 2000, no time อาจรู้สึกเหนื่อยล้า",
@@ -727,7 +922,11 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
         }
       ],
       "score": 32,
-      "tone": "hard"
+      "tone": "hard",
+      "topics": {
+        "family": -2,
+        "money": -1.5
+      }
     },
     {
       "art": "thai",
@@ -737,6 +936,10 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
       "native": "ดวงคู่",
       "points": [
         {
+          "about": [
+            "talking",
+            "passion"
+          ],
           "plain": "วันเกิดของทั้งคู่เป็นคู่ที่ช่วยเหลือกัน",
           "term": "คู่มิตร (วันศุกร์กับวันอังคาร)",
           "text": "เกิดวันศุกร์กับวันอังคาร ดาวประจำวันเกิดเป็นคู่มิตร ช่วยเหลือกัน",
@@ -744,6 +947,10 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
           "weight": 15
         },
         {
+          "about": [
+            "money",
+            "passion"
+          ],
           "plain": "Tokyo 2000, no time นำโชคลาภมาให้ Po",
           "term": "ทักษาของ Po วันเกิดของ Tokyo 2000, no time ตกศรี",
           "text": "ในทักษาของ Po วันเกิดของ Tokyo 2000, no time ตกที่ศรี (โชคลาภ) Tokyo 2000, no time นำโชคลาภและสิริมงคลมาให้",
@@ -751,6 +958,9 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
           "weight": 8
         },
         {
+          "about": [
+            "money"
+          ],
           "plain": "Po กับ Tokyo 2000, no time ทำงานหนักไปด้วยกันได้",
           "term": "ทักษาของ Tokyo 2000, no time วันเกิดของ Po ตกอุตสาหะ",
           "text": "ในทักษาของ Tokyo 2000, no time วันเกิดของ Po ตกที่อุตสาหะ (ความเพียร) Po ทำงานหนักไปด้วยกันได้",
@@ -758,6 +968,10 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
           "weight": 8
         },
         {
+          "about": [
+            "talking",
+            "passion"
+          ],
           "plain": "ในเรื่องใจและอารมณ์ ขัดกันจนมีเรื่องกระทบกระทั่ง",
           "term": "ราศีของดาวจันทร์ (ต้องรู้เวลาเกิดทั้งคู่จึงจะดูลัคนาได้) ราศีพฤษภกับราศีธนู ห่างกันหกและแปดราศี",
           "text": "ราศีของดาวจันทร์ (ต้องรู้เวลาเกิดทั้งคู่จึงจะดูลัคนาได้) Po ราศีพฤษภ Tokyo 2000, no time ราศีธนู ห่างกันหกและแปดราศี เป็นมุมที่ขัดกันและมีเรื่องกระทบกระทั่ง",
@@ -767,7 +981,12 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
         }
       ],
       "score": 75,
-      "tone": "good"
+      "tone": "good",
+      "topics": {
+        "money": 2,
+        "passion": 2,
+        "talking": 1.5
+      }
     },
     {
       "art": "vedic",
@@ -829,7 +1048,12 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
         }
       ],
       "score": 10,
-      "tone": "hard"
+      "tone": "hard",
+      "topics": {
+        "family": -1,
+        "money": -2,
+        "talking": -2
+      }
     },
     {
       "art": "western",
@@ -839,6 +1063,10 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
       "native": "☉ ☽",
       "points": [
         {
+          "about": [
+            "money",
+            "family"
+          ],
           "plain": "ความใจกว้างของ Po ไปด้วยกันได้ดีกับตัวตนของ Tokyo 2000, no time",
           "term": "ดาวพฤหัสบดี ตรีโกณ ดาวอาทิตย์ 1.9°",
           "text": "ดาวพฤหัสบดีของ Po ส่งเสริมดาวอาทิตย์ของ Tokyo 2000, no time (ตรีโกณ คลาดจากมุมตรง 1.9°)",
@@ -846,6 +1074,10 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
           "weight": 8
         },
         {
+          "about": [
+            "money",
+            "talking"
+          ],
           "plain": "ความใจกว้างของ Po ไปด้วยกันได้ดีกับวิธีคิดและพูดของ Tokyo 2000, no time",
           "term": "ดาวพฤหัสบดี ตรีโกณ ดาวพุธ 1.2°",
           "text": "ดาวพฤหัสบดีของ Po ส่งเสริมดาวพุธของ Tokyo 2000, no time (ตรีโกณ คลาดจากมุมตรง 1.2°)",
@@ -853,6 +1085,10 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
           "weight": 7
         },
         {
+          "about": [
+            "money",
+            "family"
+          ],
           "plain": "เป้าหมายการงานของ Po ผูกอยู่กับตัวตนของ Tokyo 2000, no time",
           "term": "จุดกลางฟ้า (จุดการงาน) กุม ดาวอาทิตย์ 0.1°",
           "text": "จุดกลางฟ้า (จุดการงาน)ของ Po อยู่ตรงกับดาวอาทิตย์ของ Tokyo 2000, no time (กุม คลาดจากมุมตรง 0.1°)",
@@ -860,6 +1096,10 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
           "weight": 6
         },
         {
+          "about": [
+            "family",
+            "passion"
+          ],
           "plain": "ใจและอารมณ์ของ Po ขัดกับตัวตนของ Tokyo 2000, no time",
           "term": "ดาวจันทร์ จตุโกณ ดาวอาทิตย์ 0.6°",
           "text": "ดาวจันทร์ของ Po ขัดกับดาวอาทิตย์ของ Tokyo 2000, no time (จตุโกณ คลาดจากมุมตรง 0.6°)",
@@ -868,6 +1108,10 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
           "weight": -6
         },
         {
+          "about": [
+            "money",
+            "family"
+          ],
           "plain": "เป้าหมายการงานของ Po เข้ากันได้ดีกับความรับผิดชอบของ Tokyo 2000, no time",
           "term": "จุดกลางฟ้า (จุดการงาน) โยค ดาวเสาร์ 2.6°",
           "text": "จุดกลางฟ้า (จุดการงาน)ของ Po ช่วยดาวเสาร์ของ Tokyo 2000, no time (โยค คลาดจากมุมตรง 2.6°)",
@@ -875,6 +1119,10 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
           "weight": 5
         },
         {
+          "about": [
+            "family",
+            "passion"
+          ],
           "plain": "ตัวตนของ Po ไปด้วยกันได้ดีกับใจและอารมณ์ของ Tokyo 2000, no time",
           "term": "ดาวอาทิตย์ ตรีโกณ ดาวจันทร์ 6.2°",
           "text": "ดาวอาทิตย์ของ Po ส่งเสริมดาวจันทร์ของ Tokyo 2000, no time (ตรีโกณ คลาดจากมุมตรง 6.2°)",
@@ -882,6 +1130,10 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
           "weight": 5
         },
         {
+          "about": [
+            "family",
+            "money"
+          ],
           "plain": "ตัวตนของ Po ผูกอยู่กับความใจกว้างของ Tokyo 2000, no time",
           "term": "ดาวอาทิตย์ กุม ดาวพฤหัสบดี 7.6°",
           "text": "ดาวอาทิตย์ของ Po อยู่ตรงกับดาวพฤหัสบดีของ Tokyo 2000, no time (กุม คลาดจากมุมตรง 7.6°)",
@@ -889,6 +1141,10 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
           "weight": 4
         },
         {
+          "about": [
+            "money",
+            "passion"
+          ],
           "plain": "ความใจกว้างของ Po ขัดกับวิธีรักของ Tokyo 2000, no time",
           "term": "ดาวพฤหัสบดี จตุโกณ ดาวศุกร์ 1.8°",
           "text": "ดาวพฤหัสบดีของ Po ขัดกับดาวศุกร์ของ Tokyo 2000, no time (จตุโกณ คลาดจากมุมตรง 1.8°)",
@@ -911,12 +1167,19 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
         }
       ],
       "score": 77,
-      "tone": "good"
+      "tone": "good",
+      "topics": {
+        "family": 2,
+        "money": 2,
+        "passion": -0.5,
+        "talking": 1
+      }
     },
     {
       "art": "numerology",
       "headline": "ทำงานด้วยกันได้ถ้าแบ่งหน้าที่ชัด",
       "method": "เลขเส้นทางชีวิตและเลขวันเกิด เลขจากชื่อถ้าบันทึกไว้ และเลขปีส่วนตัวของปีนี้",
+      "mood": true,
       "name": "เลขศาสตร์",
       "native": "1–9",
       "points": [
@@ -957,6 +1220,9 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
   ],
   "cautions": [
     {
+      "about": [
+        "family"
+      ],
       "art": "ฮวงจุ้ย",
       "plain": "เลขฮวงจุ้ยประจำตัวของทั้งคู่เป็นคู่ที่ไม่ดี อาจนำความสูญเสีย ความเจ็บป่วย และแผนพังมาให้",
       "term": "กัว 6 กับ 9 เป็น 絕命 (สิ้นชีพ) 八宅",
@@ -975,6 +1241,9 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
       "weight": -12
     },
     {
+      "about": [
+        "family"
+      ],
       "art": "ดวงเกาหลี",
       "plain": "ปีเกิดของทั้งคู่ (ปีจอกับปีมะโรง) สัญชาตญาณสวนทางกัน จึงมีปะทะและเรื่องเปลี่ยนกะทันหันได้",
       "term": "겉궁합 (ดวงคู่ภายนอก) 술(戌) 개띠 กับ 진(辰) 용띠 เป็น 충(沖)",
@@ -984,6 +1253,9 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
       "weight": -10
     },
     {
+      "about": [
+        "family"
+      ],
       "art": "ดวงจีน",
       "plain": "Tokyo 2000, no time มีสิ่งที่ Po มีเกินอยู่แล้ว Po จึงอาจรู้สึกอึดอัดหรือหมดแรง",
       "term": "ธาตุเด่นของ Tokyo 2000, no time คือธาตุไฟ (火) ธาตุที่ดวงของ Po มีเกิน (忌神)",
@@ -1000,6 +1272,10 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
   "skipped": [],
   "strengths": [
     {
+      "about": [
+        "talking",
+        "passion"
+      ],
       "art": "ดวงไทย",
       "plain": "วันเกิดของทั้งคู่เป็นคู่ที่ช่วยเหลือกัน",
       "term": "คู่มิตร (วันศุกร์กับวันอังคาร)",
@@ -1016,6 +1292,9 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
       "weight": 11
     },
     {
+      "about": [
+        "family"
+      ],
       "art": "ดวงจีน",
       "plain": "Po มีสิ่งที่ Tokyo 2000, no time ขาด อยู่ด้วยกันแล้ว Tokyo 2000, no time ได้แรงเติม",
       "term": "ธาตุเด่นของ Po คือธาตุดิน (土) ธาตุที่ดวงของ Tokyo 2000, no time ต้องการ (喜用神)",
@@ -1024,6 +1303,10 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
       "weight": 8
     },
     {
+      "about": [
+        "money",
+        "family"
+      ],
       "art": "โหราศาสตร์ตะวันตก",
       "plain": "ความใจกว้างของ Po ไปด้วยกันได้ดีกับตัวตนของ Tokyo 2000, no time",
       "term": "ดาวพฤหัสบดี ตรีโกณ ดาวอาทิตย์ 1.9°",
@@ -1032,5 +1315,12 @@ Numerology 1–9: Workable with clear roles (mixed, 57 of 100). Compared: Life P
       "weight": 8
     }
   ],
+  "together": {
+    "family": "avoid -0.71, 3/4 agree [chinese -1.08, korean -2, thaiIndian -1, western 1.25]",
+    "money": "split 0.15, 2/4 agree [chinese 0.17, korean -1.5, thaiIndian 0.67, western 1.25]",
+    "overall": "split -0.32, 2/4 agree [chinese -0.93, korean -2, thaiIndian 0.67, western 1]",
+    "passion": "mixed 0.39, 1/3 agree [chinese -0.83, thaiIndian 2, western 0]",
+    "talking": "mixed 0.19, 1/3 agree [chinese -0.5, thaiIndian 0.33, western 0.75]"
+  },
   "tone": "mixed"
 }

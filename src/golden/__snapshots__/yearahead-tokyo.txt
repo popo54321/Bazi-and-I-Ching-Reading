@@ -109,28 +109,49 @@
           "term": "Month pillar 壬寅 (月柱). The Chinese month starts about the 6th.",
           "text": "Early in the month: recognition, promotion and commitments, and it goes your way. Later: help from mentors, learning and rest, and it takes extra effort. Take care with home life and future plans. Help comes through home life and future plans.",
           "title": "Position first, then support",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "health": -2,
+            "home": -2,
+            "love": -1,
+            "money": -1,
+            "study": -2,
+            "travel": -1,
+            "work": -2
+          }
         },
         {
           "art": "vedic",
           "term": "Sun mahadasha, Saturn antardasha (Vimshottari)",
           "text": "Until 26 Feb 2027, watch for delays, heavy loads or tiredness. Choose long projects and keep showing up.",
           "title": "Stepping up and being seen, with a turn of hard work that lasts",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "health": -2,
+            "work": -2
+          }
         },
         {
           "art": "western",
           "term": "Saturn conjunction your Mars and Neptune square your Moon (transits)",
           "text": "A season of hard work and responsibility is landing right on your drive, and it is building. A dreamy, uncertain spell is putting pressure on your feelings, though it is fading.",
           "title": "Focus on your drive and feelings",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "health": -2,
+            "home": -1,
+            "work": -1
+          }
         },
         {
           "art": "ninestar",
           "term": "Your star sits in the south square of the month’s board",
           "text": "You are more visible, for good and bad, and hidden things come out. Stay honest and steer clear of quarrels.",
           "title": "A time in the spotlight",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "work": 1
+          }
         },
         {
           "art": "numerology",
@@ -144,101 +165,36 @@
       "hard": 3,
       "label": "February 2027",
       "month": 2,
+      "together": {
+        "overall": {
+          "avoid": [
+            "work",
+            "money",
+            "love",
+            "health",
+            "travel",
+            "study",
+            "home"
+          ],
+          "good": [],
+          "mixed": [],
+          "none": [],
+          "result": "avoid -1.56, 3/3 agree [chinese -1.36, thaiIndian -2, western -1.33]",
+          "split": []
+        },
+        "topics": {
+          "health": "avoid -2, 3/3 agree [chinese -2, thaiIndian -2, western -2]",
+          "home": "avoid -1.5, 2/2 agree [chinese -2, western -1]",
+          "love": "avoid -1, 1/1 agree [chinese -1]",
+          "money": "avoid -1, 1/1 agree [chinese -1]",
+          "study": "avoid -2, 1/1 agree [chinese -2]",
+          "travel": "avoid -1, 1/1 agree [chinese -1]",
+          "work": "avoid -1.17, 3/3 agree [chinese -0.5, thaiIndian -2, western -1]"
+        }
+      },
       "tone": "hard",
       "year": 2027
     },
-    {
-      "arts": [
-        {
-          "art": "bazi",
-          "term": "Month pillar 癸卯 (月柱). The Chinese month starts about the 6th.",
-          "text": "Early in the month: big tests and chances to take charge, and it goes your way. Later: study, research and quiet time alone, and it takes extra effort. Take care with home life, family and future plans. Help comes through work and family.",
-          "title": "Pressure first, then special skills",
-          "tone": "hard"
-        },
-        {
-          "art": "vedic",
-          "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
-          "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
-          "title": "Stepping up and being seen, with a turn of learning and connecting",
-          "tone": "mixed"
-        },
-        {
-          "art": "western",
-          "term": "Saturn sextile your Venus and Saturn conjunction your Mars (transits)",
-          "text": "A season of hard work and responsibility is opening chances for your love life, though it is fading. A season of hard work and responsibility is landing right on your drive, though it is fading.",
-          "title": "Focus on your love life and drive",
-          "tone": "mixed"
-        },
-        {
-          "art": "ninestar",
-          "term": "Your star sits in the north square of the month’s board",
-          "text": "Progress is slow, so rest, study and plan. It is good for quiet romance and inner work.",
-          "title": "A quiet, low-energy time",
-          "tone": "hard"
-        },
-        {
-          "art": "numerology",
-          "term": "Personal Month 9",
-          "text": "",
-          "title": "A month to finish things and clear the decks",
-          "tone": "neutral"
-        }
-      ],
-      "good": 0,
-      "hard": 2,
-      "label": "March 2027",
-      "month": 3,
-      "tone": "hard",
-      "year": 2027
-    },
-    {
-      "arts": [
-        {
-          "art": "bazi",
-          "term": "Month pillar 壬子 (月柱). The Chinese month starts about the 6th.",
-          "text": "Early in the month: recognition, promotion and commitments. Later: big tests and chances to take charge. Both go your way. Take care with future plans. Help comes through home life and family.",
-          "title": "Position first, then pressure",
-          "tone": "mixed"
-        },
-        {
-          "art": "vedic",
-          "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
-          "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
-          "title": "Stepping up and being seen, with a turn of learning and connecting",
-          "tone": "mixed"
-        },
-        {
-          "art": "western",
-          "term": "No close slow transits to your personal planets",
-          "text": "Nothing big pushes on you from outside, so the month runs on your own steam.",
-          "title": "A quiet month",
-          "tone": "neutral"
-        },
-        {
-          "art": "ninestar",
-          "term": "Your star sits in the north square of the month’s board",
-          "text": "Progress is slow, so rest, study and plan. It is good for quiet romance and inner work.",
-          "title": "A quiet, low-energy time",
-          "tone": "hard"
-        },
-        {
-          "art": "numerology",
-          "term": "Personal Month 9",
-          "text": "",
-          "title": "A month to finish things and clear the decks",
-          "tone": "neutral"
-        }
-      ],
-      "good": 0,
-      "hard": 1,
-      "label": "December 2027",
-      "month": 12,
-      "tone": "hard",
-      "year": 2027
-    }
-  ],
-  "months": [
     {
       "arts": [
         {
@@ -246,28 +202,49 @@
           "term": "Month pillar 辛丑 (月柱). The Chinese month starts about the 6th.",
           "text": "Early in the month: opportunities, side income and a busy social life. Later: creativity, enjoyment and better health. Both go your way. Take care with family and future plans. Help comes through future plans.",
           "title": "Opportunity first, then talent",
-          "tone": "good"
+          "tone": "good",
+          "topics": {
+            "health": 1,
+            "home": 1,
+            "love": 1,
+            "money": 2,
+            "study": 2,
+            "travel": 1,
+            "work": 1
+          }
         },
         {
           "art": "vedic",
           "term": "Sun mahadasha, Saturn antardasha (Vimshottari)",
           "text": "Until 26 Feb 2027, watch for delays, heavy loads or tiredness. Choose long projects and keep showing up.",
           "title": "Stepping up and being seen, with a turn of hard work that lasts",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "health": -2,
+            "work": -2
+          }
         },
         {
           "art": "western",
           "term": "Neptune square your Moon (transits)",
           "text": "A dreamy, uncertain spell is putting pressure on your feelings, though it is fading.",
           "title": "Focus on your feelings",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "health": -1,
+            "home": -1
+          }
         },
         {
           "art": "ninestar",
           "term": "Your star sits in the north-east square of the month’s board",
           "text": "Jobs, homes or plans may shift as old things end. Treat it as a reset rather than holding on.",
           "title": "A time of change",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "home": 0,
+            "work": 0
+          }
         },
         {
           "art": "numerology",
@@ -281,142 +258,36 @@
       "hard": 2,
       "label": "January 2027",
       "month": 1,
-      "tone": "mixed",
-      "year": 2027
-    },
-    {
-      "arts": [
-        {
-          "art": "bazi",
-          "term": "Month pillar 壬寅 (月柱). The Chinese month starts about the 6th.",
-          "text": "Early in the month: recognition, promotion and commitments, and it goes your way. Later: help from mentors, learning and rest, and it takes extra effort. Take care with home life and future plans. Help comes through home life and future plans.",
-          "title": "Position first, then support",
-          "tone": "hard"
+      "together": {
+        "overall": {
+          "avoid": [
+            "work",
+            "health"
+          ],
+          "good": [
+            "money",
+            "love",
+            "travel",
+            "study"
+          ],
+          "mixed": [
+            "home"
+          ],
+          "none": [],
+          "result": "avoid -0.62, 2/3 agree [chinese 1.14, thaiIndian -2, western -1]",
+          "split": []
         },
-        {
-          "art": "vedic",
-          "term": "Sun mahadasha, Saturn antardasha (Vimshottari)",
-          "text": "Until 26 Feb 2027, watch for delays, heavy loads or tiredness. Choose long projects and keep showing up.",
-          "title": "Stepping up and being seen, with a turn of hard work that lasts",
-          "tone": "hard"
-        },
-        {
-          "art": "western",
-          "term": "Saturn conjunction your Mars and Neptune square your Moon (transits)",
-          "text": "A season of hard work and responsibility is landing right on your drive, and it is building. A dreamy, uncertain spell is putting pressure on your feelings, though it is fading.",
-          "title": "Focus on your drive and feelings",
-          "tone": "hard"
-        },
-        {
-          "art": "ninestar",
-          "term": "Your star sits in the south square of the month’s board",
-          "text": "You are more visible, for good and bad, and hidden things come out. Stay honest and steer clear of quarrels.",
-          "title": "A time in the spotlight",
-          "tone": "mixed"
-        },
-        {
-          "art": "numerology",
-          "term": "Personal Month 8",
-          "text": "",
-          "title": "A month to push for results in work and money",
-          "tone": "neutral"
+        "topics": {
+          "health": "avoid -0.67, 2/3 agree [chinese 1, thaiIndian -2, western -1]",
+          "home": "mixed -0.25, 0/2 agree [chinese 0.5, western -1]",
+          "love": "good 1, 1/1 agree [chinese 1]",
+          "money": "veryGood 2, 1/1 agree [chinese 2]",
+          "study": "veryGood 2, 1/1 agree [chinese 2]",
+          "travel": "good 1, 1/1 agree [chinese 1]",
+          "work": "avoid -0.75, 1/2 agree [chinese 0.5, thaiIndian -2]"
         }
-      ],
-      "good": 0,
-      "hard": 3,
-      "label": "February 2027",
-      "month": 2,
+      },
       "tone": "hard",
-      "year": 2027
-    },
-    {
-      "arts": [
-        {
-          "art": "bazi",
-          "term": "Month pillar 癸卯 (月柱). The Chinese month starts about the 6th.",
-          "text": "Early in the month: big tests and chances to take charge, and it goes your way. Later: study, research and quiet time alone, and it takes extra effort. Take care with home life, family and future plans. Help comes through work and family.",
-          "title": "Pressure first, then special skills",
-          "tone": "hard"
-        },
-        {
-          "art": "vedic",
-          "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
-          "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
-          "title": "Stepping up and being seen, with a turn of learning and connecting",
-          "tone": "mixed"
-        },
-        {
-          "art": "western",
-          "term": "Saturn sextile your Venus and Saturn conjunction your Mars (transits)",
-          "text": "A season of hard work and responsibility is opening chances for your love life, though it is fading. A season of hard work and responsibility is landing right on your drive, though it is fading.",
-          "title": "Focus on your love life and drive",
-          "tone": "mixed"
-        },
-        {
-          "art": "ninestar",
-          "term": "Your star sits in the north square of the month’s board",
-          "text": "Progress is slow, so rest, study and plan. It is good for quiet romance and inner work.",
-          "title": "A quiet, low-energy time",
-          "tone": "hard"
-        },
-        {
-          "art": "numerology",
-          "term": "Personal Month 9",
-          "text": "",
-          "title": "A month to finish things and clear the decks",
-          "tone": "neutral"
-        }
-      ],
-      "good": 0,
-      "hard": 2,
-      "label": "March 2027",
-      "month": 3,
-      "tone": "hard",
-      "year": 2027
-    },
-    {
-      "arts": [
-        {
-          "art": "bazi",
-          "term": "Month pillar 甲辰 (月柱). The Chinese month starts about the 6th.",
-          "text": "Early in the month: help from mentors, learning and rest, and it takes extra effort. Later: fresh ideas and breaking out of old routines, and it goes your way. Take care with family.",
-          "title": "Support first, then new ideas",
-          "tone": "mixed"
-        },
-        {
-          "art": "vedic",
-          "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
-          "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
-          "title": "Stepping up and being seen, with a turn of learning and connecting",
-          "tone": "mixed"
-        },
-        {
-          "art": "western",
-          "term": "No close slow transits to your personal planets",
-          "text": "Nothing big pushes on you from outside, so the month runs on your own steam.",
-          "title": "A quiet month",
-          "tone": "neutral"
-        },
-        {
-          "art": "ninestar",
-          "term": "Your star sits in the south-west square of the month’s board",
-          "text": "Results come slowly, so lay foundations and work steadily. It is good for health routines and family.",
-          "title": "A time for groundwork",
-          "tone": "mixed"
-        },
-        {
-          "art": "numerology",
-          "term": "Personal Month 1",
-          "text": "",
-          "title": "A month to start something; act on your own initiative",
-          "tone": "neutral"
-        }
-      ],
-      "good": 0,
-      "hard": 0,
-      "label": "April 2027",
-      "month": 4,
-      "tone": "mixed",
       "year": 2027
     },
     {
@@ -426,28 +297,48 @@
           "term": "Month pillar 乙巳 (月柱). The Chinese month starts about the 6th.",
           "text": "Early in the month: study, research and quiet time alone. Later: bold moves and rivalry. Both take extra effort. Take care with work. Help comes through family.",
           "title": "Special skills first, then rivals",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "health": -2,
+            "home": -2,
+            "love": -1,
+            "money": -2,
+            "study": -2,
+            "travel": -1,
+            "work": -1
+          }
         },
         {
           "art": "vedic",
           "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
           "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
           "title": "Stepping up and being seen, with a turn of learning and connecting",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "study": 0,
+            "work": 0
+          }
         },
         {
           "art": "western",
           "term": "No close slow transits to your personal planets",
           "text": "Nothing big pushes on you from outside, so the month runs on your own steam.",
           "title": "A quiet month",
-          "tone": "neutral"
+          "tone": "neutral",
+          "topics": {}
         },
         {
           "art": "ninestar",
           "term": "Your star sits in the east square of the month’s board",
           "text": "Energy rises and your voice is heard. Act on your ideas, but think before you speak.",
           "title": "A time of new starts",
-          "tone": "good"
+          "tone": "good",
+          "topics": {
+            "study": 1,
+            "travel": 1,
+            "work": 2
+          }
         },
         {
           "art": "numerology",
@@ -461,7 +352,515 @@
       "hard": 1,
       "label": "May 2027",
       "month": 5,
+      "together": {
+        "overall": {
+          "avoid": [
+            "money",
+            "love",
+            "health",
+            "home"
+          ],
+          "good": [],
+          "mixed": [
+            "work",
+            "travel",
+            "study"
+          ],
+          "none": [],
+          "result": "avoid -0.5, 1/2 agree [chinese -1, thaiIndian 0]",
+          "split": []
+        },
+        "topics": {
+          "health": "avoid -1, 1/2 agree [chinese -2, thaiIndian 0]",
+          "home": "avoid -2, 1/1 agree [chinese -2]",
+          "love": "avoid -1, 1/1 agree [chinese -1]",
+          "money": "avoid -2, 1/1 agree [chinese -2]",
+          "study": "mixed -0.25, 1/2 agree [chinese -0.5, thaiIndian 0]",
+          "travel": "mixed 0, 1/1 agree [chinese 0]",
+          "work": "mixed 0.25, 1/2 agree [chinese 0.5, thaiIndian 0]"
+        }
+      },
+      "tone": "hard",
+      "year": 2027
+    }
+  ],
+  "months": [
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "term": "Month pillar 辛丑 (月柱). The Chinese month starts about the 6th.",
+          "text": "Early in the month: opportunities, side income and a busy social life. Later: creativity, enjoyment and better health. Both go your way. Take care with family and future plans. Help comes through future plans.",
+          "title": "Opportunity first, then talent",
+          "tone": "good",
+          "topics": {
+            "health": 1,
+            "home": 1,
+            "love": 1,
+            "money": 2,
+            "study": 2,
+            "travel": 1,
+            "work": 1
+          }
+        },
+        {
+          "art": "vedic",
+          "term": "Sun mahadasha, Saturn antardasha (Vimshottari)",
+          "text": "Until 26 Feb 2027, watch for delays, heavy loads or tiredness. Choose long projects and keep showing up.",
+          "title": "Stepping up and being seen, with a turn of hard work that lasts",
+          "tone": "hard",
+          "topics": {
+            "health": -2,
+            "work": -2
+          }
+        },
+        {
+          "art": "western",
+          "term": "Neptune square your Moon (transits)",
+          "text": "A dreamy, uncertain spell is putting pressure on your feelings, though it is fading.",
+          "title": "Focus on your feelings",
+          "tone": "hard",
+          "topics": {
+            "health": -1,
+            "home": -1
+          }
+        },
+        {
+          "art": "ninestar",
+          "term": "Your star sits in the north-east square of the month’s board",
+          "text": "Jobs, homes or plans may shift as old things end. Treat it as a reset rather than holding on.",
+          "title": "A time of change",
+          "tone": "mixed",
+          "topics": {
+            "home": 0,
+            "work": 0
+          }
+        },
+        {
+          "art": "numerology",
+          "term": "Personal Month 7",
+          "text": "",
+          "title": "A month to reflect, study and rest",
+          "tone": "neutral"
+        }
+      ],
+      "good": 1,
+      "hard": 2,
+      "label": "January 2027",
+      "month": 1,
+      "together": {
+        "overall": {
+          "avoid": [
+            "work",
+            "health"
+          ],
+          "good": [
+            "money",
+            "love",
+            "travel",
+            "study"
+          ],
+          "mixed": [
+            "home"
+          ],
+          "none": [],
+          "result": "avoid -0.62, 2/3 agree [chinese 1.14, thaiIndian -2, western -1]",
+          "split": []
+        },
+        "topics": {
+          "health": "avoid -0.67, 2/3 agree [chinese 1, thaiIndian -2, western -1]",
+          "home": "mixed -0.25, 0/2 agree [chinese 0.5, western -1]",
+          "love": "good 1, 1/1 agree [chinese 1]",
+          "money": "veryGood 2, 1/1 agree [chinese 2]",
+          "study": "veryGood 2, 1/1 agree [chinese 2]",
+          "travel": "good 1, 1/1 agree [chinese 1]",
+          "work": "avoid -0.75, 1/2 agree [chinese 0.5, thaiIndian -2]"
+        }
+      },
+      "tone": "hard",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "term": "Month pillar 壬寅 (月柱). The Chinese month starts about the 6th.",
+          "text": "Early in the month: recognition, promotion and commitments, and it goes your way. Later: help from mentors, learning and rest, and it takes extra effort. Take care with home life and future plans. Help comes through home life and future plans.",
+          "title": "Position first, then support",
+          "tone": "hard",
+          "topics": {
+            "health": -2,
+            "home": -2,
+            "love": -1,
+            "money": -1,
+            "study": -2,
+            "travel": -1,
+            "work": -2
+          }
+        },
+        {
+          "art": "vedic",
+          "term": "Sun mahadasha, Saturn antardasha (Vimshottari)",
+          "text": "Until 26 Feb 2027, watch for delays, heavy loads or tiredness. Choose long projects and keep showing up.",
+          "title": "Stepping up and being seen, with a turn of hard work that lasts",
+          "tone": "hard",
+          "topics": {
+            "health": -2,
+            "work": -2
+          }
+        },
+        {
+          "art": "western",
+          "term": "Saturn conjunction your Mars and Neptune square your Moon (transits)",
+          "text": "A season of hard work and responsibility is landing right on your drive, and it is building. A dreamy, uncertain spell is putting pressure on your feelings, though it is fading.",
+          "title": "Focus on your drive and feelings",
+          "tone": "hard",
+          "topics": {
+            "health": -2,
+            "home": -1,
+            "work": -1
+          }
+        },
+        {
+          "art": "ninestar",
+          "term": "Your star sits in the south square of the month’s board",
+          "text": "You are more visible, for good and bad, and hidden things come out. Stay honest and steer clear of quarrels.",
+          "title": "A time in the spotlight",
+          "tone": "mixed",
+          "topics": {
+            "work": 1
+          }
+        },
+        {
+          "art": "numerology",
+          "term": "Personal Month 8",
+          "text": "",
+          "title": "A month to push for results in work and money",
+          "tone": "neutral"
+        }
+      ],
+      "good": 0,
+      "hard": 3,
+      "label": "February 2027",
+      "month": 2,
+      "together": {
+        "overall": {
+          "avoid": [
+            "work",
+            "money",
+            "love",
+            "health",
+            "travel",
+            "study",
+            "home"
+          ],
+          "good": [],
+          "mixed": [],
+          "none": [],
+          "result": "avoid -1.56, 3/3 agree [chinese -1.36, thaiIndian -2, western -1.33]",
+          "split": []
+        },
+        "topics": {
+          "health": "avoid -2, 3/3 agree [chinese -2, thaiIndian -2, western -2]",
+          "home": "avoid -1.5, 2/2 agree [chinese -2, western -1]",
+          "love": "avoid -1, 1/1 agree [chinese -1]",
+          "money": "avoid -1, 1/1 agree [chinese -1]",
+          "study": "avoid -2, 1/1 agree [chinese -2]",
+          "travel": "avoid -1, 1/1 agree [chinese -1]",
+          "work": "avoid -1.17, 3/3 agree [chinese -0.5, thaiIndian -2, western -1]"
+        }
+      },
+      "tone": "hard",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "term": "Month pillar 癸卯 (月柱). The Chinese month starts about the 6th.",
+          "text": "Early in the month: big tests and chances to take charge, and it goes your way. Later: study, research and quiet time alone, and it takes extra effort. Take care with home life, family and future plans. Help comes through work and family.",
+          "title": "Pressure first, then special skills",
+          "tone": "hard",
+          "topics": {
+            "health": -2,
+            "home": -2,
+            "love": -1,
+            "money": -1,
+            "study": -2,
+            "travel": -1,
+            "work": -2
+          }
+        },
+        {
+          "art": "vedic",
+          "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
+          "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
+          "title": "Stepping up and being seen, with a turn of learning and connecting",
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "study": 0,
+            "work": 0
+          }
+        },
+        {
+          "art": "western",
+          "term": "Saturn sextile your Venus and Saturn conjunction your Mars (transits)",
+          "text": "A season of hard work and responsibility is opening chances for your love life, though it is fading. A season of hard work and responsibility is landing right on your drive, though it is fading.",
+          "title": "Focus on your love life and drive",
+          "tone": "mixed",
+          "topics": {
+            "health": -1,
+            "love": 1,
+            "money": 1,
+            "work": -1
+          }
+        },
+        {
+          "art": "ninestar",
+          "term": "Your star sits in the north square of the month’s board",
+          "text": "Progress is slow, so rest, study and plan. It is good for quiet romance and inner work.",
+          "title": "A quiet, low-energy time",
+          "tone": "hard",
+          "topics": {
+            "health": -1,
+            "love": 1,
+            "money": -1,
+            "study": 1,
+            "work": -1
+          }
+        },
+        {
+          "art": "numerology",
+          "term": "Personal Month 9",
+          "text": "",
+          "title": "A month to finish things and clear the decks",
+          "tone": "neutral"
+        }
+      ],
+      "good": 0,
+      "hard": 2,
+      "label": "March 2027",
+      "month": 3,
+      "together": {
+        "overall": {
+          "avoid": [
+            "work",
+            "health",
+            "travel",
+            "home"
+          ],
+          "good": [
+            "love"
+          ],
+          "mixed": [
+            "study"
+          ],
+          "none": [],
+          "result": "mixed -0.36, 2/3 agree [chinese -1.07, thaiIndian 0, western 0]",
+          "split": [
+            "money"
+          ]
+        },
+        "topics": {
+          "health": "avoid -0.83, 2/3 agree [chinese -1.5, thaiIndian 0, western -1]",
+          "home": "avoid -2, 1/1 agree [chinese -2]",
+          "love": "good 0.5, 1/2 agree [chinese 0, western 1]",
+          "money": "split 0, 1/2 agree [chinese -1, western 1]",
+          "study": "mixed -0.25, 1/2 agree [chinese -0.5, thaiIndian 0]",
+          "travel": "avoid -1, 1/1 agree [chinese -1]",
+          "work": "avoid -0.83, 2/3 agree [chinese -1.5, thaiIndian 0, western -1]"
+        }
+      },
       "tone": "mixed",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "term": "Month pillar 甲辰 (月柱). The Chinese month starts about the 6th.",
+          "text": "Early in the month: help from mentors, learning and rest, and it takes extra effort. Later: fresh ideas and breaking out of old routines, and it goes your way. Take care with family.",
+          "title": "Support first, then new ideas",
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "home": 0,
+            "love": 0,
+            "money": 0,
+            "study": 0,
+            "travel": 0,
+            "work": 0
+          }
+        },
+        {
+          "art": "vedic",
+          "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
+          "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
+          "title": "Stepping up and being seen, with a turn of learning and connecting",
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "study": 0,
+            "work": 0
+          }
+        },
+        {
+          "art": "western",
+          "term": "No close slow transits to your personal planets",
+          "text": "Nothing big pushes on you from outside, so the month runs on your own steam.",
+          "title": "A quiet month",
+          "tone": "neutral",
+          "topics": {}
+        },
+        {
+          "art": "ninestar",
+          "term": "Your star sits in the south-west square of the month’s board",
+          "text": "Results come slowly, so lay foundations and work steadily. It is good for health routines and family.",
+          "title": "A time for groundwork",
+          "tone": "mixed",
+          "topics": {
+            "health": 1,
+            "home": 1,
+            "money": -1,
+            "work": 1
+          }
+        },
+        {
+          "art": "numerology",
+          "term": "Personal Month 1",
+          "text": "",
+          "title": "A month to start something; act on your own initiative",
+          "tone": "neutral"
+        }
+      ],
+      "good": 0,
+      "hard": 0,
+      "label": "April 2027",
+      "month": 4,
+      "together": {
+        "overall": {
+          "avoid": [
+            "money"
+          ],
+          "good": [
+            "home"
+          ],
+          "mixed": [
+            "work",
+            "love",
+            "health",
+            "travel",
+            "study"
+          ],
+          "none": [],
+          "result": "mixed 0.07, 2/2 agree [chinese 0.14, thaiIndian 0]",
+          "split": []
+        },
+        "topics": {
+          "health": "mixed 0.25, 1/2 agree [chinese 0.5, thaiIndian 0]",
+          "home": "good 0.5, 1/1 agree [chinese 0.5]",
+          "love": "mixed 0, 1/1 agree [chinese 0]",
+          "money": "avoid -0.5, 1/1 agree [chinese -0.5]",
+          "study": "mixed 0, 2/2 agree [chinese 0, thaiIndian 0]",
+          "travel": "mixed 0, 1/1 agree [chinese 0]",
+          "work": "mixed 0.25, 1/2 agree [chinese 0.5, thaiIndian 0]"
+        }
+      },
+      "tone": "mixed",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "term": "Month pillar 乙巳 (月柱). The Chinese month starts about the 6th.",
+          "text": "Early in the month: study, research and quiet time alone. Later: bold moves and rivalry. Both take extra effort. Take care with work. Help comes through family.",
+          "title": "Special skills first, then rivals",
+          "tone": "hard",
+          "topics": {
+            "health": -2,
+            "home": -2,
+            "love": -1,
+            "money": -2,
+            "study": -2,
+            "travel": -1,
+            "work": -1
+          }
+        },
+        {
+          "art": "vedic",
+          "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
+          "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
+          "title": "Stepping up and being seen, with a turn of learning and connecting",
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "study": 0,
+            "work": 0
+          }
+        },
+        {
+          "art": "western",
+          "term": "No close slow transits to your personal planets",
+          "text": "Nothing big pushes on you from outside, so the month runs on your own steam.",
+          "title": "A quiet month",
+          "tone": "neutral",
+          "topics": {}
+        },
+        {
+          "art": "ninestar",
+          "term": "Your star sits in the east square of the month’s board",
+          "text": "Energy rises and your voice is heard. Act on your ideas, but think before you speak.",
+          "title": "A time of new starts",
+          "tone": "good",
+          "topics": {
+            "study": 1,
+            "travel": 1,
+            "work": 2
+          }
+        },
+        {
+          "art": "numerology",
+          "term": "Personal Month 11",
+          "text": "",
+          "title": "A month to slow down, co-operate and attend to details",
+          "tone": "neutral"
+        }
+      ],
+      "good": 1,
+      "hard": 1,
+      "label": "May 2027",
+      "month": 5,
+      "together": {
+        "overall": {
+          "avoid": [
+            "money",
+            "love",
+            "health",
+            "home"
+          ],
+          "good": [],
+          "mixed": [
+            "work",
+            "travel",
+            "study"
+          ],
+          "none": [],
+          "result": "avoid -0.5, 1/2 agree [chinese -1, thaiIndian 0]",
+          "split": []
+        },
+        "topics": {
+          "health": "avoid -1, 1/2 agree [chinese -2, thaiIndian 0]",
+          "home": "avoid -2, 1/1 agree [chinese -2]",
+          "love": "avoid -1, 1/1 agree [chinese -1]",
+          "money": "avoid -2, 1/1 agree [chinese -2]",
+          "study": "mixed -0.25, 1/2 agree [chinese -0.5, thaiIndian 0]",
+          "travel": "mixed 0, 1/1 agree [chinese 0]",
+          "work": "mixed 0.25, 1/2 agree [chinese 0.5, thaiIndian 0]"
+        }
+      },
+      "tone": "hard",
       "year": 2027
     },
     {
@@ -471,28 +870,49 @@
           "term": "Month pillar 丙午 (月柱). The Chinese month starts about the 6th.",
           "text": "Early in the month: bold moves and rivalry. Later: friends, partners and some healthy competition. Both take extra effort. Take care with future plans. Help comes through work.",
           "title": "Rivals first, then friends",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "health": -1,
+            "home": -1,
+            "love": -1,
+            "money": -2,
+            "study": -1,
+            "travel": -1,
+            "work": -1
+          }
         },
         {
           "art": "vedic",
           "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
           "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
           "title": "Stepping up and being seen, with a turn of learning and connecting",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "study": 0,
+            "work": 0
+          }
         },
         {
           "art": "western",
           "term": "No close slow transits to your personal planets",
           "text": "Nothing big pushes on you from outside, so the month runs on your own steam.",
           "title": "A quiet month",
-          "tone": "neutral"
+          "tone": "neutral",
+          "topics": {}
         },
         {
           "art": "ninestar",
           "term": "Your star sits in the south-east square of the month’s board",
           "text": "Deals, travel and partnerships are favoured, and your good name spreads. Say yes to the right invitations.",
           "title": "A time of growth and connection",
-          "tone": "good"
+          "tone": "good",
+          "topics": {
+            "love": 2,
+            "money": 1,
+            "travel": 2,
+            "work": 1
+          }
         },
         {
           "art": "numerology",
@@ -506,6 +926,35 @@
       "hard": 1,
       "label": "June 2027",
       "month": 6,
+      "together": {
+        "overall": {
+          "avoid": [
+            "money",
+            "health",
+            "study",
+            "home"
+          ],
+          "good": [
+            "love",
+            "travel"
+          ],
+          "mixed": [
+            "work"
+          ],
+          "none": [],
+          "result": "mixed -0.18, 2/2 agree [chinese -0.36, thaiIndian 0]",
+          "split": []
+        },
+        "topics": {
+          "health": "avoid -0.5, 1/2 agree [chinese -1, thaiIndian 0]",
+          "home": "avoid -1, 1/1 agree [chinese -1]",
+          "love": "good 0.5, 1/1 agree [chinese 0.5]",
+          "money": "avoid -0.5, 1/1 agree [chinese -0.5]",
+          "study": "avoid -0.5, 1/2 agree [chinese -1, thaiIndian 0]",
+          "travel": "good 0.5, 1/1 agree [chinese 0.5]",
+          "work": "mixed 0, 2/2 agree [chinese 0, thaiIndian 0]"
+        }
+      },
       "tone": "mixed",
       "year": 2027
     },
@@ -516,28 +965,50 @@
           "term": "Month pillar 丁未 (月柱). The Chinese month starts about the 6th.",
           "text": "Early in the month: friends, partners and some healthy competition, and it takes extra effort. Later: creativity, enjoyment and better health, and it goes your way. Help comes through home life and future plans.",
           "title": "Friends first, then talent",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "home": 0,
+            "love": 0,
+            "money": 0,
+            "study": 0,
+            "travel": 0,
+            "work": 0
+          }
         },
         {
           "art": "vedic",
           "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
           "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
           "title": "Stepping up and being seen, with a turn of learning and connecting",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "study": 0,
+            "work": 0
+          }
         },
         {
           "art": "western",
           "term": "Uranus square your Sun (transits)",
           "text": "A wave of sudden change is putting pressure on your core self, and it is building.",
           "title": "Focus on your core self",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "work": -1
+          }
         },
         {
           "art": "ninestar",
           "term": "Your star sits in the centre square of the month’s board",
           "text": "Big new ventures are risky now, so finish what you have started and look inward.",
           "title": "A turning point",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "money": -1,
+            "travel": -1,
+            "work": -1
+          }
         },
         {
           "art": "numerology",
@@ -551,6 +1022,34 @@
       "hard": 1,
       "label": "July 2027",
       "month": 7,
+      "together": {
+        "overall": {
+          "avoid": [
+            "work",
+            "money",
+            "travel"
+          ],
+          "good": [],
+          "mixed": [
+            "love",
+            "health",
+            "study",
+            "home"
+          ],
+          "none": [],
+          "result": "mixed -0.4, 2/3 agree [chinese -0.21, thaiIndian 0, western -1]",
+          "split": []
+        },
+        "topics": {
+          "health": "mixed 0, 2/2 agree [chinese 0, thaiIndian 0]",
+          "home": "mixed 0, 1/1 agree [chinese 0]",
+          "love": "mixed 0, 1/1 agree [chinese 0]",
+          "money": "avoid -0.5, 1/1 agree [chinese -0.5]",
+          "study": "mixed 0, 2/2 agree [chinese 0, thaiIndian 0]",
+          "travel": "avoid -0.5, 1/1 agree [chinese -0.5]",
+          "work": "avoid -0.5, 2/3 agree [chinese -0.5, thaiIndian 0, western -1]"
+        }
+      },
       "tone": "mixed",
       "year": 2027
     },
@@ -561,28 +1060,49 @@
           "term": "Month pillar 戊申 (月柱). The Chinese month starts about the 6th.",
           "text": "Early in the month: fresh ideas and breaking out of old routines. Later: steady earnings and responsibility. Both go your way. Take care with home life and work. Help comes through home life.",
           "title": "New ideas first, then steady money",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "home": 0,
+            "love": 0,
+            "money": 0,
+            "study": 0,
+            "travel": 0,
+            "work": 0
+          }
         },
         {
           "art": "vedic",
           "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
           "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
           "title": "Stepping up and being seen, with a turn of learning and connecting",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "study": 0,
+            "work": 0
+          }
         },
         {
           "art": "western",
           "term": "Uranus square your Sun (transits)",
           "text": "A wave of sudden change is putting pressure on your core self, and it is building.",
           "title": "Focus on your core self",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "work": -1
+          }
         },
         {
           "art": "ninestar",
           "term": "Your star sits in the north-west square of the month’s board",
           "text": "Work grows and people above you notice your effort. Push ahead, but watch for overwork.",
           "title": "A busy, productive time",
-          "tone": "good"
+          "tone": "good",
+          "topics": {
+            "health": -1,
+            "work": 2
+          }
         },
         {
           "art": "numerology",
@@ -596,6 +1116,34 @@
       "hard": 1,
       "label": "August 2027",
       "month": 8,
+      "together": {
+        "overall": {
+          "avoid": [],
+          "good": [],
+          "mixed": [
+            "money",
+            "love",
+            "health",
+            "travel",
+            "study",
+            "home"
+          ],
+          "none": [],
+          "result": "mixed -0.31, 2/3 agree [chinese 0.07, thaiIndian 0, western -1]",
+          "split": [
+            "work"
+          ]
+        },
+        "topics": {
+          "health": "mixed -0.25, 1/2 agree [chinese -0.5, thaiIndian 0]",
+          "home": "mixed 0, 1/1 agree [chinese 0]",
+          "love": "mixed 0, 1/1 agree [chinese 0]",
+          "money": "mixed 0, 1/1 agree [chinese 0]",
+          "study": "mixed 0, 2/2 agree [chinese 0, thaiIndian 0]",
+          "travel": "mixed 0, 1/1 agree [chinese 0]",
+          "work": "split 0, 1/3 agree [chinese 1, thaiIndian 0, western -1]"
+        }
+      },
       "tone": "mixed",
       "year": 2027
     },
@@ -606,28 +1154,51 @@
           "term": "Month pillar 己酉 (月柱). The Chinese month starts about the 6th.",
           "text": "Early in the month: creativity, enjoyment and better health. Later: opportunities, side income and a busy social life. Both go your way. Help comes through home life and family.",
           "title": "Talent first, then opportunity",
-          "tone": "good"
+          "tone": "good",
+          "topics": {
+            "health": 1,
+            "home": 1,
+            "love": 1,
+            "money": 2,
+            "study": 2,
+            "travel": 1,
+            "work": 1
+          }
         },
         {
           "art": "vedic",
           "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
           "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
           "title": "Stepping up and being seen, with a turn of learning and connecting",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "study": 0,
+            "work": 0
+          }
         },
         {
           "art": "western",
           "term": "Uranus square your Sun, Jupiter opposition your Sun and Jupiter opposition your Mercury (transits)",
           "text": "A wave of sudden change is putting pressure on your core self, though it is fading. A season of growth and luck is testing, often through other people, your core self, though it is fading. A season of growth and luck is testing, often through other people, your thinking, and it is building.",
           "title": "Focus on your core self and thinking",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "study": 0,
+            "travel": 0,
+            "work": -1
+          }
         },
         {
           "art": "ninestar",
           "term": "Your star sits in the west square of the month’s board",
           "text": "Money and fun flow more easily and romance is likely. Enjoy it, but keep spending in check.",
           "title": "A time of harvest and enjoyment",
-          "tone": "good"
+          "tone": "good",
+          "topics": {
+            "love": 2,
+            "money": 2
+          }
         },
         {
           "art": "numerology",
@@ -641,6 +1212,34 @@
       "hard": 1,
       "label": "September 2027",
       "month": 9,
+      "together": {
+        "overall": {
+          "avoid": [],
+          "good": [
+            "money",
+            "love",
+            "health",
+            "travel",
+            "study",
+            "home"
+          ],
+          "mixed": [],
+          "none": [],
+          "result": "mixed 0.34, 2/3 agree [chinese 1.36, thaiIndian 0, western -0.33]",
+          "split": [
+            "work"
+          ]
+        },
+        "topics": {
+          "health": "good 0.5, 1/2 agree [chinese 1, thaiIndian 0]",
+          "home": "good 1, 1/1 agree [chinese 1]",
+          "love": "veryGood 1.5, 1/1 agree [chinese 1.5]",
+          "money": "veryGood 2, 1/1 agree [chinese 2]",
+          "study": "good 0.67, 1/3 agree [chinese 2, thaiIndian 0, western 0]",
+          "travel": "good 0.5, 1/2 agree [chinese 1, western 0]",
+          "work": "split 0, 1/3 agree [chinese 1, thaiIndian 0, western -1]"
+        }
+      },
       "tone": "mixed",
       "year": 2027
     },
@@ -651,28 +1250,49 @@
           "term": "Month pillar 庚戌 (月柱). The Chinese month starts about the 6th.",
           "text": "Early in the month: steady earnings and responsibility. Later: fresh ideas and breaking out of old routines. Both go your way. Take care with family. Help comes through work and future plans.",
           "title": "Steady money first, then new ideas",
-          "tone": "good"
+          "tone": "good",
+          "topics": {
+            "health": 1,
+            "home": 1,
+            "love": 1,
+            "money": 2,
+            "study": 2,
+            "travel": 1,
+            "work": 1
+          }
         },
         {
           "art": "vedic",
           "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
           "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
           "title": "Stepping up and being seen, with a turn of learning and connecting",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "study": 0,
+            "work": 0
+          }
         },
         {
           "art": "western",
           "term": "Uranus square your Sun (transits)",
           "text": "A wave of sudden change is putting pressure on your core self, though it is fading.",
           "title": "Focus on your core self",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "work": -1
+          }
         },
         {
           "art": "ninestar",
           "term": "Your star sits in the north-east square of the month’s board",
           "text": "Jobs, homes or plans may shift as old things end. Treat it as a reset rather than holding on.",
           "title": "A time of change",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "home": 0,
+            "work": 0
+          }
         },
         {
           "art": "numerology",
@@ -686,6 +1306,34 @@
       "hard": 1,
       "label": "October 2027",
       "month": 10,
+      "together": {
+        "overall": {
+          "avoid": [],
+          "good": [
+            "money",
+            "love",
+            "health",
+            "travel",
+            "study",
+            "home"
+          ],
+          "mixed": [
+            "work"
+          ],
+          "none": [],
+          "result": "split 0.05, 1/3 agree [chinese 1.14, thaiIndian 0, western -1]",
+          "split": []
+        },
+        "topics": {
+          "health": "good 0.5, 1/2 agree [chinese 1, thaiIndian 0]",
+          "home": "good 0.5, 1/1 agree [chinese 0.5]",
+          "love": "good 1, 1/1 agree [chinese 1]",
+          "money": "veryGood 2, 1/1 agree [chinese 2]",
+          "study": "good 1, 1/2 agree [chinese 2, thaiIndian 0]",
+          "travel": "good 1, 1/1 agree [chinese 1]",
+          "work": "mixed -0.17, 1/3 agree [chinese 0.5, thaiIndian 0, western -1]"
+        }
+      },
       "tone": "mixed",
       "year": 2027
     },
@@ -696,28 +1344,48 @@
           "term": "Month pillar 辛亥 (月柱). The Chinese month starts about the 6th.",
           "text": "Early in the month: opportunities, side income and a busy social life. Later: recognition, promotion and commitments. Both go your way. Take care with home life and work. Help comes through work and future plans.",
           "title": "Opportunity first, then position",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "home": 0,
+            "love": 0,
+            "money": 0,
+            "study": 0,
+            "travel": 0,
+            "work": 0
+          }
         },
         {
           "art": "vedic",
           "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
           "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
           "title": "Stepping up and being seen, with a turn of learning and connecting",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "study": 0,
+            "work": 0
+          }
         },
         {
           "art": "western",
           "term": "Uranus square your Sun (transits)",
           "text": "A wave of sudden change is putting pressure on your core self, though it is fading.",
           "title": "Focus on your core self",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "work": -1
+          }
         },
         {
           "art": "ninestar",
           "term": "Your star sits in the south square of the month’s board",
           "text": "You are more visible, for good and bad, and hidden things come out. Stay honest and steer clear of quarrels.",
           "title": "A time in the spotlight",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "work": 1
+          }
         },
         {
           "art": "numerology",
@@ -731,6 +1399,33 @@
       "hard": 1,
       "label": "November 2027",
       "month": 11,
+      "together": {
+        "overall": {
+          "avoid": [],
+          "good": [],
+          "mixed": [
+            "work",
+            "money",
+            "love",
+            "health",
+            "travel",
+            "study",
+            "home"
+          ],
+          "none": [],
+          "result": "mixed -0.31, 2/3 agree [chinese 0.07, thaiIndian 0, western -1]",
+          "split": []
+        },
+        "topics": {
+          "health": "mixed 0, 2/2 agree [chinese 0, thaiIndian 0]",
+          "home": "mixed 0, 1/1 agree [chinese 0]",
+          "love": "mixed 0, 1/1 agree [chinese 0]",
+          "money": "mixed 0, 1/1 agree [chinese 0]",
+          "study": "mixed 0, 2/2 agree [chinese 0, thaiIndian 0]",
+          "travel": "mixed 0, 1/1 agree [chinese 0]",
+          "work": "mixed -0.17, 1/3 agree [chinese 0.5, thaiIndian 0, western -1]"
+        }
+      },
       "tone": "mixed",
       "year": 2027
     },
@@ -741,28 +1436,50 @@
           "term": "Month pillar 壬子 (月柱). The Chinese month starts about the 6th.",
           "text": "Early in the month: recognition, promotion and commitments. Later: big tests and chances to take charge. Both go your way. Take care with future plans. Help comes through home life and family.",
           "title": "Position first, then pressure",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "home": 0,
+            "love": 0,
+            "money": 0,
+            "study": 0,
+            "travel": 0,
+            "work": 0
+          }
         },
         {
           "art": "vedic",
           "term": "Sun mahadasha, Mercury antardasha (Vimshottari)",
           "text": "Until 3 Jan 2028, the focus is learning, writing, trade and networking. Take a course, write things down and read contracts twice.",
           "title": "Stepping up and being seen, with a turn of learning and connecting",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "study": 0,
+            "work": 0
+          }
         },
         {
           "art": "western",
           "term": "No close slow transits to your personal planets",
           "text": "Nothing big pushes on you from outside, so the month runs on your own steam.",
           "title": "A quiet month",
-          "tone": "neutral"
+          "tone": "neutral",
+          "topics": {}
         },
         {
           "art": "ninestar",
           "term": "Your star sits in the north square of the month’s board",
           "text": "Progress is slow, so rest, study and plan. It is good for quiet romance and inner work.",
           "title": "A quiet, low-energy time",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "health": -1,
+            "love": 1,
+            "money": -1,
+            "study": 1,
+            "work": -1
+          }
         },
         {
           "art": "numerology",
@@ -776,10 +1493,43 @@
       "hard": 1,
       "label": "December 2027",
       "month": 12,
-      "tone": "hard",
+      "together": {
+        "overall": {
+          "avoid": [
+            "money"
+          ],
+          "good": [
+            "love"
+          ],
+          "mixed": [
+            "work",
+            "health",
+            "travel",
+            "study",
+            "home"
+          ],
+          "none": [],
+          "result": "mixed -0.04, 2/2 agree [chinese -0.07, thaiIndian 0]",
+          "split": []
+        },
+        "topics": {
+          "health": "mixed -0.25, 1/2 agree [chinese -0.5, thaiIndian 0]",
+          "home": "mixed 0, 1/1 agree [chinese 0]",
+          "love": "good 0.5, 1/1 agree [chinese 0.5]",
+          "money": "avoid -0.5, 1/1 agree [chinese -0.5]",
+          "study": "mixed 0.25, 1/2 agree [chinese 0.5, thaiIndian 0]",
+          "travel": "mixed 0, 1/1 agree [chinese 0]",
+          "work": "mixed -0.25, 1/2 agree [chinese -0.5, thaiIndian 0]"
+        }
+      },
+      "tone": "mixed",
       "year": 2027
     }
-  ]
+  ],
+  "opts": {
+    "own": null,
+    "timeKnown": false
+  }
 }
 
 ==================== th ====================
@@ -892,28 +1642,49 @@
           "term": "เสาเดือน 壬寅 (月柱) เดือนจีนเริ่มราววันที่ 6",
           "text": "ต้นเดือนเด่นเรื่องการได้รับการยอมรับ การเลื่อนตำแหน่ง และพันธะต่างๆ ช่วงนี้ไปได้ดี ปลายเดือนเด่นเรื่องความช่วยเหลือจากผู้ใหญ่ การเรียนรู้ และการพักผ่อน ช่วงนี้ต้องออกแรงมากกว่าปกติ ระวังเรื่องบ้านและคู่ครอง และเรื่องลูกและแผนข้างหน้า มีคนช่วยในเรื่องบ้านและคู่ครอง และเรื่องลูกและแผนข้างหน้า",
           "title": "เรื่องตำแหน่งมาก่อน แล้วตามด้วยเรื่องคนช่วย",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "health": -2,
+            "home": -2,
+            "love": -1,
+            "money": -1,
+            "study": -2,
+            "travel": -1,
+            "work": -2
+          }
         },
         {
           "art": "vedic",
           "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวเสาร์ (วิมโศตรี)",
           "text": "ไปจนถึง 26 ก.พ. 2027 ระวังความล่าช้า ภาระหนัก หรือความเหนื่อยล้า เลือกงานระยะยาว แล้วทำต่อเนื่องไปเรื่อยๆ",
           "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องงานหนักที่อยู่ได้นานแทรกเข้ามา",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "health": -2,
+            "work": -2
+          }
         },
         {
           "art": "western",
           "term": "ดาวเสาร์จรกุมดาวอังคารของคุณ และดาวเนปจูนจรทำมุมจตุโกณกับดาวจันทร์ของคุณ (ดาวจร)",
           "text": "ช่วงงานหนักและความรับผิดชอบ มาตกตรงที่แรงผลักดันของคุณ และกำลังแรงขึ้น ช่วงเพ้อฝันและไม่แน่นอน กดดันความรู้สึกของคุณ แต่เริ่มจางลงแล้ว",
           "title": "เรื่องที่เด่น: แรงผลักดัน และความรู้สึก",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "health": -2,
+            "home": -1,
+            "work": -1
+          }
         },
         {
           "art": "ninestar",
           "term": "ดาวของคุณอยู่ช่องใต้ในผังของเดือน",
           "text": "คนเห็นคุณมากขึ้นทั้งด้านดีและไม่ดี และเรื่องที่ซ่อนไว้จะถูกเปิดเผย ซื่อตรงไว้และเลี่ยงการทะเลาะ",
           "title": "ช่วงอยู่ในสายตาคน",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "work": 1
+          }
         },
         {
           "art": "numerology",
@@ -927,101 +1698,36 @@
       "hard": 3,
       "label": "กุมภาพันธ์ 2027",
       "month": 2,
+      "together": {
+        "overall": {
+          "avoid": [
+            "work",
+            "money",
+            "love",
+            "health",
+            "travel",
+            "study",
+            "home"
+          ],
+          "good": [],
+          "mixed": [],
+          "none": [],
+          "result": "avoid -1.56, 3/3 agree [chinese -1.36, thaiIndian -2, western -1.33]",
+          "split": []
+        },
+        "topics": {
+          "health": "avoid -2, 3/3 agree [chinese -2, thaiIndian -2, western -2]",
+          "home": "avoid -1.5, 2/2 agree [chinese -2, western -1]",
+          "love": "avoid -1, 1/1 agree [chinese -1]",
+          "money": "avoid -1, 1/1 agree [chinese -1]",
+          "study": "avoid -2, 1/1 agree [chinese -2]",
+          "travel": "avoid -1, 1/1 agree [chinese -1]",
+          "work": "avoid -1.17, 3/3 agree [chinese -0.5, thaiIndian -2, western -1]"
+        }
+      },
       "tone": "hard",
       "year": 2027
     },
-    {
-      "arts": [
-        {
-          "art": "bazi",
-          "term": "เสาเดือน 癸卯 (月柱) เดือนจีนเริ่มราววันที่ 6",
-          "text": "ต้นเดือนเด่นเรื่องบททดสอบใหญ่และโอกาสได้เป็นผู้นำ ช่วงนี้ไปได้ดี ปลายเดือนเด่นเรื่องการเรียน การค้นคว้า และเวลาอยู่กับตัวเอง ช่วงนี้ต้องออกแรงมากกว่าปกติ ระวังเรื่องบ้านและคู่ครอง เรื่องครอบครัวและผู้ใหญ่ และเรื่องลูกและแผนข้างหน้า มีคนช่วยในเรื่องงาน และเรื่องครอบครัวและผู้ใหญ่",
-          "title": "เรื่องแรงกดดันมาก่อน แล้วตามด้วยเรื่องความรู้เฉพาะ",
-          "tone": "hard"
-        },
-        {
-          "art": "vedic",
-          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
-          "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
-          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
-          "tone": "mixed"
-        },
-        {
-          "art": "western",
-          "term": "ดาวเสาร์จรทำมุมโยคกับดาวศุกร์ของคุณ และดาวเสาร์จรกุมดาวอังคารของคุณ (ดาวจร)",
-          "text": "ช่วงงานหนักและความรับผิดชอบ เปิดโอกาสให้ชีวิตรักของคุณ แต่เริ่มจางลงแล้ว ช่วงงานหนักและความรับผิดชอบ มาตกตรงที่แรงผลักดันของคุณ แต่เริ่มจางลงแล้ว",
-          "title": "เรื่องที่เด่น: ชีวิตรัก และแรงผลักดัน",
-          "tone": "mixed"
-        },
-        {
-          "art": "ninestar",
-          "term": "ดาวของคุณอยู่ช่องเหนือในผังของเดือน",
-          "text": "งานคืบช้า ควรพัก เรียน และวางแผน เหมาะกับความรักแบบเงียบ ๆ และการทำงานกับใจตัวเอง",
-          "title": "ช่วงเงียบและแรงน้อย",
-          "tone": "hard"
-        },
-        {
-          "art": "numerology",
-          "term": "เลขเดือนส่วนตัว 9",
-          "text": "",
-          "title": "เดือนนี้เหมาะจะปิดงานที่ค้างและเก็บกวาดให้โล่ง",
-          "tone": "neutral"
-        }
-      ],
-      "good": 0,
-      "hard": 2,
-      "label": "มีนาคม 2027",
-      "month": 3,
-      "tone": "hard",
-      "year": 2027
-    },
-    {
-      "arts": [
-        {
-          "art": "bazi",
-          "term": "เสาเดือน 壬子 (月柱) เดือนจีนเริ่มราววันที่ 6",
-          "text": "ต้นเดือนเด่นเรื่องการได้รับการยอมรับ การเลื่อนตำแหน่ง และพันธะต่างๆ ปลายเดือนเด่นเรื่องบททดสอบใหญ่และโอกาสได้เป็นผู้นำ ทั้งสองช่วงไปได้ดี ระวังเรื่องลูกและแผนข้างหน้า มีคนช่วยในเรื่องบ้านและคู่ครอง และเรื่องครอบครัวและผู้ใหญ่",
-          "title": "เรื่องตำแหน่งมาก่อน แล้วตามด้วยเรื่องแรงกดดัน",
-          "tone": "mixed"
-        },
-        {
-          "art": "vedic",
-          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
-          "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
-          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
-          "tone": "mixed"
-        },
-        {
-          "art": "western",
-          "term": "ไม่มีดาวเดินช้าทำมุมใกล้กับดาวส่วนตัวของคุณ",
-          "text": "ไม่มีแรงใหญ่จากข้างนอกมากระทบ เดือนนี้จึงไปตามแรงของคุณเอง",
-          "title": "เดือนที่นิ่ง",
-          "tone": "neutral"
-        },
-        {
-          "art": "ninestar",
-          "term": "ดาวของคุณอยู่ช่องเหนือในผังของเดือน",
-          "text": "งานคืบช้า ควรพัก เรียน และวางแผน เหมาะกับความรักแบบเงียบ ๆ และการทำงานกับใจตัวเอง",
-          "title": "ช่วงเงียบและแรงน้อย",
-          "tone": "hard"
-        },
-        {
-          "art": "numerology",
-          "term": "เลขเดือนส่วนตัว 9",
-          "text": "",
-          "title": "เดือนนี้เหมาะจะปิดงานที่ค้างและเก็บกวาดให้โล่ง",
-          "tone": "neutral"
-        }
-      ],
-      "good": 0,
-      "hard": 1,
-      "label": "ธันวาคม 2027",
-      "month": 12,
-      "tone": "hard",
-      "year": 2027
-    }
-  ],
-  "months": [
     {
       "arts": [
         {
@@ -1029,28 +1735,49 @@
           "term": "เสาเดือน 辛丑 (月柱) เดือนจีนเริ่มราววันที่ 6",
           "text": "ต้นเดือนเด่นเรื่องโอกาส รายได้เสริม และชีวิตสังคมที่คึกคัก ปลายเดือนเด่นเรื่องความคิดสร้างสรรค์ ความสุขใจ และสุขภาพที่ดีขึ้น ทั้งสองช่วงไปได้ดี ระวังเรื่องครอบครัวและผู้ใหญ่ และเรื่องลูกและแผนข้างหน้า มีคนช่วยในเรื่องลูกและแผนข้างหน้า",
           "title": "เรื่องโอกาสมาก่อน แล้วตามด้วยเรื่องฝีมือ",
-          "tone": "good"
+          "tone": "good",
+          "topics": {
+            "health": 1,
+            "home": 1,
+            "love": 1,
+            "money": 2,
+            "study": 2,
+            "travel": 1,
+            "work": 1
+          }
         },
         {
           "art": "vedic",
           "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวเสาร์ (วิมโศตรี)",
           "text": "ไปจนถึง 26 ก.พ. 2027 ระวังความล่าช้า ภาระหนัก หรือความเหนื่อยล้า เลือกงานระยะยาว แล้วทำต่อเนื่องไปเรื่อยๆ",
           "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องงานหนักที่อยู่ได้นานแทรกเข้ามา",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "health": -2,
+            "work": -2
+          }
         },
         {
           "art": "western",
           "term": "ดาวเนปจูนจรทำมุมจตุโกณกับดาวจันทร์ของคุณ (ดาวจร)",
           "text": "ช่วงเพ้อฝันและไม่แน่นอน กดดันความรู้สึกของคุณ แต่เริ่มจางลงแล้ว",
           "title": "เรื่องที่เด่น: ความรู้สึก",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "health": -1,
+            "home": -1
+          }
         },
         {
           "art": "ninestar",
           "term": "ดาวของคุณอยู่ช่องตะวันออกเฉียงเหนือในผังของเดือน",
           "text": "งาน บ้าน หรือแผนอาจขยับเมื่อเรื่องเก่าจบลง มองว่าเป็นการเริ่มใหม่ดีกว่ายึดของเดิมไว้",
           "title": "ช่วงเปลี่ยนแปลง",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "home": 0,
+            "work": 0
+          }
         },
         {
           "art": "numerology",
@@ -1064,142 +1791,36 @@
       "hard": 2,
       "label": "มกราคม 2027",
       "month": 1,
-      "tone": "mixed",
-      "year": 2027
-    },
-    {
-      "arts": [
-        {
-          "art": "bazi",
-          "term": "เสาเดือน 壬寅 (月柱) เดือนจีนเริ่มราววันที่ 6",
-          "text": "ต้นเดือนเด่นเรื่องการได้รับการยอมรับ การเลื่อนตำแหน่ง และพันธะต่างๆ ช่วงนี้ไปได้ดี ปลายเดือนเด่นเรื่องความช่วยเหลือจากผู้ใหญ่ การเรียนรู้ และการพักผ่อน ช่วงนี้ต้องออกแรงมากกว่าปกติ ระวังเรื่องบ้านและคู่ครอง และเรื่องลูกและแผนข้างหน้า มีคนช่วยในเรื่องบ้านและคู่ครอง และเรื่องลูกและแผนข้างหน้า",
-          "title": "เรื่องตำแหน่งมาก่อน แล้วตามด้วยเรื่องคนช่วย",
-          "tone": "hard"
+      "together": {
+        "overall": {
+          "avoid": [
+            "work",
+            "health"
+          ],
+          "good": [
+            "money",
+            "love",
+            "travel",
+            "study"
+          ],
+          "mixed": [
+            "home"
+          ],
+          "none": [],
+          "result": "avoid -0.62, 2/3 agree [chinese 1.14, thaiIndian -2, western -1]",
+          "split": []
         },
-        {
-          "art": "vedic",
-          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวเสาร์ (วิมโศตรี)",
-          "text": "ไปจนถึง 26 ก.พ. 2027 ระวังความล่าช้า ภาระหนัก หรือความเหนื่อยล้า เลือกงานระยะยาว แล้วทำต่อเนื่องไปเรื่อยๆ",
-          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องงานหนักที่อยู่ได้นานแทรกเข้ามา",
-          "tone": "hard"
-        },
-        {
-          "art": "western",
-          "term": "ดาวเสาร์จรกุมดาวอังคารของคุณ และดาวเนปจูนจรทำมุมจตุโกณกับดาวจันทร์ของคุณ (ดาวจร)",
-          "text": "ช่วงงานหนักและความรับผิดชอบ มาตกตรงที่แรงผลักดันของคุณ และกำลังแรงขึ้น ช่วงเพ้อฝันและไม่แน่นอน กดดันความรู้สึกของคุณ แต่เริ่มจางลงแล้ว",
-          "title": "เรื่องที่เด่น: แรงผลักดัน และความรู้สึก",
-          "tone": "hard"
-        },
-        {
-          "art": "ninestar",
-          "term": "ดาวของคุณอยู่ช่องใต้ในผังของเดือน",
-          "text": "คนเห็นคุณมากขึ้นทั้งด้านดีและไม่ดี และเรื่องที่ซ่อนไว้จะถูกเปิดเผย ซื่อตรงไว้และเลี่ยงการทะเลาะ",
-          "title": "ช่วงอยู่ในสายตาคน",
-          "tone": "mixed"
-        },
-        {
-          "art": "numerology",
-          "term": "เลขเดือนส่วนตัว 8",
-          "text": "",
-          "title": "เดือนนี้เหมาะจะเร่งให้ได้ผลเรื่องงานและเงิน",
-          "tone": "neutral"
+        "topics": {
+          "health": "avoid -0.67, 2/3 agree [chinese 1, thaiIndian -2, western -1]",
+          "home": "mixed -0.25, 0/2 agree [chinese 0.5, western -1]",
+          "love": "good 1, 1/1 agree [chinese 1]",
+          "money": "veryGood 2, 1/1 agree [chinese 2]",
+          "study": "veryGood 2, 1/1 agree [chinese 2]",
+          "travel": "good 1, 1/1 agree [chinese 1]",
+          "work": "avoid -0.75, 1/2 agree [chinese 0.5, thaiIndian -2]"
         }
-      ],
-      "good": 0,
-      "hard": 3,
-      "label": "กุมภาพันธ์ 2027",
-      "month": 2,
+      },
       "tone": "hard",
-      "year": 2027
-    },
-    {
-      "arts": [
-        {
-          "art": "bazi",
-          "term": "เสาเดือน 癸卯 (月柱) เดือนจีนเริ่มราววันที่ 6",
-          "text": "ต้นเดือนเด่นเรื่องบททดสอบใหญ่และโอกาสได้เป็นผู้นำ ช่วงนี้ไปได้ดี ปลายเดือนเด่นเรื่องการเรียน การค้นคว้า และเวลาอยู่กับตัวเอง ช่วงนี้ต้องออกแรงมากกว่าปกติ ระวังเรื่องบ้านและคู่ครอง เรื่องครอบครัวและผู้ใหญ่ และเรื่องลูกและแผนข้างหน้า มีคนช่วยในเรื่องงาน และเรื่องครอบครัวและผู้ใหญ่",
-          "title": "เรื่องแรงกดดันมาก่อน แล้วตามด้วยเรื่องความรู้เฉพาะ",
-          "tone": "hard"
-        },
-        {
-          "art": "vedic",
-          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
-          "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
-          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
-          "tone": "mixed"
-        },
-        {
-          "art": "western",
-          "term": "ดาวเสาร์จรทำมุมโยคกับดาวศุกร์ของคุณ และดาวเสาร์จรกุมดาวอังคารของคุณ (ดาวจร)",
-          "text": "ช่วงงานหนักและความรับผิดชอบ เปิดโอกาสให้ชีวิตรักของคุณ แต่เริ่มจางลงแล้ว ช่วงงานหนักและความรับผิดชอบ มาตกตรงที่แรงผลักดันของคุณ แต่เริ่มจางลงแล้ว",
-          "title": "เรื่องที่เด่น: ชีวิตรัก และแรงผลักดัน",
-          "tone": "mixed"
-        },
-        {
-          "art": "ninestar",
-          "term": "ดาวของคุณอยู่ช่องเหนือในผังของเดือน",
-          "text": "งานคืบช้า ควรพัก เรียน และวางแผน เหมาะกับความรักแบบเงียบ ๆ และการทำงานกับใจตัวเอง",
-          "title": "ช่วงเงียบและแรงน้อย",
-          "tone": "hard"
-        },
-        {
-          "art": "numerology",
-          "term": "เลขเดือนส่วนตัว 9",
-          "text": "",
-          "title": "เดือนนี้เหมาะจะปิดงานที่ค้างและเก็บกวาดให้โล่ง",
-          "tone": "neutral"
-        }
-      ],
-      "good": 0,
-      "hard": 2,
-      "label": "มีนาคม 2027",
-      "month": 3,
-      "tone": "hard",
-      "year": 2027
-    },
-    {
-      "arts": [
-        {
-          "art": "bazi",
-          "term": "เสาเดือน 甲辰 (月柱) เดือนจีนเริ่มราววันที่ 6",
-          "text": "ต้นเดือนเด่นเรื่องความช่วยเหลือจากผู้ใหญ่ การเรียนรู้ และการพักผ่อน ช่วงนี้ต้องออกแรงมากกว่าปกติ ปลายเดือนเด่นเรื่องไอเดียใหม่และการหลุดจากกิจวัตรเดิม ช่วงนี้ไปได้ดี ระวังเรื่องครอบครัวและผู้ใหญ่",
-          "title": "เรื่องคนช่วยมาก่อน แล้วตามด้วยเรื่องไอเดียใหม่",
-          "tone": "mixed"
-        },
-        {
-          "art": "vedic",
-          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
-          "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
-          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
-          "tone": "mixed"
-        },
-        {
-          "art": "western",
-          "term": "ไม่มีดาวเดินช้าทำมุมใกล้กับดาวส่วนตัวของคุณ",
-          "text": "ไม่มีแรงใหญ่จากข้างนอกมากระทบ เดือนนี้จึงไปตามแรงของคุณเอง",
-          "title": "เดือนที่นิ่ง",
-          "tone": "neutral"
-        },
-        {
-          "art": "ninestar",
-          "term": "ดาวของคุณอยู่ช่องตะวันตกเฉียงใต้ในผังของเดือน",
-          "text": "ผลมาช้า ควรวางรากฐานและทำงานอย่างสม่ำเสมอ เหมาะกับการดูแลสุขภาพและครอบครัว",
-          "title": "ช่วงวางรากฐาน",
-          "tone": "mixed"
-        },
-        {
-          "art": "numerology",
-          "term": "เลขเดือนส่วนตัว 1",
-          "text": "",
-          "title": "เดือนนี้เหมาะจะเริ่มอะไรใหม่ และลงมือตามความคิดของตัวเอง",
-          "tone": "neutral"
-        }
-      ],
-      "good": 0,
-      "hard": 0,
-      "label": "เมษายน 2027",
-      "month": 4,
-      "tone": "mixed",
       "year": 2027
     },
     {
@@ -1209,28 +1830,48 @@
           "term": "เสาเดือน 乙巳 (月柱) เดือนจีนเริ่มราววันที่ 6",
           "text": "ต้นเดือนเด่นเรื่องการเรียน การค้นคว้า และเวลาอยู่กับตัวเอง ปลายเดือนเด่นเรื่องการตัดสินใจกล้าๆ และคู่แข่ง ทั้งสองช่วงต้องออกแรงมากกว่าปกติ ระวังเรื่องงาน มีคนช่วยในเรื่องครอบครัวและผู้ใหญ่",
           "title": "เรื่องความรู้เฉพาะมาก่อน แล้วตามด้วยเรื่องคู่แข่ง",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "health": -2,
+            "home": -2,
+            "love": -1,
+            "money": -2,
+            "study": -2,
+            "travel": -1,
+            "work": -1
+          }
         },
         {
           "art": "vedic",
           "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
           "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
           "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "study": 0,
+            "work": 0
+          }
         },
         {
           "art": "western",
           "term": "ไม่มีดาวเดินช้าทำมุมใกล้กับดาวส่วนตัวของคุณ",
           "text": "ไม่มีแรงใหญ่จากข้างนอกมากระทบ เดือนนี้จึงไปตามแรงของคุณเอง",
           "title": "เดือนที่นิ่ง",
-          "tone": "neutral"
+          "tone": "neutral",
+          "topics": {}
         },
         {
           "art": "ninestar",
           "term": "ดาวของคุณอยู่ช่องตะวันออกในผังของเดือน",
           "text": "พลังเพิ่มขึ้นและคนฟังเสียงคุณ ลงมือทำตามความคิดได้ แต่คิดก่อนพูด",
           "title": "ช่วงเริ่มต้นใหม่",
-          "tone": "good"
+          "tone": "good",
+          "topics": {
+            "study": 1,
+            "travel": 1,
+            "work": 2
+          }
         },
         {
           "art": "numerology",
@@ -1244,7 +1885,515 @@
       "hard": 1,
       "label": "พฤษภาคม 2027",
       "month": 5,
+      "together": {
+        "overall": {
+          "avoid": [
+            "money",
+            "love",
+            "health",
+            "home"
+          ],
+          "good": [],
+          "mixed": [
+            "work",
+            "travel",
+            "study"
+          ],
+          "none": [],
+          "result": "avoid -0.5, 1/2 agree [chinese -1, thaiIndian 0]",
+          "split": []
+        },
+        "topics": {
+          "health": "avoid -1, 1/2 agree [chinese -2, thaiIndian 0]",
+          "home": "avoid -2, 1/1 agree [chinese -2]",
+          "love": "avoid -1, 1/1 agree [chinese -1]",
+          "money": "avoid -2, 1/1 agree [chinese -2]",
+          "study": "mixed -0.25, 1/2 agree [chinese -0.5, thaiIndian 0]",
+          "travel": "mixed 0, 1/1 agree [chinese 0]",
+          "work": "mixed 0.25, 1/2 agree [chinese 0.5, thaiIndian 0]"
+        }
+      },
+      "tone": "hard",
+      "year": 2027
+    }
+  ],
+  "months": [
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "term": "เสาเดือน 辛丑 (月柱) เดือนจีนเริ่มราววันที่ 6",
+          "text": "ต้นเดือนเด่นเรื่องโอกาส รายได้เสริม และชีวิตสังคมที่คึกคัก ปลายเดือนเด่นเรื่องความคิดสร้างสรรค์ ความสุขใจ และสุขภาพที่ดีขึ้น ทั้งสองช่วงไปได้ดี ระวังเรื่องครอบครัวและผู้ใหญ่ และเรื่องลูกและแผนข้างหน้า มีคนช่วยในเรื่องลูกและแผนข้างหน้า",
+          "title": "เรื่องโอกาสมาก่อน แล้วตามด้วยเรื่องฝีมือ",
+          "tone": "good",
+          "topics": {
+            "health": 1,
+            "home": 1,
+            "love": 1,
+            "money": 2,
+            "study": 2,
+            "travel": 1,
+            "work": 1
+          }
+        },
+        {
+          "art": "vedic",
+          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวเสาร์ (วิมโศตรี)",
+          "text": "ไปจนถึง 26 ก.พ. 2027 ระวังความล่าช้า ภาระหนัก หรือความเหนื่อยล้า เลือกงานระยะยาว แล้วทำต่อเนื่องไปเรื่อยๆ",
+          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องงานหนักที่อยู่ได้นานแทรกเข้ามา",
+          "tone": "hard",
+          "topics": {
+            "health": -2,
+            "work": -2
+          }
+        },
+        {
+          "art": "western",
+          "term": "ดาวเนปจูนจรทำมุมจตุโกณกับดาวจันทร์ของคุณ (ดาวจร)",
+          "text": "ช่วงเพ้อฝันและไม่แน่นอน กดดันความรู้สึกของคุณ แต่เริ่มจางลงแล้ว",
+          "title": "เรื่องที่เด่น: ความรู้สึก",
+          "tone": "hard",
+          "topics": {
+            "health": -1,
+            "home": -1
+          }
+        },
+        {
+          "art": "ninestar",
+          "term": "ดาวของคุณอยู่ช่องตะวันออกเฉียงเหนือในผังของเดือน",
+          "text": "งาน บ้าน หรือแผนอาจขยับเมื่อเรื่องเก่าจบลง มองว่าเป็นการเริ่มใหม่ดีกว่ายึดของเดิมไว้",
+          "title": "ช่วงเปลี่ยนแปลง",
+          "tone": "mixed",
+          "topics": {
+            "home": 0,
+            "work": 0
+          }
+        },
+        {
+          "art": "numerology",
+          "term": "เลขเดือนส่วนตัว 7",
+          "text": "",
+          "title": "เดือนนี้เหมาะจะใคร่ครวญ เรียนรู้ และพักผ่อน",
+          "tone": "neutral"
+        }
+      ],
+      "good": 1,
+      "hard": 2,
+      "label": "มกราคม 2027",
+      "month": 1,
+      "together": {
+        "overall": {
+          "avoid": [
+            "work",
+            "health"
+          ],
+          "good": [
+            "money",
+            "love",
+            "travel",
+            "study"
+          ],
+          "mixed": [
+            "home"
+          ],
+          "none": [],
+          "result": "avoid -0.62, 2/3 agree [chinese 1.14, thaiIndian -2, western -1]",
+          "split": []
+        },
+        "topics": {
+          "health": "avoid -0.67, 2/3 agree [chinese 1, thaiIndian -2, western -1]",
+          "home": "mixed -0.25, 0/2 agree [chinese 0.5, western -1]",
+          "love": "good 1, 1/1 agree [chinese 1]",
+          "money": "veryGood 2, 1/1 agree [chinese 2]",
+          "study": "veryGood 2, 1/1 agree [chinese 2]",
+          "travel": "good 1, 1/1 agree [chinese 1]",
+          "work": "avoid -0.75, 1/2 agree [chinese 0.5, thaiIndian -2]"
+        }
+      },
+      "tone": "hard",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "term": "เสาเดือน 壬寅 (月柱) เดือนจีนเริ่มราววันที่ 6",
+          "text": "ต้นเดือนเด่นเรื่องการได้รับการยอมรับ การเลื่อนตำแหน่ง และพันธะต่างๆ ช่วงนี้ไปได้ดี ปลายเดือนเด่นเรื่องความช่วยเหลือจากผู้ใหญ่ การเรียนรู้ และการพักผ่อน ช่วงนี้ต้องออกแรงมากกว่าปกติ ระวังเรื่องบ้านและคู่ครอง และเรื่องลูกและแผนข้างหน้า มีคนช่วยในเรื่องบ้านและคู่ครอง และเรื่องลูกและแผนข้างหน้า",
+          "title": "เรื่องตำแหน่งมาก่อน แล้วตามด้วยเรื่องคนช่วย",
+          "tone": "hard",
+          "topics": {
+            "health": -2,
+            "home": -2,
+            "love": -1,
+            "money": -1,
+            "study": -2,
+            "travel": -1,
+            "work": -2
+          }
+        },
+        {
+          "art": "vedic",
+          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวเสาร์ (วิมโศตรี)",
+          "text": "ไปจนถึง 26 ก.พ. 2027 ระวังความล่าช้า ภาระหนัก หรือความเหนื่อยล้า เลือกงานระยะยาว แล้วทำต่อเนื่องไปเรื่อยๆ",
+          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องงานหนักที่อยู่ได้นานแทรกเข้ามา",
+          "tone": "hard",
+          "topics": {
+            "health": -2,
+            "work": -2
+          }
+        },
+        {
+          "art": "western",
+          "term": "ดาวเสาร์จรกุมดาวอังคารของคุณ และดาวเนปจูนจรทำมุมจตุโกณกับดาวจันทร์ของคุณ (ดาวจร)",
+          "text": "ช่วงงานหนักและความรับผิดชอบ มาตกตรงที่แรงผลักดันของคุณ และกำลังแรงขึ้น ช่วงเพ้อฝันและไม่แน่นอน กดดันความรู้สึกของคุณ แต่เริ่มจางลงแล้ว",
+          "title": "เรื่องที่เด่น: แรงผลักดัน และความรู้สึก",
+          "tone": "hard",
+          "topics": {
+            "health": -2,
+            "home": -1,
+            "work": -1
+          }
+        },
+        {
+          "art": "ninestar",
+          "term": "ดาวของคุณอยู่ช่องใต้ในผังของเดือน",
+          "text": "คนเห็นคุณมากขึ้นทั้งด้านดีและไม่ดี และเรื่องที่ซ่อนไว้จะถูกเปิดเผย ซื่อตรงไว้และเลี่ยงการทะเลาะ",
+          "title": "ช่วงอยู่ในสายตาคน",
+          "tone": "mixed",
+          "topics": {
+            "work": 1
+          }
+        },
+        {
+          "art": "numerology",
+          "term": "เลขเดือนส่วนตัว 8",
+          "text": "",
+          "title": "เดือนนี้เหมาะจะเร่งให้ได้ผลเรื่องงานและเงิน",
+          "tone": "neutral"
+        }
+      ],
+      "good": 0,
+      "hard": 3,
+      "label": "กุมภาพันธ์ 2027",
+      "month": 2,
+      "together": {
+        "overall": {
+          "avoid": [
+            "work",
+            "money",
+            "love",
+            "health",
+            "travel",
+            "study",
+            "home"
+          ],
+          "good": [],
+          "mixed": [],
+          "none": [],
+          "result": "avoid -1.56, 3/3 agree [chinese -1.36, thaiIndian -2, western -1.33]",
+          "split": []
+        },
+        "topics": {
+          "health": "avoid -2, 3/3 agree [chinese -2, thaiIndian -2, western -2]",
+          "home": "avoid -1.5, 2/2 agree [chinese -2, western -1]",
+          "love": "avoid -1, 1/1 agree [chinese -1]",
+          "money": "avoid -1, 1/1 agree [chinese -1]",
+          "study": "avoid -2, 1/1 agree [chinese -2]",
+          "travel": "avoid -1, 1/1 agree [chinese -1]",
+          "work": "avoid -1.17, 3/3 agree [chinese -0.5, thaiIndian -2, western -1]"
+        }
+      },
+      "tone": "hard",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "term": "เสาเดือน 癸卯 (月柱) เดือนจีนเริ่มราววันที่ 6",
+          "text": "ต้นเดือนเด่นเรื่องบททดสอบใหญ่และโอกาสได้เป็นผู้นำ ช่วงนี้ไปได้ดี ปลายเดือนเด่นเรื่องการเรียน การค้นคว้า และเวลาอยู่กับตัวเอง ช่วงนี้ต้องออกแรงมากกว่าปกติ ระวังเรื่องบ้านและคู่ครอง เรื่องครอบครัวและผู้ใหญ่ และเรื่องลูกและแผนข้างหน้า มีคนช่วยในเรื่องงาน และเรื่องครอบครัวและผู้ใหญ่",
+          "title": "เรื่องแรงกดดันมาก่อน แล้วตามด้วยเรื่องความรู้เฉพาะ",
+          "tone": "hard",
+          "topics": {
+            "health": -2,
+            "home": -2,
+            "love": -1,
+            "money": -1,
+            "study": -2,
+            "travel": -1,
+            "work": -2
+          }
+        },
+        {
+          "art": "vedic",
+          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
+          "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
+          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "study": 0,
+            "work": 0
+          }
+        },
+        {
+          "art": "western",
+          "term": "ดาวเสาร์จรทำมุมโยคกับดาวศุกร์ของคุณ และดาวเสาร์จรกุมดาวอังคารของคุณ (ดาวจร)",
+          "text": "ช่วงงานหนักและความรับผิดชอบ เปิดโอกาสให้ชีวิตรักของคุณ แต่เริ่มจางลงแล้ว ช่วงงานหนักและความรับผิดชอบ มาตกตรงที่แรงผลักดันของคุณ แต่เริ่มจางลงแล้ว",
+          "title": "เรื่องที่เด่น: ชีวิตรัก และแรงผลักดัน",
+          "tone": "mixed",
+          "topics": {
+            "health": -1,
+            "love": 1,
+            "money": 1,
+            "work": -1
+          }
+        },
+        {
+          "art": "ninestar",
+          "term": "ดาวของคุณอยู่ช่องเหนือในผังของเดือน",
+          "text": "งานคืบช้า ควรพัก เรียน และวางแผน เหมาะกับความรักแบบเงียบ ๆ และการทำงานกับใจตัวเอง",
+          "title": "ช่วงเงียบและแรงน้อย",
+          "tone": "hard",
+          "topics": {
+            "health": -1,
+            "love": 1,
+            "money": -1,
+            "study": 1,
+            "work": -1
+          }
+        },
+        {
+          "art": "numerology",
+          "term": "เลขเดือนส่วนตัว 9",
+          "text": "",
+          "title": "เดือนนี้เหมาะจะปิดงานที่ค้างและเก็บกวาดให้โล่ง",
+          "tone": "neutral"
+        }
+      ],
+      "good": 0,
+      "hard": 2,
+      "label": "มีนาคม 2027",
+      "month": 3,
+      "together": {
+        "overall": {
+          "avoid": [
+            "work",
+            "health",
+            "travel",
+            "home"
+          ],
+          "good": [
+            "love"
+          ],
+          "mixed": [
+            "study"
+          ],
+          "none": [],
+          "result": "mixed -0.36, 2/3 agree [chinese -1.07, thaiIndian 0, western 0]",
+          "split": [
+            "money"
+          ]
+        },
+        "topics": {
+          "health": "avoid -0.83, 2/3 agree [chinese -1.5, thaiIndian 0, western -1]",
+          "home": "avoid -2, 1/1 agree [chinese -2]",
+          "love": "good 0.5, 1/2 agree [chinese 0, western 1]",
+          "money": "split 0, 1/2 agree [chinese -1, western 1]",
+          "study": "mixed -0.25, 1/2 agree [chinese -0.5, thaiIndian 0]",
+          "travel": "avoid -1, 1/1 agree [chinese -1]",
+          "work": "avoid -0.83, 2/3 agree [chinese -1.5, thaiIndian 0, western -1]"
+        }
+      },
       "tone": "mixed",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "term": "เสาเดือน 甲辰 (月柱) เดือนจีนเริ่มราววันที่ 6",
+          "text": "ต้นเดือนเด่นเรื่องความช่วยเหลือจากผู้ใหญ่ การเรียนรู้ และการพักผ่อน ช่วงนี้ต้องออกแรงมากกว่าปกติ ปลายเดือนเด่นเรื่องไอเดียใหม่และการหลุดจากกิจวัตรเดิม ช่วงนี้ไปได้ดี ระวังเรื่องครอบครัวและผู้ใหญ่",
+          "title": "เรื่องคนช่วยมาก่อน แล้วตามด้วยเรื่องไอเดียใหม่",
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "home": 0,
+            "love": 0,
+            "money": 0,
+            "study": 0,
+            "travel": 0,
+            "work": 0
+          }
+        },
+        {
+          "art": "vedic",
+          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
+          "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
+          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "study": 0,
+            "work": 0
+          }
+        },
+        {
+          "art": "western",
+          "term": "ไม่มีดาวเดินช้าทำมุมใกล้กับดาวส่วนตัวของคุณ",
+          "text": "ไม่มีแรงใหญ่จากข้างนอกมากระทบ เดือนนี้จึงไปตามแรงของคุณเอง",
+          "title": "เดือนที่นิ่ง",
+          "tone": "neutral",
+          "topics": {}
+        },
+        {
+          "art": "ninestar",
+          "term": "ดาวของคุณอยู่ช่องตะวันตกเฉียงใต้ในผังของเดือน",
+          "text": "ผลมาช้า ควรวางรากฐานและทำงานอย่างสม่ำเสมอ เหมาะกับการดูแลสุขภาพและครอบครัว",
+          "title": "ช่วงวางรากฐาน",
+          "tone": "mixed",
+          "topics": {
+            "health": 1,
+            "home": 1,
+            "money": -1,
+            "work": 1
+          }
+        },
+        {
+          "art": "numerology",
+          "term": "เลขเดือนส่วนตัว 1",
+          "text": "",
+          "title": "เดือนนี้เหมาะจะเริ่มอะไรใหม่ และลงมือตามความคิดของตัวเอง",
+          "tone": "neutral"
+        }
+      ],
+      "good": 0,
+      "hard": 0,
+      "label": "เมษายน 2027",
+      "month": 4,
+      "together": {
+        "overall": {
+          "avoid": [
+            "money"
+          ],
+          "good": [
+            "home"
+          ],
+          "mixed": [
+            "work",
+            "love",
+            "health",
+            "travel",
+            "study"
+          ],
+          "none": [],
+          "result": "mixed 0.07, 2/2 agree [chinese 0.14, thaiIndian 0]",
+          "split": []
+        },
+        "topics": {
+          "health": "mixed 0.25, 1/2 agree [chinese 0.5, thaiIndian 0]",
+          "home": "good 0.5, 1/1 agree [chinese 0.5]",
+          "love": "mixed 0, 1/1 agree [chinese 0]",
+          "money": "avoid -0.5, 1/1 agree [chinese -0.5]",
+          "study": "mixed 0, 2/2 agree [chinese 0, thaiIndian 0]",
+          "travel": "mixed 0, 1/1 agree [chinese 0]",
+          "work": "mixed 0.25, 1/2 agree [chinese 0.5, thaiIndian 0]"
+        }
+      },
+      "tone": "mixed",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "term": "เสาเดือน 乙巳 (月柱) เดือนจีนเริ่มราววันที่ 6",
+          "text": "ต้นเดือนเด่นเรื่องการเรียน การค้นคว้า และเวลาอยู่กับตัวเอง ปลายเดือนเด่นเรื่องการตัดสินใจกล้าๆ และคู่แข่ง ทั้งสองช่วงต้องออกแรงมากกว่าปกติ ระวังเรื่องงาน มีคนช่วยในเรื่องครอบครัวและผู้ใหญ่",
+          "title": "เรื่องความรู้เฉพาะมาก่อน แล้วตามด้วยเรื่องคู่แข่ง",
+          "tone": "hard",
+          "topics": {
+            "health": -2,
+            "home": -2,
+            "love": -1,
+            "money": -2,
+            "study": -2,
+            "travel": -1,
+            "work": -1
+          }
+        },
+        {
+          "art": "vedic",
+          "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
+          "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
+          "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "study": 0,
+            "work": 0
+          }
+        },
+        {
+          "art": "western",
+          "term": "ไม่มีดาวเดินช้าทำมุมใกล้กับดาวส่วนตัวของคุณ",
+          "text": "ไม่มีแรงใหญ่จากข้างนอกมากระทบ เดือนนี้จึงไปตามแรงของคุณเอง",
+          "title": "เดือนที่นิ่ง",
+          "tone": "neutral",
+          "topics": {}
+        },
+        {
+          "art": "ninestar",
+          "term": "ดาวของคุณอยู่ช่องตะวันออกในผังของเดือน",
+          "text": "พลังเพิ่มขึ้นและคนฟังเสียงคุณ ลงมือทำตามความคิดได้ แต่คิดก่อนพูด",
+          "title": "ช่วงเริ่มต้นใหม่",
+          "tone": "good",
+          "topics": {
+            "study": 1,
+            "travel": 1,
+            "work": 2
+          }
+        },
+        {
+          "art": "numerology",
+          "term": "เลขเดือนส่วนตัว 11",
+          "text": "",
+          "title": "เดือนนี้เหมาะจะช้าลง ร่วมมือกับคนอื่น และดูแลรายละเอียด",
+          "tone": "neutral"
+        }
+      ],
+      "good": 1,
+      "hard": 1,
+      "label": "พฤษภาคม 2027",
+      "month": 5,
+      "together": {
+        "overall": {
+          "avoid": [
+            "money",
+            "love",
+            "health",
+            "home"
+          ],
+          "good": [],
+          "mixed": [
+            "work",
+            "travel",
+            "study"
+          ],
+          "none": [],
+          "result": "avoid -0.5, 1/2 agree [chinese -1, thaiIndian 0]",
+          "split": []
+        },
+        "topics": {
+          "health": "avoid -1, 1/2 agree [chinese -2, thaiIndian 0]",
+          "home": "avoid -2, 1/1 agree [chinese -2]",
+          "love": "avoid -1, 1/1 agree [chinese -1]",
+          "money": "avoid -2, 1/1 agree [chinese -2]",
+          "study": "mixed -0.25, 1/2 agree [chinese -0.5, thaiIndian 0]",
+          "travel": "mixed 0, 1/1 agree [chinese 0]",
+          "work": "mixed 0.25, 1/2 agree [chinese 0.5, thaiIndian 0]"
+        }
+      },
+      "tone": "hard",
       "year": 2027
     },
     {
@@ -1254,28 +2403,49 @@
           "term": "เสาเดือน 丙午 (月柱) เดือนจีนเริ่มราววันที่ 6",
           "text": "ต้นเดือนเด่นเรื่องการตัดสินใจกล้าๆ และคู่แข่ง ปลายเดือนเด่นเรื่องเพื่อน หุ้นส่วน และการแข่งขันพอดีๆ ทั้งสองช่วงต้องออกแรงมากกว่าปกติ ระวังเรื่องลูกและแผนข้างหน้า มีคนช่วยในเรื่องงาน",
           "title": "เรื่องคู่แข่งมาก่อน แล้วตามด้วยเรื่องเพื่อน",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "health": -1,
+            "home": -1,
+            "love": -1,
+            "money": -2,
+            "study": -1,
+            "travel": -1,
+            "work": -1
+          }
         },
         {
           "art": "vedic",
           "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
           "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
           "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "study": 0,
+            "work": 0
+          }
         },
         {
           "art": "western",
           "term": "ไม่มีดาวเดินช้าทำมุมใกล้กับดาวส่วนตัวของคุณ",
           "text": "ไม่มีแรงใหญ่จากข้างนอกมากระทบ เดือนนี้จึงไปตามแรงของคุณเอง",
           "title": "เดือนที่นิ่ง",
-          "tone": "neutral"
+          "tone": "neutral",
+          "topics": {}
         },
         {
           "art": "ninestar",
           "term": "ดาวของคุณอยู่ช่องตะวันออกเฉียงใต้ในผังของเดือน",
           "text": "การเจรจา การเดินทาง และหุ้นส่วนเป็นไปด้วยดี และชื่อเสียงของคุณกระจายออกไป ตอบรับคำชวนที่ใช่",
           "title": "ช่วงเติบโตและได้เครือข่าย",
-          "tone": "good"
+          "tone": "good",
+          "topics": {
+            "love": 2,
+            "money": 1,
+            "travel": 2,
+            "work": 1
+          }
         },
         {
           "art": "numerology",
@@ -1289,6 +2459,35 @@
       "hard": 1,
       "label": "มิถุนายน 2027",
       "month": 6,
+      "together": {
+        "overall": {
+          "avoid": [
+            "money",
+            "health",
+            "study",
+            "home"
+          ],
+          "good": [
+            "love",
+            "travel"
+          ],
+          "mixed": [
+            "work"
+          ],
+          "none": [],
+          "result": "mixed -0.18, 2/2 agree [chinese -0.36, thaiIndian 0]",
+          "split": []
+        },
+        "topics": {
+          "health": "avoid -0.5, 1/2 agree [chinese -1, thaiIndian 0]",
+          "home": "avoid -1, 1/1 agree [chinese -1]",
+          "love": "good 0.5, 1/1 agree [chinese 0.5]",
+          "money": "avoid -0.5, 1/1 agree [chinese -0.5]",
+          "study": "avoid -0.5, 1/2 agree [chinese -1, thaiIndian 0]",
+          "travel": "good 0.5, 1/1 agree [chinese 0.5]",
+          "work": "mixed 0, 2/2 agree [chinese 0, thaiIndian 0]"
+        }
+      },
       "tone": "mixed",
       "year": 2027
     },
@@ -1299,28 +2498,50 @@
           "term": "เสาเดือน 丁未 (月柱) เดือนจีนเริ่มราววันที่ 6",
           "text": "ต้นเดือนเด่นเรื่องเพื่อน หุ้นส่วน และการแข่งขันพอดีๆ ช่วงนี้ต้องออกแรงมากกว่าปกติ ปลายเดือนเด่นเรื่องความคิดสร้างสรรค์ ความสุขใจ และสุขภาพที่ดีขึ้น ช่วงนี้ไปได้ดี มีคนช่วยในเรื่องบ้านและคู่ครอง และเรื่องลูกและแผนข้างหน้า",
           "title": "เรื่องเพื่อนมาก่อน แล้วตามด้วยเรื่องฝีมือ",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "home": 0,
+            "love": 0,
+            "money": 0,
+            "study": 0,
+            "travel": 0,
+            "work": 0
+          }
         },
         {
           "art": "vedic",
           "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
           "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
           "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "study": 0,
+            "work": 0
+          }
         },
         {
           "art": "western",
           "term": "ดาวยูเรนัสจรทำมุมจตุโกณกับดาวอาทิตย์ของคุณ (ดาวจร)",
           "text": "คลื่นความเปลี่ยนแปลงกะทันหัน กดดันตัวตนข้างในของคุณ และกำลังแรงขึ้น",
           "title": "เรื่องที่เด่น: ตัวตนข้างใน",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "work": -1
+          }
         },
         {
           "art": "ninestar",
           "term": "ดาวของคุณอยู่ช่องตรงกลางในผังของเดือน",
           "text": "เรื่องใหญ่ที่เริ่มใหม่ตอนนี้มีความเสี่ยง ควรทำเรื่องที่เริ่มไว้ให้เสร็จและมองเข้าข้างใน",
           "title": "ช่วงจุดเปลี่ยน",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "money": -1,
+            "travel": -1,
+            "work": -1
+          }
         },
         {
           "art": "numerology",
@@ -1334,6 +2555,34 @@
       "hard": 1,
       "label": "กรกฎาคม 2027",
       "month": 7,
+      "together": {
+        "overall": {
+          "avoid": [
+            "work",
+            "money",
+            "travel"
+          ],
+          "good": [],
+          "mixed": [
+            "love",
+            "health",
+            "study",
+            "home"
+          ],
+          "none": [],
+          "result": "mixed -0.4, 2/3 agree [chinese -0.21, thaiIndian 0, western -1]",
+          "split": []
+        },
+        "topics": {
+          "health": "mixed 0, 2/2 agree [chinese 0, thaiIndian 0]",
+          "home": "mixed 0, 1/1 agree [chinese 0]",
+          "love": "mixed 0, 1/1 agree [chinese 0]",
+          "money": "avoid -0.5, 1/1 agree [chinese -0.5]",
+          "study": "mixed 0, 2/2 agree [chinese 0, thaiIndian 0]",
+          "travel": "avoid -0.5, 1/1 agree [chinese -0.5]",
+          "work": "avoid -0.5, 2/3 agree [chinese -0.5, thaiIndian 0, western -1]"
+        }
+      },
       "tone": "mixed",
       "year": 2027
     },
@@ -1344,28 +2593,49 @@
           "term": "เสาเดือน 戊申 (月柱) เดือนจีนเริ่มราววันที่ 6",
           "text": "ต้นเดือนเด่นเรื่องไอเดียใหม่และการหลุดจากกิจวัตรเดิม ปลายเดือนเด่นเรื่องรายได้ที่มั่นคงและความรับผิดชอบ ทั้งสองช่วงไปได้ดี ระวังเรื่องบ้านและคู่ครอง และเรื่องงาน มีคนช่วยในเรื่องบ้านและคู่ครอง",
           "title": "เรื่องไอเดียใหม่มาก่อน แล้วตามด้วยเรื่องเงินประจำ",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "home": 0,
+            "love": 0,
+            "money": 0,
+            "study": 0,
+            "travel": 0,
+            "work": 0
+          }
         },
         {
           "art": "vedic",
           "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
           "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
           "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "study": 0,
+            "work": 0
+          }
         },
         {
           "art": "western",
           "term": "ดาวยูเรนัสจรทำมุมจตุโกณกับดาวอาทิตย์ของคุณ (ดาวจร)",
           "text": "คลื่นความเปลี่ยนแปลงกะทันหัน กดดันตัวตนข้างในของคุณ และกำลังแรงขึ้น",
           "title": "เรื่องที่เด่น: ตัวตนข้างใน",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "work": -1
+          }
         },
         {
           "art": "ninestar",
           "term": "ดาวของคุณอยู่ช่องตะวันตกเฉียงเหนือในผังของเดือน",
           "text": "งานเพิ่มขึ้นและผู้ใหญ่เห็นความพยายามของคุณ เดินหน้าได้ แต่ระวังทำงานหนักเกินไป",
           "title": "ช่วงงานยุ่งและได้ผล",
-          "tone": "good"
+          "tone": "good",
+          "topics": {
+            "health": -1,
+            "work": 2
+          }
         },
         {
           "art": "numerology",
@@ -1379,6 +2649,34 @@
       "hard": 1,
       "label": "สิงหาคม 2027",
       "month": 8,
+      "together": {
+        "overall": {
+          "avoid": [],
+          "good": [],
+          "mixed": [
+            "money",
+            "love",
+            "health",
+            "travel",
+            "study",
+            "home"
+          ],
+          "none": [],
+          "result": "mixed -0.31, 2/3 agree [chinese 0.07, thaiIndian 0, western -1]",
+          "split": [
+            "work"
+          ]
+        },
+        "topics": {
+          "health": "mixed -0.25, 1/2 agree [chinese -0.5, thaiIndian 0]",
+          "home": "mixed 0, 1/1 agree [chinese 0]",
+          "love": "mixed 0, 1/1 agree [chinese 0]",
+          "money": "mixed 0, 1/1 agree [chinese 0]",
+          "study": "mixed 0, 2/2 agree [chinese 0, thaiIndian 0]",
+          "travel": "mixed 0, 1/1 agree [chinese 0]",
+          "work": "split 0, 1/3 agree [chinese 1, thaiIndian 0, western -1]"
+        }
+      },
       "tone": "mixed",
       "year": 2027
     },
@@ -1389,28 +2687,51 @@
           "term": "เสาเดือน 己酉 (月柱) เดือนจีนเริ่มราววันที่ 6",
           "text": "ต้นเดือนเด่นเรื่องความคิดสร้างสรรค์ ความสุขใจ และสุขภาพที่ดีขึ้น ปลายเดือนเด่นเรื่องโอกาส รายได้เสริม และชีวิตสังคมที่คึกคัก ทั้งสองช่วงไปได้ดี มีคนช่วยในเรื่องบ้านและคู่ครอง และเรื่องครอบครัวและผู้ใหญ่",
           "title": "เรื่องฝีมือมาก่อน แล้วตามด้วยเรื่องโอกาส",
-          "tone": "good"
+          "tone": "good",
+          "topics": {
+            "health": 1,
+            "home": 1,
+            "love": 1,
+            "money": 2,
+            "study": 2,
+            "travel": 1,
+            "work": 1
+          }
         },
         {
           "art": "vedic",
           "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
           "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
           "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "study": 0,
+            "work": 0
+          }
         },
         {
           "art": "western",
           "term": "ดาวยูเรนัสจรทำมุมจตุโกณกับดาวอาทิตย์ของคุณ ดาวพฤหัสบดีจรเล็งดาวอาทิตย์ของคุณ และดาวพฤหัสบดีจรเล็งดาวพุธของคุณ (ดาวจร)",
           "text": "คลื่นความเปลี่ยนแปลงกะทันหัน กดดันตัวตนข้างในของคุณ แต่เริ่มจางลงแล้ว ช่วงเติบโตและมีโชค มาทดสอบตัวตนข้างในของคุณ มักผ่านคนรอบตัว แต่เริ่มจางลงแล้ว ช่วงเติบโตและมีโชค มาทดสอบความคิดของคุณ มักผ่านคนรอบตัว และกำลังแรงขึ้น",
           "title": "เรื่องที่เด่น: ตัวตนข้างใน และความคิด",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "study": 0,
+            "travel": 0,
+            "work": -1
+          }
         },
         {
           "art": "ninestar",
           "term": "ดาวของคุณอยู่ช่องตะวันตกในผังของเดือน",
           "text": "เงินและความสนุกมาง่ายขึ้น และมีโอกาสเรื่องความรัก สนุกได้ แต่คุมการใช้เงินไว้",
           "title": "ช่วงเก็บเกี่ยวและความสนุก",
-          "tone": "good"
+          "tone": "good",
+          "topics": {
+            "love": 2,
+            "money": 2
+          }
         },
         {
           "art": "numerology",
@@ -1424,6 +2745,34 @@
       "hard": 1,
       "label": "กันยายน 2027",
       "month": 9,
+      "together": {
+        "overall": {
+          "avoid": [],
+          "good": [
+            "money",
+            "love",
+            "health",
+            "travel",
+            "study",
+            "home"
+          ],
+          "mixed": [],
+          "none": [],
+          "result": "mixed 0.34, 2/3 agree [chinese 1.36, thaiIndian 0, western -0.33]",
+          "split": [
+            "work"
+          ]
+        },
+        "topics": {
+          "health": "good 0.5, 1/2 agree [chinese 1, thaiIndian 0]",
+          "home": "good 1, 1/1 agree [chinese 1]",
+          "love": "veryGood 1.5, 1/1 agree [chinese 1.5]",
+          "money": "veryGood 2, 1/1 agree [chinese 2]",
+          "study": "good 0.67, 1/3 agree [chinese 2, thaiIndian 0, western 0]",
+          "travel": "good 0.5, 1/2 agree [chinese 1, western 0]",
+          "work": "split 0, 1/3 agree [chinese 1, thaiIndian 0, western -1]"
+        }
+      },
       "tone": "mixed",
       "year": 2027
     },
@@ -1434,28 +2783,49 @@
           "term": "เสาเดือน 庚戌 (月柱) เดือนจีนเริ่มราววันที่ 6",
           "text": "ต้นเดือนเด่นเรื่องรายได้ที่มั่นคงและความรับผิดชอบ ปลายเดือนเด่นเรื่องไอเดียใหม่และการหลุดจากกิจวัตรเดิม ทั้งสองช่วงไปได้ดี ระวังเรื่องครอบครัวและผู้ใหญ่ มีคนช่วยในเรื่องงาน และเรื่องลูกและแผนข้างหน้า",
           "title": "เรื่องเงินประจำมาก่อน แล้วตามด้วยเรื่องไอเดียใหม่",
-          "tone": "good"
+          "tone": "good",
+          "topics": {
+            "health": 1,
+            "home": 1,
+            "love": 1,
+            "money": 2,
+            "study": 2,
+            "travel": 1,
+            "work": 1
+          }
         },
         {
           "art": "vedic",
           "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
           "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
           "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "study": 0,
+            "work": 0
+          }
         },
         {
           "art": "western",
           "term": "ดาวยูเรนัสจรทำมุมจตุโกณกับดาวอาทิตย์ของคุณ (ดาวจร)",
           "text": "คลื่นความเปลี่ยนแปลงกะทันหัน กดดันตัวตนข้างในของคุณ แต่เริ่มจางลงแล้ว",
           "title": "เรื่องที่เด่น: ตัวตนข้างใน",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "work": -1
+          }
         },
         {
           "art": "ninestar",
           "term": "ดาวของคุณอยู่ช่องตะวันออกเฉียงเหนือในผังของเดือน",
           "text": "งาน บ้าน หรือแผนอาจขยับเมื่อเรื่องเก่าจบลง มองว่าเป็นการเริ่มใหม่ดีกว่ายึดของเดิมไว้",
           "title": "ช่วงเปลี่ยนแปลง",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "home": 0,
+            "work": 0
+          }
         },
         {
           "art": "numerology",
@@ -1469,6 +2839,34 @@
       "hard": 1,
       "label": "ตุลาคม 2027",
       "month": 10,
+      "together": {
+        "overall": {
+          "avoid": [],
+          "good": [
+            "money",
+            "love",
+            "health",
+            "travel",
+            "study",
+            "home"
+          ],
+          "mixed": [
+            "work"
+          ],
+          "none": [],
+          "result": "split 0.05, 1/3 agree [chinese 1.14, thaiIndian 0, western -1]",
+          "split": []
+        },
+        "topics": {
+          "health": "good 0.5, 1/2 agree [chinese 1, thaiIndian 0]",
+          "home": "good 0.5, 1/1 agree [chinese 0.5]",
+          "love": "good 1, 1/1 agree [chinese 1]",
+          "money": "veryGood 2, 1/1 agree [chinese 2]",
+          "study": "good 1, 1/2 agree [chinese 2, thaiIndian 0]",
+          "travel": "good 1, 1/1 agree [chinese 1]",
+          "work": "mixed -0.17, 1/3 agree [chinese 0.5, thaiIndian 0, western -1]"
+        }
+      },
       "tone": "mixed",
       "year": 2027
     },
@@ -1479,28 +2877,48 @@
           "term": "เสาเดือน 辛亥 (月柱) เดือนจีนเริ่มราววันที่ 6",
           "text": "ต้นเดือนเด่นเรื่องโอกาส รายได้เสริม และชีวิตสังคมที่คึกคัก ปลายเดือนเด่นเรื่องการได้รับการยอมรับ การเลื่อนตำแหน่ง และพันธะต่างๆ ทั้งสองช่วงไปได้ดี ระวังเรื่องบ้านและคู่ครอง และเรื่องงาน มีคนช่วยในเรื่องงาน และเรื่องลูกและแผนข้างหน้า",
           "title": "เรื่องโอกาสมาก่อน แล้วตามด้วยเรื่องตำแหน่ง",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "home": 0,
+            "love": 0,
+            "money": 0,
+            "study": 0,
+            "travel": 0,
+            "work": 0
+          }
         },
         {
           "art": "vedic",
           "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
           "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
           "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "study": 0,
+            "work": 0
+          }
         },
         {
           "art": "western",
           "term": "ดาวยูเรนัสจรทำมุมจตุโกณกับดาวอาทิตย์ของคุณ (ดาวจร)",
           "text": "คลื่นความเปลี่ยนแปลงกะทันหัน กดดันตัวตนข้างในของคุณ แต่เริ่มจางลงแล้ว",
           "title": "เรื่องที่เด่น: ตัวตนข้างใน",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "work": -1
+          }
         },
         {
           "art": "ninestar",
           "term": "ดาวของคุณอยู่ช่องใต้ในผังของเดือน",
           "text": "คนเห็นคุณมากขึ้นทั้งด้านดีและไม่ดี และเรื่องที่ซ่อนไว้จะถูกเปิดเผย ซื่อตรงไว้และเลี่ยงการทะเลาะ",
           "title": "ช่วงอยู่ในสายตาคน",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "work": 1
+          }
         },
         {
           "art": "numerology",
@@ -1514,6 +2932,33 @@
       "hard": 1,
       "label": "พฤศจิกายน 2027",
       "month": 11,
+      "together": {
+        "overall": {
+          "avoid": [],
+          "good": [],
+          "mixed": [
+            "work",
+            "money",
+            "love",
+            "health",
+            "travel",
+            "study",
+            "home"
+          ],
+          "none": [],
+          "result": "mixed -0.31, 2/3 agree [chinese 0.07, thaiIndian 0, western -1]",
+          "split": []
+        },
+        "topics": {
+          "health": "mixed 0, 2/2 agree [chinese 0, thaiIndian 0]",
+          "home": "mixed 0, 1/1 agree [chinese 0]",
+          "love": "mixed 0, 1/1 agree [chinese 0]",
+          "money": "mixed 0, 1/1 agree [chinese 0]",
+          "study": "mixed 0, 2/2 agree [chinese 0, thaiIndian 0]",
+          "travel": "mixed 0, 1/1 agree [chinese 0]",
+          "work": "mixed -0.17, 1/3 agree [chinese 0.5, thaiIndian 0, western -1]"
+        }
+      },
       "tone": "mixed",
       "year": 2027
     },
@@ -1524,28 +2969,50 @@
           "term": "เสาเดือน 壬子 (月柱) เดือนจีนเริ่มราววันที่ 6",
           "text": "ต้นเดือนเด่นเรื่องการได้รับการยอมรับ การเลื่อนตำแหน่ง และพันธะต่างๆ ปลายเดือนเด่นเรื่องบททดสอบใหญ่และโอกาสได้เป็นผู้นำ ทั้งสองช่วงไปได้ดี ระวังเรื่องลูกและแผนข้างหน้า มีคนช่วยในเรื่องบ้านและคู่ครอง และเรื่องครอบครัวและผู้ใหญ่",
           "title": "เรื่องตำแหน่งมาก่อน แล้วตามด้วยเรื่องแรงกดดัน",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "home": 0,
+            "love": 0,
+            "money": 0,
+            "study": 0,
+            "travel": 0,
+            "work": 0
+          }
         },
         {
           "art": "vedic",
           "term": "มหาทศาดาวอาทิตย์ อันตรทศาดาวพุธ (วิมโศตรี)",
           "text": "ไปจนถึง 3 ม.ค. 2028 เรื่องเด่นคือการเรียน งานเขียน การค้า และการสร้างเครือข่าย ลงคอร์สเรียน จดทุกอย่าง และอ่านสัญญาสองรอบ",
           "title": "ช่วงการก้าวขึ้นมาให้คนเห็น มีเรื่องการเรียนรู้และการติดต่อผู้คนแทรกเข้ามา",
-          "tone": "mixed"
+          "tone": "mixed",
+          "topics": {
+            "health": 0,
+            "study": 0,
+            "work": 0
+          }
         },
         {
           "art": "western",
           "term": "ไม่มีดาวเดินช้าทำมุมใกล้กับดาวส่วนตัวของคุณ",
           "text": "ไม่มีแรงใหญ่จากข้างนอกมากระทบ เดือนนี้จึงไปตามแรงของคุณเอง",
           "title": "เดือนที่นิ่ง",
-          "tone": "neutral"
+          "tone": "neutral",
+          "topics": {}
         },
         {
           "art": "ninestar",
           "term": "ดาวของคุณอยู่ช่องเหนือในผังของเดือน",
           "text": "งานคืบช้า ควรพัก เรียน และวางแผน เหมาะกับความรักแบบเงียบ ๆ และการทำงานกับใจตัวเอง",
           "title": "ช่วงเงียบและแรงน้อย",
-          "tone": "hard"
+          "tone": "hard",
+          "topics": {
+            "health": -1,
+            "love": 1,
+            "money": -1,
+            "study": 1,
+            "work": -1
+          }
         },
         {
           "art": "numerology",
@@ -1559,8 +3026,41 @@
       "hard": 1,
       "label": "ธันวาคม 2027",
       "month": 12,
-      "tone": "hard",
+      "together": {
+        "overall": {
+          "avoid": [
+            "money"
+          ],
+          "good": [
+            "love"
+          ],
+          "mixed": [
+            "work",
+            "health",
+            "travel",
+            "study",
+            "home"
+          ],
+          "none": [],
+          "result": "mixed -0.04, 2/2 agree [chinese -0.07, thaiIndian 0]",
+          "split": []
+        },
+        "topics": {
+          "health": "mixed -0.25, 1/2 agree [chinese -0.5, thaiIndian 0]",
+          "home": "mixed 0, 1/1 agree [chinese 0]",
+          "love": "good 0.5, 1/1 agree [chinese 0.5]",
+          "money": "avoid -0.5, 1/1 agree [chinese -0.5]",
+          "study": "mixed 0.25, 1/2 agree [chinese 0.5, thaiIndian 0]",
+          "travel": "mixed 0, 1/1 agree [chinese 0]",
+          "work": "mixed -0.25, 1/2 agree [chinese -0.5, thaiIndian 0]"
+        }
+      },
+      "tone": "mixed",
       "year": 2027
     }
-  ]
+  ],
+  "opts": {
+    "own": null,
+    "timeKnown": false
+  }
 }

@@ -11,6 +11,9 @@
       "native": "合婚",
       "points": [
         {
+          "about": [
+            "passion"
+          ],
           "plain": "You are naturally drawn to each other: your core elements fit together.",
           "term": "day masters 辛 + 丙: 天干五合, making Water",
           "text": "The day masters 辛 and 丙 combine (天干五合, making Water): a natural pull towards each other.",
@@ -18,6 +21,9 @@
           "weight": 14
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "London 1987 brings order to Po's life.",
           "term": "Ten Gods: London 1987 is Po's Direct Officer 正官",
           "text": "To Po, London 1987's day master is Direct Officer 正官: London 1987 brings order to Po's life.",
@@ -25,6 +31,9 @@
           "weight": 2
         },
         {
+          "about": [
+            "money"
+          ],
           "plain": "London 1987 feels responsible for Po.",
           "term": "Ten Gods: Po is London 1987's Direct Wealth 正财",
           "text": "To London 1987, Po's day master is Direct Wealth 正财: London 1987 feels responsible for Po.",
@@ -32,6 +41,9 @@
           "weight": 2
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "London 1987 brings more of what Po already has too much of, so Po can feel crowded or drained.",
           "term": "London 1987's strongest element, Earth 土, is too much for Po (忌神)",
           "text": "London 1987's chart is rich in Earth 土, which Po's chart already has too much of: Po can feel crowded or drained.",
@@ -40,6 +52,9 @@
           "weight": -6
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "Po brings more of what London 1987 already has too much of, so London 1987 can feel crowded or drained.",
           "term": "Po's strongest element, Earth 土, is too much for London 1987 (忌神)",
           "text": "Po's chart is rich in Earth 土, which London 1987's chart already has too much of: London 1987 can feel crowded or drained.",
@@ -48,6 +63,9 @@
           "weight": -6
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "By your birth-year animals, the Dog and the Rabbit, you bond very closely.",
           "term": "year branches 戌 + 卯: 六合",
           "text": "Birth-year animals 戌 Dog and 卯 Rabbit combine (六合): the closest bond two branches can make.",
@@ -56,7 +74,12 @@
         }
       ],
       "score": 62,
-      "tone": "good"
+      "tone": "good",
+      "topics": {
+        "family": -0.5,
+        "money": 0.5,
+        "passion": 2
+      }
     },
     {
       "art": "ziwei",
@@ -66,6 +89,9 @@
       "native": "合盤",
       "points": [
         {
+          "about": [
+            "talking"
+          ],
           "plain": "London 1987 brings Po luck and money when it comes to friendships.",
           "term": "丁 turns 太陰 into 化祿, in Po's 交友 palace",
           "text": "London 1987's birth-year stem 丁 turns 太陰 into 化祿 (blessing and money) in Po's 交友 palace (friends).",
@@ -73,6 +99,9 @@
           "weight": 3
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "London 1987 gives Po more drive and more say when it comes to children.",
           "term": "丁 turns 天同 into 化權, in Po's 子女 palace",
           "text": "London 1987's birth-year stem 丁 turns 天同 into 化權 (power) in Po's 子女 palace (children).",
@@ -80,6 +109,9 @@
           "weight": 4
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "London 1987 can be a source of worry for Po when it comes to health.",
           "term": "丁 turns 巨門 into 化忌, in Po's 疾厄 palace",
           "text": "London 1987's birth-year stem 丁 turns 巨門 into 化忌 (trouble and worry) in Po's 疾厄 palace (health).",
@@ -88,6 +120,9 @@
           "weight": -2
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "Po brings London 1987 luck and money when it comes to children. This is where it counts for this bond.",
           "term": "甲 turns 廉貞 into 化祿, in London 1987's 子女 palace",
           "text": "Po's birth-year stem 甲 turns 廉貞 into 化祿 (blessing and money) in London 1987's 子女 palace (children). Po brings London 1987 luck where it counts.",
@@ -95,6 +130,9 @@
           "weight": 10
         },
         {
+          "about": [
+            "passion"
+          ],
           "plain": "Po can be a source of worry for London 1987 when it comes to peace of mind.",
           "term": "甲 turns 太陽 into 化忌, in London 1987's 福德 palace",
           "text": "Po's birth-year stem 甲 turns 太陽 into 化忌 (trouble and worry) in London 1987's 福德 palace (wellbeing).",
@@ -104,7 +142,12 @@
         }
       ],
       "score": 57,
-      "tone": "mixed"
+      "tone": "mixed",
+      "topics": {
+        "family": 2,
+        "passion": -1.5,
+        "talking": 0.5
+      }
     },
     {
       "art": "flyingstars",
@@ -114,6 +157,10 @@
       "native": "八宅",
       "points": [
         {
+          "about": [
+            "family",
+            "passion"
+          ],
           "plain": "Your personal feng shui numbers make a good pair for love, harmony at home and a long life together.",
           "term": "Gua 6 + 2: 延年 Long Life, 八宅",
           "text": "Po is Gua 6 and London 1987 is Gua 2: they meet as 延年 (Long Life), the star of relationships, harmony at home and long life.",
@@ -121,6 +168,9 @@
           "weight": 18
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "The same directions suit you both, so a shared home or desk is easy to set up.",
           "term": "both West group, 西四命",
           "text": "Both are in the West group, so the same directions suit you both.",
@@ -135,12 +185,17 @@
         }
       ],
       "score": 74,
-      "tone": "good"
+      "tone": "good",
+      "topics": {
+        "family": 2,
+        "passion": 2
+      }
     },
     {
       "art": "ninestar",
       "headline": "Some ease, some effort",
       "method": "the elements of the two main stars and the two month stars",
+      "mood": true,
       "name": "Nine Star Ki",
       "native": "相性",
       "points": [
@@ -171,6 +226,9 @@
       "native": "궁합",
       "points": [
         {
+          "about": [
+            "family"
+          ],
           "plain": "By your birth-year animals, the Dog and the Rabbit, you bond very closely.",
           "term": "겉궁합 (outer match): 술(戌) 개띠 + 묘(卯) 토끼띠, 육합(六合)",
           "text": "겉궁합 (the outer match, by birth-year animal): 술(戌) 개띠 and 묘(卯) 토끼띠 are 육합(六合).",
@@ -178,6 +236,10 @@
           "weight": 10
         },
         {
+          "about": [
+            "passion",
+            "talking"
+          ],
           "plain": "Deep down you are naturally close: your core elements fit together.",
           "term": "속궁합 (inner match): day stems 신(辛) + 병(丙), 천간합 (天干合)",
           "text": "속궁합 (the inner match, by day pillar): the day stems 신(辛) and 병(丙) form 천간합 (天干合), a close natural bond.",
@@ -185,6 +247,10 @@
           "weight": 12
         },
         {
+          "about": [
+            "money",
+            "family"
+          ],
           "plain": "London 1987 feeds what wears Po down.",
           "term": "London 1987's strongest element 토(土) is Po's 구신",
           "text": "London 1987's chart is strongest in 토(土), Po's 구신 (feeds what works against).",
@@ -193,6 +259,10 @@
           "weight": -4
         },
         {
+          "about": [
+            "money",
+            "family"
+          ],
           "plain": "Po feeds what wears London 1987 down.",
           "term": "Po's strongest element 토(土) is London 1987's 구신",
           "text": "Po's chart is strongest in 토(土), London 1987's 구신 (feeds what works against).",
@@ -202,7 +272,13 @@
         }
       ],
       "score": 64,
-      "tone": "good"
+      "tone": "good",
+      "topics": {
+        "family": 0.5,
+        "money": -1.5,
+        "passion": 2,
+        "talking": 2
+      }
     },
     {
       "art": "thai",
@@ -212,6 +288,10 @@
       "native": "ดวงคู่",
       "points": [
         {
+          "about": [
+            "talking",
+            "passion"
+          ],
           "plain": "Your birth days make a friendly pair: you help each other.",
           "term": "คู่มิตร: Friday ศุกร์, Tuesday อังคาร",
           "text": "Born on Venus (ศุกร์) and Mars (อังคาร): คู่มิตร, the two planets are friends.",
@@ -219,6 +299,10 @@
           "weight": 15
         },
         {
+          "about": [
+            "money",
+            "passion"
+          ],
           "plain": "London 1987 brings Po luck and good fortune.",
           "term": "ทักษา: London 1987's birth day is Po's ศรี",
           "text": "In Po's ทักษา, London 1987's birth day falls on ศรี (luck and charm): London 1987 brings luck and good fortune.",
@@ -226,6 +310,9 @@
           "weight": 10
         },
         {
+          "about": [
+            "money"
+          ],
           "plain": "Po and London 1987 work hard together.",
           "term": "ทักษา: Po's birth day is London 1987's อุตสาหะ",
           "text": "In London 1987's ทักษา, Po's birth day falls on อุตสาหะ (effort and work): Po makes for hard work together.",
@@ -233,6 +320,10 @@
           "weight": 3
         },
         {
+          "about": [
+            "talking",
+            "passion"
+          ],
           "plain": "In how you come across, you have little in common.",
           "term": "ลัคนา rising signs: Taurus พฤษภ + Gemini มิถุน, 2/12",
           "text": "Rising signs (ลัคนา): Po Taurus (พฤษภ), London 1987 Gemini (มิถุน), next to each other (two and twelve): little in common.",
@@ -242,7 +333,12 @@
         }
       ],
       "score": 75,
-      "tone": "good"
+      "tone": "good",
+      "topics": {
+        "money": 2,
+        "passion": 2,
+        "talking": 2
+      }
     },
     {
       "art": "vedic",
@@ -327,7 +423,13 @@
         }
       ],
       "score": 53,
-      "tone": "mixed"
+      "tone": "mixed",
+      "topics": {
+        "family": -1.5,
+        "money": 2,
+        "passion": 0.5,
+        "talking": 0
+      }
     },
     {
       "art": "western",
@@ -337,6 +439,9 @@
       "native": "☉ ☽",
       "points": [
         {
+          "about": [
+            "passion"
+          ],
           "plain": "Po's drive flows easily with London 1987's way of loving.",
           "term": "Mars trine Venus, 0.3°",
           "text": "Po's Mars flows with London 1987's Venus (trine, 0.3° from exact).",
@@ -344,6 +449,10 @@
           "weight": 12
         },
         {
+          "about": [
+            "family",
+            "passion"
+          ],
           "plain": "Po's outward manner gets on well with London 1987's emotional side.",
           "term": "rising sign sextile Moon, 0.5°",
           "text": "Po's rising sign helps London 1987's Moon (sextile, 0.5° from exact).",
@@ -351,6 +460,10 @@
           "weight": 7
         },
         {
+          "about": [
+            "family",
+            "passion"
+          ],
           "plain": "Po's core self is bound up with London 1987's emotional side.",
           "term": "Sun conjunction Moon, 6.2°",
           "text": "Po's Sun meets London 1987's Moon (conjunction, 6.2° from exact).",
@@ -358,6 +471,10 @@
           "weight": 7
         },
         {
+          "about": [
+            "family",
+            "passion"
+          ],
           "plain": "Po's emotional side gets on well with London 1987's outward manner.",
           "term": "Moon sextile rising sign, 1.9°",
           "text": "Po's Moon helps London 1987's rising sign (sextile, 1.9° from exact).",
@@ -365,6 +482,9 @@
           "weight": 7
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "Po's sense of duty flows easily with London 1987's core self.",
           "term": "Saturn trine Sun, 2.2°",
           "text": "Po's Saturn flows with London 1987's Sun (trine, 2.2° from exact).",
@@ -372,6 +492,9 @@
           "weight": 6
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "Po's core self flows easily with London 1987's sense of duty.",
           "term": "Sun trine Saturn, 6.1°",
           "text": "Po's Sun flows with London 1987's Saturn (trine, 6.1° from exact).",
@@ -379,6 +502,10 @@
           "weight": 5
         },
         {
+          "about": [
+            "money",
+            "family"
+          ],
           "plain": "Po's generosity is bound up with London 1987's core self.",
           "term": "Jupiter conjunction Sun, 0.7°",
           "text": "Po's Jupiter meets London 1987's Sun (conjunction, 0.7° from exact).",
@@ -386,6 +513,10 @@
           "weight": 5
         },
         {
+          "about": [
+            "family",
+            "money"
+          ],
           "plain": "Po's core self is bound up with London 1987's generosity.",
           "term": "Sun conjunction Jupiter, 2.4°",
           "text": "Po's Sun meets London 1987's Jupiter (conjunction, 2.4° from exact).",
@@ -400,6 +531,9 @@
           "weight": -4
         },
         {
+          "about": [
+            "talking"
+          ],
           "plain": "Your emotional needs suit each other.",
           "term": "Moon signs: Air and Fire",
           "text": "Moons in Air and Fire signs, elements that feed each other.",
@@ -408,12 +542,19 @@
         }
       ],
       "score": 100,
-      "tone": "good"
+      "tone": "good",
+      "topics": {
+        "family": 2,
+        "money": 1.5,
+        "passion": 2,
+        "talking": 0.5
+      }
     },
     {
       "art": "numerology",
       "headline": "A good match",
       "method": "Life Path and birthday numbers, name numbers where saved, and this year’s Personal Years",
+      "mood": true,
       "name": "Numerology",
       "native": "1–9",
       "points": [
@@ -469,6 +610,9 @@
       "weight": -12
     },
     {
+      "about": [
+        "passion"
+      ],
       "art": "Zi Wei",
       "plain": "Po can be a source of worry for London 1987 when it comes to peace of mind.",
       "term": "甲 turns 太陽 into 化忌, in London 1987's 福德 palace",
@@ -487,6 +631,9 @@
       "weight": -8
     },
     {
+      "about": [
+        "family"
+      ],
       "art": "Bazi",
       "plain": "London 1987 brings more of what Po already has too much of, so Po can feel crowded or drained.",
       "term": "London 1987's strongest element, Earth 土, is too much for Po (忌神)",
@@ -503,6 +650,10 @@
   "skipped": [],
   "strengths": [
     {
+      "about": [
+        "family",
+        "passion"
+      ],
       "art": "Feng shui",
       "plain": "Your personal feng shui numbers make a good pair for love, harmony at home and a long life together.",
       "term": "Gua 6 + 2: 延年 Long Life, 八宅",
@@ -511,6 +662,10 @@
       "weight": 18
     },
     {
+      "about": [
+        "talking",
+        "passion"
+      ],
       "art": "Thai",
       "plain": "Your birth days make a friendly pair: you help each other.",
       "term": "คู่มิตร: Friday ศุกร์, Tuesday อังคาร",
@@ -519,6 +674,9 @@
       "weight": 15
     },
     {
+      "about": [
+        "passion"
+      ],
       "art": "Bazi",
       "plain": "You are naturally drawn to each other: your core elements fit together.",
       "term": "day masters 辛 + 丙: 天干五合, making Water",
@@ -535,6 +693,13 @@
       "weight": 14
     }
   ],
+  "together": {
+    "family": "split 0.48, 3/4 agree [chinese 0.93, korean 0.5, thaiIndian -1.5, western 2]",
+    "money": "good 0.59, 2/4 agree [chinese 0.17, korean -1.5, thaiIndian 2, western 1.67]",
+    "overall": "veryGood 1.38, 4/4 agree [chinese 0.75, korean 1.5, thaiIndian 1.25, western 2]",
+    "passion": "veryGood 1.47, 4/4 agree [chinese 0.64, korean 2, thaiIndian 1.25, western 2]",
+    "talking": "good 1.04, 3/4 agree [chinese 0.17, korean 2, thaiIndian 1, western 1]"
+  },
   "tone": "good"
 }
 
@@ -624,6 +789,9 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
       "native": "合婚",
       "points": [
         {
+          "about": [
+            "passion"
+          ],
           "plain": "ดึงดูดกันเองโดยธรรมชาติ ธาตุหลักของทั้งคู่เข้ากันพอดี",
           "term": "ธาตุประจำตัว 辛 กับ 丙 เป็น 天干五合 (รวมเป็นธาตุน้ำ)",
           "text": "ธาตุประจำตัว 辛 กับ 丙 ประสานกัน (天干五合 รวมเป็นธาตุน้ำ) ดึงดูดกันเองโดยธรรมชาติ",
@@ -631,6 +799,9 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
           "weight": 14
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "London 1987 ทำให้ชีวิตของ Po เป็นระเบียบขึ้น",
           "term": "สิบเทพ: London 1987 เป็นอำนาจตรง (正官) ของ Po",
           "text": "สำหรับ Po ธาตุประจำตัวของ London 1987 เป็นอำนาจตรง (正官) London 1987 ทำให้ชีวิตของ Po เป็นระเบียบขึ้น",
@@ -638,6 +809,9 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
           "weight": 2
         },
         {
+          "about": [
+            "money"
+          ],
           "plain": "London 1987 รู้สึกว่าต้องรับผิดชอบ Po",
           "term": "สิบเทพ: Po เป็นทรัพย์ประจำ (正财) ของ London 1987",
           "text": "สำหรับ London 1987 ธาตุประจำตัวของ Po เป็นทรัพย์ประจำ (正财) London 1987 รู้สึกว่าต้องรับผิดชอบ Po",
@@ -645,6 +819,9 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
           "weight": 2
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "London 1987 มีสิ่งที่ Po มีเกินอยู่แล้ว Po จึงอาจรู้สึกอึดอัดหรือหมดแรง",
           "term": "ธาตุเด่นของ London 1987 คือธาตุดิน (土) ธาตุที่ดวงของ Po มีเกิน (忌神)",
           "text": "ดวงของ London 1987 มีธาตุดิน (土) มาก ซึ่งดวงของ Po มีเกินอยู่แล้ว Po อาจรู้สึกอึดอัดหรือหมดแรง",
@@ -653,6 +830,9 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
           "weight": -6
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "Po มีสิ่งที่ London 1987 มีเกินอยู่แล้ว London 1987 จึงอาจรู้สึกอึดอัดหรือหมดแรง",
           "term": "ธาตุเด่นของ Po คือธาตุดิน (土) ธาตุที่ดวงของ London 1987 มีเกิน (忌神)",
           "text": "ดวงของ Po มีธาตุดิน (土) มาก ซึ่งดวงของ London 1987 มีเกินอยู่แล้ว London 1987 อาจรู้สึกอึดอัดหรือหมดแรง",
@@ -661,6 +841,9 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
           "weight": -6
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "ปีเกิดของทั้งคู่ (ปีจอกับปีเถาะ) ผูกพันกันแน่นมาก",
           "term": "กิ่งปี 戌 กับ 卯 六合",
           "text": "นักษัตรปีเกิด 戌 (จอ) กับ 卯 (เถาะ) ประสานกัน (六合) เป็นสายสัมพันธ์ที่แน่นที่สุดที่กิ่งสองกิ่งจะมีได้",
@@ -669,7 +852,12 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
         }
       ],
       "score": 62,
-      "tone": "good"
+      "tone": "good",
+      "topics": {
+        "family": -0.5,
+        "money": 0.5,
+        "passion": 2
+      }
     },
     {
       "art": "ziwei",
@@ -679,6 +867,9 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
       "native": "合盤",
       "points": [
         {
+          "about": [
+            "talking"
+          ],
           "plain": "London 1987 นำโชคและเงินทองมาให้ Po ในเรื่องเพื่อน",
           "term": "ก้าน 丁 ทำให้ 太陰 เป็น 化祿 ในตำหนัก交友ของ Po",
           "text": "ก้านปีเกิด 丁 ของ London 1987 ทำให้ดาว 太陰 เป็น 化祿 (ลาภและเงินทอง) ในตำหนัก交友 (มิตรสหาย) ของ Po",
@@ -686,6 +877,9 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
           "weight": 3
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "London 1987 ทำให้ Po มีแรงและมีเสียงมากขึ้นในเรื่องลูก",
           "term": "ก้าน 丁 ทำให้ 天同 เป็น 化權 ในตำหนัก子女ของ Po",
           "text": "ก้านปีเกิด 丁 ของ London 1987 ทำให้ดาว 天同 เป็น 化權 (อำนาจ) ในตำหนัก子女 (บุตร) ของ Po",
@@ -693,6 +887,9 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
           "weight": 4
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "London 1987 อาจทำให้ Po กังวลในเรื่องสุขภาพ",
           "term": "ก้าน 丁 ทำให้ 巨門 เป็น 化忌 ในตำหนัก疾厄ของ Po",
           "text": "ก้านปีเกิด 丁 ของ London 1987 ทำให้ดาว 巨門 เป็น 化忌 (อุปสรรคและความกังวล) ในตำหนัก疾厄 (สุขภาพ) ของ Po",
@@ -701,6 +898,9 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
           "weight": -2
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "Po นำโชคและเงินทองมาให้ London 1987 ในเรื่องลูก และเป็นเรื่องที่สำคัญกับความสัมพันธ์แบบนี้",
           "term": "ก้าน 甲 ทำให้ 廉貞 เป็น 化祿 ในตำหนัก子女ของ London 1987",
           "text": "ก้านปีเกิด 甲 ของ Po ทำให้ดาว 廉貞 เป็น 化祿 (ลาภและเงินทอง) ในตำหนัก子女 (บุตร) ของ London 1987 Po นำโชคมาให้ London 1987 ในเรื่องที่สำคัญ",
@@ -708,6 +908,9 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
           "weight": 10
         },
         {
+          "about": [
+            "passion"
+          ],
           "plain": "Po อาจทำให้ London 1987 กังวลในเรื่องความสบายใจ",
           "term": "ก้าน 甲 ทำให้ 太陽 เป็น 化忌 ในตำหนัก福德ของ London 1987",
           "text": "ก้านปีเกิด 甲 ของ Po ทำให้ดาว 太陽 เป็น 化忌 (อุปสรรคและความกังวล) ในตำหนัก福德 (ความสุข) ของ London 1987",
@@ -717,7 +920,12 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
         }
       ],
       "score": 57,
-      "tone": "mixed"
+      "tone": "mixed",
+      "topics": {
+        "family": 2,
+        "passion": -1.5,
+        "talking": 0.5
+      }
     },
     {
       "art": "flyingstars",
@@ -727,6 +935,10 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
       "native": "八宅",
       "points": [
         {
+          "about": [
+            "family",
+            "passion"
+          ],
           "plain": "เลขฮวงจุ้ยประจำตัวของทั้งคู่เป็นคู่ที่ดี หนุนเรื่องความรัก ความกลมเกลียวในบ้าน และการอยู่ด้วยกันยืนยาว",
           "term": "กัว 6 กับ 2 เป็น 延年 (อายุยืน) 八宅",
           "text": "Po เป็นกัว 6 และ London 1987 เป็นกัว 2 เจอกันเป็น 延年 (อายุยืน) ดาวแห่งความสัมพันธ์ ความกลมเกลียวในบ้าน และอายุยืน",
@@ -734,6 +946,9 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
           "weight": 18
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "ทิศที่เหมาะกับทั้งคู่เป็นชุดเดียวกัน จัดบ้านหรือโต๊ะทำงานร่วมกันได้ง่าย",
           "term": "ทั้งคู่อยู่กลุ่มตะวันตก (西四命)",
           "text": "ทั้งคู่อยู่กลุ่มตะวันตก ทิศที่เหมาะจึงเป็นชุดเดียวกัน",
@@ -748,12 +963,17 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
         }
       ],
       "score": 74,
-      "tone": "good"
+      "tone": "good",
+      "topics": {
+        "family": 2,
+        "passion": 2
+      }
     },
     {
       "art": "ninestar",
       "headline": "มีทั้งเรื่องที่ง่ายและเรื่องที่ต้องออกแรง",
       "method": "ธาตุของดาวประจำปีเกิดและดาวประจำเดือนเกิดของทั้งคู่",
+      "mood": true,
       "name": "ดาวเก้าดวง",
       "native": "相性",
       "points": [
@@ -784,6 +1004,9 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
       "native": "궁합",
       "points": [
         {
+          "about": [
+            "family"
+          ],
           "plain": "ปีเกิดของทั้งคู่ (ปีจอกับปีเถาะ) ผูกพันกันแน่นมาก",
           "term": "겉궁합 (ดวงคู่ภายนอก) 술(戌) 개띠 กับ 묘(卯) 토끼띠 เป็น 육합(六合)",
           "text": "겉궁합 (ดวงคู่ภายนอก ดูจากนักษัตรปีเกิด) 술(戌) 개띠 กับ 묘(卯) 토끼띠 เป็น 육합(六合)",
@@ -791,6 +1014,10 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
           "weight": 10
         },
         {
+          "about": [
+            "passion",
+            "talking"
+          ],
           "plain": "ลึก ๆ แล้วใกล้ชิดกันเองโดยธรรมชาติ ธาตุหลักของทั้งคู่เข้ากันพอดี",
           "term": "속궁합 (ดวงคู่ภายใน) ก้านวัน 신(辛) กับ 병(丙) เป็น 천간합 (天干合)",
           "text": "속궁합 (ดวงคู่ภายใน ดูจากเสาวัน) ก้านวัน 신(辛) กับ 병(丙) เป็น 천간합 (天干合) ผูกพันกันใกล้ชิดโดยธรรมชาติ",
@@ -798,6 +1025,10 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
           "weight": 12
         },
         {
+          "about": [
+            "money",
+            "family"
+          ],
           "plain": "London 1987 ไปเสริมสิ่งที่ทำให้ Po เหนื่อยล้า",
           "term": "ธาตุเด่นของ London 1987 คือธาตุดิน 토(土) เป็น 구신 ของ Po",
           "text": "ดวงของ London 1987 เด่นที่สุดในธาตุดิน 토(土) ซึ่งเป็น 구신 ของ Po (ธาตุที่ไปเสริมธาตุให้โทษ)",
@@ -806,6 +1037,10 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
           "weight": -4
         },
         {
+          "about": [
+            "money",
+            "family"
+          ],
           "plain": "Po ไปเสริมสิ่งที่ทำให้ London 1987 เหนื่อยล้า",
           "term": "ธาตุเด่นของ Po คือธาตุดิน 토(土) เป็น 구신 ของ London 1987",
           "text": "ดวงของ Po เด่นที่สุดในธาตุดิน 토(土) ซึ่งเป็น 구신 ของ London 1987 (ธาตุที่ไปเสริมธาตุให้โทษ)",
@@ -815,7 +1050,13 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
         }
       ],
       "score": 64,
-      "tone": "good"
+      "tone": "good",
+      "topics": {
+        "family": 0.5,
+        "money": -1.5,
+        "passion": 2,
+        "talking": 2
+      }
     },
     {
       "art": "thai",
@@ -825,6 +1066,10 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
       "native": "ดวงคู่",
       "points": [
         {
+          "about": [
+            "talking",
+            "passion"
+          ],
           "plain": "วันเกิดของทั้งคู่เป็นคู่ที่ช่วยเหลือกัน",
           "term": "คู่มิตร (วันศุกร์กับวันอังคาร)",
           "text": "เกิดวันศุกร์กับวันอังคาร ดาวประจำวันเกิดเป็นคู่มิตร ช่วยเหลือกัน",
@@ -832,6 +1077,10 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
           "weight": 15
         },
         {
+          "about": [
+            "money",
+            "passion"
+          ],
           "plain": "London 1987 นำโชคลาภมาให้ Po",
           "term": "ทักษาของ Po วันเกิดของ London 1987 ตกศรี",
           "text": "ในทักษาของ Po วันเกิดของ London 1987 ตกที่ศรี (โชคลาภ) London 1987 นำโชคลาภและสิริมงคลมาให้",
@@ -839,6 +1088,9 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
           "weight": 10
         },
         {
+          "about": [
+            "money"
+          ],
           "plain": "Po กับ London 1987 ทำงานหนักไปด้วยกันได้",
           "term": "ทักษาของ London 1987 วันเกิดของ Po ตกอุตสาหะ",
           "text": "ในทักษาของ London 1987 วันเกิดของ Po ตกที่อุตสาหะ (ความเพียร) Po ทำงานหนักไปด้วยกันได้",
@@ -846,6 +1098,10 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
           "weight": 3
         },
         {
+          "about": [
+            "talking",
+            "passion"
+          ],
           "plain": "ในเรื่องบุคลิกที่คนอื่นเห็น มีอะไรเหมือนกันน้อย",
           "term": "ลัคนา ราศีพฤษภกับราศีมิถุน ราศีติดกัน",
           "text": "ลัคนา Po ราศีพฤษภ London 1987 ราศีมิถุน อยู่ติดกัน (ราศีที่สองและสิบสอง) มีอะไรเหมือนกันน้อย",
@@ -855,7 +1111,12 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
         }
       ],
       "score": 75,
-      "tone": "good"
+      "tone": "good",
+      "topics": {
+        "money": 2,
+        "passion": 2,
+        "talking": 2
+      }
     },
     {
       "art": "vedic",
@@ -940,7 +1201,13 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
         }
       ],
       "score": 53,
-      "tone": "mixed"
+      "tone": "mixed",
+      "topics": {
+        "family": -1.5,
+        "money": 2,
+        "passion": 0.5,
+        "talking": 0
+      }
     },
     {
       "art": "western",
@@ -950,6 +1217,9 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
       "native": "☉ ☽",
       "points": [
         {
+          "about": [
+            "passion"
+          ],
           "plain": "แรงขับของ Po ไปด้วยกันได้ดีกับวิธีรักของ London 1987",
           "term": "ดาวอังคาร ตรีโกณ ดาวศุกร์ 0.3°",
           "text": "ดาวอังคารของ Po ส่งเสริมดาวศุกร์ของ London 1987 (ตรีโกณ คลาดจากมุมตรง 0.3°)",
@@ -957,6 +1227,10 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
           "weight": 12
         },
         {
+          "about": [
+            "family",
+            "passion"
+          ],
           "plain": "บุคลิกที่คนอื่นเห็นของ Po เข้ากันได้ดีกับใจและอารมณ์ของ London 1987",
           "term": "ลัคนา โยค ดาวจันทร์ 0.5°",
           "text": "ลัคนาของ Po ช่วยดาวจันทร์ของ London 1987 (โยค คลาดจากมุมตรง 0.5°)",
@@ -964,6 +1238,10 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
           "weight": 7
         },
         {
+          "about": [
+            "family",
+            "passion"
+          ],
           "plain": "ตัวตนของ Po ผูกอยู่กับใจและอารมณ์ของ London 1987",
           "term": "ดาวอาทิตย์ กุม ดาวจันทร์ 6.2°",
           "text": "ดาวอาทิตย์ของ Po อยู่ตรงกับดาวจันทร์ของ London 1987 (กุม คลาดจากมุมตรง 6.2°)",
@@ -971,6 +1249,10 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
           "weight": 7
         },
         {
+          "about": [
+            "family",
+            "passion"
+          ],
           "plain": "ใจและอารมณ์ของ Po เข้ากันได้ดีกับบุคลิกที่คนอื่นเห็นของ London 1987",
           "term": "ดาวจันทร์ โยค ลัคนา 1.9°",
           "text": "ดาวจันทร์ของ Po ช่วยลัคนาของ London 1987 (โยค คลาดจากมุมตรง 1.9°)",
@@ -978,6 +1260,9 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
           "weight": 7
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "ความรับผิดชอบของ Po ไปด้วยกันได้ดีกับตัวตนของ London 1987",
           "term": "ดาวเสาร์ ตรีโกณ ดาวอาทิตย์ 2.2°",
           "text": "ดาวเสาร์ของ Po ส่งเสริมดาวอาทิตย์ของ London 1987 (ตรีโกณ คลาดจากมุมตรง 2.2°)",
@@ -985,6 +1270,9 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
           "weight": 6
         },
         {
+          "about": [
+            "family"
+          ],
           "plain": "ตัวตนของ Po ไปด้วยกันได้ดีกับความรับผิดชอบของ London 1987",
           "term": "ดาวอาทิตย์ ตรีโกณ ดาวเสาร์ 6.1°",
           "text": "ดาวอาทิตย์ของ Po ส่งเสริมดาวเสาร์ของ London 1987 (ตรีโกณ คลาดจากมุมตรง 6.1°)",
@@ -992,6 +1280,10 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
           "weight": 5
         },
         {
+          "about": [
+            "money",
+            "family"
+          ],
           "plain": "ความใจกว้างของ Po ผูกอยู่กับตัวตนของ London 1987",
           "term": "ดาวพฤหัสบดี กุม ดาวอาทิตย์ 0.7°",
           "text": "ดาวพฤหัสบดีของ Po อยู่ตรงกับดาวอาทิตย์ของ London 1987 (กุม คลาดจากมุมตรง 0.7°)",
@@ -999,6 +1291,10 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
           "weight": 5
         },
         {
+          "about": [
+            "family",
+            "money"
+          ],
           "plain": "ตัวตนของ Po ผูกอยู่กับความใจกว้างของ London 1987",
           "term": "ดาวอาทิตย์ กุม ดาวพฤหัสบดี 2.4°",
           "text": "ดาวอาทิตย์ของ Po อยู่ตรงกับดาวพฤหัสบดีของ London 1987 (กุม คลาดจากมุมตรง 2.4°)",
@@ -1013,6 +1309,9 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
           "weight": -4
         },
         {
+          "about": [
+            "talking"
+          ],
           "plain": "ความต้องการทางใจของทั้งคู่หนุนกัน",
           "term": "ดาวจันทร์อยู่ราศีธาตุลมกับธาตุไฟ",
           "text": "ดาวจันทร์ของคนหนึ่งอยู่ราศีธาตุลม อีกคนอยู่ธาตุไฟ เป็นธาตุที่หนุนกัน",
@@ -1021,12 +1320,19 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
         }
       ],
       "score": 100,
-      "tone": "good"
+      "tone": "good",
+      "topics": {
+        "family": 2,
+        "money": 1.5,
+        "passion": 2,
+        "talking": 0.5
+      }
     },
     {
       "art": "numerology",
       "headline": "คู่ที่เข้ากันดี",
       "method": "เลขเส้นทางชีวิตและเลขวันเกิด เลขจากชื่อถ้าบันทึกไว้ และเลขปีส่วนตัวของปีนี้",
+      "mood": true,
       "name": "เลขศาสตร์",
       "native": "1–9",
       "points": [
@@ -1082,6 +1388,9 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
       "weight": -12
     },
     {
+      "about": [
+        "passion"
+      ],
       "art": "จื่อเวย",
       "plain": "Po อาจทำให้ London 1987 กังวลในเรื่องความสบายใจ",
       "term": "ก้าน 甲 ทำให้ 太陽 เป็น 化忌 ในตำหนัก福德ของ London 1987",
@@ -1100,6 +1409,9 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
       "weight": -8
     },
     {
+      "about": [
+        "family"
+      ],
       "art": "ดวงจีน",
       "plain": "London 1987 มีสิ่งที่ Po มีเกินอยู่แล้ว Po จึงอาจรู้สึกอึดอัดหรือหมดแรง",
       "term": "ธาตุเด่นของ London 1987 คือธาตุดิน (土) ธาตุที่ดวงของ Po มีเกิน (忌神)",
@@ -1116,6 +1428,10 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
   "skipped": [],
   "strengths": [
     {
+      "about": [
+        "family",
+        "passion"
+      ],
       "art": "ฮวงจุ้ย",
       "plain": "เลขฮวงจุ้ยประจำตัวของทั้งคู่เป็นคู่ที่ดี หนุนเรื่องความรัก ความกลมเกลียวในบ้าน และการอยู่ด้วยกันยืนยาว",
       "term": "กัว 6 กับ 2 เป็น 延年 (อายุยืน) 八宅",
@@ -1124,6 +1440,10 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
       "weight": 18
     },
     {
+      "about": [
+        "talking",
+        "passion"
+      ],
       "art": "ดวงไทย",
       "plain": "วันเกิดของทั้งคู่เป็นคู่ที่ช่วยเหลือกัน",
       "term": "คู่มิตร (วันศุกร์กับวันอังคาร)",
@@ -1132,6 +1452,9 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
       "weight": 15
     },
     {
+      "about": [
+        "passion"
+      ],
       "art": "ดวงจีน",
       "plain": "ดึงดูดกันเองโดยธรรมชาติ ธาตุหลักของทั้งคู่เข้ากันพอดี",
       "term": "ธาตุประจำตัว 辛 กับ 丙 เป็น 天干五合 (รวมเป็นธาตุน้ำ)",
@@ -1148,5 +1471,12 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
       "weight": 14
     }
   ],
+  "together": {
+    "family": "split 0.48, 3/4 agree [chinese 0.93, korean 0.5, thaiIndian -1.5, western 2]",
+    "money": "good 0.59, 2/4 agree [chinese 0.17, korean -1.5, thaiIndian 2, western 1.67]",
+    "overall": "veryGood 1.38, 4/4 agree [chinese 0.75, korean 1.5, thaiIndian 1.25, western 2]",
+    "passion": "veryGood 1.47, 4/4 agree [chinese 0.64, korean 2, thaiIndian 1.25, western 2]",
+    "talking": "good 1.04, 3/4 agree [chinese 0.17, korean 2, thaiIndian 1, western 1]"
+  },
   "tone": "good"
 }

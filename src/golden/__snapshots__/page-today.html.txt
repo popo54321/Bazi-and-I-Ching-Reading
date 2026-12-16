@@ -175,31 +175,43 @@
 <button class="person-chip active" aria-pressed="true">Hindu</button>
 <button class="link-btn small">Clear all</button>
 </div>
-<div class="today-now card grade-good">
-<div class="today-day">Today overall:<!-- --> <span class="grade good">Good</span> <span class="small muted">3 of 9 arts say good</span>
+<div class="today-now card grade-fair">
+<div class="today-day">
+<div class="agree-head">
+<p class="agree-head-line">Today overall:<!-- --> <span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">An ordinary day: nothing stands out.</span> <span class="small muted">4 of 4 traditions agree.</span>
+</p>
 </div>
-<p class="today-advice">A good day for “Any important matter”. Go ahead, and use one of the good times below if you can.</p>
+</div>
+<p class="today-advice">An ordinary day for “Any important matter”. Everyday things are fine. For a big step, use a good time below or find a better day on the Good days tab.</p>
 <div class="today-right-now">
-<span class="today-label">Right now</span> <span class="gd-slot-rate good">Good</span> <span class="small">11:20<!-- -->–<!-- -->13:00<!-- -->: <!-- -->5 of 8 arts good, 1 poor</span>
+<span class="today-label">Right now</span> <span class="gd-slot-rate good">Good</span> <span class="small">11:20<!-- -->–<!-- -->13:09<!-- -->: <!-- -->4 to 5 of 8 arts good, 1 to 2 poor</span>
 <span class="small today-use">A good time to get on with it.</span>
 </div>
-<div class="small">This is a good stretch, until 13:00.</div>
+<div class="small">This is a good stretch, until 13:09.</div>
 <div class="small today-ics">
-<button class="btn secondary">Add today’s 2 good stretches to my calendar</button> <span class="muted">Downloads a calendar file (.ics) that a phone calendar can open.</span>
+<button class="btn secondary">Add today’s 3 good stretches to my calendar</button> <span class="muted">Downloads a calendar file (.ics) that a phone calendar can open.</span>
 </div>
 <h4>All arts together through the day</h4>
 <div class="gd-slots">
 <p class="small muted">Each stretch counts the arts that rate it good, less those that rate it poor.</p>
 <div class="gd-bar" aria-hidden="true">
-<span class="gd-seg fair" style="left:0%;width:16.666666666666664%" title="07:00–09:20 Fair: 2 to 3 of 8 arts good, 1 to 4 poor">
+<span class="gd-seg fair" style="left:0%;width:14.285714285714285%" title="07:00–09:00 Fair: 2 of 8 arts good, 2 poor">
 </span>
-<span class="gd-seg poor" style="left:16.666666666666664%;width:10.476190476190476%" title="09:20–10:48 Poor: 2 of 8 arts good, 5 poor">
+<span class="gd-seg poor" style="left:14.285714285714285%;width:14.285714285714285%" title="09:00–11:00 Poor: 2 to 3 of 8 arts good, 4 to 5 poor">
 </span>
-<span class="gd-seg fair" style="left:27.142857142857142%;width:3.8095238095238098%" title="10:48–11:20 Fair: 3 to 4 of 8 arts good, 2 to 4 poor">
+<span class="gd-seg fair split" style="left:28.57142857142857%;width:2.380952380952381%" title="11:00–11:20 Fair: 4 of 8 arts good, 2 poor">
 </span>
-<span class="gd-seg good" style="left:30.952380952380953%;width:11.904761904761903%" title="11:20–13:00 Good: 5 of 8 arts good, 1 poor">
+<span class="gd-seg good" style="left:30.952380952380953%;width:12.976190476190478%" title="11:20–13:09 Good: 4 to 5 of 8 arts good, 1 to 2 poor">
 </span>
-<span class="gd-seg fair" style="left:42.857142857142854%;width:45.23809523809524%" title="13:00–19:20 Fair: 2 to 4 of 8 arts good, 2 to 4 poor">
+<span class="gd-seg fair split" style="left:43.92857142857143%;width:6.785714285714286%" title="13:09–14:06 Fair: 3 of 8 arts good, 3 poor">
+</span>
+<span class="gd-seg good" style="left:50.71428571428571%;width:8.80952380952381%" title="14:06–15:20 Good: 4 of 8 arts good, 2 poor">
+</span>
+<span class="gd-seg fair split" style="left:59.523809523809526%;width:4.642857142857143%" title="15:20–15:59 Fair: 3 of 8 arts good, 3 poor">
+</span>
+<span class="gd-seg poor" style="left:64.16666666666667%;width:21.071428571428573%" title="15:59–18:56 Poor: 2 of 8 arts good, 3 to 4 poor">
+</span>
+<span class="gd-seg fair split" style="left:85.23809523809524%;width:2.857142857142857%" title="18:56–19:20 Fair: 3 to 4 of 8 arts good, 2 to 3 poor">
 </span>
 <span class="gd-seg good" style="left:88.09523809523809%;width:11.904761904761903%" title="19:20–21:00 Good: 5 to 7 of 8 arts good, 0 to 1 poor">
 </span>
@@ -213,30 +225,54 @@
 </div>
 <ul class="gd-slot-list small">
 <li class="fair">
-<span class="gd-slot-time">07:00<!-- -->–<!-- -->09:20</span>
+<span class="gd-slot-time">07:00<!-- -->–<!-- -->09:00</span>
 <span class="gd-slot-rate fair">Fair</span>
-<span class="gd-slot-label">2 to 3 of 8 arts good, 1 to 4 poor</span>
+<span class="gd-slot-label">2 of 8 arts good, 2 poor</span>
 </li>
 <li class="poor">
-<span class="gd-slot-time">09:20<!-- -->–<!-- -->10:48</span>
+<span class="gd-slot-time">09:00<!-- -->–<!-- -->11:00</span>
 <span class="gd-slot-rate poor">Poor</span>
-<span class="gd-slot-label">2 of 8 arts good, 5 poor</span>
+<span class="gd-slot-label">2 to 3 of 8 arts good, 4 to 5 poor</span>
 </li>
-<li class="fair">
-<span class="gd-slot-time">10:48<!-- -->–<!-- -->11:20</span>
+<li class="fair split">
+<span class="gd-slot-time">11:00<!-- -->–<!-- -->11:20</span>
 <span class="gd-slot-rate fair">Fair</span>
-<span class="gd-slot-label">3 to 4 of 8 arts good, 2 to 4 poor</span>
+<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
+<span class="gd-slot-label">4 of 8 arts good, 2 poor</span>
 </li>
 <li class="good now">
-<span class="gd-slot-time">11:20<!-- -->–<!-- -->13:00</span>
+<span class="gd-slot-time">11:20<!-- -->–<!-- -->13:09</span>
 <span class="gd-slot-rate good">Good</span>
 <span class="gd-slot-label">
-<b class="gd-now-tag">Now<!-- --> </b>5 of 8 arts good, 1 poor</span>
+<b class="gd-now-tag">Now<!-- --> </b>4 to 5 of 8 arts good, 1 to 2 poor</span>
 </li>
-<li class="fair">
-<span class="gd-slot-time">13:00<!-- -->–<!-- -->19:20</span>
+<li class="fair split">
+<span class="gd-slot-time">13:09<!-- -->–<!-- -->14:06</span>
 <span class="gd-slot-rate fair">Fair</span>
-<span class="gd-slot-label">2 to 4 of 8 arts good, 2 to 4 poor</span>
+<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
+<span class="gd-slot-label">3 of 8 arts good, 3 poor</span>
+</li>
+<li class="good">
+<span class="gd-slot-time">14:06<!-- -->–<!-- -->15:20</span>
+<span class="gd-slot-rate good">Good</span>
+<span class="gd-slot-label">4 of 8 arts good, 2 poor</span>
+</li>
+<li class="fair split">
+<span class="gd-slot-time">15:20<!-- -->–<!-- -->15:59</span>
+<span class="gd-slot-rate fair">Fair</span>
+<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
+<span class="gd-slot-label">3 of 8 arts good, 3 poor</span>
+</li>
+<li class="poor">
+<span class="gd-slot-time">15:59<!-- -->–<!-- -->18:56</span>
+<span class="gd-slot-rate poor">Poor</span>
+<span class="gd-slot-label">2 of 8 arts good, 3 to 4 poor</span>
+</li>
+<li class="fair split">
+<span class="gd-slot-time">18:56<!-- -->–<!-- -->19:20</span>
+<span class="gd-slot-rate fair">Fair</span>
+<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
+<span class="gd-slot-label">3 to 4 of 8 arts good, 2 to 3 poor</span>
 </li>
 <li class="good">
 <span class="gd-slot-time">19:20<!-- -->–<!-- -->21:00</span>
@@ -246,6 +282,109 @@
 </ul>
 </div>
 </div>
+<section class="agree-rows" aria-label="Where they agree, where they differ">
+<h4>Where they agree, where they differ</h4>
+<p class="small muted">👍 says yes, 👎 says no, — neither. Tap a row to see each tradition and each art.</p>
+<div class="agree-picker compact">
+<label>
+<span>Which tradition do you follow most?</span> <select>
+<option value="" selected="">None: weigh them all the same</option>
+<option value="chinese">Chinese</option>
+<option value="korean">Korean</option>
+<option value="thaiIndian">Thai and Indian</option>
+<option value="western">Western</option>
+</select>
+</label>
+</div>
+<ul>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Work</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Korean: neither yes nor no">Korean<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Thai and Indian: neither yes nor no">Thai and Indian<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
+</span>
+</button>
+</li>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Money</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Korean: neither yes nor no">Korean<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Thai and Indian: yes">Thai and Indian<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+</span>
+</button>
+</li>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Love</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Korean: neither yes nor no">Korean<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Thai and Indian: yes">Thai and Indian<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+</span>
+</button>
+</li>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Health</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Korean: no">Korean<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: yes">Thai and Indian<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
+</span>
+</button>
+</li>
+<li class="agree-row v-mixed was-split">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Travel</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Korean: no">Korean<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: yes">Thai and Indian<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
+</span>
+</button>
+<span class="agree-row-firm small">⚠ <!-- -->A rule says no</span>
+</li>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Study</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Korean: neither yes nor no">Korean<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Thai and Indian: yes">Thai and Indian<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
+</span>
+</button>
+</li>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Home and family</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Korean: no">Korean<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: neither yes nor no">Thai and Indian<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
+</span>
+</button>
+<span class="agree-row-firm small">⚠ <!-- -->A rule says no</span>
+</li>
+</ul>
+</section>
 <details class="today-luck" open="">
 <summary>
 <h3>Lucky colours and numbers today</h3>
@@ -1554,31 +1693,43 @@
 <button class="person-chip active" aria-pressed="true">ฮินดู</button>
 <button class="link-btn small">ไม่เลือกเลย</button>
 </div>
-<div class="today-now card grade-good">
-<div class="today-day">ภาพรวมวันนี้:<!-- --> <span class="grade good">ดี</span> <span class="small muted">3 จาก 9 ศาสตร์บอกว่าดี</span>
+<div class="today-now card grade-fair">
+<div class="today-day">
+<div class="agree-head">
+<p class="agree-head-line">ภาพรวมวันนี้:<!-- --> <span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">An ordinary day: nothing stands out.</span> <span class="small muted">4 of 4 traditions agree.</span>
+</p>
 </div>
-<p class="today-advice">วันนี้ดีสำหรับ “เรื่องสำคัญทั่วไป” ทำได้ ถ้าเลือกเวลาได้ ให้ใช้ช่วงดีด้านล่าง</p>
+</div>
+<p class="today-advice">วันนี้กลาง ๆ สำหรับ “เรื่องสำคัญทั่วไป” เรื่องทั่วไปทำได้ ถ้าเป็นเรื่องใหญ่ ให้ใช้ช่วงดีด้านล่าง หรือหาวันที่ดีกว่าในแท็บวันดี</p>
 <div class="today-right-now">
-<span class="today-label">ตอนนี้</span> <span class="gd-slot-rate good">ดี</span> <span class="small">11:20<!-- -->–<!-- -->13:00<!-- -->: <!-- -->5 of 8 arts good, 1 poor</span>
+<span class="today-label">ตอนนี้</span> <span class="gd-slot-rate good">ดี</span> <span class="small">11:20<!-- -->–<!-- -->13:09<!-- -->: <!-- -->4 to 5 of 8 arts good, 1 to 2 poor</span>
 <span class="small today-use">ช่วงนี้เหมาะจะลงมือ</span>
 </div>
-<div class="small">ตอนนี้อยู่ในช่วงดี ไปจนถึง 13:00 น.</div>
+<div class="small">ตอนนี้อยู่ในช่วงดี ไปจนถึง 13:09 น.</div>
 <div class="small today-ics">
-<button class="btn secondary">เพิ่มช่วงดี 2 ช่วงของวันนี้ลงปฏิทิน</button> <span class="muted">ดาวน์โหลดไฟล์ปฏิทิน (.ics) ที่เปิดในปฏิทินมือถือได้</span>
+<button class="btn secondary">เพิ่มช่วงดี 3 ช่วงของวันนี้ลงปฏิทิน</button> <span class="muted">ดาวน์โหลดไฟล์ปฏิทิน (.ics) ที่เปิดในปฏิทินมือถือได้</span>
 </div>
 <h4>ทุกศาสตร์รวมกันตลอดวัน</h4>
 <div class="gd-slots">
 <p class="small muted">แต่ละช่วงนับศาสตร์ที่ให้ดี แล้วหักศาสตร์ที่ให้ไม่ดีออก</p>
 <div class="gd-bar" aria-hidden="true">
-<span class="gd-seg fair" style="left:0%;width:16.666666666666664%" title="07:00–09:20 พอใช้: 2 to 3 of 8 arts good, 1 to 4 poor">
+<span class="gd-seg fair" style="left:0%;width:14.285714285714285%" title="07:00–09:00 พอใช้: 2 of 8 arts good, 2 poor">
 </span>
-<span class="gd-seg poor" style="left:16.666666666666664%;width:10.476190476190476%" title="09:20–10:48 ไม่ดี: 2 of 8 arts good, 5 poor">
+<span class="gd-seg poor" style="left:14.285714285714285%;width:14.285714285714285%" title="09:00–11:00 ไม่ดี: 2 to 3 of 8 arts good, 4 to 5 poor">
 </span>
-<span class="gd-seg fair" style="left:27.142857142857142%;width:3.8095238095238098%" title="10:48–11:20 พอใช้: 3 to 4 of 8 arts good, 2 to 4 poor">
+<span class="gd-seg fair split" style="left:28.57142857142857%;width:2.380952380952381%" title="11:00–11:20 พอใช้: 4 of 8 arts good, 2 poor">
 </span>
-<span class="gd-seg good" style="left:30.952380952380953%;width:11.904761904761903%" title="11:20–13:00 ดี: 5 of 8 arts good, 1 poor">
+<span class="gd-seg good" style="left:30.952380952380953%;width:12.976190476190478%" title="11:20–13:09 ดี: 4 to 5 of 8 arts good, 1 to 2 poor">
 </span>
-<span class="gd-seg fair" style="left:42.857142857142854%;width:45.23809523809524%" title="13:00–19:20 พอใช้: 2 to 4 of 8 arts good, 2 to 4 poor">
+<span class="gd-seg fair split" style="left:43.92857142857143%;width:6.785714285714286%" title="13:09–14:06 พอใช้: 3 of 8 arts good, 3 poor">
+</span>
+<span class="gd-seg good" style="left:50.71428571428571%;width:8.80952380952381%" title="14:06–15:20 ดี: 4 of 8 arts good, 2 poor">
+</span>
+<span class="gd-seg fair split" style="left:59.523809523809526%;width:4.642857142857143%" title="15:20–15:59 พอใช้: 3 of 8 arts good, 3 poor">
+</span>
+<span class="gd-seg poor" style="left:64.16666666666667%;width:21.071428571428573%" title="15:59–18:56 ไม่ดี: 2 of 8 arts good, 3 to 4 poor">
+</span>
+<span class="gd-seg fair split" style="left:85.23809523809524%;width:2.857142857142857%" title="18:56–19:20 พอใช้: 3 to 4 of 8 arts good, 2 to 3 poor">
 </span>
 <span class="gd-seg good" style="left:88.09523809523809%;width:11.904761904761903%" title="19:20–21:00 ดี: 5 to 7 of 8 arts good, 0 to 1 poor">
 </span>
@@ -1592,30 +1743,54 @@
 </div>
 <ul class="gd-slot-list small">
 <li class="fair">
-<span class="gd-slot-time">07:00<!-- -->–<!-- -->09:20</span>
+<span class="gd-slot-time">07:00<!-- -->–<!-- -->09:00</span>
 <span class="gd-slot-rate fair">พอใช้</span>
-<span class="gd-slot-label">2 to 3 of 8 arts good, 1 to 4 poor</span>
+<span class="gd-slot-label">2 of 8 arts good, 2 poor</span>
 </li>
 <li class="poor">
-<span class="gd-slot-time">09:20<!-- -->–<!-- -->10:48</span>
+<span class="gd-slot-time">09:00<!-- -->–<!-- -->11:00</span>
 <span class="gd-slot-rate poor">ไม่ดี</span>
-<span class="gd-slot-label">2 of 8 arts good, 5 poor</span>
+<span class="gd-slot-label">2 to 3 of 8 arts good, 4 to 5 poor</span>
 </li>
-<li class="fair">
-<span class="gd-slot-time">10:48<!-- -->–<!-- -->11:20</span>
+<li class="fair split">
+<span class="gd-slot-time">11:00<!-- -->–<!-- -->11:20</span>
 <span class="gd-slot-rate fair">พอใช้</span>
-<span class="gd-slot-label">3 to 4 of 8 arts good, 2 to 4 poor</span>
+<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
+<span class="gd-slot-label">4 of 8 arts good, 2 poor</span>
 </li>
 <li class="good now">
-<span class="gd-slot-time">11:20<!-- -->–<!-- -->13:00</span>
+<span class="gd-slot-time">11:20<!-- -->–<!-- -->13:09</span>
 <span class="gd-slot-rate good">ดี</span>
 <span class="gd-slot-label">
-<b class="gd-now-tag">ตอนนี้<!-- --> </b>5 of 8 arts good, 1 poor</span>
+<b class="gd-now-tag">ตอนนี้<!-- --> </b>4 to 5 of 8 arts good, 1 to 2 poor</span>
 </li>
-<li class="fair">
-<span class="gd-slot-time">13:00<!-- -->–<!-- -->19:20</span>
+<li class="fair split">
+<span class="gd-slot-time">13:09<!-- -->–<!-- -->14:06</span>
 <span class="gd-slot-rate fair">พอใช้</span>
-<span class="gd-slot-label">2 to 4 of 8 arts good, 2 to 4 poor</span>
+<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
+<span class="gd-slot-label">3 of 8 arts good, 3 poor</span>
+</li>
+<li class="good">
+<span class="gd-slot-time">14:06<!-- -->–<!-- -->15:20</span>
+<span class="gd-slot-rate good">ดี</span>
+<span class="gd-slot-label">4 of 8 arts good, 2 poor</span>
+</li>
+<li class="fair split">
+<span class="gd-slot-time">15:20<!-- -->–<!-- -->15:59</span>
+<span class="gd-slot-rate fair">พอใช้</span>
+<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
+<span class="gd-slot-label">3 of 8 arts good, 3 poor</span>
+</li>
+<li class="poor">
+<span class="gd-slot-time">15:59<!-- -->–<!-- -->18:56</span>
+<span class="gd-slot-rate poor">ไม่ดี</span>
+<span class="gd-slot-label">2 of 8 arts good, 3 to 4 poor</span>
+</li>
+<li class="fair split">
+<span class="gd-slot-time">18:56<!-- -->–<!-- -->19:20</span>
+<span class="gd-slot-rate fair">พอใช้</span>
+<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
+<span class="gd-slot-label">3 to 4 of 8 arts good, 2 to 3 poor</span>
 </li>
 <li class="good">
 <span class="gd-slot-time">19:20<!-- -->–<!-- -->21:00</span>
@@ -1625,6 +1800,109 @@
 </ul>
 </div>
 </div>
+<section class="agree-rows" aria-label="Where they agree, where they differ">
+<h4>Where they agree, where they differ</h4>
+<p class="small muted">👍 says yes, 👎 says no, — neither. Tap a row to see each tradition and each art.</p>
+<div class="agree-picker compact">
+<label>
+<span>Which tradition do you follow most?</span> <select>
+<option value="" selected="">None: weigh them all the same</option>
+<option value="chinese">Chinese</option>
+<option value="korean">Korean</option>
+<option value="thaiIndian">Thai and Indian</option>
+<option value="western">Western</option>
+</select>
+</label>
+</div>
+<ul>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Work</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Korean: neither yes nor no">Korean<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Thai and Indian: neither yes nor no">Thai and Indian<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
+</span>
+</button>
+</li>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Money</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Korean: neither yes nor no">Korean<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Thai and Indian: yes">Thai and Indian<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+</span>
+</button>
+</li>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Love</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Korean: neither yes nor no">Korean<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Thai and Indian: yes">Thai and Indian<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+</span>
+</button>
+</li>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Health</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Korean: no">Korean<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: yes">Thai and Indian<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
+</span>
+</button>
+</li>
+<li class="agree-row v-mixed was-split">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Travel</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Korean: no">Korean<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: yes">Thai and Indian<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
+</span>
+</button>
+<span class="agree-row-firm small">⚠ <!-- -->A rule says no</span>
+</li>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Study</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Korean: neither yes nor no">Korean<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Thai and Indian: yes">Thai and Indian<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
+</span>
+</button>
+</li>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Home and family</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: no">Chinese<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Korean: no">Korean<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: neither yes nor no">Thai and Indian<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
+</span>
+</button>
+<span class="agree-row-firm small">⚠ <!-- -->A rule says no</span>
+</li>
+</ul>
+</section>
 <details class="today-luck" open="">
 <summary>
 <h3>สีมงคลและเลขมงคลวันนี้</h3>
@@ -2934,36 +3212,56 @@
 <button class="link-btn small">Clear all</button>
 </div>
 <div class="today-now card grade-fair">
-<div class="today-day">Today overall:<!-- --> <span class="grade fair">Fair</span> <span class="small muted">2 of 9 arts say good, 1 say avoid</span>
+<div class="today-day">
+<div class="agree-head">
+<p class="agree-head-line">Today overall:<!-- --> <span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">An ordinary day: nothing stands out.</span> <span class="small muted">3 of 4 traditions agree.</span>
+</p>
+</div>
 </div>
 <p class="today-advice">An ordinary day for “Any important matter”. Everyday things are fine. For a big step, use a good time below or find a better day on the Good days tab.</p>
 <div class="today-right-now">
-<span class="today-label">Right now</span> <span class="gd-slot-rate good">Good</span> <span class="small">11:00<!-- -->–<!-- -->13:00<!-- -->: <!-- -->5 to 6 of 8 arts good, 1 to 2 poor</span>
-<span class="small today-use">A good time to get on with it.</span>
+<span class="today-label">Right now</span> <span class="gd-slot-rate fair">Fair</span> <span class="small">12:00<!-- -->–<!-- -->12:12<!-- -->: <!-- -->5 of 8 arts good, 2 poor</span>
+<span class="small today-use">Fine for everyday things.</span>
 </div>
-<div class="small">This is a good stretch, until 13:00.</div>
+<div class="small">Next good stretch: 12:12–13:09.</div>
 <div class="small today-ics">
-<button class="btn secondary">Add today’s good stretch to my calendar</button> <span class="muted">Downloads a calendar file (.ics) that a phone calendar can open.</span>
+<button class="btn secondary">Add today’s 3 good stretches to my calendar</button> <span class="muted">Downloads a calendar file (.ics) that a phone calendar can open.</span>
 </div>
 <h4>All arts together through the day</h4>
 <div class="gd-slots">
 <p class="small muted">Each stretch counts the arts that rate it good, less those that rate it poor.</p>
 <div class="gd-bar" aria-hidden="true">
-<span class="gd-seg good" style="left:0%;width:14.285714285714285%" title="07:00–09:00 Good: 5 to 6 of 8 arts good, 2 poor">
+<span class="gd-seg fair split" style="left:0%;width:2.380952380952381%" title="07:00–07:20 Fair: 3 to 5 of 8 arts good, 1 to 2 poor">
 </span>
-<span class="gd-seg fair" style="left:14.285714285714285%;width:2.380952380952381%" title="09:00–09:20 Fair: 3 of 8 arts good, 4 poor">
+<span class="gd-seg good" style="left:2.380952380952381%;width:11.904761904761903%" title="07:20–09:00 Good: 6 of 8 arts good, 2 poor">
 </span>
-<span class="gd-seg poor" style="left:16.666666666666664%;width:10.476190476190476%" title="09:20–10:48 Poor: 2 of 8 arts good, 5 poor">
+<span class="gd-seg fair split" style="left:14.285714285714285%;width:2.380952380952381%" title="09:00–09:20 Fair: 3 of 8 arts good, 4 poor">
 </span>
-<span class="gd-seg fair" style="left:27.142857142857142%;width:1.4285714285714286%" title="10:48–11:00 Fair: 3 of 8 arts good, 4 poor">
+<span class="gd-seg poor" style="left:16.666666666666664%;width:11.904761904761903%" title="09:20–11:00 Poor: 2 to 3 of 8 arts good, 4 to 5 poor">
 </span>
-<span class="gd-seg good" style="left:28.57142857142857%;width:14.285714285714285%" title="11:00–13:00 Good: 5 to 6 of 8 arts good, 1 to 2 poor">
+<span class="gd-seg fair split" style="left:28.57142857142857%;width:2.380952380952381%" title="11:00–11:20 Fair: 5 of 8 arts good, 2 poor">
 </span>
-<span class="gd-seg fair" style="left:42.857142857142854%;width:28.57142857142857%" title="13:00–17:00 Fair: 2 to 4 of 8 arts good, 2 to 4 poor">
+<span class="gd-seg good" style="left:30.952380952380953%;width:4.761904761904762%" title="11:20–12:00 Good: 6 of 8 arts good, 1 poor">
 </span>
-<span class="gd-seg poor" style="left:71.42857142857143%;width:13.80952380952381%" title="17:00–18:56 Poor: 2 of 8 arts good, 5 to 6 poor">
+<span class="gd-seg fair split" style="left:35.714285714285715%;width:1.4285714285714286%" title="12:00–12:12 Fair: 5 of 8 arts good, 2 poor">
 </span>
-<span class="gd-seg fair" style="left:85.23809523809524%;width:14.761904761904763%" title="18:56–21:00 Fair: 3 to 4 of 8 arts good, 2 to 5 poor">
+<span class="gd-seg good" style="left:37.142857142857146%;width:6.785714285714286%" title="12:12–13:09 Good: 3 to 5 of 8 arts good, 2 to 3 poor">
+</span>
+<span class="gd-seg poor" style="left:43.92857142857143%;width:2.5%" title="13:09–13:30 Poor: 2 of 8 arts good, 4 poor">
+</span>
+<span class="gd-seg fair split" style="left:46.42857142857143%;width:4.285714285714286%" title="13:30–14:06 Fair: 3 of 8 arts good, 3 poor">
+</span>
+<span class="gd-seg good" style="left:50.71428571428571%;width:8.80952380952381%" title="14:06–15:20 Good: 4 of 8 arts good, 2 to 3 poor">
+</span>
+<span class="gd-seg fair split" style="left:59.523809523809526%;width:4.642857142857143%" title="15:20–15:59 Fair: 3 of 8 arts good, 4 poor">
+</span>
+<span class="gd-seg poor" style="left:64.16666666666667%;width:21.071428571428573%" title="15:59–18:56 Poor: 2 of 8 arts good, 4 to 6 poor">
+</span>
+<span class="gd-seg fair split" style="left:85.23809523809524%;width:3.6904761904761907%" title="18:56–19:27 Fair: 3 of 8 arts good, 3 to 5 poor">
+</span>
+<span class="gd-seg good" style="left:88.92857142857142%;width:3.8095238095238098%" title="19:27–19:59 Good: 4 of 8 arts good, 2 poor">
+</span>
+<span class="gd-seg poor" style="left:92.73809523809524%;width:7.261904761904763%" title="19:59–21:00 Poor: 3 of 8 arts good, 3 poor">
 </span>
 <span class="gd-now" style="left:35.714285714285715%">
 </span>
@@ -2974,50 +3272,199 @@
 <span>21:00</span>
 </div>
 <ul class="gd-slot-list small">
-<li class="good">
-<span class="gd-slot-time">07:00<!-- -->–<!-- -->09:00</span>
-<span class="gd-slot-rate good">Good</span>
-<span class="gd-slot-label">5 to 6 of 8 arts good, 2 poor</span>
+<li class="fair split">
+<span class="gd-slot-time">07:00<!-- -->–<!-- -->07:20</span>
+<span class="gd-slot-rate fair">Fair</span>
+<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
+<span class="gd-slot-label">3 to 5 of 8 arts good, 1 to 2 poor</span>
 </li>
-<li class="fair">
+<li class="good">
+<span class="gd-slot-time">07:20<!-- -->–<!-- -->09:00</span>
+<span class="gd-slot-rate good">Good</span>
+<span class="gd-slot-label">6 of 8 arts good, 2 poor</span>
+</li>
+<li class="fair split">
 <span class="gd-slot-time">09:00<!-- -->–<!-- -->09:20</span>
 <span class="gd-slot-rate fair">Fair</span>
+<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
 <span class="gd-slot-label">3 of 8 arts good, 4 poor</span>
 </li>
 <li class="poor">
-<span class="gd-slot-time">09:20<!-- -->–<!-- -->10:48</span>
+<span class="gd-slot-time">09:20<!-- -->–<!-- -->11:00</span>
 <span class="gd-slot-rate poor">Poor</span>
-<span class="gd-slot-label">2 of 8 arts good, 5 poor</span>
+<span class="gd-slot-label">2 to 3 of 8 arts good, 4 to 5 poor</span>
 </li>
-<li class="fair">
-<span class="gd-slot-time">10:48<!-- -->–<!-- -->11:00</span>
+<li class="fair split">
+<span class="gd-slot-time">11:00<!-- -->–<!-- -->11:20</span>
 <span class="gd-slot-rate fair">Fair</span>
-<span class="gd-slot-label">3 of 8 arts good, 4 poor</span>
+<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
+<span class="gd-slot-label">5 of 8 arts good, 2 poor</span>
 </li>
-<li class="good now">
-<span class="gd-slot-time">11:00<!-- -->–<!-- -->13:00</span>
+<li class="good">
+<span class="gd-slot-time">11:20<!-- -->–<!-- -->12:00</span>
 <span class="gd-slot-rate good">Good</span>
-<span class="gd-slot-label">
-<b class="gd-now-tag">Now<!-- --> </b>5 to 6 of 8 arts good, 1 to 2 poor</span>
+<span class="gd-slot-label">6 of 8 arts good, 1 poor</span>
 </li>
-<li class="fair">
-<span class="gd-slot-time">13:00<!-- -->–<!-- -->17:00</span>
+<li class="fair now split">
+<span class="gd-slot-time">12:00<!-- -->–<!-- -->12:12</span>
 <span class="gd-slot-rate fair">Fair</span>
-<span class="gd-slot-label">2 to 4 of 8 arts good, 2 to 4 poor</span>
+<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
+<span class="gd-slot-label">
+<b class="gd-now-tag">Now<!-- --> </b>5 of 8 arts good, 2 poor</span>
+</li>
+<li class="good">
+<span class="gd-slot-time">12:12<!-- -->–<!-- -->13:09</span>
+<span class="gd-slot-rate good">Good</span>
+<span class="gd-slot-label">3 to 5 of 8 arts good, 2 to 3 poor</span>
 </li>
 <li class="poor">
-<span class="gd-slot-time">17:00<!-- -->–<!-- -->18:56</span>
+<span class="gd-slot-time">13:09<!-- -->–<!-- -->13:30</span>
 <span class="gd-slot-rate poor">Poor</span>
-<span class="gd-slot-label">2 of 8 arts good, 5 to 6 poor</span>
+<span class="gd-slot-label">2 of 8 arts good, 4 poor</span>
 </li>
-<li class="fair">
-<span class="gd-slot-time">18:56<!-- -->–<!-- -->21:00</span>
+<li class="fair split">
+<span class="gd-slot-time">13:30<!-- -->–<!-- -->14:06</span>
 <span class="gd-slot-rate fair">Fair</span>
-<span class="gd-slot-label">3 to 4 of 8 arts good, 2 to 5 poor</span>
+<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
+<span class="gd-slot-label">3 of 8 arts good, 3 poor</span>
+</li>
+<li class="good">
+<span class="gd-slot-time">14:06<!-- -->–<!-- -->15:20</span>
+<span class="gd-slot-rate good">Good</span>
+<span class="gd-slot-label">4 of 8 arts good, 2 to 3 poor</span>
+</li>
+<li class="fair split">
+<span class="gd-slot-time">15:20<!-- -->–<!-- -->15:59</span>
+<span class="gd-slot-rate fair">Fair</span>
+<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
+<span class="gd-slot-label">3 of 8 arts good, 4 poor</span>
+</li>
+<li class="poor">
+<span class="gd-slot-time">15:59<!-- -->–<!-- -->18:56</span>
+<span class="gd-slot-rate poor">Poor</span>
+<span class="gd-slot-label">2 of 8 arts good, 4 to 6 poor</span>
+</li>
+<li class="fair split">
+<span class="gd-slot-time">18:56<!-- -->–<!-- -->19:27</span>
+<span class="gd-slot-rate fair">Fair</span>
+<span class="agree-split-tag"> (<!-- -->split<!-- -->)</span>
+<span class="gd-slot-label">3 of 8 arts good, 3 to 5 poor</span>
+</li>
+<li class="good">
+<span class="gd-slot-time">19:27<!-- -->–<!-- -->19:59</span>
+<span class="gd-slot-rate good">Good</span>
+<span class="gd-slot-label">4 of 8 arts good, 2 poor</span>
+</li>
+<li class="poor">
+<span class="gd-slot-time">19:59<!-- -->–<!-- -->21:00</span>
+<span class="gd-slot-rate poor">Poor</span>
+<span class="gd-slot-label">3 of 8 arts good, 3 poor</span>
 </li>
 </ul>
 </div>
 </div>
+<section class="agree-rows" aria-label="Where they agree, where they differ">
+<h4>Where they agree, where they differ</h4>
+<p class="small muted">👍 says yes, 👎 says no, — neither. Tap a row to see each tradition and each art.</p>
+<div class="agree-picker compact">
+<label>
+<span>Which tradition do you follow most?</span> <select>
+<option value="" selected="">None: weigh them all the same</option>
+<option value="chinese">Chinese</option>
+<option value="korean">Korean</option>
+<option value="thaiIndian">Thai and Indian</option>
+<option value="western">Western</option>
+</select>
+</label>
+</div>
+<ul>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Work</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Korean: neither yes nor no">Korean<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Thai and Indian: neither yes nor no">Thai and Indian<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
+</span>
+</button>
+</li>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Money</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Korean: neither yes nor no">Korean<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Thai and Indian: neither yes nor no">Thai and Indian<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+</span>
+</button>
+</li>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Love</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Korean: neither yes nor no">Korean<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Thai and Indian: yes">Thai and Indian<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+</span>
+</button>
+</li>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Health</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Korean: no">Korean<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: yes">Thai and Indian<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
+</span>
+</button>
+</li>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Travel</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Korean: no">Korean<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: neither yes nor no">Thai and Indian<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
+</span>
+</button>
+</li>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Study</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Korean: neither yes nor no">Korean<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Thai and Indian: neither yes nor no">Thai and Indian<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
+</span>
+</button>
+</li>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Home and family</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: strongly no">Chinese<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Korean: no">Korean<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: neither yes nor no">Thai and Indian<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
+</span>
+</button>
+<span class="agree-row-firm small">⚠ <!-- -->A rule says no</span>
+</li>
+</ul>
+</section>
 <details class="today-luck" open="">
 <summary>
 <h3>Lucky colours and numbers today</h3>
@@ -4338,36 +4785,56 @@
 <button class="link-btn small">ไม่เลือกเลย</button>
 </div>
 <div class="today-now card grade-fair">
-<div class="today-day">ภาพรวมวันนี้:<!-- --> <span class="grade fair">พอใช้</span> <span class="small muted">2 จาก 9 ศาสตร์บอกว่าดี 1 ศาสตร์บอกให้เลี่ยง</span>
+<div class="today-day">
+<div class="agree-head">
+<p class="agree-head-line">ภาพรวมวันนี้:<!-- --> <span class="agree-badge mixed">Mixed</span> <span class="agree-sentence">An ordinary day: nothing stands out.</span> <span class="small muted">3 of 4 traditions agree.</span>
+</p>
+</div>
 </div>
 <p class="today-advice">วันนี้กลาง ๆ สำหรับ “เรื่องสำคัญทั่วไป” เรื่องทั่วไปทำได้ ถ้าเป็นเรื่องใหญ่ ให้ใช้ช่วงดีด้านล่าง หรือหาวันที่ดีกว่าในแท็บวันดี</p>
 <div class="today-right-now">
-<span class="today-label">ตอนนี้</span> <span class="gd-slot-rate good">ดี</span> <span class="small">11:00<!-- -->–<!-- -->13:00<!-- -->: <!-- -->5 to 6 of 8 arts good, 1 to 2 poor</span>
-<span class="small today-use">ช่วงนี้เหมาะจะลงมือ</span>
+<span class="today-label">ตอนนี้</span> <span class="gd-slot-rate fair">พอใช้</span> <span class="small">12:00<!-- -->–<!-- -->12:12<!-- -->: <!-- -->5 of 8 arts good, 2 poor</span>
+<span class="small today-use">ทำเรื่องทั่วไปได้</span>
 </div>
-<div class="small">ตอนนี้อยู่ในช่วงดี ไปจนถึง 13:00 น.</div>
+<div class="small">ช่วงดีถัดไป: 12:12–13:09 น.</div>
 <div class="small today-ics">
-<button class="btn secondary">เพิ่มช่วงดีของวันนี้ลงปฏิทิน</button> <span class="muted">ดาวน์โหลดไฟล์ปฏิทิน (.ics) ที่เปิดในปฏิทินมือถือได้</span>
+<button class="btn secondary">เพิ่มช่วงดี 3 ช่วงของวันนี้ลงปฏิทิน</button> <span class="muted">ดาวน์โหลดไฟล์ปฏิทิน (.ics) ที่เปิดในปฏิทินมือถือได้</span>
 </div>
 <h4>ทุกศาสตร์รวมกันตลอดวัน</h4>
 <div class="gd-slots">
 <p class="small muted">แต่ละช่วงนับศาสตร์ที่ให้ดี แล้วหักศาสตร์ที่ให้ไม่ดีออก</p>
 <div class="gd-bar" aria-hidden="true">
-<span class="gd-seg good" style="left:0%;width:14.285714285714285%" title="07:00–09:00 ดี: 5 to 6 of 8 arts good, 2 poor">
+<span class="gd-seg fair split" style="left:0%;width:2.380952380952381%" title="07:00–07:20 พอใช้: 3 to 5 of 8 arts good, 1 to 2 poor">
 </span>
-<span class="gd-seg fair" style="left:14.285714285714285%;width:2.380952380952381%" title="09:00–09:20 พอใช้: 3 of 8 arts good, 4 poor">
+<span class="gd-seg good" style="left:2.380952380952381%;width:11.904761904761903%" title="07:20–09:00 ดี: 6 of 8 arts good, 2 poor">
 </span>
-<span class="gd-seg poor" style="left:16.666666666666664%;width:10.476190476190476%" title="09:20–10:48 ไม่ดี: 2 of 8 arts good, 5 poor">
+<span class="gd-seg fair split" style="left:14.285714285714285%;width:2.380952380952381%" title="09:00–09:20 พอใช้: 3 of 8 arts good, 4 poor">
 </span>
-<span class="gd-seg fair" style="left:27.142857142857142%;width:1.4285714285714286%" title="10:48–11:00 พอใช้: 3 of 8 arts good, 4 poor">
+<span class="gd-seg poor" style="left:16.666666666666664%;width:11.904761904761903%" title="09:20–11:00 ไม่ดี: 2 to 3 of 8 arts good, 4 to 5 poor">
 </span>
-<span class="gd-seg good" style="left:28.57142857142857%;width:14.285714285714285%" title="11:00–13:00 ดี: 5 to 6 of 8 arts good, 1 to 2 poor">
+<span class="gd-seg fair split" style="left:28.57142857142857%;width:2.380952380952381%" title="11:00–11:20 พอใช้: 5 of 8 arts good, 2 poor">
 </span>
-<span class="gd-seg fair" style="left:42.857142857142854%;width:28.57142857142857%" title="13:00–17:00 พอใช้: 2 to 4 of 8 arts good, 2 to 4 poor">
+<span class="gd-seg good" style="left:30.952380952380953%;width:4.761904761904762%" title="11:20–12:00 ดี: 6 of 8 arts good, 1 poor">
 </span>
-<span class="gd-seg poor" style="left:71.42857142857143%;width:13.80952380952381%" title="17:00–18:56 ไม่ดี: 2 of 8 arts good, 5 to 6 poor">
+<span class="gd-seg fair split" style="left:35.714285714285715%;width:1.4285714285714286%" title="12:00–12:12 พอใช้: 5 of 8 arts good, 2 poor">
 </span>
-<span class="gd-seg fair" style="left:85.23809523809524%;width:14.761904761904763%" title="18:56–21:00 พอใช้: 3 to 4 of 8 arts good, 2 to 5 poor">
+<span class="gd-seg good" style="left:37.142857142857146%;width:6.785714285714286%" title="12:12–13:09 ดี: 3 to 5 of 8 arts good, 2 to 3 poor">
+</span>
+<span class="gd-seg poor" style="left:43.92857142857143%;width:2.5%" title="13:09–13:30 ไม่ดี: 2 of 8 arts good, 4 poor">
+</span>
+<span class="gd-seg fair split" style="left:46.42857142857143%;width:4.285714285714286%" title="13:30–14:06 พอใช้: 3 of 8 arts good, 3 poor">
+</span>
+<span class="gd-seg good" style="left:50.71428571428571%;width:8.80952380952381%" title="14:06–15:20 ดี: 4 of 8 arts good, 2 to 3 poor">
+</span>
+<span class="gd-seg fair split" style="left:59.523809523809526%;width:4.642857142857143%" title="15:20–15:59 พอใช้: 3 of 8 arts good, 4 poor">
+</span>
+<span class="gd-seg poor" style="left:64.16666666666667%;width:21.071428571428573%" title="15:59–18:56 ไม่ดี: 2 of 8 arts good, 4 to 6 poor">
+</span>
+<span class="gd-seg fair split" style="left:85.23809523809524%;width:3.6904761904761907%" title="18:56–19:27 พอใช้: 3 of 8 arts good, 3 to 5 poor">
+</span>
+<span class="gd-seg good" style="left:88.92857142857142%;width:3.8095238095238098%" title="19:27–19:59 ดี: 4 of 8 arts good, 2 poor">
+</span>
+<span class="gd-seg poor" style="left:92.73809523809524%;width:7.261904761904763%" title="19:59–21:00 ไม่ดี: 3 of 8 arts good, 3 poor">
 </span>
 <span class="gd-now" style="left:35.714285714285715%">
 </span>
@@ -4378,50 +4845,199 @@
 <span>21:00</span>
 </div>
 <ul class="gd-slot-list small">
-<li class="good">
-<span class="gd-slot-time">07:00<!-- -->–<!-- -->09:00</span>
-<span class="gd-slot-rate good">ดี</span>
-<span class="gd-slot-label">5 to 6 of 8 arts good, 2 poor</span>
+<li class="fair split">
+<span class="gd-slot-time">07:00<!-- -->–<!-- -->07:20</span>
+<span class="gd-slot-rate fair">พอใช้</span>
+<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
+<span class="gd-slot-label">3 to 5 of 8 arts good, 1 to 2 poor</span>
 </li>
-<li class="fair">
+<li class="good">
+<span class="gd-slot-time">07:20<!-- -->–<!-- -->09:00</span>
+<span class="gd-slot-rate good">ดี</span>
+<span class="gd-slot-label">6 of 8 arts good, 2 poor</span>
+</li>
+<li class="fair split">
 <span class="gd-slot-time">09:00<!-- -->–<!-- -->09:20</span>
 <span class="gd-slot-rate fair">พอใช้</span>
+<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
 <span class="gd-slot-label">3 of 8 arts good, 4 poor</span>
 </li>
 <li class="poor">
-<span class="gd-slot-time">09:20<!-- -->–<!-- -->10:48</span>
+<span class="gd-slot-time">09:20<!-- -->–<!-- -->11:00</span>
 <span class="gd-slot-rate poor">ไม่ดี</span>
-<span class="gd-slot-label">2 of 8 arts good, 5 poor</span>
+<span class="gd-slot-label">2 to 3 of 8 arts good, 4 to 5 poor</span>
 </li>
-<li class="fair">
-<span class="gd-slot-time">10:48<!-- -->–<!-- -->11:00</span>
+<li class="fair split">
+<span class="gd-slot-time">11:00<!-- -->–<!-- -->11:20</span>
 <span class="gd-slot-rate fair">พอใช้</span>
-<span class="gd-slot-label">3 of 8 arts good, 4 poor</span>
+<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
+<span class="gd-slot-label">5 of 8 arts good, 2 poor</span>
 </li>
-<li class="good now">
-<span class="gd-slot-time">11:00<!-- -->–<!-- -->13:00</span>
+<li class="good">
+<span class="gd-slot-time">11:20<!-- -->–<!-- -->12:00</span>
 <span class="gd-slot-rate good">ดี</span>
-<span class="gd-slot-label">
-<b class="gd-now-tag">ตอนนี้<!-- --> </b>5 to 6 of 8 arts good, 1 to 2 poor</span>
+<span class="gd-slot-label">6 of 8 arts good, 1 poor</span>
 </li>
-<li class="fair">
-<span class="gd-slot-time">13:00<!-- -->–<!-- -->17:00</span>
+<li class="fair now split">
+<span class="gd-slot-time">12:00<!-- -->–<!-- -->12:12</span>
 <span class="gd-slot-rate fair">พอใช้</span>
-<span class="gd-slot-label">2 to 4 of 8 arts good, 2 to 4 poor</span>
+<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
+<span class="gd-slot-label">
+<b class="gd-now-tag">ตอนนี้<!-- --> </b>5 of 8 arts good, 2 poor</span>
+</li>
+<li class="good">
+<span class="gd-slot-time">12:12<!-- -->–<!-- -->13:09</span>
+<span class="gd-slot-rate good">ดี</span>
+<span class="gd-slot-label">3 to 5 of 8 arts good, 2 to 3 poor</span>
 </li>
 <li class="poor">
-<span class="gd-slot-time">17:00<!-- -->–<!-- -->18:56</span>
+<span class="gd-slot-time">13:09<!-- -->–<!-- -->13:30</span>
 <span class="gd-slot-rate poor">ไม่ดี</span>
-<span class="gd-slot-label">2 of 8 arts good, 5 to 6 poor</span>
+<span class="gd-slot-label">2 of 8 arts good, 4 poor</span>
 </li>
-<li class="fair">
-<span class="gd-slot-time">18:56<!-- -->–<!-- -->21:00</span>
+<li class="fair split">
+<span class="gd-slot-time">13:30<!-- -->–<!-- -->14:06</span>
 <span class="gd-slot-rate fair">พอใช้</span>
-<span class="gd-slot-label">3 to 4 of 8 arts good, 2 to 5 poor</span>
+<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
+<span class="gd-slot-label">3 of 8 arts good, 3 poor</span>
+</li>
+<li class="good">
+<span class="gd-slot-time">14:06<!-- -->–<!-- -->15:20</span>
+<span class="gd-slot-rate good">ดี</span>
+<span class="gd-slot-label">4 of 8 arts good, 2 to 3 poor</span>
+</li>
+<li class="fair split">
+<span class="gd-slot-time">15:20<!-- -->–<!-- -->15:59</span>
+<span class="gd-slot-rate fair">พอใช้</span>
+<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
+<span class="gd-slot-label">3 of 8 arts good, 4 poor</span>
+</li>
+<li class="poor">
+<span class="gd-slot-time">15:59<!-- -->–<!-- -->18:56</span>
+<span class="gd-slot-rate poor">ไม่ดี</span>
+<span class="gd-slot-label">2 of 8 arts good, 4 to 6 poor</span>
+</li>
+<li class="fair split">
+<span class="gd-slot-time">18:56<!-- -->–<!-- -->19:27</span>
+<span class="gd-slot-rate fair">พอใช้</span>
+<span class="agree-split-tag"> (<!-- -->เห็นต่าง<!-- -->)</span>
+<span class="gd-slot-label">3 of 8 arts good, 3 to 5 poor</span>
+</li>
+<li class="good">
+<span class="gd-slot-time">19:27<!-- -->–<!-- -->19:59</span>
+<span class="gd-slot-rate good">ดี</span>
+<span class="gd-slot-label">4 of 8 arts good, 2 poor</span>
+</li>
+<li class="poor">
+<span class="gd-slot-time">19:59<!-- -->–<!-- -->21:00</span>
+<span class="gd-slot-rate poor">ไม่ดี</span>
+<span class="gd-slot-label">3 of 8 arts good, 3 poor</span>
 </li>
 </ul>
 </div>
 </div>
+<section class="agree-rows" aria-label="Where they agree, where they differ">
+<h4>Where they agree, where they differ</h4>
+<p class="small muted">👍 says yes, 👎 says no, — neither. Tap a row to see each tradition and each art.</p>
+<div class="agree-picker compact">
+<label>
+<span>Which tradition do you follow most?</span> <select>
+<option value="" selected="">None: weigh them all the same</option>
+<option value="chinese">Chinese</option>
+<option value="korean">Korean</option>
+<option value="thaiIndian">Thai and Indian</option>
+<option value="western">Western</option>
+</select>
+</label>
+</div>
+<ul>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Work</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Korean: neither yes nor no">Korean<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Thai and Indian: neither yes nor no">Thai and Indian<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
+</span>
+</button>
+</li>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Money</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Korean: neither yes nor no">Korean<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Thai and Indian: neither yes nor no">Thai and Indian<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+</span>
+</button>
+</li>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Love</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Korean: neither yes nor no">Korean<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Thai and Indian: yes">Thai and Indian<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: yes">Western<!-- --> <!-- -->👍</span>
+</span>
+</button>
+</li>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Health</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Korean: no">Korean<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: yes">Thai and Indian<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
+</span>
+</button>
+</li>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Travel</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Korean: no">Korean<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: neither yes nor no">Thai and Indian<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
+</span>
+</button>
+</li>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Study</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: neither yes nor no">Chinese<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Korean: neither yes nor no">Korean<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Thai and Indian: neither yes nor no">Thai and Indian<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
+</span>
+</button>
+</li>
+<li class="agree-row v-mixed">
+<button class="agree-row-head" aria-expanded="false">
+<span class="agree-row-label">Home and family</span>
+<span class="agree-badge mixed">Mixed</span>
+<span class="agree-marks small">
+<span class="agree-mark" title="Chinese: strongly no">Chinese<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Korean: no">Korean<!-- --> <!-- -->👎</span>
+<span class="agree-mark" title="Thai and Indian: neither yes nor no">Thai and Indian<!-- --> <!-- -->—</span>
+<span class="agree-mark" title="Western: neither yes nor no">Western<!-- --> <!-- -->—</span>
+</span>
+</button>
+<span class="agree-row-firm small">⚠ <!-- -->A rule says no</span>
+</li>
+</ul>
+</section>
 <details class="today-luck" open="">
 <summary>
 <h3>สีมงคลและเลขมงคลวันนี้</h3>
