@@ -28,11 +28,13 @@
         {
           "text": "London 1987's chart is rich in Earth 土, which Po's chart already has too much of: Po can feel crowded or drained.",
           "tone": "hard",
+          "topic": "space",
           "weight": -6
         },
         {
           "text": "Po's chart is rich in Earth 土, which London 1987's chart already has too much of: London 1987 can feel crowded or drained.",
           "tone": "hard",
+          "topic": "space",
           "weight": -6
         },
         {
@@ -64,6 +66,7 @@
         {
           "text": "London 1987's birth-year stem 丁 turns 巨門 into 化忌 (trouble and worry) in Po's 疾厄 palace (health).",
           "tone": "hard",
+          "topic": "worry",
           "weight": -2
         },
         {
@@ -74,6 +77,7 @@
         {
           "text": "Po's birth-year stem 甲 turns 太陽 into 化忌 (trouble and worry) in London 1987's 福德 palace (wellbeing).",
           "tone": "hard",
+          "topic": "worry",
           "weight": -8
         }
       ],
@@ -116,6 +120,7 @@
         {
           "text": "Main stars (本命星, how you meet the world): 六白金星 (Six White Metal) and 四緑木星 (Four Green Wood) are 相剋: Po's element controls London 1987's, so Po can dominate without meaning to.",
           "tone": "hard",
+          "topic": "pressure",
           "weight": -12
         },
         {
@@ -147,11 +152,13 @@
         {
           "text": "London 1987's chart is strongest in 토(土), Po's 구신 (feeds what works against).",
           "tone": "hard",
+          "topic": "space",
           "weight": -4
         },
         {
           "text": "Po's chart is strongest in 토(土), London 1987's 구신 (feeds what works against).",
           "tone": "hard",
+          "topic": "space",
           "weight": -4
         }
       ],
@@ -183,6 +190,7 @@
         {
           "text": "Rising signs (ลัคนา): Po Taurus (พฤษภ), London 1987 Gemini (มิถุน), next to each other (two and twelve): little in common.",
           "tone": "hard",
+          "topic": "pace",
           "weight": -3
         }
       ],
@@ -204,6 +212,7 @@
         {
           "text": "Varna 0 of 1: Vaishya and Brahmin: spiritual outlook.",
           "tone": "hard",
+          "topic": "pressure",
           "weight": 0
         },
         {
@@ -224,6 +233,7 @@
         {
           "text": "Graha Maitri 0.5 of 5: Venus and Jupiter, the Moon-sign lords: how your minds get on.",
           "tone": "hard",
+          "topic": "talk",
           "weight": 0
         },
         {
@@ -239,11 +249,13 @@
         {
           "text": "Nadi 0 of 8: Antya and Antya: health and children.",
           "tone": "hard",
+          "topic": "health",
           "weight": 0
         },
         {
           "text": "Nadi dosha: both Moons share one nadi. Tradition treats this seriously, though an astrologer may find it cancelled (for example when both share the same Moon sign and lord).",
           "tone": "hard",
+          "topic": "health",
           "weight": -8
         }
       ],
@@ -331,6 +343,7 @@
         {
           "text": "Expression (from the full name): Po 12/3, London 1987 16/7. Different number families: 3 is about self-expression, creativity and social life, 7 about study, reflection and inner growth. You learn from the difference, but it takes give and take.",
           "tone": "hard",
+          "topic": "pace",
           "weight": -2
         },
         {
@@ -353,24 +366,28 @@
       "art": "Nine Star Ki",
       "text": "Main stars (本命星, how you meet the world): 六白金星 (Six White Metal) and 四緑木星 (Four Green Wood) are 相剋: Po's element controls London 1987's, so Po can dominate without meaning to.",
       "tone": "hard",
+      "topic": "pressure",
       "weight": -12
     },
     {
       "art": "Zi Wei",
       "text": "Po's birth-year stem 甲 turns 太陽 into 化忌 (trouble and worry) in London 1987's 福德 palace (wellbeing).",
       "tone": "hard",
+      "topic": "worry",
       "weight": -8
     },
     {
       "art": "Hindu",
       "text": "Nadi dosha: both Moons share one nadi. Tradition treats this seriously, though an astrologer may find it cancelled (for example when both share the same Moon sign and lord).",
       "tone": "hard",
+      "topic": "health",
       "weight": -8
     },
     {
       "art": "Bazi",
       "text": "London 1987's chart is rich in Earth 土, which Po's chart already has too much of: Po can feel crowded or drained.",
       "tone": "hard",
+      "topic": "space",
       "weight": -6
     }
   ],
@@ -511,11 +528,13 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
         {
           "text": "ดวงของ London 1987 มีธาตุดิน (土) มาก ซึ่งดวงของ Po มีเกินอยู่แล้ว Po อาจรู้สึกอึดอัดหรือหมดแรง",
           "tone": "hard",
+          "topic": "space",
           "weight": -6
         },
         {
           "text": "ดวงของ Po มีธาตุดิน (土) มาก ซึ่งดวงของ London 1987 มีเกินอยู่แล้ว London 1987 อาจรู้สึกอึดอัดหรือหมดแรง",
           "tone": "hard",
+          "topic": "space",
           "weight": -6
         },
         {
@@ -547,6 +566,7 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
         {
           "text": "ก้านปีเกิด 丁 ของ London 1987 ทำให้ดาว 巨門 เป็น 化忌 (อุปสรรคและความกังวล) ในตำหนัก疾厄 (สุขภาพ) ของ Po",
           "tone": "hard",
+          "topic": "worry",
           "weight": -2
         },
         {
@@ -557,6 +577,7 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
         {
           "text": "ก้านปีเกิด 甲 ของ Po ทำให้ดาว 太陽 เป็น 化忌 (อุปสรรคและความกังวล) ในตำหนัก福德 (ความสุข) ของ London 1987",
           "tone": "hard",
+          "topic": "worry",
           "weight": -8
         }
       ],
@@ -599,6 +620,7 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
         {
           "text": "ดาวประจำปีเกิด (本命星 ท่าทีที่มีต่อโลก) 六白金星 (หกขาว ธาตุทอง) กับ 四緑木星 (สี่เขียว ธาตุไม้) เป็น 相剋 ธาตุของ Po ข่มธาตุของ London 1987 Po จึงอาจเผลอเป็นฝ่ายคุม",
           "tone": "hard",
+          "topic": "pressure",
           "weight": -12
         },
         {
@@ -630,11 +652,13 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
         {
           "text": "ดวงของ London 1987 เด่นที่สุดในธาตุดิน 토(土) ซึ่งเป็น 구신 ของ Po (ธาตุที่ไปเสริมธาตุให้โทษ)",
           "tone": "hard",
+          "topic": "space",
           "weight": -4
         },
         {
           "text": "ดวงของ Po เด่นที่สุดในธาตุดิน 토(土) ซึ่งเป็น 구신 ของ London 1987 (ธาตุที่ไปเสริมธาตุให้โทษ)",
           "tone": "hard",
+          "topic": "space",
           "weight": -4
         }
       ],
@@ -666,6 +690,7 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
         {
           "text": "ลัคนา Po ราศีพฤษภ London 1987 ราศีมิถุน อยู่ติดกัน (ราศีที่สองและสิบสอง) มีอะไรเหมือนกันน้อย",
           "tone": "hard",
+          "topic": "pace",
           "weight": -3
         }
       ],
@@ -687,6 +712,7 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
         {
           "text": "วรรณะ 0 จาก 1 คะแนน วรรณะแพศย์กับพราหมณ์ ดูความเชื่อและมุมมองทางธรรม",
           "tone": "hard",
+          "topic": "pressure",
           "weight": 0
         },
         {
@@ -707,6 +733,7 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
         {
           "text": "เคราะห์ไมตรี 0.5 จาก 5 คะแนน ดาวศุกร์กับดาวพฤหัสบดี เจ้าราศีของดวงจันทร์ ดูว่าความคิดเข้ากันแค่ไหน",
           "tone": "hard",
+          "topic": "talk",
           "weight": 0
         },
         {
@@ -722,11 +749,13 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
         {
           "text": "นาฑี 0 จาก 8 คะแนน นาฑีอันตยะกับอันตยะ ดูสุขภาพและลูก",
           "tone": "hard",
+          "topic": "health",
           "weight": 0
         },
         {
           "text": "นาฑีโทษ ดวงจันทร์ทั้งสองอยู่นาฑีเดียวกัน ตำราถือเป็นเรื่องใหญ่ แต่โหรอาจเห็นว่าโทษนี้หักล้างไปแล้ว เช่น เมื่อดวงจันทร์อยู่ราศีเดียวกันและมีเจ้าราศีเดียวกัน",
           "tone": "hard",
+          "topic": "health",
           "weight": -8
         }
       ],
@@ -814,6 +843,7 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
         {
           "text": "เลขชื่อ (จากชื่อเต็ม) ของ Po คือ 12/3 ของ London 1987 คือ 16/7 อยู่คนละตระกูลเลข เลข 3 เป็นเรื่องการแสดงออก ความคิดสร้างสรรค์ และการเข้าสังคม ส่วนเลข 7 เป็นเรื่องการเรียนรู้ การทบทวนตัวเอง และการเติบโตข้างใน ได้เรียนรู้จากความต่าง แต่ต้องรู้จักให้และรับ",
           "tone": "hard",
+          "topic": "pace",
           "weight": -2
         },
         {
@@ -836,24 +866,28 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
       "art": "ดาวเก้าดวง",
       "text": "ดาวประจำปีเกิด (本命星 ท่าทีที่มีต่อโลก) 六白金星 (หกขาว ธาตุทอง) กับ 四緑木星 (สี่เขียว ธาตุไม้) เป็น 相剋 ธาตุของ Po ข่มธาตุของ London 1987 Po จึงอาจเผลอเป็นฝ่ายคุม",
       "tone": "hard",
+      "topic": "pressure",
       "weight": -12
     },
     {
       "art": "จื่อเวย",
       "text": "ก้านปีเกิด 甲 ของ Po ทำให้ดาว 太陽 เป็น 化忌 (อุปสรรคและความกังวล) ในตำหนัก福德 (ความสุข) ของ London 1987",
       "tone": "hard",
+      "topic": "worry",
       "weight": -8
     },
     {
       "art": "ดวงฮินดู",
       "text": "นาฑีโทษ ดวงจันทร์ทั้งสองอยู่นาฑีเดียวกัน ตำราถือเป็นเรื่องใหญ่ แต่โหรอาจเห็นว่าโทษนี้หักล้างไปแล้ว เช่น เมื่อดวงจันทร์อยู่ราศีเดียวกันและมีเจ้าราศีเดียวกัน",
       "tone": "hard",
+      "topic": "health",
       "weight": -8
     },
     {
       "art": "ดวงจีน",
       "text": "ดวงของ London 1987 มีธาตุดิน (土) มาก ซึ่งดวงของ Po มีเกินอยู่แล้ว Po อาจรู้สึกอึดอัดหรือหมดแรง",
       "tone": "hard",
+      "topic": "space",
       "weight": -6
     }
   ],
