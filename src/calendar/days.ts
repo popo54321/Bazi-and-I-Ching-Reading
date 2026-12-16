@@ -1,5 +1,5 @@
 import { Solar } from 'lunar-typescript';
-import { BRANCHES, STEMS, type Pillar, type Stem, parsePillar, stemIndex } from './ganzhi.ts';
+import { BRANCHES, STEMS, type Pillar, type Stem, parsePillar, stemIndex } from '../core/ganzhi/index.ts';
 import { getSolarTermsSpan, type SolarTermMoment } from './solarTerms.ts';
 import type { ZiHourRule } from '../shared/settings.ts';
 import { LIBRARY_UTC_OFFSET, type LocalDateTime, addMinutes, daysInMonth, formatDate, shiftOffset } from './time.ts';

@@ -1,11 +1,10 @@
 // Korean 택일: 손 없는 날 for moving, the 12직 (建除十二神) good-for and avoid lists, the day's clash
 // (충) with the person's day and year branches, 윤달 (leap month) customs, 삼재 years and holidays.
 import { CLASH_USE, godUse } from './hourUse'
-import { SIX_CLASH, pairKey } from '../interactions'
+import { SIX_CLASH, pairKey, BRANCHES, STEMS, type Branch, type Stem } from '../../core/ganzhi'
 import { koreanMonth, type KoreanDay } from '../../systems/saju/almanac'
 import { samjaeOf } from '../../systems/saju/saju'
 import { solarYearMonth } from '../../systems/ninestar/ninestar'
-import { BRANCHES, STEMS, type Branch, type Stem } from '../../shared/ganzhi'
 import { zoneOffsetMinutes } from '../../chart/engine/time'
 import { doubleHours } from './chinese'
 import { Tally, type ArtDay, type DayCtx, type Place, type SlotRating, type TimeSlot, type YMD } from './types'

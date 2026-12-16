@@ -5,7 +5,7 @@
 import type { Relative } from './liuyao'
 import type { KeyName, LiuyaoWords } from './words'
 import { ANIMAL_TH, ELEMENT_TH, KIN_TH, TONE_TH } from '../terms.th'
-import type { Branch } from '../../shared/ganzhi'
+import type { Branch } from '../../core/ganzhi'
 
 const relName = (rel: Relative | '世') => (rel === '世' ? 'เส้นเจ้าตัว 世' : `${rel} ${KIN_TH[rel]}`)
 const month = (b: string) => `เดือน ${b} (${ANIMAL_TH[b as Branch]})`

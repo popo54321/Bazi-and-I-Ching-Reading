@@ -4,7 +4,7 @@ import { Lunar, Solar } from 'lunar-typescript'
 import type { ChartResult } from '../../chart/engine/chart'
 import { naYinOf } from '../../chart/engine/chart'
 import { chartForArt } from '../../chart/engine/artTime'
-import { BRANCHES, STEMS, type Branch, type Stem } from '../../shared/ganzhi'
+import { BRANCHES, STEMS, type Branch, type Stem } from '../../core/ganzhi'
 import { daysInMonth, pad2 } from '../../core/time'
 
 export type MainStar = '紫微' | '天機' | '太陽' | '武曲' | '天同' | '廉貞' | '天府' | '太陰' | '貪狼' | '巨門' | '天相' | '天梁' | '七殺' | '破軍'

@@ -4,7 +4,7 @@
 import { thaiList } from '../../i18n/thai'
 import type { PillarKey, Structure } from '../../shared/analysis'
 import type { Verdict } from '../../shared/flow'
-import { STEM_INFO, type Branch, type Element, type Stem, type TenGod } from '../../shared/ganzhi'
+import { STEM_INFO, type Branch, type Element, type Stem, type TenGod } from '../../core/ganzhi'
 import { BRANCH_TTI, GROUP_KO, STAGE_KO, elKo, godKo, gzKo, stageKo } from './korean'
 import type { FlowLink, SajuRelation, Shinsal12, ShinsalBasis, ShinsalNote } from './saju'
 import { PILLAR_KO } from './saju'

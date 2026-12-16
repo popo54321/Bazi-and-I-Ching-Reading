@@ -1,7 +1,7 @@
 // Rule-based Bazi reading built from a computed chart. No network, no AI.
 // The rules live here; every word comes from a word set in baziWords.ts.
 import type { ChartResult } from '../chart/engine/chart'
-import { BRANCH_INFO, CONTROLS, ELEMENTS, ELEMENT_CN, GENERATES, STEM_INFO, tenGod, type Element, type TenGod } from '../shared/ganzhi'
+import { BRANCH_INFO, CONTROLS, ELEMENTS, ELEMENT_CN, GENERATES, STEM_INFO, tenGod, type Element, type TenGod } from '../core/ganzhi'
 import { STRUCTURE_OF, type ChartAnalysis, type PillarKey, type SimplePillar, type StrengthResult } from '../shared/analysis'
 import { assessPillar, yearGanZhi, type FlowAssessment } from '../shared/flow'
 import type { Reading, ReadingSection } from './types'

@@ -4,7 +4,7 @@
 // names from Bazi, ตำหนัก for Zi Wei palaces, เลขกัว for feng shui, ลัคนา and
 // ราศี for the signs. Hindu terms are written in Thai script (อัษฏกูฏ, ฤกษ์, มังคลิกโทษ).
 import { thaiList } from '../i18n/thai'
-import { ELEMENT_CN, type Branch, type Element } from '../shared/ganzhi'
+import { ELEMENT_CN, type Branch, type Element } from '../core/ganzhi'
 import { ELEMENT as E, TEN_GOD } from '../reading/baziWords.th'
 import { elKo } from '../systems/saju/korean'
 import { STARS, type Relation } from '../systems/ninestar/ninestar'

@@ -7,8 +7,7 @@
 // กิ่งดิน from Bazi, the 12직 and holidays from src/systems/saju/almanac.th.ts.
 import { thActivity } from '../almanac'
 import { thaiList } from '../../i18n/thai'
-import type { Branch, Element } from '../../shared/ganzhi'
-import type { PillarName } from '../interactions'
+import type { Branch, Element, PillarName } from '../../core/ganzhi'
 import type { Role } from '../purposes'
 import type { Body, Sign } from '../../astro/ephemeris'
 import { DAY_PLANET_TH, S, type DayPlanet } from '../../systems/thai/thai'

@@ -1,6 +1,5 @@
-import { TEN_GOD_EN, describePillar, pillarText } from './ganzhi.ts';
+import { TEN_GOD_EN, describePillar, pillarText, type NatalChart, interact } from '../core/ganzhi/index.ts';
 import type { CalendarDay } from './days.ts';
-import { type NatalChart, interact } from './interactions.ts';
 import type { SolarTermMoment } from './solarTerms.ts';
 import { formatDateTime, formatOffset } from './time.ts';
 

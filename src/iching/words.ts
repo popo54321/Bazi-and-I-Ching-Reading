@@ -2,7 +2,7 @@
 // rules in cast.ts and reading.ts. English is here; Thai is in words.th.ts with
 // the same shape. The reading code picks one set with pick(PLUM_WORDS, lang).
 import type { Lang } from '../i18n/lang'
-import { ELEMENT_CN, type Element } from '../shared/ganzhi'
+import { ELEMENT_CN, type Element } from '../core/ganzhi'
 import { RELATION_INFO, STRENGTH_EN, type CastInput, type CastSteps, type Relation, type Strength, type Tone } from './cast'
 import type { Hexagram, Trigram } from './data'
 import {

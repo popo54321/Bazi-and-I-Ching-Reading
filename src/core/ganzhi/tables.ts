@@ -1,5 +1,6 @@
-// Shared stem / branch / element tables.
+// Stem, branch and element tables, the Ten Gods and pillar helpers (docs/architecture.md, PR 3).
 // Canonical form everywhere in the app: Chinese characters (甲..癸, 子..亥).
+// No imports, so the plain-Node calendar script (scripts/calendar.ts) can load it.
 
 export const STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'] as const
 export const BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'] as const
@@ -128,3 +129,30 @@ export function splitGanZhi(gz: string): { stem: Stem; branch: Branch } {
   if (!isStem(s) || !isBranch(b)) throw new Error(`Not a stem-branch pair: ${gz}`)
   return { stem: s, branch: b }
 }
+
+/** One pillar: a heavenly stem over an earthly branch. */
+export interface Pillar {
+  stem: Stem
+  branch: Branch
+}
+
+export const stemElement = (s: Stem): Element => STEM_INFO[s].element
+export const hiddenStems = (b: Branch): Stem[] => BRANCH_INFO[b].hidden
+
+/** Parse "甲子" into a pillar. */
+export function parsePillar(text: string): Pillar {
+  const t = text.trim()
+  if ([...t].length !== 2) throw new Error(`A pillar must be two characters (stem + branch), got "${text}"`)
+  return splitGanZhi(t)
+}
+
+export const pillarText = (p: Pillar): string => p.stem + p.branch
+
+export function describePillar(p: Pillar): string {
+  const s = STEM_INFO[p.stem]
+  const b = BRANCH_INFO[p.branch]
+  return `${s.pinyin} ${b.pinyin} (${s.polarity} ${s.element} ${b.animal})`
+}
+
+const STEM_LIST = Object.keys(STEM_INFO) as Stem[]
+export const stemIndex = (s: Stem): number => STEM_LIST.indexOf(s)

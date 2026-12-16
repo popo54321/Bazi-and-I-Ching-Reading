@@ -1,7 +1,7 @@
 // Advice for a compatibility result: what works, what to watch and what to do about it, and who
 // suits which role. Built from the points every art already found, plus a few chart facts.
 import type { TaksaPlace } from 'suriyayatra'
-import { tenGod, type Stem, type TenGod } from '../shared/ganzhi'
+import { tenGod, type Stem, type TenGod } from '../core/ganzhi'
 import { relation, type Relation } from '../systems/ninestar/ninestar'
 import { thaiChart, S } from '../systems/thai/thai'
 import { pick, type Lang } from '../i18n/lang'

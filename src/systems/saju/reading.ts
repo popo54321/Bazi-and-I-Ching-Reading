@@ -3,7 +3,7 @@
 import { pick, type Lang } from '../../i18n/lang'
 import type { Reading, ReadingSection } from '../../reading/types'
 import { STRUCTURE_OF, type PillarKey, type Structure } from '../../shared/analysis'
-import { BRANCH_INFO, STEM_INFO, tenGod, type Branch, type Element, type Stem, type TenGod } from '../../shared/ganzhi'
+import { BRANCH_INFO, STEM_INFO, tenGod, type Branch, type Element, type Stem, type TenGod } from '../../core/ganzhi'
 import { dayNumber, termsAround } from './almanac'
 import { BRANCH_TTI, JIJANGGAN, TEN_GOD_KO, STAGE_KO, charKo, elKo, godKo, gzKo } from './korean'
 import { PILLAR_KO, SHINSAL12_HANJA, seun, type SajuChart, type SeunYear, type ShinsalHit } from './saju'

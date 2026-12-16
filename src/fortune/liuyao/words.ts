@@ -2,7 +2,7 @@
 // liuyao.ts. English is here; Thai is in words.th.ts with the same shape.
 // The rules pick one set with pick(LIUYAO_WORDS, lang).
 import type { Lang } from '../../i18n/lang'
-import type { Element } from '../../shared/ganzhi'
+import type { Element } from '../../core/ganzhi'
 import { RELATIVE_EN, SPIRIT_EN, YAO_TOPICS, type Relative, type Spirit, type YaoTone, type YaoTopic } from './liuyao'
 import { TONE_WORD } from './text'
 import { TH } from './words.th'

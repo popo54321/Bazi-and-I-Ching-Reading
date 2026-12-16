@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { BRANCHES } from '../../shared/ganzhi'
+import { BRANCHES } from '../../core/ganzhi'
 import { pick, tr, useLang } from '../../i18n/lang'
 import { ZIWEI_WORDS } from './words'
 import type { StarPlacement, ZiweiChart } from './ziwei'

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { BRANCH_INFO, ELEMENT_CN, STEM_INFO, type TenGod } from '../shared/ganzhi'
+import { BRANCH_INFO, ELEMENT_CN, STEM_INFO, type TenGod } from '../core/ganzhi'
 import { assessPillar, flowYears } from '../shared/flow'
 import { lifeStage, type ChartResult } from './engine/chart'
 import ChartAnalysisView from './ChartAnalysisView'

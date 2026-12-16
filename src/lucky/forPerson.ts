@@ -2,7 +2,7 @@
 import { Solar } from 'lunar-typescript'
 import type { ChartResult } from '../chart/engine/chart'
 import { gdPerson, type GdPerson } from '../calendar/gooddays/person'
-import { STEM_INFO, splitGanZhi } from '../shared/ganzhi'
+import { STEM_INFO, splitGanZhi } from '../core/ganzhi'
 import { STARS } from '../systems/ninestar/ninestar'
 import { TH as NINESTAR_TH } from '../systems/ninestar/words.th'
 import { vedicFromChart } from '../systems/vedic/reading'

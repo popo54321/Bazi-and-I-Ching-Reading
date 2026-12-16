@@ -1,7 +1,7 @@
 // Adapter from a ChartResult to the plain object the "copy for Claude" export expects
 // (shape agreed with the export work in src/export/). Kept free of imports from there
 // so the two can land in either order.
-import type { Branch, Stem } from '../../shared/ganzhi'
+import type { Branch, Stem } from '../../core/ganzhi'
 import type { ChartResult } from './chart'
 import { pad2 } from '../../core/time'
 

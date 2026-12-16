@@ -1,7 +1,6 @@
 // How an outside pillar (a luck pillar, a year, a month or a day) acts on a natal chart.
 // Used by the luck and annual tables, the reading and the good-day finder.
-import { BRANCH_INFO, BRANCHES, STEMS, STEM_INFO, TEN_GOD_EN, tenGod, type Branch, type Element, type Stem, type TenGod } from './ganzhi'
-import { interact, type Relation } from '../calendar/interactions'
+import { BRANCH_INFO, BRANCHES, STEMS, STEM_INFO, TEN_GOD_EN, tenGod, type Branch, type Element, type Stem, type TenGod, interact, type Relation } from '../core/ganzhi'
 import type { PillarKey, SimplePillar, StrengthResult } from './analysis'
 
 export type Verdict = 'favourable' | 'mixed' | 'challenging'

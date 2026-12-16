@@ -3,8 +3,8 @@
 // Chinese characters). Everything else (hidden stems, ten gods, element
 // counts) is derived in ./derive.ts so the two pieces stay loosely coupled.
 
-import type { Stem, Branch } from "../shared/ganzhi";
-export type { Stem, Branch, Element, Polarity } from "../shared/ganzhi";
+import type { Stem, Branch } from "../core/ganzhi";
+export type { Stem, Branch, Element, Polarity } from "../core/ganzhi";
 
 export interface PillarInput {
   stem: Stem;

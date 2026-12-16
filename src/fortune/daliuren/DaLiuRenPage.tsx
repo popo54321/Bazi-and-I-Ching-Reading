@@ -1,7 +1,7 @@
 // The 大六壬 page: the board for the moment of the question, with its lessons, transmissions and a first reading.
 import { useMemo, useState } from 'react'
 import CopyText from '../../systems/CopyText'
-import type { Branch } from '../../shared/ganzhi'
+import type { Branch } from '../../core/ganzhi'
 import { pick, tr, useLang } from '../../i18n/lang'
 import { castLiuren, GENERAL_NAME, leaning, type LiurenChart, type Moment } from './daliuren'
 import { liurenText } from './text'

@@ -4,10 +4,9 @@ import { describe, expect, it } from 'vitest'
 import { ACTIVITY_EN, ACTIVITY_TH, activityWord, almanacFor, DIRECTION_TH, OFFICER_EN, OFFICER_TH, thActivity } from './almanac'
 import { PURPOSES, PURPOSE_GROUPS } from './purposes'
 import { SOLAR_TERMS } from './solarTerms'
-import { interact, parseChart } from './interactions'
+import { interact, parseChart, BRANCHES, STEMS } from '../core/ganzhi'
 import { GRADE_TH, MONTHS_SHORT_TH, MONTHS_TH, SOLAR_TERM_TH, WEEKDAY_TH } from './words.th'
 import { TH as BAZI_TH } from '../reading/baziWords.th'
-import { BRANCHES, STEMS } from '../shared/ganzhi'
 
 const LATIN = /[A-Za-z]/
 

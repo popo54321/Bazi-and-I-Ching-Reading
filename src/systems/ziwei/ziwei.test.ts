@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { computeChart, type ChartInput } from '../../chart/engine/chart'
-import { BRANCHES } from '../../shared/ganzhi'
+import { BRANCHES } from '../../core/ganzhi'
 import { findPatterns } from './patterns'
 import { ziweiReading, ziweiText } from './reading'
 import { buildZiwei, flowDay, flowMonth, monthPalace, periodFor, starPos, ziweiChart, ziweiPos, type ZiweiChart } from './ziwei'

@@ -6,7 +6,7 @@
 // (孟 before 仲 before 季; on a tie, a yang day takes the stem's lesson and a yin day the branch's)
 // rather than by counting each step of harm.
 import { Solar } from 'lunar-typescript'
-import { BRANCHES, BRANCH_INFO, CONTROLS, GENERATES, STEMS, STEM_INFO, type Branch, type Element, type Stem } from '../../shared/ganzhi'
+import { BRANCHES, BRANCH_INFO, CONTROLS, GENERATES, STEMS, STEM_INFO, type Branch, type Element, type Stem } from '../../core/ganzhi'
 import { pick, type Lang } from '../../i18n/lang'
 import { LIUREN_WORDS } from './words'
 

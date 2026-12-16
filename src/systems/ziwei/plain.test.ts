@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { computeChart, type ChartInput } from '../../chart/engine/chart'
 import { plainProblems } from '../../reading/plainCheck'
-import { BRANCHES } from '../../shared/ganzhi'
+import { BRANCHES } from '../../core/ganzhi'
 import { ziweiReading } from './reading'
 import { buildZiwei, ziweiChart, type ZiweiChart } from './ziwei'
 

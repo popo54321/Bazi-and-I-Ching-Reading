@@ -16,20 +16,11 @@ import {
   type Element,
   type Stem,
   type TenGod,
-} from './ganzhi'
-import {
-  DESTRUCTION,
-  DIRECTIONAL,
-  PUNISHMENT,
-  SELF_PUNISH,
-  SIX_CLASH,
-  SIX_COMBINE,
-  SIX_HARM,
-  STEM_CLASH,
-  STEM_COMBINE,
-  THREE_HARMONY,
-  pairKey,
-} from '../calendar/interactions'
+  type PairKind,
+  chartPairs,
+  findFrames,
+  fullPunishments,
+} from '../core/ganzhi'
 
 export type PillarKey = 'year' | 'month' | 'day' | 'hour'
 export interface SimplePillar {
@@ -378,41 +369,32 @@ export interface NatalRelation {
   tone: 'harmony' | 'tension' | 'mixed'
 }
 
+/** Chart words for each pair kind (traditional characters: 天干沖, 六沖). */
+const NATAL_PAIR: Partial<Record<PairKind, { zh: string; en: string; word: string; tone: NatalRelation['tone'] }>> = {
+  'stem-combine': { zh: '天干合', en: 'Stem combination', word: 'combine', tone: 'harmony' },
+  'stem-clash': { zh: '天干沖', en: 'Stem clash', word: 'clash', tone: 'tension' },
+  'six-combine': { zh: '六合', en: 'Six combination', word: 'combine', tone: 'harmony' },
+  clash: { zh: '六沖', en: 'Clash', word: 'clash', tone: 'tension' },
+  harm: { zh: '六害', en: 'Harm', word: 'harm', tone: 'tension' },
+  destruction: { zh: '六破', en: 'Destruction', word: 'destruction', tone: 'tension' },
+  punishment: { zh: '刑', en: 'Punishment', word: 'punishment', tone: 'tension' },
+  'self-punishment': { zh: '自刑', en: 'Self-punishment', word: 'self-punishment', tone: 'tension' },
+}
+
 export function natalInteractions(pillars: SimplePillar[]): NatalRelation[] {
   const out: NatalRelation[] = []
-  for (let i = 0; i < pillars.length; i++)
-    for (let j = i + 1; j < pillars.length; j++) {
-      const a = pillars[i]
-      const b = pillars[j]
-      const both: PillarKey[] = [a.key, b.key]
-      const sk = pairKey(a.stem, b.stem)
-      if (STEM_COMBINE.has(sk)) out.push({ zh: '天干合', en: 'Stem combination', pillars: both, detail: `${a.stem}${b.stem} combine (${STEM_COMBINE.get(sk)})`, tone: 'harmony' })
-      if (STEM_CLASH.has(sk)) out.push({ zh: '天干沖', en: 'Stem clash', pillars: both, detail: `${a.stem}${b.stem} clash`, tone: 'tension' })
-      const bk = pairKey(a.branch, b.branch)
-      if (SIX_COMBINE.has(bk)) out.push({ zh: '六合', en: 'Six combination', pillars: both, detail: `${a.branch}${b.branch} combine (${SIX_COMBINE.get(bk)})`, tone: 'harmony' })
-      if (SIX_CLASH.has(bk)) out.push({ zh: '六沖', en: 'Clash', pillars: both, detail: `${a.branch}${b.branch} clash`, tone: 'tension' })
-      if (SIX_HARM.has(bk)) out.push({ zh: '六害', en: 'Harm', pillars: both, detail: `${a.branch}${b.branch} harm`, tone: 'tension' })
-      if (DESTRUCTION.has(bk)) out.push({ zh: '六破', en: 'Destruction', pillars: both, detail: `${a.branch}${b.branch} destruction`, tone: 'tension' })
-      if (PUNISHMENT.has(bk)) out.push({ zh: '刑', en: 'Punishment', pillars: both, detail: `${a.branch}${b.branch} punishment (${PUNISHMENT.get(bk)})`, tone: 'tension' })
-      if (a.branch === b.branch && SELF_PUNISH.has(a.branch)) out.push({ zh: '自刑', en: 'Self-punishment', pillars: both, detail: `${a.branch}${b.branch} self-punishment`, tone: 'tension' })
-    }
-  for (const [groups, zh, en] of [
-    [THREE_HARMONY, '三合', 'Three harmony'],
-    [DIRECTIONAL, '三會', 'Directional combination'],
-  ] as const) {
-    for (const [trio, element] of groups) {
-      const at = trio.map((t) => pillars.filter((p) => p.branch === t).map((p) => p.key))
-      const present = at.filter((x) => x.length).length
-      if (present === 3) out.push({ zh, en, pillars: [...new Set(at.flat())], detail: `${trio.join('')} complete ${element} frame`, tone: 'harmony' })
-      else if (zh === '三合' && present === 2 && at[1].length)
-        out.push({ zh: '半合', en: 'Half three harmony', pillars: at.flat(), detail: `${trio.filter((_, i) => at[i].length).join('')} half ${element} frame`, tone: 'harmony' })
-    }
+  for (const { a, b, hit } of chartPairs(pillars)) {
+    const w = NATAL_PAIR[hit.kind]!
+    out.push({ zh: w.zh, en: w.en, pillars: [a.key, b.key], detail: `${hit.a}${hit.b} ${w.word}${hit.note === undefined ? '' : ` (${hit.note})`}`, tone: w.tone })
+  }
+  // A half three-harmony frame needs two of the three, the cardinal branch (子午卯酉) among them.
+  const holders = (t: Branch) => pillars.filter((p) => p.branch === t).map((p) => p.key)
+  for (const f of findFrames(holders)) {
+    if (f.kind === 'half-three-harmony') out.push({ zh: '半合', en: 'Half three harmony', pillars: f.at.flat(), detail: `${f.present.join('')} half ${f.element} frame`, tone: 'harmony' })
+    else out.push({ zh: f.kind === 'three-harmony' ? '三合' : '三會', en: f.kind === 'three-harmony' ? 'Three harmony' : 'Directional combination', pillars: [...new Set(f.at.flat())], detail: `${f.trio.join('')} complete ${f.element} frame`, tone: 'harmony' })
   }
   // Three-way punishments
-  for (const trio of [['寅', '巳', '申'], ['丑', '戌', '未']] as Branch[][]) {
-    const at = trio.map((t) => pillars.filter((p) => p.branch === t).map((p) => p.key))
-    if (at.every((x) => x.length)) out.push({ zh: '三刑', en: 'Full punishment', pillars: at.flat(), detail: `${trio.join('')} complete punishment`, tone: 'tension' })
-  }
+  for (const { trio, at } of fullPunishments(holders)) out.push({ zh: '三刑', en: 'Full punishment', pillars: at.flat(), detail: `${trio.join('')} complete punishment`, tone: 'tension' })
   return out
 }
 

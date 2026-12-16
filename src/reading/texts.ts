@@ -1,5 +1,5 @@
 // Interpretation texts for the in-app reading. Traditional meanings in plain English.
-import type { Element, Stem, TenGod } from '../shared/ganzhi'
+import type { Element, Stem, TenGod } from '../core/ganzhi'
 
 export const DAY_MASTER: Record<Stem, { image: string; nature: string; strengths: string; cautions: string }> = {
   甲: { image: 'a tall tree', nature: 'Upright and principled, always reaching to grow. You like to lead from the front and you keep your word.', strengths: 'A clear sense of direction, honesty, drive and a protective streak for the people around you.', cautions: 'Can be stubborn or slow to bend. A tree needs pruning to grow well, so take advice and accept change.' },

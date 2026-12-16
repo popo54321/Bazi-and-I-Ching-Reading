@@ -5,7 +5,7 @@
 // and EN points at them, so other code that imports them keeps working.
 import type { Lang } from '../i18n/lang'
 import { LIFE_STAGE_EN } from '../chart/engine/chart'
-import { BRANCH_INFO, TEN_GOD_EN, type Branch, type Element, type Stem, type TenGod } from '../shared/ganzhi'
+import { BRANCH_INFO, TEN_GOD_EN, type Branch, type Element, type Stem, type TenGod } from '../core/ganzhi'
 import { STAR_INFO, STRENGTH_NOTE, type PillarKey, type StrengthLabel, type Structure } from '../shared/analysis'
 import type { Verdict } from '../shared/flow'
 import { DAY_MASTER, ELEMENT_LIFE, PATTERN_TEXT, TEN_GOD_THEME, VERDICT_TEXT } from './texts'

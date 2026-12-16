@@ -2,7 +2,7 @@
 // daliuren.ts. English is here; Thai is in words.th.ts with the same shape.
 // The rules pick one set with pick(LIUREN_WORDS, lang).
 import type { Lang } from '../../i18n/lang'
-import type { Branch, Element } from '../../shared/ganzhi'
+import type { Branch, Element } from '../../core/ganzhi'
 import { GENERAL_EN, KIN_EN, METHOD_EN, type GeneralName, type Kin, type LiurenChart, type LrTone, type Method, type Rel } from './daliuren'
 import { LR_TONE } from './text'
 import { TH } from './words.th'

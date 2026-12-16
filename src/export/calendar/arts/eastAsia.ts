@@ -1,7 +1,6 @@
 // Calendar export for Nine Star Ki (Japan) and Korean Saju.
 import { lifeStage } from '../../../chart/engine/chart'
-import { pairKey, SIX_CLASH } from '../../../calendar/interactions'
-import { tenGod, type Branch } from '../../../shared/ganzhi'
+import { pairKey, SIX_CLASH, tenGod, type Branch } from '../../../core/ganzhi'
 import { localToUtc } from '../../../chart/engine/time'
 import { dayDirections, monthPeriod, nineStarChart, nineStarMonth, PALACE_EN, relation, solarYearMonth, yearPeriod, type DayInfo, type DirectionInfo, type NineStarChart, type Period } from '../../../systems/ninestar/ninestar'
 import { nineStarReading, nineStarText, starName } from '../../../systems/ninestar/reading'

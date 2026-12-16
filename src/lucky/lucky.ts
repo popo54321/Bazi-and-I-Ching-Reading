@@ -4,8 +4,8 @@
 // (Nine Star Ki) and numerology. Each art gives colours and numbers for the
 // occasions its own tradition knows; nothing is invented to fill a gap.
 import type { Tr } from '../i18n/lang'
-import type { Element } from '../shared/ganzhi'
-import { CONTROLS, GENERATES } from '../shared/ganzhi'
+import type { Element } from '../core/ganzhi'
+import { CONTROLS, GENERATES } from '../core/ganzhi'
 import type { StrengthResult } from '../shared/analysis'
 import * as S from 'suriyayatra'
 

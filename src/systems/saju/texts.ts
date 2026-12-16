@@ -1,6 +1,6 @@
 // Interpretation texts for the Korean Saju reading. Traditional meanings, plain English.
 import type { Structure } from '../../shared/analysis'
-import type { Element, Stem, TenGod } from '../../shared/ganzhi'
+import type { Element, Stem, TenGod } from '../../core/ganzhi'
 import type { Shinsal12 } from './saju'
 
 /** The Korean image of each day stem (일간), as Korean teachers describe it. */

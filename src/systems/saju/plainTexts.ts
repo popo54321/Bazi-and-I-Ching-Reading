@@ -1,7 +1,7 @@
 // Everyday-English texts for the Saju reading's plain mode: no Korean terms, no jargon.
 import type { PillarKey, Structure } from '../../shared/analysis'
 import type { Verdict } from '../../shared/flow'
-import type { Element, Stem, TenGod } from '../../shared/ganzhi'
+import type { Element, Stem, TenGod } from '../../core/ganzhi'
 
 /** The person's core image and a short trait, in everyday words. */
 export const STEM_PLAIN: Record<Stem, { image: string; trait: string; watch: string }> = {
