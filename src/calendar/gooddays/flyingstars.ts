@@ -42,7 +42,7 @@ export function flyingStarsDay(ctx: DayCtx): ArtDay {
       t.good(2, w.white(sname))
       break
     case 4:
-      if (pid === 'study' || pid === 'wedding' || pid === 'engagement' || pid === 'interview') t.good(2, w.s4Good(sname))
+      if (pid === 'study' || pid === 'wedding' || pid === 'engagement' || pid === 'interview' || ctx.purpose.id === 'firstdate') t.good(2, w.s4Good(sname))
       else t.good(0.5, w.s4(sname))
       break
     case 3:

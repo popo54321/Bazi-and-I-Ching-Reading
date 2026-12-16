@@ -16,9 +16,11 @@ export interface Purpose {
   helps?: Role[]
   /** The broader purpose whose rules an art falls back on. */
   base?: string
+  /** One plain line on how the arts read it, where the mapping is a judgement call (HANDOVER, Good days). */
+  note?: { en: string; th: string }
 }
 
-export type PurposeGroup = 'general' | 'love' | 'children' | 'home' | 'work' | 'money' | 'study' | 'health' | 'travel' | 'faith' | 'nature' | 'law' | 'endings'
+export type PurposeGroup = 'general' | 'love' | 'children' | 'home' | 'work' | 'money' | 'study' | 'health' | 'travel' | 'faith' | 'nature' | 'modern' | 'law' | 'endings'
 
 export const PURPOSE_GROUPS: { id: PurposeGroup; en: string; th: string }[] = [
   { id: 'general', en: 'General', th: 'ทั่วไป' },
@@ -32,9 +34,15 @@ export const PURPOSE_GROUPS: { id: PurposeGroup; en: string; th: string }[] = [
   { id: 'travel', en: 'Travel', th: 'การเดินทาง' },
   { id: 'faith', en: 'Faith and merit', th: 'ศาสนาและการทำบุญ' },
   { id: 'nature', en: 'Garden and animals', th: 'ต้นไม้และสัตว์' },
+  { id: 'modern', en: 'Games, luck and online', th: 'เกม เสี่ยงโชค และออนไลน์' },
   { id: 'law', en: 'Law and paperwork', th: 'กฎหมายและเอกสาร' },
   { id: 'endings', en: 'Funerals and graves', th: 'งานศพและสุสาน' },
 ]
+
+// Notes shared by more than one of the modern purposes.
+const FUN = { en: 'The old almanacs say nothing about games, so most arts read this as an ordinary day. Thai, Western, Zi Wei and numerology use their rules for fun.', th: 'ตำราเก่าไม่มีเรื่องเกม ศาสตร์ส่วนใหญ่เลยดูเป็นวันธรรมดา ส่วนหลักไทย ตะวันตก จื่อเวย และเลขศาสตร์ ใช้หลักเรื่องความสนุก' }
+const CONTEST = { en: 'Read as a contest you want to win, with the arts’ rules for a dispute. Western looks at Mars, numerology at 1 and 8.', th: 'ดูแบบการแข่งที่มีแพ้มีชนะ ใช้หลักเดียวกับเรื่องคดีความ ตะวันตกดูดาวอังคาร เลขศาสตร์ดูเลข 1 กับ 8' }
+const LUCK = { en: 'Read as seeking money and windfall luck, the way every art reads a gamble. No art promises a win.', th: 'ดูแบบเรื่องหาเงินหรือโชคลาภ อย่างที่ทุกศาสตร์ดูเรื่องเสี่ยงโชค ไม่มีศาสตร์ไหนรับประกันว่าจะได้' }
 
 const P = (group: PurposeGroup, list: Omit<Purpose, 'group'>[]): Purpose[] => list.map((p) => ({ ...p, group }))
 
@@ -153,6 +161,19 @@ export const PURPOSES: Purpose[] = [
     { id: 'livestock', en: 'Buying livestock or large animals', th: 'ซื้อสัตว์ใหญ่ / ปศุสัตว์', terms: ['纳畜', '牧养'], base: 'pets' },
     { id: 'training', en: 'Training an animal', th: 'ฝึกสัตว์', terms: ['教牛马'], base: 'pets' },
     { id: 'fishing', en: 'Fishing', th: 'ตกปลา', terms: ['取渔', '结网'], base: 'any' },
+  ]),
+  ...P('modern', [
+    { id: 'gaming', en: 'Playing games', th: 'เล่นเกม', terms: [], helps: ['Output'], base: 'any', note: FUN },
+    { id: 'ranked', en: 'Ranked matches or a tournament', th: 'ไต่แรงก์ / แข่งทัวร์นาเมนต์', terms: [], helps: ['Influence', 'Companion'], base: 'lawsuit', note: CONTEST },
+    { id: 'competition', en: 'A competition', th: 'ลงแข่งขัน / ประกวด', terms: [], helps: ['Influence', 'Companion'], base: 'lawsuit', note: CONTEST },
+    { id: 'challenge', en: 'Taking on a challenge', th: 'รับคำท้า / ทำชาเลนจ์', terms: [], helps: ['Influence', 'Output'], base: 'launch', note: { en: 'Read as starting something hard. Thai looks at your effort day, Western at Mars and Saturn.', th: 'ดูแบบการเริ่มเรื่องยาก หลักไทยดูวันอุตสาหะของคุณ ตะวันตกดูดาวอังคารกับดาวเสาร์' } },
+    { id: 'gacha', en: 'Opening a gacha or loot box', th: 'สุ่มกาชา / เปิดกล่องสุ่ม', terms: ['求财'], helps: ['Wealth'], base: 'money', note: LUCK },
+    { id: 'lottery', en: 'Buying lottery or lucky draw tickets', th: 'ซื้อลอตเตอรี่ / สลากชิงโชค', terms: ['求财', '纳财'], helps: ['Wealth'], base: 'money', note: LUCK },
+    { id: 'posting', en: 'Posting content', th: 'โพสต์คอนเทนต์', terms: ['开市'], helps: ['Output'], base: 'launch' },
+    { id: 'stream', en: 'Starting a stream or a channel', th: 'เริ่มไลฟ์สตรีม / เปิดช่อง', terms: ['开市', '挂匾'], helps: ['Output', 'Wealth'], base: 'launch' },
+    { id: 'firstdate', en: 'A first date with someone from an app', th: 'เดตแรกกับคนที่รู้จักจากแอป', terms: ['会亲友', '问名'], helps: ['Wealth', 'Influence'], base: 'any', note: { en: 'A date is not a wedding, so wedding customs are left out. The arts use their rules for love and meeting people.', th: 'เดตไม่ใช่งานแต่ง เลยไม่ใช้ข้อห้ามของงานแต่ง ศาสตร์ต่าง ๆ ใช้หลักเรื่องความรักและการพบคน' } },
+    { id: 'collectibles', en: 'Buying collectibles or trading cards', th: 'ซื้อของสะสม / การ์ดสะสม', terms: ['交易', '纳财'], helps: ['Wealth'], base: 'money', note: { en: 'Read like buying gold: something you buy to keep.', th: 'ดูแบบซื้อทอง คือของที่ซื้อมาเก็บ' } },
+    { id: 'sidehustle', en: 'Starting a side hustle', th: 'เริ่มงานเสริม / หารายได้เสริม', terms: ['开市', '纳财', '交易'], helps: ['Wealth', 'Output'], base: 'business' },
   ]),
   ...P('law', [
     { id: 'lawsuit', en: 'Filing a lawsuit or legal claim', th: 'ยื่นฟ้อง / เรื่องกฎหมาย', terms: ['词讼'], helps: ['Influence'] },

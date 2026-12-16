@@ -39,6 +39,7 @@ interface Rule {
   /** The Moon void of course matters (true for anything meant to bring a result). */
   voc?: boolean
 }
+const CONTEST: Rule = { signs: ['Aries', 'Leo', 'Scorpio', 'Capricorn'], mod: 'cardinal', waxing: true, hours: ['Mars', 'Sun', 'Jupiter'], mars: 2, mercury: 1, voc: true }
 const R: Record<string, Rule> = {
   any: { signs: ['Taurus', 'Cancer', 'Leo', 'Libra', 'Sagittarius'], waxing: true, hours: ['Jupiter', 'Sun', 'Venus'], mercury: 1, voc: true },
   wedding: { signs: ['Taurus', 'Cancer', 'Libra', 'Pisces', 'Leo'], mod: 'fixed', waxing: true, hours: ['Venus', 'Jupiter', 'Moon'], venus: 2, mercury: 1, voc: true },
@@ -62,6 +63,13 @@ const R: Record<string, Rule> = {
   pets: { signs: ['Virgo', 'Taurus', 'Cancer'], waxing: true, hours: ['Moon', 'Mercury'], voc: true },
   lawsuit: { signs: ['Libra', 'Sagittarius', 'Capricorn'], waxing: null, hours: ['Jupiter', 'Sun'], mars: 1, mercury: 1, voc: true },
   funeral: { signs: [], waxing: null, hours: ['Saturn', 'Jupiter'] },
+  // Modern purposes. Games are fifth-house pleasures (Leo, the Sun and Venus); contests and challenges
+  // are Mars matters; a first date is Venus's. Lottery and gacha keep the money rule (Jupiter, fortune).
+  gaming: { signs: ['Leo', 'Sagittarius', 'Gemini', 'Libra'], waxing: null, hours: ['Sun', 'Venus', 'Mercury'], mercury: 1 },
+  ranked: CONTEST,
+  competition: CONTEST,
+  challenge: { signs: ['Aries', 'Capricorn', 'Leo', 'Scorpio'], mod: 'cardinal', waxing: true, hours: ['Mars', 'Saturn', 'Sun'], mars: 1, mercury: 1, voc: true },
+  firstdate: { signs: ['Taurus', 'Libra', 'Leo', 'Pisces'], waxing: true, hours: ['Venus', 'Moon', 'Jupiter'], venus: 2, mercury: 1, voc: true },
 }
 
 // ---------- Moon void of course ----------

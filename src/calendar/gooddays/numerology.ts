@@ -46,6 +46,12 @@ const FIT: Record<string, { best: number[]; good: number[]; poor: number[]; mast
   hiring: { best: [2, 8], good: [4, 6], poor: [5, 9] },
   repay: { best: [9, 8], good: [4], poor: [1, 3] },
   separation: { best: [9], good: [5, 7], poor: [2, 6] },
+  // Modern purposes: 3 and 5 for play, 1 and 8 for winning, 1 and 4 for a hard start, 2 and 6 for a date.
+  gaming: { best: [3, 5], good: [1], poor: [4, 9] },
+  ranked: { best: [1, 8], good: [4, 5], poor: [2, 7] },
+  competition: { best: [1, 8], good: [4, 5], poor: [2, 7] },
+  challenge: { best: [1, 4], good: [8, 5], poor: [7, 9] },
+  firstdate: { best: [2, 6], good: [3], poor: [7, 9] },
 }
 
 export function numerologyDay(ctx: DayCtx): ArtDay {

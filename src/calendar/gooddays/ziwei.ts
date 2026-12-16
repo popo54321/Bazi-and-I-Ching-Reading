@@ -56,6 +56,10 @@ export const PURPOSE_PALACE: Record<string, PalaceName[]> = {
   visitsick: ['疾厄', '交友'],
   ancestors: ['福德', '父母'],
   settle: ['交友', '官祿'],
+  gaming: ['福德', '命宮'],
+  challenge: ['命宮', '官祿'],
+  firstdate: ['夫妻'],
+  collectibles: ['財帛', '福德'],
 }
 const DAYTIME: Branch[] = ['辰', '巳', '午', '未', '申', '酉', '戌']
 

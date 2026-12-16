@@ -18,9 +18,14 @@ const at = (t: number) => {
   const d = new Date(t)
   return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate(), weekday: d.getUTCDay() }
 }
-function judge(art: ArtId, t: number, purpose: string): ArtDay | null {
+/** A second chart, for Zi Wei: whether an hour stem reaches a palace depends on the chart (no daytime hour reaches Po's 命宮 or 官祿). */
+const mai = gdPerson(
+  computeChart({ date: { year: 1988, month: 11, day: 3 }, time: { hour: 16, minute: 10 }, timeZone: 'Asia/Bangkok', longitude: 100.5, latitude: 13.75, gender: 'female', useTrueSolarTime: false, ziHourRule: 'next-day' }),
+  'Mai',
+)
+function judge(art: ArtId, t: number, purpose: string, person = po): ArtDay | null {
   const { weekday, ...date } = at(t)
-  return artDay(art, { date, iso: `${date.year}-${pad2(date.month)}-${pad2(date.day)}`, weekday, purpose: purposeById(purpose)!, person: po, place: BANGKOK, daytimeOnly: true })
+  return artDay(art, { date, iso: `${date.year}-${pad2(date.month)}-${pad2(date.day)}`, weekday, purpose: purposeById(purpose)!, person, place: BANGKOK, daytimeOnly: true })
 }
 const text = (r: ArtDay | null) => (r ? [...r.reasons, ...r.warnings].join(' | ') : '')
 const DAY = 86_400_000
@@ -76,6 +81,79 @@ describe('every art judges every purpose', () => {
         expect(r, `${art} ${p.id}`).not.toBeNull()
         expect(['Excellent', 'Good', 'Fair', 'Avoid'], `${art} ${p.id}`).toContain(r!.grade)
       }
+  })
+})
+
+const MODERN = ['gaming', 'ranked', 'competition', 'challenge', 'gacha', 'lottery', 'posting', 'stream', 'firstdate', 'collectibles', 'sidehustle']
+
+describe('the modern purposes (games, luck and online)', () => {
+  it('are all in their own menu section, with Thai names and plain notes in both languages', () => {
+    expect(PURPOSES.filter((p) => p.group === 'modern').map((p) => p.id)).toEqual(MODERN)
+    for (const id of MODERN) {
+      const p = purposeById(id)!
+      expect(p.base, id).toBeDefined()
+      if (p.note) expect([p.note.en.length > 0, p.note.th.length > 0], id).toEqual([true, true])
+    }
+  })
+
+  it('get a verdict from every art and the best hours from every art with an hour system, over two weeks', () => {
+    for (const id of MODERN)
+      for (const art of ART_ORDER) {
+        let best = 0
+        let good = 0
+        const days = Array.from({ length: 14 }, (_, i) => start + i * DAY)
+        for (const r of days.flatMap((t) => (art === 'ziwei' ? [po, mai] : [po]).map((who) => judge(art, t, id, who)))) {
+          expect(r, `${art} ${id}`).not.toBeNull()
+          expect(['Excellent', 'Good', 'Fair', 'Avoid'], `${art} ${id}`).toContain(r!.grade)
+          if (art === 'numerology') {
+            expect(r!.slots, id).toBeUndefined()
+            continue
+          }
+          expect(r!.slots?.length, `${art} ${id}`).toBeGreaterThan(0)
+          if (r!.best) best++
+          if (r!.slots!.some((s) => s.rating === 'good')) good++
+        }
+        if (art === 'numerology') continue
+        // Korean and Flying Stars rate every hour but name no single best time.
+        if (art !== 'flyingstars' && art !== 'saju') expect(best, `${art} ${id} best time`).toBeGreaterThan(0)
+        expect(good, `${art} ${id} good hours`).toBeGreaterThan(0)
+      }
+  })
+
+  it('judge lottery and gacha by the money rules of every art (求財), with no rule of their own', () => {
+    const t = Date.UTC(2026, 11, 16)
+    for (const art of ['thai', 'western', 'ninestar', 'saju', 'numerology', 'flyingstars', 'ziwei', 'vedic'] as ArtId[])
+      for (const id of ['lottery', 'gacha']) expect(text(judge(art, t, id)), `${art} ${id}`).toBe(text(judge(art, t, 'money')))
+    const tiger = firstDay('ninestar', 'money', (s) => s.includes('寅の日'))
+    expect(tiger).not.toBeNull()
+    expect(text(judge('ninestar', tiger!, 'lottery'))).toContain('寅の日')
+  })
+
+  it('Thai: a first date on a Wednesday is not held to the no-wedding-on-Wednesday custom', () => {
+    const wed = Date.UTC(2026, 11, 16)
+    expect(at(wed).weekday).toBe(3)
+    expect(text(judge('thai', wed, 'engagement'))).toContain('ห้ามแต่งงานวันพุธ')
+    expect(text(judge('thai', wed, 'firstdate'))).not.toContain('ห้ามแต่งงานวันพุธ')
+  })
+
+  it('Feng shui: the romance star helps a first date', () => {
+    const t = firstDay('flyingstars', 'wedding', (s) => s.includes('scholar and romance star, good for this'))
+    expect(t).not.toBeNull()
+    expect(text(judge('flyingstars', t!, 'firstdate'))).toContain('good for this')
+    expect(text(judge('flyingstars', t!, 'gaming'))).not.toContain('good for this')
+  })
+
+  it('Korean: a contest is judged like a dispute but not warned off a public holiday', () => {
+    const t = firstDay('saju', 'lawsuit', (s) => s.includes('offices are closed'))
+    expect(t).not.toBeNull()
+    expect(text(judge('saju', t!, 'competition'))).not.toContain('offices are closed')
+    expect(text(judge('saju', t!, 'ranked'))).not.toContain('offices are closed')
+  })
+
+  it('Western: contests look for Mars hours, games for the Sun or Venus, a date for Venus', () => {
+    const t = Date.UTC(2026, 11, 16)
+    expect(judge('western', t, 'competition')!.best ?? '').toMatch(/Mars|Sun|Jupiter/)
+    expect(text(judge('western', t, 'firstdate'))).not.toBe(text(judge('western', t, 'any')))
   })
 })
 

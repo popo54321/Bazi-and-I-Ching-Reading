@@ -124,6 +124,19 @@
 <option value="training">Training an animal · ฝึกสัตว์</option>
 <option value="fishing">Fishing · ตกปลา</option>
 </optgroup>
+<optgroup label="Games, luck and online · เกม เสี่ยงโชค และออนไลน์">
+<option value="gaming">Playing games · เล่นเกม</option>
+<option value="ranked">Ranked matches or a tournament · ไต่แรงก์ / แข่งทัวร์นาเมนต์</option>
+<option value="competition">A competition · ลงแข่งขัน / ประกวด</option>
+<option value="challenge">Taking on a challenge · รับคำท้า / ทำชาเลนจ์</option>
+<option value="gacha">Opening a gacha or loot box · สุ่มกาชา / เปิดกล่องสุ่ม</option>
+<option value="lottery">Buying lottery or lucky draw tickets · ซื้อลอตเตอรี่ / สลากชิงโชค</option>
+<option value="posting">Posting content · โพสต์คอนเทนต์</option>
+<option value="stream">Starting a stream or a channel · เริ่มไลฟ์สตรีม / เปิดช่อง</option>
+<option value="firstdate">A first date with someone from an app · เดตแรกกับคนที่รู้จักจากแอป</option>
+<option value="collectibles">Buying collectibles or trading cards · ซื้อของสะสม / การ์ดสะสม</option>
+<option value="sidehustle">Starting a side hustle · เริ่มงานเสริม / หารายได้เสริม</option>
+</optgroup>
 <optgroup label="Law and paperwork · กฎหมายและเอกสาร">
 <option value="lawsuit">Filing a lawsuit or legal claim · ยื่นฟ้อง / เรื่องกฎหมาย</option>
 <option value="court">A court hearing · ขึ้นศาล</option>
@@ -1490,6 +1503,19 @@
 <option value="training">Training an animal · ฝึกสัตว์</option>
 <option value="fishing">Fishing · ตกปลา</option>
 </optgroup>
+<optgroup label="Games, luck and online · เกม เสี่ยงโชค และออนไลน์">
+<option value="gaming">Playing games · เล่นเกม</option>
+<option value="ranked">Ranked matches or a tournament · ไต่แรงก์ / แข่งทัวร์นาเมนต์</option>
+<option value="competition">A competition · ลงแข่งขัน / ประกวด</option>
+<option value="challenge">Taking on a challenge · รับคำท้า / ทำชาเลนจ์</option>
+<option value="gacha">Opening a gacha or loot box · สุ่มกาชา / เปิดกล่องสุ่ม</option>
+<option value="lottery">Buying lottery or lucky draw tickets · ซื้อลอตเตอรี่ / สลากชิงโชค</option>
+<option value="posting">Posting content · โพสต์คอนเทนต์</option>
+<option value="stream">Starting a stream or a channel · เริ่มไลฟ์สตรีม / เปิดช่อง</option>
+<option value="firstdate">A first date with someone from an app · เดตแรกกับคนที่รู้จักจากแอป</option>
+<option value="collectibles">Buying collectibles or trading cards · ซื้อของสะสม / การ์ดสะสม</option>
+<option value="sidehustle">Starting a side hustle · เริ่มงานเสริม / หารายได้เสริม</option>
+</optgroup>
 <optgroup label="Law and paperwork · กฎหมายและเอกสาร">
 <option value="lawsuit">Filing a lawsuit or legal claim · ยื่นฟ้อง / เรื่องกฎหมาย</option>
 <option value="court">A court hearing · ขึ้นศาล</option>
@@ -2855,6 +2881,19 @@
 <option value="livestock">Buying livestock or large animals · ซื้อสัตว์ใหญ่ / ปศุสัตว์</option>
 <option value="training">Training an animal · ฝึกสัตว์</option>
 <option value="fishing">Fishing · ตกปลา</option>
+</optgroup>
+<optgroup label="Games, luck and online · เกม เสี่ยงโชค และออนไลน์">
+<option value="gaming">Playing games · เล่นเกม</option>
+<option value="ranked">Ranked matches or a tournament · ไต่แรงก์ / แข่งทัวร์นาเมนต์</option>
+<option value="competition">A competition · ลงแข่งขัน / ประกวด</option>
+<option value="challenge">Taking on a challenge · รับคำท้า / ทำชาเลนจ์</option>
+<option value="gacha">Opening a gacha or loot box · สุ่มกาชา / เปิดกล่องสุ่ม</option>
+<option value="lottery">Buying lottery or lucky draw tickets · ซื้อลอตเตอรี่ / สลากชิงโชค</option>
+<option value="posting">Posting content · โพสต์คอนเทนต์</option>
+<option value="stream">Starting a stream or a channel · เริ่มไลฟ์สตรีม / เปิดช่อง</option>
+<option value="firstdate">A first date with someone from an app · เดตแรกกับคนที่รู้จักจากแอป</option>
+<option value="collectibles">Buying collectibles or trading cards · ซื้อของสะสม / การ์ดสะสม</option>
+<option value="sidehustle">Starting a side hustle · เริ่มงานเสริม / หารายได้เสริม</option>
 </optgroup>
 <optgroup label="Law and paperwork · กฎหมายและเอกสาร">
 <option value="lawsuit">Filing a lawsuit or legal claim · ยื่นฟ้อง / เรื่องกฎหมาย</option>
@@ -4246,6 +4285,19 @@
 <option value="livestock">Buying livestock or large animals · ซื้อสัตว์ใหญ่ / ปศุสัตว์</option>
 <option value="training">Training an animal · ฝึกสัตว์</option>
 <option value="fishing">Fishing · ตกปลา</option>
+</optgroup>
+<optgroup label="Games, luck and online · เกม เสี่ยงโชค และออนไลน์">
+<option value="gaming">Playing games · เล่นเกม</option>
+<option value="ranked">Ranked matches or a tournament · ไต่แรงก์ / แข่งทัวร์นาเมนต์</option>
+<option value="competition">A competition · ลงแข่งขัน / ประกวด</option>
+<option value="challenge">Taking on a challenge · รับคำท้า / ทำชาเลนจ์</option>
+<option value="gacha">Opening a gacha or loot box · สุ่มกาชา / เปิดกล่องสุ่ม</option>
+<option value="lottery">Buying lottery or lucky draw tickets · ซื้อลอตเตอรี่ / สลากชิงโชค</option>
+<option value="posting">Posting content · โพสต์คอนเทนต์</option>
+<option value="stream">Starting a stream or a channel · เริ่มไลฟ์สตรีม / เปิดช่อง</option>
+<option value="firstdate">A first date with someone from an app · เดตแรกกับคนที่รู้จักจากแอป</option>
+<option value="collectibles">Buying collectibles or trading cards · ซื้อของสะสม / การ์ดสะสม</option>
+<option value="sidehustle">Starting a side hustle · เริ่มงานเสริม / หารายได้เสริม</option>
 </optgroup>
 <optgroup label="Law and paperwork · กฎหมายและเอกสาร">
 <option value="lawsuit">Filing a lawsuit or legal claim · ยื่นฟ้อง / เรื่องกฎหมาย</option>
