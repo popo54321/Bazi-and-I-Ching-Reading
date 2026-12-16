@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { PageArtContext, applyPageTheme } from './systems/pageTheme'
-import type { SystemId } from './systems/systems'
 import ProfilePage from './people/ProfilePage'
 import ReadPage from './systems/ReadPage'
 import CalendarPage from './calendar/CalendarPage'
@@ -41,12 +40,14 @@ function fromHash(): TabId {
   return TABS.find((t) => t.id === h)?.id ?? 'home'
 }
 
+const ignoreArt = () => {}
+
 export default function App() {
   const [tab, setTab] = useState<TabId>(fromHash)
   useSyncMe()
   const [lang, setLang] = useLang()
-  const [pageArt, setPageArt] = useState<SystemId | null>(null)
-  useEffect(() => applyPageTheme(pageArt), [pageArt])
+  // Shared pages keep one look; only the arts' own sections are themed.
+  useEffect(() => applyPageTheme(null), [])
   // Links such as <a href="#iching"> switch tabs too.
   useEffect(() => {
     const onHash = () => {
@@ -63,7 +64,7 @@ export default function App() {
     window.scrollTo({ top: 0 })
   }
   return (
-    <PageArtContext.Provider value={setPageArt}>
+    <PageArtContext.Provider value={ignoreArt}>
     <div className="app">
       <header className="app-header">
         <h1>

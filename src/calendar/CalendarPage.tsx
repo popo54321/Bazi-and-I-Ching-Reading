@@ -63,7 +63,7 @@ export default function CalendarPage() {
           ))}
         </div>
       )}
-      <div className="art-theme cal-theme" style={themeStyle(art)}>
+      <div className="art-theme cal-theme" style={themeStyle(art)} data-art={art}>
         {art === 'bazi' && <CalendarView />}
         {art === 'thai' && <ThaiCalendar />}
         {art === 'western' && <WesternCalendar />}

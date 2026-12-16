@@ -1,3 +1,4 @@
+@import './artStyles.css';
 /* Per-art light themes. The colours come from themes.ts as CSS custom
    properties on the wrapper; existing per-art styles already read
    --accent, --gold, --bg, --card and --border, so they follow the theme. */

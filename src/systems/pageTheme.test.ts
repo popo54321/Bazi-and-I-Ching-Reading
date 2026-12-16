@@ -2,7 +2,7 @@
 // browser's theme colour follow the art, and null brings back the Bazi look.
 import { describe, expect, it } from 'vitest'
 import { SEALS, rootVars } from './pageTheme'
-import { THEMES } from './themes'
+import { ATLAS, THEMES } from './themes'
 import { SYSTEMS } from './systems'
 
 describe('page theme', () => {
@@ -15,8 +15,9 @@ describe('page theme', () => {
       expect(v['--serif']).toBe(THEMES[s.id].font)
     }
   })
-  it('falls back to the Bazi look', () => {
-    expect(rootVars(null)).toEqual(rootVars('bazi'))
+  it('falls back to the atlas look', () => {
+    expect(rootVars(null)['--accent']).toBe(ATLAS.accent)
+    expect(rootVars(null)['--bg']).toBe(ATLAS.paper)
   })
   it('differs between arts', () => {
     expect(rootVars('vedic')['--bg']).not.toBe(rootVars('western')['--bg'])
