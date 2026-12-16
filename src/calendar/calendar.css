@@ -61,3 +61,23 @@ tr.jie td:first-child { font-weight: 600; color: var(--accent); }
 .controls label { min-width: 0; max-width: 100%; }
 .controls select, .controls input:not([type='checkbox']):not([type='radio']) { max-width: 100%; min-width: 0; }
 .controls .wide { min-width: min(240px, 100%); }
+
+/* Plain words first (ROADMAP 8e): a short everyday word in each day cell, the art's terms as small grey notes. */
+.day .plain-word { font-size: 0.68rem; font-weight: 600; line-height: 1.15; font-family: inherit; }
+.day .plain-word.good, .detail .good-word { color: var(--wood); }
+.day .plain-word.bad, .detail .bad-word { color: var(--fire); }
+.day .cal-term { font-size: 0.62rem; line-height: 1.15; color: var(--muted); font-family: var(--cjk); font-weight: 400; }
+.detail .cal-term { font-size: 0.78em; color: var(--muted); font-weight: 400; }
+.detail details.tech { margin-top: 0.8rem; color: var(--muted); }
+.detail details.tech summary { cursor: pointer; color: var(--accent); font-size: 0.85em; }
+.detail details.tech p, .detail details.tech li { color: var(--text); font-size: 0.9em; }
+@media (max-width: 640px) {
+  .day .plain-word { font-size: 0.6rem; }
+  .day .cal-term { font-size: 0.55rem; }
+}
+/* Words in a cell wrap inside it, even a long one on a 390 px phone. */
+.day > * { max-width: 100%; overflow-wrap: anywhere; }
+.day .marks { flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .day .term { font-size: 0.58rem; padding: 0 2px; }
+}

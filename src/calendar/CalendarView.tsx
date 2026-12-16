@@ -21,7 +21,7 @@ import {
 import { browserUtcOffset, useZiHourRule, type ZiHourRule } from '../shared/settings';
 import { analyseMyChart, myChartText, useMyChart } from '../shared/myChart';
 import { assessPillar, type Verdict } from '../shared/flow';
-import type { SimplePillar, StrengthResult } from '../shared/analysis';
+import type { PillarKey, SimplePillar, StrengthResult } from '../shared/analysis';
 import { activityWord, almanacFor, directionWord, OFFICER_TH } from './almanac';
 import { tr, useLang, type Lang } from '../i18n/lang';
 import { thaiList } from '../i18n/thai';
@@ -30,6 +30,14 @@ import type { Relation } from '../core/ganzhi';
 import { MONTHS_SHORT_TH, MONTHS_TH, SOLAR_TERM_TH, WEEKDAY_TH } from './words.th';
 import { download } from '../core/text';
 import { KEYS, readJson, writeJson } from '../core/store';
+import { CAL_WORDS, CN_DAY, SHA_DIRECTION, officerTone, officerWord } from './plainDay';
+import Tech from './Tech';
+import { PLAIN_LUCK, plainFacts } from '../chart/plainLuck';
+import { PLAIN_CHART } from '../chart/plainChart';
+import { BAZI_WORDS } from '../reading/baziWords';
+import { godUse } from './gooddays/hourUse';
+import { OFFICERS } from '../systems/saju/almanac';
+import { OFFICER_TH as OFFICER_TH_KO } from '../systems/saju/almanac.th';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -93,167 +101,136 @@ function DayCell({ d, chart, personal, selected, onSelect, lang }: { d: Calendar
   const v: Verdict | undefined = personal ? assessPillar(d.day.stem, d.day.branch, personal.pillars, personal.strength).verdict : undefined;
   const tension = i?.relations.some((r) => r.tone === 'tension');
   const harmony = i?.relations.some((r) => r.tone === 'harmony');
+  const tone = officerTone(d.officer);
+  const you = CAL_WORDS[lang].cellYou;
+  const lunar = d.lunar.day === '初一' ? `${d.lunar.leap ? '闰' : ''}${d.lunar.month}月` : d.lunar.day;
   return (
     <button className={`day ${selected ? 'selected' : ''} ${v ? `v-${v}` : ''}`} onClick={onSelect} title={v ? tr({ en: `For you: ${v}`, th: `สำหรับคุณ: ${BAZI_TH.verdict[v]}` }, lang) : undefined}>
       <span className="date">{Number(d.date.slice(8))}</span>
-      <span className="lunar">{d.lunar.day === '初一' ? `${d.lunar.leap ? '闰' : ''}${d.lunar.month}月` : d.lunar.day}</span>
-      <span className={`pillar ${el(d.day.stem)}`}>{pillarText(d.day)}</span>
+      <span className={`plain-word ${tone ?? ''}`} title={`建除 ${d.officer}`}>{officerWord(d.officer, lang)}</span>
+      {v && v !== 'mixed' && <span className={`plain-word ${v === 'favourable' ? 'good' : 'bad'}`}>{v === 'favourable' ? you.good : you.bad}</span>}
       {d.terms.map((t) => (
-        <span key={t.zh} className={`term ${t.kind}`}>{t.zh}</span>
+        <span key={t.zh} className={`term ${t.kind}`} title={t.zh}>{lang === 'th' ? (SOLAR_TERM_TH[t.zh] ?? t.en) : t.en}</span>
       ))}
       {i && (
         <span className="marks">
-          {i.stemTenGod}
+          <span className="plain-word" title={`十神 ${i.stemTenGod}`}>{PLAIN_LUCK[lang].godShort[i.stemTenGod]}</span>
           {harmony && <span className="dot harmony" title={tr({ en: 'harmony', th: 'เข้ากัน' }, lang)} />}
           {tension && <span className="dot tension" title={tr({ en: 'tension', th: 'ขัดกัน' }, lang)} />}
         </span>
       )}
+      <span className="cal-term" title={tr({ en: `Lunar day ${lunar}, day pillar ${pillarText(d.day)}`, th: `วันจันทรคติ ${lunar} เสาวัน ${pillarText(d.day)}` }, lang)}>
+        {lunar} <span className={el(d.day.stem)}>{pillarText(d.day)}</span>
+      </span>
     </button>
   );
 }
 
-function DayDetail({ d, chart, personal, rule, lang }: { d: CalendarDay; chart?: NatalChart; personal?: Personal; rule: ZiHourRule; lang: Lang }) {
+const OFFICER_ORDER = '建除满平定执破危成收开闭';
+
+export function DayDetail({ d, chart, personal, rule, lang }: { d: CalendarDay; chart?: NatalChart; personal?: Personal; rule: ZiHourRule; lang: Lang }) {
   const i = chart ? interact(d.day, chart) : undefined;
   const [y, m, dd] = d.date.split('-').map(Number);
   const a = almanacFor(y, m, dd);
   const f = personal ? assessPillar(d.day.stem, d.day.branch, personal.pillars, personal.strength) : undefined;
-  if (lang === 'th') return <DayDetailTh d={d} i={i} a={a} f={f} personal={personal} rule={rule} />;
+  const th = lang === 'th';
+  const w = CN_DAY[lang];
+  const join = (xs: string[]) => (th ? thaiList(xs) : xs.join(', '));
+  const acts = (xs: string[]) => (xs.length ? join(xs.map((x) => activityWord(x, lang))) : w.none);
+  const dir = (en: string) => (th ? directionWord(en, 'th') : en.toLowerCase());
+  const area = (ks: string[]) => join(ks.map((k) => PLAIN_LUCK[lang].area[k as PillarKey]));
+  const ko = OFFICERS[OFFICER_ORDER.indexOf(d.officer)];
+  const officer = ko && (th ? { g: OFFICER_TH_KO[ko.ko].goodFor, a: OFFICER_TH_KO[ko.ko].avoid } : { g: ko.goodFor, a: ko.avoid });
+  const sha = SHA_DIRECTION[a.shaDirection];
+  const animal = BAZI_WORDS[lang].animal[a.clashBranch] ?? a.clashBranch;
+  const pf = f && personal ? plainFacts(f, personal.strength) : undefined;
   return (
     <section className="detail">
       <h3>
-        {d.date} ({d.weekday}) — day {pillarText(d.day)}
+        {d.date} ({th ? (WEEKDAY_TH[d.weekday] ?? d.weekday) : d.weekday})
       </h3>
       <p>
-        Year {pillarText(d.year)} · Month {pillarText(d.month)}
-        {d.monthChange && (
-          <> → {pillarText(d.monthChange.month)} from {d.monthChange.at}{pillarText(d.monthChange.year) !== pillarText(d.year) && <> (year → {pillarText(d.monthChange.year)})</>}</>
-        )}
+        <b className={a.yellowPath ? 'good-word' : 'bad-word'}>{w.path(a.yellowPath)}</b> {officer && w.officerLine(officer.g, officer.a)}
       </p>
       <p>
-        Lunar {d.lunar.leap ? '闰' : ''}{d.lunar.month}月{d.lunar.day} · Officer {d.officer} · Clashes {d.clash} · Na Yin {d.naYin}
-      </p>
-      <h4>Almanac 通勝</h4>
-      <p>
-        <b>Suitable 宜:</b> {a.yi.map((x) => `${x} ${activityWord(x)}`).join(', ')}
+        <b>{w.goodFor}</b> {acts(a.yi)}
       </p>
       <p>
-        <b>Avoid 忌:</b> {a.ji.map((x) => `${x} ${activityWord(x)}`).join(', ')}
+        <b>{w.avoid}</b> {acts(a.ji)}
       </p>
       <p>
-        {a.yellowPath ? 'Yellow Path (good) day' : 'Black Path (weak) day'}, god {a.god} · Officer {a.officer} {a.officerEn} · Mansion {a.mansion} ({a.mansionLucky ? 'lucky' : 'unlucky'}) · Sha {a.shaDirection} · Joy god {a.directions.joy}, Wealth god {a.directions.wealth}, Nobleman {a.directions.nobleman}
+        {w.clashWho(animal)} {w.directions({ joy: dir(a.directions.joy), wealth: dir(a.directions.wealth), nobleman: dir(a.directions.nobleman) })}
+        {sha && <> {w.badDirection(dir(sha))}</>}
       </p>
-      <p className="small">Good spirits: {a.goodSpirits.join(' ')} · Bad spirits: {a.badSpirits.join(' ')} · {a.pengZu.join(' ')}</p>
-      {f && (
+      {f && pf && (
         <p className={`personal v-${f.verdict}`}>
-          <b>For you: {f.verdict}.</b> {f.notes.join('; ')}.
+          <b>{w.you[f.verdict]}</b> {w.theme(BAZI_WORDS[lang].rolePlain[f.stemTenGod].theme, pf.stemTone)} {PLAIN_LUCK[lang].events(pf)}
         </p>
       )}
       {d.terms.map((t) => (
         <p key={t.zh}>
-          Solar term: {t.zh} {t.en} at {t.time} ({t.kind === 'jie' ? 'starts a new Bazi month' : 'mid-month'})
+          {w.season(th ? (SOLAR_TERM_TH[t.zh] ?? t.en) : t.en, t.time, t.kind === 'jie')} <span className="cal-term">{t.zh}</span>
         </p>
       ))}
       {i && (
         <>
-          <h4>Against your chart (Day Master {i.dayMaster})</h4>
-          <p>
-            Day stem: {i.stemTenGod} {TEN_GOD_EN[i.stemTenGod]}. Day branch hidden stems:{' '}
-            {i.branchTenGods.map((b) => `${b.stem} ${b.tenGod} ${TEN_GOD_EN[b.tenGod]}`).join(', ')}.
-          </p>
+          <h4>{w.meets}</h4>
           {i.relations.length ? (
             <ul>
               {i.relations.map((r, k) => (
                 <li key={k} className={r.tone}>
-                  {r.zh} with your {r.with.join(' + ')} pillar: {r.detail}
+                  {w.rel[r.tone](area(r.with))} <span className="cal-term">{r.zh} · {th ? relTh(r) : r.detail}</span>
                 </li>
               ))}
             </ul>
           ) : (
-            <p>No direct combinations or clashes with your pillars.</p>
+            <p>{w.noRel}</p>
           )}
         </>
       )}
-      <h4>Hour pillars (local clock)</h4>
+      <h4>{w.hours}</h4>
+      <p className="small muted">{w.hoursHelp}</p>
       <div className="hours">
-        {hourPillars(d.day.stem, rule).map((h) => (
-          <span key={h.range}>
-            {h.range} <b className={el(h.pillar.stem)}>{pillarText(h.pillar)}</b>
-            {a.hours.find((x) => x.branch === h.pillar.branch)?.lucky ? <small className="lucky"> 黃道</small> : <small className="muted"> 黑道</small>}
-            {h.nextDay && <small> (counts as the next day)</small>}
-          </span>
-        ))}
+        {hourPillars(d.day.stem, rule).map((h) => {
+          const ah = a.hours.find((x) => x.branch === h.pillar.branch);
+          const use = ah && godUse(ah.god);
+          return (
+            <span key={h.range} title={use ? tr(use, lang) : undefined}>
+              {h.range} <b className={ah?.lucky ? 'lucky' : 'muted'}>{ah?.lucky ? w.goodHour : w.weakHour}</b> <small className="cal-term">{pillarText(h.pillar)} {ah?.lucky ? '黃道' : '黑道'}</small>
+              {h.nextDay && <small>{w.nextDay}</small>}
+            </span>
+          );
+        })}
       </div>
-    </section>
-  );
-}
-
-/** The day detail in Thai: the same facts as DayDetail, worded for a Thai reader. */
-function DayDetailTh({ d, i, a, f, personal, rule }: { d: CalendarDay; i?: ReturnType<typeof interact>; a: ReturnType<typeof almanacFor>; f?: ReturnType<typeof assessPillar>; personal?: Personal; rule: ZiHourRule }) {
-  const words = (xs: string[]) => thaiList(xs.map((x) => `${x} ${activityWord(x, 'th')}`));
-  return (
-    <section className="detail">
-      <h3>
-        {d.date} ({WEEKDAY_TH[d.weekday] ?? d.weekday}) วัน {pillarText(d.day)}
-      </h3>
-      <p>
-        ปี {pillarText(d.year)} · เดือน {pillarText(d.month)}
-        {d.monthChange && (
-          <> → {pillarText(d.monthChange.month)} ตั้งแต่ {d.monthChange.at}{pillarText(d.monthChange.year) !== pillarText(d.year) && <> (ปี → {pillarText(d.monthChange.year)})</>}</>
+      <Tech art={w.art}>
+        <p>
+          {w.tech.pillars}: {th ? 'ปี' : 'year'} {pillarText(d.year)} · {th ? 'เดือน' : 'month'} {pillarText(d.month)}
+          {d.monthChange && (
+            <> → {pillarText(d.monthChange.month)} {th ? 'ตั้งแต่' : 'from'} {d.monthChange.at}{pillarText(d.monthChange.year) !== pillarText(d.year) && <> ({th ? 'ปี' : 'year'} → {pillarText(d.monthChange.year)})</>}</>
+          )}{' '}
+          · {th ? 'วัน' : 'day'} <span className={el(d.day.stem)}>{pillarText(d.day)}</span>
+        </p>
+        <p>
+          {w.tech.lunar}: {d.lunar.leap ? '闰' : ''}{d.lunar.month}月{d.lunar.day} · {w.tech.officer}: {d.officer} {th ? (OFFICER_TH[d.officer] ?? '') : a.officerEn} · {w.tech.clash}: {d.clash}
+        </p>
+        <p>
+          {w.tech.naYin}: {d.naYin} ({PLAIN_CHART[lang].naYin[d.naYin] ?? d.naYin}) · {w.tech.god}: {a.god} ({a.yellowPath ? '黃道' : '黑道'}) · {w.tech.mansion(a.mansionLucky)}: {a.mansion} · 煞 {a.shaDirection}
+        </p>
+        <p>{w.tech.spirits(a.goodSpirits.join(' '), a.badSpirits.join(' '))}</p>
+        <p>
+          {w.tech.pengZu}: {a.pengZu.join(' ')}
+        </p>
+        <p>
+          {w.tech.lists}: {a.yi.join(' ')} / {a.ji.join(' ')}
+        </p>
+        {i && (
+          <p>
+            {w.tech.tenGods} ({th ? 'ธาตุประจำตัว' : 'Day Master'} {i.dayMaster}): {i.stemTenGod} {th ? TEN_GOD_TH[i.stemTenGod] : TEN_GOD_EN[i.stemTenGod]} · {th ? 'ก้านแฝง' : 'hidden'}{' '}
+            {join(i.branchTenGods.map((b) => `${b.stem} ${b.tenGod} ${th ? TEN_GOD_TH[b.tenGod] : TEN_GOD_EN[b.tenGod]}`))}
+          </p>
         )}
-      </p>
-      <p>
-        จันทรคติ {d.lunar.leap ? '闰' : ''}{d.lunar.month}月{d.lunar.day} · เจ้าวัน {d.officer} · ชง {d.clash} · 納音 {d.naYin}
-      </p>
-      <h4>ปฏิทินจีน 通勝</h4>
-      <p>
-        <b>ควรทำ 宜:</b> {words(a.yi)}
-      </p>
-      <p>
-        <b>ควรเลี่ยง 忌:</b> {words(a.ji)}
-      </p>
-      <p>
-        {a.yellowPath ? 'วันทางเหลือง (黃道 วันดี)' : 'วันทางดำ (黑道 วันอ่อน)'} เทพประจำวัน {a.god} · เจ้าวัน {a.officer} {OFFICER_TH[a.officer] ?? ''} · ดาวฤกษ์ {a.mansion} ({a.mansionLucky ? 'ดี' : 'ไม่ดี'}) · ทิศอัปมงคล (煞) {a.shaDirection} · เทพมงคลอยู่ทิศ{directionWord(a.directions.joy, 'th')} เทพโชคลาภอยู่ทิศ{directionWord(a.directions.wealth, 'th')} ผู้อุปถัมภ์อยู่ทิศ{directionWord(a.directions.nobleman, 'th')}
-      </p>
-      <p className="small">ดาวมงคล: {a.goodSpirits.join(' ')} · ดาวร้าย: {a.badSpirits.join(' ')} · {a.pengZu.join(' ')}</p>
-      {f && personal && (
-        <p className={`personal v-${f.verdict}`}>
-          <b>สำหรับคุณ: {BAZI_TH.verdict[f.verdict]}</b> {flowNotesTh(f, personal.strength).join(' ')}
-        </p>
-      )}
-      {d.terms.map((t) => (
-        <p key={t.zh}>
-          สารท {t.zh} {SOLAR_TERM_TH[t.zh] ?? t.en} เวลา {t.time} ({t.kind === 'jie' ? 'เริ่มเดือนใหม่ของดวงจีน' : 'กลางเดือน'})
-        </p>
-      ))}
-      {i && (
-        <>
-          <h4>เทียบกับดวงของคุณ (ธาตุประจำตัว {i.dayMaster})</h4>
-          <p>
-            ก้านวัน: {i.stemTenGod} {TEN_GOD_TH[i.stemTenGod]} ก้านแฝงในกิ่งวัน: {thaiList(i.branchTenGods.map((b) => `${b.stem} ${b.tenGod} ${TEN_GOD_TH[b.tenGod]}`))}
-          </p>
-          {i.relations.length ? (
-            <ul>
-              {i.relations.map((r, k) => (
-                <li key={k} className={r.tone}>
-                  {r.zh} กับ{pillarsTh(r.with)}ของคุณ: {relTh(r)}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p>วันนี้ไม่ประสานและไม่ชงกับเสาใดในดวงของคุณโดยตรง</p>
-          )}
-        </>
-      )}
-      <h4>เสายาม (ตามเวลานาฬิกาท้องถิ่น)</h4>
-      <div className="hours">
-        {hourPillars(d.day.stem, rule).map((h) => (
-          <span key={h.range}>
-            {h.range} <b className={el(h.pillar.stem)}>{pillarText(h.pillar)}</b>
-            {a.hours.find((x) => x.branch === h.pillar.branch)?.lucky ? <small className="lucky"> 黃道</small> : <small className="muted"> 黑道</small>}
-            {h.nextDay && <small> (นับเป็นวันถัดไป)</small>}
-          </span>
-        ))}
-      </div>
+        {f && personal && <p>{th ? flowNotesTh(f, personal.strength).join(' ') : `${f.notes.join('; ')}.`}</p>}
+      </Tech>
     </section>
   );
 }

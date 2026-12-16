@@ -53,139 +53,170 @@
 </div>
 <button class="day  ">
 <span class="date">1</span>
-<span class="lunar">☽ <!-- -->♍<!-- --> <!-- -->Vir</span>
-<span class="term jie">◑ Last Quarter</span>
+<span class="plain-word" title="A day for sorting, cleaning, health checks and careful detailed work.">Tidy, fix</span>
+<span class="term jie" title="◑ Last Quarter">◑ Last Quarter</span>
+<span class="cal-term" title="Virgo">☽ <!-- -->♍<!-- --> <!-- -->Vir</span>
 </button>
 <button class="day  ">
 <span class="date">2</span>
-<span class="lunar">☽ <!-- -->♍<!-- --> <!-- -->Vir</span>
+<span class="plain-word" title="A day for sorting, cleaning, health checks and careful detailed work.">Tidy, fix</span>
+<span class="cal-term" title="Virgo">☽ <!-- -->♍<!-- --> <!-- -->Vir</span>
 </button>
 <button class="day  ">
 <span class="date">3</span>
-<span class="lunar">☽ <!-- -->♎<!-- --> <!-- -->Lib</span>
+<span class="plain-word" title="A day for meetings, making peace, partnerships and beauty.">People, deals</span>
+<span class="cal-term" title="Libra">☽ <!-- -->♎<!-- --> <!-- -->Lib</span>
 </button>
 <button class="day  ">
 <span class="date">4</span>
-<span class="lunar">☽ <!-- -->♎<!-- --> <!-- -->Lib</span>
-<span class="term ">♀ Venus enters ♏</span>
+<span class="plain-word" title="A day for meetings, making peace, partnerships and beauty.">People, deals</span>
+<span class="term " title="♀ Venus enters ♏ Scorpio">♀ Venus enters ♏</span>
+<span class="cal-term" title="Libra">☽ <!-- -->♎<!-- --> <!-- -->Lib</span>
 </button>
 <button class="day  ">
 <span class="date">5</span>
-<span class="lunar">☽ <!-- -->♏<!-- --> <!-- -->Sco</span>
+<span class="plain-word" title="A day for research, private talks and getting to the bottom of things.">Dig deep</span>
+<span class="cal-term" title="Scorpio">☽ <!-- -->♏<!-- --> <!-- -->Sco</span>
 </button>
 <button class="day  ">
 <span class="date">6</span>
-<span class="lunar">☽ <!-- -->♏<!-- --> <!-- -->Sco</span>
-<span class="term ">☿ Mercury enters ♐</span>
+<span class="plain-word" title="A day for research, private talks and getting to the bottom of things.">Dig deep</span>
+<span class="term " title="☿ Mercury enters ♐ Sagittarius">☿ Mercury enters ♐</span>
+<span class="cal-term" title="Scorpio">☽ <!-- -->♏<!-- --> <!-- -->Sco</span>
 </button>
 <button class="day  ">
 <span class="date">7</span>
-<span class="lunar">☽ <!-- -->♏<!-- --> <!-- -->Sco</span>
+<span class="plain-word" title="A day for research, private talks and getting to the bottom of things.">Dig deep</span>
+<span class="cal-term" title="Scorpio">☽ <!-- -->♏<!-- --> <!-- -->Sco</span>
 </button>
 <button class="day  ">
 <span class="date">8</span>
-<span class="lunar">☽ <!-- -->♐<!-- --> <!-- -->Sag</span>
+<span class="plain-word" title="A day for travel, study, big plans and saying what you think.">Explore</span>
+<span class="cal-term" title="Sagittarius">☽ <!-- -->♐<!-- --> <!-- -->Sag</span>
 </button>
 <button class="day  ">
 <span class="date">9</span>
-<span class="lunar">☽ <!-- -->♐<!-- --> <!-- -->Sag</span>
-<span class="term jie">● New Moon</span>
+<span class="plain-word" title="A day for travel, study, big plans and saying what you think.">Explore</span>
+<span class="term jie" title="● New Moon">● New Moon</span>
+<span class="cal-term" title="Sagittarius">☽ <!-- -->♐<!-- --> <!-- -->Sag</span>
 </button>
 <button class="day  ">
 <span class="date">10</span>
-<span class="lunar">☽ <!-- -->♑<!-- --> <!-- -->Cap</span>
-<span class="term ">♄ Saturn turns direct</span>
+<span class="plain-word" title="A day for serious work, plans and dealing with people in charge.">Hard work</span>
+<span class="term " title="♄ Saturn turns direct">♄ Saturn moves forward</span>
+<span class="cal-term" title="Capricorn">☽ <!-- -->♑<!-- --> <!-- -->Cap</span>
 </button>
 <button class="day  ">
 <span class="date">11</span>
-<span class="lunar">☽ <!-- -->♑<!-- --> <!-- -->Cap</span>
+<span class="plain-word" title="A day for serious work, plans and dealing with people in charge.">Hard work</span>
+<span class="cal-term" title="Capricorn">☽ <!-- -->♑<!-- --> <!-- -->Cap</span>
 </button>
 <button class="day  ">
 <span class="date">12</span>
-<span class="lunar">☽ <!-- -->♑<!-- --> <!-- -->Cap</span>
-<span class="term ">♆ Neptune turns direct</span>
+<span class="plain-word" title="A day for serious work, plans and dealing with people in charge.">Hard work</span>
+<span class="term " title="♆ Neptune turns direct">♆ Neptune moves forward</span>
+<span class="cal-term" title="Capricorn">☽ <!-- -->♑<!-- --> <!-- -->Cap</span>
 </button>
 <button class="day  ">
 <span class="date">13</span>
-<span class="lunar">☽ <!-- -->♒<!-- --> <!-- -->Aqu</span>
-<span class="term ">♃ Jupiter turns retrograde</span>
+<span class="plain-word" title="A day for friends, groups, new ideas and trying something different.">Friends, ideas</span>
+<span class="term " title="♃ Jupiter turns retrograde">♃ Jupiter goes backwards</span>
+<span class="cal-term" title="Aquarius">☽ <!-- -->♒<!-- --> <!-- -->Aqu</span>
 </button>
 <button class="day  ">
 <span class="date">14</span>
-<span class="lunar">☽ <!-- -->♒<!-- --> <!-- -->Aqu</span>
+<span class="plain-word" title="A day for friends, groups, new ideas and trying something different.">Friends, ideas</span>
+<span class="cal-term" title="Aquarius">☽ <!-- -->♒<!-- --> <!-- -->Aqu</span>
 </button>
 <button class="day  ">
 <span class="date">15</span>
-<span class="lunar">☽ <!-- -->♓<!-- --> <!-- -->Pis</span>
+<span class="plain-word" title="A day for rest, art, music, kindness and quiet time alone.">Rest, dream</span>
+<span class="cal-term" title="Pisces">☽ <!-- -->♓<!-- --> <!-- -->Pis</span>
 </button>
 <button class="day  ">
 <span class="date">16</span>
-<span class="lunar">☽ <!-- -->♓<!-- --> <!-- -->Pis</span>
+<span class="plain-word" title="A day for rest, art, music, kindness and quiet time alone.">Rest, dream</span>
+<span class="cal-term" title="Pisces">☽ <!-- -->♓<!-- --> <!-- -->Pis</span>
 </button>
 <button class="day  ">
 <span class="date">17</span>
-<span class="lunar">☽ <!-- -->♓<!-- --> <!-- -->Pis</span>
-<span class="term jie">◐ First Quarter</span>
+<span class="plain-word" title="A day for rest, art, music, kindness and quiet time alone.">Rest, dream</span>
+<span class="term jie" title="◐ First Quarter">◐ First Quarter</span>
+<span class="cal-term" title="Pisces">☽ <!-- -->♓<!-- --> <!-- -->Pis</span>
 </button>
 <button class="day v-favourable ">
 <span class="date">18</span>
-<span class="lunar">☽ <!-- -->♈<!-- --> <!-- -->Ari</span>
+<span class="plain-word" title="A day for quick starts, sport and bold moves; tempers run short.">Act fast</span>
+<span class="cal-term" title="Aries">☽ <!-- -->♈<!-- --> <!-- -->Ari</span>
 </button>
 <button class="day v-favourable ">
 <span class="date">19</span>
-<span class="lunar">☽ <!-- -->♈<!-- --> <!-- -->Ari</span>
+<span class="plain-word" title="A day for quick starts, sport and bold moves; tempers run short.">Act fast</span>
+<span class="cal-term" title="Aries">☽ <!-- -->♈<!-- --> <!-- -->Ari</span>
 </button>
 <button class="day  ">
 <span class="date">20</span>
-<span class="lunar">☽ <!-- -->♉<!-- --> <!-- -->Tau</span>
+<span class="plain-word" title="A day for good food, money matters and anything that needs patience.">Slow and comfy</span>
+<span class="cal-term" title="Taurus">☽ <!-- -->♉<!-- --> <!-- -->Tau</span>
 </button>
 <button class="day  ">
 <span class="date">21</span>
-<span class="lunar">☽ <!-- -->♉<!-- --> <!-- -->Tau</span>
-<span class="term ">☉ Sun enters ♑</span>
+<span class="plain-word" title="A day for good food, money matters and anything that needs patience.">Slow and comfy</span>
+<span class="term " title="☉ Sun enters ♑ Capricorn">☉ Sun enters ♑</span>
+<span class="cal-term" title="Taurus">☽ <!-- -->♉<!-- --> <!-- -->Tau</span>
 </button>
 <button class="day v-favourable ">
 <span class="date">22</span>
-<span class="lunar">☽ <!-- -->♊<!-- --> <!-- -->Gem</span>
+<span class="plain-word" title="A day for messages, meetings, short trips and learning something new.">Talk, learn</span>
+<span class="cal-term" title="Gemini">☽ <!-- -->♊<!-- --> <!-- -->Gem</span>
 </button>
 <button class="day v-favourable ">
 <span class="date">23</span>
-<span class="lunar">☽ <!-- -->♊<!-- --> <!-- -->Gem</span>
+<span class="plain-word" title="A day for messages, meetings, short trips and learning something new.">Talk, learn</span>
+<span class="cal-term" title="Gemini">☽ <!-- -->♊<!-- --> <!-- -->Gem</span>
 </button>
 <button class="day  ">
 <span class="date">24</span>
-<span class="lunar">☽ <!-- -->♋<!-- --> <!-- -->Can</span>
-<span class="term jie">○ Full Moon</span>
+<span class="plain-word" title="A day for home, family and looking after people; feelings run high.">Home, family</span>
+<span class="term jie" title="○ Full Moon">○ Full Moon</span>
+<span class="cal-term" title="Cancer">☽ <!-- -->♋<!-- --> <!-- -->Can</span>
 </button>
 <button class="day  ">
 <span class="date">25</span>
-<span class="lunar">☽ <!-- -->♋<!-- --> <!-- -->Can</span>
-<span class="term ">☿ Mercury enters ♑</span>
+<span class="plain-word" title="A day for home, family and looking after people; feelings run high.">Home, family</span>
+<span class="term " title="☿ Mercury enters ♑ Capricorn">☿ Mercury enters ♑</span>
+<span class="cal-term" title="Cancer">☽ <!-- -->♋<!-- --> <!-- -->Can</span>
 </button>
 <button class="day  ">
 <span class="date">26</span>
-<span class="lunar">☽ <!-- -->♌<!-- --> <!-- -->Leo</span>
+<span class="plain-word" title="A day for showing your work, parties, dates and creative play.">Shine, play</span>
+<span class="cal-term" title="Leo">☽ <!-- -->♌<!-- --> <!-- -->Leo</span>
 </button>
 <button class="day  ">
 <span class="date">27</span>
-<span class="lunar">☽ <!-- -->♌<!-- --> <!-- -->Leo</span>
+<span class="plain-word" title="A day for showing your work, parties, dates and creative play.">Shine, play</span>
+<span class="cal-term" title="Leo">☽ <!-- -->♌<!-- --> <!-- -->Leo</span>
 </button>
 <button class="day  ">
 <span class="date">28</span>
-<span class="lunar">☽ <!-- -->♍<!-- --> <!-- -->Vir</span>
+<span class="plain-word" title="A day for sorting, cleaning, health checks and careful detailed work.">Tidy, fix</span>
+<span class="cal-term" title="Virgo">☽ <!-- -->♍<!-- --> <!-- -->Vir</span>
 </button>
 <button class="day  ">
 <span class="date">29</span>
-<span class="lunar">☽ <!-- -->♍<!-- --> <!-- -->Vir</span>
+<span class="plain-word" title="A day for sorting, cleaning, health checks and careful detailed work.">Tidy, fix</span>
+<span class="cal-term" title="Virgo">☽ <!-- -->♍<!-- --> <!-- -->Vir</span>
 </button>
 <button class="day  ">
 <span class="date">30</span>
-<span class="lunar">☽ <!-- -->♎<!-- --> <!-- -->Lib</span>
-<span class="term jie">◑ Last Quarter</span>
+<span class="plain-word" title="A day for meetings, making peace, partnerships and beauty.">People, deals</span>
+<span class="term jie" title="◑ Last Quarter">◑ Last Quarter</span>
+<span class="cal-term" title="Libra">☽ <!-- -->♎<!-- --> <!-- -->Lib</span>
 </button>
 <button class="day  ">
 <span class="date">31</span>
-<span class="lunar">☽ <!-- -->♎<!-- --> <!-- -->Lib</span>
+<span class="plain-word" title="A day for meetings, making peace, partnerships and beauty.">People, deals</span>
+<span class="cal-term" title="Libra">☽ <!-- -->♎<!-- --> <!-- -->Lib</span>
 </button>
 </div>
 <section>
@@ -255,139 +286,170 @@
 </div>
 <button class="day  ">
 <span class="date">1</span>
-<span class="lunar">☽ <!-- -->♍<!-- --> <!-- -->Vir</span>
-<span class="term jie">◑ Last Quarter</span>
+<span class="plain-word" title="A day for sorting, cleaning, health checks and careful detailed work.">Tidy, fix</span>
+<span class="term jie" title="◑ Last Quarter">◑ Last Quarter</span>
+<span class="cal-term" title="Virgo">☽ <!-- -->♍<!-- --> <!-- -->Vir</span>
 </button>
 <button class="day  ">
 <span class="date">2</span>
-<span class="lunar">☽ <!-- -->♍<!-- --> <!-- -->Vir</span>
+<span class="plain-word" title="A day for sorting, cleaning, health checks and careful detailed work.">Tidy, fix</span>
+<span class="cal-term" title="Virgo">☽ <!-- -->♍<!-- --> <!-- -->Vir</span>
 </button>
 <button class="day  ">
 <span class="date">3</span>
-<span class="lunar">☽ <!-- -->♎<!-- --> <!-- -->Lib</span>
+<span class="plain-word" title="A day for meetings, making peace, partnerships and beauty.">People, deals</span>
+<span class="cal-term" title="Libra">☽ <!-- -->♎<!-- --> <!-- -->Lib</span>
 </button>
 <button class="day  ">
 <span class="date">4</span>
-<span class="lunar">☽ <!-- -->♎<!-- --> <!-- -->Lib</span>
-<span class="term ">♀ Venus enters ♏</span>
+<span class="plain-word" title="A day for meetings, making peace, partnerships and beauty.">People, deals</span>
+<span class="term " title="♀ Venus enters ♏ Scorpio">♀ Venus enters ♏</span>
+<span class="cal-term" title="Libra">☽ <!-- -->♎<!-- --> <!-- -->Lib</span>
 </button>
 <button class="day  ">
 <span class="date">5</span>
-<span class="lunar">☽ <!-- -->♏<!-- --> <!-- -->Sco</span>
+<span class="plain-word" title="A day for research, private talks and getting to the bottom of things.">Dig deep</span>
+<span class="cal-term" title="Scorpio">☽ <!-- -->♏<!-- --> <!-- -->Sco</span>
 </button>
 <button class="day  ">
 <span class="date">6</span>
-<span class="lunar">☽ <!-- -->♏<!-- --> <!-- -->Sco</span>
-<span class="term ">☿ Mercury enters ♐</span>
+<span class="plain-word" title="A day for research, private talks and getting to the bottom of things.">Dig deep</span>
+<span class="term " title="☿ Mercury enters ♐ Sagittarius">☿ Mercury enters ♐</span>
+<span class="cal-term" title="Scorpio">☽ <!-- -->♏<!-- --> <!-- -->Sco</span>
 </button>
 <button class="day  ">
 <span class="date">7</span>
-<span class="lunar">☽ <!-- -->♏<!-- --> <!-- -->Sco</span>
+<span class="plain-word" title="A day for research, private talks and getting to the bottom of things.">Dig deep</span>
+<span class="cal-term" title="Scorpio">☽ <!-- -->♏<!-- --> <!-- -->Sco</span>
 </button>
 <button class="day  ">
 <span class="date">8</span>
-<span class="lunar">☽ <!-- -->♐<!-- --> <!-- -->Sag</span>
+<span class="plain-word" title="A day for travel, study, big plans and saying what you think.">Explore</span>
+<span class="cal-term" title="Sagittarius">☽ <!-- -->♐<!-- --> <!-- -->Sag</span>
 </button>
 <button class="day  ">
 <span class="date">9</span>
-<span class="lunar">☽ <!-- -->♐<!-- --> <!-- -->Sag</span>
-<span class="term jie">● New Moon</span>
+<span class="plain-word" title="A day for travel, study, big plans and saying what you think.">Explore</span>
+<span class="term jie" title="● New Moon">● New Moon</span>
+<span class="cal-term" title="Sagittarius">☽ <!-- -->♐<!-- --> <!-- -->Sag</span>
 </button>
 <button class="day  ">
 <span class="date">10</span>
-<span class="lunar">☽ <!-- -->♑<!-- --> <!-- -->Cap</span>
-<span class="term ">♄ Saturn turns direct</span>
+<span class="plain-word" title="A day for serious work, plans and dealing with people in charge.">Hard work</span>
+<span class="term " title="♄ Saturn turns direct">♄ Saturn moves forward</span>
+<span class="cal-term" title="Capricorn">☽ <!-- -->♑<!-- --> <!-- -->Cap</span>
 </button>
 <button class="day  ">
 <span class="date">11</span>
-<span class="lunar">☽ <!-- -->♑<!-- --> <!-- -->Cap</span>
+<span class="plain-word" title="A day for serious work, plans and dealing with people in charge.">Hard work</span>
+<span class="cal-term" title="Capricorn">☽ <!-- -->♑<!-- --> <!-- -->Cap</span>
 </button>
 <button class="day  ">
 <span class="date">12</span>
-<span class="lunar">☽ <!-- -->♑<!-- --> <!-- -->Cap</span>
-<span class="term ">♆ Neptune turns direct</span>
+<span class="plain-word" title="A day for serious work, plans and dealing with people in charge.">Hard work</span>
+<span class="term " title="♆ Neptune turns direct">♆ Neptune moves forward</span>
+<span class="cal-term" title="Capricorn">☽ <!-- -->♑<!-- --> <!-- -->Cap</span>
 </button>
 <button class="day  ">
 <span class="date">13</span>
-<span class="lunar">☽ <!-- -->♒<!-- --> <!-- -->Aqu</span>
-<span class="term ">♃ Jupiter turns retrograde</span>
+<span class="plain-word" title="A day for friends, groups, new ideas and trying something different.">Friends, ideas</span>
+<span class="term " title="♃ Jupiter turns retrograde">♃ Jupiter goes backwards</span>
+<span class="cal-term" title="Aquarius">☽ <!-- -->♒<!-- --> <!-- -->Aqu</span>
 </button>
 <button class="day  ">
 <span class="date">14</span>
-<span class="lunar">☽ <!-- -->♒<!-- --> <!-- -->Aqu</span>
+<span class="plain-word" title="A day for friends, groups, new ideas and trying something different.">Friends, ideas</span>
+<span class="cal-term" title="Aquarius">☽ <!-- -->♒<!-- --> <!-- -->Aqu</span>
 </button>
 <button class="day  ">
 <span class="date">15</span>
-<span class="lunar">☽ <!-- -->♓<!-- --> <!-- -->Pis</span>
+<span class="plain-word" title="A day for rest, art, music, kindness and quiet time alone.">Rest, dream</span>
+<span class="cal-term" title="Pisces">☽ <!-- -->♓<!-- --> <!-- -->Pis</span>
 </button>
 <button class="day  ">
 <span class="date">16</span>
-<span class="lunar">☽ <!-- -->♓<!-- --> <!-- -->Pis</span>
+<span class="plain-word" title="A day for rest, art, music, kindness and quiet time alone.">Rest, dream</span>
+<span class="cal-term" title="Pisces">☽ <!-- -->♓<!-- --> <!-- -->Pis</span>
 </button>
 <button class="day  ">
 <span class="date">17</span>
-<span class="lunar">☽ <!-- -->♓<!-- --> <!-- -->Pis</span>
-<span class="term jie">◐ First Quarter</span>
+<span class="plain-word" title="A day for rest, art, music, kindness and quiet time alone.">Rest, dream</span>
+<span class="term jie" title="◐ First Quarter">◐ First Quarter</span>
+<span class="cal-term" title="Pisces">☽ <!-- -->♓<!-- --> <!-- -->Pis</span>
 </button>
 <button class="day v-favourable ">
 <span class="date">18</span>
-<span class="lunar">☽ <!-- -->♈<!-- --> <!-- -->Ari</span>
+<span class="plain-word" title="A day for quick starts, sport and bold moves; tempers run short.">Act fast</span>
+<span class="cal-term" title="Aries">☽ <!-- -->♈<!-- --> <!-- -->Ari</span>
 </button>
 <button class="day v-favourable ">
 <span class="date">19</span>
-<span class="lunar">☽ <!-- -->♈<!-- --> <!-- -->Ari</span>
+<span class="plain-word" title="A day for quick starts, sport and bold moves; tempers run short.">Act fast</span>
+<span class="cal-term" title="Aries">☽ <!-- -->♈<!-- --> <!-- -->Ari</span>
 </button>
 <button class="day  ">
 <span class="date">20</span>
-<span class="lunar">☽ <!-- -->♉<!-- --> <!-- -->Tau</span>
+<span class="plain-word" title="A day for good food, money matters and anything that needs patience.">Slow and comfy</span>
+<span class="cal-term" title="Taurus">☽ <!-- -->♉<!-- --> <!-- -->Tau</span>
 </button>
 <button class="day  ">
 <span class="date">21</span>
-<span class="lunar">☽ <!-- -->♉<!-- --> <!-- -->Tau</span>
-<span class="term ">☉ Sun enters ♑</span>
+<span class="plain-word" title="A day for good food, money matters and anything that needs patience.">Slow and comfy</span>
+<span class="term " title="☉ Sun enters ♑ Capricorn">☉ Sun enters ♑</span>
+<span class="cal-term" title="Taurus">☽ <!-- -->♉<!-- --> <!-- -->Tau</span>
 </button>
 <button class="day v-favourable ">
 <span class="date">22</span>
-<span class="lunar">☽ <!-- -->♊<!-- --> <!-- -->Gem</span>
+<span class="plain-word" title="A day for messages, meetings, short trips and learning something new.">Talk, learn</span>
+<span class="cal-term" title="Gemini">☽ <!-- -->♊<!-- --> <!-- -->Gem</span>
 </button>
 <button class="day v-favourable ">
 <span class="date">23</span>
-<span class="lunar">☽ <!-- -->♊<!-- --> <!-- -->Gem</span>
+<span class="plain-word" title="A day for messages, meetings, short trips and learning something new.">Talk, learn</span>
+<span class="cal-term" title="Gemini">☽ <!-- -->♊<!-- --> <!-- -->Gem</span>
 </button>
 <button class="day  ">
 <span class="date">24</span>
-<span class="lunar">☽ <!-- -->♋<!-- --> <!-- -->Can</span>
-<span class="term jie">○ Full Moon</span>
+<span class="plain-word" title="A day for home, family and looking after people; feelings run high.">Home, family</span>
+<span class="term jie" title="○ Full Moon">○ Full Moon</span>
+<span class="cal-term" title="Cancer">☽ <!-- -->♋<!-- --> <!-- -->Can</span>
 </button>
 <button class="day  ">
 <span class="date">25</span>
-<span class="lunar">☽ <!-- -->♋<!-- --> <!-- -->Can</span>
-<span class="term ">☿ Mercury enters ♑</span>
+<span class="plain-word" title="A day for home, family and looking after people; feelings run high.">Home, family</span>
+<span class="term " title="☿ Mercury enters ♑ Capricorn">☿ Mercury enters ♑</span>
+<span class="cal-term" title="Cancer">☽ <!-- -->♋<!-- --> <!-- -->Can</span>
 </button>
 <button class="day  ">
 <span class="date">26</span>
-<span class="lunar">☽ <!-- -->♌<!-- --> <!-- -->Leo</span>
+<span class="plain-word" title="A day for showing your work, parties, dates and creative play.">Shine, play</span>
+<span class="cal-term" title="Leo">☽ <!-- -->♌<!-- --> <!-- -->Leo</span>
 </button>
 <button class="day  ">
 <span class="date">27</span>
-<span class="lunar">☽ <!-- -->♌<!-- --> <!-- -->Leo</span>
+<span class="plain-word" title="A day for showing your work, parties, dates and creative play.">Shine, play</span>
+<span class="cal-term" title="Leo">☽ <!-- -->♌<!-- --> <!-- -->Leo</span>
 </button>
 <button class="day  ">
 <span class="date">28</span>
-<span class="lunar">☽ <!-- -->♍<!-- --> <!-- -->Vir</span>
+<span class="plain-word" title="A day for sorting, cleaning, health checks and careful detailed work.">Tidy, fix</span>
+<span class="cal-term" title="Virgo">☽ <!-- -->♍<!-- --> <!-- -->Vir</span>
 </button>
 <button class="day  ">
 <span class="date">29</span>
-<span class="lunar">☽ <!-- -->♍<!-- --> <!-- -->Vir</span>
+<span class="plain-word" title="A day for sorting, cleaning, health checks and careful detailed work.">Tidy, fix</span>
+<span class="cal-term" title="Virgo">☽ <!-- -->♍<!-- --> <!-- -->Vir</span>
 </button>
 <button class="day  ">
 <span class="date">30</span>
-<span class="lunar">☽ <!-- -->♎<!-- --> <!-- -->Lib</span>
-<span class="term jie">◑ Last Quarter</span>
+<span class="plain-word" title="A day for meetings, making peace, partnerships and beauty.">People, deals</span>
+<span class="term jie" title="◑ Last Quarter">◑ Last Quarter</span>
+<span class="cal-term" title="Libra">☽ <!-- -->♎<!-- --> <!-- -->Lib</span>
 </button>
 <button class="day  ">
 <span class="date">31</span>
-<span class="lunar">☽ <!-- -->♎<!-- --> <!-- -->Lib</span>
+<span class="plain-word" title="A day for meetings, making peace, partnerships and beauty.">People, deals</span>
+<span class="cal-term" title="Libra">☽ <!-- -->♎<!-- --> <!-- -->Lib</span>
 </button>
 </div>
 <section>

@@ -14,6 +14,7 @@
 .ns-cal .day.rok-taian { background: #f3f8ef; }
 .ns-cal .day.rok-butsumetsu { background: #f7f0ee; }
 .ns-mark { display: inline-block; font-size: 0.65rem; padding: 0 0.25rem; border-radius: 3px; margin: 1px; }
+.ns-cal .day .ns-mark { font-size: 0.6rem; line-height: 1.2; margin: 0; }
 .ns-mark.good { background: #f4e2a6; color: #5a4300; }
 .ns-mark.bad { background: #ecd0cb; color: #6d1f14; }
 .ns-cal .day.feel-good { border-left: 4px solid var(--wood); }

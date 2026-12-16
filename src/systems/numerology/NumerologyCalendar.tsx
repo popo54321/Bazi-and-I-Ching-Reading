@@ -6,6 +6,7 @@ import { ageOn, cycleAt, cycleLabel, dateNumbers, label, personalMonth, personal
 import { numerologyMonth, type NumDay } from './calendarDays'
 import { pick, tr, useLang } from '../../i18n/lang'
 import { NUMEROLOGY_WORDS, type NumerologyWords } from './words'
+import { NU_CAL } from './plainCalendar'
 import '../../calendar/calendar.css'
 import './numerology.css'
 
@@ -34,6 +35,7 @@ export default function NumerologyCalendar() {
   const me = useMe()
   const [lang] = useLang()
   const w = pick(NUMEROLOGY_WORDS, lang)
+  const pc = NU_CAL[lang]
   const MONTHS = w.months
   const set = (p: Partial<typeof ym>) => {
     setYm(p)
@@ -104,8 +106,9 @@ export default function NumerologyCalendar() {
         {days.map((d) => (
           <button key={d.date.day} className={`day nu-day feel-${d.feel}${selected === d.date.day ? ' selected' : ''}${isToday(d.date) ? ' today' : ''}`} onClick={() => setSelected(d.date.day)}>
             <span className="date">{d.date.day}</span>
-            {d.pd && <span className="nu-pd">{d.pd.value}</span>}
-            <span className="nu-ud">U {d.ud.value}</span>
+            {d.pd && <span className="nu-pd" title={pc.personal}>{d.pd.value}</span>}
+            <span className="plain-word">{pc.short[(d.pd ?? d.ud).value]}</span>
+            <span className="nu-ud cal-term" title={pc.everyone}>U {d.ud.value}</span>
             {(d.pd?.master || d.ud.master) && <span className="nu-badge gold">{d.pd?.master ?? d.ud.master}</span>}
           </button>
         ))}
@@ -115,7 +118,7 @@ export default function NumerologyCalendar() {
   )
 }
 
-function DayDetail({ d, me, w }: { d: NumDay; me: Me | null; w: NumerologyWords }) {
+export function DayDetail({ d, me, w }: { d: NumDay; me: Me | null; w: NumerologyWords }) {
   const u = w.daySuits[d.ud.value]
   const MONTHS = w.months
   const ch = me ? me.date.challenges[cycleAt(me.date.challenges, ageOn(me.birth, d.date))].number.value : 0
@@ -125,16 +128,18 @@ function DayDetail({ d, me, w }: { d: NumDay; me: Me | null; w: NumerologyWords 
         {d.date.day} {MONTHS[d.date.month - 1]} {d.date.year}
       </h3>
       <p>
-        <b>{tr({ en: `Universal Day ${cycleLabel(d.ud)}`, th: `เลขวันสากล ${cycleLabel(d.ud)}` })}</b> ({w.theme[d.ud.value]}){tr({ en: `: a general mood for ${u.suits}.`, th: ` บรรยากาศโดยรวมเหมาะกับ${u.suits}` })}
+        <b>{tr({ en: 'For everyone:', th: 'สำหรับทุกคน:' })}</b> {tr({ en: `a general mood for ${u.suits}.`, th: `บรรยากาศโดยรวมเหมาะกับ${u.suits}` })}{' '}
+        <span className="cal-term">{tr({ en: `Universal Day ${cycleLabel(d.ud)}`, th: `เลขวันสากล ${cycleLabel(d.ud)}` })} ({w.theme[d.ud.value]})</span>
       </p>
       {me && d.pd && (
         <>
           <p className="personal">
-            <b>{tr({ en: `Personal Day ${cycleLabel(d.pd)} for ${me.name}`, th: `เลขวันส่วนตัว ${cycleLabel(d.pd)} ของ${me.name}` })}</b>
+            <b>{tr({ en: `For ${me.name}:`, th: `สำหรับ${me.name}:` })}</b>
             {tr({
-              en: `: ${w.theme[d.pd.value]}. Good for ${w.daySuits[d.pd.value].suits}. Less good for ${w.daySuits[d.pd.value].avoid}.`,
+              en: ` ${w.theme[d.pd.value]}. Good for ${w.daySuits[d.pd.value].suits}. Less good for ${w.daySuits[d.pd.value].avoid}.`,
               th: ` ${w.theme[d.pd.value]} เหมาะกับ${w.daySuits[d.pd.value].suits} ไม่ค่อยเหมาะกับ${w.daySuits[d.pd.value].avoid}`,
-            })}
+            })}{' '}
+            <span className="cal-term">{tr({ en: `Personal Day ${cycleLabel(d.pd)}`, th: `เลขวันส่วนตัว ${cycleLabel(d.pd)}` })}</span>
             {d.pd.master && tr({ en: ` It passes through the master number ${d.pd.master}, so intuition and nerves are both heightened.`, th: ` วันนี้ผ่านเลขมาสเตอร์ ${d.pd.master} ทั้งญาณหยั่งรู้และความเครียดจึงสูงขึ้น` })}
           </p>
           {d.feel === 'mine' && <p className="good-text">

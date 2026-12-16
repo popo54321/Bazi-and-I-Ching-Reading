@@ -12,6 +12,10 @@ import { pick, useLang, type Lang } from '../../i18n/lang'
 import { tFor } from '../../core/text'
 import { HOLIDAY_TH, OFFICER_TH, TERM_TH } from './almanac.th'
 import { SAJU_WORDS } from './words'
+import { EXTRA_HOLIDAY_TH, SAJU_CAL } from './plainCalendar'
+import { CN_DAY, officerWord } from '../../calendar/plainDay'
+import Tech from '../../calendar/Tech'
+import { BAZI_WORDS } from '../../reading/baziWords'
 import '../../calendar/calendar.css'
 import './saju.css'
 
@@ -58,6 +62,7 @@ export default function SajuCalendar() {
   const me = useMe()
   const [lang] = useLang()
   const t = tFor(lang)
+  const pc = SAJU_CAL[lang]
   const months = lang === 'th' ? MONTHS_TH : MONTHS
   const whose = me && (me.name === 'you' ? t('your', 'ของคุณ') : lang === 'th' ? `ของ${me.name}` : `${me.name}'s`)
   const set = (p: Partial<typeof ym>) => {
@@ -102,12 +107,12 @@ export default function SajuCalendar() {
         )}
       </p>
       <div className="legend">
-        <span><span className="sw" style={{ boxShadow: 'inset 0 -4px 0 var(--wood)' }} /> {t('good officer', 'เจ้าวันดี')} (제 정 집 위 성 개)</span>
-        <span><span className="sw" style={{ boxShadow: 'inset 0 -4px 0 var(--fire)' }} /> {t('bad officer', 'เจ้าวันร้าย')} (파 폐)</span>
-        <span><span className="tag son">손</span> {t('no-spirit day, good for moving', 'วันไร้วิญญาณเร่ร่อน เหมาะกับการย้ายบ้าน')}</span>
-        <span><span className="tag term">절기</span> {t('solar term', 'สารท')}</span>
-        <span><span className="tag hol">명절</span> {t('holiday', 'วันหยุด')}</span>
-        {me && <span><span className="tag clash">충</span> {t('clashes your day branch', 'ปะทะกิ่งวันของคุณ')}</span>}
+        <span><span className="sw" style={{ boxShadow: 'inset 0 -4px 0 var(--wood)' }} /> {pc.legendGood} <span className="cal-term">(제 정 집 위 성 개)</span></span>
+        <span><span className="sw" style={{ boxShadow: 'inset 0 -4px 0 var(--fire)' }} /> {pc.legendBad} <span className="cal-term">(파 폐)</span></span>
+        <span><span className="tag son">{pc.move}</span> {pc.legendMove} <span className="cal-term">(손 없는 날)</span></span>
+        <span><span className="tag term">{pc.termName}</span> {pc.legendTerm} <span className="cal-term">(절기)</span></span>
+        <span><span className="tag hol">{pc.holidayName}</span> {pc.legendHoliday}</span>
+        {me && <span><span className="tag clash">{pc.clash}</span> {pc.legendClash} <span className="cal-term">(충)</span></span>}
         <span><span className="sw" style={{ outline: '2px solid var(--gold)' }} /> {t('today', 'วันนี้')}</span>
       </div>
       <div className="grid">
@@ -125,13 +130,12 @@ export default function SajuCalendar() {
               onClick={() => setSelected(d.date.day)}
             >
               <span className="date">{d.date.day}</span>
-              <span className="ko-small">음 {lunarText(d)}</span>
-              <span className="iljin">{d.ilJin.stem}{d.ilJin.branch}</span>
-              <span className="ko-small">{STEM_KO[d.ilJin.stem]}{BRANCH_KO[d.ilJin.branch]}일 · {d.officer.ko}</span>
-              {d.terms.map((t) => <span key={t.ko} className="tag term">{t.ko}</span>)}
-              {d.holidays.filter((h) => !d.terms.some((t) => t.ko === h.ko)).slice(0, 1).map((h) => <span key={h.ko} className="tag hol">{h.ko}</span>)}
-              {d.sonEomneun && <span className="tag son">손없음</span>}
-              {me && clashes(d.ilJin.branch, me.dayBranch) && <span className="tag clash">충</span>}
+              <span className={`plain-word ${d.officer.tone === 'plain' ? '' : d.officer.tone}`} title={`12직 ${d.officer.ko} ${d.officer.hanja}`}>{officerWord(d.officer.hanja, lang)}</span>
+              {d.terms.map((x) => <span key={x.ko} className="tag term" title={x.ko}>{lang === 'th' ? TERM_TH[x.ko] : x.en}</span>)}
+              {d.holidays.filter((h) => !d.terms.some((x) => x.ko === h.ko)).slice(0, 1).map((h) => <span key={h.ko} className="tag hol" title={h.ko}>{lang === 'th' ? (HOLIDAY_TH[h.ko] ?? EXTRA_HOLIDAY_TH[h.ko] ?? h.en) : h.en}</span>)}
+              {d.sonEomneun && <span className="tag son" title="손 없는 날">{pc.move}</span>}
+              {me && clashes(d.ilJin.branch, me.dayBranch) && <span className="tag clash" title="충">{pc.clash}</span>}
+              <span className="cal-term" title={`음력 ${lunarText(d)} · 일진 ${STEM_KO[d.ilJin.stem]}${BRANCH_KO[d.ilJin.branch]}일`}>음 {lunarText(d)} {d.ilJin.stem}{d.ilJin.branch}</span>
             </button>
           )
         })}
@@ -164,80 +168,110 @@ export default function SajuCalendar() {
   )
 }
 
-function DayDetail({ d, me, lang }: { d: KoreanDay; me: Me | null; lang: Lang }) {
+export function DayDetail({ d, me, lang }: { d: KoreanDay; me: Me | null; lang: Lang }) {
   const o = d.officer
+  const th = lang === 'th'
+  const pc = SAJU_CAL[lang]
+  const cn = CN_DAY[lang]
   const god = me ? tenGod(me.dayStem, d.ilJin.stem) : null
-  const stage = me ? STAGE_KO[lifeStage(me.dayStem, d.ilJin.branch)].ko : ''
-  if (lang === 'th') {
-    const ot = OFFICER_TH[o.ko]
-    const forWho = me ? (me.name === 'you' ? 'คุณ' : me.name) : ''
-    return (
-      <section className="detail">
-        <h3>
-          {d.date.year}년 {d.date.month}월 {d.date.day}일 ({WEEK_KO[d.weekday]}) · {d.date.day} {MONTHS_TH[d.date.month - 1]} {d.date.year}
-        </h3>
-        <p>
-          음력 (จันทรคติ) {d.lunar.year}년 {d.lunar.leap ? '윤' : ''}{d.lunar.month}월 {d.lunar.day}일 เป็น{d.lunar.big ? 'เดือนใหญ่ 대월 (30 วัน)' : 'เดือนเล็ก 소월 (29 วัน)'}
-        </p>
-        <p>
-          일진 (เสาวัน) <b>{gzKo(d.ilJin.stem, d.ilJin.branch)}일</b> วัน {BRANCH_TTI[d.ilJin.branch]} 납음 {naYinOf(d.ilJin.stem + d.ilJin.branch)} กิ่งเดือน (월건) คือ {BRANCH_KO[d.monthBranch]} ({d.monthBranch})
-        </p>
-        <p className={o.tone === 'good' ? 'good-text' : o.tone === 'bad' ? 'bad-text' : ''}>
-          <b>12직 {o.ko} ({o.hanja} {ot.name}):</b> เหมาะกับ{ot.goodFor} ควรเลี่ยง{ot.avoid}
-        </p>
-        {d.terms.map((x) => (
-          <p key={x.ko}>
-            <b>{x.ko} ({x.hanja} {TERM_TH[x.ko]})</b> เวลา {x.time} ตามเวลาเกาหลี{x.jie ? ` เป็น 절 เดือนซาจู ${BRANCH_KO[x.monthBranch!]} (${x.monthBranch}) เริ่มวันนี้` : ' เป็น 중기 (สารทกลางเดือน)'}
-          </p>
-        ))}
-        {d.holidays.map((h) => (
-          <p key={h.ko}>
-            <b>{h.ko}</b>{h.hanja ? ` (${h.hanja})` : ''}: {HOLIDAY_TH[h.ko] ?? h.en}{h.publicHoliday ? ' (วันหยุดราชการเกาหลี)' : ''}
-          </p>
-        ))}
-        {d.sonEomneun && <p className="good-text"><b>손 없는 날:</b> วันตามธรรมเนียมสำหรับย้ายบ้าน เปิดร้าน หรือเริ่มงานใหญ่</p>}
-        {me && god && (
-          <p className="personal">
-            <b>สำหรับ{forWho}:</b> ก้านของวันเป็น {TEN_GOD_KO[god].ko} ({pick(SAJU_WORDS, lang).godName[god]}) ของคุณ และ 일간 ของคุณอยู่ในช่วง {stage}
-            {clashes(d.ilJin.branch, me.dayBranch) && <> <span className="bad-text">กิ่งของวัน {d.ilJin.branch} ปะทะ (충) กับกิ่งวันของคุณ {me.dayBranch} วันนี้ควรเลี่ยงการตัดสินใจเรื่องใหญ่ส่วนตัว การเซ็นสัญญา และการย้ายบ้าน</span></>}
-            {clashes(d.ilJin.branch, me.yearBranch) && <> <span className="bad-text">ยังปะทะกับกิ่งปีของคุณ {me.yearBranch} ({BRANCH_TTI[me.yearBranch]}띠) ด้วย ซึ่งปฏิทินเกาหลีเตือนไว้สำหรับนักษัตรของคุณ</span></>}
-          </p>
-        )}
-      </section>
-    )
-  }
+  const stage = me ? STAGE_KO[lifeStage(me.dayStem, d.ilJin.branch)] : null
+  const ot = OFFICER_TH[o.ko]
+  const months = th ? MONTHS_TH : MONTHS
+  const forWho = me ? (me.name === 'you' ? (th ? 'คุณ' : 'you') : me.name) : ''
+  const dayClash = me ? clashes(d.ilJin.branch, me.dayBranch) : false
+  const yearClash = me ? clashes(d.ilJin.branch, me.yearBranch) : false
   return (
     <section className="detail">
       <h3>
-        {d.date.year}년 {d.date.month}월 {d.date.day}일 ({WEEK_KO[d.weekday]}) · {d.date.day} {MONTHS[d.date.month - 1]} {d.date.year}
+        {d.date.day} {months[d.date.month - 1]} {d.date.year} <span className="cal-term">{d.date.year}년 {d.date.month}월 {d.date.day}일 ({WEEK_KO[d.weekday]})</span>
       </h3>
-      <p>
-        음력 (lunar) {d.lunar.year}년 {d.lunar.leap ? '윤' : ''}{d.lunar.month}월 {d.lunar.day}일, a {d.lunar.big ? '대월 (30-day month)' : '소월 (29-day month)'}.
-      </p>
-      <p>
-        일진 (day pillar) <b>{gzKo(d.ilJin.stem, d.ilJin.branch)}일</b>, the {BRANCH_TTI[d.ilJin.branch]} day; 납음 {naYinOf(d.ilJin.stem + d.ilJin.branch)}. The month branch (월건) is {BRANCH_KO[d.monthBranch]} ({d.monthBranch}).
-      </p>
       <p className={o.tone === 'good' ? 'good-text' : o.tone === 'bad' ? 'bad-text' : ''}>
-        <b>12직 {o.ko} ({o.hanja}, {o.en}):</b> good for {o.goodFor}; avoid {o.avoid}.
+        <b>{officerWord(o.hanja, lang)}.</b> {th ? cn.officerLine(ot.goodFor, ot.avoid) : cn.officerLine(o.goodFor, o.avoid)}
       </p>
-      {d.terms.map((t) => (
-        <p key={t.ko}>
-          <b>{t.ko} ({t.hanja}, {t.en})</b> at {t.time} Korean time.{t.jie ? ` A 절: the saju month of ${BRANCH_KO[t.monthBranch!]} (${t.monthBranch}) begins.` : ' A 중기 (mid-month term).'}
+      {d.sonEomneun && (
+        <p className="good-text">
+          <b>{pc.move}:</b> {pc.moveLine} <span className="cal-term">손 없는 날</span>
+        </p>
+      )}
+      {d.terms.map((x) => (
+        <p key={x.ko}>
+          <b>{pc.termName}:</b> {th ? TERM_TH[x.ko] : x.en} {pc.at(x.time)} <span className="cal-term">{x.ko} {x.hanja}</span>
         </p>
       ))}
       {d.holidays.map((h) => (
         <p key={h.ko}>
-          <b>{h.ko}</b>{h.hanja ? ` (${h.hanja})` : ''}: {h.en}{h.publicHoliday ? ' (public holiday in Korea)' : ''}.
+          <b>{pc.holidayName}:</b> {th ? (HOLIDAY_TH[h.ko] ?? EXTRA_HOLIDAY_TH[h.ko] ?? h.en) : h.en}
+          {h.publicHoliday ? pc.publicHoliday : ''} <span className="cal-term">{h.ko}{h.hanja ? ` ${h.hanja}` : ''}</span>
         </p>
       ))}
-      {d.sonEomneun && <p className="good-text"><b>손 없는 날:</b> a traditional day for moving house, opening a shop or starting a big job.</p>}
-      {me && (
+      {me && god && (
         <p className="personal">
-          <b>For {me.name}:</b> the day stem is your {TEN_GOD_KO[tenGod(me.dayStem, d.ilJin.stem)].ko} ({TEN_GOD_KO[tenGod(me.dayStem, d.ilJin.stem)].en.toLowerCase()}), and your 일간 is at the {STAGE_KO[lifeStage(me.dayStem, d.ilJin.branch)].ko} stage.
-          {clashes(d.ilJin.branch, me.dayBranch) && <> <span className="bad-text">The day branch {d.ilJin.branch} clashes (충) with your day branch {me.dayBranch}: avoid big personal decisions, signing or moving today.</span></>}
-          {clashes(d.ilJin.branch, me.yearBranch) && <> <span className="bad-text">It also clashes with your year branch {me.yearBranch} ({BRANCH_TTI[me.yearBranch]}띠), which Korean almanacs flag for your zodiac sign.</span></>}
+          <b>{pc.forWho(forWho)}</b> {cn.theme(BAZI_WORDS[lang].rolePlain[god].theme, null)}
+          {!dayClash && !yearClash && <> {pc.noClash}</>}
+          {th ? (
+            <>
+              {dayClash && <> <span className="bad-text">วันนี้ชงกับวันเกิดของคุณ ควรเลี่ยงการตัดสินใจเรื่องใหญ่ส่วนตัว การเซ็นสัญญา และการย้ายบ้าน</span></>}
+              {yearClash && <> <span className="bad-text">ยังชงกับปีนักษัตรของคุณ (ปี{BAZI_WORDS.th.animal[me.yearBranch]}) ด้วย ปฏิทินเกาหลีเตือนคนปีนี้ไว้</span></>}
+            </>
+          ) : (
+            <>
+              {dayClash && <> <span className="bad-text">The day clashes with your birth day: avoid big personal decisions, signing or moving today.</span></>}
+              {yearClash && <> <span className="bad-text">It also clashes with your birth year (the {BAZI_WORDS.en.animal[me.yearBranch]}), which Korean almanacs warn about.</span></>}
+            </>
+          )}
         </p>
       )}
+      <Tech art={pc.art}>
+        {th ? (
+          <>
+            <p>
+              음력 (จันทรคติ) {d.lunar.year}년 {d.lunar.leap ? '윤' : ''}{d.lunar.month}월 {d.lunar.day}일 เป็น{d.lunar.big ? 'เดือนใหญ่ 대월 (30 วัน)' : 'เดือนเล็ก 소월 (29 วัน)'}
+            </p>
+            <p>
+              일진 (เสาวัน) <b>{gzKo(d.ilJin.stem, d.ilJin.branch)}일</b> วัน {BRANCH_TTI[d.ilJin.branch]} 납음 {naYinOf(d.ilJin.stem + d.ilJin.branch)} กิ่งเดือน (월건) คือ {BRANCH_KO[d.monthBranch]} ({d.monthBranch})
+            </p>
+            <p>
+              12직 (เจ้าวัน) {o.ko} ({o.hanja} {ot.name})
+            </p>
+            {d.terms.map((x) => (
+              <p key={x.ko}>
+                {x.ko} ({x.hanja}){x.jie ? ` เป็น 절 เดือนซาจู ${BRANCH_KO[x.monthBranch!]} (${x.monthBranch}) เริ่มวันนี้` : ' เป็น 중기 (สารทกลางเดือน)'}
+              </p>
+            ))}
+            {me && god && stage && (
+              <p>
+                ก้านของวันเป็น {TEN_GOD_KO[god].ko} ({pick(SAJU_WORDS, lang).godName[god]}) ของคุณ และ 일간 (ธาตุประจำตัว) ของคุณอยู่ในช่วง {stage.ko}
+                {dayClash && ` กิ่งของวัน ${d.ilJin.branch} ชง (충) กิ่งวัน ${me.dayBranch}`}
+                {yearClash && ` และชงกิ่งปี ${me.yearBranch} (${BRANCH_TTI[me.yearBranch]}띠)`}
+              </p>
+            )}
+          </>
+        ) : (
+          <>
+            <p>
+              음력 (lunar) {d.lunar.year}년 {d.lunar.leap ? '윤' : ''}{d.lunar.month}월 {d.lunar.day}일, a {d.lunar.big ? '대월 (30-day month)' : '소월 (29-day month)'}.
+            </p>
+            <p>
+              일진 (day pillar) <b>{gzKo(d.ilJin.stem, d.ilJin.branch)}일</b>, the {BRANCH_TTI[d.ilJin.branch]} day; 납음 {naYinOf(d.ilJin.stem + d.ilJin.branch)}. The month branch (월건) is {BRANCH_KO[d.monthBranch]} ({d.monthBranch}).
+            </p>
+            <p>
+              12직 (day officer) {o.ko} ({o.hanja}, {o.en}).
+            </p>
+            {d.terms.map((x) => (
+              <p key={x.ko}>
+                {x.ko} ({x.hanja}): {x.jie ? `a 절, so the saju month of ${BRANCH_KO[x.monthBranch!]} (${x.monthBranch}) begins.` : 'a 중기 (mid-month term).'}
+              </p>
+            ))}
+            {me && god && stage && (
+              <p>
+                The day stem is your {TEN_GOD_KO[god].ko} ({TEN_GOD_KO[god].en.toLowerCase()}), and your 일간 (day stem) is at the {stage.ko} stage.
+                {dayClash && ` The day branch ${d.ilJin.branch} clashes (충) with your day branch ${me.dayBranch}.`}
+                {yearClash && ` It also clashes with your year branch ${me.yearBranch} (${BRANCH_TTI[me.yearBranch]}띠).`}
+              </p>
+            )}
+          </>
+        )}
+      </Tech>
     </section>
   )
 }

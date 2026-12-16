@@ -69,6 +69,8 @@ export interface PlainLuckWords {
   year: (f: PlainFacts) => string
   /** One ten-year period in plain words. */
   period: (f: PlainFacts, o: { from: number; to: number; mid: number }) => string
+  /** What to watch and where help comes from, without the theme: used for one day on the calendar. */
+  events: (f: PlainFacts) => string
 }
 
 const list = (xs: string[], and: string) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} ${and} ${xs[xs.length - 1]}`)
@@ -121,6 +123,7 @@ const EN: PlainLuckWords = {
     衰: 'slowing down', 病: 'low energy', 死: 'standing still', 墓: 'saving up', 绝: 'cutting loose', 胎: 'new seeds', 养: 'quiet growth',
   },
   area: EN_AREA,
+  events: enEvents,
   year: (f) => {
     const theme = BAZI_WORDS.en.rolePlain
     const a = theme[f.stemGod].theme
@@ -178,6 +181,7 @@ const TH: PlainLuckWords = {
     衰: 'เริ่มผ่อนลง', 病: 'แรงน้อย', 死: 'นิ่ง', 墓: 'เก็บสะสม', 绝: 'ตัดของเก่า', 胎: 'เริ่มก่อตัว', 养: 'ค่อยๆ โต',
   },
   area: TH_AREA,
+  events: thEvents,
   year: (f) => {
     const theme = BAZI_WORDS.th.rolePlain
     const a = theme[f.stemGod].theme

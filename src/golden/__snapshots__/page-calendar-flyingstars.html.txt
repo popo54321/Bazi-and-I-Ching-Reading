@@ -59,282 +59,282 @@
 </div>
 <button class="day fs-day">
 <span class="date">1</span>
-<span class="fs-dstar" style="color:#7d7f86">6<span class="cn"> <!-- -->六白</span>
-</span>
-<span class="fs-off cn">開<!-- --> <!-- -->己酉</span>
+<span class="plain-word good" title="good for opening a business, starting work, moving in and weddings; poor for burials">Open, begin</span>
 <span class="fs-acts">
 <span class="fs-leg good">Build</span>
 <span class="fs-leg good">Start</span>
 </span>
+<span class="cal-term" title="六白武曲 · 建除 開 · 己酉">
+<span style="color:#7d7f86">6</span> <!-- -->六白<!-- --> <!-- -->開</span>
 </button>
 <button class="day fs-day">
 <span class="date">2</span>
-<span class="fs-dstar" style="color:#c49a1c">5<span class="cn"> <!-- -->五黃</span>
-</span>
-<span class="fs-off cn">閉<!-- --> <!-- -->庚戌</span>
+<span class="plain-word bad" title="a closing day: fine for building walls and filling holes, poor for new starts">Rest, save</span>
 <span class="fs-acts">
 </span>
+<span class="cal-term" title="五黃廉貞 · 建除 閉 · 庚戌">
+<span style="color:#c49a1c">5</span> <!-- -->五黃<!-- --> <!-- -->閉</span>
 </button>
 <button class="day fs-day">
 <span class="date">3</span>
-<span class="fs-dstar" style="color:#2f7a4f">4<span class="cn"> <!-- -->四綠</span>
-</span>
-<span class="fs-off cn">建<!-- --> <!-- -->辛亥</span>
+<span class="plain-word " title="good for starting plans, meetings and taking up a post; poor for breaking ground or moving">Plan, meet</span>
 <span class="fs-acts">
 </span>
+<span class="cal-term" title="四綠文曲 · 建除 建 · 辛亥">
+<span style="color:#2f7a4f">4</span> <!-- -->四綠<!-- --> <!-- -->建</span>
 </button>
 <button class="day fs-day">
 <span class="date">4</span>
-<span class="fs-dstar" style="color:#2c7a7b">3<span class="cn"> <!-- -->三碧</span>
-</span>
-<span class="fs-off cn">除<!-- --> <!-- -->壬子</span>
+<span class="plain-word good" title="good for clearing out, cleaning, ending bad habits and seeing a doctor">Clear out</span>
 <span class="fs-acts">
 <span class="fs-leg good">Move</span>
 <span class="fs-leg good">Build</span>
 </span>
+<span class="cal-term" title="三碧祿存 · 建除 除 · 壬子">
+<span style="color:#2c7a7b">3</span> <!-- -->三碧<!-- --> <!-- -->除</span>
 </button>
 <button class="day fs-day">
 <span class="date">5</span>
-<span class="fs-dstar" style="color:#3a332c">2<span class="cn"> <!-- -->二黑</span>
-</span>
-<span class="fs-off cn">滿<!-- --> <!-- -->癸丑</span>
+<span class="plain-word " title="good for gatherings, deals and filling stores; poor for medical treatment and lawsuits">Stock up</span>
 <span class="fs-acts">
 </span>
+<span class="cal-term" title="二黑巨門 · 建除 滿 · 癸丑">
+<span style="color:#3a332c">2</span> <!-- -->二黑<!-- --> <!-- -->滿</span>
 </button>
 <button class="day fs-day">
 <span class="date">6</span>
-<span class="fs-dstar" style="color:#8a9bb0">1<span class="cn"> <!-- -->一白</span>
-</span>
-<span class="fs-off cn">平<!-- --> <!-- -->甲寅</span>
+<span class="plain-word " title="an even day for repairs, paving and small jobs; poor for big new starts">Small jobs</span>
 <span class="fs-acts">
 <span class="fs-leg good">Move</span>
 <span class="fs-leg good">Build</span>
 </span>
+<span class="cal-term" title="一白貪狼 · 建除 平 · 甲寅">
+<span style="color:#8a9bb0">1</span> <!-- -->一白<!-- --> <!-- -->平</span>
 </button>
 <button class="day fs-day">
 <span class="date">7</span>
-<span class="fs-dstar" style="color:#6b3fa0">9<span class="cn"> <!-- -->九紫</span>
-</span>
-<span class="fs-off cn">平<!-- --> <!-- -->乙卯</span>
+<span class="plain-word " title="an even day for repairs, paving and small jobs; poor for big new starts">Small jobs</span>
 <span class="fs-acts">
 <span class="fs-leg bad">Avoid</span>
 </span>
+<span class="cal-term" title="九紫右弼 · 建除 平 · 乙卯">
+<span style="color:#6b3fa0">9</span> <!-- -->九紫<!-- --> <!-- -->平</span>
 </button>
 <button class="day fs-day fs-clash">
 <span class="date">8</span>
-<span class="fs-dstar" style="color:#a06a1c">8<span class="cn"> <!-- -->八白</span>
-</span>
-<span class="fs-off cn">定<!-- --> <!-- -->丙辰</span>
+<span class="plain-word good" title="good for settling things: contracts, engagements, hiring and moving in">Sign, settle</span>
 <span class="fs-acts">
 <span class="fs-leg good">Move</span>
 <span class="fs-leg good">Build</span>
 </span>
+<span class="cal-term" title="八白左輔 · 建除 定 · 丙辰">
+<span style="color:#a06a1c">8</span> <!-- -->八白<!-- --> <!-- -->定</span>
 </button>
 <button class="day fs-day">
 <span class="date">9</span>
-<span class="fs-dstar" style="color:#c0352b">7<span class="cn"> <!-- -->七赤</span>
-</span>
-<span class="fs-off cn">執<!-- --> <!-- -->丁巳</span>
+<span class="plain-word good" title="good for building, planting and collecting debts; poor for moving and travel">Build, plant</span>
 <span class="fs-acts">
 <span class="fs-leg bad">Avoid</span>
 </span>
+<span class="cal-term" title="七赤破軍 · 建除 執 · 丁巳">
+<span style="color:#c0352b">7</span> <!-- -->七赤<!-- --> <!-- -->執</span>
 </button>
 <button class="day fs-day fs-po">
 <span class="date">10</span>
-<span class="fs-dstar" style="color:#7d7f86">6<span class="cn"> <!-- -->六白</span>
-</span>
-<span class="fs-off cn">破<!-- --> <!-- -->戊午</span>
+<span class="plain-word bad" title="the month breaker day: avoid all important starts; fine only for demolition">No new starts</span>
 <span class="fs-acts">
 <span class="fs-leg bad">Avoid</span>
 </span>
+<span class="cal-term" title="六白武曲 · 建除 破 · 戊午">
+<span style="color:#7d7f86">6</span> <!-- -->六白<!-- --> <!-- -->破</span>
 </button>
 <button class="day fs-day">
 <span class="date">11</span>
-<span class="fs-dstar" style="color:#c49a1c">5<span class="cn"> <!-- -->五黃</span>
-</span>
-<span class="fs-off cn">危<!-- --> <!-- -->己未</span>
+<span class="plain-word " title="take care with heights, travel and risky moves; small ceremonies are fine">Go carefully</span>
 <span class="fs-acts">
 <span class="fs-leg good">Build</span>
 </span>
+<span class="cal-term" title="五黃廉貞 · 建除 危 · 己未">
+<span style="color:#c49a1c">5</span> <!-- -->五黃<!-- --> <!-- -->危</span>
 </button>
 <button class="day fs-day">
 <span class="date">12</span>
-<span class="fs-dstar" style="color:#2f7a4f">4<span class="cn"> <!-- -->四綠</span>
-</span>
-<span class="fs-off cn">成<!-- --> <!-- -->庚申</span>
+<span class="plain-word good" title="one of the best days for most starts: opening, moving, weddings, signing">Good to start</span>
 <span class="fs-acts">
 <span class="fs-leg bad">Avoid</span>
 </span>
+<span class="cal-term" title="四綠文曲 · 建除 成 · 庚申">
+<span style="color:#2f7a4f">4</span> <!-- -->四綠<!-- --> <!-- -->成</span>
 </button>
 <button class="day fs-day">
 <span class="date">13</span>
-<span class="fs-dstar" style="color:#2c7a7b">3<span class="cn"> <!-- -->三碧</span>
-</span>
-<span class="fs-off cn">收<!-- --> <!-- -->辛酉</span>
+<span class="plain-word " title="good for collecting money, buying and storing; poor for funerals and medical treatment">Collect, buy</span>
 <span class="fs-acts">
 </span>
+<span class="cal-term" title="三碧祿存 · 建除 收 · 辛酉">
+<span style="color:#2c7a7b">3</span> <!-- -->三碧<!-- --> <!-- -->收</span>
 </button>
 <button class="day fs-day">
 <span class="date">14</span>
-<span class="fs-dstar" style="color:#3a332c">2<span class="cn"> <!-- -->二黑</span>
-</span>
-<span class="fs-off cn">開<!-- --> <!-- -->壬戌</span>
+<span class="plain-word good" title="good for opening a business, starting work, moving in and weddings; poor for burials">Open, begin</span>
 <span class="fs-acts">
 <span class="fs-leg good">Build</span>
 </span>
+<span class="cal-term" title="二黑巨門 · 建除 開 · 壬戌">
+<span style="color:#3a332c">2</span> <!-- -->二黑<!-- --> <!-- -->開</span>
 </button>
 <button class="day fs-day fs-today">
 <span class="date">15</span>
-<span class="fs-dstar" style="color:#8a9bb0">1<span class="cn"> <!-- -->一白</span>
-</span>
-<span class="fs-off cn">閉<!-- --> <!-- -->癸亥</span>
+<span class="plain-word bad" title="a closing day: fine for building walls and filling holes, poor for new starts">Rest, save</span>
 <span class="fs-acts">
 <span class="fs-leg good">Build</span>
 </span>
+<span class="cal-term" title="一白貪狼 · 建除 閉 · 癸亥">
+<span style="color:#8a9bb0">1</span> <!-- -->一白<!-- --> <!-- -->閉</span>
 </button>
 <button class="day fs-day">
 <span class="date">16</span>
-<span class="fs-dstar" style="color:#8a9bb0">1<span class="cn"> <!-- -->一白</span>
-</span>
-<span class="fs-off cn">建<!-- --> <!-- -->甲子</span>
+<span class="plain-word " title="good for starting plans, meetings and taking up a post; poor for breaking ground or moving">Plan, meet</span>
 <span class="fs-acts">
 <span class="fs-leg good">Start</span>
 </span>
+<span class="cal-term" title="一白貪狼 · 建除 建 · 甲子">
+<span style="color:#8a9bb0">1</span> <!-- -->一白<!-- --> <!-- -->建</span>
 </button>
 <button class="day fs-day">
 <span class="date">17</span>
-<span class="fs-dstar" style="color:#3a332c">2<span class="cn"> <!-- -->二黑</span>
-</span>
-<span class="fs-off cn">除<!-- --> <!-- -->乙丑</span>
+<span class="plain-word good" title="good for clearing out, cleaning, ending bad habits and seeing a doctor">Clear out</span>
 <span class="fs-acts">
 <span class="fs-leg good">Move</span>
 <span class="fs-leg good">Build</span>
 <span class="fs-leg good">Start</span>
 </span>
+<span class="cal-term" title="二黑巨門 · 建除 除 · 乙丑">
+<span style="color:#3a332c">2</span> <!-- -->二黑<!-- --> <!-- -->除</span>
 </button>
 <button class="day fs-day">
 <span class="date">18</span>
-<span class="fs-dstar" style="color:#2c7a7b">3<span class="cn"> <!-- -->三碧</span>
-</span>
-<span class="fs-off cn">滿<!-- --> <!-- -->丙寅</span>
+<span class="plain-word " title="good for gatherings, deals and filling stores; poor for medical treatment and lawsuits">Stock up</span>
 <span class="fs-acts">
 <span class="fs-leg good">Start</span>
 </span>
+<span class="cal-term" title="三碧祿存 · 建除 滿 · 丙寅">
+<span style="color:#2c7a7b">3</span> <!-- -->三碧<!-- --> <!-- -->滿</span>
 </button>
 <button class="day fs-day">
 <span class="date">19</span>
-<span class="fs-dstar" style="color:#2f7a4f">4<span class="cn"> <!-- -->四綠</span>
-</span>
-<span class="fs-off cn">平<!-- --> <!-- -->丁卯</span>
+<span class="plain-word " title="an even day for repairs, paving and small jobs; poor for big new starts">Small jobs</span>
 <span class="fs-acts">
 </span>
+<span class="cal-term" title="四綠文曲 · 建除 平 · 丁卯">
+<span style="color:#2f7a4f">4</span> <!-- -->四綠<!-- --> <!-- -->平</span>
 </button>
 <button class="day fs-day fs-clash">
 <span class="date">20</span>
-<span class="fs-dstar" style="color:#c49a1c">5<span class="cn"> <!-- -->五黃</span>
-</span>
-<span class="fs-off cn">定<!-- --> <!-- -->戊辰</span>
+<span class="plain-word good" title="good for settling things: contracts, engagements, hiring and moving in">Sign, settle</span>
 <span class="fs-acts">
 <span class="fs-leg good">Move</span>
 <span class="fs-leg good">Build</span>
 </span>
+<span class="cal-term" title="五黃廉貞 · 建除 定 · 戊辰">
+<span style="color:#c49a1c">5</span> <!-- -->五黃<!-- --> <!-- -->定</span>
 </button>
 <button class="day fs-day">
 <span class="date">21</span>
-<span class="fs-dstar" style="color:#7d7f86">6<span class="cn"> <!-- -->六白</span>
-</span>
-<span class="fs-off cn">執<!-- --> <!-- -->己巳</span>
+<span class="plain-word good" title="good for building, planting and collecting debts; poor for moving and travel">Build, plant</span>
 <span class="fs-acts">
 </span>
+<span class="cal-term" title="六白武曲 · 建除 執 · 己巳">
+<span style="color:#7d7f86">6</span> <!-- -->六白<!-- --> <!-- -->執</span>
 </button>
 <button class="day fs-day fs-po">
 <span class="date">22</span>
-<span class="fs-dstar" style="color:#c0352b">7<span class="cn"> <!-- -->七赤</span>
-</span>
-<span class="fs-off cn">破<!-- --> <!-- -->庚午</span>
+<span class="plain-word bad" title="the month breaker day: avoid all important starts; fine only for demolition">No new starts</span>
 <span class="fs-acts">
 <span class="fs-leg bad">Avoid</span>
 </span>
+<span class="cal-term" title="七赤破軍 · 建除 破 · 庚午">
+<span style="color:#c0352b">7</span> <!-- -->七赤<!-- --> <!-- -->破</span>
 </button>
 <button class="day fs-day">
 <span class="date">23</span>
-<span class="fs-dstar" style="color:#a06a1c">8<span class="cn"> <!-- -->八白</span>
-</span>
-<span class="fs-off cn">危<!-- --> <!-- -->辛未</span>
+<span class="plain-word " title="take care with heights, travel and risky moves; small ceremonies are fine">Go carefully</span>
 <span class="fs-acts">
 </span>
+<span class="cal-term" title="八白左輔 · 建除 危 · 辛未">
+<span style="color:#a06a1c">8</span> <!-- -->八白<!-- --> <!-- -->危</span>
 </button>
 <button class="day fs-day">
 <span class="date">24</span>
-<span class="fs-dstar" style="color:#6b3fa0">9<span class="cn"> <!-- -->九紫</span>
-</span>
-<span class="fs-off cn">成<!-- --> <!-- -->壬申</span>
+<span class="plain-word good" title="one of the best days for most starts: opening, moving, weddings, signing">Good to start</span>
 <span class="fs-acts">
 <span class="fs-leg good">Move</span>
 </span>
+<span class="cal-term" title="九紫右弼 · 建除 成 · 壬申">
+<span style="color:#6b3fa0">9</span> <!-- -->九紫<!-- --> <!-- -->成</span>
 </button>
 <button class="day fs-day">
 <span class="date">25</span>
-<span class="fs-dstar" style="color:#8a9bb0">1<span class="cn"> <!-- -->一白</span>
-</span>
-<span class="fs-off cn">收<!-- --> <!-- -->癸酉</span>
+<span class="plain-word " title="good for collecting money, buying and storing; poor for funerals and medical treatment">Collect, buy</span>
 <span class="fs-acts">
 </span>
+<span class="cal-term" title="一白貪狼 · 建除 收 · 癸酉">
+<span style="color:#8a9bb0">1</span> <!-- -->一白<!-- --> <!-- -->收</span>
 </button>
 <button class="day fs-day">
 <span class="date">26</span>
-<span class="fs-dstar" style="color:#3a332c">2<span class="cn"> <!-- -->二黑</span>
-</span>
-<span class="fs-off cn">開<!-- --> <!-- -->甲戌</span>
+<span class="plain-word good" title="good for opening a business, starting work, moving in and weddings; poor for burials">Open, begin</span>
 <span class="fs-acts">
 <span class="fs-leg good">Build</span>
 </span>
+<span class="cal-term" title="二黑巨門 · 建除 開 · 甲戌">
+<span style="color:#3a332c">2</span> <!-- -->二黑<!-- --> <!-- -->開</span>
 </button>
 <button class="day fs-day">
 <span class="date">27</span>
-<span class="fs-dstar" style="color:#2c7a7b">3<span class="cn"> <!-- -->三碧</span>
-</span>
-<span class="fs-off cn">閉<!-- --> <!-- -->乙亥</span>
+<span class="plain-word bad" title="a closing day: fine for building walls and filling holes, poor for new starts">Rest, save</span>
 <span class="fs-acts">
 <span class="fs-leg good">Move</span>
 <span class="fs-leg good">Build</span>
 </span>
+<span class="cal-term" title="三碧祿存 · 建除 閉 · 乙亥">
+<span style="color:#2c7a7b">3</span> <!-- -->三碧<!-- --> <!-- -->閉</span>
 </button>
 <button class="day fs-day">
 <span class="date">28</span>
-<span class="fs-dstar" style="color:#2f7a4f">4<span class="cn"> <!-- -->四綠</span>
-</span>
-<span class="fs-off cn">建<!-- --> <!-- -->丙子</span>
+<span class="plain-word " title="good for starting plans, meetings and taking up a post; poor for breaking ground or moving">Plan, meet</span>
 <span class="fs-acts">
 </span>
+<span class="cal-term" title="四綠文曲 · 建除 建 · 丙子">
+<span style="color:#2f7a4f">4</span> <!-- -->四綠<!-- --> <!-- -->建</span>
 </button>
 <button class="day fs-day">
 <span class="date">29</span>
-<span class="fs-dstar" style="color:#c49a1c">5<span class="cn"> <!-- -->五黃</span>
-</span>
-<span class="fs-off cn">除<!-- --> <!-- -->丁丑</span>
+<span class="plain-word good" title="good for clearing out, cleaning, ending bad habits and seeing a doctor">Clear out</span>
 <span class="fs-acts">
 <span class="fs-leg good">Move</span>
 <span class="fs-leg good">Build</span>
 <span class="fs-leg good">Start</span>
 </span>
+<span class="cal-term" title="五黃廉貞 · 建除 除 · 丁丑">
+<span style="color:#c49a1c">5</span> <!-- -->五黃<!-- --> <!-- -->除</span>
 </button>
 <button class="day fs-day">
 <span class="date">30</span>
-<span class="fs-dstar" style="color:#7d7f86">6<span class="cn"> <!-- -->六白</span>
-</span>
-<span class="fs-off cn">滿<!-- --> <!-- -->戊寅</span>
+<span class="plain-word " title="good for gatherings, deals and filling stores; poor for medical treatment and lawsuits">Stock up</span>
 <span class="fs-acts">
 <span class="fs-leg good">Build</span>
 </span>
+<span class="cal-term" title="六白武曲 · 建除 滿 · 戊寅">
+<span style="color:#7d7f86">6</span> <!-- -->六白<!-- --> <!-- -->滿</span>
 </button>
 <button class="day fs-day">
 <span class="date">31</span>
-<span class="fs-dstar" style="color:#c0352b">7<span class="cn"> <!-- -->七赤</span>
-</span>
-<span class="fs-off cn">平<!-- --> <!-- -->己卯</span>
+<span class="plain-word " title="an even day for repairs, paving and small jobs; poor for big new starts">Small jobs</span>
 <span class="fs-acts">
 </span>
+<span class="cal-term" title="七赤破軍 · 建除 平 · 己卯">
+<span style="color:#c0352b">7</span> <!-- -->七赤<!-- --> <!-- -->平</span>
 </button>
 </div>
 <section>
@@ -598,282 +598,282 @@
 </div>
 <button class="day fs-day">
 <span class="date">1</span>
-<span class="fs-dstar" style="color:#7d7f86">6<span class="cn"> <!-- -->六白</span>
-</span>
-<span class="fs-off cn">開<!-- --> <!-- -->己酉</span>
+<span class="plain-word good" title="good for opening a business, starting work, moving in and weddings; poor for burials">Open, begin</span>
 <span class="fs-acts">
 <span class="fs-leg good">Build</span>
 <span class="fs-leg good">Start</span>
 </span>
+<span class="cal-term" title="六白武曲 · 建除 開 · 己酉">
+<span style="color:#7d7f86">6</span> <!-- -->六白<!-- --> <!-- -->開</span>
 </button>
 <button class="day fs-day">
 <span class="date">2</span>
-<span class="fs-dstar" style="color:#c49a1c">5<span class="cn"> <!-- -->五黃</span>
-</span>
-<span class="fs-off cn">閉<!-- --> <!-- -->庚戌</span>
+<span class="plain-word bad" title="a closing day: fine for building walls and filling holes, poor for new starts">Rest, save</span>
 <span class="fs-acts">
 </span>
+<span class="cal-term" title="五黃廉貞 · 建除 閉 · 庚戌">
+<span style="color:#c49a1c">5</span> <!-- -->五黃<!-- --> <!-- -->閉</span>
 </button>
 <button class="day fs-day">
 <span class="date">3</span>
-<span class="fs-dstar" style="color:#2f7a4f">4<span class="cn"> <!-- -->四綠</span>
-</span>
-<span class="fs-off cn">建<!-- --> <!-- -->辛亥</span>
+<span class="plain-word " title="good for starting plans, meetings and taking up a post; poor for breaking ground or moving">Plan, meet</span>
 <span class="fs-acts">
 </span>
+<span class="cal-term" title="四綠文曲 · 建除 建 · 辛亥">
+<span style="color:#2f7a4f">4</span> <!-- -->四綠<!-- --> <!-- -->建</span>
 </button>
 <button class="day fs-day">
 <span class="date">4</span>
-<span class="fs-dstar" style="color:#2c7a7b">3<span class="cn"> <!-- -->三碧</span>
-</span>
-<span class="fs-off cn">除<!-- --> <!-- -->壬子</span>
+<span class="plain-word good" title="good for clearing out, cleaning, ending bad habits and seeing a doctor">Clear out</span>
 <span class="fs-acts">
 <span class="fs-leg good">Move</span>
 <span class="fs-leg good">Build</span>
 </span>
+<span class="cal-term" title="三碧祿存 · 建除 除 · 壬子">
+<span style="color:#2c7a7b">3</span> <!-- -->三碧<!-- --> <!-- -->除</span>
 </button>
 <button class="day fs-day">
 <span class="date">5</span>
-<span class="fs-dstar" style="color:#3a332c">2<span class="cn"> <!-- -->二黑</span>
-</span>
-<span class="fs-off cn">滿<!-- --> <!-- -->癸丑</span>
+<span class="plain-word " title="good for gatherings, deals and filling stores; poor for medical treatment and lawsuits">Stock up</span>
 <span class="fs-acts">
 </span>
+<span class="cal-term" title="二黑巨門 · 建除 滿 · 癸丑">
+<span style="color:#3a332c">2</span> <!-- -->二黑<!-- --> <!-- -->滿</span>
 </button>
 <button class="day fs-day">
 <span class="date">6</span>
-<span class="fs-dstar" style="color:#8a9bb0">1<span class="cn"> <!-- -->一白</span>
-</span>
-<span class="fs-off cn">平<!-- --> <!-- -->甲寅</span>
+<span class="plain-word " title="an even day for repairs, paving and small jobs; poor for big new starts">Small jobs</span>
 <span class="fs-acts">
 <span class="fs-leg good">Move</span>
 <span class="fs-leg good">Build</span>
 </span>
+<span class="cal-term" title="一白貪狼 · 建除 平 · 甲寅">
+<span style="color:#8a9bb0">1</span> <!-- -->一白<!-- --> <!-- -->平</span>
 </button>
 <button class="day fs-day">
 <span class="date">7</span>
-<span class="fs-dstar" style="color:#6b3fa0">9<span class="cn"> <!-- -->九紫</span>
-</span>
-<span class="fs-off cn">平<!-- --> <!-- -->乙卯</span>
+<span class="plain-word " title="an even day for repairs, paving and small jobs; poor for big new starts">Small jobs</span>
 <span class="fs-acts">
 <span class="fs-leg bad">Avoid</span>
 </span>
+<span class="cal-term" title="九紫右弼 · 建除 平 · 乙卯">
+<span style="color:#6b3fa0">9</span> <!-- -->九紫<!-- --> <!-- -->平</span>
 </button>
 <button class="day fs-day fs-clash">
 <span class="date">8</span>
-<span class="fs-dstar" style="color:#a06a1c">8<span class="cn"> <!-- -->八白</span>
-</span>
-<span class="fs-off cn">定<!-- --> <!-- -->丙辰</span>
+<span class="plain-word good" title="good for settling things: contracts, engagements, hiring and moving in">Sign, settle</span>
 <span class="fs-acts">
 <span class="fs-leg good">Move</span>
 <span class="fs-leg good">Build</span>
 </span>
+<span class="cal-term" title="八白左輔 · 建除 定 · 丙辰">
+<span style="color:#a06a1c">8</span> <!-- -->八白<!-- --> <!-- -->定</span>
 </button>
 <button class="day fs-day">
 <span class="date">9</span>
-<span class="fs-dstar" style="color:#c0352b">7<span class="cn"> <!-- -->七赤</span>
-</span>
-<span class="fs-off cn">執<!-- --> <!-- -->丁巳</span>
+<span class="plain-word good" title="good for building, planting and collecting debts; poor for moving and travel">Build, plant</span>
 <span class="fs-acts">
 <span class="fs-leg bad">Avoid</span>
 </span>
+<span class="cal-term" title="七赤破軍 · 建除 執 · 丁巳">
+<span style="color:#c0352b">7</span> <!-- -->七赤<!-- --> <!-- -->執</span>
 </button>
 <button class="day fs-day fs-po">
 <span class="date">10</span>
-<span class="fs-dstar" style="color:#7d7f86">6<span class="cn"> <!-- -->六白</span>
-</span>
-<span class="fs-off cn">破<!-- --> <!-- -->戊午</span>
+<span class="plain-word bad" title="the month breaker day: avoid all important starts; fine only for demolition">No new starts</span>
 <span class="fs-acts">
 <span class="fs-leg bad">Avoid</span>
 </span>
+<span class="cal-term" title="六白武曲 · 建除 破 · 戊午">
+<span style="color:#7d7f86">6</span> <!-- -->六白<!-- --> <!-- -->破</span>
 </button>
 <button class="day fs-day">
 <span class="date">11</span>
-<span class="fs-dstar" style="color:#c49a1c">5<span class="cn"> <!-- -->五黃</span>
-</span>
-<span class="fs-off cn">危<!-- --> <!-- -->己未</span>
+<span class="plain-word " title="take care with heights, travel and risky moves; small ceremonies are fine">Go carefully</span>
 <span class="fs-acts">
 <span class="fs-leg good">Build</span>
 </span>
+<span class="cal-term" title="五黃廉貞 · 建除 危 · 己未">
+<span style="color:#c49a1c">5</span> <!-- -->五黃<!-- --> <!-- -->危</span>
 </button>
 <button class="day fs-day">
 <span class="date">12</span>
-<span class="fs-dstar" style="color:#2f7a4f">4<span class="cn"> <!-- -->四綠</span>
-</span>
-<span class="fs-off cn">成<!-- --> <!-- -->庚申</span>
+<span class="plain-word good" title="one of the best days for most starts: opening, moving, weddings, signing">Good to start</span>
 <span class="fs-acts">
 <span class="fs-leg bad">Avoid</span>
 </span>
+<span class="cal-term" title="四綠文曲 · 建除 成 · 庚申">
+<span style="color:#2f7a4f">4</span> <!-- -->四綠<!-- --> <!-- -->成</span>
 </button>
 <button class="day fs-day">
 <span class="date">13</span>
-<span class="fs-dstar" style="color:#2c7a7b">3<span class="cn"> <!-- -->三碧</span>
-</span>
-<span class="fs-off cn">收<!-- --> <!-- -->辛酉</span>
+<span class="plain-word " title="good for collecting money, buying and storing; poor for funerals and medical treatment">Collect, buy</span>
 <span class="fs-acts">
 </span>
+<span class="cal-term" title="三碧祿存 · 建除 收 · 辛酉">
+<span style="color:#2c7a7b">3</span> <!-- -->三碧<!-- --> <!-- -->收</span>
 </button>
 <button class="day fs-day">
 <span class="date">14</span>
-<span class="fs-dstar" style="color:#3a332c">2<span class="cn"> <!-- -->二黑</span>
-</span>
-<span class="fs-off cn">開<!-- --> <!-- -->壬戌</span>
+<span class="plain-word good" title="good for opening a business, starting work, moving in and weddings; poor for burials">Open, begin</span>
 <span class="fs-acts">
 <span class="fs-leg good">Build</span>
 </span>
+<span class="cal-term" title="二黑巨門 · 建除 開 · 壬戌">
+<span style="color:#3a332c">2</span> <!-- -->二黑<!-- --> <!-- -->開</span>
 </button>
 <button class="day fs-day fs-today">
 <span class="date">15</span>
-<span class="fs-dstar" style="color:#8a9bb0">1<span class="cn"> <!-- -->一白</span>
-</span>
-<span class="fs-off cn">閉<!-- --> <!-- -->癸亥</span>
+<span class="plain-word bad" title="a closing day: fine for building walls and filling holes, poor for new starts">Rest, save</span>
 <span class="fs-acts">
 <span class="fs-leg good">Build</span>
 </span>
+<span class="cal-term" title="一白貪狼 · 建除 閉 · 癸亥">
+<span style="color:#8a9bb0">1</span> <!-- -->一白<!-- --> <!-- -->閉</span>
 </button>
 <button class="day fs-day">
 <span class="date">16</span>
-<span class="fs-dstar" style="color:#8a9bb0">1<span class="cn"> <!-- -->一白</span>
-</span>
-<span class="fs-off cn">建<!-- --> <!-- -->甲子</span>
+<span class="plain-word " title="good for starting plans, meetings and taking up a post; poor for breaking ground or moving">Plan, meet</span>
 <span class="fs-acts">
 <span class="fs-leg good">Start</span>
 </span>
+<span class="cal-term" title="一白貪狼 · 建除 建 · 甲子">
+<span style="color:#8a9bb0">1</span> <!-- -->一白<!-- --> <!-- -->建</span>
 </button>
 <button class="day fs-day">
 <span class="date">17</span>
-<span class="fs-dstar" style="color:#3a332c">2<span class="cn"> <!-- -->二黑</span>
-</span>
-<span class="fs-off cn">除<!-- --> <!-- -->乙丑</span>
+<span class="plain-word good" title="good for clearing out, cleaning, ending bad habits and seeing a doctor">Clear out</span>
 <span class="fs-acts">
 <span class="fs-leg good">Move</span>
 <span class="fs-leg good">Build</span>
 <span class="fs-leg good">Start</span>
 </span>
+<span class="cal-term" title="二黑巨門 · 建除 除 · 乙丑">
+<span style="color:#3a332c">2</span> <!-- -->二黑<!-- --> <!-- -->除</span>
 </button>
 <button class="day fs-day">
 <span class="date">18</span>
-<span class="fs-dstar" style="color:#2c7a7b">3<span class="cn"> <!-- -->三碧</span>
-</span>
-<span class="fs-off cn">滿<!-- --> <!-- -->丙寅</span>
+<span class="plain-word " title="good for gatherings, deals and filling stores; poor for medical treatment and lawsuits">Stock up</span>
 <span class="fs-acts">
 <span class="fs-leg good">Start</span>
 </span>
+<span class="cal-term" title="三碧祿存 · 建除 滿 · 丙寅">
+<span style="color:#2c7a7b">3</span> <!-- -->三碧<!-- --> <!-- -->滿</span>
 </button>
 <button class="day fs-day">
 <span class="date">19</span>
-<span class="fs-dstar" style="color:#2f7a4f">4<span class="cn"> <!-- -->四綠</span>
-</span>
-<span class="fs-off cn">平<!-- --> <!-- -->丁卯</span>
+<span class="plain-word " title="an even day for repairs, paving and small jobs; poor for big new starts">Small jobs</span>
 <span class="fs-acts">
 </span>
+<span class="cal-term" title="四綠文曲 · 建除 平 · 丁卯">
+<span style="color:#2f7a4f">4</span> <!-- -->四綠<!-- --> <!-- -->平</span>
 </button>
 <button class="day fs-day fs-clash">
 <span class="date">20</span>
-<span class="fs-dstar" style="color:#c49a1c">5<span class="cn"> <!-- -->五黃</span>
-</span>
-<span class="fs-off cn">定<!-- --> <!-- -->戊辰</span>
+<span class="plain-word good" title="good for settling things: contracts, engagements, hiring and moving in">Sign, settle</span>
 <span class="fs-acts">
 <span class="fs-leg good">Move</span>
 <span class="fs-leg good">Build</span>
 </span>
+<span class="cal-term" title="五黃廉貞 · 建除 定 · 戊辰">
+<span style="color:#c49a1c">5</span> <!-- -->五黃<!-- --> <!-- -->定</span>
 </button>
 <button class="day fs-day">
 <span class="date">21</span>
-<span class="fs-dstar" style="color:#7d7f86">6<span class="cn"> <!-- -->六白</span>
-</span>
-<span class="fs-off cn">執<!-- --> <!-- -->己巳</span>
+<span class="plain-word good" title="good for building, planting and collecting debts; poor for moving and travel">Build, plant</span>
 <span class="fs-acts">
 </span>
+<span class="cal-term" title="六白武曲 · 建除 執 · 己巳">
+<span style="color:#7d7f86">6</span> <!-- -->六白<!-- --> <!-- -->執</span>
 </button>
 <button class="day fs-day fs-po">
 <span class="date">22</span>
-<span class="fs-dstar" style="color:#c0352b">7<span class="cn"> <!-- -->七赤</span>
-</span>
-<span class="fs-off cn">破<!-- --> <!-- -->庚午</span>
+<span class="plain-word bad" title="the month breaker day: avoid all important starts; fine only for demolition">No new starts</span>
 <span class="fs-acts">
 <span class="fs-leg bad">Avoid</span>
 </span>
+<span class="cal-term" title="七赤破軍 · 建除 破 · 庚午">
+<span style="color:#c0352b">7</span> <!-- -->七赤<!-- --> <!-- -->破</span>
 </button>
 <button class="day fs-day">
 <span class="date">23</span>
-<span class="fs-dstar" style="color:#a06a1c">8<span class="cn"> <!-- -->八白</span>
-</span>
-<span class="fs-off cn">危<!-- --> <!-- -->辛未</span>
+<span class="plain-word " title="take care with heights, travel and risky moves; small ceremonies are fine">Go carefully</span>
 <span class="fs-acts">
 </span>
+<span class="cal-term" title="八白左輔 · 建除 危 · 辛未">
+<span style="color:#a06a1c">8</span> <!-- -->八白<!-- --> <!-- -->危</span>
 </button>
 <button class="day fs-day">
 <span class="date">24</span>
-<span class="fs-dstar" style="color:#6b3fa0">9<span class="cn"> <!-- -->九紫</span>
-</span>
-<span class="fs-off cn">成<!-- --> <!-- -->壬申</span>
+<span class="plain-word good" title="one of the best days for most starts: opening, moving, weddings, signing">Good to start</span>
 <span class="fs-acts">
 <span class="fs-leg good">Move</span>
 </span>
+<span class="cal-term" title="九紫右弼 · 建除 成 · 壬申">
+<span style="color:#6b3fa0">9</span> <!-- -->九紫<!-- --> <!-- -->成</span>
 </button>
 <button class="day fs-day">
 <span class="date">25</span>
-<span class="fs-dstar" style="color:#8a9bb0">1<span class="cn"> <!-- -->一白</span>
-</span>
-<span class="fs-off cn">收<!-- --> <!-- -->癸酉</span>
+<span class="plain-word " title="good for collecting money, buying and storing; poor for funerals and medical treatment">Collect, buy</span>
 <span class="fs-acts">
 </span>
+<span class="cal-term" title="一白貪狼 · 建除 收 · 癸酉">
+<span style="color:#8a9bb0">1</span> <!-- -->一白<!-- --> <!-- -->收</span>
 </button>
 <button class="day fs-day">
 <span class="date">26</span>
-<span class="fs-dstar" style="color:#3a332c">2<span class="cn"> <!-- -->二黑</span>
-</span>
-<span class="fs-off cn">開<!-- --> <!-- -->甲戌</span>
+<span class="plain-word good" title="good for opening a business, starting work, moving in and weddings; poor for burials">Open, begin</span>
 <span class="fs-acts">
 <span class="fs-leg good">Build</span>
 </span>
+<span class="cal-term" title="二黑巨門 · 建除 開 · 甲戌">
+<span style="color:#3a332c">2</span> <!-- -->二黑<!-- --> <!-- -->開</span>
 </button>
 <button class="day fs-day">
 <span class="date">27</span>
-<span class="fs-dstar" style="color:#2c7a7b">3<span class="cn"> <!-- -->三碧</span>
-</span>
-<span class="fs-off cn">閉<!-- --> <!-- -->乙亥</span>
+<span class="plain-word bad" title="a closing day: fine for building walls and filling holes, poor for new starts">Rest, save</span>
 <span class="fs-acts">
 <span class="fs-leg good">Move</span>
 <span class="fs-leg good">Build</span>
 </span>
+<span class="cal-term" title="三碧祿存 · 建除 閉 · 乙亥">
+<span style="color:#2c7a7b">3</span> <!-- -->三碧<!-- --> <!-- -->閉</span>
 </button>
 <button class="day fs-day">
 <span class="date">28</span>
-<span class="fs-dstar" style="color:#2f7a4f">4<span class="cn"> <!-- -->四綠</span>
-</span>
-<span class="fs-off cn">建<!-- --> <!-- -->丙子</span>
+<span class="plain-word " title="good for starting plans, meetings and taking up a post; poor for breaking ground or moving">Plan, meet</span>
 <span class="fs-acts">
 </span>
+<span class="cal-term" title="四綠文曲 · 建除 建 · 丙子">
+<span style="color:#2f7a4f">4</span> <!-- -->四綠<!-- --> <!-- -->建</span>
 </button>
 <button class="day fs-day">
 <span class="date">29</span>
-<span class="fs-dstar" style="color:#c49a1c">5<span class="cn"> <!-- -->五黃</span>
-</span>
-<span class="fs-off cn">除<!-- --> <!-- -->丁丑</span>
+<span class="plain-word good" title="good for clearing out, cleaning, ending bad habits and seeing a doctor">Clear out</span>
 <span class="fs-acts">
 <span class="fs-leg good">Move</span>
 <span class="fs-leg good">Build</span>
 <span class="fs-leg good">Start</span>
 </span>
+<span class="cal-term" title="五黃廉貞 · 建除 除 · 丁丑">
+<span style="color:#c49a1c">5</span> <!-- -->五黃<!-- --> <!-- -->除</span>
 </button>
 <button class="day fs-day">
 <span class="date">30</span>
-<span class="fs-dstar" style="color:#7d7f86">6<span class="cn"> <!-- -->六白</span>
-</span>
-<span class="fs-off cn">滿<!-- --> <!-- -->戊寅</span>
+<span class="plain-word " title="good for gatherings, deals and filling stores; poor for medical treatment and lawsuits">Stock up</span>
 <span class="fs-acts">
 <span class="fs-leg good">Build</span>
 </span>
+<span class="cal-term" title="六白武曲 · 建除 滿 · 戊寅">
+<span style="color:#7d7f86">6</span> <!-- -->六白<!-- --> <!-- -->滿</span>
 </button>
 <button class="day fs-day">
 <span class="date">31</span>
-<span class="fs-dstar" style="color:#c0352b">7<span class="cn"> <!-- -->七赤</span>
-</span>
-<span class="fs-off cn">平<!-- --> <!-- -->己卯</span>
+<span class="plain-word " title="an even day for repairs, paving and small jobs; poor for big new starts">Small jobs</span>
 <span class="fs-acts">
 </span>
+<span class="cal-term" title="七赤破軍 · 建除 平 · 己卯">
+<span style="color:#c0352b">7</span> <!-- -->七赤<!-- --> <!-- -->平</span>
 </button>
 </div>
 <section>

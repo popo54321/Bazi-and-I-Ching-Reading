@@ -10,6 +10,8 @@ import { starName } from './reading'
 import { MARK_TEXT, ROKUYO_TEXT } from './texts'
 import { NINESTAR_WORDS, type NineStarWords } from './words'
 import { pick, tr, useLang, type Lang } from '../../i18n/lang'
+import { MARK_SHORT, NS_CAL, ROKUYO_SHORT } from './plainCalendar'
+import Tech from '../../calendar/Tech'
 import '../../calendar/calendar.css'
 import './ninestar.css'
 
@@ -120,11 +122,13 @@ export default function NineStarCalendar() {
           return (
             <button key={d.date.day} className={`day ${ROK_CLASS[d.rokuyo] ?? ''} feel-${feel} ${selected === d.date.day ? 'selected' : ''}`} onClick={() => setSelected(d.date.day)}>
               <span className="date">{d.date.day}</span>
-              <span className="ns-star" style={{ color: STARS[d.star].hex }}>{STARS[d.star].ja.slice(0, 2)}</span>
-              <span className="ns-rokuyo">{d.rokuyo}</span>
+              <span className={`plain-word ${ROKUYO_SHORT[d.rokuyo]?.tone ?? ''}`} title={d.rokuyo}>{tr(ROKUYO_SHORT[d.rokuyo]?.word ?? { en: d.rokuyo }, lang)}</span>
               {d.marks.map((m) => (
-                <span key={m} className={`ns-mark ${MARK_TEXT[m].good ? 'good' : 'bad'}`}>{m.replace('の日', '')}</span>
+                <span key={m} className={`ns-mark ${MARK_TEXT[m].good ? 'good' : 'bad'}`} title={m}>{tr(MARK_SHORT[m] ?? { en: m }, lang)}</span>
               ))}
+              <span className="cal-term" title={starName(d.star, w)}>
+                <span style={{ color: STARS[d.star].hex }}>{STARS[d.star].ja.slice(0, 2)}</span> {d.rokuyo}
+              </span>
             </button>
           )
         })}
@@ -153,33 +157,38 @@ export default function NineStarCalendar() {
   )
 }
 
-function DayDetail({ d, me, w, lang }: { d: DayInfo; me?: NineStarChart; w: NineStarWords; lang: Lang }) {
+export function DayDetail({ d, me, w, lang }: { d: DayInfo; me?: NineStarChart; w: NineStarWords; lang: Lang }) {
   const th = lang === 'th'
+  const pc = NS_CAL[lang]
   const r = (th ? ROKUYO_TH : ROKUYO_TEXT)[d.rokuyo]
   const dirs = me ? dayDirections(me, d) : undefined
   const dot = th ? '' : '.'
+  const rs = ROKUYO_SHORT[d.rokuyo]
   return (
     <section className="detail">
       <h3>
-        {d.date.day} {MONTHS[lang][d.date.month - 1]} {d.date.year} · {d.ganzhi}日 · {tr({ en: 'lunar', th: 'จันทรคติ' }, lang)} {d.lunar.month}/{d.lunar.day}
+        {d.date.day} {MONTHS[lang][d.date.month - 1]} {d.date.year}
       </h3>
-      <p>
-        {tr({ en: 'Day star', th: 'ดาวประจำวัน' }, lang)} <b style={{ color: STARS[d.star].hex }}>{starName(d.star, w)}</b>
-      </p>
-      <p>
-        <b>{d.rokuyo} ({r.en}):</b> {r.text}{dot}
+      <p className={rs?.tone === 'good' ? 'good-text' : rs?.tone === 'bad' ? 'bad-text' : ''}>
+        <b>{tr(rs?.word ?? { en: d.rokuyo }, lang)}:</b> {r.text}{dot} <span className="cal-term">{pc.sixDay} {d.rokuyo} ({r.en})</span>
       </p>
       {d.marks.map((m) => (
         <p key={m} className={MARK_TEXT[m].good ? 'good-text' : 'bad-text'}>
-          <b>{m} ({(th ? MARK_TH : MARK_TEXT)[m].en}):</b> {(th ? MARK_TH : MARK_TEXT)[m].text}{dot}
+          <b>{tr(MARK_SHORT[m] ?? { en: m }, lang)}:</b> {(th ? MARK_TH : MARK_TEXT)[m].text}{dot} <span className="cal-term">{m} ({(th ? MARK_TH : MARK_TEXT)[m].en})</span>
         </p>
       ))}
       {me && (
         <p className="personal">
-          <b>{tr({ en: 'For you:', th: 'สำหรับคุณ:' }, lang)}</b> {th ? `ดาวประจำวันกับ ${STARS[me.honmei].ja} ของคุณ: ${w.relation[relation(me.honmei, d.star)]}` : `the day star and your ${STARS[me.honmei].ja} meet as ${w.relation[relation(me.honmei, d.star)]}.`}
+          <b>{tr({ en: 'For you:', th: 'สำหรับคุณ:' }, lang)}</b> {pc.you[feelOf(me, d)]}
         </p>
       )}
-      <Board board={board(d.star)} title={tr({ en: 'Day board (for short trips and errands)', th: 'ผังประจำวัน (สำหรับเดินทางใกล้ ๆ และธุระ)' }, lang)} mine={me?.honmei} dirs={dirs} />
+      <Board board={board(d.star)} title={tr({ en: 'Day board (for short trips and errands)', th: 'ผังประจำวัน (สำหรับเดินทางใกล้ ๆ และธุระ)' }, lang)} mine={me?.honmei} dirs={dirs} plain lang={lang} />
+      <Tech art={pc.art}>
+        <p>
+          {pc.dayStar}: <b style={{ color: STARS[d.star].hex }}>{starName(d.star, w)}</b> · {d.ganzhi}日 · {tr({ en: 'lunar', th: 'จันทรคติ' }, lang)} {d.lunar.month}/{d.lunar.day}
+        </p>
+        {me && <p>{th ? `ดาวประจำวันกับ ${STARS[me.honmei].ja} ของคุณ: ${w.relation[relation(me.honmei, d.star)]}` : `The day star and your ${STARS[me.honmei].ja} meet as ${w.relation[relation(me.honmei, d.star)]}.`}</p>}
+      </Tech>
     </section>
   )
 }

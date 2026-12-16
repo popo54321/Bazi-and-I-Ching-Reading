@@ -13,6 +13,8 @@ import { homeChart, loadHomes, type Home } from './home'
 import { STAR_FS } from './texts'
 import { FLYINGSTARS_WORDS, type FlyingStarsWords } from './words'
 import { pick, tr, useLang, type Lang } from '../../i18n/lang'
+import { officerTone, officerWord } from '../../calendar/plainDay'
+import Tech from '../../calendar/Tech'
 import '../../calendar/calendar.css'
 import './flyingstars.css'
 
@@ -107,8 +109,7 @@ export default function FlyingStarsCalendar() {
           return (
             <button key={d.date.day} className={`day fs-day${isToday(d) ? ' fs-today' : ''}${clash ? ' fs-clash' : ''}${selected === d.date.day ? ' selected' : ''}${d.officer === '破' ? ' fs-po' : ''}`} onClick={() => setSelected(d.date.day)}>
               <span className="date">{d.date.day}</span>
-              <span className="fs-dstar" style={{ color: STARS[d.star].hex }}>{d.star}<span className="cn"> {STAR_FS[d.star].zh.slice(0, 2)}</span></span>
-              <span className="fs-off cn">{w.officer[d.officer]?.zh ?? d.officer} {d.ganzhi}</span>
+              <span className={`plain-word ${officerTone(d.officer) ?? ''}`} title={w.officer[d.officer]?.text}>{officerWord(d.officer, lang)}</span>
               <span className="fs-acts">
                 {avoidDay(d) ? (
                   <span className="fs-leg bad">{tr({ en: 'Avoid', th: 'เลี่ยง' }, lang)}</span>
@@ -117,6 +118,9 @@ export default function FlyingStarsCalendar() {
                     <span key={a} className="fs-leg good">{w.calendar.activityShort[a]}</span>
                   ))
                 )}
+              </span>
+              <span className="cal-term" title={`${STAR_FS[d.star].zh} · 建除 ${w.officer[d.officer]?.zh ?? d.officer} · ${d.ganzhi}`}>
+                <span style={{ color: STARS[d.star].hex }}>{d.star}</span> {STAR_FS[d.star].zh.slice(0, 2)} {w.officer[d.officer]?.zh ?? d.officer}
               </span>
             </button>
           )
@@ -193,7 +197,7 @@ function HomeNote({ h, y, m, w, lang }: { h: Home; y: Overlay; m: Overlay; w: Fl
   )
 }
 
-function DayDetail({ d, clash, w, lang }: { d: FsDay; clash: boolean; w: FlyingStarsWords; lang: Lang }) {
+export function DayDetail({ d, clash, w, lang }: { d: FsDay; clash: boolean; w: FlyingStarsWords; lang: Lang }) {
   const off = w.officer[d.officer]
   const th = lang === 'th'
   const verdict = (v: string) => (v === 'good' ? tr({ en: 'suitable', th: 'เหมาะ' }, lang) : v === 'bad' ? tr({ en: 'avoid', th: 'ควรเลี่ยง' }, lang) : tr({ en: 'neither listed nor barred', th: 'ปฏิทินไม่ได้ระบุว่าดีหรือห้าม' }, lang))
@@ -201,23 +205,10 @@ function DayDetail({ d, clash, w, lang }: { d: FsDay; clash: boolean; w: FlyingS
   const animal = th ? `ปี${w.animal[BRANCHES.indexOf(d.clash)]}` : BRANCH_ANIMAL[BRANCHES.indexOf(d.clash)]
   return (
     <section className="detail">
-      <h3>
-        {w.date(d.date.day, d.date.month, d.date.year)} · {d.ganzhi}日
-      </h3>
-      <p>
-        {th ? (
-          <>
-            ดาวประจำวัน <b style={{ color: STARS[d.star].hex }}>{d.star} {STAR_FS[d.star].zh.slice(0, 2)}</b> อยู่กลางผัง ดาวประจำวันมีผลเบา ใช้กับงานเล็กและธุระใกล้ ๆ และมีผลมากที่สุดเมื่อเพิ่มเลข 5 หรือ 2 ให้มุมที่มีเลขนั้นอยู่แล้ว
-          </>
-        ) : (
-          <>
-            Daily star <b style={{ color: STARS[d.star].hex }}>{d.star} {STAR_FS[d.star].zh.slice(0, 2)}</b> in the centre. Day stars are light: they matter for small jobs and short errands, and most when they add a 5 or 2 to a sector that already has one.
-          </>
-        )}
-      </p>
+      <h3>{w.date(d.date.day, d.date.month, d.date.year)}</h3>
       {off && (
-        <p>
-          <b className="cn">{off.zh}</b> {th ? `วัน${off.en} เทพประจำวัน (建除): ${off.text}` : `${off.en} day officer (建除): ${off.text}.`}
+        <p className={officerTone(d.officer) === 'good' ? 'good-text' : officerTone(d.officer) === 'bad' ? 'bad-text' : ''}>
+          <b>{officerWord(d.officer, lang)}:</b> {off.text}{th ? '' : '.'} <span className="cal-term">{off.zh} {off.en} 建除</span>
         </p>
       )}
       <ul>
@@ -239,7 +230,23 @@ function DayDetail({ d, clash, w, lang }: { d: FsDay; clash: boolean; w: FlyingS
       <p className="small">
         <b>{tr({ en: 'Almanac suits:', th: 'ปฏิทินบอกว่าเหมาะ:' }, lang)}</b> {words(d.yi)}{th ? '' : '.'} <b>{tr({ en: 'Avoid:', th: 'ควรเลี่ยง:' }, lang)}</b> {words(d.ji)}{th ? '' : '.'}
       </p>
+      <p className="small">
+        {th ? (
+          <>
+            ดาวประจำวันเลข <b style={{ color: STARS[d.star].hex }}>{d.star}</b> อยู่กลางผัง ดาวประจำวันมีผลเบา ใช้กับงานเล็กและธุระใกล้ ๆ และมีผลมากที่สุดเมื่อเพิ่มเลข 5 หรือ 2 ให้มุมที่มีเลขนั้นอยู่แล้ว
+          </>
+        ) : (
+          <>
+            Daily star <b style={{ color: STARS[d.star].hex }}>{d.star}</b> sits in the centre. Day stars are light: they matter for small jobs and short errands, and most when they add a 5 or 2 to a part of the home that already has one.
+          </>
+        )}
+      </p>
       <SimpleGrid board={board(d.star)} title={tr({ en: 'Day board', th: 'ผังประจำวัน' }, lang)} />
+      <Tech art={tr({ en: 'feng shui', th: 'ฮวงจุ้ย' }, lang)}>
+        <p>
+          {d.ganzhi}日 · {STAR_FS[d.star].zh} {th ? '' : `(${STAR_FS[d.star].name})`} · 日家紫白
+        </p>
+      </Tech>
     </section>
   )
 }
