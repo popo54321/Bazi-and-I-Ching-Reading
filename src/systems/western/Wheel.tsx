@@ -27,7 +27,7 @@ export default function Wheel({ chart, size = 360 }: { chart: WesternChart; size
     shown.push({ key: p.key, lon: p.lon, at })
   }
   return (
-    <svg viewBox={`0 0 ${size} ${size}`} className="wheel" role="img" aria-label={tr({ en: 'Natal chart wheel', th: 'วงดวงกำเนิด' })}>
+    <svg viewBox={`0 0 ${size} ${size}`} className="wheel" role="img" aria-label={tr({ en: 'Birth chart wheel', th: 'วงดวงกำเนิด' })}>
       <circle cx={c} cy={c} r={rO} fill="none" stroke="var(--border)" />
       <circle cx={c} cy={c} r={rS} fill="none" stroke="var(--border)" />
       <circle cx={c} cy={c} r={rI} fill="none" stroke="var(--border)" />
@@ -82,7 +82,8 @@ export default function Wheel({ chart, size = 360 }: { chart: WesternChart; size
       })}
       {chart.asc && (
         <text x={6} y={c - 6} fontSize="10" fill="var(--accent)">
-          {tr({ en: 'ASC', th: 'ลัคนา' })}
+          {tr({ en: 'Rising', th: 'ลัคนา' })}
+          <title>{tr({ en: 'Rising sign (Ascendant): how you come across', th: 'ลัคนา บุคลิกที่คนอื่นเห็น' })}</title>
         </text>
       )}
     </svg>
