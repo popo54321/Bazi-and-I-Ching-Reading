@@ -13,6 +13,7 @@ import MatchPage from './match/MatchPage'
 import FortunePage from './fortune/FortunePage'
 import LearnPage from './learn/LearnPage'
 import { useSyncMe } from './people/useSyncMe'
+import PersonSwitch from './people/PersonSwitch'
 import { LANGS, tr, useLang } from './i18n/lang'
 
 // Every tab of the app. A tab whose page is still being built has ready: false
@@ -77,12 +78,15 @@ export default function App() {
             </span>
           </button>
         </h1>
+        <div className="header-tools">
+        <PersonSwitch onEdit={() => choose('people')} />
         <div className="lang-switch" role="group" aria-label="Language / ภาษา">
           {LANGS.map((l) => (
             <button key={l.id} className={lang === l.id ? 'active' : ''} aria-pressed={lang === l.id} onClick={() => setLang(l.id)}>
               {l.label}
             </button>
           ))}
+        </div>
         </div>
         <nav className="app-tabs">
           {TABS.map((t) => (

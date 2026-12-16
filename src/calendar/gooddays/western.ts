@@ -2,6 +2,7 @@
 // astrologers use them): the Moon's sign and phase for the purpose, the Moon void of course,
 // Mercury, Venus and Mars retrograde, eclipses, the Moon's and benefics' aspects to the natal
 // Sun, Moon and Ascendant, and the planetary hour.
+import { PLANET_HOUR_USE, VOC_USE } from './hourUse'
 import { A, norm, placePoint, pointLon, SIGNS, type Body, type Sign } from '../../astro/ephemeris'
 import { fmtTime } from '../../systems/vedic/vedic'
 import { sunDay } from './sun'
@@ -378,15 +379,19 @@ function planetarySlots(ctx: DayCtx, rule: Rule, today: PlanetHour[], dayVocs: V
     for (let i = 0; i + 1 < cuts.length; i++) {
       const [c, d] = [cuts[i], cuts[i + 1]]
       let [rating, note] = rate(h.ruler)
+      let use = PLANET_HOUR_USE[h.ruler]
       if (vocs.some((v) => v.from < d && v.to > c)) {
-        if (rule.voc) [rating, note] = ['poor', 'Moon void of course: what starts now comes to nothing']
+        if (rule.voc) {
+          ;[rating, note] = ['poor', 'Moon void of course: what starts now comes to nothing']
+          use = VOC_USE
+        }
         else if (rating === 'good') [rating, note] = ['fair', `${note}; Moon void of course`]
       }
       const from = toMin(c)
       const to = toMin(d)
       const last = out[out.length - 1]
       if (last && last.label === label && last.rating === rating && last.note === note) last.to = to
-      else if (to > from) out.push({ from, to, rating, label, note })
+      else if (to > from) out.push({ from, to, rating, label, note, use })
     }
   }
   // Close any rounding seams (or a clock change) so the slots run 0 to 1440 without gaps or overlaps.

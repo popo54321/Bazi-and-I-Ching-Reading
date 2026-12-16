@@ -17,7 +17,6 @@ import { BANGKOK } from '../systems/vedic/panchang'
 import { combinedSlots, nextGood, nowIn, slotAt } from './today'
 import { todayEvents } from '../calendar/gooddays/calendarFile'
 import { downloadIcs, toIcs } from '../calendar/ics'
-import { HOUR_GUIDE } from './hourGuide'
 import { dayLuck } from '../lucky/forPerson'
 import { LuckList } from '../lucky/LuckView'
 import { tr } from '../i18n/lang'
@@ -114,7 +113,7 @@ export default function TodayPage() {
         {who ? (
           <span className="muted"> · for {who.name}</span>
         ) : (
-          <span className="muted"> · a general reading: enter birth details and press "This person is me" to make it personal</span>
+          <span className="muted"> · a general reading: enter birth details on the Birth details tab to make it personal</span>
         )}
       </p>
 
@@ -218,8 +217,8 @@ export default function TodayPage() {
                 <>
                   <span className={`gd-slot-rate ${s.rating}`}>{WORD[s.rating]}</span>
                   <span className="small">
-                    {s.label}
-                    {s.note ? <span className="muted">: {s.note}</span> : null}
+                    <b>{s.label}</b>
+                    {s.use ? <span className="today-use">{tr(s.use)}</span> : null}
                   </span>
                 </>
               ) : (
@@ -242,8 +241,8 @@ export default function TodayPage() {
       <h3>Each art through the day</h3>
       <p className="small muted">
         {tr({
-          en: `The bars rate each art’s hours for “${purpose.en}”. Change “What for” at the top to rate them for something else. Under each art, “What its hours are good for” gives the general meaning of each kind of hour.`,
-          th: `แถบสีให้คะแนนชั่วโมงของแต่ละศาสตร์สำหรับเรื่อง “${purpose.th}” เปลี่ยน “ทำอะไร” ด้านบนเพื่อดูคะแนนสำหรับเรื่องอื่น ใต้แต่ละศาสตร์มี “ชั่วโมงไหนเหมาะกับอะไร” อธิบายความหมายทั่วไปของแต่ละช่วงเวลา`,
+          en: `The bars rate each art’s hours for “${purpose.en}”. Change “What for” at the top to rate them for something else. Each hour says what it is good for and why it got its rating.`,
+          th: `แถบสีให้คะแนนชั่วโมงของแต่ละศาสตร์สำหรับเรื่อง “${purpose.th}” เปลี่ยน “ทำอะไร” ด้านบนเพื่อดูคะแนนสำหรับเรื่องอื่น แต่ละช่วงเวลาบอกไว้ว่าเหมาะกับอะไร และทำไมได้คะแนนเท่านั้น`,
         })}
       </p>
       {byGroup.map(({ g, arts: list }) => (
@@ -267,7 +266,6 @@ export default function TodayPage() {
 
 function TodayArt({ a, waking, now }: { a: ArtDay; waking: boolean; now: number }) {
   const [open, setOpen] = useState(false)
-  const guide = HOUR_GUIDE[a.art]
   return (
     <div className="gd-art">
       <div className="gd-art-head">
@@ -276,17 +274,6 @@ function TodayArt({ a, waking, now }: { a: ArtDay; waking: boolean; now: number 
       </div>
       {a.best && <div className="small">Best time: {a.best}</div>}
       <SlotTimeline slots={a.slots} note={a.slotsNote} waking={waking} now={now} />
-      <details className="small today-guide">
-        <summary>{tr({ en: 'What its hours are good for', th: 'ชั่วโมงไหนเหมาะกับอะไร' })}</summary>
-        <p>{tr(guide.intro)}</p>
-        {guide.items.length > 0 && (
-          <ul>
-            {guide.items.map((it) => (
-              <li key={it.en}>{tr(it)}</li>
-            ))}
-          </ul>
-        )}
-      </details>
       <button className="link-btn small" onClick={() => setOpen(!open)}>
         {open ? 'Hide the reasons' : 'Why this rating?'}
       </button>

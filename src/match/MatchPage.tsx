@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import '../calendar/calendar.css'
 import './match.css'
 import { gdPerson } from '../calendar/gooddays/person'
-import { personLabel, usePeople, type Person } from '../people/people'
+import { activePerson, personLabel, usePeople, type Person } from '../people/people'
 import { chartFor } from '../people/personChart'
 import { useZiHourRule, type ZiHourRule } from '../shared/settings'
 import { useNameEntry } from '../systems/numerology/names'
@@ -131,7 +131,7 @@ export default function MatchPage() {
     }
   }
   const people = s.people
-  const pa = people.find((p) => p.id === saved.a) ?? people.find((p) => p.id === s.meId) ?? people[0]
+  const pa = activePerson(s)
   const pb = people.find((p) => p.id === saved.b && p.id !== pa?.id) ?? people.find((p) => p.id !== pa?.id)
   const purpose: Purpose = saved.purpose ?? 'love'
   const namesA = useNameEntry(pa?.id)
@@ -166,9 +166,9 @@ export default function MatchPage() {
       ) : (
         <>
           <div className="controls">
-            <label>
-              First person {pick('a', pa.id, pb)}
-            </label>
+            <p className="small">
+              First person: <b>{personLabel(pa, people.indexOf(pa))}</b> <span className="muted">(change at the top of the page)</span>
+            </p>
             <label>
               Second person {pick('b', pb.id, pa)}
             </label>

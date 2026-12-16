@@ -1,6 +1,7 @@
 // Japanese day choosing (日取り): 六曜 (大安 best, 仏滅 avoid, 友引 for weddings but never funerals),
 // the special almanac days (天赦日, 一粒万倍日, 不成就日, 三隣亡, 寅の日, 巳の日), and Nine Star Ki
 // for the person: the day star against their main star, and lucky directions for travel and moving.
+import { ROKUYO_USE } from './hourUse'
 import { PALACE_EN, STARS, dayDirections, dayInfo, monthPeriod, relation, solarYearMonth, yearPeriod, type Palace, type Rokuyo } from '../../systems/ninestar/ninestar'
 import { Tally, type ArtDay, type DayCtx, type SlotRating, type TimeSlot } from './types'
 import { ruleId } from '../purposes'
@@ -82,7 +83,7 @@ export function rokuyoSlots(r: Rokuyo, pid: string): TimeSlot[] {
     let label = name
     if (k === 0) label += a === 0 ? ', from 23:00 the night before' : ', on to 01:00'
     else if (a !== kokuStart || b !== (kokuStart + 2) % 24) label += a === kokuStart ? ', first part' : ', second part'
-    out.push({ from: a * 60, to: b * 60, rating: p[2], label, note: p[3] })
+    out.push({ from: a * 60, to: b * 60, rating: p[2], label, note: p[3], use: ROKUYO_USE[p[2]] })
   }
   // A 刻 cut in two by a change in rating names its two parts; one left whole does not.
   for (const s of out) if (/, (first|second) part$/.test(s.label) && s.to - s.from === 120) s.label = s.label.replace(/, (first|second) part$/, '')

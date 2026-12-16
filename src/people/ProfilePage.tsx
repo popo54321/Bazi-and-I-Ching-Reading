@@ -90,7 +90,7 @@ export default function ProfilePage({ onRead }: { onRead: () => void }) {
           </div>
           <div className="profile-actions">
             {s.meId === person.id ? (
-              <span className="small">This is you. The Today, Year ahead, Calendar and Good days tabs read for this person.</span>
+              <span className="small">This is you, marked “me” in the list at the top of the page.</span>
             ) : (
               <button className="btn secondary" onClick={() => setMe(person.id)}>This person is me</button>
             )}

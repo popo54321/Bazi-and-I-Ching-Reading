@@ -109,7 +109,6 @@ export default function ExportPage() {
   const [zi] = useZiHourRule()
   const [opts, setOpts] = useState<Options>(loadOptions)
   usePageArt(opts.arts.length === 1 ? opts.arts[0] : null)
-  const [chosenId, setChosenId] = useState<string>(() => activePerson(s).id)
   const [secondId, setSecondId] = useState<string>('')
   const [result, setResult] = useState<{ key: string; parts: Part[]; name: string; from: string; to: string } | null>(null)
   const [progress, setProgress] = useState<{ done: number; total: number; label: string } | null>(null)
@@ -126,7 +125,7 @@ export default function ExportPage() {
   const setInclude = (i: Partial<Include>) => update({ include: { ...opts.include, ...i } })
 
   const index = (id: string) => s.people.findIndex((x) => x.id === id)
-  const mainP = s.people.find((x) => x.id === chosenId) ?? activePerson(s)
+  const mainP = activePerson(s)
   const secondP = secondId && secondId !== mainP.id ? s.people.find((x) => x.id === secondId) : undefined
   const mainNames = useNameEntry(mainP.id)
   const secondNames = useNameEntry(secondP?.id)
@@ -219,17 +218,10 @@ export default function ExportPage() {
 
         <fieldset className="export-fs">
           <legend>Person</legend>
-          <label className="small">
-            Whose calendar{' '}
-            <select value={mainP.id} onChange={(e) => setChosenId(e.target.value)}>
-              {s.people.map((p, i) => (
-                <option key={p.id} value={p.id}>
-                  {personLabel(p, i)} · {p.form.date}
-                  {p.form.timeUnknown ? '' : ` ${p.form.time}`}
-                </option>
-              ))}
-            </select>
-          </label>{' '}
+          <p className="small">
+            Whose calendar: <b>{mainLabel}</b> · {mainP.form.date}
+            {mainP.form.timeUnknown ? '' : ` ${mainP.form.time}`} <span className="muted">(change the person at the top of the page)</span>
+          </p>
           <label className="small">
             Second person, for compatibility (optional){' '}
             <select value={secondP?.id ?? ''} onChange={(e) => setSecondId(e.target.value)}>

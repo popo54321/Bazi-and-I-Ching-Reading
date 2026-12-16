@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import NumberInput from '../../shared/NumberInput'
-import { usePeople } from '../../people/people'
+import { activePerson, usePeople } from '../../people/people'
 import { chartFor } from '../../people/personChart'
 import { useZiHourRule } from '../../shared/settings'
 import { POINT_GLYPH, SIGN_GLYPH, fmtDeg, placePoint, BODIES, type Point } from '../../astro/ephemeris'
@@ -22,8 +22,7 @@ function useMe() {
   const s = usePeople()
   const [zi] = useZiHourRule()
   return useMemo(() => {
-    const me = s.people.find((p) => p.id === s.meId)
-    if (!me) return null
+    const me = activePerson(s)
     const { chart } = chartFor(me.form, zi)
     if (!chart) return null
     const { latitude, longitude } = chart.input
