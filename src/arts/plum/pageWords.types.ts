@@ -8,11 +8,11 @@ export interface PlumPageWords {
   theColouredLinesAre: string
   reading: string
   copyReadingData: string
-  pickADateAnd: string
+  pickDateTime: string
   enterTwoWholeNumbers: string
   enterThreeWholeNumbers: string
   enterHowManyYou: string
-  enterAWordOr: string
+  wordTooShort: string
   plumBlossomOneQuestion: string
   holdOneClearQuestion: string
   goodAtQuickSpecific: string
@@ -30,20 +30,20 @@ export interface PlumPageWords {
   threeNumbers: string
   howMany: string
   whatYouNoticed: string
-  whereItWasOr: string
+  whereLabel: string
   wordNameOrPhrase: string
   theFirstWordsYou: string
   firstNumber: string
   secondNumber: string
   thirdNumber: string
-  theTraditionalWayThe: string
+  timeMethodHelp: string
   thinkOfTwoNumbers: string
   threeNumbersTheTop: string
   countSomethingThatCatches: string
-  pickWhatCaughtYour: string
-  typeAWordA: string
+  signMethodHelp: string
+  wordMethodHelp: string
   getMyAnswer: string
-  pastCastsInThis: string
+  pastCasts: string
   clearHistory: string
   linesFromTop: string
 }

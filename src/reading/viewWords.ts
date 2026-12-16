@@ -4,7 +4,7 @@ import { TH } from './viewWords.th.ts'
 
 
 const EN: ReadingViewWords = {
-  howToShowThe: 'How to show the reading',
+  howToShow: 'How to show the reading',
   plainEnglish: 'Plain English',
   fullDetail: 'Full detail',
   yourReading: 'Your reading',

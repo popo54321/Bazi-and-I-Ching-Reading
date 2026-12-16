@@ -4,5 +4,5 @@ import type { CopyWords } from './copyWords.types.ts'
 export const TH: CopyWords = {
   copied: 'คัดลอกแล้ว',
   copyChartData: 'คัดลอกข้อมูลดวง',
-  pasteItIntoAny: 'วางในแชต AI ไหนก็ได้ เพื่อถามต่อ',
+  pasteHint: 'วางในแชต AI ไหนก็ได้ เพื่อถามต่อ',
 }

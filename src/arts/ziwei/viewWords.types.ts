@@ -3,7 +3,7 @@
 
 export interface ZiweiViewWords {
   ziWeiDouShu: string
-  ziWeiDouShu2: string
+  needsBirthTime: string
   male: string
   female: string
   and: string

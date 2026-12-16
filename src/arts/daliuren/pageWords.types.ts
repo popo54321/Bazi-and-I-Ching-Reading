@@ -3,9 +3,9 @@
 
 export interface DaliurenPageWords {
   heavenPlateOverEarth: string
-  eachSquareShowsThe: string
+  boardHelp: string
   copyTheBoard: string
-  pickADateAnd: string
+  pickDateTime: string
   greatSixRenHow: string
   askAboutOneMatter: string
   oneOfTheThree: string
@@ -14,6 +14,6 @@ export interface DaliurenPageWords {
   timeYouAsk: string
   now: string
   setUpTheBoard: string
-  howTheBoardIs: string
+  howBoardIsSet: string
   inShortTheTime: string
 }

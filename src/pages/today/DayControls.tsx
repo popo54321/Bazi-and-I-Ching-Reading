@@ -30,7 +30,7 @@ export default function DayControls({ purpose, saved, set, who, allArts, toggle 
         </label>
         <label className="check">
           <input type="checkbox" checked={saved.waking} onChange={(e) => set({ waking: e.target.checked })} />{' '}
-          {pick(W).wakingHoursOnly07}
+          {pick(W).wakingHoursOnly}
         </label>
       </div>
 

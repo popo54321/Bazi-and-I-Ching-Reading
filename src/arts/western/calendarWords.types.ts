@@ -5,9 +5,9 @@ export interface WesternCalendarWords {
   westernAstrologyCalendar: string
   year: string
   month: string
-  thisCalendarCovers1700: string
-  timesAreInThis: string
-  retrogradePeriodsIn: (year: string | number) => string
+  yearRange: string
+  timesHelp: string
+  retrogradesIn: (year: string | number) => string
   whenAPlanetSeems: string
   to: string
   moonIn: string

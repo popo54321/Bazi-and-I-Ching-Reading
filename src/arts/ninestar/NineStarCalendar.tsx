@@ -95,7 +95,7 @@ export default function NineStarCalendar({ day: hook }: { day?: CalendarDayHook 
           </select>
         </label>
       </div>
-      {!ok && <p className="error">{pick(W, lang).thisCalendarCovers1901}</p>}
+      {!ok && <p className="error">{pick(W, lang).yearRange}</p>}
       <p className="small muted">
         {th ? (
           <>

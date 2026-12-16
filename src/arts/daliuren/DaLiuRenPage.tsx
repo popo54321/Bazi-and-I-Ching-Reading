@@ -127,7 +127,7 @@ export function LiurenResult({ c, question }: { c: LiurenChart; question: string
           </p>
           <Plate c={c} />
           <p>
-            {pick(W).eachSquareShowsThe}
+            {pick(W).boardHelp}
           </p>
           {lang === 'th' ? (
             <p>
@@ -157,7 +157,7 @@ export default function DaLiuRenPage() {
   const doCast = () => {
     setError('')
     const m = fromLocal(when)
-    if (!m) return setError(pick(W).pickADateAnd)
+    if (!m) return setError(pick(W).pickDateTime)
     setCast({ c: castLiuren(m), question: question.trim() })
   }
   const c = cast?.c
@@ -201,7 +201,7 @@ export default function DaLiuRenPage() {
       {c && cast && <LiurenResult c={c} question={cast.question} />}
 
       <details className="card small yao-how">
-        <summary>{pick(W).howTheBoardIs}</summary>
+        <summary>{pick(W).howBoardIsSet}</summary>
         <p>
           {pick(W).inShortTheTime}
         </p>

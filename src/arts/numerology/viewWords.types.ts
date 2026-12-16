@@ -5,7 +5,7 @@ export interface NumerologyViewWords {
   numerology: string
   numerologyNeedsTheFull: string
   fullNameAtBirth: string
-  eGSomchaiDavid: string
+  nameExample: string
   nameYouUseNow: string
   optional: string
   nicknameOrMarriedName: string
@@ -36,15 +36,15 @@ export interface NumerologyViewWords {
   digits: string
   none: string
   beyondThe1To: string
-  theCommonThaiMethod: string
-  theCommonThaiMethod2: string
+  phoneMethod: string
+  plateMethod: string
   thisIsThaiPopular: string
   yourNameInNumbers: string
   vowels: string
   consonants: string
   shadedLettersAreCounted: string
-  none2: string
-  total2: string
+  noLessons: string
+  totalLower: string
   chaldeanValues: string
   profileReading: string
   age: string

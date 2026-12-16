@@ -31,18 +31,18 @@ export default function TimeFrameFieldset({ opts, update, range, days, noBirthPl
             {w.from} <input type="date" value={opts.from} onChange={(e) => update({ from: e.target.value })} />
           </label>
           <label className="small">
-            {w.to} <input type="date" value={opts.to} onChange={(e) => update({ to: e.target.value })} />
+            {w.toLabel} <input type="date" value={opts.to} onChange={(e) => update({ to: e.target.value })} />
           </label>
         </div>
       ) : (
         range && (
           <p className="small">
-            {isoOf(range.from)} {w.to2} {isoOf(range.to)}
+            {isoOf(range.from)} {w.to} {isoOf(range.to)}
           </p>
         )
       )}
       <p className="small muted">
-        {w.upToDaysAt(days > 0 ? `${days} day${days === 1 ? '' : 's'}. ` : '', MAX_DAYS, days > 0 ? `${days} วัน ` : '')}
+        {w.maxDays(days > 0 ? `${days} day${days === 1 ? '' : 's'}. ` : '', MAX_DAYS, days > 0 ? `${days} วัน ` : '')}
       </p>
       <div className="small">
         {w.timesOnTheCalendar}{' '}

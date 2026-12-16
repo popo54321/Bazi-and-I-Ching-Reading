@@ -105,7 +105,7 @@ export default function FlyingStarsView({ chart: base, name }: { chart: ChartRes
             today={today}
             onEdit={() => setEditing(open)}
             onDelete={() => {
-              if (!confirm(pick(W).remove(open.name))) return
+              if (!confirm(pick(W).removeConfirm(open.name))) return
               setHomes(homes.filter((h) => h.id !== open.id))
               setOpenId(null)
             }}
@@ -150,7 +150,7 @@ function KuaBody({ kua }: { kua: KuaProfile }) {
           {BAD_MANSIONS.map((m) => item(m, 'bad-text'))}
         </ul>
       </div>
-      <div className="fs-sgrid fs-kgrid" aria-label={pick(W).yourDirectionsSouthAt}>
+      <div className="fs-sgrid fs-kgrid" aria-label={pick(W).yourDirections}>
         {ROWS.flat().map((p) => {
           const m = at(p)
           const good = m && GOOD_MANSIONS.includes(m)
@@ -208,7 +208,7 @@ function HomeForm({ home, onSave, onCancel }: { home: Home; onSave: (h: Home) =>
           <input
             type="text"
             inputMode="numeric"
-            placeholder={pick(W).eG2019}
+            placeholder={pick(W).yearExample}
             value={yearText}
             onChange={(e) => {
               const t = e.target.value.replace(/\D/g, '').slice(0, 4)
@@ -293,7 +293,7 @@ function HomeChart({ home, kua, today, onEdit, onDelete }: { home: Home; kua: Ku
     <div className="fs-home">
       <p>
         <b>{pv.summary({ back: w.palace[c.sitting.palace], front: w.palace[c.facing.palace], from: start, to: start + 19 })}</b>{' '}
-        <button className="link" onClick={onEdit}>{pick(W).edit}</button> · <button className="link" onClick={onDelete}>{pick(W).remove2}</button>
+        <button className="link" onClick={onEdit}>{pick(W).edit}</button> · <button className="link" onClick={onDelete}>{pick(W).remove}</button>
         <span className="fs-term">{chartSummary(c, lang)}</span>
       </p>
       {c.formations.length > 0 && (

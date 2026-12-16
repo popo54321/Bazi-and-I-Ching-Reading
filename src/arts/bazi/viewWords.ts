@@ -19,7 +19,7 @@ const EN: BaziViewWords = {
   showTheTenYears: 'Show the ten years in this luck pillar',
   age: 'age',
   now: 'now',
-  tapAPeriodTo: 'Tap a period to see each of its ten years. The top word is what the first five years are about, the bottom word the last five. Green means a good stretch for you, gold a mix, red a harder one.',
+  periodTapHelp: 'Tap a period to see each of its ten years. The top word is what the first five years are about, the bottom word the last five. Green means a good stretch for you, gold a mix, red a harder one.',
   yearByYear: (startYear, endYear) => `Year by year, ${startYear}–${endYear}`,
   yearlyPillarsIn: 'yearly pillars 流年 in',
   year: 'Year',

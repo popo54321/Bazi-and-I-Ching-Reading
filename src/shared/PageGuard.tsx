@@ -49,7 +49,7 @@ export default class PageGuard extends Component<Props, State> {
     if (!this.state.error) return this.props.children
     return (
       <div className="card error page-guard" role="alert">
-        <h2>{pick(W).thisPageHitAn}</h2>
+        <h2>{pick(W).pageError}</h2>
         <p>
           {pick(W).theOtherTabsStill}
         </p>

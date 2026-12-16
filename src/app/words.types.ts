@@ -2,15 +2,15 @@
 // need not import each other.
 
 export interface AppWords {
-  destinyAtlasBackTo: string
-  yourChartAndYour: string
+  backToMap: string
+  tagline: string
   loading: string
-  forEntertainmentOnlyThis: string
-  everythingIsCalculatedIn: string
+  entertainmentOnly: string
+  allInBrowser: string
   atlas: string
-  theMapOfEvery: string
+  atlasNote: string
   aboutTheArts: string
   whereEachArtComes: string
   birthDetails: string
-  enterAndSaveThe: string
+  birthDetailsNote: string
 }

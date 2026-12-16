@@ -4,7 +4,7 @@
 export interface FormWords {
   name: string
   optional: string
-  eGPo: string
+  nameExample: string
   birthDate: string
   birthTime: string
   asOnTheClock: string
@@ -16,53 +16,53 @@ export interface FormWords {
   aFewArtsCount: string
   tenYearLuckZi: string
   birthPlace: string
-  typeATownOr: string
+  townPlaceholder: string
   typeTwoOrMore: string
   using: string
-  timeZone: string
+  timeZoneLower: string
   enterTheTimeZone: string
   backToCitySearch: string
-  timeZone2: string
+  timeZone: string
   writtenRegionCityE: string
-  howFarEastOr: string
-  longitudeDegreesEastWith: string
-  howFarNorthOr: string
-  latitudeDegreesNorthWith: string
+  eastWestLabel: string
+  longitudeHint: string
+  northSouthLabel: string
+  latitudeHint: string
   summerTimeDaylightSaving: string
-  howToCountThe: string
-  theseOnlyChangeA: string
+  birthTimeRules: string
+  rulesHelp: string
   countByTheSun: string
   movesTheBirthTime: string
   trueSolarTime: string
-  whatIsThisAnd: string
+  whatIsThis: string
   clocksFollowATime: string
   chineseAstrologyWasBuilt: string
   itOnlyMattersWhen: string
-  birthsBetween2300: string
+  lateBirths: string
   countAs: string
-  theNextDayThe: string
-  theSameDayA: string
-  decidesWhichDayA: string
+  nextDayRule: string
+  sameDayRule: string
+  lateBirthHelp: string
   ratHourRuleEarly: string
-  whyIsThereA: string
+  whyAChoice: string
   theChineseDayStarts: string
   theSun: string
   theClock: string
   theNextDay: string
   theSameDay: string
   usualInKorea: string
-  usualInKoreaThe: string
+  usualInKoreaYaja: string
   usualForZiWei: string
-  usualForZiWei2: string
+  usualForZiWeiClassical: string
   countTheBirthTime: string
-  theSunAtThe: string
-  theSameAsThe: (solarWord: string | number) => string
-  aBirthFrom23: string
-  theSameAsThe2: (ziWord: string | number) => string
+  localSunTime: string
+  sameAsBoxAbove: (solarWord: string | number) => string
+  lateBirthCountsAs: string
+  sameAsChoiceAbove: (ziWord: string | number) => string
   nowCountsTheBirth: (short: string | number, solarWord: string | number, ziWord: string | number) => string
-  theUsualWayIn: (solarWord: string | number, ziWord: string | number) => string
+  usualWayForArt: (solarWord: string | number, ziWord: string | number) => string
   whyDoTheArts: string
-  eachArtSOwn: string
+  eachArtsOwnWay: string
   koreanSajuZiWei: string
   koreanSaju: string
   mostKoreanCalendarApps: string
@@ -76,6 +76,6 @@ export interface FormWords {
   decidesWhichWeekdayYou: string
   birthWeekday: string
   whyDoesThisMatter: string
-  thaiAstrologyReadsYour: string
-  nothingToChooseFor: string
+  thaiNote: string
+  othersNote: string
 }

@@ -11,17 +11,17 @@ export default function DayLuck({ pick, person, whoName, date, weekday }: { pick
   return (
     <details className="today-luck" open>
       <summary>
-        <h3>{pick({ en: W.en.luckyColoursAndNumbers, th: W.th.luckyColoursAndNumbers }, { en: W.en.luckyColoursAndNumbers2, th: W.th.luckyColoursAndNumbers2 })}</h3>
+        <h3>{pick({ en: W.en.luckyToday, th: W.th.luckyToday }, { en: W.en.luckyForDay, th: W.th.luckyForDay })}</h3>
       </summary>
       <p className="small">
         {person
           ? pick(
-              { en: W.en.workedOutForEach(whoName ?? 'you', whoName ?? 'คุณ'), th: W.th.workedOutForEach(whoName ?? 'you', whoName ?? 'คุณ') },
-              { en: W.en.workedOutForEach2(whoName ?? 'you', whoName ?? 'คุณ'), th: W.th.workedOutForEach2(whoName ?? 'you', whoName ?? 'คุณ') },
+              { en: W.en.workedOutToday(whoName ?? 'you', whoName ?? 'คุณ'), th: W.th.workedOutToday(whoName ?? 'you', whoName ?? 'คุณ') },
+              { en: W.en.workedOutForDay(whoName ?? 'you', whoName ?? 'คุณ'), th: W.th.workedOutForDay(whoName ?? 'you', whoName ?? 'คุณ') },
             )
           : pick(
-              { en: W.en.noOneIsChosen, th: W.th.noOneIsChosen },
-              { en: W.en.noOneIsChosen2, th: W.th.noOneIsChosen2 },
+              { en: W.en.noOneChosenToday, th: W.th.noOneChosenToday },
+              { en: W.en.noOneChosenDay, th: W.th.noOneChosenDay },
             )}
       </p>
       <LuckList list={dayLuck(date, weekday, person)} />

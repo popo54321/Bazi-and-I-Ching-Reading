@@ -253,8 +253,8 @@ export function CalendarView({ day: hook }: { day?: CalendarDayHook }) {
     setUndo(resetLoses(s, ziHourRule) ? before : null)
     setResetNote(
       s.chart.trim()
-        ? pick(W, lang).backToTheDefaults(s.chart.trim())
-        : pick(W, lang).backToTheDefaults2,
+        ? pick(W, lang).defaultsChartCleared(s.chart.trim())
+        : pick(W, lang).defaultsRestored,
     )
   }
   const undoReset = () => {
@@ -310,7 +310,7 @@ export function CalendarView({ day: hook }: { day?: CalendarDayHook }) {
           {pick(W, lang).timeZoneUtcHours} <NumberInput value={s.utcOffset} min={-12} max={14} step={0.5} size={5} onValue={(utcOffset) => update({ utcOffset })} />
         </label>
         <label>
-          {pick(W, lang).hour230000}
+          {pick(W, lang).lateHourBelongsTo}
           <select value={ziHourRule} onChange={(e) => setZiHourRule(e.target.value as ZiHourRule)}>
             <option value="next-day">{pick(W, lang).theNextDay}</option>
             <option value="same-day">{pick(W, lang).theSameDay}</option>
@@ -350,7 +350,7 @@ export function CalendarView({ day: hook }: { day?: CalendarDayHook }) {
           </>
         )}
       </p>
-      {!yearOk && <p className="error">{pick(W, lang).yearMustBeFrom(MIN_YEAR, MAX_YEAR)}</p>}
+      {!yearOk && <p className="error">{pick(W, lang).yearOutOfRange(MIN_YEAR, MAX_YEAR)}</p>}
       {chartError && <p className="error">{chartError}</p>}
       {usingMine && (
         <p className="small muted">

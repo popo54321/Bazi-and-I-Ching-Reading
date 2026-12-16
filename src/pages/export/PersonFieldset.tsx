@@ -12,7 +12,7 @@ export default function PersonFieldset({ mainP, mainIndex, secondP, setSecondId,
       <legend>{w.person}</legend>
       <p className="small">
         {w.whoseCalendar}<b>{personLabel(mainP, mainIndex, lang)}</b> · {mainP.form.date}
-        {mainP.form.timeUnknown ? '' : ` ${mainP.form.time}`} <span className="muted">{w.changeThePersonAt}</span>
+        {mainP.form.timeUnknown ? '' : ` ${mainP.form.time}`} <span className="muted">{w.changePersonHint}</span>
       </p>
       <label className="small">
         {w.secondPersonForCompatibility}{' '}

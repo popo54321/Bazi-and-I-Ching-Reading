@@ -68,14 +68,14 @@ export default function ProfilePage({ onRead }: { onRead: () => void }) {
           )}
         </div>
         <p className="muted small">
-          {w.everythingStaysInThis}
+          {w.storageNote}
         </p>
         {msg && <p className="small time-note">{msg}</p>}
       </section>
 
       {locked && (
         <p className="card small lock-note">
-          {w.isLockedSoThese(label)}
+          {w.lockedNote(label)}
         </p>
       )}
       <ChartForm value={form} onChange={onChange} timeNotes={notes} locked={locked} />

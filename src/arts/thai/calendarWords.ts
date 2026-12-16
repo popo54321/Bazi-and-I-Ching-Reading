@@ -14,7 +14,7 @@ const EN: ThaiCalendarWords = {
   watchesOfTheDay: 'Watches of the day (ยามอัฐกาล)',
   each1HourWatch: 'Each 1½-hour watch is ruled by a planet. Thai custom starts important things in a watch ruled by a planet that is good for you or for the task.',
   forThisLunarMonth: 'ดิถีมหาสูญ for this lunar month (a mild warning in some books).',
-  moonSMansionThai: "Moon's mansion ฤกษ์ (Thai time)",
+  moonMansion: "Moon's mansion ฤกษ์ (Thai time)",
   planetsChangingSign: 'Planets changing sign',
 }
 

@@ -110,7 +110,7 @@ export function XlrAnswer({ r, topic, question }: { r: XlrResult; topic: XlrTopi
           {r.label ? `${w.timeLabel(r)}${lang === 'th' ? ' · ' : '. '}` : ''}
           {w.steps(r)}
         </p>
-        <p className="small muted">{pick(W).theOldVerseAs}</p>
+        <p className="small muted">{pick(W).oldVerseIntro}</p>
         <p className="small xlr-verse">{r.palace.verse}</p>
       </section>
       <CopyText text={resultText(r, topic, question)} label={pick(W).copyTheAnswer} />
@@ -133,7 +133,7 @@ export default function XiaoLiuRenPage() {
     setError('')
     if (method === 'time') {
       const m = fromLocal(when)
-      if (!m) return setError(pick(W).pickADateAnd)
+      if (!m) return setError(pick(W).pickDateTime)
       return setShown({ r: castByTime(m), topic, question: question.trim() })
     }
     const n = [nums.a, nums.b, nums.c].map((x) => Math.trunc(Number(x)))
@@ -153,7 +153,7 @@ export default function XiaoLiuRenPage() {
           {pick(W).aQuickAnswerCounted}
         </p>
         <p className="small muted">
-          {pick(W).traditionCreditsItTo}
+          {pick(W).origin}
         </p>
         <div className="plum-form">
           <label>

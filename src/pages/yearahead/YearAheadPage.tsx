@@ -95,19 +95,19 @@ function ToneKey() {
   return (
     <div className="card ya-key small">
       <p>
-        <b>{pick(W).howToReadThe}</b>{' '}
+        <b>{pick(W).howToReadMarks}</b>{' '}
         {pick(W).eachArtGivesIts}
       </p>
       <ul>
         <li>
-          <span className="ya-tone good">{toneWord('good')}</span> {pick(W).theArtSaysThe}
+          <span className="ya-tone good">{toneWord('good')}</span> {pick(W).favourMeaning}
         </li>
         <li>
           <span className="ya-tone mixed">{toneWord('mixed')}</span>{' '}
           {pick(W).theArtSeesHelp}
         </li>
         <li>
-          <span className="ya-tone hard">{toneWord('hard')}</span> {pick(W).theArtWarnsOf}
+          <span className="ya-tone hard">{toneWord('hard')}</span> {pick(W).warnMeaning}
         </li>
         <li>
           <span className="ya-tone neutral">{toneWord('neutral')}</span>{' '}
@@ -115,7 +115,7 @@ function ToneKey() {
         </li>
       </ul>
       <p>
-        {pick(W).theMarkBesideEach}
+        {pick(W).marksHelp}
       </p>
     </div>
   )
@@ -147,7 +147,7 @@ export default function YearAheadPage() {
       <div className="calendar year-ahead">
         <h2>{title}</h2>
         <p className="card">
-          {pick(W).theYearAheadIs}
+          {pick(W).needsChart}
         </p>
       </div>
     )
@@ -158,7 +158,7 @@ export default function YearAheadPage() {
     <div className="calendar year-ahead">
       <h2>{title}</h2>
       <p className="muted">
-        {pick(W).twelveMonthsForFrom(who.name, start.name)}
+        {pick(W).intro(who.name, start.name)}
       </p>
       <div className="controls">
         <label>

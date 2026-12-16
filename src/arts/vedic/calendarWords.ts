@@ -9,7 +9,7 @@ const EN: VedicCalendarWords = {
   month: 'Month',
   place: 'Place',
   bangkok: 'Bangkok',
-  thisCalendarCovers1800: 'This calendar covers 1800 to 2200, away from the polar circles.',
+  yearRange: 'This calendar covers 1800 to 2200, away from the polar circles.',
   today: 'today',
   generallyGoodForNew: 'generally good for new starts',
   avoidNewStartsEmpty: 'avoid new starts (empty tithi, new moon, Bhadra or harsh yoga)',

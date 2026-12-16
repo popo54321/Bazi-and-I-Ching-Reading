@@ -8,24 +8,24 @@ export interface MatchPageWords {
   friends: string
   parentAndChild: string
   brothersAndSisters: string
-  onTheWholeThe: string
-  onTheWholeThe2: string
-  onTheWholeThe3: string
-  onTheWholeThe4: string
-  onTheWholeThe5: string
-  onTheWholeThe6: string
-  theArtsAreSplit: string
-  theArtsAreSplit2: string
-  theArtsAreSplit3: string
-  theArtsAreSplit4: string
-  theArtsAreSplit5: string
-  theArtsAreSplit6: string
-  onTheWholeThe7: string
-  onTheWholeThe8: string
-  onTheWholeThe9: string
-  onTheWholeThe10: string
-  onTheWholeThe11: string
-  onTheWholeThe12: string
+  goodLove: string
+  goodBusiness: string
+  goodCoworker: string
+  goodFriend: string
+  goodParent: string
+  goodSiblings: string
+  mixedLove: string
+  mixedBusiness: string
+  mixedCoworker: string
+  mixedFriend: string
+  mixedParent: string
+  mixedSiblings: string
+  hardLove: string
+  hardBusiness: string
+  hardCoworker: string
+  hardFriend: string
+  hardParent: string
+  hardSiblings: string
   of100: (score: string | number) => string
   helps: string
   strains: string
@@ -43,11 +43,11 @@ export interface MatchPageWords {
   oneOfThesePeople: string
   copyTheComparison: string
   howTheScoresWork: string
-  eachArtStartsAt: string
+  scoreHelp: string
   inEachArtS: string
   theHinduScoreAdds: string
   ashtakootaOnDrikPanchang: string
-  overallTheMatchIs: string
-  ziWeiNeedsA: string
+  overallHelp: string
+  ziweiNeedsTime: string
   forTwoMenTwo: string
 }

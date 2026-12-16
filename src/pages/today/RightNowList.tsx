@@ -10,7 +10,7 @@ import { TODAY_PAGE_WORDS as W } from './words.ts'
 export default function RightNowList({ arts, nowMinute }: { arts: ArtDay[]; nowMinute: number }) {
   return (
       <>
-        <h3>{pick(W).rightNowInEach}</h3>
+        <h3>{pick(W).rightNowTitle}</h3>
         <ul className="today-arts">
           {arts.map((a) => {
             const s = slotAt(a.slots, nowMinute)

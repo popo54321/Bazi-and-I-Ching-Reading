@@ -40,7 +40,7 @@ export default function ArtPicker({ art, setArt, chosenGroup, arts, all, lang }:
       </div>
       {art === 'all' ? (
         <p className="small muted">
-          {w.eachArtJudgesEvery}
+          {w.artsIntro}
         </p>
       ) : (
         <>

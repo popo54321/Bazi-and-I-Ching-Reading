@@ -11,7 +11,7 @@ export const TH: CalendarPageWords = {
   friday: 'ศุกร์',
   saturday: 'เสาร์',
   showYourDay: (when) => `ดูดวงประจำวันของคุณ ${when}`,
-  yourDay: (when) => `ดวงประจำวันของคุณ ${when}`,
-  yourDay2: 'ดวงประจำวันของคุณ',
+  yourDayWhen: (when) => `ดวงประจำวันของคุณ ${when}`,
+  yourDay: 'ดวงประจำวันของคุณ',
   close: 'ปิด',
 }

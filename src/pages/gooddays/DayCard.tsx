@@ -17,7 +17,7 @@ export default function DayCard({ d, all, waking, picked, onPick, lang }: { d: D
   return (
     <div className={`good-day grade-${d.grade.toLowerCase()}`}>
       <div className="gd-head" onClick={() => all && setOpen(!open)}>
-        <label className="gd-pick" title={pickWords(W, lang).tickToAddThis} onClick={(e) => e.stopPropagation()}>
+        <label className="gd-pick" title={pickWords(W, lang).tickToAdd} onClick={(e) => e.stopPropagation()}>
           <input type="checkbox" checked={picked} onChange={onPick} aria-label={pickWords(W, lang).addToTheCalendar(d.iso)} />
         </label>
         <span className="gd-date">

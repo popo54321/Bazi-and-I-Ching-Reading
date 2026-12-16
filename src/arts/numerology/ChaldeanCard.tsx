@@ -20,7 +20,7 @@ export default function ChaldeanCard({ c, w, pv }: { c: NumerologyChart; w: Nume
             {' '}· {pv.fromName} {c.chaldean.name.name.toLowerCase().replace(/\b[a-z]/g, (x) => x.toUpperCase())} <b>{c.chaldean.name.compound}/{c.chaldean.name.single}</b> ({w.theme[c.chaldean.name.single]})
             {c.chaldean.name.compound !== c.chaldean.name.total && <span className="muted">
                 {' '}
-                ({pick(UI_WORDS).total2} {c.chaldean.name.total})
+                ({pick(UI_WORDS).totalLower} {c.chaldean.name.total})
               </span>}
           </>
         )}

@@ -7,21 +7,21 @@ export interface BaziCalendarWords {
   harmony: string
   tension: string
   lunarDayDayPillar: (lunar: string | number, pillarText: string | number) => string
-  backToTheDefaults: (x: string | number) => string
-  backToTheDefaults2: string
+  defaultsChartCleared: (x: string | number) => string
+  defaultsRestored: string
   copiedAsMarkdownPaste: (x: string | number, x2: string | number) => string
   baziCalendar: string
   year: string
   month: string
   timeZoneUtcHours: string
-  hour230000: string
+  lateHourBelongsTo: string
   theNextDay: string
   theSameDay: string
   chartToCompareYear: string
   useMyChart: string
   resetToDefaults: string
   undo: string
-  yearMustBeFrom: (MIN_YEAR: string | number, MAX_YEAR: string | number) => string
+  yearOutOfRange: (MIN_YEAR: string | number, MAX_YEAR: string | number) => string
   copyMonthForClaude: string
   copyYearForClaude: string
   downloadYearAsCsv: string

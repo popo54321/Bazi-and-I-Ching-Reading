@@ -7,7 +7,7 @@ export interface NinestarCalendarWords {
   and: string
   year: string
   month: string
-  thisCalendarCovers1901: string
+  yearRange: string
   yourDirectionsThisMonth: string
   forYou: string
   dayBoardForShort: string

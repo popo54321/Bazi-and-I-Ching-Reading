@@ -103,7 +103,7 @@ export default function VedicCalendar({ day: hook }: { day?: CalendarDayHook }) 
           </select>
         </label>
       </div>
-      {!ok && <p className="error">{pick(W).thisCalendarCovers1800}</p>}
+      {!ok && <p className="error">{pick(W).yearRange}</p>}
       <p className="small muted">
         {th
           ? `เวลาทั้งหมดเป็นเวลาของ${placeTh(place.name)} (${place.timeZone}) วันแบบฮินดูนับจากพระอาทิตย์ขึ้นถึงพระอาทิตย์ขึ้นวันถัดไป แต่ละช่องจึงบอกดิถี (วันทางจันทรคติ) และฤกษ์ (ที่อยู่ของดวงจันทร์) ตอนพระอาทิตย์ขึ้น เดือนจันทรคติ (แบบอมานตะ นับจากวันดับถึงวันดับ): ${months.join(' ')}`

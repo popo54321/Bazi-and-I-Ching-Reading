@@ -3,13 +3,13 @@
 
 export interface XiaoliurenPageWords {
   countedTo: (name: string | number) => string
-  theOldVerseAs: string
+  oldVerseIntro: string
   copyTheAnswer: string
-  pickADateAnd: string
+  pickDateTime: string
   enterThreeWholeNumbers: string
   fingerCountingAQuick: string
   aQuickAnswerCounted: string
-  traditionCreditsItTo: string
+  origin: string
   yourQuestionOptionalNot: string
   willTheParcelArrive: string
   kindOfQuestion: string

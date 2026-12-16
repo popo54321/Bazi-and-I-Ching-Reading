@@ -3,12 +3,12 @@
 
 export interface ZiweiCalendarWords {
   thisPerson: string
-  ziWeiCalendarAnd: string
+  calendarTitle: string
   year: string
   month: string
-  thisCalendarCovers1901: string
-  thisCalendarReadsA: string
+  yearRange: string
+  needsBirthTime: string
   goodDay: string
   takeCare: string
-  theWordInEach: string
+  squareHelp: string
 }

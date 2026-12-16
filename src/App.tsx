@@ -44,11 +44,11 @@ export default function App() {
     <div className="app">
       <header className="app-header">
         <h1>
-          <button className="brand" onClick={() => choose(HOME)} aria-label={pick(UI_WORDS, lang).destinyAtlasBackTo}>
+          <button className="brand" onClick={() => choose(HOME)} aria-label={pick(UI_WORDS, lang).backToMap}>
             <span className="seal seal-atlas" aria-hidden="true">命</span>
             <span>
               Destiny Atlas
-              <small>{pick(UI_WORDS, lang).yourChartAndYour}</small>
+              <small>{pick(UI_WORDS, lang).tagline}</small>
               <small className="culture-marks" aria-hidden="true">
                 中 · 日 · 한 · ไทย · भा · W
               </small>
@@ -81,8 +81,8 @@ export default function App() {
         </PageGuard>
       </main>
       <footer className="app-footer">
-        <b>{pick(UI_WORDS, lang).forEntertainmentOnlyThis}</b>{' '}
-        {pick(UI_WORDS, lang).everythingIsCalculatedIn}
+        <b>{pick(UI_WORDS, lang).entertainmentOnly}</b>{' '}
+        {pick(UI_WORDS, lang).allInBrowser}
       </footer>
     </div>
     </PageArtContext.Provider>

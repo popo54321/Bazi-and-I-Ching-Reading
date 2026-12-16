@@ -57,7 +57,7 @@ export default function GoodDaysView() {
   const [town, setTown] = useState<Place | null>(null)
   const purpose = purposeById(purposeId) ?? PURPOSES[0]
   const place = timesPlace(placeChoice, town, who?.birthPlace ?? null)
-  const placeName = place === BANGKOK ? w.bangkok2 : place.name
+  const placeName = place === BANGKOK ? w.bangkokPlace : place.name
   const arts = artsOf(art)
   const all = arts.length > 1
   const max = all ? MAX_ALL : MAX_ONE
@@ -144,16 +144,16 @@ export default function GoodDaysView() {
         {w.goodOrFairDays(ranked.length, results.length)}{' '}
         <button className="link-btn" onClick={() => setShowAll(!showAll)}>
           {showAll
-            ? w.showTheBest10
+            ? w.showBest10
             : sortBy === 'score'
               ? w.showEveryDayBest
-              : w.showEveryDayIn}
+              : w.showEveryDay}
         </button>
       </p>
       <CalendarFileCard shape={shape} setShape={setShape} tickedDays={tickedDays} ranked={ranked} save={save} all={all} lang={lang} />
       {all && (
         <p className="small muted gd-legend">
-          {w.eachArtSMark}
+          {w.marksKey}
         </p>
       )}
       <div className="good-list">

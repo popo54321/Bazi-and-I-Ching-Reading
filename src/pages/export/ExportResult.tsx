@@ -21,7 +21,7 @@ export default function ExportResult({ parts, text, copied, stale, copy, saveFil
         </button>
         {stale && <span className="small muted">{w.theChoicesHaveChanged}</span>}
       </div>
-      <p className="small muted">{w.theSuggestedPromptAt}</p>
+      <p className="small muted">{w.promptHint}</p>
       <div className="export-preview">
         {blocks(parts).map((b, i) => (
           <pre key={i} className={b.art ? 'art-theme export-block' : 'export-block'} style={b.art ? themeStyle(b.art) : undefined}>

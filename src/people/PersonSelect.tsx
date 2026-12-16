@@ -50,7 +50,7 @@ export default function PersonSelect({ value, onChange, lang, exclude, showDate,
         ) : (
           <option key={p.id} value={p.id}>
             {personLabel(p, i, lang)}
-            {markMe && p.id === s.meId ? pick(W, lang).me2 : ''}
+            {markMe && p.id === s.meId ? pick(W, lang).meSuffix : ''}
           </option>
         ),
       )}

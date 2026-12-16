@@ -19,37 +19,37 @@ export interface GooddaysPageWords {
   hoursAreLocalTime: (placeName: string | number) => string
   findATown: string
   typeATownName: string
-  pickATownFrom: (placeName: string | number) => string
-  wakingHoursOnly07: string
+  pickTownHint: (placeName: string | number) => string
+  wakingHoursOnly: string
   useMyChart: string
   born: (name: string | number, birth: string | number) => string
   addToYourPhone: string
   tickTheDaysYou: string
   eachEventCovers: string
-  theDaySBest: string
+  daysBestTime: string
   theWholeDay: string
   downloadTheBest: (x: string | number) => string
-  bangkok2: string
+  bangkokPlace: string
   goodDayFinder: string
   goodOrFairDays: (length: string | number, length2: string | number) => string
-  showTheBest10: string
+  showBest10: string
   showEveryDayBest: string
-  showEveryDayIn: string
-  eachArtSMark: string
+  showEveryDay: string
+  marksKey: string
   allArtsTogetherSearches: (MAX_ALL: string | number) => string
   searchesUpToDays: (MAX_ONE: string | number) => string
-  enterBirthDetailsOn: string
+  needBirthDetails: string
   noOneIsMarked: string
-  withoutAChartThe: string
-  ziWeiNeedsA: string
-  tickToAddThis: string
+  noChartNote: string
+  ziweiNeedsTime: string
+  tickToAdd: string
   addToTheCalendar: (iso: string | number) => string
   score: string
   hideEachArtS: string
   showEachArtS: string
   allCulturesTogether: string
   all: (length: string | number) => string
-  eachArtJudgesEvery: string
+  artsIntro: string
   theArtsReadTogether: (nameEn: string | undefined, name: string) => string
   good: string
   fair: string

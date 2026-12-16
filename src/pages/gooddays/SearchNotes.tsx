@@ -20,7 +20,7 @@ export default function SearchNotes({ days, max, all, who, useChart, person, noZ
       )}
       {!who && (
         <p className="small">
-          {w.enterBirthDetailsOn}
+          {w.needBirthDetails}
         </p>
       )}
       {who && useChart && !who.isMe && (
@@ -28,11 +28,11 @@ export default function SearchNotes({ days, max, all, who, useChart, person, noZ
       )}
       {!person && (
         <p className="small muted">
-          {w.withoutAChartThe}
+          {w.noChartNote}
         </p>
       )}
       {noZiwei && arts.includes('ziwei') && (
-        <p className="small muted">{w.ziWeiNeedsA}</p>
+        <p className="small muted">{w.ziweiNeedsTime}</p>
       )}
     </>
   )

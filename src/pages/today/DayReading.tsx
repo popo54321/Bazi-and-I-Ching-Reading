@@ -131,9 +131,9 @@ export function DayReading({ iso: day, head }: { iso?: string; head?: ReactNode 
         </p>
       )}
 
-      <h3>{pickWords(W).eachArtThroughThe}</h3>
+      <h3>{pickWords(W).eachArtThroughDay}</h3>
       <p className="small muted">
-        {pickWords(W).theBarsRateEach(purpose.en, purpose.th)}
+        {pickWords(W).barsHelp(purpose.en, purpose.th)}
       </p>
       {byGroup.map(({ g, arts: list }) => (
         <div key={g.id} className="gd-culture">
@@ -146,7 +146,7 @@ export function DayReading({ iso: day, head }: { iso?: string; head?: ReactNode 
         </div>
       ))}
       <p className="small muted">
-        {pickWords(W).eachArtRatesThe}
+        {pickWords(W).hoursCaveat}
       </p>
       <details className="today-details small">
         <summary>{pickWords(W).detailsHowEachArt}</summary>

@@ -52,8 +52,8 @@ export default function DayVerdict({ verdict, arts, aim, live, pick, here, next,
         <div className="small">
           {!live
             ? goodStretches.length
-              ? pickWords(W).good(goodStretches.length === 1 ? 'stretch' : 'stretches', goodStretches.map((s) => `${hm(s.from)}–${end(s.to)}`).join(', '), thaiList(goodStretches.map((s) => `${hm(s.from)}–${end(s.to)} น.`)))
-              : pickWords(W).noStretchOfThis
+              ? pickWords(W).goodSlot(goodStretches.length === 1 ? 'stretch' : 'stretches', goodStretches.map((s) => `${hm(s.from)}–${end(s.to)}`).join(', '), thaiList(goodStretches.map((s) => `${hm(s.from)}–${end(s.to)} น.`)))
+              : pickWords(W).noGoodStretch
             : next
             ? next.from <= nowMinute
               ? pickWords(W).thisIsAGood(end(next.to))
@@ -83,7 +83,7 @@ export default function DayVerdict({ verdict, arts, aim, live, pick, here, next,
           slots={together}
           waking={waking}
           now={minute}
-          note={pickWords(W).eachStretchCountsThe}
+          note={pickWords(W).stretchHelp}
         />
       </div>
   )

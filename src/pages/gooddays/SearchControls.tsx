@@ -107,12 +107,12 @@ export default function SearchControls(p: Props) {
             }}
           />
           <span className="small muted">
-            {w.pickATownFrom(placeName)}
+            {w.pickTownHint(placeName)}
           </span>
         </div>
       )}
       <label className="check">
-        <input type="checkbox" checked={daytime} onChange={(e) => setDaytime(e.target.checked)} /> {w.wakingHoursOnly07}
+        <input type="checkbox" checked={daytime} onChange={(e) => setDaytime(e.target.checked)} /> {w.wakingHoursOnly}
       </label>
       <label className="check">
         <input type="checkbox" checked={useChart} disabled={!who} onChange={(e) => setUseChart(e.target.checked)} /> {w.useMyChart}

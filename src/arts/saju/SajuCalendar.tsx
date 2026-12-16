@@ -73,7 +73,7 @@ export default function SajuCalendar({ day: hook }: { day?: CalendarDayHook }) {
 
   return (
     <div className="calendar saju-cal">
-      <h2>{ui.koreanCalendarAnd}</h2>
+      <h2>{ui.calendarTitle}</h2>
       <div className="controls">
         <label>
           {ui.year} <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
@@ -88,7 +88,7 @@ export default function SajuCalendar({ day: hook }: { day?: CalendarDayHook }) {
         </label>
         <button className="btn" onClick={() => set({ year: today.year, month: today.month })}>{ui.thisMonth}</button>
       </div>
-      {!ok && <p className="error">{pick(W, lang).thisCalendarCoversTo(MIN, MAX)}</p>}
+      {!ok && <p className="error">{pick(W, lang).yearRange(MIN, MAX)}</p>}
       <p className="small muted">
         {ui.lunarDatesAndSolar}
         {me && (

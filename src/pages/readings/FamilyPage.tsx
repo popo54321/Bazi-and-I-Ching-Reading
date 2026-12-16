@@ -41,9 +41,9 @@ export default function FamilyPage({
         <p>{tr(family.origin)}</p>
         {cultures.length > 1 && (
           <nav className="jump-bar" aria-label={tr(family.name)}>
-            <span className="small muted">{pick(W).show3}</span>
+            <span className="small muted">{pick(W).familyFilterLabel}</span>
             <button className={`person-chip${only === 'all' ? ' active' : ''}`} aria-pressed={only === 'all'} onClick={() => setOnly('all')}>
-              {pick(W).all2}
+              {pick(W).familyFilterAll}
             </button>
             {cultures.map((g) => (
               <button

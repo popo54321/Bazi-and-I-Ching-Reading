@@ -16,11 +16,11 @@ export default function TogetherCard({ group, together, onJump }: { group: Group
   const single = together.arts.length === 1
   return (
     <section className="card together art-theme" id={`together-${group.id}`} style={groupThemeStyle(group.id)} data-art={GROUP_THEME[group.id]}>
-      <h2>{single ? pick(W).atAGlance : pick(W).readTogether}</h2>
+      <h2>{single ? pick(W).atAGlance : pick(W).readTogetherTitle}</h2>
       <p className="muted small">
         {single
-          ? pick(W).theHeadlineResultsWith
-          : pick(W).theHeadlineResultsOf(group.name)}
+          ? pick(W).allSystemsNote
+          : pick(W).groupNote(group.name)}
       </p>
       <div className="together-grid">
         {together.arts.map((a) => (

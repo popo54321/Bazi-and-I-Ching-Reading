@@ -14,7 +14,7 @@ export const SHELL_TABS: readonly TabEntry[] = [
     id: 'home',
     label: { en: W.en.atlas, th: W.th.atlas },
     icon: '🧭',
-    note: { en: W.en.theMapOfEvery, th: W.th.theMapOfEvery },
+    note: { en: W.en.atlasNote, th: W.th.atlasNote },
     onHome: false,
     Page: lazyPage(() =>
       import('../pages/home/AtlasHome.tsx').then(({ default: AtlasHome }) => ({
@@ -31,7 +31,7 @@ export const SHELL_TABS: readonly TabEntry[] = [
     id: 'people',
     label: { en: W.en.birthDetails, th: W.th.birthDetails },
     icon: '✍️',
-    note: { en: W.en.enterAndSaveThe, th: W.th.enterAndSaveThe },
+    note: { en: W.en.birthDetailsNote, th: W.th.birthDetailsNote },
     Page: lazyPage(() =>
       import('../people/ProfilePage.tsx').then(({ default: ProfilePage }) => ({
         default: ({ go }: TabProps) => <ProfilePage onRead={() => go('read')} />,

@@ -13,8 +13,8 @@ const EN: CalendarPageWords = {
   friday: 'Friday',
   saturday: 'Saturday',
   showYourDay: (when) => `Show your day: ${when}`,
-  yourDay: (when) => `Your day: ${when}`,
-  yourDay2: 'Your day',
+  yourDayWhen: (when) => `Your day: ${when}`,
+  yourDay: 'Your day',
   close: 'Close',
 }
 

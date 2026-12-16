@@ -16,7 +16,7 @@ export default function CalendarFileCard({ shape, setShape, tickedDays, ranked, 
         <label>
           {w.eachEventCovers}{' '}
           <select value={shape} onChange={(e) => setShape(e.target.value as EventShape)}>
-            <option value="best">{w.theDaySBest}</option>
+            <option value="best">{w.daysBestTime}</option>
             <option value="day">{w.theWholeDay}</option>
           </select>
         </label>

@@ -28,10 +28,10 @@ export default function TodayArt({ a, aim, waking, now, today }: { a: ArtDay; ai
       {hasSlots ? (
         <TodayTimeline slots={a.slots} waking={waking} now={now} />
       ) : (
-        <p className="small muted gd-noslots">{pick(W).thisArtReadsThe}</p>
+        <p className="small muted gd-noslots">{pick(W).wholeDayOnly}</p>
       )}
       <button className="link-btn small" onClick={() => setOpen(!open)}>
-        {open ? pick(W).hideTheReasons : pick(W).whyThisRating2}
+        {open ? pick(W).hideTheReasons : pick(W).whyThisRating}
       </button>
       {open && (
         <div className="today-term">

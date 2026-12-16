@@ -193,7 +193,7 @@ export default function LiuYaoPage() {
   const doCast = (t: (Throw | null)[]) => {
     setError('')
     const m = fromLocal(when)
-    if (!m) return setError(pick(W).pickADateAnd)
+    if (!m) return setError(pick(W).pickDateTime)
     if (t.some((x) => x === null)) return setError(pick(W).enterAllSixThrows)
     const s: Saved = { at: new Date().toISOString(), question: question.trim(), topic, throws: t as Throw[], when: m }
     setCast(s)
@@ -221,12 +221,12 @@ export default function LiuYaoPage() {
           {pick(W).askOneQuestionThen}
         </p>
         <p className="small muted">
-          {pick(W).thisIsTheI}
+          {pick(W).najiaIntro}
         </p>
         <div className="plum-form">
           <label>
             {pick(W).yourQuestionOptionalKept}
-            <input type="text" className="question" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={pick(W).willIGetThis} />
+            <input type="text" className="question" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={pick(W).questionExample} />
           </label>
           <div className="row">
             <label>
@@ -254,7 +254,7 @@ export default function LiuYaoPage() {
           </p>
           <div>
             <button className="btn" onClick={tossForMe}>
-              {pick(W).throwTheCoinsFor}
+              {pick(W).throwForMe}
             </button>
           </div>
           <details className="yao-own">
@@ -274,7 +274,7 @@ export default function LiuYaoPage() {
                       key={h}
                       className={`person-chip${throws[i] === h ? ' active' : ''}`}
                       onClick={() => setThrows(throws.map((x, k) => (k === i ? (h as Throw) : x)))}
-                      aria-label={pick(W).throw2(i + 1, HEADS[h].en, HEADS[h].th)}
+                      aria-label={pick(W).throwN(i + 1, HEADS[h].en, HEADS[h].th)}
                     >
                       {h}
                     </button>
@@ -318,7 +318,7 @@ export default function LiuYaoPage() {
 
       {history.length > 0 && (
         <section className="card plum-history">
-          <h3>{pick(W).pastCastsInThis}</h3>
+          <h3>{pick(W).pastCasts}</h3>
           <ul className="small">
             {history.map((h) => {
               const c = castYao(h.throws.map(throwValue), h.when)

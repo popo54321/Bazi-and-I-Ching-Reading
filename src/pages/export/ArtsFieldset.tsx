@@ -22,7 +22,7 @@ export default function ArtsFieldset({ arts, pickOnly, toggleArt, lang }: { arts
           {w.all}
         </button>
         <button type="button" className="person-chip" onClick={() => pickOnly([])}>
-          {w.none2}
+          {w.noArts}
         </button>
       </div>
       <div className="export-arts">

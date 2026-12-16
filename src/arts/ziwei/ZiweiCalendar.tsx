@@ -55,7 +55,7 @@ export default function ZiweiCalendar({ day: hook }: { day?: CalendarDayHook }) 
 
   return (
     <div className="calendar zw-cal">
-      <h2>{pick(W).ziWeiCalendarAnd}</h2>
+      <h2>{pick(W).calendarTitle}</h2>
       <div className="controls">
         <label>
           {pick(W).year} <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
@@ -69,10 +69,10 @@ export default function ZiweiCalendar({ day: hook }: { day?: CalendarDayHook }) 
           </select>
         </label>
       </div>
-      {!ok && <p className="error">{pick(W).thisCalendarCovers1901}</p>}
+      {!ok && <p className="error">{pick(W).yearRange}</p>}
       {!c && (
         <p className="error">
-          {pick(W).thisCalendarReadsA}
+          {pick(W).needsBirthTime}
         </p>
       )}
       {c && who && (
@@ -108,7 +108,7 @@ export default function ZiweiCalendar({ day: hook }: { day?: CalendarDayHook }) 
       {c && (
         <p className="small">
           <span className="zw-key good">{pick(W).goodDay}</span> <span className="zw-key bad">{pick(W).takeCare}</span> ·{' '}
-          {pick(W).theWordInEach}
+          {pick(W).squareHelp}
         </p>
       )}
       {sel && c && <DayDetail d={sel} c={c} lang={lang} />}

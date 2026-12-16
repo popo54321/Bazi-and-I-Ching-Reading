@@ -63,8 +63,8 @@ export default function NumberCheck({ w }: { w: NumerologyWords }) {
       )}
       <p className="small muted">
         {kind === 'phone'
-          ? pick(W).theCommonThaiMethod
-          : pick(W).theCommonThaiMethod2}{' '}
+          ? pick(W).phoneMethod
+          : pick(W).plateMethod}{' '}
         {pick(W).thisIsThaiPopular}
       </p>
     </>

@@ -85,7 +85,7 @@ export default function FlyingStarsCalendar({ day: hook }: { day?: CalendarDayHo
           </select>
         </label>
       </div>
-      {!ok && <p className="error">{pick(W, lang).thisCalendarCovers1901}</p>}
+      {!ok && <p className="error">{pick(W, lang).yearRange}</p>}
       {th ? (
         <p className="small muted">
           แต่ละวันบอกดาวเหินประจำวันที่อยู่กลางผัง (日家紫白) เทพประจำวันในตงซู (建除十二神) และบอกว่าปฏิทินหนุนการย้ายบ้าน งานก่อสร้าง หรือการเริ่มงานหรือไม่ ป้ายสีเขียวคือสิ่งที่ปฏิทินหนุนในวันนั้น: <span className="fs-leg good">ย้าย</span> ย้ายบ้าน <span className="fs-leg good">สร้าง</span> รีโนเวตหรือขุดดิน <span className="fs-leg good">เริ่ม</span> เปิดกิจการหรือเริ่มงาน ส่วน <span className="fs-leg bad">เลี่ยง</span> คือวันปะทะเดือน (破) และวันที่ปฏิทินปิดทุกเรื่อง กดที่วันเพื่อดูว่าควรเลี่ยงอะไร วันนี้มีกรอบสีเข้ม
@@ -199,7 +199,7 @@ function HomeNote({ h, y, m, w, lang }: { h: Home; y: Overlay; m: Overlay; w: Fl
 export function DayDetail({ d, clash, w, lang }: { d: FsDay; clash: boolean; w: FlyingStarsWords; lang: Lang }) {
   const off = w.officer[d.officer]
   const th = lang === 'th'
-  const verdict = (v: string) => (v === 'good' ? pick(W, lang).suitable : v === 'bad' ? pick(W, lang).avoid2 : pick(W, lang).neitherListedNorBarred)
+  const verdict = (v: string) => (v === 'good' ? pick(W, lang).suitable : v === 'bad' ? pick(W, lang).avoidVerdict : pick(W, lang).neitherListedNorBarred)
   const words = (xs: string[]) => xs.map((x) => activityWord(x, lang)).join(', ') || pick(W, lang).nothingListed
   const animal = th ? `ปี${w.animal[BRANCHES.indexOf(d.clash)]}` : BRANCH_ANIMAL[BRANCHES.indexOf(d.clash)]
   return (
@@ -222,12 +222,12 @@ export function DayDetail({ d, clash, w, lang }: { d: FsDay; clash: boolean; w: 
           )
         })}
       </ul>
-      {clash && <p className="bad-text">{pick(W, lang).thisDayClashesYour}</p>}
+      {clash && <p className="bad-text">{pick(W, lang).clashesBirthAnimal}</p>}
       <p className="small">
         {th ? `ชงกับคนเกิด${animal} (${d.clash})` : `Clashes people born in the year of the ${animal} (${d.clash}).`}
       </p>
       <p className="small">
-        <b>{pick(W, lang).almanacSuits}</b> {words(d.yi)}{th ? '' : '.'} <b>{pick(W, lang).avoid3}</b> {words(d.ji)}{th ? '' : '.'}
+        <b>{pick(W, lang).almanacSuits}</b> {words(d.yi)}{th ? '' : '.'} <b>{pick(W, lang).avoidLabel}</b> {words(d.ji)}{th ? '' : '.'}
       </p>
       <p className="small">
         {th ? (

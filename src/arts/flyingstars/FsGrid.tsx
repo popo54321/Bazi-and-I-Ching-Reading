@@ -78,7 +78,7 @@ export function MountainRing({ facing, size = 230 }: { facing: number; size?: nu
   const [fx, fy] = pt(f, 92)
   const [sx, sy] = pt(f + 180, 92)
   return (
-    <svg className="fs-ring" viewBox="-115 -115 230 230" width={size} height={size} role="img" aria-label={pick(W).compassOfThe24(Math.round(f))}>
+    <svg className="fs-ring" viewBox="-115 -115 230 230" width={size} height={size} role="img" aria-label={pick(W).compassLabel(Math.round(f))}>
       <circle r={r} className="ring-out" />
       <circle r={62} className="ring-in" />
       {MOUNTAINS.map((m) => {

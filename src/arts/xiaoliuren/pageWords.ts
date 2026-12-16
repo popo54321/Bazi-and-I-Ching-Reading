@@ -5,13 +5,13 @@ import { TH } from './pageWords.th.ts'
 
 const EN: XiaoliurenPageWords = {
   countedTo: (name) => `Counted to ${name}`,
-  theOldVerseAs: 'The old verse, as commonly printed (the wording varies a little between books):',
+  oldVerseIntro: 'The old verse, as commonly printed (the wording varies a little between books):',
   copyTheAnswer: 'Copy the answer',
-  pickADateAnd: 'Pick a date and time.',
+  pickDateTime: 'Pick a date and time.',
   enterThreeWholeNumbers: 'Enter three whole numbers above 0.',
   fingerCountingAQuick: 'Finger counting: a quick answer',
   aQuickAnswerCounted: 'A quick answer counted on the fingers. Six places on the hand each give an answer, and the lunar month, day and hour decide where the count stops.',
-  traditionCreditsItTo: 'Tradition credits it to Li Chunfeng 李淳風 of the Tang dynasty. It is also called 馬前課, “the reading before the horse”, because it can be done in the saddle.',
+  origin: 'Tradition credits it to Li Chunfeng 李淳風 of the Tang dynasty. It is also called 馬前課, “the reading before the horse”, because it can be done in the saddle.',
   yourQuestionOptionalNot: 'Your question (optional, not saved)',
   willTheParcelArrive: 'Will the parcel arrive this week?',
   kindOfQuestion: 'Kind of question',

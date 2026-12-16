@@ -2,7 +2,7 @@
 import type { ReadingViewWords } from './viewWords.types.ts'
 
 export const TH: ReadingViewWords = {
-  howToShowThe: 'รูปแบบการแสดงคำทำนาย',
+  howToShow: 'รูปแบบการแสดงคำทำนาย',
   plainEnglish: 'ภาษาง่าย',
   fullDetail: 'ละเอียดเต็ม',
   yourReading: 'คำทำนายของคุณ',

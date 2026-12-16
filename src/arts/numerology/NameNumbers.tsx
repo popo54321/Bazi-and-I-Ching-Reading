@@ -57,7 +57,7 @@ export default function NameNumbers({ c, f, w, pv }: { c: NumerologyChart; f: No
         </div>
         <div className="nu-facts small">
           <Fact label={pv.lessons}>
-            {f.karmicLessons.length ? w.list(f.karmicLessons.map((n) => `${n} (${w.lessonBrief(n)})`)) : pick(W).none2}
+            {f.karmicLessons.length ? w.list(f.karmicLessons.map((n) => `${n} (${w.lessonBrief(n)})`)) : pick(W).noLessons}
           </Fact>
           <Fact label={pv.passion}>{w.list(f.hiddenPassion.map((n) => `${n} (${w.theme[n]})`))}</Fact>
           <Fact label={pv.subconscious}>{pv.subconsciousValue(f.subconscious)}</Fact>

@@ -83,7 +83,7 @@ export default function PlumPage() {
   const doCast = () => {
     setError('')
     const m = fromLocal(when)
-    if (!m) return setError(pick(W).pickADateAnd)
+    if (!m) return setError(pick(W).pickDateTime)
     let input: CastInput
     const n = (x: string) => Math.trunc(Number(x))
     if (method === 'time') input = { method: 'time', ...m }
@@ -99,7 +99,7 @@ export default function PlumPage() {
     } else if (method === 'sign') {
       input = { method: 'sign', sign, direction, addHour: m }
     } else {
-      if (!splitWords(word)) return setError(pick(W).enterAWordOr)
+      if (!splitWords(word)) return setError(pick(W).wordTooShort)
       input = { method: 'word', text: word.trim() }
     }
     const s: Saved = { at: new Date().toISOString(), question: question.trim(), topic, input, when: m }
@@ -186,7 +186,7 @@ export default function PlumPage() {
                 </select>
               </label>
               <label>
-                {pick(W).whereItWasOr}
+                {pick(W).whereLabel}
                 <select value={direction} onChange={(e) => setDirection(e.target.value)}>
                   {DIRECTIONS.map((d) => (
                     <option key={d.id} value={d.id}>
@@ -224,15 +224,15 @@ export default function PlumPage() {
             </div>
           )}
           <p className="small muted">
-            {method === 'time' && pick(W).theTraditionalWayThe}
+            {method === 'time' && pick(W).timeMethodHelp}
             {method === 'numbers' && pick(W).thinkOfTwoNumbers}
             {method === 'three-numbers' && pick(W).threeNumbersTheTop}
             {method === 'count' &&
               pick(W).countSomethingThatCatches}
             {method === 'sign' &&
-              pick(W).pickWhatCaughtYour}
+              pick(W).signMethodHelp}
             {method === 'word' &&
-              pick(W).typeAWordA}
+              pick(W).wordMethodHelp}
           </p>
           {error && <p className="error">{error}</p>}
           <div>
@@ -248,7 +248,7 @@ export default function PlumPage() {
 
       {history.length > 0 && (
         <section className="card plum-history">
-          <h3>{pick(W).pastCastsInThis}</h3>
+          <h3>{pick(W).pastCasts}</h3>
           <ul className="small">
             {history.map((h) => {
               const r = readPlumBlossom(h.input, h.when)

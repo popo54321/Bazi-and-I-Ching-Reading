@@ -83,12 +83,12 @@ export default function GroupPage({
 
       {arts.length > 1 && (
         <nav className="jump-bar" aria-label={pick(W).arts(g.name)}>
-          <span className="small muted">{pick(W).show}</span>
+          <span className="small muted">{pick(W).filterLabel}</span>
           <button className={chip(show === 'all')} aria-pressed={show === 'all'} onClick={() => setShow('all')}>
-            {pick(W).all}
+            {pick(W).filterAll}
           </button>
           <button className={chip(show === 'together')} aria-pressed={show === 'together'} onClick={() => setShow('together')}>
-            {pick(W).readTogether2}
+            {pick(W).readTogether}
           </button>
           {arts.map((id) => {
             const s = systemText(id, lang)
@@ -113,7 +113,7 @@ export default function GroupPage({
                 {s.name} <span className="native">{s.native.split(' · ')[0]}</span>
               </h2>
               <button className="btn secondary art-toggle" aria-expanded={open} aria-controls={`art-body-${id}`} onClick={() => setOpen(id, !open)}>
-                {open ? pick(W).hide : pick(W).show2}
+                {open ? pick(W).hide : pick(W).show}
               </button>
             </div>
             {open && (

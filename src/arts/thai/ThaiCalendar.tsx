@@ -246,7 +246,7 @@ export function ThaiDayDetail({ d, mePlanet, lang }: { d: ThaiDay; mePlanet?: Da
         <p>{th ? `จ.ศ. ${d.lunar.cs} ปี${S.yearAnimal(d.date).th}` : `Thai minor era (จ.ศ.) ${d.lunar.cs}, ปี${S.yearAnimal(d.date).th}`}</p>
         {r.bad.length > 0 && <p>{th ? `ดิถีร้ายตามตำรา ${r.bad.join(', ')}` : `Unlucky lunar-day names by the textbook: ${r.bad.join(', ')}.`}</p>}
         {r.mahasunMonth && <p>{pick(W).forThisLunarMonth}</p>}
-        <p>{pick(W).moonSMansionThai}</p>
+        <p>{pick(W).moonMansion}</p>
         <ul className="small">
           {nak.map((n, i) => (
             <li key={i}>

@@ -53,7 +53,7 @@ export default function ReadPage({ onEdit }: { onEdit: () => void }) {
             {pick(W).allSystems}
           </button>
           <button className={`person-chip${luck ? ' active' : ''}`} onClick={() => setView('luck')}>
-            {pick(W).luckyColoursAndNumbers}
+            {pick(W).luckyTitle}
           </button>
           <button className={`person-chip${view === 'periods' ? ' active' : ''}`} onClick={() => setView('periods')}>
             {pick(W).lifePeriods}
@@ -64,7 +64,7 @@ export default function ReadPage({ onEdit }: { onEdit: () => void }) {
       {luck && result.chart && (
         <div className="lucky-page">
           <p className="small muted">
-            {pick(W).luckyColoursAndNumbers2}
+            {pick(W).luckyNote}
           </p>
           <LuckList list={lucky} />
         </div>

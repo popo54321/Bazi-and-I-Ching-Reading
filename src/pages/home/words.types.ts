@@ -12,8 +12,8 @@ export interface HomePageWords {
   japan: string
   anAtlasOfFate: string
   chooseWhereToTravel: (x: string | number, x2: string | number) => string
-  startByGivingYour: string
-  forEntertainmentOnlyThese: string
+  startHint: string
+  entertainmentOnly: string
   enterBirthDetails: string
   mapOfTheTraditions: string
   oracleIsleFortuneTelling: string
@@ -23,6 +23,6 @@ export interface HomePageWords {
   seaOfHeaven: string
   hereTheStarsAre: string
   readings: (en: string | number, name: string | number, xt: string | number) => string
-  chartsOfFateFrom: string
+  subtitle: string
   whereToNext: string
 }

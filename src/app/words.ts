@@ -4,17 +4,17 @@ import { TH } from './words.th.ts'
 
 
 const EN: AppWords = {
-  destinyAtlasBackTo: 'Destiny Atlas: back to the map',
-  yourChartAndYour: 'Your chart and your good days, from six traditions',
+  backToMap: 'Destiny Atlas: back to the map',
+  tagline: 'Your chart and your good days, from six traditions',
   loading: 'Loading…',
-  forEntertainmentOnlyThis: 'For entertainment only. This app cannot predict the future.',
-  everythingIsCalculatedIn: 'Everything is calculated in your browser.',
+  entertainmentOnly: 'For entertainment only. This app cannot predict the future.',
+  allInBrowser: 'Everything is calculated in your browser.',
   atlas: 'Atlas',
-  theMapOfEvery: 'The map of every tradition',
+  atlasNote: 'The map of every tradition',
   aboutTheArts: 'About the arts',
   whereEachArtComes: 'Where each art comes from and how it works',
   birthDetails: 'Birth details',
-  enterAndSaveThe: 'Enter and save the people you read for',
+  birthDetailsNote: 'Enter and save the people you read for',
 }
 
 export const APP_WORDS = { en: EN, th: TH }

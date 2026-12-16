@@ -8,7 +8,7 @@ import { hm, wakingSlots, type SlotRating, type TimeSlot } from '../../calendar/
 import { slotWords } from './plainToday.ts'
 import { TODAY_PAGE_WORDS as W } from './words.ts'
 
-const WORD: Record<SlotRating, Tr> = { good: { en: W.en.good2, th: W.th.good2 }, fair: { en: W.en.fair, th: W.th.fair }, poor: { en: W.en.poor, th: W.th.poor } }
+const WORD: Record<SlotRating, Tr> = { good: { en: W.en.good, th: W.th.good }, fair: { en: W.en.fair, th: W.th.fair }, poor: { en: W.en.poor, th: W.th.poor } }
 const end = (m: number) => (m >= 1440 ? '24:00' : hm(m))
 
 /** `plainLabel` marks slots whose labels are already everyday words. */
@@ -53,7 +53,7 @@ export default function TodayTimeline({ slots, note, waking, now, plainLabel = f
               {w.term && <span className="today-term">{w.term}</span>}
               {s.note && (
                 <span className="gd-slot-why today-term">
-                  {pick(W).whyThisRating}
+                  {pick(W).whyThisRatingLead}
                   {s.note}
                 </span>
               )}

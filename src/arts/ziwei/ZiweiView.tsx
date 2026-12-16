@@ -33,7 +33,7 @@ export default function ZiweiView({ chart: base, name }: { chart: ChartResult; n
       <section className="card">
         <h2>紫微斗數 · {pick(W).ziWeiDouShu}</h2>
         <p>
-          {pick(W).ziWeiDouShu2}
+          {pick(W).needsBirthTime}
         </p>
       </section>
     )

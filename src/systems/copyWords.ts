@@ -6,7 +6,7 @@ import { TH } from './copyWords.th.ts'
 const EN: CopyWords = {
   copied: 'Copied',
   copyChartData: 'Copy chart data',
-  pasteItIntoAny: 'Paste it into any AI chat to ask follow-up questions.',
+  pasteHint: 'Paste it into any AI chat to ask follow-up questions.',
 }
 
 export const COPY_WORDS = { en: EN, th: TH }

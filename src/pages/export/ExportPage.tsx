@@ -120,7 +120,7 @@ export default function ExportPage() {
       await copyText(text)
       setCopied(true)
     } catch {
-      setError(w.copyingFailedSelectThe)
+      setError(w.copyFailed)
     }
   }
   const saveFile = () => {
@@ -136,7 +136,7 @@ export default function ExportPage() {
       <div className="card">
         <h2>{w.exportForClaude}</h2>
         <p className="small muted">
-          {w.oneMarkdownDocumentWith}
+          {w.intro}
         </p>
 
         <PersonFieldset mainP={mainP} mainIndex={index(mainP.id)} secondP={secondP} setSecondId={setSecondId} lang={lang} />

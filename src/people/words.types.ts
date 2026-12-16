@@ -4,7 +4,7 @@
 export interface PeopleWords {
   me: string
   locked: string
-  me2: string
+  meSuffix: string
   readingFor: string
   addOrEditPeople: string
 }

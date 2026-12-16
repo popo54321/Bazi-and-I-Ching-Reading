@@ -9,7 +9,7 @@ const EN: NinestarCalendarWords = {
   and: 'and',
   year: 'Year',
   month: 'Month',
-  thisCalendarCovers1901: 'This calendar covers 1901 to 2099.',
+  yearRange: 'This calendar covers 1901 to 2099.',
   yourDirectionsThisMonth: 'Your directions this month',
   forYou: 'For you:',
   dayBoardForShort: 'Day board (for short trips and errands)',

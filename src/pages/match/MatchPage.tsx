@@ -41,28 +41,28 @@ const loadSaved = (): Saved => {
 
 const OVERALL: Record<MatchTone, Record<Purpose, { en: string; th: string }>> = {
   good: {
-    love: { en: W.en.onTheWholeThe, th: W.th.onTheWholeThe },
-    business: { en: W.en.onTheWholeThe2, th: W.th.onTheWholeThe2 },
-    coworker: { en: W.en.onTheWholeThe3, th: W.th.onTheWholeThe3 },
-    friend: { en: W.en.onTheWholeThe4, th: W.th.onTheWholeThe4 },
-    parent: { en: W.en.onTheWholeThe5, th: W.th.onTheWholeThe5 },
-    siblings: { en: W.en.onTheWholeThe6, th: W.th.onTheWholeThe6 },
+    love: { en: W.en.goodLove, th: W.th.goodLove },
+    business: { en: W.en.goodBusiness, th: W.th.goodBusiness },
+    coworker: { en: W.en.goodCoworker, th: W.th.goodCoworker },
+    friend: { en: W.en.goodFriend, th: W.th.goodFriend },
+    parent: { en: W.en.goodParent, th: W.th.goodParent },
+    siblings: { en: W.en.goodSiblings, th: W.th.goodSiblings },
   },
   mixed: {
-    love: { en: W.en.theArtsAreSplit, th: W.th.theArtsAreSplit },
-    business: { en: W.en.theArtsAreSplit2, th: W.th.theArtsAreSplit2 },
-    coworker: { en: W.en.theArtsAreSplit3, th: W.th.theArtsAreSplit3 },
-    friend: { en: W.en.theArtsAreSplit4, th: W.th.theArtsAreSplit4 },
-    parent: { en: W.en.theArtsAreSplit5, th: W.th.theArtsAreSplit5 },
-    siblings: { en: W.en.theArtsAreSplit6, th: W.th.theArtsAreSplit6 },
+    love: { en: W.en.mixedLove, th: W.th.mixedLove },
+    business: { en: W.en.mixedBusiness, th: W.th.mixedBusiness },
+    coworker: { en: W.en.mixedCoworker, th: W.th.mixedCoworker },
+    friend: { en: W.en.mixedFriend, th: W.th.mixedFriend },
+    parent: { en: W.en.mixedParent, th: W.th.mixedParent },
+    siblings: { en: W.en.mixedSiblings, th: W.th.mixedSiblings },
   },
   hard: {
-    love: { en: W.en.onTheWholeThe7, th: W.th.onTheWholeThe7 },
-    business: { en: W.en.onTheWholeThe8, th: W.th.onTheWholeThe8 },
-    coworker: { en: W.en.onTheWholeThe9, th: W.th.onTheWholeThe9 },
-    friend: { en: W.en.onTheWholeThe10, th: W.th.onTheWholeThe10 },
-    parent: { en: W.en.onTheWholeThe11, th: W.th.onTheWholeThe11 },
-    siblings: { en: W.en.onTheWholeThe12, th: W.th.onTheWholeThe12 },
+    love: { en: W.en.hardLove, th: W.th.hardLove },
+    business: { en: W.en.hardBusiness, th: W.th.hardBusiness },
+    coworker: { en: W.en.hardCoworker, th: W.th.hardCoworker },
+    friend: { en: W.en.hardFriend, th: W.th.hardFriend },
+    parent: { en: W.en.hardParent, th: W.th.hardParent },
+    siblings: { en: W.en.hardSiblings, th: W.th.hardSiblings },
   },
 }
 
@@ -284,14 +284,14 @@ export default function MatchPage() {
               <details className="small muted mt-how">
                 <summary>{ui.howTheScoresWork}</summary>
                 <ul>
-                  <li>{ui.eachArtStartsAt}</li>
+                  <li>{ui.scoreHelp}</li>
                   <li>{ui.inEachArtS}</li>
                   <li>
                     {ui.theHinduScoreAdds}{' '}
                     <span className="muted">{ui.ashtakootaOnDrikPanchang}</span>
                   </li>
-                  <li>{ui.overallTheMatchIs}</li>
-                  <li>{ui.ziWeiNeedsA}</li>
+                  <li>{ui.overallHelp}</li>
+                  <li>{ui.ziweiNeedsTime}</li>
                   <li>{ui.forTwoMenTwo}</li>
                 </ul>
               </details>

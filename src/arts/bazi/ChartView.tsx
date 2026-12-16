@@ -253,7 +253,7 @@ export default function ChartView({ chart, currentYear }: { chart: ChartResult; 
             })}
           </div>
           <p className="small muted">
-            {ui.tapAPeriodTo}
+            {ui.periodTapHelp}
           </p>
           {(() => {
             const idx = picked ?? chart.luck.pillars.findIndex((l) => l.startYear <= currentYear && currentYear <= l.endYear)

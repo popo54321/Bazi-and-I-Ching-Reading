@@ -24,7 +24,7 @@ function Detail({ s }: { s: ReadingSection }) {
 function ModeSwitch() {
   const [mode, setMode] = useReadingMode()
   return (
-    <div className="mode-switch small" role="group" aria-label={pick(W).howToShowThe}>
+    <div className="mode-switch small" role="group" aria-label={pick(W).howToShow}>
       <button type="button" className={mode === 'plain' ? 'on' : ''} aria-pressed={mode === 'plain'} onClick={() => setMode('plain')}>
         {pick(W).plainEnglish}
       </button>

@@ -74,9 +74,9 @@ export default function WesternCalendar({ day: hook }: { day?: CalendarDayHook }
           </select>
         </label>
       </div>
-      {!ok && <p className="error">{pick(W).thisCalendarCovers1700}</p>}
+      {!ok && <p className="error">{pick(W).yearRange}</p>}
       <p className="small muted">
-        {pick(W).timesAreInThis}
+        {pick(W).timesHelp}
         {me && sunSign && (
           <>
             {' '}
@@ -112,7 +112,7 @@ export default function WesternCalendar({ day: hook }: { day?: CalendarDayHook }
       {sel && <WesternDayDetail d={sel} me={me} w={w} />}
       {sel && hook?.panel(sel.iso)}
       <section>
-        <h3>{pick(W).retrogradePeriodsIn(ym.year)}</h3>
+        <h3>{pick(W).retrogradesIn(ym.year)}</h3>
         <p className="small muted">
           {pick(W).whenAPlanetSeems}
         </p>

@@ -89,10 +89,10 @@ export default function AtlasHome({ links, onGo }: { links: AtlasLink[]; onGo: (
         <p>
           {hasPerson
             ? t({ en: UI_WORDS.en.chooseWhereToTravel(name ? `, ${name}` : '', name ? `${name} ` : ''), th: UI_WORDS.th.chooseWhereToTravel(name ? `, ${name}` : '', name ? `${name} ` : '') })
-            : t({ en: UI_WORDS.en.startByGivingYour, th: UI_WORDS.th.startByGivingYour })}
+            : t({ en: UI_WORDS.en.startHint, th: UI_WORDS.th.startHint })}
         </p>
         <p className="atlas-fun small">
-          {t({ en: UI_WORDS.en.forEntertainmentOnlyThese, th: UI_WORDS.th.forEntertainmentOnlyThese })}
+          {t({ en: UI_WORDS.en.entertainmentOnly, th: UI_WORDS.th.entertainmentOnly })}
         </p>
         {!hasPerson && (
           <button className="btn" onClick={() => onGo('people')}>
@@ -235,7 +235,7 @@ export default function AtlasHome({ links, onGo }: { links: AtlasLink[]; onGo: (
             <rect x="-150" y="-40" width="300" height="70" rx="6" />
             <rect x="-142" y="-32" width="284" height="54" rx="3" className="inner" />
             <text y="-6" className="atlas-title">Destiny Atlas</text>
-            <text y="14" className="atlas-sub">{t({ en: UI_WORDS.en.chartsOfFateFrom, th: UI_WORDS.th.chartsOfFateFrom })}</text>
+            <text y="14" className="atlas-sub">{t({ en: UI_WORDS.en.subtitle, th: UI_WORDS.th.subtitle })}</text>
           </g>
 
           <rect x="6" y="6" width="988" height="628" rx="14" filter="url(#grain)" fill="#000" opacity="0.6" pointerEvents="none" />

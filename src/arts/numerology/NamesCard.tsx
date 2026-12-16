@@ -16,7 +16,7 @@ export default function NamesCard({ entry, birthField, save, usingStored, f, pv 
       <div className="nu-fields">
         <label>
           {pick(W).fullNameAtBirth}
-          <input value={birthField} placeholder={pick(W).eGSomchaiDavid} onChange={(e) => save({ birth: e.target.value })} />
+          <input value={birthField} placeholder={pick(W).nameExample} onChange={(e) => save({ birth: e.target.value })} />
         </label>
         <label>
           {pick(W).nameYouUseNow} <span className="muted">{pick(W).optional}</span>
