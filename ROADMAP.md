@@ -49,7 +49,6 @@ Status is one of: **Open** (anyone can take it), **Taken, <date>** (a chat is wo
    > **Can start now:** the Open jobs, by number and name.
    > **Still waiting:** each Waiting job and what it waits for.
    > **Left:** <how many> of 15 jobs not done.
-   > **Chats working now:** <how many jobs are Taken>, with their numbers.
 
 Several chats can work at once. Two jobs on `next` can both touch `src/sections/registry.ts`, `src/sections/planned/index.tsx` and the home page, so merge `next` into your branch just before you merge.
 
