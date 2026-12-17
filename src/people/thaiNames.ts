@@ -1,5 +1,5 @@
-// Thai names for the five elements and the twelve animals, as the Bazi reading
-// writes them. Used by the Birth details page.
+// The Thai names of the five elements and the twelve animal branches, for the
+// profile's mini pillars. They match the Bazi reading (src/reading/baziWords.th.ts).
 import type { Branch, Element } from '../core/ganzhi/index.ts'
 
 export const ELEMENT_TH: Record<Element, string> = { Wood: 'ไม้', Fire: 'ไฟ', Earth: 'ดิน', Metal: 'ทอง', Water: 'น้ำ' }

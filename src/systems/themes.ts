@@ -14,20 +14,24 @@ export type { ArtTheme }
 export const THEMES = Object.fromEntries(ORDER.culture.map((id) => [id, ART_BASE[id].theme])) as Record<ArtId, ArtTheme>
 
 /**
- * The app's own look, for every shared page (Atlas, Today, Birth details, Good
- * days and the rest): ink blue and brass on map paper, like an old atlas. The
- * arts' own sections keep their themes and styles (artStyles.css).
+ * The app's own look, the Holy Moo look, for every shared page (home, Today,
+ * Birth details, Good days and the rest): warm cream paper, berry pink for
+ * buttons and links, gold for luck and a fresh leaf green. The headings use
+ * the friendly Mitr font (--display in index.css); `font` stays a serif because
+ * it is also the root --serif, which some art pieces use for numbers and dates.
+ * The arts' own sections keep their themes and styles (artStyles.css). The name
+ * ATLAS is kept from the old atlas look, so nothing else had to change.
  */
 export const ATLAS: ArtTheme = {
-  accent: '#2a4365',
+  accent: '#a3325f',
   accent2: '#9a6f24',
-  accent3: '#9a6f24',
-  paper: '#f3efe6',
+  accent3: '#2f7d4f',
+  paper: '#fff7ea',
   card: '#fffdf8',
-  border: '#dcd2bf',
-  heading: '#22375a',
+  border: '#f0d6cc',
+  heading: '#6b2440',
   font: "'Noto Serif', 'Noto Serif Thai', Georgia, serif",
-  look: 'Ink blue and brass on map paper, like an old atlas.',
+  look: 'Holy Moo: cream paper, berry pink, lucky gold and leaf green, with round cards.',
 }
 
 /** A group page header takes the colours of its first art. */

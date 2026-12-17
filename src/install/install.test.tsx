@@ -24,7 +24,7 @@ describe('install help', () => {
 
   it('has a manifest an Android phone will install', () => {
     const m = JSON.parse(manifestText)
-    expect(m.name).toBe('Destiny Atlas')
+    expect(m.name).toBe('Holy Moo')
     expect(m.display).toBe('standalone')
     expect(m.start_url).toBe('./')
     const sizes = m.icons.map((i: { sizes: string }) => i.sizes)

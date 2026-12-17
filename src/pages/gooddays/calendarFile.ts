@@ -26,13 +26,15 @@ function artLine(a: ArtDay): string {
 
 function notes(d: DayResult, c: Common, slot?: TimeSlot): string {
   const head = [
-    `Picked by Destiny Atlas${c.name ? ` for ${c.name}` : ''}, for: ${c.purpose.en}.`,
+    `Picked by Holy Moo${c.name ? ` for ${c.name}` : ''}, for: ${c.purpose.en}.`,
     d.arts.length > 1 ? `${d.agree} of ${d.arts.length} arts say good${d.against ? `, ${d.against} say avoid` : ''}.` : '',
     slot ? `${hhmmWrap(slot.from)}–${hhmmWrap(slot.to)} is the longest stretch the ${d.arts.length > 1 ? 'arts rate good together' : 'art rates good'}. Times are for ${c.place.name}.` : '',
   ].filter(Boolean)
   return [...head, '', ...d.arts.map(artLine), '', 'A tradition to reflect on, not a promise of how things will go.'].join('\n')
 }
 
+// The UID keeps the old name (@destiny-atlas), so a calendar that already holds an event
+// updates it rather than adding a copy.
 const uidOf = (date: YMD, purposeId: string, key: string) => `${date.year}${String(date.month).padStart(2, '0')}${String(date.day).padStart(2, '0')}-${purposeId}-${key}@destiny-atlas`
 
 /**
@@ -67,7 +69,7 @@ export function todayEvents(date: YMD, slots: TimeSlot[], minute: number, arts: 
       timeZone: c.place.timeZone,
       title: `${c.purpose.en}: good time`,
       description: [
-        `Picked by Destiny Atlas${c.name ? ` for ${c.name}` : ''}, for: ${c.purpose.en}.`,
+        `Picked by Holy Moo${c.name ? ` for ${c.name}` : ''}, for: ${c.purpose.en}.`,
         `${s.label || 'A good stretch'}. Times are for ${c.place.name}.`,
         '',
         ...arts.map(artLine),

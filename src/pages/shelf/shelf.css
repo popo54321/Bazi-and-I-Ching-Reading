@@ -1,0 +1,42 @@
+/* The list sections (charms, places to pray) and the planned sections. */
+.shelf-page { display: grid; gap: 1rem; }
+.shelf-page > * { min-width: 0; margin: 0; }
+.shelf-intro { display: flex; align-items: center; gap: 1rem; border: 2px solid var(--moo-pink-mid); background: linear-gradient(135deg, var(--card) 40%, var(--moo-green-soft) 100%); }
+.shelf-intro h2 { margin: 0 0 0.3rem; }
+.shelf-intro p { margin: 0.3rem 0 0; }
+.shelf-cow { flex: 0 0 auto; }
+.shelf-notice { padding: 0.4rem 0.7rem; border-left: 4px solid var(--moo-gold); background: var(--moo-gold-soft); border-radius: 8px; }
+@media (max-width: 560px) { .shelf-intro { flex-direction: column; text-align: center; } .shelf-notice { text-align: left; } }
+
+.shelf-switch { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.shelf-filters { display: grid; gap: 0.6rem; }
+.shelf-filter { display: grid; gap: 0.3rem; min-width: 0; }
+.shelf-picker select { width: 100%; min-width: 0; padding: 0.5rem 0.7rem; border: 2px solid var(--moo-pink-mid); border-radius: 12px; background: var(--card); }
+
+.shelf-cards { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+.shelf-card { display: grid; gap: 0.3rem; align-content: start; margin: 0; text-align: left; font: inherit; color: var(--text); border: 2px solid var(--moo-pink); cursor: pointer; }
+.shelf-card:hover, .shelf-card:focus-visible { border-color: var(--accent); }
+.shelf-card strong { font-family: var(--display); font-weight: 500; font-size: 1.15rem; color: var(--heading); }
+.shelf-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.shelf-tag { padding: 0.05rem 0.55rem; border-radius: 999px; background: var(--moo-green-soft); color: #1f5a37; }
+.shelf-none { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+
+.shelf-empty { display: flex; align-items: center; gap: 1rem; border: 2px dashed var(--moo-pink-mid); }
+.shelf-empty h3 { margin: 0 0 0.2rem; }
+.shelf-empty p { margin: 0; }
+@media (max-width: 420px) { .shelf-empty { flex-direction: column; text-align: center; } }
+
+.shelf-detail { display: grid; gap: 0.8rem; }
+.shelf-detail > * { margin: 0; min-width: 0; }
+.shelf-detail > .btn { justify-self: start; }
+.shelf-detail header h2 { margin: 0; }
+.shelf-part h3 { margin: 0 0 0.4rem; }
+.shelf-part p, .shelf-part ul { margin: 0.2rem 0 0; }
+.shelf-part li + li { margin-top: 0.25rem; }
+.shelf-care { border: 2px solid #ecd38a; background: #fffaf0; }
+.shelf-part a { overflow-wrap: anywhere; }
+
+.planned-card { display: grid; gap: 0.5rem; border: 2px dashed var(--moo-pink-mid); }
+.planned-card h3 { margin: 0; }
+.planned-card p { margin: 0; }
+.planned-tag { justify-self: start; padding: 0.1rem 0.7rem; border-radius: 999px; background: var(--moo-gold-soft); color: #5a4100; font-weight: 600; }

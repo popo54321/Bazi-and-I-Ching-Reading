@@ -292,9 +292,30 @@ async function main() {
         }
         if (mode === 'plain') {
           // Readings is the only page that changes with the reading mode; the rest are checked once.
-          for (const tab of ['home', 'today', 'year', 'match', 'people', 'export']) {
+          for (const tab of ['home', 'today', 'year', 'match', 'people', 'export', 'dreams']) {
             await go(tab)
             await audit(tab)
+          }
+          // The list sections: the list, each switch (Make a bracelet), and the first entry opened.
+          for (const tab of ['charms', 'pray']) {
+            await go(tab)
+            await audit(tab)
+            await each('.shelf-switch button.secondary', async (l) => {
+              await audit(`${tab} ${l}`)
+              const pill = page.locator('.shelf-filter .system-pills button:not(.active)').first()
+              if (await pill.count()) {
+                await pill.click()
+                await settle(page)
+                await audit(`${tab} ${l}, one choice`)
+              }
+            })
+            await go(tab)
+            const card = page.locator('.shelf-card').first()
+            if (await card.count()) {
+              await card.click()
+              await settle(page)
+              await audit(`${tab}, first entry`)
+            }
           }
           // How the traditions agree (core/agree): an opened topic row, and the split states. A split
           // depends on the day, so a copy of the first row is drawn split (two-colour badge and border).

@@ -2,15 +2,15 @@
 // need not import each other.
 
 export interface AppWords {
-  backToMap: string
+  backHome: string
   tagline: string
   /** The badge in the header of the test version only (HANDOVER "Test version (next)"). */
   testVersion: string
   loading: string
   entertainmentOnly: string
   allInBrowser: string
-  atlas: string
-  atlasNote: string
+  home: string
+  homeNote: string
   aboutTheArts: string
   whereEachArtComes: string
   birthDetails: string

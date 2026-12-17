@@ -1,4 +1,4 @@
-// The header's tabs: the shell's own (the atlas, About the arts, Birth details)
+// The header's tabs: the shell's own (home, About the arts, Birth details)
 // and every section's, in TAB_ORDER, and which tab an address opens.
 import { lazyPage } from '../core/ui/lazyPage.ts'
 import { tr, useLang } from '../i18n/lang.ts'
@@ -8,20 +8,22 @@ import type { PageLook } from '../systems/pageTheme.ts'
 import { ATLAS_LOOK } from '../systems/pageTheme.ts'
 import { APP_WORDS as W } from './words.ts'
 
-/** The shell's own tabs, which belong to no section. They wear the atlas look. */
+/** The shell's own tabs, which belong to no section. They wear the app's own look (Holy Moo). */
 export const SHELL_TABS: readonly TabEntry[] = [
   {
     id: 'home',
-    label: { en: W.en.atlas, th: W.th.atlas },
-    icon: '🧭',
-    note: { en: W.en.atlasNote, th: W.th.atlasNote },
+    label: { en: W.en.home, th: W.th.home },
+    icon: '🐮',
+    note: { en: W.en.homeNote, th: W.th.homeNote },
     onHome: false,
     Page: lazyPage(() =>
-      import('../pages/home/AtlasHome.tsx').then(({ default: AtlasHome }) => ({
-        default: function AtlasTab({ go, tabs }: TabProps) {
+      import('../pages/home/HomePage.tsx').then(({ default: HomePage }) => ({
+        default: function HomeTab({ go }: TabProps) {
           const [lang] = useLang()
-          const links = tabs.filter((t) => t.onHome !== false).map(({ id, label, note, icon }) => ({ id, label: tr(label, lang), note: tr(note, lang), icon }))
-          return <AtlasHome links={links} onGo={go} />
+          const link = ({ id, label, note, icon }: TabEntry) => ({ id, label: tr(label, lang), note: tr(note, lang), icon })
+          const sections = SECTIONS.map((s) => ({ id: s.id, name: tr(s.name, lang), note: tr(s.note, lang), placeholder: s.placeholder, links: s.tabs.filter((t) => t.ready !== false).map(link) }))
+          const more = SHELL_TABS.filter((t) => t.id !== HOME).map(link)
+          return <HomePage sections={sections} more={more} onGo={go} />
         },
       })),
     ),
@@ -63,7 +65,7 @@ export function buildTabs(sections: readonly SectionModule[] = SECTIONS): Tab[] 
 
 export const TABS: readonly Tab[] = buildTabs()
 
-/** The tab an address opens: a tab's own id or one of its old aliases, else the atlas. */
+/** The tab an address opens: a tab's own id or one of its old aliases, else the home page (so the old #fortune and #iching, from the fortune telling that was removed, and #herbs, from the herbs and remedies that were scrapped, open the home page). */
 export function tabOf(hash: string, tabs: readonly Tab[] = TABS): Tab {
   const h = hash.replace(/^#/, '')
   return tabs.find((t) => t.id === h) ?? tabs.find((t) => t.aliases?.includes(h)) ?? tabs.find((t) => t.id === HOME)!

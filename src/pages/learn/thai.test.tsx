@@ -27,7 +27,7 @@ describe('About the arts in Thai', () => {
         expect(th.sections[j].paras.length, `${en.id} ${j}`).toBe(s.paras.length)
         expect(th.sections[j].list?.length, `${en.id} ${j}`).toBe(s.list?.length)
       })
-      if (en.id !== 'combine') expect(th.sections.at(-1)?.heading, en.id).toBe('ใน Destiny Atlas')
+      if (en.id !== 'combine') expect(th.sections.at(-1)?.heading, en.id).toBe('ใน Holy Moo')
     })
     expect(articlesFor('en')).toBe(ARTICLES)
     expect(articlesFor('th')).toBe(ARTICLES_TH)

@@ -7,8 +7,9 @@ import { LANGS, tr, useLang, pick } from './i18n/lang.ts'
 import { HOME, TABS, tabOf } from './app/tabs.tsx'
 import { APP_WORDS as UI_WORDS } from './app/words.ts'
 import { IS_NEXT } from './core/channel/channel.ts'
+import { Cow, CowFace } from './mascot/Cow.tsx'
 
-// The tabs, their order, their atlas links, their pages and their looks all come
+// The tabs, their order, their home-page links, their pages and their looks all come
 // from the registry: the shell's own tabs in src/app/tabs.tsx and each section's
 // in src/sections/ (see HANDOVER "How to add a section"). Each page loads when
 // its tab is first opened (src/core/ui/lazyPage.ts).
@@ -21,7 +22,7 @@ export default function App() {
   const [tab, setTab] = useState<string>(fromHash)
   useSyncMe()
   const [lang, setLang] = useLang()
-  // Each tab wears its section's look (today the atlas look everywhere); only the
+  // Each tab wears its section's look (today the Holy Moo look everywhere); only the
   // arts' own sections inside a page are themed.
   const current = tabOf(tab)
   useEffect(() => applyLook(current.look), [current.look])
@@ -45,15 +46,12 @@ export default function App() {
     <div className="app">
       <header className="app-header">
         <h1>
-          <button className="brand" onClick={() => choose(HOME)} aria-label={pick(UI_WORDS, lang).backToMap}>
-            <span className="seal seal-atlas" aria-hidden="true">命</span>
+          <button className="brand" onClick={() => choose(HOME)} aria-label={pick(UI_WORDS, lang).backHome}>
+            <CowFace />
             <span>
-              Destiny Atlas
+              Holy Moo
               {IS_NEXT && <span className="test-badge">{pick(UI_WORDS, lang).testVersion}</span>}
               <small>{pick(UI_WORDS, lang).tagline}</small>
-              <small className="culture-marks" aria-hidden="true">
-                中 · 日 · 한 · ไทย · भा · W
-              </small>
             </span>
           </button>
         </h1>
@@ -68,7 +66,7 @@ export default function App() {
         </div>
         </div>
         <nav className="app-tabs">
-          {TABS.map((t) => (
+          {TABS.filter((t) => t.header !== false).map((t) => (
             <button key={t.id} className={tab === t.id ? 'active' : ''} onClick={() => choose(t.id)}>
               {tr(t.label, lang)}
             </button>
@@ -77,7 +75,13 @@ export default function App() {
       </header>
       <main key={lang}>
         <PageGuard key={tab} page={tab}>
-          <Suspense fallback={<p className="small muted">{pick(UI_WORDS, lang).loading}</p>}>
+          <Suspense
+            fallback={
+              <p className="moo-loading small">
+                <Cow size={56} /> {pick(UI_WORDS, lang).loading}
+              </p>
+            }
+          >
             <current.Page go={choose} tabs={TABS} />
           </Suspense>
         </PageGuard>

@@ -94,9 +94,9 @@ export const ziwei: Article = {
       ],
     },
     {
-      heading: 'In Destiny Atlas',
+      heading: 'In Holy Moo',
       paras: [
-        'Destiny Atlas sets up a three-harmonies (三合) chart from the birth time, using the same sun-time and 23:00 settings as Bazi unless you change them for Zi Wei. It places the Life and Body palaces, the palace stems, the bureau, all fourteen main stars, the helper and troublesome stars, the Salary Star and the Heavenly Horse, the birth year’s four changes, star brightness, two twelve-step cycles of minor stars (長生, 博士), the life and body ruling stars (命主, 身主), and about 35 minor stars. It checks the chart for 32 named patterns and shows each one only when all its conditions are met. The chart is drawn as a ring of twelve palaces, with a full reading and a plain-English version.',
+        'Holy Moo sets up a three-harmonies (三合) chart from the birth time, using the same sun-time and 23:00 settings as Bazi unless you change them for Zi Wei. It places the Life and Body palaces, the palace stems, the bureau, all fourteen main stars, the helper and troublesome stars, the Salary Star and the Heavenly Horse, the birth year’s four changes, star brightness, two twelve-step cycles of minor stars (長生, 博士), the life and body ruling stars (命主, 身主), and about 35 minor stars. It checks the chart for 32 named patterns and shows each one only when all its conditions are met. The chart is drawn as a ring of twelve palaces, with a full reading and a plain-English version.',
         'For timing it gives the ten-year periods (大限), with the childhood years before the first (童限), the small limit (小限), the year’s palace (流年) with that year’s four changes, and a calendar of month and day palaces (流月, 流日). The year begins at Chinese New Year. The school choices the app makes, such as the four changes for the 庚 top sign and the leap-month rule, are stated on the page.',
         'Zi Wei also takes part in other tabs. Good days reads the day’s palace and the day’s four changes against the palace for the purpose (the partner palace for a wedding, the property palace for a move) and suggests an hour. Year ahead shows the month palace and how many of its days look good or need care. Compatibility lays one person’s birth-year four changes over the other’s palaces and checks whose Life palace sits on the other’s partner or work palaces. Read together sets the Life palace stars and this year’s trouble change beside the Bazi results. All of these need a birth time; without one, Zi Wei is left out.',
       ],
@@ -126,6 +126,6 @@ export const ziwei: Article = {
     '紫微斗數全書 (Complete Book of Zi Wei Dou Shu), Ming dynasty, attributed to Chen Xiyi and edited by Luo Hongxian 羅洪先',
     'Chen Tuan 陳摶 (Chen Xiyi 陳希夷, died 989), the Daoist recluse tradition names as the founder',
     'Wang Tingzhi 王亭之, Hong Kong writer of the 中州派 books on Zi Wei Dou Shu',
-    'iztro, the open-source Zi Wei Dou Shu library whose brightness table Destiny Atlas follows',
+    'iztro, the open-source Zi Wei Dou Shu library whose brightness table Holy Moo follows',
   ],
 }

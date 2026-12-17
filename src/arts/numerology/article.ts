@@ -11,7 +11,7 @@ export const numerology: Article = {
       paras: [
         'Numerology gives each number from 1 to 9 a character, then reads a person through the numbers found in their life. Most of them come from two places: the date of birth, which never changes, and the name, which can.',
         'The method is simple arithmetic. Letters are turned into numbers by a table, the numbers are added up, and the total is cut down to one digit by adding its digits together. A date of 15 October 1998, for example, gives 1 + 5 + 1 + 0 + 1 + 9 + 9 + 8, and the result is reduced again until one digit is left.',
-        'Destiny Atlas covers three traditions. The Pythagorean system is the one most English-language books teach. The Chaldean system is an older-sounding rival with a different letter table. Thai number lore (เลขศาสตร์) uses its own values for Thai letters and is widely used in Thailand for choosing names, phone numbers and car plates.',
+        'Holy Moo covers three traditions. The Pythagorean system is the one most English-language books teach. The Chaldean system is an older-sounding rival with a different letter table. Thai number lore (เลขศาสตร์) uses its own values for Thai letters and is widely used in Thailand for choosing names, phone numbers and car plates.',
       ],
     },
     {
@@ -103,7 +103,7 @@ export const numerology: Article = {
       ],
     },
     {
-      heading: 'In Destiny Atlas',
+      heading: 'In Holy Moo',
       paras: [
         'The Numerology page follows Hans Decoz’s methods for the Pythagorean numbers. From the birth date it works out the Life Path, Birthday, Pinnacles, Challenges, and the Personal Year, Month and Day. From the full birth name it gives the Expression, Soul Urge, Personality and Maturity numbers, karmic debts, karmic lessons, the Hidden Passion, the Subconscious Self, the Balance number from the initials, and the letter transits and Essence for each year. Master numbers 11, 22 and 33 are kept, and you can choose how Y is counted. It does not show Rational Thought or the Planes of Expression.',
         'The Chaldean part uses Cheiro’s table on the name you use now, with his meanings for compound totals from 10 to 52 and a Chaldean birth number. The Thai part adds up a Thai name by the Thai letter table, checks it for misfortune letters (กาลกิณี) by your birth day, and reads a mobile number or a car plate. Thai names have to be spelled in Latin letters for the Pythagorean numbers; you choose the spelling.',

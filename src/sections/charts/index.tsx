@@ -9,7 +9,8 @@ import { CHARTS_SECTION_WORDS as W } from './words.ts'
 
 export const charts: SectionModule = {
   id: 'charts',
-  name: { en: W.en.birthCharts, th: W.th.birthCharts },
+  name: { en: W.en.destiny, th: W.th.destiny },
+  note: { en: W.en.destinyNote, th: W.th.destinyNote },
   arts: ORDER.culture,
   look: ATLAS_LOOK,
   tabs: [
@@ -20,7 +21,6 @@ export const charts: SectionModule = {
       icon: '📜',
       note: { en: W.en.readingsNote, th: W.th.readingsNote },
       aliases: ['chart'],
-      onHome: false,
       Page: lazyPage(() =>
         import('../../pages/readings/ReadPage.tsx').then(({ default: ReadPage }) => ({
           default: ({ go }: TabProps) => <ReadPage onEdit={() => go('people')} />,

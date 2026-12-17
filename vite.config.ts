@@ -21,7 +21,7 @@ function testVersionNames(): Plugin {
       outDir = resolve(c.root, c.build.outDir)
     },
     transformIndexHtml(html) {
-      return html.replace('<meta name="apple-mobile-web-app-title" content="Destiny Atlas" />', `<meta name="apple-mobile-web-app-title" content="${TEST_NAME}" />`)
+      return html.replace('<meta name="apple-mobile-web-app-title" content="Holy Moo" />', `<meta name="apple-mobile-web-app-title" content="${TEST_NAME}" />`)
     },
     writeBundle() {
       const file = join(outDir, 'manifest.webmanifest')

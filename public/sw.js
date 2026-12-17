@@ -1,4 +1,4 @@
-// Destiny Atlas service worker: keeps the app working with no connection.
+// Holy Moo service worker: keeps the app working with no connection.
 // The page itself is fetched fresh when online (so updates arrive) and from
 // the cache when offline. Built files have a hash in their name, so they are
 // served from the cache once stored. Fonts are cached the same way.

@@ -166,7 +166,7 @@ export function loadGroupChoice(store: { getItem(key: StorageKey): string | null
   return { group: null, focus: null }
 }
 
-/** Saves a group to open next time the Readings tab opens (used by the atlas map). */
+/** Saves a group to open next time the Readings tab opens (used by the culture buttons on the home page). */
 export function saveGroupChoice(group: GroupId | null, store: { setItem(key: StorageKey, value: string): void } | undefined = APP_STORE): void {
   try {
     store?.setItem(KEYS.group, group ?? 'all')
