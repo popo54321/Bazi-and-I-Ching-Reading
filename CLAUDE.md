@@ -2,6 +2,10 @@
 
 Before any work, read `ROADMAP.md` (what to do next, in order) and `HANDOVER.md` (how the app is built). Do the job Po names from the job board in `ROADMAP.md`, or else the first open one there (claim it first, as the board says), and mark it Done there, in the same pull request. When a job is done, end with the reply the job board asks for: what was done, which jobs can start now, what is still waiting, and how many jobs are left.
 
+## Keep the roadmap up to date (Po's rule, 17 December 2026)
+
+Po: "Always keep update roadmap." Every pull request that changes the app or the plan also updates `ROADMAP.md` in the same pull request, whether it is a job from the board or something Po asked for in chat: the job board's status, and a line under "Where things stand" saying what changed, with the pull request number. Then copy the change to the other branch (`main` or `next`) so both copies agree.
+
 ## Writing (Po's rule, 15 December 2026)
 
 Every piece of text a person reads (readings, notes, labels, help, README, pull request descriptions) goes through the matching skill before it is merged: **write-like-a-human-english** for English text and **write-like-a-human-thai** for Thai text. Keep technical terms, the arts' own words (八字, ทักษา, नक्षत्र and the like) and quoted classical text as they are.
