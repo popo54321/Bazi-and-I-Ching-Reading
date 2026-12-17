@@ -30,6 +30,7 @@ This is the project's pipeline: the remaining work, split into separate jobs, ea
 | J12 | Make Holy Moo the live app | `next` → `main` | Po's word; best after J1 and J4–J8 | Waiting for Po |
 | J13 | Buttons inside the art pages | either | Po's decision | Waiting for Po |
 | J14 | Check on a real phone | Po | Po's phone; best after J12 | Waiting for Po |
+| J15 | Your year in plain words: month grid, element guide, Print my year | `main` | Nothing | Done (#125) |
 
 Status is one of: **Open** (anyone can take it), **Taken, <date>** (a chat is working on it), **Waiting for …**, or **Done (#<pull request>)**. The number of jobs marked Taken is the number of chats working on the project right now.
 
@@ -47,7 +48,7 @@ Status is one of: **Open** (anyone can take it), **Taken, <date>** (a chat is wo
    > **Done:** J<n>, <what it did in one line> (#<pull request>).
    > **Can start now:** the Open jobs, by number and name.
    > **Still waiting:** each Waiting job and what it waits for.
-   > **Left:** <how many> of 14 jobs not done.
+   > **Left:** <how many> of 15 jobs not done.
    > **Chats working now:** <how many jobs are Taken>, with their numbers.
 
 Several chats can work at once. Two jobs on `next` can both touch `src/sections/registry.ts`, `src/sections/planned/index.tsx` and the home page, so merge `next` into your branch just before you merge.
@@ -76,6 +77,7 @@ Several chats can work at once. Two jobs on `next` can both touch `src/sections/
 
 - **J9 Feng shui compass (羅盤).** This is step 13's compass item: read the direction from the phone's compass, give a house reading with the Flying Stars, and let the user type the direction in by hand. See step 13 below for the full description.
 - **J10 Faster long exports.** A 10-year export with every art and Good days takes about 3½ minutes on a fast computer, and some steps stop the page for up to 7 seconds. Move the export into a Web Worker, so the page never stops, and add a Cancel button. Measure 1 year and 10 years before and after, using the timing method in the #121 description.
+- **J15 Your year in plain words** (Po asked, 17 December 2026, after seeing an advert for a printed personal year planner). Three parts: on the Calendar, a "For you, in plain words" month grid with a theme word, a one-line tip and a clash mark on every day; on Readings, a "Using your elements" card (colours, directions, places, objects and work for each helpful element, and what to use less); on Year ahead, a "Print my year" button that puts the year outlook, the element guide and the 12 month grids into one page to print or save as a PDF.
 - **J11 Tidy old notes.** `docs/architecture.md` still lists fortune telling and herbs as planned. Mark it as history, or update it, and check HANDOVER for anything else that is out of date.
 
 **Waiting on Po (don't start these without Po's word)**

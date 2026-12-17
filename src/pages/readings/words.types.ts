@@ -32,6 +32,7 @@ export interface ReadingsPageWords {
   editDetails: string
   allSystems: string
   luckyTitle: string
+  elementsTitle: string
   lifePeriods: string
   fixTheBirthDetails: string
   luckyNote: string
