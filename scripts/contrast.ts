@@ -317,6 +317,15 @@ async function main() {
               await audit(`${tab}, first entry`)
             }
           }
+          // Lucky names and numbers: each part with something typed in, so its results show.
+          await go('names')
+          await page.selectOption('.names-field select', '1')
+          for (const [i, text] of [[1, 'สมศักดิ์ ใจดี'], [2, '081-234-5678'], [3, '1กข 4567']] as const) {
+            await page.locator('.shelf-switch button').nth(i - 1).click()
+            await page.fill('.names-field input', text)
+            await settle(page)
+            await audit(`names, part ${i}`)
+          }
           // How the traditions agree (core/agree): an opened topic row, and the split states. A split
           // depends on the day, so a copy of the first row is drawn split (two-colour badge and border).
           await go('today')

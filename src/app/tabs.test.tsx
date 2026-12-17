@@ -18,8 +18,10 @@ const ORDER_EN = ['Home', 'Today', 'Readings', 'Year ahead', 'Compatibility', 'G
 const ORDER_TH = ['หน้าแรก', 'วันนี้', 'อ่านดวง', 'ปีข้างหน้า', 'ดวงสมพงษ์', 'หาฤกษ์', 'ปฏิทิน', 'เครื่องราง', 'ที่ขอพร', 'เกี่ยวกับศาสตร์', 'ข้อมูลเกิด', 'ส่งออก']
 /** The tabs with a header button, in order. */
 const IDS = ['home', 'today', 'read', 'year', 'match', 'gooddays', 'calendar', 'charms', 'pray', 'learn', 'people', 'export']
+/** Finished sections with no header button: a page and a home tile each. */
+const NO_HEADER = ['names']
 /** The planned sections: a page and a home tile each, but no header button. */
-const PLANNED = ['dreams', 'signs', 'names', 'house', 'festivals']
+const PLANNED = ['dreams', 'signs', 'house', 'festivals']
 const IN_HEADER = () => TABS.filter((t) => t.header !== false)
 
 describe('tabs from the registry', () => {
@@ -28,7 +30,7 @@ describe('tabs from the registry', () => {
     expect(IN_HEADER().map((t) => t.label.en)).toEqual(ORDER_EN)
     expect(IN_HEADER().map((t) => t.label.th)).toEqual(ORDER_TH)
     expect([...TAB_ORDER]).toEqual(IDS)
-    expect(TABS.map((t) => t.id)).toEqual([...IDS, ...PLANNED])
+    expect(TABS.map((t) => t.id)).toEqual([...IDS, ...NO_HEADER, ...PLANNED])
   })
   it('gives every tab an id once, with a label, note and icon in both languages', () => {
     const all = [...SHELL_TABS, ...SECTIONS.flatMap((s) => s.tabs)]
@@ -38,10 +40,10 @@ describe('tabs from the registry', () => {
     }
   })
   it('links every tab but the home page itself from the home page', () => {
-    expect(TABS.filter((t) => t.onHome !== false).map((t) => t.id)).toEqual([...IDS, ...PLANNED].filter((id) => id !== 'home'))
+    expect(TABS.filter((t) => t.onHome !== false).map((t) => t.id)).toEqual([...IDS, ...NO_HEADER, ...PLANNED].filter((id) => id !== 'home'))
   })
   it('opens each tab from its own address and the old ones', () => {
-    for (const id of [...IDS, ...PLANNED]) {
+    for (const id of [...IDS, ...NO_HEADER, ...PLANNED]) {
       expect(tabOf(id).id).toBe(id)
       expect(tabOf(`#${id}`).id).toBe(id)
     }
@@ -53,7 +55,7 @@ describe('tabs from the registry', () => {
     expect(tabOf('nonsense').id).toBe(HOME)
   })
   it('lists the sections and their arts', () => {
-    expect(SECTIONS.map((s) => s.id)).toEqual(['charts', 'charms', 'pray', ...PLANNED])
+    expect(SECTIONS.map((s) => s.id)).toEqual(['charts', 'charms', 'pray', ...NO_HEADER, ...PLANNED])
     expect(SECTIONS[0].arts).toEqual(ORDER.culture)
     for (const s of SECTIONS.slice(1)) expect(s.arts).toEqual([])
     expect(SECTIONS.filter((s) => s.placeholder).map((s) => s.id)).toEqual(PLANNED)
@@ -61,7 +63,7 @@ describe('tabs from the registry', () => {
   })
   it('puts a tab missing from TAB_ORDER last, so a new section needs no other change', () => {
     const spells = { ...SECTIONS[1], tabs: [{ ...SECTIONS[1].tabs[0], id: 'spells' }] }
-    expect(buildTabs([...SECTIONS, spells]).map((t) => t.id)).toEqual([...IDS, ...PLANNED, 'spells'])
+    expect(buildTabs([...SECTIONS, spells]).map((t) => t.id)).toEqual([...IDS, ...NO_HEADER, ...PLANNED, 'spells'])
   })
 })
 

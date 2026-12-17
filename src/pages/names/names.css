@@ -1,0 +1,36 @@
+/* Lucky names and numbers (ROADMAP J6). Builds on shelf.css. */
+.names-field { display: grid; gap: 0.3rem; min-width: 0; }
+.names-field input, .names-field select { width: 100%; min-width: 0; box-sizing: border-box; padding: 0.55rem 0.75rem; border: 2px solid var(--moo-pink-mid); border-radius: 12px; background: var(--card); color: var(--text); font: inherit; font-size: 1.05rem; }
+
+.names-result { display: grid; gap: 0.3rem; border: 2px solid var(--moo-pink-mid); }
+.names-result p { margin: 0; }
+.names-result.good { border-color: #8cc79a; background: #f1faf2; }
+.names-result.mixed { border-color: #ecd38a; background: #fffaf0; }
+.names-result.bad { border-color: #e0a59b; background: #fdf3f1; }
+.names-headline { font-weight: 600; }
+
+.names-v { display: inline-block; padding: 0 0.45rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+.names-v.good { background: #dcefd9; color: #1f5a33; }
+.names-v.mixed { background: #f4e2a6; color: #5a4300; }
+.names-v.bad { background: #ecd0cb; color: #6d1f14; }
+.names-term { display: inline-block; margin-left: 0.35rem; color: var(--muted); }
+
+.names-letters { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; }
+.shelf-part .names-letters li + li { margin-top: 0; }
+.names-letter { display: grid; justify-items: center; gap: 0.1rem; min-width: 4.5rem; max-width: 8rem; padding: 0.4rem 0.5rem; border-radius: 12px; border: 2px solid var(--moo-pink); background: var(--card); text-align: center; }
+.names-letter b { font-size: 1.5rem; line-height: 1.2; }
+.names-letter.best { border-color: #8cc79a; background: #f1faf2; }
+.names-letter.bad { border-color: #e0a59b; background: #fdf3f1; }
+
+.names-table { width: 100%; border-collapse: collapse; }
+.names-table th, .names-table td { padding: 0.45rem 0.4rem; border-top: 1px solid var(--moo-pink); text-align: left; vertical-align: top; }
+.names-table th { font-weight: 600; width: 55%; }
+.names-table td { font-size: 1.1rem; overflow-wrap: anywhere; }
+.names-table tr.best th { color: #1f5a33; }
+.names-table tr.bad th, .names-table tr.bad td { color: #8a2a1b; background: #fdf3f1; }
+.names-means { display: block; font-weight: 400; }
+
+.names-pairs { list-style: none; padding: 0; }
+.names-pairs b { display: inline-block; min-width: 1.8rem; }
+.names-how summary { cursor: pointer; font-weight: 600; }
+.names-how p { margin: 0.5rem 0 0; }

@@ -18,11 +18,6 @@ const EN: PlannedWords = {
       note: 'Twitching eyes, a calling house lizard, and things not to do',
       about: 'What an eye twitching means, by which eye and the time of day; a house lizard calling; birds, black cats and other signs. Then the everyday dos and don’ts, such as no haircut on a Wednesday and no cutting nails at night, across several cultures.',
     },
-    names: {
-      name: 'Lucky names and numbers',
-      note: 'Check a name, a phone number or a car plate',
-      about: 'Check or choose a name, a phone number or a car number plate. Much of the working already exists in the numerology and Thai arts in the Destiny section, so this page will gather it in one place.',
-    },
     house: {
       name: 'Home',
       note: 'A feng shui compass, moving day, and where to put things',
