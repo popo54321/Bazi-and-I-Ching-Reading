@@ -2,7 +2,8 @@
 // shows DayReading for a tapped day. Read for a day ahead, it must say what the
 // Today tab will say when that day comes. The clock is fixed at 23:30 Bangkok
 // time on the day, outside the waking hours, so the Today tab's "now" line
-// falls off every bar and the bars can be compared as they are.
+// falls off every bar and the bars can be compared as they are. Waking hours
+// are off by default (17 December 2026), so the test turns them on.
 import { describe, expect, it, vi } from 'vitest'
 vi.hoisted(() => {
   ;(globalThis as unknown as { process: { env: Record<string, string | undefined> } }).process.env.TZ = 'UTC'
@@ -12,6 +13,7 @@ vi.hoisted(() => {
 import type { ReactNode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { inLang, savePeople } from '../../golden/fixtures.ts'
+import { KEYS } from '../../core/store/keys.ts'
 import TodayPage, { DayReading } from './TodayPage.tsx'
 
 /** 20 December 2026 at 23:30 in Bangkok (UTC+7). */
@@ -41,6 +43,7 @@ function both(lang: 'en' | 'th') {
 
 describe('a day read ahead', () => {
   savePeople()
+  localStorage.setItem(KEYS.today, JSON.stringify({ waking: true }))
 
   it('says what the Today tab says on that day, in English', () => {
     const { today, ahead } = both('en')

@@ -17,7 +17,7 @@ export interface ExportPageWords {
   from: string
   toLabel: string
   to: string
-  maxDays: (x: string | number, MAX_DAYS: string | number, x2: string | number) => string
+  maxDays: (x: string | number, MAX_YEARS: string | number, x2: string | number) => string
   timesOnTheCalendar: string
   theBirthPlace: string
   bangkok: string

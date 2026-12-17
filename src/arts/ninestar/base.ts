@@ -5,7 +5,7 @@ import type { ArtBase } from '../base.types.ts'
 export const ninestarBase: ArtBase = {
   id: 'ninestar',
   culture: 'japanese',
-  tradition: 'chinese',
+  tradition: 'japanese',
   names: {
     short: { en: 'Japanese', th: 'ญี่ปุ่น' },
     native: '六曜 九星',

@@ -31,9 +31,10 @@ describe('the arts together, by tradition', () => {
     }
   })
 
-  it('groups the nine arts into four traditions', () => {
+  it('groups the nine arts into five traditions', () => {
     const by = (t: string) => Object.values(ART_BASE).filter((b) => b.tradition === t).map((b) => b.id).sort()
-    expect(by('chinese')).toEqual(['bazi', 'flyingstars', 'ninestar', 'ziwei'])
+    expect(by('chinese')).toEqual(['bazi', 'flyingstars', 'ziwei'])
+    expect(by('japanese')).toEqual(['ninestar'])
     expect(by('korean')).toEqual(['saju'])
     expect(by('thaiIndian')).toEqual(['thai', 'vedic'])
     expect(by('western')).toEqual(['numerology', 'western'])
@@ -52,8 +53,8 @@ describe('the arts together, by tradition', () => {
     expect(ag.purposeTopics).toEqual(['love', 'home'])
     expect(Object.keys(ag.topics)).toEqual([])
     expect(Object.keys(withTopics(ag, wed, read9(wed)).topics).sort()).toEqual(['health', 'money', 'study', 'travel', 'work'])
-    // Chinese and Thai and Indian count double for a wedding.
-    expect(ag.head.traditions.filter((t) => t.weight === 2).map((t) => t.tradition).sort()).toEqual(['chinese', 'thaiIndian'])
+    // Chinese, Japanese and Thai and Indian count double for a wedding.
+    expect(ag.head.traditions.filter((t) => t.weight === 2).map((t) => t.tradition).sort()).toEqual(['chinese', 'japanese', 'thaiIndian'])
   })
 
   it('finds the nearest day all traditions agree on, within the days asked', () => {

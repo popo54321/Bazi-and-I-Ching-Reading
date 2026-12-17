@@ -15,8 +15,8 @@ const EN: AgreeWords = {
   topic: { work: 'Work', money: 'Money', love: 'Love', health: 'Health', travel: 'Travel', study: 'Study', home: 'Home and family' },
   topicIn: { work: 'work', money: 'money', love: 'love', health: 'health', travel: 'travel', study: 'study', home: 'home and family' },
   match: { overall: 'Overall', talking: 'Talking', money: 'Money', family: 'Family', passion: 'Passion' },
-  tradition: { chinese: 'Chinese', korean: 'Korean', thaiIndian: 'Thai and Indian', western: 'Western' },
-  traditionNative: { chinese: '中華', korean: '한국', thaiIndian: 'ไทย · भारत', western: 'Western' },
+  tradition: { chinese: 'Chinese', japanese: 'Japanese', korean: 'Korean', thaiIndian: 'Thai and Indian', western: 'Western' },
+  traditionNative: { chinese: '中華', japanese: '日本', korean: '한국', thaiIndian: 'ไทย · भारत', western: 'Western' },
   agreeCount: (agree, total) => (total === 1 ? 'Only one tradition reads this.' : `${agree} of ${total} traditions agree.`),
   onlyOne: (t) => `Only ${t} reads this.`,
   forPurpose: (v, p) =>

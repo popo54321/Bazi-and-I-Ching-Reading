@@ -192,6 +192,14 @@ function RowDetail({ r, rowKey, lang, own, nearest, follow }: { r: RowResult; ro
   )
 }
 
+/** The arts in a tradition, by name, for the picker: "Bazi, Zi Wei, Feng shui, Nine Star Ki". */
+const ASTRO = new Set<ArtId>(['thai', 'vedic', 'western'])
+function artsIn(t: TraditionId, lang: Lang): string {
+  const ids = (Object.keys(ART_BASE) as ArtId[]).filter((id) => ART_BASE[id].tradition === t)
+  const names = ids.map((id) => (lang === 'th' ? ART_BASE[id].names.exportTh : `${ART_BASE[id].names.exportLabel[0]}${ASTRO.has(id) ? ' astrology' : ''}`))
+  return names.join(lang === 'th' ? ' ' : ', ')
+}
+
 /** "Which tradition do you follow most?": none, or one of the four. */
 export function TraditionPicker({ lang, compact = false }: { lang: Lang; compact?: boolean }) {
   const w = words(lang)
@@ -204,7 +212,7 @@ export function TraditionPicker({ lang, compact = false }: { lang: Lang; compact
           <option value="">{w.pickerNone}</option>
           {TRADITIONS.map((t) => (
             <option key={t} value={t}>
-              {w.tradition[t]}
+              {`${w.tradition[t]} (${artsIn(t, lang)})`}
             </option>
           ))}
         </select>

@@ -110,7 +110,8 @@
 <span class="agree-row-label">Overall</span>
 <span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Chinese: strongly yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Japanese: no">Japanese<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Korean: strongly yes">Korean<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
@@ -123,18 +124,20 @@
 <span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Japanese: no">Japanese<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Korean: strongly yes">Korean<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
-<li class="agree-row v-veryGood">
+<li class="agree-row v-good">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Money</span>
-<span class="agree-badge veryGood">Very good</span>
+<span class="agree-badge good">Good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Japanese: no">Japanese<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Korean: strongly no">Korean<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
@@ -146,7 +149,8 @@
 <span class="agree-row-label">Family</span>
 <span class="agree-badge good">Good</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Chinese: strongly yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Japanese: no">Japanese<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Korean: yes">Korean<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
@@ -159,6 +163,7 @@
 <span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Japanese: no">Japanese<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Korean: strongly yes">Korean<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
@@ -789,7 +794,8 @@
 <span class="agree-row-label">Overall</span>
 <span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Chinese: strongly yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Japanese: no">Japanese<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Korean: strongly yes">Korean<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
@@ -802,18 +808,20 @@
 <span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Japanese: no">Japanese<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Korean: strongly yes">Korean<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
 </span>
 </button>
 </li>
-<li class="agree-row v-veryGood">
+<li class="agree-row v-good">
 <button class="agree-row-head" aria-expanded="false">
 <span class="agree-row-label">Money</span>
-<span class="agree-badge veryGood">Very good</span>
+<span class="agree-badge good">Good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Japanese: no">Japanese<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Korean: strongly no">Korean<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
@@ -825,7 +833,8 @@
 <span class="agree-row-label">Family</span>
 <span class="agree-badge good">Good</span>
 <span class="agree-marks small">
-<span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Chinese: strongly yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Japanese: no">Japanese<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Korean: yes">Korean<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Thai and Indian: strongly no">Thai and Indian<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
@@ -838,6 +847,7 @@
 <span class="agree-badge veryGood">Very good</span>
 <span class="agree-marks small">
 <span class="agree-mark" title="Chinese: yes">Chinese<!-- --> <!-- -->👍</span>
+<span class="agree-mark" title="Japanese: no">Japanese<!-- --> <!-- -->👎</span>
 <span class="agree-mark" title="Korean: strongly yes">Korean<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Thai and Indian: strongly yes">Thai and Indian<!-- --> <!-- -->👍</span>
 <span class="agree-mark" title="Western: strongly yes">Western<!-- --> <!-- -->👍</span>
