@@ -1,6 +1,6 @@
 # Destiny Atlas
 
-Before any work, read `ROADMAP.md` (what to do next, in order) and `HANDOVER.md` (how the app is built). Do the job Po names from the job board in `ROADMAP.md`, or else the first open one there (claim it first, as the board says), and tick it there when it is done, in the same pull request.
+Before any work, read `ROADMAP.md` (what to do next, in order) and `HANDOVER.md` (how the app is built). Do the job Po names from the job board in `ROADMAP.md`, or else the first open one there (claim it first, as the board says), and mark it Done there, in the same pull request. When a job is done, end with the reply the job board asks for: what was done, which jobs can start now, what is still waiting, how many jobs are left, and how many chats are working.
 
 ## Writing (Po's rule, 15 December 2026)
 
