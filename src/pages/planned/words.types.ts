@@ -1,8 +1,8 @@
 // The shape of the words in words.ts and words.th.ts, as a type only, so the two files
 // need not import each other.
 
-/** The five planned sections (ROADMAP step 13, placeholders). */
-export type PlannedId = 'dreams' | 'signs' | 'names' | 'house'
+/** The planned sections (ROADMAP step 13, placeholders). Dream meanings (J4) and festivals (J8) left on 17 December 2026. */
+export type PlannedId = 'signs' | 'names' | 'house'
 
 export interface PlannedWords {
   planned: string

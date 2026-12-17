@@ -43,6 +43,7 @@ const PICTURES: Record<string, () => JSX.Element> = {
   charts: DestinyPicture,
   charms: () => <Cow pose="bracelet" size={88} />,
   pray: () => <Cow pose="wai" size={88} />,
+  dreams: () => <Cow pose="dream" size={88} />,
   festivals: FestivalsPicture,
 }
 
