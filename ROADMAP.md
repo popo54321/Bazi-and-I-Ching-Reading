@@ -21,7 +21,7 @@ This is the project's pipeline: the remaining work, split into separate jobs, ea
 | J3 | Places to pray: add Po's research | `main` | Po's Deep Research file | Done (#128) |
 | J4 | Dream meanings (ทำนายฝัน) | `main` | Nothing | Open |
 | J5 | Signs and everyday beliefs (ลางบอกเหตุ) | `main` | Nothing | Open |
-| J6 | Lucky names and numbers (ชื่อมงคล เบอร์มงคล ทะเบียนรถ) | `main` | Nothing | Open |
+| J6 | Lucky names and numbers (ชื่อมงคล เบอร์มงคล ทะเบียนรถ) | `main` | Nothing | Taken, 17 December 2026 |
 | J7 | Home (บ้านมงคล) | `main` | Nothing (add the link to the compass once J9 is done) | Open |
 | J8 | Festivals and offerings | `main` | Nothing | Open |
 | J9 | Feng shui compass (羅盤) | `main` | Nothing | Open |
