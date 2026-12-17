@@ -4,7 +4,11 @@ Before any work, read `ROADMAP.md` (what to do next, in order) and `HANDOVER.md`
 
 ## Keep the roadmap up to date (Po's rule, 17 December 2026)
 
-Po: "Always keep update roadmap." Every pull request that changes the app or the plan also updates `ROADMAP.md` in the same pull request, whether it is a job from the board or something Po asked for in chat: the job board's status, and a line under "Where things stand" saying what changed, with the pull request number. Then copy the change to the other branch (`main` or `next`) so both copies agree.
+Po: "Always keep update roadmap." Every pull request that changes the app or the plan also updates `ROADMAP.md` in the same pull request, whether it is a job from the board or something Po asked for in chat: the job board's status, and a line under "Where things stand" saying what changed, with the pull request number.
+
+## Only `main` (Po's rule, 17 December 2026)
+
+Holy Moo is settled, so there is no test version any more. All work branches off `main` and merges into `main`; the branch `next`, its workflow and the /next/ address are gone. Ignore older notes that send work to `next`.
 
 ## Writing (Po's rule, 15 December 2026)
 

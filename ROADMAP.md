@@ -16,14 +16,14 @@ This is the project's pipeline: the remaining work, split into separate jobs, ea
 
 | Job | What | Where | Needs first | Status |
 |---|---|---|---|---|
-| J1 | Charms: stones and gems | `next` | Po's yes on the first list of stones (the job's first step asks) | Open |
-| J2 | Charms: make your own lucky bracelet | `next` | J1 | Waiting for J1 |
-| J3 | Places to pray: add Po's research | `next` | Po's Deep Research file | Done (#128) |
-| J4 | Dream meanings (ทำนายฝัน) | `next` | Nothing | Open |
-| J5 | Signs and everyday beliefs (ลางบอกเหตุ) | `next` | Nothing | Open |
-| J6 | Lucky names and numbers (ชื่อมงคล เบอร์มงคล ทะเบียนรถ) | `next` | Nothing | Open |
-| J7 | Home (บ้านมงคล) | `next` | Nothing (add the link to the compass once J9 is done) | Open |
-| J8 | Festivals and offerings | `next` | Nothing | Open |
+| J1 | Charms: stones and gems | `main` | Po's yes on the first list of stones (the job's first step asks) | Open |
+| J2 | Charms: make your own lucky bracelet | `main` | J1 | Waiting for J1 |
+| J3 | Places to pray: add Po's research | `main` | Po's Deep Research file | Done (#128) |
+| J4 | Dream meanings (ทำนายฝัน) | `main` | Nothing | Open |
+| J5 | Signs and everyday beliefs (ลางบอกเหตุ) | `main` | Nothing | Open |
+| J6 | Lucky names and numbers (ชื่อมงคล เบอร์มงคล ทะเบียนรถ) | `main` | Nothing | Open |
+| J7 | Home (บ้านมงคล) | `main` | Nothing (add the link to the compass once J9 is done) | Open |
+| J8 | Festivals and offerings | `main` | Nothing | Open |
 | J9 | Feng shui compass (羅盤) | `main` | Nothing | Open |
 | J10 | Faster long exports | `main` | Nothing | Open |
 | J11 | Tidy old notes | `main` | Nothing | Open |
@@ -37,12 +37,10 @@ Status is one of: **Open** (anyone can take it), **Taken, <date>** (a chat is wo
 **How to take a job**
 
 1. In a new chat, say: "Read ROADMAP.md and HANDOVER.md, then do job J<number>." If Po names no job, take the first one marked Open.
-2. Claim it before anything else: set its status to "Taken, <date>" and push that one-line change on its own (straight to `next` for a `next` job, or in a small pull request for a `main` job). Another chat then won't take the same job. Don't take a job that is Taken, Done or Waiting.
-3. Work on a branch of your own, `claude/<job-name>`, made from the branch the job names.
-   - **`next` jobs:** open a draft pull request into `next`, wait for the "build" check, then squash-merge. The push to `next` starts the test version's own checks and its deploy (HANDOVER "Test version (next)").
-   - **`main` jobs:** follow the usual flow into `main`. Afterwards, merge `main` into `next` (a merge, not a squash), fix any clashes, run the checks with `npm run build:next` and `npm run contrast -- --next`, and push to `next`.
+2. Claim it before anything else: set its status to "Taken, <date>" and push that one-line change on its own in a small pull request into `main`. Another chat then won't take the same job. Don't take a job that is Taken, Done or Waiting.
+3. Work on a branch of your own, `claude/<job-name>`, made from `main`. Open a draft pull request into `main`, wait for the "build" check, then squash-merge. The push to `main` deploys the app. (Until 17 December 2026 some jobs went to the test branch `next`; it is retired, so every job is on `main`.)
 4. Before merging, run these checks: `npm test`, `npm run lint` (0 warnings) and `npm run build`. Run every text a person reads through the writing skills (CLAUDE.md).
-5. When the job is done, set its status to "Done (#<pull request>)" in the same pull request as the work. Change any job that was waiting only for this one to Open. Do the same on whichever of `main` and `next` you didn't merge into, so both copies of the table agree.
+5. When the job is done, set its status to "Done (#<pull request>)" in the same pull request as the work. Change any job that was waiting only for this one to Open.
 6. Finish with this reply to Po, filled in from the table as it now stands:
 
    > **Done:** J<n>, <what it did in one line> (#<pull request>).
@@ -50,9 +48,9 @@ Status is one of: **Open** (anyone can take it), **Taken, <date>** (a chat is wo
    > **Still waiting:** each Waiting job and what it waits for.
    > **Left:** <how many> of 15 jobs not done.
 
-Several chats can work at once. Two jobs on `next` can both touch `src/sections/registry.ts`, `src/sections/planned/index.tsx` and the home page, so merge `next` into your branch just before you merge.
+Several chats can work at once. Two section jobs can both touch `src/sections/registry.ts`, `src/sections/planned/index.tsx` and the home page, so merge `main` into your branch just before you merge.
 
-**Jobs on `next` (the Holy Moo test version)**
+**New sections (J1–J8)**
 
 - **J1 Charms: stones and gems.** Po hasn't yet chosen which stones come first, so start by proposing a first list to Po and wait for a yes. Suggested list: about 30 of the stones best known in Thai, Chinese and Western crystal beliefs, such as rose quartz, amethyst, citrine, tiger's eye, jade, black obsidian, the nine gems of นพรัตน์, and the colour and stone for each birth weekday. Then fill `src/sections/charms/data.ts`. For each stone give what each tradition says it brings, which zodiac sign, weekday or element it goes with, how to care for it and how to cleanse it, and its sources, keeping belief apart from fact as the places did. The section's types, page, filters and empty state are already built (HANDOVER "Sections on next").
 - **J2 Charms: make your own lucky bracelet.** Do this after J1. Write a step-by-step guide that picks stones and colours from the person's chart (the app already works out lucky colours and elements, step 8c), with metric bead sizes and lengths, and what each tradition says about which wrist and when to wear it.
@@ -70,7 +68,7 @@ Several chats can work at once. Two jobs on `next` can both touch `src/sections/
 - **J7 Home (บ้านมงคล).** Turn the placeholder into a real section: Thai house beliefs (spirit houses, the direction of the house, which day to move in) and Chinese ones (door direction, the kitchen, the bedroom). Link to the Flying Stars art for the house chart, and to J9's compass once that is built.
 - **J8 Festivals and offerings.** Turn the placeholder into a real section: the main Thai, Chinese, Indian and Japanese festivals of the year, with the dates worked out for each year, what to offer and what each festival is for. Link each festival to Good days where it fits.
 
-**Jobs on `main` (live), merged into `next` afterwards**
+**Other jobs on `main`**
 
 - **J9 Feng shui compass (羅盤).** This is step 13's compass item: read the direction from the phone's compass, give a house reading with the Flying Stars, and let the user type the direction in by hand. See step 13 below for the full description.
 - **J10 Faster long exports.** A 10-year export with every art and Good days takes about 3½ minutes on a fast computer, and some steps stop the page for up to 7 seconds. Move the export into a Web Worker, so the page never stops, and add a Cancel button. Measure 1 year and 10 years before and after, using the timing method in the #121 description.
@@ -85,11 +83,12 @@ Several chats can work at once. Two jobs on `next` can both touch `src/sections/
 
 ## Where things stand
 
-- **Now (17 December 2026, evening): Holy Moo is the live app** at https://popo54321.github.io/Destiny-Atlas/ (deploys on every push to `main`). The branch `next` carries on as the test version at https://popo54321.github.io/Destiny-Atlas/next/ for the new sections (HANDOVER "Test version (next)"). The Android app is called Holy Moo too (release `android-v2`, same package id).
+- **Now (17 December 2026, evening): Holy Moo is the live app** at https://popo54321.github.io/Destiny-Atlas/ (deploys on every push to `main`). The Android app is called Holy Moo too (release `android-v2`, same package id).
+- 17 December 2026, Po: Holy Moo is settled, so all work is on `main` from now on. The test branch `next`, its workflow (`next.yml`) and the /next/ address are retired, and every job on the board is a `main` job (#137).
 - Done on 17 December 2026: J15 your year in plain words (#125), J3 places to pray from Po's research (#128), J12 Holy Moo goes live (#129), J13 Holy Moo look for the buttons inside the arts (#132). Also at Po's request: every calendar week starts on Sunday, and each art's calendar has Previous / Next month buttons (#131).
 - 17 December 2026, at Po's request: an "App and updates" card at the bottom of the home page, like Money Tracking's and Tally's, with the Android download, the Android download page, the iPhone web app, the version, Check for a new version and Update history (#136). The Android download used to show only in an Android browser.
 - Po's rule from 17 December 2026: every pull request updates this file too (CLAUDE.md, "Keep the roadmap up to date").
-- Left: 11 of 15 jobs. Can start now: J1 (asks Po to approve a first list of stones), J4–J8 (new sections on `next`), J9–J11 (on `main`). Waiting: J2 for J1, and J14 for Po to check the web app and the Android app on a real phone.
+- Left: 11 of 15 jobs. Can start now: J1 (asks Po to approve a first list of stones), J4–J11. Waiting: J2 for J1, and J14 for Po to check the web app and the Android app on a real phone.
 - Repository renamed from `Bazi-and-I-Ching-Reading` to `Destiny-Atlas` by Po on 15 December 2026. The build uses relative paths (`base: './'`), so the new address works with no change. Saved people stay in the browser under keys that start with `bazi.`; never rename those keys.
 - 16 December 2026: every step up to 12 is done (last: #115). Step 7 and 11's Android app is out (`android-v1`), and step 12's rebuild is finished (#94–#113). Only step 13 is open, and it waits for Po to say go. On `next` (16 December 2026): fortune telling removed, three sections prepared and waiting for content (herbs and remedies, charms, places to pray), five more as placeholders. Herbs and remedies filled in on `next` the same day (44 herbs, 12 remedies; then 68 herbs and 22 remedies after the European folk herbs), then places to pray (65 places, by topic); charms still wait for content. `main`'s combined arts (step 8f) and its fortune-telling removal were merged into `next` the same day. Next: ask Po which stones come first.
 - 17 December 2026: herbs and remedies scrapped on `next` at Po's request ("I want it to be 100% สายมู"), so the test version is only about fortune and faith: Destiny, Charms, Places to pray and the five planned sections.
