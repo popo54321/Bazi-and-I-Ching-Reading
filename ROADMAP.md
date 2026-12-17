@@ -30,7 +30,7 @@ This is the project's pipeline: the remaining work, split into separate jobs, ea
 | J12 | Make Holy Moo the live app | `next` → `main` | Po's word; best after J1 and J4–J8 | Waiting for Po |
 | J13 | Buttons inside the art pages | either | Po's decision | Waiting for Po |
 | J14 | Check on a real phone | Po | Po's phone; best after J12 | Waiting for Po |
-| J15 | Your year in plain words: month grid, element guide, Print my year | `main` | Nothing | Taken, 17 December 2026 |
+| J15 | Your year in plain words: month grid, element guide, Print my year | `main` | Nothing | Done (#125) |
 
 Status is one of: **Open** (anyone can take it), **Taken, <date>** (a chat is working on it), **Waiting for …**, or **Done (#<pull request>)**. The number of jobs marked Taken is the number of chats working on the project right now.
 
