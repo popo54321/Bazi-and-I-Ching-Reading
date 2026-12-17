@@ -147,7 +147,9 @@ describe('ranges', () => {
   const t = { year: 2026, month: 12, day: 15 }
   it('counts presets from today', () => {
     expect(presetRange('today', t)).toEqual({ from: t, to: t })
-    expect(presetRange('week', t)).toEqual({ from: { year: 2026, month: 12, day: 14 }, to: { year: 2026, month: 12, day: 20 } })
+    // Weeks run Sunday to Saturday, as on the calendars.
+    expect(presetRange('week', t)).toEqual({ from: { year: 2026, month: 12, day: 13 }, to: { year: 2026, month: 12, day: 19 } })
+    expect(presetRange('week', { year: 2026, month: 12, day: 13 }).from).toEqual({ year: 2026, month: 12, day: 13 })
     expect(presetRange('month', t)).toEqual({ from: { year: 2026, month: 12, day: 1 }, to: { year: 2026, month: 12, day: 31 } })
     expect(presetRange('next30', t).to).toEqual({ year: 2027, month: 1, day: 13 })
     expect(presetRange('next3m', t).to).toEqual({ year: 2027, month: 3, day: 14 })

@@ -62,13 +62,15 @@
 <p class="small cal-reset-note" role="status" aria-live="polite">
 </p>
 <div class="grid">
+<div class="wd">Sun</div>
 <div class="wd">Mon</div>
 <div class="wd">Tue</div>
 <div class="wd">Wed</div>
 <div class="wd">Thu</div>
 <div class="wd">Fri</div>
 <div class="wd">Sat</div>
-<div class="wd">Sun</div>
+<div>
+</div>
 <div>
 </div>
 <button class="day  ">
@@ -495,13 +497,15 @@
 <p class="small cal-reset-note" role="status" aria-live="polite">
 </p>
 <div class="grid">
+<div class="wd">Sun</div>
 <div class="wd">Mon</div>
 <div class="wd">Tue</div>
 <div class="wd">Wed</div>
 <div class="wd">Thu</div>
 <div class="wd">Fri</div>
 <div class="wd">Sat</div>
-<div class="wd">Sun</div>
+<div>
+</div>
 <div>
 </div>
 <button class="day  ">

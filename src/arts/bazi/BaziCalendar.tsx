@@ -44,7 +44,7 @@ import type { CalendarDayHook } from '../types.ts'
 import { BAZI_CALENDAR_WORDS as W } from './calendarWords.ts'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+const WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
 function loadSettings(): Settings {
   return { ...defaultSettings(), ...readJson<Partial<Settings> | null>(KEYS.calendarSettings, {}) }
