@@ -78,6 +78,8 @@ self.addEventListener('fetch', (e) => {
     return
   }
   if (url.origin !== self.location.origin && !FONT_HOSTS.includes(url.hostname)) return
+  // The newest build's stamp ("Check for a new version"): always from the network.
+  if (url.origin === self.location.origin && url.pathname.endsWith('/version.json')) return
   // Stored copy first; otherwise fetch and store it.
   e.respondWith(
     caches.open(CACHE).then((c) => c.match(req)).then(

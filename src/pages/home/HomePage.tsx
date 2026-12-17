@@ -3,6 +3,8 @@
 // smaller tile for each planned section, and the shell's other tabs.
 import { Suspense, lazy } from 'react'
 import InstallButton from '../../install/InstallButton.tsx'
+import AppCard, { APP_CARD_ID } from '../../install/AppCard.tsx'
+import { INSTALL_WORDS } from '../../install/words.ts'
 import '../../install/install.css'
 import { GROUPS, groupText, saveGroupChoice, type GroupId } from '../../systems/groups.ts'
 import { pick, useLang } from '../../i18n/lang.ts'
@@ -99,6 +101,9 @@ export default function HomePage({ sections, more, onGo }: Props) {
       </section>
       <p className="moo-fun small">{w.entertainmentOnly}</p>
       <InstallButton />
+      <a className="get-app-link small" href={`#${APP_CARD_ID}`} onClick={(e) => (e.preventDefault(), document.getElementById(APP_CARD_ID)?.scrollIntoView({ behavior: 'smooth' }))}>
+        🤖 {pick(INSTALL_WORDS, lang).jumpToGetTheApp} ↓
+      </a>
 
       <h2 className="moo-h">{w.pickTopic}</h2>
       <div className="moo-sections">
@@ -158,6 +163,8 @@ export default function HomePage({ sections, more, onGo }: Props) {
           <Links links={more} onGo={onGo} />
         </>
       )}
+
+      <AppCard />
     </div>
   )
 }
