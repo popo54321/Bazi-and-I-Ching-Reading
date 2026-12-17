@@ -1,14 +1,62 @@
 # Roadmap: Destiny Atlas
 
-Updated 16 December 2026, 11:15 Bangkok time. This is the to-do list. Work from the top down: the first step that is not ticked is the next job. `HANDOVER.md` explains how the app is built; this file says what to do next.
+Updated 17 December 2026, Bangkok time. This is the to-do list. Work from the top down: the first step that is not ticked is the next job. `HANDOVER.md` explains how the app is built; this file says what to do next.
 
 ## How to pick this up in a new chat
 
 1. Open a new Claude Code session (or Claude Duet task) with the repository `popo54321/Destiny-Atlas` attached.
-2. Say: "Read ROADMAP.md and HANDOVER.md, then carry on from the first open step."
+2. Say: "Read ROADMAP.md and HANDOVER.md, then do job J<number>" (see the job board below), or "carry on from the first open job".
 3. After each step, tick it here (`[x]`), add one line on what was done and the pull request number, and merge that change with the work, so this file is always up to date.
 
 Po has given full authority to decide details and keep going until everything is done, and wants a short progress report after each step. Ask Po first only for anything that costs money, reaches other people, or needs a Po-only action such as a GitHub setting or a signing key.
+
+## Job board (17 December 2026)
+
+Po splits the remaining work into separate jobs, each done in its own chat. Each job below stands on its own: it says which branch to start from, what to build and when it is finished.
+
+**How to take a job**
+
+1. In a new chat, say: "Read ROADMAP.md and HANDOVER.md, then do job J<number>." If Po names no job, take the first one marked `[ ]` that is not waiting on Po.
+2. Claim it before anything else: change its `[ ]` to `[~]`, add the date, and push that one-line change on its own (straight to `next` for a `next` job, or in a small pull request for a `main` job). Another chat then won't take the same job. Skip any job already marked `[~]`.
+3. Work on a branch of your own, `claude/<job-name>`, made from the branch the job names.
+   - **`next` jobs:** open a draft pull request into `next`, wait for the "build" check, then squash-merge. The push to `next` starts the test version's own checks and its deploy (HANDOVER "Test version (next)").
+   - **`main` jobs:** follow the usual flow into `main`. Afterwards, merge `main` into `next` (a merge, not a squash), fix any clashes, run the checks with `npm run build:next` and `npm run contrast -- --next`, and push to `next`.
+4. Before merging, run these checks: `npm test`, `npm run lint` (0 warnings) and `npm run build`. Run every text a person reads through the writing skills (CLAUDE.md).
+5. When the job is done, tick it here (`[x]`) with the pull request number, in the same pull request as the work. Then send Po a short report.
+
+Several chats can work at once. Two jobs on `next` can both touch `src/sections/registry.ts`, `src/sections/planned/index.tsx` and the home page, so merge `next` into your branch just before you merge.
+
+**Jobs on `next` (the Holy Moo test version)**
+
+- [ ] **J1 Charms: stones and gems.** Po hasn't yet chosen which stones come first, so start by proposing a first list to Po and wait for a yes. Suggested list: about 30 of the stones best known in Thai, Chinese and Western crystal beliefs, such as rose quartz, amethyst, citrine, tiger's eye, jade, black obsidian, the nine gems of นพรัตน์, and the colour and stone for each birth weekday. Then fill `src/sections/charms/data.ts`. For each stone give what each tradition says it brings, which zodiac sign, weekday or element it goes with, how to care for it and how to cleanse it, and its sources, keeping belief apart from fact as the places did. The section's types, page, filters and empty state are already built (HANDOVER "Sections on next").
+- [ ] **J2 Charms: make your own lucky bracelet.** Do this after J1. Write a step-by-step guide that picks stones and colours from the person's chart (the app already works out lucky colours and elements, step 8c), with metric bead sizes and lengths, and what each tradition says about which wrist and when to wear it.
+- [ ] **J3 Places to pray: add Po's research.** This waits for Po's Google Deep Research file.
+  - Fact-check each new place or detail against a named source before adding it to `src/sections/pray/` (`thailand.ts`, `asia.ts`, `sources.ts`).
+  - Several things from the first pass are still open:
+    - the visiting tips that have no source yet;
+    - two missing topics: house and land, and visas and moving abroad;
+    - 10 places that were left out for lack of sources;
+    - the map links, which search by name rather than by exact location.
+- [ ] **J4 Dream meanings (ทำนายฝัน).** Turn the placeholder into a real section: one folder in `src/sections/`, then take it out of `planned`. Cover common dreams and what Thai, Chinese and Western dream books say each one means, plus the lucky numbers Thai books give. Name each book. Keep it in plain words, with no fear-mongering.
+- [ ] **J5 Signs and everyday beliefs (ลางบอกเหตุ).** Turn the placeholder into a real section. Cover everyday omens (a twitching eye, a lizard's call, a crow, a sneeze and so on) and what each tradition says, with sources, plus what people do to undo a bad sign.
+- [ ] **J6 Lucky names and numbers (ชื่อมงคล เบอร์มงคล ทะเบียนรถ).** Turn the placeholder into a real section.
+  - Check a name's letters against the ทักษา for the birth weekday. The Thai art already knows the weekday.
+  - Score a phone number and a car number plate by the common Thai methods (the digit sum and the pairs of digits). Name the method each score comes from.
+  - Everything runs in the browser.
+- [ ] **J7 Home (บ้านมงคล).** Turn the placeholder into a real section: Thai house beliefs (spirit houses, the direction of the house, which day to move in) and Chinese ones (door direction, the kitchen, the bedroom). Link to the Flying Stars art for the house chart, and to J9's compass once that is built.
+- [ ] **J8 Festivals and offerings.** Turn the placeholder into a real section: the main Thai, Chinese, Indian and Japanese festivals of the year, with the dates worked out for each year, what to offer and what each festival is for. Link each festival to Good days where it fits.
+
+**Jobs on `main` (live), merged into `next` afterwards**
+
+- [ ] **J9 Feng shui compass (羅盤).** This is step 13's compass item: read the direction from the phone's compass, give a house reading with the Flying Stars, and let the user type the direction in by hand. See step 13 below for the full description.
+- [ ] **J10 Faster long exports.** A 10-year export with every art and Good days takes about 3½ minutes on a fast computer, and some steps stop the page for up to 7 seconds. Move the export into a Web Worker, so the page never stops, and add a Cancel button. Measure 1 year and 10 years before and after, using the timing method in the #121 description.
+- [ ] **J11 Tidy old notes.** `docs/architecture.md` still lists fortune telling and herbs as planned. Mark it as history, or update it, and check HANDOVER for anything else that is out of date.
+
+**Waiting on Po (don't start these without Po's word)**
+
+- [ ] **J12 Make Holy Moo the live app.** When Po says so, `next` replaces `main` (HANDOVER "Test version (next)"). Rename the Android app's label to Holy Moo without changing its package id `io.github.popo54321.destinyatlas`, and make a new signed release.
+- [ ] **J13 Buttons inside the art pages.** Po is to decide whether the pill-shaped buttons inside the art pages stay as they are or move to the Holy Moo look.
+- [ ] **J14 Check on a real phone.** Po installs the web app and the Android app and checks them on their own phone.
 
 ## Where things stand
 
