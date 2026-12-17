@@ -33,6 +33,7 @@ const EN: ReadingsPageWords = {
   editDetails: 'edit details',
   allSystems: 'All systems',
   luckyTitle: 'Lucky colours and numbers',
+  elementsTitle: 'Using your elements',
   lifePeriods: 'Life periods',
   fixTheBirthDetails: 'Fix the birth details',
   luckyNote: 'Lucky colours and numbers for this person, art by art. Each art uses its own tradition, so they can differ; arts with no such tradition (Zi Wei and Flying Stars) are left out.',

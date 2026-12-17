@@ -31,6 +31,7 @@ npm run build    # production build
 - `src/astro/` – Western planet positions and houses
 - `src/pages/home/` – the atlas: the map on the first page
 - `src/pages/today/` – the Today tab; `src/yearahead/` and `src/match/` – the Year ahead and Compatibility engines (their pages are in `src/pages/`)
+- `src/planner/` – your year in plain words: the Calendar's plain month grid, the "Using your elements" card and "Print my year"
 - `src/learn/` – the About the arts articles list and types (the page is `src/pages/learn/`)
 - `src/install/` – the Install the app button
 - `src/shared/settings.ts` – settings shared by every page (the 23:00 day rule)
