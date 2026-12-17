@@ -27,7 +27,7 @@ This is the project's pipeline: the remaining work, split into separate jobs, ea
 | J9 | Feng shui compass (羅盤) | `main` | Nothing | Open |
 | J10 | Faster long exports | `main` | Nothing | Open |
 | J11 | Tidy old notes | `main` | Nothing | Open |
-| J12 | Make Holy Moo the live app | `next` → `main` | Po's word; best after J1 and J4–J8 | Waiting for Po |
+| J12 | Make Holy Moo the live app | `next` → `main` | Po's word (given 17 December 2026) | Taken, 17 December 2026 |
 | J13 | Buttons inside the art pages | either | Po's decision | Waiting for Po |
 | J14 | Check on a real phone | Po | Po's phone; best after J12 | Waiting for Po |
 | J15 | Your year in plain words: month grid, element guide, Print my year | `main` | Nothing | Done (#125) |
