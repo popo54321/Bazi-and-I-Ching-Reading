@@ -1,6 +1,6 @@
 # Roadmap: Destiny Atlas
 
-Updated 17 December 2026, Bangkok time. This is the to-do list. Work from the top down: the first step that is not ticked is the next job. `HANDOVER.md` explains how the app is built; this file says what to do next.
+Updated 17 December 2026 (evening), Bangkok time. This is the to-do list. Work from the top down: the first step that is not ticked is the next job. `HANDOVER.md` explains how the app is built; this file says what to do next.
 
 ## How to pick this up in a new chat
 
@@ -85,7 +85,9 @@ Several chats can work at once. Two jobs on `next` can both touch `src/sections/
 
 ## Where things stand
 
-- Live site: https://popo54321.github.io/Destiny-Atlas/ (deploys on every push to `main`). Test version of step 13, Holy Moo: https://popo54321.github.io/Destiny-Atlas/next/, from the branch `next` (HANDOVER "Test version (next)").
+- **Now (17 December 2026, evening): Holy Moo is the live app** at https://popo54321.github.io/Destiny-Atlas/ (deploys on every push to `main`). The branch `next` carries on as the test version at https://popo54321.github.io/Destiny-Atlas/next/ for the new sections (HANDOVER "Test version (next)"). The Android app is called Holy Moo too (release `android-v2`, same package id).
+- Done on 17 December 2026: J15 your year in plain words (#125), J3 places to pray from Po's research (#128), J12 Holy Moo goes live (#129), J13 Holy Moo look for the buttons inside the arts (#132). Also at Po's request: every calendar week starts on Sunday, and each art's calendar has Previous / Next month buttons (#131).
+- Left: 11 of 15 jobs. Can start now: J1 (asks Po to approve a first list of stones), J4–J8 (new sections on `next`), J9–J11 (on `main`). Waiting: J2 for J1, and J14 for Po to check the web app and the Android app on a real phone.
 - Repository renamed from `Bazi-and-I-Ching-Reading` to `Destiny-Atlas` by Po on 15 December 2026. The build uses relative paths (`base: './'`), so the new address works with no change. Saved people stay in the browser under keys that start with `bazi.`; never rename those keys.
 - 16 December 2026: every step up to 12 is done (last: #115). Step 7 and 11's Android app is out (`android-v1`), and step 12's rebuild is finished (#94–#113). Only step 13 is open, and it waits for Po to say go. On `next` (16 December 2026): fortune telling removed, three sections prepared and waiting for content (herbs and remedies, charms, places to pray), five more as placeholders. Herbs and remedies filled in on `next` the same day (44 herbs, 12 remedies; then 68 herbs and 22 remedies after the European folk herbs), then places to pray (65 places, by topic); charms still wait for content. `main`'s combined arts (step 8f) and its fortune-telling removal were merged into `next` the same day. Next: ask Po which stones come first.
 - 17 December 2026: herbs and remedies scrapped on `next` at Po's request ("I want it to be 100% สายมู"), so the test version is only about fortune and faith: Destiny, Charms, Places to pray and the five planned sections.
