@@ -28,11 +28,6 @@ const EN: PlannedWords = {
       note: 'A feng shui compass, moving day, and where to put things',
       about: 'A feng shui compass that uses the phone to read which way the house faces, good days to move in, where to put the bed, the front door and the shrine, and plants for the home.',
     },
-    festivals: {
-      name: 'Festivals and offerings',
-      note: 'What to do and offer on each festival',
-      about: 'What to do and what to offer at Songkran, Chinese New Year, Loy Krathong, the Hungry Ghost month and the days for remembering ancestors.',
-    },
   },
 }
 
