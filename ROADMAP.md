@@ -18,7 +18,7 @@ This is the project's pipeline: the remaining work, split into separate jobs, ea
 |---|---|---|---|---|
 | J1 | Charms: stones and gems | `next` | Po's yes on the first list of stones (the job's first step asks) | Open |
 | J2 | Charms: make your own lucky bracelet | `next` | J1 | Waiting for J1 |
-| J3 | Places to pray: add Po's research | `next` | Po's Deep Research file | Waiting for Po |
+| J3 | Places to pray: add Po's research | `next` | Po's Deep Research file | Done (#128) |
 | J4 | Dream meanings (ทำนายฝัน) | `next` | Nothing | Open |
 | J5 | Signs and everyday beliefs (ลางบอกเหตุ) | `next` | Nothing | Open |
 | J6 | Lucky names and numbers (ชื่อมงคล เบอร์มงคล ทะเบียนรถ) | `next` | Nothing | Open |
@@ -57,13 +57,11 @@ Several chats can work at once. Two jobs on `next` can both touch `src/sections/
 
 - **J1 Charms: stones and gems.** Po hasn't yet chosen which stones come first, so start by proposing a first list to Po and wait for a yes. Suggested list: about 30 of the stones best known in Thai, Chinese and Western crystal beliefs, such as rose quartz, amethyst, citrine, tiger's eye, jade, black obsidian, the nine gems of นพรัตน์, and the colour and stone for each birth weekday. Then fill `src/sections/charms/data.ts`. For each stone give what each tradition says it brings, which zodiac sign, weekday or element it goes with, how to care for it and how to cleanse it, and its sources, keeping belief apart from fact as the places did. The section's types, page, filters and empty state are already built (HANDOVER "Sections on next").
 - **J2 Charms: make your own lucky bracelet.** Do this after J1. Write a step-by-step guide that picks stones and colours from the person's chart (the app already works out lucky colours and elements, step 8c), with metric bead sizes and lengths, and what each tradition says about which wrist and when to wear it.
-- **J3 Places to pray: add Po's research.** This waits for Po's Google Deep Research file.
-  - Fact-check each new place or detail against a named source before adding it to `src/sections/pray/` (`thailand.ts`, `asia.ts`, `sources.ts`).
-  - Several things from the first pass are still open:
-    - the visiting tips that have no source yet;
-    - two missing topics: house and land, and visas and moving abroad;
-    - 10 places that were left out for lack of sources;
-    - the map links, which search by name rather than by exact location.
+- **J3 Places to pray: add Po's research.** Done (#128), 17 December 2026, from Po's Deep Research file "Sacred Prayer Sites Across Asia" (251 places). Every source page the file cites was opened again; a place went in only if its own source names it and says what people ask for there.
+  - 68 new places, so 133 in all: 23 in Bangkok and the centre (`thailandCentral.ts`), 17 in the east (`thailandEast.ts`), 15 in the north, Isan and the south (`thailandRegions.ts`), 13 in Vietnam, Singapore, Indonesia, China, Hong Kong, Macau, Taiwan, Japan and Korea (`asiaMore.ts`). Macau is a new country. One of the 68, Wat Khao Mai Daeng in Sriracha (blessing land deeds for sale), comes from a 2023 Pattaya Mail report rather than the file.
+  - Three new topics: house and land, visas and going abroad, and charm and being liked (เมตตามหานิยม). Ten Bangkok temples and shrines now list visas, from two New Step pages for work-and-travel students.
+  - 40 of the old places gained the file's sources and a street address, and the map link now searches for the address when there is no checked position. The CentralWorld shrine now says that some guides call its figure Sadashiva and point to Empire Tower for the Trimurti.
+  - Left out, for a later pass if Po wants: 139 places in the file whose pages don't name them or don't say what people ask for (mostly sights such as Borobudur or the White Temple, listed only for "merit"); the house-and-land places that only a Pantip thread names (Wat Saket's city navel, Guan Yu at Khlong San, Chao Pho Khao Yai on Ko Si Chang, the Erawan Museum), because Pantip couldn't be opened from here; and exact map positions, which the file doesn't give (only Angkor Wat, which was left out).
 - **J4 Dream meanings (ทำนายฝัน).** Turn the placeholder into a real section: one folder in `src/sections/`, then take it out of `planned`. Cover common dreams and what Thai, Chinese and Western dream books say each one means, plus the lucky numbers Thai books give. Name each book. Keep it in plain words, with no fear-mongering.
 - **J5 Signs and everyday beliefs (ลางบอกเหตุ).** Turn the placeholder into a real section. Cover everyday omens (a twitching eye, a lizard's call, a crow, a sneeze and so on) and what each tradition says, with sources, plus what people do to undo a bad sign.
 - **J6 Lucky names and numbers (ชื่อมงคล เบอร์มงคล ทะเบียนรถ).** Turn the placeholder into a real section.
