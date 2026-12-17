@@ -35,6 +35,10 @@
 </label>
 </div>
 </div>
+<div class="print-offer">
+<button class="btn">Print my year</button>
+<span class="small muted">One page for the whole year to print or save as a PDF: the year at a glance, how to use your elements, and every month day by day.</span>
+</div>
 <div class="ya-filter" role="group" aria-label="Arts to show">
 <span class="small muted">Show:</span>
 <button class="person-chip active" aria-pressed="true">Bazi</button>
@@ -1975,6 +1979,10 @@
 </select>
 </label>
 </div>
+</div>
+<div class="print-offer">
+<button class="btn">Print my year</button>
+<span class="small muted">One page for the whole year to print or save as a PDF: the year at a glance, how to use your elements, and every month day by day.</span>
 </div>
 <div class="ya-filter" role="group" aria-label="ศาสตร์ที่จะแสดง">
 <span class="small muted">แสดง:</span>

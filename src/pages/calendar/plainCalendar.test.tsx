@@ -83,8 +83,10 @@ describe('calendar day cells in plain words', () => {
       it(`${art} (${lang}): every cell has an everyday word and no term on its own`, () => {
         savePeople()
         localStorage.setItem('bazi.calendarArt', art)
+        localStorage.setItem('bazi.calendarView.v1', 'arts')
         const html = inLang(lang, () => renderToString(<CalendarPage />))
         localStorage.removeItem('bazi.calendarArt')
+        localStorage.removeItem('bazi.calendarView.v1')
         const cs = cells(html)
         expect(cs.length).toBeGreaterThan(27)
         for (const c of cs) {

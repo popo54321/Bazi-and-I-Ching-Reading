@@ -20,7 +20,9 @@ import { artsFor, load as loadToday, weekdayOf, ymdOfIso } from '../today/dayPar
 import { dayAgree } from '../../calendar/gooddays/agree.ts'
 import { BANGKOK } from '../../core/time/index.ts'
 import { PURPOSES } from '../../calendar/purposes.ts'
-import { AGREE_WORDS } from '../../core/agree/index.ts'
+import { AGREE_WORDS, type RowResult } from '../../core/agree/index.ts'
+import PlainMonth from './PlainMonth.tsx'
+import { PLANNER_WORDS } from '../../planner/words.ts'
 import { CALENDAR_PAGE_WORDS as W } from './words.ts'
 import { pick as pickWords } from '../../i18n/lang.ts'
 
@@ -28,7 +30,15 @@ import { pick as pickWords } from '../../i18n/lang.ts'
 const ARTS = ART_IDS.map((id) => ({ id, ...ART_BASE[id].names.calendar }))
 const isArt = (v: string | null): v is ArtId => ARTS.some((a) => a.id === v)
 
+type View = 'plain' | 'arts'
+const loadView = (): View => (read(KEYS.calendarView) === 'arts' ? 'arts' : 'plain')
+
 export default function CalendarPage() {
+  const [view, setViewState] = useState<View>(loadView)
+  const setView = (v: View) => {
+    setViewState(v)
+    write(KEYS.calendarView, v)
+  }
   const [art, setArt] = useState<ArtId>(() => {
     const v = read(KEYS.calendarArt)
     return isArt(v) ? v : 'bazi'
@@ -37,7 +47,7 @@ export default function CalendarPage() {
     setArt(a)
     write(KEYS.calendarArt, a)
   }
-  usePageArt(art)
+  usePageArt(view === 'arts' ? art : null)
   const Calendar = ART_CALENDARS[art]
   const [lang] = useLang()
   const family = familyOf(groupOfArt(art))
@@ -47,14 +57,33 @@ export default function CalendarPage() {
   // detail. Closing it leaves a button to open it again; tapping a day opens it.
   // Page state only: nothing new is saved.
   const [closed, setClosed] = useState(false)
-  const split = useSplitDays(lang)
+  const heads = useDayHeads(lang)
   const day: CalendarDayHook = {
     onPick: () => setClosed(false),
     panel: (iso) => <DayPanel iso={iso} open={!closed} setOpen={(o) => setClosed(!o)} lang={lang} />,
-    mark: split.mark,
+    mark: heads.mark,
   }
+  const pw = pickWords(PLANNER_WORDS, lang)
+  const switcher = (
+    <div className="plan-view-switch" role="group">
+      <button className={`person-chip${view === 'plain' ? ' active' : ''}`} aria-pressed={view === 'plain'} onClick={() => setView('plain')}>
+        {pw.viewPlain}
+      </button>
+      <button className={`person-chip${view === 'arts' ? ' active' : ''}`} aria-pressed={view === 'arts'} onClick={() => setView('arts')}>
+        {pw.viewArts}
+      </button>
+    </div>
+  )
+  if (view === 'plain')
+    return (
+      <>
+        {switcher}
+        <PlainMonth head={heads.head} />
+      </>
+    )
   return (
     <>
+      {switcher}
       <div className="cal-groups">
         <span className="small muted">{pickWords(W, lang).calendarOf}</span>
         {FAMILIES.map((f) => (
@@ -81,12 +110,13 @@ export default function CalendarPage() {
 }
 
 /**
- * Which days the traditions disagree on, for the two-colour corner. Each day is read as the
- * "Your day" panel reads it (the Today tab's purpose, place, hours and arts), for the person in the
- * header, a few days at a time after the calendar is drawn, so the month shows at once and the
- * corners follow. A day the user's own tradition settles gets no corner.
+ * Every tradition's combined result for each day the page shows: the two-colour corner on the art
+ * calendars (days the traditions disagree on) and the badge on "For you, in plain words". Each day is
+ * read as the "Your day" panel reads it (the Today tab's purpose, place, hours and arts), for the
+ * person in the header, a few days at a time after the calendar is drawn, so the month shows at once
+ * and the results follow. A split the user's own tradition settles gets no corner.
  */
-function useSplitDays(lang: 'en' | 'th') {
+function useDayHeads(lang: 'en' | 'th') {
   const who = usePerson()
   const [own] = useTradition()
   const [, bump] = useState(0)
@@ -94,16 +124,21 @@ function useSplitDays(lang: 'en' | 'th') {
   const saved = loadToday()
   const place = saved.place === 'birth' && who?.birthPlace ? who.birthPlace : BANGKOK
   const purpose = PURPOSES.find((p) => p.id === saved.purpose) ?? PURPOSES[0]
-  const keyOf = (iso: string) => `split|${iso}|${purpose.id}|${place.name}|${saved.waking}|${saved.hidden.join(',')}|${own}`
-  const cache = memoBy(person, 'splitDays', () => new Map<string, boolean>())
+  const keyOf = (iso: string) => `head|${iso}|${purpose.id}|${place.name}|${saved.waking}|${saved.hidden.join(',')}|${own}|${lang}`
+  const cache = memoBy(person, 'dayHeads', () => new Map<string, RowResult | null>())
   const asked: string[] = []
-  const mark = (iso: string) => {
+  /** The day's combined result: undefined while it is still being worked out, null when no art has a view. */
+  const head = (iso: string): RowResult | null | undefined => {
     const k = keyOf(iso)
     if (!cache.has(k)) {
       asked.push(iso)
       return undefined
     }
-    return cache.get(k) ? 'agree-split' : undefined
+    return cache.get(k)
+  }
+  const mark = (iso: string) => {
+    const h = head(iso)
+    return h && h.raw === 'split' && !h.settledBy ? 'agree-split' : undefined
   }
   useEffect(() => {
     if (!asked.length) return
@@ -114,8 +149,7 @@ function useSplitDays(lang: 'en' | 'th') {
       for (const iso of todo.splice(0, 3)) {
         const date = ymdOfIso(iso)
         const arts = artsFor(iso, purpose.id, place, saved.waking, person, lang).filter((a) => !saved.hidden.includes(a.art))
-        const head = arts.length ? dayAgree({ date, iso, weekday: weekdayOf(date), purpose, person, place, daytimeOnly: saved.waking, lang }, arts, { own }).head : null
-        cache.set(keyOf(iso), !!head && head.raw === 'split' && !head.settledBy)
+        cache.set(keyOf(iso), arts.length ? dayAgree({ date, iso, weekday: weekdayOf(date), purpose, person, place, daytimeOnly: saved.waking, lang }, arts, { own }).head : null)
       }
       if (todo.length) setTimeout(step, 0)
       else bump((n) => n + 1)
@@ -126,7 +160,7 @@ function useSplitDays(lang: 'en' | 'th') {
       clearTimeout(t)
     }
   })
-  return { mark }
+  return { head, mark }
 }
 
 const WEEKDAYS: { en: string; th: string }[] = [

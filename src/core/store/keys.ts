@@ -20,6 +20,8 @@ export const KEYS = {
   groupOpen: 'bazi.groupOpen.v1',
   // Calendars
   calendarArt: 'bazi.calendarArt',
+  /** The Calendar tab's view: 'plain' (your month in plain words, the default) or 'arts' (each art's calendar). Added 17 December 2026 (J15). */
+  calendarView: 'bazi.calendarView.v1',
   calendarSettings: 'bazi-calendar-settings',
   thaiCalendar: 'bazi.thaiCalendar',
   westernCalendar: 'bazi.westernCalendar',

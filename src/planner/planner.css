@@ -1,0 +1,106 @@
+/* "Your month in plain words" and "Print my year" (ROADMAP J15). */
+.plan-view-switch { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.75rem; }
+.plan-month { margin-bottom: 1rem; }
+.plan-month h3 { margin: 0 0 0.25rem; }
+.plan-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0.5rem 0; }
+.plan-nav select { max-width: 100%; }
+
+/* Phones: one day per row, no weekday header, no blanks before the 1st. */
+.plan-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.plan-wdh, .plan-blank { display: none; }
+.plan-day { display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border: 1px solid var(--border); border-left: 5px solid var(--border); border-radius: 6px; background: var(--card); min-width: 0; }
+.plan-day.v-favourable { border-left-color: var(--wood); }
+.plan-day.v-challenging { border-left-color: var(--fire); }
+.plan-day p { margin: 0; line-height: 1.3; }
+.plan-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem; }
+.plan-date { font-weight: 700; font-size: 1.1rem; }
+.plan-wd { color: var(--muted); font-size: 0.8rem; }
+.plan-kind { font-weight: 700; font-size: 0.85rem; }
+.plan-kind.good, .plan-brings .good { color: var(--wood); }
+.plan-kind.bad, .plan-brings .bad { color: var(--fire); }
+.plan-grade { margin-left: auto; font-size: 0.72rem; }
+.plan-brings { font-size: 0.85rem; }
+.plan-links { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.plan-link { font-size: 0.72rem; font-weight: 700; padding: 0 0.35rem; border-radius: 0.5rem; border: 1px solid currentColor; }
+.plan-link.clash { color: var(--fire); }
+.plan-link.friend { color: var(--wood); }
+.plan-tip { font-size: 0.82rem; }
+.plan-foot { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; font-size: 0.75rem; color: var(--muted); }
+.plan-colours { display: inline-flex; align-items: center; gap: 3px; }
+.plan-dot { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 1px solid var(--border); }
+.plan-term { font-size: 0.65rem; color: var(--muted); font-family: var(--cjk); }
+
+/* Wide screens: a seven-column month. */
+@media (min-width: 900px) {
+  .plan-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .plan-wdh { display: block; text-align: center; font-weight: 700; font-size: 0.8rem; color: var(--muted); }
+  .plan-blank { display: block; }
+  .plan-day { border-left-width: 1px; padding: 4px 5px; }
+  .plan-day.v-favourable { box-shadow: inset 0 -4px 0 var(--wood); border-left-color: var(--border); }
+  .plan-day.v-challenging { box-shadow: inset 0 -4px 0 var(--fire); border-left-color: var(--border); }
+  .plan-wd { display: none; }
+  .plan-grade { margin-left: 0; }
+  .plan-tip, .plan-brings { font-size: 0.72rem; }
+  .plan-kind { font-size: 0.75rem; }
+}
+
+.plan-best ul { margin: 0.25rem 0 0; padding-left: 1.2rem; }
+.plan-best h4 { margin: 0.75rem 0 0; }
+.plan-how { margin-top: 0.5rem; }
+.plan-how ul { margin: 0.25rem 0 0; padding-left: 1.2rem; }
+
+/* The element guide card on Readings. */
+.el-guide .el-block { border-left: 5px solid var(--border); padding: 0.25rem 0 0.25rem 0.75rem; margin: 0.75rem 0; }
+.el-guide .el-block.helps { border-left-color: var(--wood); }
+.el-guide .el-block.less { border-left-color: var(--fire); }
+.el-guide .el-block h4 { margin: 0 0 0.25rem; }
+.el-guide dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.15rem 0.75rem; margin: 0; }
+.el-guide dt { font-weight: 700; }
+.el-guide dd { margin: 0; }
+@media (max-width: 520px) {
+  .el-guide dl { grid-template-columns: minmax(0, 1fr); }
+  .el-guide dd { margin-bottom: 0.3rem; }
+}
+
+/* Print my year. */
+.print-year .print-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.5rem 0 1rem; }
+.print-year .print-section { margin-bottom: 1.5rem; }
+.print-year .print-month-out { margin: 0.25rem 0 0.5rem; }
+.print-year .print-cover h2 { margin-bottom: 0.25rem; }
+
+@media print {
+  @page { size: A4 landscape; margin: 8mm; }
+  body.printing-year .app { padding: 0; max-width: none; }
+  html, body { background: #fff !important; }
+  body.printing-year .app-header,
+  body.printing-year .app-footer,
+  body.printing-year .no-print { display: none !important; }
+  .print-year .print-actions { display: none; }
+  .print-year .print-month { break-before: page; }
+  .print-year .card { box-shadow: none; }
+  .plan-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+  .plan-wdh { display: block; text-align: center; font-weight: 700; font-size: 8pt; }
+  .plan-blank { display: block; }
+  .plan-wd { display: none; }
+  .plan-day { padding: 1px 3px 3px; gap: 0; border-left-width: 1px; break-inside: avoid; }
+  .plan-day p { line-height: 1.15; }
+  .print-year .print-month h3 { font-size: 13pt; margin: 0; }
+  .print-year .print-month-out { font-size: 8pt; margin: 0 0 2pt; }
+  .print-year .plan-best { font-size: 8pt; }
+  .print-year .plan-best h4 { margin: 2pt 0 0; display: inline; }
+  .print-year .plan-best ul { display: inline; padding: 0; }
+  .print-year .plan-best li { display: inline; margin-left: 0.6rem; }
+  .plan-day.v-favourable { box-shadow: inset 0 -3px 0 var(--wood); }
+  .plan-day.v-challenging { box-shadow: inset 0 -3px 0 var(--fire); }
+  .plan-date { font-size: 9pt; }
+  .plan-kind, .plan-brings, .plan-link, .plan-grade { font-size: 6.8pt; }
+  .plan-tip, .plan-foot { font-size: 6.3pt; }
+  .plan-term { display: none; }
+  .plan-dot { width: 6pt; height: 6pt; }
+  .plan-grid, .plan-day, .plan-dot, .plan-link { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  details.plan-how { display: none; }
+}
+
+.print-offer { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.5rem 0 1rem; }
+.print-glance { padding-left: 1.2rem; }
+.print-glance li { margin-bottom: 0.2rem; }

@@ -35,6 +35,7 @@ npm run build    # production build
 - `src/mascot/` – the Holy Moo cow, drawn as SVG in three poses; `scripts/make-icons.ts` draws the app icons from it
 - `src/pages/today/` – the Today tab; `src/yearahead/` and `src/match/` – the Year ahead and Compatibility engines (their pages are in `src/pages/`)
 - `src/sections/` – the sections registry; `src/sections/charms/` and `pray/` hold each section's data and its types, and `src/pages/shelf/` the parts their pages share; `src/sections/planned/` – the five planned sections
+- `src/planner/` – your year in plain words: the Calendar's plain month grid, the "Using your elements" card and "Print my year"
 - `src/learn/` – the About the arts articles list and types (the page is `src/pages/learn/`)
 - `src/install/` – the Install the app button
 - `src/shared/settings.ts` – settings shared by every page (the 23:00 day rule)

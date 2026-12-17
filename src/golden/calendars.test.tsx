@@ -100,9 +100,11 @@ describe('golden: calendar pages', () => {
     it(`${art} page, December 2026`, async () => {
       savePeople()
       localStorage.setItem('bazi.calendarArt', art)
+      localStorage.setItem('bazi.calendarView.v1', 'arts')
       const out: string[] = []
       for (const lang of LANGS) out.push(head(lang), htmlLines(inLang(lang, () => renderToString(<CalendarPage />))))
       localStorage.removeItem('bazi.calendarArt')
+      localStorage.removeItem('bazi.calendarView.v1')
       await expect(out.join('\n')).toMatchFileSnapshot(`__snapshots__/page-calendar-${art}.html.txt`)
     })
   }

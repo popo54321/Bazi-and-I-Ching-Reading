@@ -6,7 +6,8 @@ import FamilyPage from './FamilyPage.tsx'
 import { FAMILIES, familyOf, groupOfArt, useGroupChoice } from '../../systems/groups.ts'
 import { GROUP_THEME, groupThemeStyle } from '../../systems/themes.ts'
 import { usePageArt } from '../../systems/pageTheme.ts'
-import { tr, getLang, pick } from '../../i18n/lang.ts'
+import { tr, getLang, pick, useLang } from '../../i18n/lang.ts'
+import { ElementGuideCard } from '../../planner/ElementGuide.tsx'
 import { personLuck } from '../../lucky/forPerson.ts'
 import { LuckList } from '../../lucky/LuckView.tsx'
 import LifePeriodsView from '../../lifeperiods/LifePeriodsView.tsx'
@@ -18,10 +19,11 @@ export default function ReadPage({ onEdit }: { onEdit: () => void }) {
   const result = usePersonChart()
   const { person, index } = result
   const [choice, choose, clearFocus] = useGroupChoice()
+  const [lang] = useLang()
   const name = person.form.name.trim() || undefined
   const family = choice.group ? familyOf(choice.group) : null
   // Lucky colours and Life periods are views across every art, so they take the place of the family page.
-  const [view, setView] = useState<'arts' | 'luck' | 'periods'>('arts')
+  const [view, setView] = useState<'arts' | 'luck' | 'elements' | 'periods'>('arts')
   const luck = view === 'luck'
   const across = view !== 'arts'
   usePageArt(!across && family ? GROUP_THEME[family.groups[0]] : null)
@@ -55,6 +57,9 @@ export default function ReadPage({ onEdit }: { onEdit: () => void }) {
           <button className={`person-chip${luck ? ' active' : ''}`} onClick={() => setView('luck')}>
             {pick(W).luckyTitle}
           </button>
+          <button className={`person-chip${view === 'elements' ? ' active' : ''}`} onClick={() => setView('elements')}>
+            {pick(W).elementsTitle}
+          </button>
           <button className={`person-chip${view === 'periods' ? ' active' : ''}`} onClick={() => setView('periods')}>
             {pick(W).lifePeriods}
           </button>
@@ -69,6 +74,7 @@ export default function ReadPage({ onEdit }: { onEdit: () => void }) {
           <LuckList list={lucky} />
         </div>
       )}
+      {view === 'elements' && result.view && <ElementGuideCard person={result.view.views} lang={lang} />}
       {view === 'periods' && result.chart && <LifePeriodsView chart={result.chart} />}
       {!across && family === null && <SystemsPage onPick={(id) => choose(groupOfArt(id), id)} onPickGroup={(g) => choose(g)} />}
       {!across && family && choice.group && result.chart && (
