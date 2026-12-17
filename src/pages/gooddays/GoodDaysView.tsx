@@ -2,7 +2,7 @@
 // range, each art's reasons and hours, and a calendar file of the days picked.
 // The parts are in this folder: ArtPicker, SearchControls, SearchNotes, DayCard
 // (with ArtBlock and AlmanacDetails), CalendarFileCard and SchoolsNote.
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { ArtId } from '../../arts/types.ts'
 import '../../calendar/calendar.css'
 import './gooddays.css'
@@ -24,6 +24,7 @@ import { timesPlace, type TimesChoice } from './timesPlace.ts'
 import { dayEvents, type EventShape } from './calendarFile.ts'
 import { downloadIcs, toIcs } from './ics.ts'
 import { KEYS, write } from '../../core/store/index.ts'
+import { askedGoodDaysPurpose, clearGoodDaysPurpose } from './handoff.ts'
 import { MAX_ALL, MAX_ONE, artsOf, loadArt, today, type Choice, type SortBy, type When } from './choices.ts'
 import ArtPicker from './ArtPicker.tsx'
 import SearchControls from './SearchControls.tsx'
@@ -47,7 +48,12 @@ export default function GoodDaysView() {
     setArtState(a)
     write(KEYS.goodDaysArt, a) // storage full or blocked: the choice still holds for this visit
   }
-  const [purposeId, setPurposeId] = useState('contract')
+  // Another page (Home) can ask for a purpose; it must be one Good days knows.
+  const [purposeId, setPurposeId] = useState(() => {
+    const asked = askedGoodDaysPurpose()
+    return asked && purposeById(asked) ? asked : 'contract'
+  })
+  useEffect(clearGoodDaysPurpose, [])
   const [from, setFrom] = useState(today)
   // Kept as typed text, so the box can be emptied and retyped (a number state turned an empty box into 0).
   const [daysText, setDaysText] = useState('30')

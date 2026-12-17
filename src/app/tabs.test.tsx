@@ -14,12 +14,12 @@ import { SECTIONS, TAB_ORDER } from '../sections/registry.ts'
 import { ORDER } from '../arts/base.ts'
 import { ATLAS_LOOK } from '../systems/pageTheme.ts'
 
-const ORDER_EN = ['Home', 'Today', 'Readings', 'Year ahead', 'Compatibility', 'Good days', 'Calendar', 'Charms', 'Places to pray', 'About the arts', 'Birth details', 'Export']
-const ORDER_TH = ['หน้าแรก', 'วันนี้', 'อ่านดวง', 'ปีข้างหน้า', 'ดวงสมพงษ์', 'หาฤกษ์', 'ปฏิทิน', 'เครื่องราง', 'ที่ขอพร', 'เกี่ยวกับศาสตร์', 'ข้อมูลเกิด', 'ส่งออก']
+const ORDER_EN = ['Home', 'Today', 'Readings', 'Year ahead', 'Compatibility', 'Good days', 'Calendar', 'Charms', 'Places to pray', 'Lucky home', 'About the arts', 'Birth details', 'Export']
+const ORDER_TH = ['หน้าแรก', 'วันนี้', 'อ่านดวง', 'ปีข้างหน้า', 'ดวงสมพงษ์', 'หาฤกษ์', 'ปฏิทิน', 'เครื่องราง', 'ที่ขอพร', 'บ้านมงคล', 'เกี่ยวกับศาสตร์', 'ข้อมูลเกิด', 'ส่งออก']
 /** The tabs with a header button, in order. */
-const IDS = ['home', 'today', 'read', 'year', 'match', 'gooddays', 'calendar', 'charms', 'pray', 'learn', 'people', 'export']
+const IDS = ['home', 'today', 'read', 'year', 'match', 'gooddays', 'calendar', 'charms', 'pray', 'house', 'learn', 'people', 'export']
 /** The planned sections: a page and a home tile each, but no header button. */
-const PLANNED = ['dreams', 'signs', 'names', 'house', 'festivals']
+const PLANNED = ['dreams', 'signs', 'names', 'festivals']
 const IN_HEADER = () => TABS.filter((t) => t.header !== false)
 
 describe('tabs from the registry', () => {
@@ -53,7 +53,7 @@ describe('tabs from the registry', () => {
     expect(tabOf('nonsense').id).toBe(HOME)
   })
   it('lists the sections and their arts', () => {
-    expect(SECTIONS.map((s) => s.id)).toEqual(['charts', 'charms', 'pray', ...PLANNED])
+    expect(SECTIONS.map((s) => s.id)).toEqual(['charts', 'charms', 'pray', 'house', ...PLANNED])
     expect(SECTIONS[0].arts).toEqual(ORDER.culture)
     for (const s of SECTIONS.slice(1)) expect(s.arts).toEqual([])
     expect(SECTIONS.filter((s) => s.placeholder).map((s) => s.id)).toEqual(PLANNED)
