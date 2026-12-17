@@ -67,6 +67,7 @@ describe('calendars render in their theme', () => {
   for (const art of GROUPS.flatMap((g) => g.arts)) {
     it(art, () => {
       mem.set('bazi.calendarArt', art)
+      mem.set('bazi.calendarView.v1', 'arts')
       const html = renderToString(<CalendarPage />)
       expect(html).toContain('cal-theme')
     })

@@ -11,7 +11,7 @@ import type { YMD } from '../../core/time/index.ts'
 
 // ---------- Chinese: the five elements ----------
 
-const ELEMENT_COLOURS: Record<Element, Swatch[]> = {
+export const ELEMENT_COLOURS: Record<Element, Swatch[]> = {
   Wood: [sw('#2f8a4f', 'green', 'เขียว'), sw('#2c7a7b', 'teal', 'เขียวอมฟ้า')],
   Fire: [sw('#c8312b', 'red', 'แดง'), sw('#e07fa8', 'pink', 'ชมพู'), sw('#6b3fa0', 'purple', 'ม่วง')],
   Earth: [sw('#d9b13b', 'yellow', 'เหลือง'), sw('#8a5a2b', 'brown', 'น้ำตาล'), sw('#d8c8a8', 'beige', 'ครีม')],
@@ -20,7 +20,7 @@ const ELEMENT_COLOURS: Record<Element, Swatch[]> = {
 }
 /** The 河圖 (Yellow River Map) numbers of each element. */
 const ELEMENT_NUMBERS: Record<Element, number[]> = { Water: [1, 6], Fire: [2, 7], Wood: [3, 8], Metal: [4, 9], Earth: [5, 0] }
-const ELEMENT_NAME: Record<Element, Tr> = {
+export const ELEMENT_NAME: Record<Element, Tr> = {
   Wood: { en: 'Wood', th: 'ไม้' }, Fire: { en: 'Fire', th: 'ไฟ' }, Earth: { en: 'Earth', th: 'ดิน' }, Metal: { en: 'Metal', th: 'ทอง' }, Water: { en: 'Water', th: 'น้ำ' },
 }
 const controlledBy = (e: Element) => (Object.keys(CONTROLS) as Element[]).find((k) => CONTROLS[k] === e)!

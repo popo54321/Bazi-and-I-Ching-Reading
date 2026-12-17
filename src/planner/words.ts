@@ -1,0 +1,62 @@
+// English words for "Your month in plain words" and "Print my year" (ROADMAP J15). Thai: words.th.ts.
+import type { PlannerWords } from './words.types.ts'
+import { TH } from './words.th.ts'
+
+const EN: PlannerWords = {
+  tip: {
+    建: 'Start plans, apply for things and meet senior people. Don’t dig or break ground.',
+    除: 'Clear clutter, pay off debts and finish old jobs. Don’t lend money or marry today.',
+    满: 'Stock up, save and make offerings. Don’t take up a new post or go to court.',
+    平: 'Fine for repairs and routine work. Keep big openings for another day.',
+    定: 'Sign contracts, settle deals and hire people. Skip lawsuits and long trips.',
+    执: 'Firm up plans, build and plant. Don’t move house or open a shop.',
+    破: 'Only for breaking up the old. Put off weddings, moves, contracts and openings.',
+    危: 'Work quietly and carefully. Stay off heights and boats, and take no risky bets.',
+    成: 'Good for almost anything: a wedding, a move, opening a business, starting school. Stay out of court.',
+    收: 'Collect money you are owed, buy and store things. Don’t start medical treatment.',
+    开: 'Open, launch, start a job or a course, move in. A good day to begin.',
+    闭: 'Rest, save and wrap things up. Don’t open anything, travel or start treatment.',
+  },
+  brings: (w) => `Brings: ${w}`,
+  you: { good: 'Good for you', bad: 'Hard for you' },
+  clash: { day: 'Clashes with you', year: 'Clashes with your year' },
+  friend: { day: 'On your side', year: 'Good for your year' },
+  direction: (d) => `Lucky way: ${d}`,
+  wear: 'Wear:',
+  together: 'All traditions:',
+  viewPlain: 'For you, in plain words',
+  viewArts: 'Each art’s calendar',
+  title: (m, y) => `Your month: ${m} ${y}`,
+  intro: (n) =>
+    `Every day of the month for ${n}: what kind of day it is, what it brings you and what to do. Green days suit you and red days take more effort. The badge shows what all the traditions say about the day once it has been worked out.`,
+  noPerson: 'Enter your birth details on the Birth details tab to see your own month.',
+  prevMonth: 'Previous month',
+  nextMonth: 'Next month',
+  thisMonth: 'This month',
+  best: 'Best days this month',
+  noBest: 'No day this month is good for you without a clash or a no-new-starts day. Pick from the green days above.',
+  key: 'Green: good for you. Red: hard for you. “Clashes” marks a day at odds with your birth year or birth day: go easy and leave big decisions for another day.',
+  keyBadge: 'The badge is every tradition together, worked out as on the Today tab. To see why, open the day in Each art’s calendar and tap it.',
+  howTitle: 'Where this comes from',
+  how: [
+    'The kind of day and its tip come from the twelve day officers of the Chinese almanac (建除十二神).',
+    'What the day brings is the day’s first character against your own element (十神, the Ten Gods).',
+    'Good or hard for you is the day weighed against the elements your chart needs (用神).',
+    'Clashes and friendly days compare the day with the animal of your birth year and your birth day (六冲, 六合, 三合).',
+    'The lucky way is the almanac’s direction of the joy god (喜神), and the colours are your Chinese colours for the day.',
+  ],
+  printButton: 'Print my year',
+  printHelp: 'One page for the whole year to print or save as a PDF: the year at a glance, how to use your elements, and every month day by day.',
+  printNow: 'Print or save as PDF',
+  back: 'Back to Year ahead',
+  preparing: (d, a) => `Working out the months: ${d} of ${a}…`,
+  printTitle: (n) => `${n}’s year`,
+  printFor: (f, t, b) => `${f} to ${t} · born ${b}`,
+  printHowTo: 'In the print window, choose “Save as PDF” as the printer to keep a file. Landscape pages fit the month grids best.',
+  yearAtAGlance: 'The year at a glance',
+  monthOutlook: 'The month for you, all traditions together:',
+  months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+  weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+}
+
+export const PLANNER_WORDS = { en: EN, th: TH }
