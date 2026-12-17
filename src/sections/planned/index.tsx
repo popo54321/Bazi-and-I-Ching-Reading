@@ -1,4 +1,4 @@
-// The five planned sections (Po asked, 16 December 2026): placeholders only. Each
+// The planned sections (Po asked, 16 December 2026): placeholders only. Each
 // has a tile on the home page and a page at its own address saying what it will
 // hold, but no header tab (header: false), so the header stays short on a phone.
 // When one is started it moves to a folder of its own, as HANDOVER "How to add a
@@ -32,5 +32,5 @@ function planned(id: PlannedId, icon: string): SectionModule {
   }
 }
 
-/** In Po's order: dreams, signs, lucky names and numbers, home, festivals. */
-export const PLANNED: readonly SectionModule[] = [planned('dreams', '💭'), planned('signs', '🦎'), planned('names', '🔢'), planned('house', '🏠'), planned('festivals', '🏮')]
+/** In Po's order: dreams, signs, home, festivals. Lucky names and numbers left on 17 December 2026 (J6, src/sections/names/). */
+export const PLANNED: readonly SectionModule[] = [planned('dreams', '💭'), planned('signs', '🦎'), planned('house', '🏠'), planned('festivals', '🏮')]

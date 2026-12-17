@@ -8,7 +8,7 @@ import type { Tr } from '../i18n/lang.ts'
 import type { PageLook } from '../systems/pageTheme.ts'
 
 /** The sections. 'fortune' (fortune telling) was removed on 16 December 2026 and 'herbs' (herbs and remedies) on 17 December 2026; never reuse either. */
-type SectionId = 'charts' | 'charms' | 'pray' | 'dreams' | 'signs' | 'names' | 'house' | 'festivals'
+type SectionId = 'charts' | 'charms' | 'pray' | 'names' | 'dreams' | 'signs' | 'house' | 'festivals'
 
 /** What the shell gives every tab's page. */
 export interface TabProps {

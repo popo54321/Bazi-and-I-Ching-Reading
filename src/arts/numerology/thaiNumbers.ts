@@ -39,7 +39,7 @@ export interface ThaiName {
 }
 
 /** Normalises นิคหิต + สระอา typed as two marks into สระอำ. */
-const norm = (s: string) => s.normalize('NFC').replace(/ํา/g, 'ำ')
+export const norm = (s: string) => s.normalize('NFC').replace(/ํา/g, 'ำ')
 
 export function thaiName(name: string): ThaiName | null {
   const words = norm(name)
@@ -64,7 +64,7 @@ export function thaiName(name: string): ThaiName | null {
 // ---------- กาลกิณี letters ----------
 
 /** Thai letters of each weekday planet in ทักษา. Group 1 (Sun) is all vowels and อ. */
-const PLANET_LETTERS: Record<S.DayPlanet, string> = {
+export const PLANET_LETTERS: Record<S.DayPlanet, string> = {
   1: 'อะาำิีึืุูเแโใไัฤฦ',
   2: 'กขฃคฅฆง',
   3: 'จฉชซฌญ',
@@ -73,6 +73,15 @@ const PLANET_LETTERS: Record<S.DayPlanet, string> = {
   6: 'ศษสหฬฮ',
   7: 'ดตถทธน',
   8: 'ยรลว',
+}
+
+/** The ทักษา group (the weekday planet) a Thai letter or vowel belongs to; undefined for tone marks and signs that no group holds. */
+export function letterGroup(ch: string): S.DayPlanet | undefined {
+  for (const k of Object.keys(PLANET_LETTERS)) {
+    const p = Number(k) as S.DayPlanet
+    if (PLANET_LETTERS[p].includes(ch)) return p
+  }
+  return undefined
 }
 
 export interface Kalakini {
@@ -130,7 +139,7 @@ export function plateCheck(input: string): PlateCheck | null {
   return { letters, digits, total }
 }
 
-const toArabic = (s: string) => s.replace(/[๐-๙]/g, (c) => String(c.charCodeAt(0) - 0x0e50))
+export const toArabic = (s: string) => s.replace(/[๐-๙]/g, (c) => String(c.charCodeAt(0) - 0x0e50))
 
 /** Normalise a pair to its smaller-first key, as pair tables list reversed pairs together. */
 export const pairKey = (p: string) => (p[0] <= p[1] ? p : p[1] + p[0])
