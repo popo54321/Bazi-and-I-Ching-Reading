@@ -2,5 +2,12 @@
 .install-steps { margin: 0.4rem 0 0; padding-left: 1.3rem; text-align: left; }
 .install-note { margin: 0.6rem 0; }
 .app-footer .install { margin: 0 0 0.6rem; }
-.android-download { margin: 0.6rem 0 0; }
-.android-download .install-note { margin: 0.3rem 0 0; }
+.app-card { margin-top: 1.5rem; }
+.app-card h3 { margin: 1.2rem 0 0.4rem; }
+.app-card-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0; }
+.app-card-row .btn { text-decoration: none; text-align: center; }
+.app-card-status { margin: 0.4rem 0; }
+.app-card-history { margin: 0.6rem 0; padding-left: 1.3rem; }
+.app-card-history > li { margin-bottom: 0.6rem; }
+.app-card-history ul { margin: 0.2rem 0 0; padding-left: 1.1rem; }
+.get-app-link { display: inline-block; margin: 0 0 0.6rem; font-weight: 600; }

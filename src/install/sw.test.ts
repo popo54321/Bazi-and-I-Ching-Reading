@@ -59,6 +59,11 @@ describe('offline worker', () => {
     expect(live.handles('https://example.com/x.js')).toBe(false)
   })
 
+  it('always fetches version.json from the network, so "Check for a new version" sees the newest build', () => {
+    expect(loadWorker('sw.js').handles('version.json?t=1')).toBe(false)
+    expect(loadWorker('next/sw.js?channel=next').handles('next/version.json')).toBe(false)
+  })
+
   it('live: leaves everything under next/ to the network or the test version', () => {
     const live = loadWorker('sw.js')
     expect(live.handles('next/', 'navigate')).toBe(false)
