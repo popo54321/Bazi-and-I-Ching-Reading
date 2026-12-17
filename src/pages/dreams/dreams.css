@@ -1,0 +1,18 @@
+/* Dream meanings: the search box, the lucky numbers and the folded notes. */
+.dream-filters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.dream-search input { width: 100%; min-width: 0; box-sizing: border-box; padding: 0.5rem 0.7rem; font: inherit; color: var(--text); border: 2px solid var(--moo-pink-mid); border-radius: 12px; background: var(--card); }
+.dream-search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.dreams-page .shelf-card-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.dream-numbers { margin-top: 0.6rem; padding: 0.5rem 0.7rem; border-radius: 10px; background: var(--moo-gold-soft); }
+.dream-numbers h4 { margin: 0 0 0.3rem; }
+.dream-numbers p { margin: 0.3rem 0 0; }
+.dream-number-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.7rem; }
+.dream-digits { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.dream-digit { min-width: 1.6rem; padding: 0.05rem 0.5rem; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; color: #5a4100; background: var(--card); border: 2px solid var(--moo-gold); border-radius: 999px; }
+.dream-lines { margin-top: 0.5rem; }
+.dream-lines summary { cursor: pointer; }
+.dream-lines ul { margin: 0.3rem 0 0; }
+.dream-about { display: grid; gap: 0.5rem; }
+.dream-about details > summary { cursor: pointer; }
+.dream-about ul, .dream-about p { margin: 0.4rem 0 0; }
+.dream-about li + li { margin-top: 0.3rem; }

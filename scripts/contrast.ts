@@ -292,12 +292,12 @@ async function main() {
         }
         if (mode === 'plain') {
           // Readings is the only page that changes with the reading mode; the rest are checked once.
-          for (const tab of ['home', 'today', 'year', 'match', 'people', 'export', 'dreams']) {
+          for (const tab of ['home', 'today', 'year', 'match', 'people', 'export', 'signs']) {
             await go(tab)
             await audit(tab)
           }
           // The list sections: the list, each switch (Make a bracelet), and the first entry opened.
-          for (const tab of ['charms', 'pray']) {
+          for (const tab of ['charms', 'pray', 'dreams']) {
             await go(tab)
             await audit(tab)
             await each('.shelf-switch button.secondary', async (l) => {

@@ -31,6 +31,7 @@
 .moo-tile-charts { border-color: var(--moo-pink-mid); }
 .moo-tile-charms { border-color: #ecd38a; }
 .moo-tile-pray { border-color: var(--moo-pink-mid); }
+.moo-tile-dreams { border-color: #c9b8ec; }
 .moo-tile-head { display: flex; align-items: center; gap: 0.9rem; }
 .moo-tile-head h3 { margin: 0; font-size: 1.5rem; color: var(--heading); }
 .moo-tile-head p { margin: 0.15rem 0 0; }
