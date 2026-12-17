@@ -23,7 +23,7 @@ This is the project's pipeline: the remaining work, split into separate jobs, ea
 | J5 | Signs and everyday beliefs (ลางบอกเหตุ) | `main` | Nothing | Taken, 17 December 2026 |
 | J6 | Lucky names and numbers (ชื่อมงคล เบอร์มงคล ทะเบียนรถ) | `main` | Nothing | Taken, 17 December 2026 |
 | J7 | Home (บ้านมงคล) | `main` | Nothing (add the link to the compass once J9 is done) | Taken, 17 December 2026 |
-| J8 | Festivals and offerings | `main` | Nothing | Taken, 17 December 2026 |
+| J8 | Festivals and offerings | `main` | Nothing | Done (#147) |
 | J9 | Feng shui compass (羅盤) | `main` | Nothing | Open |
 | J10 | Faster long exports | `main` | Nothing | Open |
 | J11 | Tidy old notes | `main` | Nothing | Open |
@@ -66,7 +66,7 @@ Several chats can work at once. Two section jobs can both touch `src/sections/re
   - Score a phone number and a car number plate by the common Thai methods (the digit sum and the pairs of digits). Name the method each score comes from.
   - Everything runs in the browser.
 - **J7 Home (บ้านมงคล).** Turn the placeholder into a real section: Thai house beliefs (spirit houses, the direction of the house, which day to move in) and Chinese ones (door direction, the kitchen, the bedroom). Link to the Flying Stars art for the house chart, and to J9's compass once that is built.
-- **J8 Festivals and offerings.** Turn the placeholder into a real section: the main Thai, Chinese, Indian and Japanese festivals of the year, with the dates worked out for each year, what to offer and what each festival is for. Link each festival to Good days where it fits.
+- **J8 Festivals and offerings.** Done (#147), 17 December 2026. 37 festivals: 9 Thai (Songkran, the five Buddhist days, Sart Thai, Kathin, Loy Krathong), 9 Chinese (as Thai Chinese families keep them, from the shopping and offering days of New Year to the Vegetarian Festival), 8 Hindu and 10 Japanese. Each says when it falls in everyday words, what it is for, what to offer, what people do and what to be careful about, with sources (all links opened). The dates are worked out for any year from 1889 to 2238: the Thai lunar calendar, the Chinese lunar calendar and solar terms, the Hindu lunar calendar for New Delhi by the almanac rules (checked against timeanddate.com's tables for 2021–2031, all eight festivals match), and Japan's fixed dates. 13 festivals have "Open Good days" buttons that start a search for the right purpose in the days around the festival (cleaning before New Year, ordination before the rains retreat, gold before Diwali, the grave visit at Qingming and Higan).
 
 **Other jobs on `main`**
 
@@ -90,7 +90,8 @@ Several chats can work at once. Two section jobs can both touch `src/sections/re
 - 17 December 2026, at Po's request: an "App and updates" card at the bottom of the home page, like Money Tracking's and Tally's, with the Android download, the Android download page, the iPhone web app, the version, Check for a new version and Update history (#136). The Android download used to show only in an Android browser.
 - 17 December 2026: J4 dream meanings is live, a real section in place of its placeholder (#146).
 - Po's rule from 17 December 2026: every pull request updates this file too (CLAUDE.md, "Keep the roadmap up to date").
-- Left: 10 of 15 jobs. Can start now: J9, J10, J11. Being worked on: J1, J5, J6, J7, J8. Waiting: J2 for J1, and J14 for Po to check the web app and the Android app on a real phone.
+- 17 December 2026: J8 festivals and offerings is a real section with 37 festivals and their dates for any year, and links to Good days (#147). It has a home tile but no header button, like the planned sections.
+- Left: 9 of 15 jobs. Can start now: J9, J10, J11. Being done in other chats: J1 (waiting for Po's yes on the stones), J5, J6, J7. Waiting: J2 for J1, and J14 for Po to check the web app and the Android app on a real phone.
 - Repository renamed from `Bazi-and-I-Ching-Reading` to `Destiny-Atlas` by Po on 15 December 2026. The build uses relative paths (`base: './'`), so the new address works with no change. Saved people stay in the browser under keys that start with `bazi.`; never rename those keys.
 - 16 December 2026: every step up to 12 is done (last: #115). Step 7 and 11's Android app is out (`android-v1`), and step 12's rebuild is finished (#94–#113). Only step 13 is open, and it waits for Po to say go. On `next` (16 December 2026): fortune telling removed, three sections prepared and waiting for content (herbs and remedies, charms, places to pray), five more as placeholders. Herbs and remedies filled in on `next` the same day (44 herbs, 12 remedies; then 68 herbs and 22 remedies after the European folk herbs), then places to pray (65 places, by topic); charms still wait for content. `main`'s combined arts (step 8f) and its fortune-telling removal were merged into `next` the same day. Next: ask Po which stones come first.
 - 17 December 2026: herbs and remedies scrapped on `next` at Po's request ("I want it to be 100% สายมู"), so the test version is only about fortune and faith: Destiny, Charms, Places to pray and the five planned sections.

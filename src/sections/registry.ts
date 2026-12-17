@@ -5,16 +5,18 @@ import { charts } from './charts/index.tsx'
 import { charms } from './charms/index.ts'
 import { pray } from './pray/index.ts'
 import { dreams } from './dreams/index.ts'
+import { festivals } from './festivals/index.ts'
 import { PLANNED } from './planned/index.tsx'
 import type { SectionModule } from './types.ts'
 
 /**
  * Po's order (16 December 2026): Destiny, Charms, Places to pray, then the
- * planned ones. Dream meanings was the first planned one, so it follows Places to
- * pray now that it is filled in (J4, 17 December 2026). Herbs and remedies were scrapped on 17 December 2026 at Po's
- * request, so every section is about fortune and faith.
+ * planned ones. Herbs and remedies were scrapped on 17 December 2026 at Po's
+ * request, so every section is about fortune and faith. Dream meanings (J4) and
+ * Festivals and offerings (J8), both 17 December 2026, left the planned list and
+ * come after Places to pray, in that order.
  */
-export const SECTIONS: readonly SectionModule[] = [charts, charms, pray, dreams, ...PLANNED]
+export const SECTIONS: readonly SectionModule[] = [charts, charms, pray, dreams, festivals, ...PLANNED]
 
 /**
  * The header's order (Po, 16 December 2026): home first, then today, then you
