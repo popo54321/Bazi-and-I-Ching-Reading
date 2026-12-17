@@ -16,14 +16,14 @@ This is the project's pipeline: the remaining work, split into separate jobs, ea
 
 | Job | What | Where | Needs first | Status |
 |---|---|---|---|---|
-| J1 | Charms: stones and gems | `main` | Po's yes on the first list of stones (the job's first step asks) | Open |
+| J1 | Charms: stones and gems | `main` | Po's yes on the first list of stones (the job's first step asks) | Taken, 17 December 2026 |
 | J2 | Charms: make your own lucky bracelet | `main` | J1 | Waiting for J1 |
 | J3 | Places to pray: add Po's research | `main` | Po's Deep Research file | Done (#128) |
 | J4 | Dream meanings (ทำนายฝัน) | `main` | Nothing | Open |
-| J5 | Signs and everyday beliefs (ลางบอกเหตุ) | `main` | Nothing | Open |
-| J6 | Lucky names and numbers (ชื่อมงคล เบอร์มงคล ทะเบียนรถ) | `main` | Nothing | Open |
+| J5 | Signs and everyday beliefs (ลางบอกเหตุ) | `main` | Nothing | Taken, 17 December 2026 |
+| J6 | Lucky names and numbers (ชื่อมงคล เบอร์มงคล ทะเบียนรถ) | `main` | Nothing | Taken, 17 December 2026 |
 | J7 | Home (บ้านมงคล) | `main` | Nothing | Done (#148) |
-| J8 | Festivals and offerings | `main` | Nothing | Open |
+| J8 | Festivals and offerings | `main` | Nothing | Taken, 17 December 2026 |
 | J9 | Feng shui compass (羅盤) | `main` | Nothing | Open |
 | J10 | Faster long exports | `main` | Nothing | Open |
 | J11 | Tidy old notes | `main` | Nothing | Open |
@@ -94,7 +94,7 @@ Several chats can work at once. Two section jobs can both touch `src/sections/re
 - 17 December 2026, at Po's request: an "App and updates" card at the bottom of the home page, like Money Tracking's and Tally's, with the Android download, the Android download page, the iPhone web app, the version, Check for a new version and Update history (#136). The Android download used to show only in an Android browser.
 - 17 December 2026: J7 Lucky home (บ้านมงคล) is built, the first of the planned sections to get real content: 31 Thai and Chinese tips for the home, the person's good directions, and links to the Flying Stars house chart and Good days (#148).
 - Po's rule from 17 December 2026: every pull request updates this file too (CLAUDE.md, "Keep the roadmap up to date").
-- Left: 10 of 15 jobs. Can start now: J1 (asks Po to approve a first list of stones), J4, J5, J6, J8, J9, J10, J11. Waiting: J2 for J1, and J14 for Po to check the web app and the Android app on a real phone.
+- Left: 10 of 15 jobs. Taken by other chats: J1, J5, J6 and J8. Open: J4, J9, J10, J11. Waiting: J2 for J1, and J14 for Po to check the web app and the Android app on a real phone.
 - Repository renamed from `Bazi-and-I-Ching-Reading` to `Destiny-Atlas` by Po on 15 December 2026. The build uses relative paths (`base: './'`), so the new address works with no change. Saved people stay in the browser under keys that start with `bazi.`; never rename those keys.
 - 16 December 2026: every step up to 12 is done (last: #115). Step 7 and 11's Android app is out (`android-v1`), and step 12's rebuild is finished (#94–#113). Only step 13 is open, and it waits for Po to say go. On `next` (16 December 2026): fortune telling removed, three sections prepared and waiting for content (herbs and remedies, charms, places to pray), five more as placeholders. Herbs and remedies filled in on `next` the same day (44 herbs, 12 remedies; then 68 herbs and 22 remedies after the European folk herbs), then places to pray (65 places, by topic); charms still wait for content. `main`'s combined arts (step 8f) and its fortune-telling removal were merged into `next` the same day. Next: ask Po which stones come first.
 - 17 December 2026: herbs and remedies scrapped on `next` at Po's request ("I want it to be 100% สายมู"), so the test version is only about fortune and faith: Destiny, Charms, Places to pray and the five planned sections.
