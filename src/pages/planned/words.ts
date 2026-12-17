@@ -23,11 +23,6 @@ const EN: PlannedWords = {
       note: 'Check a name, a phone number or a car plate',
       about: 'Check or choose a name, a phone number or a car number plate. Much of the working already exists in the numerology and Thai arts in the Destiny section, so this page will gather it in one place.',
     },
-    house: {
-      name: 'Home',
-      note: 'A feng shui compass, moving day, and where to put things',
-      about: 'A feng shui compass that uses the phone to read which way the house faces, good days to move in, where to put the bed, the front door and the shrine, and plants for the home.',
-    },
     festivals: {
       name: 'Festivals and offerings',
       note: 'What to do and offer on each festival',

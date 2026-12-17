@@ -4,6 +4,9 @@ import { describe, expect, it } from 'vitest'
 import { CHARM_RECIPES, STONES } from './charms/data.ts'
 import { PLACES } from './pray/data.ts'
 import { PRAY_WISHES } from './pray/types.ts'
+import { TIPS } from './house/data.ts'
+import { HOUSE_TOPICS, HOUSE_TRADITIONS } from './house/types.ts'
+import { purposeById } from '../calendar/purposes.ts'
 import type { Entry } from './content.types.ts'
 
 const THAI = /[฀-๿]/
@@ -11,6 +14,7 @@ const ENTRIES: [string, readonly Entry[]][] = [
   ['stones', STONES],
   ['charm recipes', CHARM_RECIPES],
   ['places', PLACES],
+  ['home tips', TIPS],
 ]
 
 /** Every { en, th } pair inside a value. */
@@ -74,5 +78,19 @@ describe('list section data', () => {
       if (p.address) expect(p.address, p.id).not.toMatch(/unknown/i)
     }
     for (const w of PRAY_WISHES) expect(PLACES.filter((p) => p.askFor.includes(w)).length, w).toBeGreaterThanOrEqual(3)
+  })
+
+  it('fills Lucky home: both traditions, every part of the home, something to do and a source to check', () => {
+    expect(TIPS.length).toBeGreaterThanOrEqual(20)
+    for (const x of HOUSE_TRADITIONS) expect(TIPS.filter((t) => t.tradition === x).length, x).toBeGreaterThanOrEqual(8)
+    for (const x of HOUSE_TOPICS) expect(TIPS.some((t) => t.topic === x), x).toBe(true)
+    // Thai first, then Chinese, as the list shows them.
+    const firstChinese = TIPS.findIndex((t) => t.tradition === 'chinese')
+    expect(TIPS.slice(firstChinese).every((t) => t.tradition === 'chinese')).toBe(true)
+    for (const t of TIPS) {
+      expect(t.doThis.length, t.id).toBeGreaterThan(0)
+      expect(t.sources.some((s) => s.url?.startsWith('https://')), t.id).toBe(true)
+      if (t.goodDay) expect(purposeById(t.goodDay), t.id).toBeTruthy()
+    }
   })
 })

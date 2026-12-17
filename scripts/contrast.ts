@@ -297,7 +297,7 @@ async function main() {
             await audit(tab)
           }
           // The list sections: the list, each switch (Make a bracelet), and the first entry opened.
-          for (const tab of ['charms', 'pray']) {
+          for (const tab of ['charms', 'pray', 'house']) {
             await go(tab)
             await audit(tab)
             await each('.shelf-switch button.secondary', async (l) => {

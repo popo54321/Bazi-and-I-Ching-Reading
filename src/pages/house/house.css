@@ -1,0 +1,10 @@
+/* Home: the good-directions and moving-day cards above the list. */
+.house-cards { display: grid; gap: 0.75rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) { .house-cards { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; } }
+.house-cards h3 { margin: 0 0 0.4rem; }
+.house-dirs-lists { display: grid; gap: 0.5rem 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.house-dirs-lists h4 { margin: 0.3rem 0; }
+.house-dirs-lists ul { margin: 0; padding-left: 1.1rem; }
+.house-dirs-lists li { margin: 0.2rem 0; overflow-wrap: anywhere; }
+.house-actions { display: flex; flex-wrap: wrap; gap: 0.4rem 0.75rem; align-items: center; }
+.house-page .shelf-card-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
