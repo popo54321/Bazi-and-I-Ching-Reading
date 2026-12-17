@@ -55,7 +55,7 @@ export default function GoodDaysView() {
   const [sortBy, setSortBy] = useState<SortBy>('score')
   const [useChart, setUseChart] = useState(true)
   const [when, setWhen] = useState<When>('all')
-  const [daytime, setDaytime] = useState(true)
+  const [daytime, setDaytime] = useState(false)
   const [showAll, setShowAll] = useState(false)
   const [placeChoice, setPlaceChoice] = useState<TimesChoice>('bangkok')
   const [town, setTown] = useState<Place | null>(null)

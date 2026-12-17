@@ -10,11 +10,11 @@ export type MatchTopic = 'talking' | 'money' | 'family' | 'passion'
 export const MATCH_TOPICS: readonly MatchTopic[] = ['talking', 'money', 'family', 'passion']
 
 /**
- * The four traditions the nine arts come from. Arts are averaged inside their tradition first,
+ * The five traditions the nine arts come from. Arts are averaged inside their tradition first,
  * so a tradition with four arts does not outvote one with a single art.
  */
-export type TraditionId = 'chinese' | 'korean' | 'thaiIndian' | 'western'
-export const TRADITIONS: readonly TraditionId[] = ['chinese', 'korean', 'thaiIndian', 'western']
+export type TraditionId = 'chinese' | 'japanese' | 'korean' | 'thaiIndian' | 'western'
+export const TRADITIONS: readonly TraditionId[] = ['chinese', 'japanese', 'korean', 'thaiIndian', 'western']
 export const isTradition = (v: unknown): v is TraditionId => TRADITIONS.includes(v as TraditionId)
 
 /** The five results, best first, then "no view" (null) where no tradition says anything. */

@@ -18,7 +18,7 @@ const EN: ExportPageWords = {
   from: 'From',
   toLabel: 'To',
   to: 'to',
-  maxDays: (x, MAX_DAYS) => `${x}Up to ${MAX_DAYS} days at a time.`,
+  maxDays: (x, MAX_YEARS) => `${x}Up to ${MAX_YEARS} years at a time.`,
   timesOnTheCalendar: 'Times on the calendar for',
   theBirthPlace: 'the birth place',
   bangkok: 'Bangkok',

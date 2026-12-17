@@ -1,15 +1,15 @@
 
 ==================== any, en ====================
 
-2027-01-01 wd5: Fair score 9.8 (agree 0, against 1)
-  together: mixed -0.25, 4/4 agree [chinese -0.25, korean 0, thaiIndian 0, western 0]
-    work: avoid -0.87, 2/4 agree [chinese -0.75, korean -1, thaiIndian 0, western 0] firm: flyingstars
-    money: avoid -0.75, 1/4 agree [chinese -0.75, korean 0, thaiIndian 0, western 0] firm: flyingstars
-    love: avoid -0.75, 2/4 agree [chinese -1, korean 0, thaiIndian -0.5, western 0] firm: bazi, ninestar
-    health: mixed -0.17, 2/4 agree [chinese 0, korean -1, thaiIndian 0.5, western 0]
-    travel: avoid -0.62, 1/4 agree [chinese -0.25, korean -1, thaiIndian 0, western 0]
-    study: mixed -0.25, 4/4 agree [chinese -0.25, korean 0, thaiIndian 0, western 0]
-    home: avoid -0.58, 2/4 agree [chinese -0.25, korean -1, thaiIndian -0.5, western 0]
+2027-01-01 wd5: Fair score 9.7 (agree 0, against 1)
+  together: mixed -0.33, 5/5 agree [chinese -0.33, japanese 0, korean 0, thaiIndian 0, western 0]
+    work: avoid -1, 2/5 agree [chinese -1, japanese 0, korean -1, thaiIndian 0, western 0] firm: flyingstars
+    money: avoid -1, 1/5 agree [chinese -1, japanese 0, korean 0, thaiIndian 0, western 0] firm: flyingstars
+    love: avoid -1.06, 3/5 agree [chinese -0.67, japanese -2, korean 0, thaiIndian -0.5, western 0] firm: bazi, ninestar
+    health: mixed -0.17, 3/5 agree [chinese 0, japanese 0, korean -1, thaiIndian 0.5, western 0]
+    travel: avoid -0.66, 1/5 agree [chinese -0.33, japanese 0, korean -1, thaiIndian 0, western 0]
+    study: mixed -0.33, 5/5 agree [chinese -0.33, japanese 0, korean 0, thaiIndian 0, western 0]
+    home: avoid -0.62, 3/5 agree [chinese 0, japanese -1, korean -1, thaiIndian -0.5, western 0]
   [bazi] Avoid -8.5 best 15:00–17:00: a lucky hour; 17:00–19:00: a lucky hour ⟨甲申 hour · 黃道 金匮 · 乙酉 hour · 黃道 天德⟩
     + Today is a good day in the almanac’s 12-day cycle. ⟨建除 定 Stable⟩
     ! An unlucky day in the Chinese almanac. ⟨黑道 Black Path, 天牢 Heavenly Prison⟩
@@ -183,14 +183,14 @@
     21:11-22:46 good Gain time, night ⟨Labh choghadiya⟩ | gain, good for business and study | A period of gain: good for business, buying and study.
     22:46-00:00 poor Anxiety time, night ⟨Udveg choghadiya⟩ | unsettled: avoid new work | A period of unease: avoid new starts, though dealings with government can go ahead.
 2027-01-02 wd6: Avoid score -0.7 (agree 1, against 3)
-  together: avoid -0.75, 1/4 agree [chinese 0, korean 0, thaiIndian -1.5, western 0] firm: thai
-    work: avoid -0.75, 1/4 agree [chinese 0, korean 0, thaiIndian -1.5, western 0] firm: thai
-    money: avoid -0.67, 2/4 agree [chinese 0.5, korean -1, thaiIndian -1.5, western 0] firm: thai
-    love: avoid -0.62, 1/4 agree [chinese 0.25, korean 0, thaiIndian -1.5, western 0] firm: thai
-    health: avoid -0.37, 1/4 agree [chinese 0.25, korean 0, thaiIndian -1, western 0] firm: thai
-    travel: avoid -1, 2/4 agree [chinese -0.5, korean 0, thaiIndian -1.5, western 0] firm: bazi, thai, ziwei
-    study: avoid -0.75, 1/4 agree [chinese 0, korean 0, thaiIndian -1.5, western 0] firm: thai
-    home: avoid -0.67, 2/4 agree [chinese 0.5, korean -1, thaiIndian -1.5, western 0] firm: thai
+  together: avoid -0.75, 1/5 agree [chinese 0, japanese 0, korean 0, thaiIndian -1.5, western 0] firm: thai
+    work: avoid -0.75, 1/5 agree [chinese 0, japanese 0, korean 0, thaiIndian -1.5, western 0] firm: thai
+    money: split -0.29, 2/5 agree [chinese 0.33, japanese 1, korean -1, thaiIndian -1.5, western 0] firm: thai
+    love: avoid -0.58, 1/5 agree [chinese 0.33, japanese 0, korean 0, thaiIndian -1.5, western 0] firm: thai
+    health: mixed -0.33, 3/5 agree [chinese 0.33, japanese 0, korean 0, thaiIndian -1, western 0] firm: thai
+    travel: avoid -0.5, 2/5 agree [chinese -1, japanese 1, korean 0, thaiIndian -1.5, western 0] firm: bazi, thai, ziwei
+    study: avoid -0.75, 1/5 agree [chinese 0, japanese 0, korean 0, thaiIndian -1.5, western 0] firm: thai
+    home: avoid -0.61, 2/5 agree [chinese 0.67, japanese 0, korean -1, thaiIndian -1.5, western 0] firm: thai
   [bazi] Avoid -2.5 best 07:00–09:00: a lucky hour; 11:00–13:00: a lucky hour; 13:00–15:00: a lucky hour ⟨壬辰 hour · 黃道 司命 · 甲午 hour · 黃道 青龙 · 乙未 hour · 黃道 明堂⟩
     + Today is a good day in the almanac’s 12-day cycle. ⟨建除 执 Initiate⟩
     ! An unlucky day in the Chinese almanac. ⟨黑道 Black Path, 玄武 Black Tortoise⟩
@@ -358,15 +358,15 @@
     19:36-21:11 poor Anxiety time, night ⟨Udveg choghadiya⟩ | unsettled: avoid new work | A period of unease: avoid new starts, though dealings with government can go ahead.
     21:11-22:46 good Auspicious time, night ⟨Shubh choghadiya⟩ | lucky, good for ceremonies and starts | A lucky period: good for weddings, ceremonies and starting good work.
     22:46-00:00 good Nectar time, night ⟨Amrit choghadiya⟩ | the best stretch, good for all work | The best kind of period: good for everything.
-2027-01-03 wd0: Avoid score -1 (agree 0, against 4)
-  together: avoid -1.04, 4/4 agree [chinese -0.5, korean -2, thaiIndian -1, western -0.67] firm: thai, saju, flyingstars
-    work: avoid -1.04, 4/4 agree [chinese -0.5, korean -2, thaiIndian -1, western -0.67] firm: thai, saju, flyingstars
-    money: avoid -1.04, 4/4 agree [chinese -0.5, korean -2, thaiIndian -1, western -0.67] firm: thai, saju, flyingstars
-    love: avoid -1.29, 4/4 agree [chinese -1, korean -2, thaiIndian -1.5, western -0.67] firm: thai, saju, flyingstars, ziwei
-    health: avoid -1.17, 3/4 agree [chinese -0.5, korean -2, thaiIndian -1, western 0] firm: thai, saju, flyingstars
-    travel: avoid -1.33, 3/4 agree [chinese -1, korean -2, thaiIndian -1, western 0] firm: bazi, thai, saju, flyingstars
-    study: avoid -0.98, 3/4 agree [chinese -0.25, korean -2, thaiIndian -1, western -0.67] firm: thai, saju, flyingstars
-    home: avoid -1.5, 3/4 agree [chinese -1, korean -2, thaiIndian -1.5, western 0] firm: bazi, thai, saju, flyingstars
+2027-01-03 wd0: Avoid score -1.1 (agree 0, against 4)
+  together: avoid -1.08, 4/5 agree [chinese -0.67, japanese 0, korean -2, thaiIndian -1, western -0.67] firm: thai, saju, flyingstars
+    work: avoid -1.08, 4/5 agree [chinese -0.67, japanese 0, korean -2, thaiIndian -1, western -0.67] firm: thai, saju, flyingstars
+    money: avoid -1.08, 4/5 agree [chinese -0.67, japanese 0, korean -2, thaiIndian -1, western -0.67] firm: thai, saju, flyingstars
+    love: avoid -1.37, 4/5 agree [chinese -1.33, japanese 0, korean -2, thaiIndian -1.5, western -0.67] firm: thai, saju, flyingstars, ziwei
+    health: avoid -1.22, 3/5 agree [chinese -0.67, japanese 0, korean -2, thaiIndian -1, western 0] firm: thai, saju, flyingstars
+    travel: avoid -1.44, 3/5 agree [chinese -1.33, japanese 0, korean -2, thaiIndian -1, western 0] firm: bazi, thai, saju, flyingstars
+    study: avoid -1, 3/5 agree [chinese -0.33, japanese 0, korean -2, thaiIndian -1, western -0.67] firm: thai, saju, flyingstars
+    home: avoid -1.37, 4/5 agree [chinese -1, japanese -1, korean -2, thaiIndian -1.5, western 0] firm: bazi, thai, saju, flyingstars
   [bazi] Fair 0.8
     + A lucky day in the Chinese almanac. ⟨黃道 Yellow Path, 司命 Life Keeper⟩
     + Today gets on well with your own birth day. ⟨六合⟩
@@ -536,14 +536,14 @@
     21:12-22:47 fair Moving time, night ⟨Chal choghadiya⟩ | moving: so-so, best for travel | A moving period: good for travel; so-so for other things.
     22:47-00:00 poor Illness time, night ⟨Rog choghadiya⟩ | illness: avoid new work | A period of illness: avoid new starts and medical treatment.
 2027-01-04 wd1: Avoid score -1 (agree 0, against 1)
-  together: avoid -1, 1/4 agree [chinese 0, korean 0, thaiIndian -1, western 0] firm: thai, thai
-    work: avoid -1, 1/4 agree [chinese 0, korean 0, thaiIndian -1, western 0] firm: thai, thai
-    money: avoid -1, 1/4 agree [chinese 0, korean 0, thaiIndian -1, western 0] firm: thai, thai
-    love: avoid -0.62, 1/4 agree [chinese 0.25, korean 0, thaiIndian -1.5, western 0] firm: thai, thai
-    health: mixed -0.19, 2/4 agree [chinese -0.25, korean 0, thaiIndian -1, western 0.67] firm: thai, thai
-    travel: avoid -0.39, 2/4 agree [chinese -0.25, korean -1, thaiIndian -1, western 0.67] firm: thai, thai, ziwei
-    study: avoid -1, 1/4 agree [chinese 0, korean 0, thaiIndian -1, western 0] firm: thai, thai
-    home: avoid -1.5, 1/4 agree [chinese 0, korean 0, thaiIndian -1.5, western 0] firm: thai, thai
+  together: avoid -1, 1/5 agree [chinese 0, japanese 0, korean 0, thaiIndian -1, western 0] firm: thai, thai
+    work: avoid -1, 1/5 agree [chinese 0, japanese 0, korean 0, thaiIndian -1, western 0] firm: thai, thai
+    money: avoid -1, 1/5 agree [chinese 0, japanese 0, korean 0, thaiIndian -1, western 0] firm: thai, thai
+    love: avoid -0.58, 1/5 agree [chinese 0.33, japanese 0, korean 0, thaiIndian -1.5, western 0] firm: thai, thai
+    health: mixed -0.22, 3/5 agree [chinese -0.33, japanese 0, korean 0, thaiIndian -1, western 0.67] firm: thai, thai
+    travel: mixed (was split) -0.2, 0/5 agree [chinese -0.67, japanese 1, korean -1, thaiIndian -1, western 0.67] firm: thai, thai, ziwei
+    study: avoid -1, 1/5 agree [chinese 0, japanese 0, korean 0, thaiIndian -1, western 0] firm: thai, thai
+    home: avoid -1.5, 1/5 agree [chinese 0, japanese 0, korean 0, thaiIndian -1.5, western 0] firm: thai, thai
   [bazi] Fair -0.2 best 19:00–21:00: a lucky hour ⟨壬戌 hour · 黃道 青龙⟩
     + Today is a good day in the almanac’s 12-day cycle. ⟨建除 危 Danger⟩
     + The star group that rules today is a lucky one. ⟨二十八宿 张⟩
@@ -719,14 +719,14 @@
     21:12-22:47 poor Loss time, night ⟨Kaal choghadiya⟩ | loss: avoid new work | A period of loss: avoid new starts and spending.
     22:47-00:00 good Gain time, night ⟨Labh choghadiya⟩ | gain, good for business and study | A period of gain: good for business, buying and study.
 2027-01-05 wd2: Fair score 10 (agree 1, against 1)
-  together: mixed 0, 4/4 agree [chinese 0, korean 0, thaiIndian 0, western 0]
-    work: mixed -0.12, 2/4 agree [chinese 0.25, korean 0, thaiIndian -0.5, western 0]
-    money: mixed 0, 4/4 agree [chinese 0, korean 0, thaiIndian 0, western 0]
-    love: avoid -0.5, 1/4 agree [chinese 0, korean 0, thaiIndian -0.5, western 0]
-    health: veryGood 0.59, 2/4 agree [chinese 0, korean 0, thaiIndian 0.5, western 0.67]
-    travel: mixed -0.25, 2/4 agree [chinese 0.25, korean -1, thaiIndian 0, western 0]
-    study: mixed 0, 4/4 agree [chinese 0, korean 0, thaiIndian 0, western 0]
-    home: mixed 0, 2/4 agree [chinese 0.5, korean 0, thaiIndian -0.5, western 0]
+  together: mixed 0, 5/5 agree [chinese 0, japanese 0, korean 0, thaiIndian 0, western 0]
+    work: mixed -0.08, 3/5 agree [chinese 0.33, japanese 0, korean 0, thaiIndian -0.5, western 0]
+    money: mixed 0, 5/5 agree [chinese 0, japanese 0, korean 0, thaiIndian 0, western 0]
+    love: avoid -0.5, 1/5 agree [chinese 0, japanese 0, korean 0, thaiIndian -0.5, western 0]
+    health: veryGood 0.59, 2/5 agree [chinese 0, japanese 0, korean 0, thaiIndian 0.5, western 0.67]
+    travel: mixed -0.22, 3/5 agree [chinese 0.33, japanese 0, korean -1, thaiIndian 0, western 0]
+    study: mixed 0, 5/5 agree [chinese 0, japanese 0, korean 0, thaiIndian 0, western 0]
+    home: mixed 0.09, 3/5 agree [chinese 0.67, japanese 0, korean 0, thaiIndian -0.5, western 0]
   [bazi] Fair 1.8 best 19:00–21:00: a lucky hour ⟨甲戌 hour · 黃道 司命⟩
     + A lucky day in the Chinese almanac. ⟨黃道 Yellow Path, 司命 Life Keeper⟩
     + Today is a good day in the almanac’s 12-day cycle. ⟨建除 危 Danger⟩
@@ -893,15 +893,15 @@
     19:38-21:13 good Gain time, night ⟨Labh choghadiya⟩ | gain, good for business and study | A period of gain: good for business, buying and study.
     21:13-22:09 poor Anxiety time, night ⟨Udveg choghadiya⟩ | unsettled: avoid new work | A period of unease: avoid new starts, though dealings with government can go ahead.
     22:09-00:00 poor Unlucky half-day ⟨Vishti (Bhadra)⟩ | no happy events | A bad period every Hindu almanac marks: don’t start anything important now.
-2027-01-06 wd3: Fair score 9.9 (agree 2, against 2)
-  together: mixed (was split) -0.08, 2/4 agree [chinese -0.25, korean 1, thaiIndian -1, western 0] firm: ninestar, vedic, vedic
-    work: mixed (was split) -0.17, 1/4 agree [chinese -0.5, korean 1, thaiIndian -1, western 0] firm: ninestar, vedic, vedic
-    money: avoid -0.75, 2/4 agree [chinese -0.5, korean 0, thaiIndian -1, western 0] firm: ninestar, vedic, vedic
-    love: mixed (was split) -0.25, 2/4 agree [chinese -0.25, korean 1, thaiIndian -1.5, western 0] firm: ninestar, vedic, vedic
-    health: mixed 0.09, 2/4 agree [chinese 0, korean 0, thaiIndian -0.5, western 0.67]
-    travel: mixed -0.28, 1/4 agree [chinese -0.5, korean 0, thaiIndian -1, western 0.67] firm: ninestar, vedic, vedic
-    study: mixed (was split) -0.08, 2/4 agree [chinese -0.25, korean 1, thaiIndian -1, western 0] firm: ninestar, vedic, vedic
-    home: mixed (was good) 0.17, 1/4 agree [chinese -0.5, korean 2, thaiIndian -1, western 0] firm: ninestar, vedic, vedic
+2027-01-06 wd3: Avoid score -0.4 (agree 2, against 2)
+  together: avoid -0.42, 2/5 agree [chinese 0.33, japanese -2, korean 1, thaiIndian -1, western 0] firm: ninestar, vedic, vedic
+    work: avoid -0.67, 2/5 agree [chinese 0, japanese -2, korean 1, thaiIndian -1, western 0] firm: ninestar, vedic, vedic
+    money: avoid -1.5, 2/5 agree [chinese 0, japanese -2, korean 0, thaiIndian -1, western 0] firm: ninestar, vedic, vedic
+    love: avoid -0.54, 2/5 agree [chinese 0.33, japanese -2, korean 1, thaiIndian -1.5, western 0] firm: ninestar, vedic, vedic
+    health: mixed 0.09, 3/5 agree [chinese 0, japanese 0, korean 0, thaiIndian -0.5, western 0.67]
+    travel: avoid -0.78, 2/5 agree [chinese 0, japanese -2, korean 0, thaiIndian -1, western 0.67] firm: ninestar, vedic, vedic
+    study: avoid -0.42, 2/5 agree [chinese 0.33, japanese -2, korean 1, thaiIndian -1, western 0] firm: ninestar, vedic, vedic
+    home: mixed (was split) -0.33, 2/5 agree [chinese 0, japanese -2, korean 2, thaiIndian -1, western 0] firm: ninestar, vedic, vedic
   [bazi] Fair -0.5 best 11:00–13:00: a lucky hour; 13:00–15:00: a lucky hour; 17:00–19:00: a lucky hour ⟨壬午 hour · 黃道 金匮 · 癸未 hour · 黃道 天德 · 乙酉 hour · 黃道 玉堂⟩
     + Today is a good day in the almanac’s 12-day cycle. ⟨建除 成 Success⟩
     + The star group that rules today is a lucky one. ⟨二十八宿 轸⟩
@@ -1071,15 +1071,15 @@
     19:39-21:13 good Auspicious time, night ⟨Shubh choghadiya⟩ | lucky, good for ceremonies and starts | A lucky period: good for weddings, ceremonies and starting good work.
     21:13-22:48 good Nectar time, night ⟨Amrit choghadiya⟩ | the best stretch, good for all work | The best kind of period: good for everything.
     22:48-00:00 fair Moving time, night ⟨Chal choghadiya⟩ | moving: so-so, best for travel | A moving period: good for travel; so-so for other things.
-2027-01-07 wd4: Avoid score -1.4 (agree 0, against 4)
-  together: avoid -1.37, 2/4 agree [chinese -0.75, korean 0, thaiIndian -2, western 0] firm: thai, flyingstars, vedic, vedic
-    work: avoid -1.37, 2/4 agree [chinese -0.75, korean 0, thaiIndian -2, western 0] firm: thai, flyingstars, flyingstars, vedic, vedic
-    money: avoid -1.37, 2/4 agree [chinese -0.75, korean 0, thaiIndian -2, western 0] firm: thai, flyingstars, flyingstars, vedic, vedic
-    love: avoid -1.62, 2/4 agree [chinese -1.25, korean 0, thaiIndian -2, western 0] firm: thai, ninestar, flyingstars, vedic, vedic
-    health: avoid -1.08, 3/4 agree [chinese -0.75, korean -1, thaiIndian -1.5, western 0] firm: thai, flyingstars
-    travel: avoid -1.62, 2/4 agree [chinese -1.25, korean 0, thaiIndian -2, western 0] firm: thai, flyingstars, ziwei, vedic, vedic
-    study: avoid -1.12, 1/4 agree [chinese -0.25, korean 0, thaiIndian -2, western 0] firm: thai, flyingstars, vedic, vedic
-    home: avoid -0.67, 2/4 agree [chinese -1, korean 1, thaiIndian -2, western 0] firm: thai, flyingstars, flyingstars, flyingstars, vedic, vedic
+2027-01-07 wd4: Avoid score -1.5 (agree 0, against 4)
+  together: avoid -1.5, 2/5 agree [chinese -1, japanese 0, korean 0, thaiIndian -2, western 0] firm: thai, flyingstars, vedic, vedic
+    work: avoid -1.5, 2/5 agree [chinese -1, japanese 0, korean 0, thaiIndian -2, western 0] firm: thai, flyingstars, flyingstars, vedic, vedic
+    money: avoid -1.5, 2/5 agree [chinese -1, japanese 0, korean 0, thaiIndian -2, western 0] firm: thai, flyingstars, flyingstars, vedic, vedic
+    love: avoid -1.67, 3/5 agree [chinese -1, japanese -2, korean 0, thaiIndian -2, western 0] firm: thai, ninestar, flyingstars, vedic, vedic
+    health: avoid -1.17, 3/5 agree [chinese -1, japanese 0, korean -1, thaiIndian -1.5, western 0] firm: thai, flyingstars
+    travel: avoid -1.83, 2/5 agree [chinese -1.67, japanese 0, korean 0, thaiIndian -2, western 0] firm: thai, flyingstars, ziwei, vedic, vedic
+    study: avoid -1.16, 1/5 agree [chinese -0.33, japanese 0, korean 0, thaiIndian -2, western 0] firm: thai, flyingstars, vedic, vedic
+    home: avoid -0.75, 3/5 agree [chinese -1, japanese -1, korean 1, thaiIndian -2, western 0] firm: thai, flyingstars, flyingstars, flyingstars, vedic, vedic
   [bazi] Avoid -2 best 09:00–11:00: a lucky hour ⟨癸巳 hour · 黃道 明堂⟩
     + A lucky day in the Chinese almanac. ⟨黃道 Yellow Path, 青龙 Green Dragon⟩
     + The star group that rules today is a lucky one. ⟨二十八宿 角⟩
@@ -1251,15 +1251,15 @@
 
 ==================== any, th ====================
 
-2027-01-01 wd5: Fair score 9.8 (agree 0, against 1)
-  together: mixed -0.25, 4/4 agree [chinese -0.25, korean 0, thaiIndian 0, western 0]
-    work: avoid -0.87, 2/4 agree [chinese -0.75, korean -1, thaiIndian 0, western 0] firm: flyingstars
-    money: avoid -0.75, 1/4 agree [chinese -0.75, korean 0, thaiIndian 0, western 0] firm: flyingstars
-    love: avoid -0.75, 2/4 agree [chinese -1, korean 0, thaiIndian -0.5, western 0] firm: bazi, ninestar
-    health: mixed -0.17, 2/4 agree [chinese 0, korean -1, thaiIndian 0.5, western 0]
-    travel: avoid -0.62, 1/4 agree [chinese -0.25, korean -1, thaiIndian 0, western 0]
-    study: mixed -0.25, 4/4 agree [chinese -0.25, korean 0, thaiIndian 0, western 0]
-    home: avoid -0.58, 2/4 agree [chinese -0.25, korean -1, thaiIndian -0.5, western 0]
+2027-01-01 wd5: Fair score 9.7 (agree 0, against 1)
+  together: mixed -0.33, 5/5 agree [chinese -0.33, japanese 0, korean 0, thaiIndian 0, western 0]
+    work: avoid -1, 2/5 agree [chinese -1, japanese 0, korean -1, thaiIndian 0, western 0] firm: flyingstars
+    money: avoid -1, 1/5 agree [chinese -1, japanese 0, korean 0, thaiIndian 0, western 0] firm: flyingstars
+    love: avoid -1.06, 3/5 agree [chinese -0.67, japanese -2, korean 0, thaiIndian -0.5, western 0] firm: bazi, ninestar
+    health: mixed -0.17, 3/5 agree [chinese 0, japanese 0, korean -1, thaiIndian 0.5, western 0]
+    travel: avoid -0.66, 1/5 agree [chinese -0.33, japanese 0, korean -1, thaiIndian 0, western 0]
+    study: mixed -0.33, 5/5 agree [chinese -0.33, japanese 0, korean 0, thaiIndian 0, western 0]
+    home: avoid -0.62, 3/5 agree [chinese 0, japanese -1, korean -1, thaiIndian -0.5, western 0]
   [bazi] Avoid -8.5 best 15:00–17:00: ยามดี · 17:00–19:00: ยามดี ⟨ยาม 甲申 · 黃道 金匮 (หีบทอง) · ยาม 乙酉 · 黃道 天德 (คุณธรรมสวรรค์)⟩
     + ในรอบสิบสองวันของปฏิทิน วันนี้เป็นวันดี ⟨建除 定 (มั่น)⟩
     ! วันไม่ดีตามปฏิทินจีน ⟨黑道 ทางดำ 天牢 (คุกสวรรค์)⟩
@@ -1433,14 +1433,14 @@
     21:11-22:46 good ช่วงผลได้ กลางคืน ⟨โจฆฑิยะลาภ⟩ | ผลได้ ดีกับธุรกิจและการเรียน | ช่วงได้ผลกำไร: เหมาะกับธุรกิจ ซื้อของ และการเรียน
     22:46-00:00 poor ช่วงความกังวล กลางคืน ⟨โจฆฑิยะอุทเวค⟩ | ความกังวล เลี่ยงการเริ่มงานใหม่ | ช่วงกังวล: อย่าเริ่มเรื่องใหม่ แต่ติดต่อราชการได้
 2027-01-02 wd6: Avoid score -0.7 (agree 1, against 3)
-  together: avoid -0.75, 1/4 agree [chinese 0, korean 0, thaiIndian -1.5, western 0] firm: thai
-    work: avoid -0.75, 1/4 agree [chinese 0, korean 0, thaiIndian -1.5, western 0] firm: thai
-    money: avoid -0.67, 2/4 agree [chinese 0.5, korean -1, thaiIndian -1.5, western 0] firm: thai
-    love: avoid -0.62, 1/4 agree [chinese 0.25, korean 0, thaiIndian -1.5, western 0] firm: thai
-    health: avoid -0.37, 1/4 agree [chinese 0.25, korean 0, thaiIndian -1, western 0] firm: thai
-    travel: avoid -1, 2/4 agree [chinese -0.5, korean 0, thaiIndian -1.5, western 0] firm: bazi, thai, ziwei
-    study: avoid -0.75, 1/4 agree [chinese 0, korean 0, thaiIndian -1.5, western 0] firm: thai
-    home: avoid -0.67, 2/4 agree [chinese 0.5, korean -1, thaiIndian -1.5, western 0] firm: thai
+  together: avoid -0.75, 1/5 agree [chinese 0, japanese 0, korean 0, thaiIndian -1.5, western 0] firm: thai
+    work: avoid -0.75, 1/5 agree [chinese 0, japanese 0, korean 0, thaiIndian -1.5, western 0] firm: thai
+    money: split -0.29, 2/5 agree [chinese 0.33, japanese 1, korean -1, thaiIndian -1.5, western 0] firm: thai
+    love: avoid -0.58, 1/5 agree [chinese 0.33, japanese 0, korean 0, thaiIndian -1.5, western 0] firm: thai
+    health: mixed -0.33, 3/5 agree [chinese 0.33, japanese 0, korean 0, thaiIndian -1, western 0] firm: thai
+    travel: avoid -0.5, 2/5 agree [chinese -1, japanese 1, korean 0, thaiIndian -1.5, western 0] firm: bazi, thai, ziwei
+    study: avoid -0.75, 1/5 agree [chinese 0, japanese 0, korean 0, thaiIndian -1.5, western 0] firm: thai
+    home: avoid -0.61, 2/5 agree [chinese 0.67, japanese 0, korean -1, thaiIndian -1.5, western 0] firm: thai
   [bazi] Avoid -2.5 best 07:00–09:00: ยามดี · 11:00–13:00: ยามดี · 13:00–15:00: ยามดี ⟨ยาม 壬辰 · 黃道 司命 (ผู้คุมชะตา) · ยาม 甲午 · 黃道 青龙 (มังกรเขียว) · ยาม 乙未 · 黃道 明堂 (หอสว่าง)⟩
     + ในรอบสิบสองวันของปฏิทิน วันนี้เป็นวันดี ⟨建除 执 (ยึด)⟩
     ! วันไม่ดีตามปฏิทินจีน ⟨黑道 ทางดำ 玄武 (เต่าดำ)⟩
@@ -1608,15 +1608,15 @@
     19:36-21:11 poor ช่วงความกังวล กลางคืน ⟨โจฆฑิยะอุทเวค⟩ | ความกังวล เลี่ยงการเริ่มงานใหม่ | ช่วงกังวล: อย่าเริ่มเรื่องใหม่ แต่ติดต่อราชการได้
     21:11-22:46 good ช่วงมงคล กลางคืน ⟨โจฆฑิยะศุภ⟩ | มงคล ดีกับงานพิธีและการเริ่มงาน | ช่วงมงคล: เหมาะกับงานแต่ง งานพิธี และการเริ่มงานดี
     22:46-00:00 good ช่วงน้ำอมฤต กลางคืน ⟨โจฆฑิยะอมฤต⟩ | ช่วงที่ดีที่สุด ทำได้ทุกงาน | ช่วงที่ดีที่สุด ทำได้ทุกเรื่อง
-2027-01-03 wd0: Avoid score -1 (agree 0, against 4)
-  together: avoid -1.04, 4/4 agree [chinese -0.5, korean -2, thaiIndian -1, western -0.67] firm: thai, saju, flyingstars
-    work: avoid -1.04, 4/4 agree [chinese -0.5, korean -2, thaiIndian -1, western -0.67] firm: thai, saju, flyingstars
-    money: avoid -1.04, 4/4 agree [chinese -0.5, korean -2, thaiIndian -1, western -0.67] firm: thai, saju, flyingstars
-    love: avoid -1.29, 4/4 agree [chinese -1, korean -2, thaiIndian -1.5, western -0.67] firm: thai, saju, flyingstars, ziwei
-    health: avoid -1.17, 3/4 agree [chinese -0.5, korean -2, thaiIndian -1, western 0] firm: thai, saju, flyingstars
-    travel: avoid -1.33, 3/4 agree [chinese -1, korean -2, thaiIndian -1, western 0] firm: bazi, thai, saju, flyingstars
-    study: avoid -0.98, 3/4 agree [chinese -0.25, korean -2, thaiIndian -1, western -0.67] firm: thai, saju, flyingstars
-    home: avoid -1.5, 3/4 agree [chinese -1, korean -2, thaiIndian -1.5, western 0] firm: bazi, thai, saju, flyingstars
+2027-01-03 wd0: Avoid score -1.1 (agree 0, against 4)
+  together: avoid -1.08, 4/5 agree [chinese -0.67, japanese 0, korean -2, thaiIndian -1, western -0.67] firm: thai, saju, flyingstars
+    work: avoid -1.08, 4/5 agree [chinese -0.67, japanese 0, korean -2, thaiIndian -1, western -0.67] firm: thai, saju, flyingstars
+    money: avoid -1.08, 4/5 agree [chinese -0.67, japanese 0, korean -2, thaiIndian -1, western -0.67] firm: thai, saju, flyingstars
+    love: avoid -1.37, 4/5 agree [chinese -1.33, japanese 0, korean -2, thaiIndian -1.5, western -0.67] firm: thai, saju, flyingstars, ziwei
+    health: avoid -1.22, 3/5 agree [chinese -0.67, japanese 0, korean -2, thaiIndian -1, western 0] firm: thai, saju, flyingstars
+    travel: avoid -1.44, 3/5 agree [chinese -1.33, japanese 0, korean -2, thaiIndian -1, western 0] firm: bazi, thai, saju, flyingstars
+    study: avoid -1, 3/5 agree [chinese -0.33, japanese 0, korean -2, thaiIndian -1, western -0.67] firm: thai, saju, flyingstars
+    home: avoid -1.37, 4/5 agree [chinese -1, japanese -1, korean -2, thaiIndian -1.5, western 0] firm: bazi, thai, saju, flyingstars
   [bazi] Fair 0.8
     + วันดีตามปฏิทินจีน ⟨黃道 ทางเหลือง 司命 (ผู้คุมชะตา)⟩
     + วันนี้เข้ากันได้ดีกับวันเกิดของคุณ ⟨六合⟩
@@ -1786,14 +1786,14 @@
     21:12-22:47 fair ช่วงเคลื่อนไหว กลางคืน ⟨โจฆฑิยะจร⟩ | เคลื่อนไหว กลาง ๆ เหมาะกับการเดินทางที่สุด | ช่วงเคลื่อนไหว: เหมาะกับการเดินทาง เรื่องอื่นพอใช้
     22:47-00:00 poor ช่วงเจ็บป่วย กลางคืน ⟨โจฆฑิยะโรค⟩ | เจ็บป่วย เลี่ยงการเริ่มงานใหม่ | ช่วงเจ็บป่วย: อย่าเริ่มเรื่องใหม่และเลี่ยงการรักษาตัว
 2027-01-04 wd1: Avoid score -1 (agree 0, against 1)
-  together: avoid -1, 1/4 agree [chinese 0, korean 0, thaiIndian -1, western 0] firm: thai, thai
-    work: avoid -1, 1/4 agree [chinese 0, korean 0, thaiIndian -1, western 0] firm: thai, thai
-    money: avoid -1, 1/4 agree [chinese 0, korean 0, thaiIndian -1, western 0] firm: thai, thai
-    love: avoid -0.62, 1/4 agree [chinese 0.25, korean 0, thaiIndian -1.5, western 0] firm: thai, thai
-    health: mixed -0.19, 2/4 agree [chinese -0.25, korean 0, thaiIndian -1, western 0.67] firm: thai, thai
-    travel: avoid -0.39, 2/4 agree [chinese -0.25, korean -1, thaiIndian -1, western 0.67] firm: thai, thai, ziwei
-    study: avoid -1, 1/4 agree [chinese 0, korean 0, thaiIndian -1, western 0] firm: thai, thai
-    home: avoid -1.5, 1/4 agree [chinese 0, korean 0, thaiIndian -1.5, western 0] firm: thai, thai
+  together: avoid -1, 1/5 agree [chinese 0, japanese 0, korean 0, thaiIndian -1, western 0] firm: thai, thai
+    work: avoid -1, 1/5 agree [chinese 0, japanese 0, korean 0, thaiIndian -1, western 0] firm: thai, thai
+    money: avoid -1, 1/5 agree [chinese 0, japanese 0, korean 0, thaiIndian -1, western 0] firm: thai, thai
+    love: avoid -0.58, 1/5 agree [chinese 0.33, japanese 0, korean 0, thaiIndian -1.5, western 0] firm: thai, thai
+    health: mixed -0.22, 3/5 agree [chinese -0.33, japanese 0, korean 0, thaiIndian -1, western 0.67] firm: thai, thai
+    travel: mixed (was split) -0.2, 0/5 agree [chinese -0.67, japanese 1, korean -1, thaiIndian -1, western 0.67] firm: thai, thai, ziwei
+    study: avoid -1, 1/5 agree [chinese 0, japanese 0, korean 0, thaiIndian -1, western 0] firm: thai, thai
+    home: avoid -1.5, 1/5 agree [chinese 0, japanese 0, korean 0, thaiIndian -1.5, western 0] firm: thai, thai
   [bazi] Fair -0.2 best 19:00–21:00: ยามดี ⟨ยาม 壬戌 · 黃道 青龙 (มังกรเขียว)⟩
     + ในรอบสิบสองวันของปฏิทิน วันนี้เป็นวันดี ⟨建除 危 (ภัย)⟩
     + กลุ่มดาวประจำวันนี้เป็นกลุ่มดี ⟨二十八宿 张⟩
@@ -1969,14 +1969,14 @@
     21:12-22:47 poor ช่วงสูญเสีย กลางคืน ⟨โจฆฑิยะกาล⟩ | สูญเสีย เลี่ยงการเริ่มงานใหม่ | ช่วงสูญเสีย: อย่าเริ่มเรื่องใหม่และอย่าใช้เงินก้อน
     22:47-00:00 good ช่วงผลได้ กลางคืน ⟨โจฆฑิยะลาภ⟩ | ผลได้ ดีกับธุรกิจและการเรียน | ช่วงได้ผลกำไร: เหมาะกับธุรกิจ ซื้อของ และการเรียน
 2027-01-05 wd2: Fair score 10 (agree 1, against 1)
-  together: mixed 0, 4/4 agree [chinese 0, korean 0, thaiIndian 0, western 0]
-    work: mixed -0.12, 2/4 agree [chinese 0.25, korean 0, thaiIndian -0.5, western 0]
-    money: mixed 0, 4/4 agree [chinese 0, korean 0, thaiIndian 0, western 0]
-    love: avoid -0.5, 1/4 agree [chinese 0, korean 0, thaiIndian -0.5, western 0]
-    health: veryGood 0.59, 2/4 agree [chinese 0, korean 0, thaiIndian 0.5, western 0.67]
-    travel: mixed -0.25, 2/4 agree [chinese 0.25, korean -1, thaiIndian 0, western 0]
-    study: mixed 0, 4/4 agree [chinese 0, korean 0, thaiIndian 0, western 0]
-    home: mixed 0, 2/4 agree [chinese 0.5, korean 0, thaiIndian -0.5, western 0]
+  together: mixed 0, 5/5 agree [chinese 0, japanese 0, korean 0, thaiIndian 0, western 0]
+    work: mixed -0.08, 3/5 agree [chinese 0.33, japanese 0, korean 0, thaiIndian -0.5, western 0]
+    money: mixed 0, 5/5 agree [chinese 0, japanese 0, korean 0, thaiIndian 0, western 0]
+    love: avoid -0.5, 1/5 agree [chinese 0, japanese 0, korean 0, thaiIndian -0.5, western 0]
+    health: veryGood 0.59, 2/5 agree [chinese 0, japanese 0, korean 0, thaiIndian 0.5, western 0.67]
+    travel: mixed -0.22, 3/5 agree [chinese 0.33, japanese 0, korean -1, thaiIndian 0, western 0]
+    study: mixed 0, 5/5 agree [chinese 0, japanese 0, korean 0, thaiIndian 0, western 0]
+    home: mixed 0.09, 3/5 agree [chinese 0.67, japanese 0, korean 0, thaiIndian -0.5, western 0]
   [bazi] Fair 1.8 best 19:00–21:00: ยามดี ⟨ยาม 甲戌 · 黃道 司命 (ผู้คุมชะตา)⟩
     + วันดีตามปฏิทินจีน ⟨黃道 ทางเหลือง 司命 (ผู้คุมชะตา)⟩
     + ในรอบสิบสองวันของปฏิทิน วันนี้เป็นวันดี ⟨建除 危 (ภัย)⟩
@@ -2143,15 +2143,15 @@
     19:38-21:13 good ช่วงผลได้ กลางคืน ⟨โจฆฑิยะลาภ⟩ | ผลได้ ดีกับธุรกิจและการเรียน | ช่วงได้ผลกำไร: เหมาะกับธุรกิจ ซื้อของ และการเรียน
     21:13-22:09 poor ช่วงความกังวล กลางคืน ⟨โจฆฑิยะอุทเวค⟩ | ความกังวล เลี่ยงการเริ่มงานใหม่ | ช่วงกังวล: อย่าเริ่มเรื่องใหม่ แต่ติดต่อราชการได้
     22:09-00:00 poor ช่วงไม่ดีครึ่งวัน ⟨วิษฏิ (ภัทรา)⟩ | ห้ามทำงานมงคล | ช่วงไม่ดีที่ปฏิทินฮินดูทุกฉบับระบุไว้ อย่าเริ่มเรื่องสำคัญตอนนี้
-2027-01-06 wd3: Fair score 9.9 (agree 2, against 2)
-  together: mixed (was split) -0.08, 2/4 agree [chinese -0.25, korean 1, thaiIndian -1, western 0] firm: ninestar, vedic, vedic
-    work: mixed (was split) -0.17, 1/4 agree [chinese -0.5, korean 1, thaiIndian -1, western 0] firm: ninestar, vedic, vedic
-    money: avoid -0.75, 2/4 agree [chinese -0.5, korean 0, thaiIndian -1, western 0] firm: ninestar, vedic, vedic
-    love: mixed (was split) -0.25, 2/4 agree [chinese -0.25, korean 1, thaiIndian -1.5, western 0] firm: ninestar, vedic, vedic
-    health: mixed 0.09, 2/4 agree [chinese 0, korean 0, thaiIndian -0.5, western 0.67]
-    travel: mixed -0.28, 1/4 agree [chinese -0.5, korean 0, thaiIndian -1, western 0.67] firm: ninestar, vedic, vedic
-    study: mixed (was split) -0.08, 2/4 agree [chinese -0.25, korean 1, thaiIndian -1, western 0] firm: ninestar, vedic, vedic
-    home: mixed (was good) 0.17, 1/4 agree [chinese -0.5, korean 2, thaiIndian -1, western 0] firm: ninestar, vedic, vedic
+2027-01-06 wd3: Avoid score -0.4 (agree 2, against 2)
+  together: avoid -0.42, 2/5 agree [chinese 0.33, japanese -2, korean 1, thaiIndian -1, western 0] firm: ninestar, vedic, vedic
+    work: avoid -0.67, 2/5 agree [chinese 0, japanese -2, korean 1, thaiIndian -1, western 0] firm: ninestar, vedic, vedic
+    money: avoid -1.5, 2/5 agree [chinese 0, japanese -2, korean 0, thaiIndian -1, western 0] firm: ninestar, vedic, vedic
+    love: avoid -0.54, 2/5 agree [chinese 0.33, japanese -2, korean 1, thaiIndian -1.5, western 0] firm: ninestar, vedic, vedic
+    health: mixed 0.09, 3/5 agree [chinese 0, japanese 0, korean 0, thaiIndian -0.5, western 0.67]
+    travel: avoid -0.78, 2/5 agree [chinese 0, japanese -2, korean 0, thaiIndian -1, western 0.67] firm: ninestar, vedic, vedic
+    study: avoid -0.42, 2/5 agree [chinese 0.33, japanese -2, korean 1, thaiIndian -1, western 0] firm: ninestar, vedic, vedic
+    home: mixed (was split) -0.33, 2/5 agree [chinese 0, japanese -2, korean 2, thaiIndian -1, western 0] firm: ninestar, vedic, vedic
   [bazi] Fair -0.5 best 11:00–13:00: ยามดี · 13:00–15:00: ยามดี · 17:00–19:00: ยามดี ⟨ยาม 壬午 · 黃道 金匮 (หีบทอง) · ยาม 癸未 · 黃道 天德 (คุณธรรมสวรรค์) · ยาม 乙酉 · 黃道 玉堂 (หอหยก)⟩
     + ในรอบสิบสองวันของปฏิทิน วันนี้เป็นวันดี ⟨建除 成 (สำเร็จ)⟩
     + กลุ่มดาวประจำวันนี้เป็นกลุ่มดี ⟨二十八宿 轸⟩
@@ -2321,15 +2321,15 @@
     19:39-21:13 good ช่วงมงคล กลางคืน ⟨โจฆฑิยะศุภ⟩ | มงคล ดีกับงานพิธีและการเริ่มงาน | ช่วงมงคล: เหมาะกับงานแต่ง งานพิธี และการเริ่มงานดี
     21:13-22:48 good ช่วงน้ำอมฤต กลางคืน ⟨โจฆฑิยะอมฤต⟩ | ช่วงที่ดีที่สุด ทำได้ทุกงาน | ช่วงที่ดีที่สุด ทำได้ทุกเรื่อง
     22:48-00:00 fair ช่วงเคลื่อนไหว กลางคืน ⟨โจฆฑิยะจร⟩ | เคลื่อนไหว กลาง ๆ เหมาะกับการเดินทางที่สุด | ช่วงเคลื่อนไหว: เหมาะกับการเดินทาง เรื่องอื่นพอใช้
-2027-01-07 wd4: Avoid score -1.4 (agree 0, against 4)
-  together: avoid -1.37, 2/4 agree [chinese -0.75, korean 0, thaiIndian -2, western 0] firm: thai, flyingstars, vedic, vedic
-    work: avoid -1.37, 2/4 agree [chinese -0.75, korean 0, thaiIndian -2, western 0] firm: thai, flyingstars, flyingstars, vedic, vedic
-    money: avoid -1.37, 2/4 agree [chinese -0.75, korean 0, thaiIndian -2, western 0] firm: thai, flyingstars, flyingstars, vedic, vedic
-    love: avoid -1.62, 2/4 agree [chinese -1.25, korean 0, thaiIndian -2, western 0] firm: thai, ninestar, flyingstars, vedic, vedic
-    health: avoid -1.08, 3/4 agree [chinese -0.75, korean -1, thaiIndian -1.5, western 0] firm: thai, flyingstars
-    travel: avoid -1.62, 2/4 agree [chinese -1.25, korean 0, thaiIndian -2, western 0] firm: thai, flyingstars, ziwei, vedic, vedic
-    study: avoid -1.12, 1/4 agree [chinese -0.25, korean 0, thaiIndian -2, western 0] firm: thai, flyingstars, vedic, vedic
-    home: avoid -0.67, 2/4 agree [chinese -1, korean 1, thaiIndian -2, western 0] firm: thai, flyingstars, flyingstars, flyingstars, vedic, vedic
+2027-01-07 wd4: Avoid score -1.5 (agree 0, against 4)
+  together: avoid -1.5, 2/5 agree [chinese -1, japanese 0, korean 0, thaiIndian -2, western 0] firm: thai, flyingstars, vedic, vedic
+    work: avoid -1.5, 2/5 agree [chinese -1, japanese 0, korean 0, thaiIndian -2, western 0] firm: thai, flyingstars, flyingstars, vedic, vedic
+    money: avoid -1.5, 2/5 agree [chinese -1, japanese 0, korean 0, thaiIndian -2, western 0] firm: thai, flyingstars, flyingstars, vedic, vedic
+    love: avoid -1.67, 3/5 agree [chinese -1, japanese -2, korean 0, thaiIndian -2, western 0] firm: thai, ninestar, flyingstars, vedic, vedic
+    health: avoid -1.17, 3/5 agree [chinese -1, japanese 0, korean -1, thaiIndian -1.5, western 0] firm: thai, flyingstars
+    travel: avoid -1.83, 2/5 agree [chinese -1.67, japanese 0, korean 0, thaiIndian -2, western 0] firm: thai, flyingstars, ziwei, vedic, vedic
+    study: avoid -1.16, 1/5 agree [chinese -0.33, japanese 0, korean 0, thaiIndian -2, western 0] firm: thai, flyingstars, vedic, vedic
+    home: avoid -0.75, 3/5 agree [chinese -1, japanese -1, korean 1, thaiIndian -2, western 0] firm: thai, flyingstars, flyingstars, flyingstars, vedic, vedic
   [bazi] Avoid -2 best 09:00–11:00: ยามดี ⟨ยาม 癸巳 · 黃道 明堂 (หอสว่าง)⟩
     + วันดีตามปฏิทินจีน ⟨黃道 ทางเหลือง 青龙 (มังกรเขียว)⟩
     + กลุ่มดาวประจำวันนี้เป็นกลุ่มดี ⟨二十八宿 角⟩
@@ -2501,8 +2501,8 @@
 
 ==================== wedding, en ====================
 
-2027-01-01 wd5: Avoid score -0.6 (agree 0, against 4)
-  together: avoid -0.57, 2/4 agree [chinese -0.75×2, korean 0, thaiIndian -0.5×2, western -0.33] firm: ninestar
+2027-01-01 wd5: Avoid score -0.9 (agree 0, against 4)
+  together: avoid -0.86, 2/5 agree [chinese -0.33×2, japanese -2×2, korean 0, thaiIndian -0.5×2, western -0.33] firm: ninestar
   [bazi] Avoid -4.5 best 15:00–17:00: a lucky hour, good for wedding; 17:00–19:00: a lucky hour, good for wedding; 09:00–11:00: a lucky hour, good for wedding ⟨甲申 hour · 黃道 金匮 · 乙酉 hour · 黃道 天德 · 辛巳 hour · 黃道 明堂⟩
     + The almanac marks today good for wedding. ⟨宜 嫁娶⟩
     + Today is a good day in the almanac’s 12-day cycle. ⟨建除 定 Stable⟩
@@ -2567,7 +2567,7 @@
     slots note: Day and night are each cut into eight stretches, from sunrise and from sunset, as most North Indian almanacs give them. The unlucky stretches are marked poor and the lucky midday stretch good. Before sunrise it still counts as the night before. ⟨choghadiya, Rahu Kalam, Yamaganda, Gulika, Vishti (Bhadra), Abhijit muhurta⟩
     slots: 00:00-00:21 poor, 00:21-01:56 good, 01:56-03:31 poor, 03:31-05:06 good, 05:06-06:41 good, 06:41-08:06 fair, 08:06-09:31 poor, 09:31-10:56 good, 10:56-12:21 poor, 12:21-12:43 good, 12:43-13:46 good, 13:46-15:11 poor, 15:11-16:36 poor, 16:36-18:01 fair, 18:01-19:36 poor, 19:36-21:11 poor, 21:11-22:46 good, 22:46-00:00 poor
 2027-01-02 wd6: Avoid score -0.4 (agree 2, against 2)
-  together: avoid -0.43, 1/4 agree [chinese 0.25×2, korean 0, thaiIndian -1.5×2, western 0.33] firm: thai
+  together: avoid -0.4, 1/5 agree [chinese 0.33×2, japanese 0×2, korean 0, thaiIndian -1.5×2, western 0.33] firm: thai
   [bazi] Fair 2 best 07:00–09:00: a lucky hour, good for wedding; 13:00–15:00: a lucky hour, good for wedding; 19:00–21:00: a lucky hour, good for wedding ⟨壬辰 hour · 黃道 司命 · 乙未 hour · 黃道 明堂 · 戊戌 hour · 黃道 金匮⟩
     + The almanac marks today good for wedding. ⟨宜 嫁娶⟩
     + Today is a good day in the almanac’s 12-day cycle. ⟨建除 执 Initiate⟩
@@ -2629,8 +2629,8 @@
     ! A month when weddings and house-warmings are not held (the Sun is in Sagittarius). ⟨Kharmas⟩
     slots note: Day and night are each cut into eight stretches, from sunrise and from sunset, as most North Indian almanacs give them. The unlucky stretches are marked poor and the lucky midday stretch good. Before sunrise it still counts as the night before. ⟨choghadiya, Rahu Kalam, Yamaganda, Gulika, Vishti (Bhadra), Abhijit muhurta⟩
     slots: 00:00-00:21 poor, 00:21-01:56 good, 01:56-03:13 good, 03:13-06:41 poor, 06:41-08:06 poor, 08:06-09:31 poor, 09:31-10:56 poor, 10:56-13:46 poor, 13:46-15:11 poor, 15:11-15:54 poor, 15:54-16:36 good, 16:36-18:01 poor, 18:01-19:36 good, 19:36-21:11 poor, 21:11-22:46 good, 22:46-00:00 good
-2027-01-03 wd0: Avoid score -1.6 (agree 0, against 6)
-  together: avoid -1.6, 3/4 agree [chinese -1.5×2, korean -2, thaiIndian -1.5×2, western 0] firm: bazi, thai, saju, flyingstars, ziwei
+2027-01-03 wd0: Avoid score -1.8 (agree 0, against 6)
+  together: avoid -1.8, 3/5 agree [chinese -2×2, japanese 0×2, korean -2, thaiIndian -1.5×2, western 0] firm: bazi, thai, saju, flyingstars, ziwei
   [bazi] Avoid -99 best 15:00–17:00: a lucky hour, good for wedding; 17:00–19:00: a lucky hour, good for wedding ⟨戊申 hour · 黃道 青龙 · 己酉 hour · 黃道 明堂⟩
     + A lucky day in the Chinese almanac. ⟨黃道 Yellow Path, 司命 Life Keeper⟩
     + Today gets on well with your own birth day. ⟨六合⟩
@@ -2691,7 +2691,7 @@
     slots note: Day and night are each cut into eight stretches, from sunrise and from sunset, as most North Indian almanacs give them. The unlucky stretches are marked poor and the lucky midday stretch good. Before sunrise it still counts as the night before. ⟨choghadiya, Rahu Kalam, Yamaganda, Gulika, Vishti (Bhadra), Abhijit muhurta⟩
     slots: 00:00-00:21 good, 00:21-01:57 fair, 01:57-03:32 poor, 03:32-05:07 poor, 05:07-06:42 good, 06:42-08:07 poor, 08:07-09:32 fair, 09:32-10:57 good, 10:57-11:59 good, 11:59-12:22 good, 12:22-13:47 poor, 13:47-15:12 good, 15:12-16:37 poor, 16:37-18:02 poor, 18:02-19:37 good, 19:37-21:12 good, 21:12-22:47 fair, 22:47-00:00 poor
 2027-01-04 wd1: Avoid score -0.6 (agree 1, against 2)
-  together: avoid -0.62, 1/4 agree [chinese 0.25×2, korean 0, thaiIndian -1.5×2, western 0] firm: thai, thai
+  together: avoid -0.58, 1/5 agree [chinese 0.33×2, japanese 0×2, korean 0, thaiIndian -1.5×2, western 0] firm: thai, thai
   [bazi] Fair -1.2 best 19:00–21:00: a lucky hour, good for wedding; 09:00–11:00: a lucky hour, good for wedding; 15:00–17:00: a lucky hour, good for wedding ⟨壬戌 hour · 黃道 青龙 · 丁巳 hour · 黃道 玉堂 · 庚申 hour · 黃道 司命⟩
     + Today is a good day in the almanac’s 12-day cycle. ⟨建除 危 Danger⟩
     + The star group that rules today is a lucky one. ⟨二十八宿 张⟩
@@ -2749,8 +2749,8 @@
     ! A month when weddings and house-warmings are not held (the Sun is in Sagittarius). ⟨Kharmas⟩
     slots note: Day and night are each cut into eight stretches, from sunrise and from sunset, as most North Indian almanacs give them. The unlucky stretches are marked poor and the lucky midday stretch good. Before sunrise it still counts as the night before. ⟨choghadiya, Rahu Kalam, Yamaganda, Gulika, Vishti (Bhadra), Abhijit muhurta⟩
     slots: 00:00-00:22 poor, 00:22-01:57 poor, 01:57-03:32 good, 03:32-05:07 poor, 05:07-06:42 good, 06:42-08:07 good, 08:07-09:32 poor, 09:32-10:57 good, 10:57-12:22 poor, 12:22-12:45 good, 12:45-13:47 poor, 13:47-15:12 poor, 15:12-16:37 good, 16:37-18:03 good, 18:03-19:38 fair, 19:38-21:12 poor, 21:12-22:47 poor, 22:47-00:00 good
-2027-01-05 wd2: Fair score 9.8 (agree 1, against 2)
-  together: mixed -0.17, 2/4 agree [chinese 0.25×2, korean 0, thaiIndian -0.5×2, western -0.33]
+2027-01-05 wd2: Fair score 9.9 (agree 1, against 2)
+  together: mixed -0.13, 3/5 agree [chinese 0.33×2, japanese 0×2, korean 0, thaiIndian -0.5×2, western -0.33]
   [bazi] Good 6.3 best 19:00–21:00: a lucky hour, good for wedding; 07:00–09:00: a lucky hour, good for wedding; 13:00–15:00: a lucky hour, good for wedding ⟨甲戌 hour · 黃道 司命 · 戊辰 hour · 黃道 金匮 · 辛未 hour · 黃道 玉堂⟩
     + The almanac marks today good for wedding. ⟨宜 嫁娶⟩
     + A lucky day in the Chinese almanac. ⟨黃道 Yellow Path, 司命 Life Keeper⟩
@@ -2806,8 +2806,8 @@
     ! A month when weddings and house-warmings are not held (the Sun is in Sagittarius). ⟨Kharmas⟩
     slots note: Day and night are each cut into eight stretches, from sunrise and from sunset, as most North Indian almanacs give them. The unlucky stretches are marked poor and the lucky midday stretch good. Before sunrise it still counts as the night before. ⟨choghadiya, Rahu Kalam, Yamaganda, Gulika, Vishti (Bhadra), Abhijit muhurta⟩
     slots: 00:00-00:22 good, 00:22-01:57 poor, 01:57-03:32 good, 03:32-05:07 good, 05:07-06:42 fair, 06:42-08:07 poor, 08:07-09:32 poor, 09:32-10:58 poor, 10:58-12:00 good, 12:00-12:23 good, 12:23-13:48 poor, 13:48-15:13 poor, 15:13-16:38 poor, 16:38-18:03 poor, 18:03-19:38 poor, 19:38-21:13 good, 21:13-22:09 poor, 22:09-00:00 poor
-2027-01-06 wd3: Avoid score -0.5 (agree 2, against 4)
-  together: avoid -0.47, 1/4 agree [chinese -0.25×2, korean 1, thaiIndian -1.5×2, western -0.33] firm: ninestar, vedic, vedic
+2027-01-06 wd3: Avoid score -0.7 (agree 2, against 4)
+  together: avoid -0.71, 2/5 agree [chinese 0.33×2, japanese -2×2, korean 1, thaiIndian -1.5×2, western -0.33] firm: ninestar, vedic, vedic
   [bazi] Fair -1 best 11:00–13:00: a lucky hour, good for wedding; 13:00–15:00: a lucky hour, good for wedding; 17:00–19:00: a lucky hour ⟨壬午 hour · 黃道 金匮 · 癸未 hour · 黃道 天德 · 乙酉 hour · 黃道 玉堂⟩
     + Today is a good day in the almanac’s 12-day cycle. ⟨建除 成 Success⟩
     + The star group that rules today is a lucky one. ⟨二十八宿 轸⟩
@@ -2866,8 +2866,8 @@
     ! A month when weddings and house-warmings are not held (the Sun is in Sagittarius). ⟨Kharmas⟩
     slots note: Day and night are each cut into eight stretches, from sunrise and from sunset, as most North Indian almanacs give them. The unlucky stretches are marked poor and the lucky midday stretch good. Before sunrise it still counts as the night before. ⟨choghadiya, Rahu Kalam, Yamaganda, Gulika, Vishti (Bhadra), Abhijit muhurta⟩
     slots: 00:00-08:08 poor, 08:08-09:33 poor, 09:33-10:58 poor, 10:58-11:26 poor, 11:26-12:23 poor, 12:23-13:48 poor, 13:48-15:13 poor, 15:13-16:39 fair, 16:39-18:04 good, 18:04-19:39 poor, 19:39-21:13 good, 21:13-22:48 good, 22:48-00:00 fair
-2027-01-07 wd4: Avoid score -1.6 (agree 0, against 5)
-  together: avoid -1.62, 2/4 agree [chinese -1.25×2, korean 0, thaiIndian -2×2, western 0] firm: thai, ninestar, flyingstars, vedic, vedic
+2027-01-07 wd4: Avoid score -1.7 (agree 0, against 5)
+  together: avoid -1.67, 3/5 agree [chinese -1×2, japanese -2×2, korean 0, thaiIndian -2×2, western 0] firm: thai, ninestar, flyingstars, vedic, vedic
   [bazi] Avoid -2.5 best 09:00–11:00: a lucky hour, good for wedding; 15:00–17:00: a lucky hour, good for wedding ⟨癸巳 hour · 黃道 明堂 · 丙申 hour · 黃道 金匮⟩
     + A lucky day in the Chinese almanac. ⟨黃道 Yellow Path, 青龙 Green Dragon⟩
     + The star group that rules today is a lucky one. ⟨二十八宿 角⟩
@@ -2929,8 +2929,8 @@
 
 ==================== wedding, th ====================
 
-2027-01-01 wd5: Avoid score -0.6 (agree 0, against 4)
-  together: avoid -0.57, 2/4 agree [chinese -0.75×2, korean 0, thaiIndian -0.5×2, western -0.33] firm: ninestar
+2027-01-01 wd5: Avoid score -0.9 (agree 0, against 4)
+  together: avoid -0.86, 2/5 agree [chinese -0.33×2, japanese -2×2, korean 0, thaiIndian -0.5×2, western -0.33] firm: ninestar
   [bazi] Avoid -4.5 best 15:00–17:00: ยามดี และเหมาะกับแต่งงาน · 17:00–19:00: ยามดี และเหมาะกับแต่งงาน · 09:00–11:00: ยามดี และเหมาะกับแต่งงาน ⟨ยาม 甲申 · 黃道 金匮 (หีบทอง) · ยาม 乙酉 · 黃道 天德 (คุณธรรมสวรรค์) · ยาม 辛巳 · 黃道 明堂 (หอสว่าง)⟩
     + ปฏิทินจีนว่าวันนี้เหมาะกับแต่งงาน ⟨宜 嫁娶⟩
     + ในรอบสิบสองวันของปฏิทิน วันนี้เป็นวันดี ⟨建除 定 (มั่น)⟩
@@ -2995,7 +2995,7 @@
     slots note: กลางวันและกลางคืนแบ่งเป็นอย่างละแปดช่วง นับจากอาทิตย์ขึ้นและอาทิตย์ตก ตามปฏิทินอินเดียเหนือส่วนใหญ่ ช่วงร้ายขึ้นว่าไม่ดี ช่วงเที่ยงที่ดีขึ้นว่าดี ก่อนอาทิตย์ขึ้นยังนับเป็นคืนของวันก่อน ⟨โจฆฑิยะ ราหูกาล ยมคัณฑะ คุลิกกาล วิษฏิ อภิชิตมุหูรตะ⟩
     slots: 00:00-00:21 poor, 00:21-01:56 good, 01:56-03:31 poor, 03:31-05:06 good, 05:06-06:41 good, 06:41-08:06 fair, 08:06-09:31 poor, 09:31-10:56 good, 10:56-12:21 poor, 12:21-12:43 good, 12:43-13:46 good, 13:46-15:11 poor, 15:11-16:36 poor, 16:36-18:01 fair, 18:01-19:36 poor, 19:36-21:11 poor, 21:11-22:46 good, 22:46-00:00 poor
 2027-01-02 wd6: Avoid score -0.4 (agree 2, against 2)
-  together: avoid -0.43, 1/4 agree [chinese 0.25×2, korean 0, thaiIndian -1.5×2, western 0.33] firm: thai
+  together: avoid -0.4, 1/5 agree [chinese 0.33×2, japanese 0×2, korean 0, thaiIndian -1.5×2, western 0.33] firm: thai
   [bazi] Fair 2 best 07:00–09:00: ยามดี และเหมาะกับแต่งงาน · 13:00–15:00: ยามดี และเหมาะกับแต่งงาน · 19:00–21:00: ยามดี และเหมาะกับแต่งงาน ⟨ยาม 壬辰 · 黃道 司命 (ผู้คุมชะตา) · ยาม 乙未 · 黃道 明堂 (หอสว่าง) · ยาม 戊戌 · 黃道 金匮 (หีบทอง)⟩
     + ปฏิทินจีนว่าวันนี้เหมาะกับแต่งงาน ⟨宜 嫁娶⟩
     + ในรอบสิบสองวันของปฏิทิน วันนี้เป็นวันดี ⟨建除 执 (ยึด)⟩
@@ -3057,8 +3057,8 @@
     ! เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่ (ดวงอาทิตย์อยู่ราศีธนู) ⟨ขรมาส⟩
     slots note: กลางวันและกลางคืนแบ่งเป็นอย่างละแปดช่วง นับจากอาทิตย์ขึ้นและอาทิตย์ตก ตามปฏิทินอินเดียเหนือส่วนใหญ่ ช่วงร้ายขึ้นว่าไม่ดี ช่วงเที่ยงที่ดีขึ้นว่าดี ก่อนอาทิตย์ขึ้นยังนับเป็นคืนของวันก่อน ⟨โจฆฑิยะ ราหูกาล ยมคัณฑะ คุลิกกาล วิษฏิ อภิชิตมุหูรตะ⟩
     slots: 00:00-00:21 poor, 00:21-01:56 good, 01:56-03:13 good, 03:13-06:41 poor, 06:41-08:06 poor, 08:06-09:31 poor, 09:31-10:56 poor, 10:56-13:46 poor, 13:46-15:11 poor, 15:11-15:54 poor, 15:54-16:36 good, 16:36-18:01 poor, 18:01-19:36 good, 19:36-21:11 poor, 21:11-22:46 good, 22:46-00:00 good
-2027-01-03 wd0: Avoid score -1.6 (agree 0, against 6)
-  together: avoid -1.6, 3/4 agree [chinese -1.5×2, korean -2, thaiIndian -1.5×2, western 0] firm: bazi, thai, saju, flyingstars, ziwei
+2027-01-03 wd0: Avoid score -1.8 (agree 0, against 6)
+  together: avoid -1.8, 3/5 agree [chinese -2×2, japanese 0×2, korean -2, thaiIndian -1.5×2, western 0] firm: bazi, thai, saju, flyingstars, ziwei
   [bazi] Avoid -99 best 15:00–17:00: ยามดี และเหมาะกับแต่งงาน · 17:00–19:00: ยามดี และเหมาะกับแต่งงาน ⟨ยาม 戊申 · 黃道 青龙 (มังกรเขียว) · ยาม 己酉 · 黃道 明堂 (หอสว่าง)⟩
     + วันดีตามปฏิทินจีน ⟨黃道 ทางเหลือง 司命 (ผู้คุมชะตา)⟩
     + วันนี้เข้ากันได้ดีกับวันเกิดของคุณ ⟨六合⟩
@@ -3119,7 +3119,7 @@
     slots note: กลางวันและกลางคืนแบ่งเป็นอย่างละแปดช่วง นับจากอาทิตย์ขึ้นและอาทิตย์ตก ตามปฏิทินอินเดียเหนือส่วนใหญ่ ช่วงร้ายขึ้นว่าไม่ดี ช่วงเที่ยงที่ดีขึ้นว่าดี ก่อนอาทิตย์ขึ้นยังนับเป็นคืนของวันก่อน ⟨โจฆฑิยะ ราหูกาล ยมคัณฑะ คุลิกกาล วิษฏิ อภิชิตมุหูรตะ⟩
     slots: 00:00-00:21 good, 00:21-01:57 fair, 01:57-03:32 poor, 03:32-05:07 poor, 05:07-06:42 good, 06:42-08:07 poor, 08:07-09:32 fair, 09:32-10:57 good, 10:57-11:59 good, 11:59-12:22 good, 12:22-13:47 poor, 13:47-15:12 good, 15:12-16:37 poor, 16:37-18:02 poor, 18:02-19:37 good, 19:37-21:12 good, 21:12-22:47 fair, 22:47-00:00 poor
 2027-01-04 wd1: Avoid score -0.6 (agree 1, against 2)
-  together: avoid -0.62, 1/4 agree [chinese 0.25×2, korean 0, thaiIndian -1.5×2, western 0] firm: thai, thai
+  together: avoid -0.58, 1/5 agree [chinese 0.33×2, japanese 0×2, korean 0, thaiIndian -1.5×2, western 0] firm: thai, thai
   [bazi] Fair -1.2 best 19:00–21:00: ยามดี และเหมาะกับแต่งงาน · 09:00–11:00: ยามดี และเหมาะกับแต่งงาน · 15:00–17:00: ยามดี และเหมาะกับแต่งงาน ⟨ยาม 壬戌 · 黃道 青龙 (มังกรเขียว) · ยาม 丁巳 · 黃道 玉堂 (หอหยก) · ยาม 庚申 · 黃道 司命 (ผู้คุมชะตา)⟩
     + ในรอบสิบสองวันของปฏิทิน วันนี้เป็นวันดี ⟨建除 危 (ภัย)⟩
     + กลุ่มดาวประจำวันนี้เป็นกลุ่มดี ⟨二十八宿 张⟩
@@ -3177,8 +3177,8 @@
     ! เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่ (ดวงอาทิตย์อยู่ราศีธนู) ⟨ขรมาส⟩
     slots note: กลางวันและกลางคืนแบ่งเป็นอย่างละแปดช่วง นับจากอาทิตย์ขึ้นและอาทิตย์ตก ตามปฏิทินอินเดียเหนือส่วนใหญ่ ช่วงร้ายขึ้นว่าไม่ดี ช่วงเที่ยงที่ดีขึ้นว่าดี ก่อนอาทิตย์ขึ้นยังนับเป็นคืนของวันก่อน ⟨โจฆฑิยะ ราหูกาล ยมคัณฑะ คุลิกกาล วิษฏิ อภิชิตมุหูรตะ⟩
     slots: 00:00-00:22 poor, 00:22-01:57 poor, 01:57-03:32 good, 03:32-05:07 poor, 05:07-06:42 good, 06:42-08:07 good, 08:07-09:32 poor, 09:32-10:57 good, 10:57-12:22 poor, 12:22-12:45 good, 12:45-13:47 poor, 13:47-15:12 poor, 15:12-16:37 good, 16:37-18:03 good, 18:03-19:38 fair, 19:38-21:12 poor, 21:12-22:47 poor, 22:47-00:00 good
-2027-01-05 wd2: Fair score 9.8 (agree 1, against 2)
-  together: mixed -0.17, 2/4 agree [chinese 0.25×2, korean 0, thaiIndian -0.5×2, western -0.33]
+2027-01-05 wd2: Fair score 9.9 (agree 1, against 2)
+  together: mixed -0.13, 3/5 agree [chinese 0.33×2, japanese 0×2, korean 0, thaiIndian -0.5×2, western -0.33]
   [bazi] Good 6.3 best 19:00–21:00: ยามดี และเหมาะกับแต่งงาน · 07:00–09:00: ยามดี และเหมาะกับแต่งงาน · 13:00–15:00: ยามดี และเหมาะกับแต่งงาน ⟨ยาม 甲戌 · 黃道 司命 (ผู้คุมชะตา) · ยาม 戊辰 · 黃道 金匮 (หีบทอง) · ยาม 辛未 · 黃道 玉堂 (หอหยก)⟩
     + ปฏิทินจีนว่าวันนี้เหมาะกับแต่งงาน ⟨宜 嫁娶⟩
     + วันดีตามปฏิทินจีน ⟨黃道 ทางเหลือง 司命 (ผู้คุมชะตา)⟩
@@ -3234,8 +3234,8 @@
     ! เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่ (ดวงอาทิตย์อยู่ราศีธนู) ⟨ขรมาส⟩
     slots note: กลางวันและกลางคืนแบ่งเป็นอย่างละแปดช่วง นับจากอาทิตย์ขึ้นและอาทิตย์ตก ตามปฏิทินอินเดียเหนือส่วนใหญ่ ช่วงร้ายขึ้นว่าไม่ดี ช่วงเที่ยงที่ดีขึ้นว่าดี ก่อนอาทิตย์ขึ้นยังนับเป็นคืนของวันก่อน ⟨โจฆฑิยะ ราหูกาล ยมคัณฑะ คุลิกกาล วิษฏิ อภิชิตมุหูรตะ⟩
     slots: 00:00-00:22 good, 00:22-01:57 poor, 01:57-03:32 good, 03:32-05:07 good, 05:07-06:42 fair, 06:42-08:07 poor, 08:07-09:32 poor, 09:32-10:58 poor, 10:58-12:00 good, 12:00-12:23 good, 12:23-13:48 poor, 13:48-15:13 poor, 15:13-16:38 poor, 16:38-18:03 poor, 18:03-19:38 poor, 19:38-21:13 good, 21:13-22:09 poor, 22:09-00:00 poor
-2027-01-06 wd3: Avoid score -0.5 (agree 2, against 4)
-  together: avoid -0.47, 1/4 agree [chinese -0.25×2, korean 1, thaiIndian -1.5×2, western -0.33] firm: ninestar, vedic, vedic
+2027-01-06 wd3: Avoid score -0.7 (agree 2, against 4)
+  together: avoid -0.71, 2/5 agree [chinese 0.33×2, japanese -2×2, korean 1, thaiIndian -1.5×2, western -0.33] firm: ninestar, vedic, vedic
   [bazi] Fair -1 best 11:00–13:00: ยามดี และเหมาะกับแต่งงาน · 13:00–15:00: ยามดี และเหมาะกับแต่งงาน · 17:00–19:00: ยามดี ⟨ยาม 壬午 · 黃道 金匮 (หีบทอง) · ยาม 癸未 · 黃道 天德 (คุณธรรมสวรรค์) · ยาม 乙酉 · 黃道 玉堂 (หอหยก)⟩
     + ในรอบสิบสองวันของปฏิทิน วันนี้เป็นวันดี ⟨建除 成 (สำเร็จ)⟩
     + กลุ่มดาวประจำวันนี้เป็นกลุ่มดี ⟨二十八宿 轸⟩
@@ -3294,8 +3294,8 @@
     ! เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่ (ดวงอาทิตย์อยู่ราศีธนู) ⟨ขรมาส⟩
     slots note: กลางวันและกลางคืนแบ่งเป็นอย่างละแปดช่วง นับจากอาทิตย์ขึ้นและอาทิตย์ตก ตามปฏิทินอินเดียเหนือส่วนใหญ่ ช่วงร้ายขึ้นว่าไม่ดี ช่วงเที่ยงที่ดีขึ้นว่าดี ก่อนอาทิตย์ขึ้นยังนับเป็นคืนของวันก่อน ⟨โจฆฑิยะ ราหูกาล ยมคัณฑะ คุลิกกาล วิษฏิ อภิชิตมุหูรตะ⟩
     slots: 00:00-08:08 poor, 08:08-09:33 poor, 09:33-10:58 poor, 10:58-11:26 poor, 11:26-12:23 poor, 12:23-13:48 poor, 13:48-15:13 poor, 15:13-16:39 fair, 16:39-18:04 good, 18:04-19:39 poor, 19:39-21:13 good, 21:13-22:48 good, 22:48-00:00 fair
-2027-01-07 wd4: Avoid score -1.6 (agree 0, against 5)
-  together: avoid -1.62, 2/4 agree [chinese -1.25×2, korean 0, thaiIndian -2×2, western 0] firm: thai, ninestar, flyingstars, vedic, vedic
+2027-01-07 wd4: Avoid score -1.7 (agree 0, against 5)
+  together: avoid -1.67, 3/5 agree [chinese -1×2, japanese -2×2, korean 0, thaiIndian -2×2, western 0] firm: thai, ninestar, flyingstars, vedic, vedic
   [bazi] Avoid -2.5 best 09:00–11:00: ยามดี และเหมาะกับแต่งงาน · 15:00–17:00: ยามดี และเหมาะกับแต่งงาน ⟨ยาม 癸巳 · 黃道 明堂 (หอสว่าง) · ยาม 丙申 · 黃道 金匮 (หีบทอง)⟩
     + วันดีตามปฏิทินจีน ⟨黃道 ทางเหลือง 青龙 (มังกรเขียว)⟩
     + กลุ่มดาวประจำวันนี้เป็นกลุ่มดี ⟨二十八宿 角⟩
@@ -3358,7 +3358,7 @@
 ==================== move, en ====================
 
 2027-01-01 wd5: Avoid score -0.6 (agree 1, against 4)
-  together: avoid -0.58, 2/4 agree [chinese -0.25×2, korean -1×2, thaiIndian -0.5×2, western 0]
+  together: avoid -0.57, 3/5 agree [chinese 0×2, japanese -1, korean -1×2, thaiIndian -0.5×2, western 0]
   [bazi] Avoid -4 best 17:00–19:00: a lucky hour, good for moving into a new home, moving house; 09:00–11:00: a lucky hour, good for moving into a new home, moving house; 15:00–17:00: a lucky hour ⟨乙酉 hour · 黃道 天德 · 辛巳 hour · 黃道 明堂 · 甲申 hour · 黃道 金匮⟩
     + The almanac marks today good for moving into a new home, moving house. ⟨宜 入宅 移徙⟩
     + Today is a good day in the almanac’s 12-day cycle. ⟨建除 定 Stable⟩
@@ -3429,8 +3429,8 @@
     ! A month when weddings and house-warmings are not held (the Sun is in Sagittarius). ⟨Kharmas⟩
     slots note: Day and night are each cut into eight stretches, from sunrise and from sunset, as most North Indian almanacs give them. The unlucky stretches are marked poor and the lucky midday stretch good. Before sunrise it still counts as the night before. ⟨choghadiya, Rahu Kalam, Yamaganda, Gulika, Vishti (Bhadra), Abhijit muhurta⟩
     slots: 00:00-00:21 poor, 00:21-01:56 good, 01:56-03:31 poor, 03:31-05:06 good, 05:06-06:41 good, 06:41-08:06 fair, 08:06-09:31 poor, 09:31-10:56 good, 10:56-12:21 poor, 12:21-12:43 good, 12:43-13:46 good, 13:46-15:11 poor, 15:11-16:36 poor, 16:36-18:01 fair, 18:01-19:36 poor, 19:36-21:11 poor, 21:11-22:46 good, 22:46-00:00 poor
-2027-01-02 wd6: Avoid score -0.5 (agree 2, against 3)
-  together: avoid -0.48, 2/4 agree [chinese 0.5×2, korean -1×2, thaiIndian -1.5×2, western 0.67] firm: thai
+2027-01-02 wd6: Avoid score -0.4 (agree 2, against 3)
+  together: avoid -0.43, 2/5 agree [chinese 0.67×2, japanese 0, korean -1×2, thaiIndian -1.5×2, western 0.67] firm: thai
   [bazi] Fair 1.5 best 07:00–09:00: a lucky hour, good for moving house; 13:00–15:00: a lucky hour, good for moving house; 11:00–13:00: a lucky hour ⟨壬辰 hour · 黃道 司命 · 乙未 hour · 黃道 明堂 · 甲午 hour · 黃道 青龙⟩
     + The almanac marks today good for moving into a new home, moving house. ⟨宜 入宅 移徙⟩
     + Today is a good day in the almanac’s 12-day cycle. ⟨建除 执 Initiate⟩
@@ -3496,8 +3496,8 @@
     ! A month when weddings and house-warmings are not held (the Sun is in Sagittarius). ⟨Kharmas⟩
     slots note: Day and night are each cut into eight stretches, from sunrise and from sunset, as most North Indian almanacs give them. The unlucky stretches are marked poor and the lucky midday stretch good. Before sunrise it still counts as the night before. ⟨choghadiya, Rahu Kalam, Yamaganda, Gulika, Vishti (Bhadra), Abhijit muhurta⟩
     slots: 00:00-00:21 poor, 00:21-01:56 good, 01:56-03:13 good, 03:13-06:41 poor, 06:41-08:06 poor, 08:06-09:31 poor, 09:31-10:56 poor, 10:56-13:46 poor, 13:46-15:11 poor, 15:11-15:54 poor, 15:54-16:36 good, 16:36-18:01 poor, 18:01-19:36 good, 19:36-21:11 poor, 21:11-22:46 good, 22:46-00:00 good
-2027-01-03 wd0: Avoid score -1.5 (agree 1, against 6)
-  together: avoid -1.5, 3/4 agree [chinese -1×2, korean -2×2, thaiIndian -1.5×2, western 0] firm: bazi, thai, saju, flyingstars
+2027-01-03 wd0: Avoid score -1.4 (agree 1, against 6)
+  together: avoid -1.43, 4/5 agree [chinese -1×2, japanese -1, korean -2×2, thaiIndian -1.5×2, western 0] firm: bazi, thai, saju, flyingstars
   [bazi] Avoid -99 best 15:00–17:00: a lucky hour, good for moving into a new home; 17:00–19:00: a lucky hour, good for moving into a new home, moving house ⟨戊申 hour · 黃道 青龙 · 己酉 hour · 黃道 明堂⟩
     + A lucky day in the Chinese almanac. ⟨黃道 Yellow Path, 司命 Life Keeper⟩
     + Today gets on well with your own birth day. ⟨六合⟩
@@ -3561,7 +3561,7 @@
     slots note: Day and night are each cut into eight stretches, from sunrise and from sunset, as most North Indian almanacs give them. The unlucky stretches are marked poor and the lucky midday stretch good. Before sunrise it still counts as the night before. ⟨choghadiya, Rahu Kalam, Yamaganda, Gulika, Vishti (Bhadra), Abhijit muhurta⟩
     slots: 00:00-00:21 good, 00:21-01:57 fair, 01:57-03:32 poor, 03:32-05:07 poor, 05:07-06:42 good, 06:42-08:07 poor, 08:07-09:32 fair, 09:32-10:57 good, 10:57-11:59 good, 11:59-12:22 good, 12:22-13:47 poor, 13:47-15:12 good, 15:12-16:37 poor, 16:37-18:02 poor, 18:02-19:37 good, 19:37-21:12 good, 21:12-22:47 fair, 22:47-00:00 poor
 2027-01-04 wd1: Avoid score -0.9 (agree 0, against 3)
-  together: avoid -0.87, 1/4 agree [chinese -0.25×2, korean 0×2, thaiIndian -1.5×2, western 0] firm: thai, thai
+  together: avoid -0.91, 1/5 agree [chinese -0.33×2, japanese 0, korean 0×2, thaiIndian -1.5×2, western 0] firm: thai, thai
   [bazi] Fair -0.7 best 09:00–11:00: a lucky hour, good for moving into a new home; 19:00–21:00: a lucky hour ⟨丁巳 hour · 黃道 玉堂 · 壬戌 hour · 黃道 青龙⟩
     + Today is a good day in the almanac’s 12-day cycle. ⟨建除 危 Danger⟩
     + The star group that rules today is a lucky one. ⟨二十八宿 张⟩
@@ -3622,8 +3622,8 @@
     ! A month when weddings and house-warmings are not held (the Sun is in Sagittarius). ⟨Kharmas⟩
     slots note: Day and night are each cut into eight stretches, from sunrise and from sunset, as most North Indian almanacs give them. The unlucky stretches are marked poor and the lucky midday stretch good. Before sunrise it still counts as the night before. ⟨choghadiya, Rahu Kalam, Yamaganda, Gulika, Vishti (Bhadra), Abhijit muhurta⟩
     slots: 00:00-00:22 poor, 00:22-01:57 poor, 01:57-03:32 good, 03:32-05:07 poor, 05:07-06:42 good, 06:42-08:07 good, 08:07-09:32 poor, 09:32-10:57 good, 10:57-12:22 poor, 12:22-12:45 good, 12:45-13:47 poor, 13:47-15:12 poor, 15:12-16:37 good, 16:37-18:03 good, 18:03-19:38 fair, 19:38-21:12 poor, 21:12-22:47 poor, 22:47-00:00 good
-2027-01-05 wd2: Fair score 9.9 (agree 2, against 2)
-  together: mixed -0.07, 2/4 agree [chinese 0.5×2, korean 0×2, thaiIndian -0.5×2, western -0.33]
+2027-01-05 wd2: Fair score 10 (agree 2, against 2)
+  together: mixed 0, 3/5 agree [chinese 0.67×2, japanese 0, korean 0×2, thaiIndian -0.5×2, western -0.33]
   [bazi] Good 5.8 best 19:00–21:00: a lucky hour ⟨甲戌 hour · 黃道 司命⟩
     + The almanac marks today good for moving into a new home, moving house. ⟨宜 入宅 移徙⟩
     + A lucky day in the Chinese almanac. ⟨黃道 Yellow Path, 司命 Life Keeper⟩
@@ -3683,8 +3683,8 @@
     ! A month when weddings and house-warmings are not held (the Sun is in Sagittarius). ⟨Kharmas⟩
     slots note: Day and night are each cut into eight stretches, from sunrise and from sunset, as most North Indian almanacs give them. The unlucky stretches are marked poor and the lucky midday stretch good. Before sunrise it still counts as the night before. ⟨choghadiya, Rahu Kalam, Yamaganda, Gulika, Vishti (Bhadra), Abhijit muhurta⟩
     slots: 00:00-00:22 good, 00:22-01:57 poor, 01:57-03:32 good, 03:32-05:07 good, 05:07-06:42 fair, 06:42-08:07 poor, 08:07-09:32 poor, 09:32-10:58 poor, 10:58-12:00 good, 12:00-12:23 good, 12:23-13:48 poor, 13:48-15:13 poor, 15:13-16:38 poor, 16:38-18:03 poor, 18:03-19:38 poor, 19:38-21:13 good, 21:13-22:09 poor, 22:09-00:00 poor
-2027-01-06 wd3: Fair score 10.1 (agree 1, against 3)
-  together: mixed (was good) 0.1, 1/4 agree [chinese -0.5×2, korean 2×2, thaiIndian -1×2, western -0.33] firm: ninestar, vedic, vedic
+2027-01-06 wd3: Fair score 10 (agree 1, against 3)
+  together: mixed (was split) -0.05, 2/5 agree [chinese 0×2, japanese -2, korean 2×2, thaiIndian -1×2, western -0.33] firm: ninestar, vedic, vedic
   [bazi] Fair -1.5 best 13:00–15:00: a lucky hour, good for moving house; 11:00–13:00: a lucky hour; 17:00–19:00: a lucky hour ⟨癸未 hour · 黃道 天德 · 壬午 hour · 黃道 金匮 · 乙酉 hour · 黃道 玉堂⟩
     + Today is a good day in the almanac’s 12-day cycle. ⟨建除 成 Success⟩
     + The star group that rules today is a lucky one. ⟨二十八宿 轸⟩
@@ -3745,7 +3745,7 @@
     slots note: Day and night are each cut into eight stretches, from sunrise and from sunset, as most North Indian almanacs give them. The unlucky stretches are marked poor and the lucky midday stretch good. Before sunrise it still counts as the night before. ⟨choghadiya, Rahu Kalam, Yamaganda, Gulika, Vishti (Bhadra), Abhijit muhurta⟩
     slots: 00:00-08:08 poor, 08:08-09:33 poor, 09:33-10:58 poor, 10:58-11:26 poor, 11:26-12:23 poor, 12:23-13:48 poor, 13:48-15:13 poor, 15:13-16:39 fair, 16:39-18:04 good, 18:04-19:39 poor, 19:39-21:13 good, 21:13-22:48 good, 22:48-00:00 fair
 2027-01-07 wd4: Avoid score -0.7 (agree 1, against 5)
-  together: avoid -0.67, 2/4 agree [chinese -1×2, korean 1×2, thaiIndian -2×2, western 0] firm: thai, flyingstars, flyingstars, flyingstars, vedic, vedic
+  together: avoid -0.71, 3/5 agree [chinese -1×2, japanese -1, korean 1×2, thaiIndian -2×2, western 0] firm: thai, flyingstars, flyingstars, flyingstars, vedic, vedic
   [bazi] Avoid -2.5 best 09:00–11:00: a lucky hour ⟨癸巳 hour · 黃道 明堂⟩
     + A lucky day in the Chinese almanac. ⟨黃道 Yellow Path, 青龙 Green Dragon⟩
     + The star group that rules today is a lucky one. ⟨二十八宿 角⟩
@@ -3812,7 +3812,7 @@
 ==================== move, th ====================
 
 2027-01-01 wd5: Avoid score -0.6 (agree 1, against 4)
-  together: avoid -0.58, 2/4 agree [chinese -0.25×2, korean -1×2, thaiIndian -0.5×2, western 0]
+  together: avoid -0.57, 3/5 agree [chinese 0×2, japanese -1, korean -1×2, thaiIndian -0.5×2, western 0]
   [bazi] Avoid -4 best 17:00–19:00: ยามดี และเหมาะกับขึ้นบ้านใหม่ และย้ายบ้าน · 09:00–11:00: ยามดี และเหมาะกับขึ้นบ้านใหม่ และย้ายบ้าน · 15:00–17:00: ยามดี ⟨ยาม 乙酉 · 黃道 天德 (คุณธรรมสวรรค์) · ยาม 辛巳 · 黃道 明堂 (หอสว่าง) · ยาม 甲申 · 黃道 金匮 (หีบทอง)⟩
     + ปฏิทินจีนว่าวันนี้เหมาะกับขึ้นบ้านใหม่ และย้ายบ้าน ⟨宜 入宅 移徙⟩
     + ในรอบสิบสองวันของปฏิทิน วันนี้เป็นวันดี ⟨建除 定 (มั่น)⟩
@@ -3883,8 +3883,8 @@
     ! เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่ (ดวงอาทิตย์อยู่ราศีธนู) ⟨ขรมาส⟩
     slots note: กลางวันและกลางคืนแบ่งเป็นอย่างละแปดช่วง นับจากอาทิตย์ขึ้นและอาทิตย์ตก ตามปฏิทินอินเดียเหนือส่วนใหญ่ ช่วงร้ายขึ้นว่าไม่ดี ช่วงเที่ยงที่ดีขึ้นว่าดี ก่อนอาทิตย์ขึ้นยังนับเป็นคืนของวันก่อน ⟨โจฆฑิยะ ราหูกาล ยมคัณฑะ คุลิกกาล วิษฏิ อภิชิตมุหูรตะ⟩
     slots: 00:00-00:21 poor, 00:21-01:56 good, 01:56-03:31 poor, 03:31-05:06 good, 05:06-06:41 good, 06:41-08:06 fair, 08:06-09:31 poor, 09:31-10:56 good, 10:56-12:21 poor, 12:21-12:43 good, 12:43-13:46 good, 13:46-15:11 poor, 15:11-16:36 poor, 16:36-18:01 fair, 18:01-19:36 poor, 19:36-21:11 poor, 21:11-22:46 good, 22:46-00:00 poor
-2027-01-02 wd6: Avoid score -0.5 (agree 2, against 3)
-  together: avoid -0.48, 2/4 agree [chinese 0.5×2, korean -1×2, thaiIndian -1.5×2, western 0.67] firm: thai
+2027-01-02 wd6: Avoid score -0.4 (agree 2, against 3)
+  together: avoid -0.43, 2/5 agree [chinese 0.67×2, japanese 0, korean -1×2, thaiIndian -1.5×2, western 0.67] firm: thai
   [bazi] Fair 1.5 best 07:00–09:00: ยามดี และเหมาะกับย้ายบ้าน · 13:00–15:00: ยามดี และเหมาะกับย้ายบ้าน · 11:00–13:00: ยามดี ⟨ยาม 壬辰 · 黃道 司命 (ผู้คุมชะตา) · ยาม 乙未 · 黃道 明堂 (หอสว่าง) · ยาม 甲午 · 黃道 青龙 (มังกรเขียว)⟩
     + ปฏิทินจีนว่าวันนี้เหมาะกับขึ้นบ้านใหม่ และย้ายบ้าน ⟨宜 入宅 移徙⟩
     + ในรอบสิบสองวันของปฏิทิน วันนี้เป็นวันดี ⟨建除 执 (ยึด)⟩
@@ -3950,8 +3950,8 @@
     ! เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่ (ดวงอาทิตย์อยู่ราศีธนู) ⟨ขรมาส⟩
     slots note: กลางวันและกลางคืนแบ่งเป็นอย่างละแปดช่วง นับจากอาทิตย์ขึ้นและอาทิตย์ตก ตามปฏิทินอินเดียเหนือส่วนใหญ่ ช่วงร้ายขึ้นว่าไม่ดี ช่วงเที่ยงที่ดีขึ้นว่าดี ก่อนอาทิตย์ขึ้นยังนับเป็นคืนของวันก่อน ⟨โจฆฑิยะ ราหูกาล ยมคัณฑะ คุลิกกาล วิษฏิ อภิชิตมุหูรตะ⟩
     slots: 00:00-00:21 poor, 00:21-01:56 good, 01:56-03:13 good, 03:13-06:41 poor, 06:41-08:06 poor, 08:06-09:31 poor, 09:31-10:56 poor, 10:56-13:46 poor, 13:46-15:11 poor, 15:11-15:54 poor, 15:54-16:36 good, 16:36-18:01 poor, 18:01-19:36 good, 19:36-21:11 poor, 21:11-22:46 good, 22:46-00:00 good
-2027-01-03 wd0: Avoid score -1.5 (agree 1, against 6)
-  together: avoid -1.5, 3/4 agree [chinese -1×2, korean -2×2, thaiIndian -1.5×2, western 0] firm: bazi, thai, saju, flyingstars
+2027-01-03 wd0: Avoid score -1.4 (agree 1, against 6)
+  together: avoid -1.43, 4/5 agree [chinese -1×2, japanese -1, korean -2×2, thaiIndian -1.5×2, western 0] firm: bazi, thai, saju, flyingstars
   [bazi] Avoid -99 best 15:00–17:00: ยามดี และเหมาะกับขึ้นบ้านใหม่ · 17:00–19:00: ยามดี และเหมาะกับขึ้นบ้านใหม่ และย้ายบ้าน ⟨ยาม 戊申 · 黃道 青龙 (มังกรเขียว) · ยาม 己酉 · 黃道 明堂 (หอสว่าง)⟩
     + วันดีตามปฏิทินจีน ⟨黃道 ทางเหลือง 司命 (ผู้คุมชะตา)⟩
     + วันนี้เข้ากันได้ดีกับวันเกิดของคุณ ⟨六合⟩
@@ -4015,7 +4015,7 @@
     slots note: กลางวันและกลางคืนแบ่งเป็นอย่างละแปดช่วง นับจากอาทิตย์ขึ้นและอาทิตย์ตก ตามปฏิทินอินเดียเหนือส่วนใหญ่ ช่วงร้ายขึ้นว่าไม่ดี ช่วงเที่ยงที่ดีขึ้นว่าดี ก่อนอาทิตย์ขึ้นยังนับเป็นคืนของวันก่อน ⟨โจฆฑิยะ ราหูกาล ยมคัณฑะ คุลิกกาล วิษฏิ อภิชิตมุหูรตะ⟩
     slots: 00:00-00:21 good, 00:21-01:57 fair, 01:57-03:32 poor, 03:32-05:07 poor, 05:07-06:42 good, 06:42-08:07 poor, 08:07-09:32 fair, 09:32-10:57 good, 10:57-11:59 good, 11:59-12:22 good, 12:22-13:47 poor, 13:47-15:12 good, 15:12-16:37 poor, 16:37-18:02 poor, 18:02-19:37 good, 19:37-21:12 good, 21:12-22:47 fair, 22:47-00:00 poor
 2027-01-04 wd1: Avoid score -0.9 (agree 0, against 3)
-  together: avoid -0.87, 1/4 agree [chinese -0.25×2, korean 0×2, thaiIndian -1.5×2, western 0] firm: thai, thai
+  together: avoid -0.91, 1/5 agree [chinese -0.33×2, japanese 0, korean 0×2, thaiIndian -1.5×2, western 0] firm: thai, thai
   [bazi] Fair -0.7 best 09:00–11:00: ยามดี และเหมาะกับขึ้นบ้านใหม่ · 19:00–21:00: ยามดี ⟨ยาม 丁巳 · 黃道 玉堂 (หอหยก) · ยาม 壬戌 · 黃道 青龙 (มังกรเขียว)⟩
     + ในรอบสิบสองวันของปฏิทิน วันนี้เป็นวันดี ⟨建除 危 (ภัย)⟩
     + กลุ่มดาวประจำวันนี้เป็นกลุ่มดี ⟨二十八宿 张⟩
@@ -4076,8 +4076,8 @@
     ! เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่ (ดวงอาทิตย์อยู่ราศีธนู) ⟨ขรมาส⟩
     slots note: กลางวันและกลางคืนแบ่งเป็นอย่างละแปดช่วง นับจากอาทิตย์ขึ้นและอาทิตย์ตก ตามปฏิทินอินเดียเหนือส่วนใหญ่ ช่วงร้ายขึ้นว่าไม่ดี ช่วงเที่ยงที่ดีขึ้นว่าดี ก่อนอาทิตย์ขึ้นยังนับเป็นคืนของวันก่อน ⟨โจฆฑิยะ ราหูกาล ยมคัณฑะ คุลิกกาล วิษฏิ อภิชิตมุหูรตะ⟩
     slots: 00:00-00:22 poor, 00:22-01:57 poor, 01:57-03:32 good, 03:32-05:07 poor, 05:07-06:42 good, 06:42-08:07 good, 08:07-09:32 poor, 09:32-10:57 good, 10:57-12:22 poor, 12:22-12:45 good, 12:45-13:47 poor, 13:47-15:12 poor, 15:12-16:37 good, 16:37-18:03 good, 18:03-19:38 fair, 19:38-21:12 poor, 21:12-22:47 poor, 22:47-00:00 good
-2027-01-05 wd2: Fair score 9.9 (agree 2, against 2)
-  together: mixed -0.07, 2/4 agree [chinese 0.5×2, korean 0×2, thaiIndian -0.5×2, western -0.33]
+2027-01-05 wd2: Fair score 10 (agree 2, against 2)
+  together: mixed 0, 3/5 agree [chinese 0.67×2, japanese 0, korean 0×2, thaiIndian -0.5×2, western -0.33]
   [bazi] Good 5.8 best 19:00–21:00: ยามดี ⟨ยาม 甲戌 · 黃道 司命 (ผู้คุมชะตา)⟩
     + ปฏิทินจีนว่าวันนี้เหมาะกับขึ้นบ้านใหม่ และย้ายบ้าน ⟨宜 入宅 移徙⟩
     + วันดีตามปฏิทินจีน ⟨黃道 ทางเหลือง 司命 (ผู้คุมชะตา)⟩
@@ -4137,8 +4137,8 @@
     ! เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่ (ดวงอาทิตย์อยู่ราศีธนู) ⟨ขรมาส⟩
     slots note: กลางวันและกลางคืนแบ่งเป็นอย่างละแปดช่วง นับจากอาทิตย์ขึ้นและอาทิตย์ตก ตามปฏิทินอินเดียเหนือส่วนใหญ่ ช่วงร้ายขึ้นว่าไม่ดี ช่วงเที่ยงที่ดีขึ้นว่าดี ก่อนอาทิตย์ขึ้นยังนับเป็นคืนของวันก่อน ⟨โจฆฑิยะ ราหูกาล ยมคัณฑะ คุลิกกาล วิษฏิ อภิชิตมุหูรตะ⟩
     slots: 00:00-00:22 good, 00:22-01:57 poor, 01:57-03:32 good, 03:32-05:07 good, 05:07-06:42 fair, 06:42-08:07 poor, 08:07-09:32 poor, 09:32-10:58 poor, 10:58-12:00 good, 12:00-12:23 good, 12:23-13:48 poor, 13:48-15:13 poor, 15:13-16:38 poor, 16:38-18:03 poor, 18:03-19:38 poor, 19:38-21:13 good, 21:13-22:09 poor, 22:09-00:00 poor
-2027-01-06 wd3: Fair score 10.1 (agree 1, against 3)
-  together: mixed (was good) 0.1, 1/4 agree [chinese -0.5×2, korean 2×2, thaiIndian -1×2, western -0.33] firm: ninestar, vedic, vedic
+2027-01-06 wd3: Fair score 10 (agree 1, against 3)
+  together: mixed (was split) -0.05, 2/5 agree [chinese 0×2, japanese -2, korean 2×2, thaiIndian -1×2, western -0.33] firm: ninestar, vedic, vedic
   [bazi] Fair -1.5 best 13:00–15:00: ยามดี และเหมาะกับย้ายบ้าน · 11:00–13:00: ยามดี · 17:00–19:00: ยามดี ⟨ยาม 癸未 · 黃道 天德 (คุณธรรมสวรรค์) · ยาม 壬午 · 黃道 金匮 (หีบทอง) · ยาม 乙酉 · 黃道 玉堂 (หอหยก)⟩
     + ในรอบสิบสองวันของปฏิทิน วันนี้เป็นวันดี ⟨建除 成 (สำเร็จ)⟩
     + กลุ่มดาวประจำวันนี้เป็นกลุ่มดี ⟨二十八宿 轸⟩
@@ -4199,7 +4199,7 @@
     slots note: กลางวันและกลางคืนแบ่งเป็นอย่างละแปดช่วง นับจากอาทิตย์ขึ้นและอาทิตย์ตก ตามปฏิทินอินเดียเหนือส่วนใหญ่ ช่วงร้ายขึ้นว่าไม่ดี ช่วงเที่ยงที่ดีขึ้นว่าดี ก่อนอาทิตย์ขึ้นยังนับเป็นคืนของวันก่อน ⟨โจฆฑิยะ ราหูกาล ยมคัณฑะ คุลิกกาล วิษฏิ อภิชิตมุหูรตะ⟩
     slots: 00:00-08:08 poor, 08:08-09:33 poor, 09:33-10:58 poor, 10:58-11:26 poor, 11:26-12:23 poor, 12:23-13:48 poor, 13:48-15:13 poor, 15:13-16:39 fair, 16:39-18:04 good, 18:04-19:39 poor, 19:39-21:13 good, 21:13-22:48 good, 22:48-00:00 fair
 2027-01-07 wd4: Avoid score -0.7 (agree 1, against 5)
-  together: avoid -0.67, 2/4 agree [chinese -1×2, korean 1×2, thaiIndian -2×2, western 0] firm: thai, flyingstars, flyingstars, flyingstars, vedic, vedic
+  together: avoid -0.71, 3/5 agree [chinese -1×2, japanese -1, korean 1×2, thaiIndian -2×2, western 0] firm: thai, flyingstars, flyingstars, flyingstars, vedic, vedic
   [bazi] Avoid -2.5 best 09:00–11:00: ยามดี ⟨ยาม 癸巳 · 黃道 明堂 (หอสว่าง)⟩
     + วันดีตามปฏิทินจีน ⟨黃道 ทางเหลือง 青龙 (มังกรเขียว)⟩
     + กลุ่มดาวประจำวันนี้เป็นกลุ่มดี ⟨二十八宿 角⟩

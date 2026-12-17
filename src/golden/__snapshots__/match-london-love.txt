@@ -694,11 +694,11 @@
     }
   ],
   "together": {
-    "family": "good 0.48, 3/4 agree [chinese 0.93, korean 0.5, thaiIndian -1.5, western 2]",
-    "money": "veryGood 0.59, 3/4 agree [chinese 0.17, korean -1.5, thaiIndian 2, western 1.67]",
-    "overall": "veryGood 1.38, 4/4 agree [chinese 0.75, korean 1.5, thaiIndian 1.25, western 2]",
-    "passion": "veryGood 1.47, 4/4 agree [chinese 0.64, korean 2, thaiIndian 1.25, western 2]",
-    "talking": "veryGood 1.04, 4/4 agree [chinese 0.17, korean 2, thaiIndian 1, western 1]"
+    "family": "good 0.33, 3/5 agree [chinese 1.17, japanese -0.5, korean 0.5, thaiIndian -1.5, western 2]",
+    "money": "good 0.43, 3/5 agree [chinese 0.5, japanese -0.5, korean -1.5, thaiIndian 2, western 1.67]",
+    "overall": "veryGood 1.08, 4/5 agree [chinese 1.17, japanese -0.5, korean 1.5, thaiIndian 1.25, western 2]",
+    "passion": "veryGood 1.12, 4/5 agree [chinese 0.83, japanese -0.5, korean 2, thaiIndian 1.25, western 2]",
+    "talking": "veryGood 0.8, 4/5 agree [chinese 0.5, japanese -0.5, korean 2, thaiIndian 1, western 1]"
   },
   "tone": "good"
 }
@@ -1472,11 +1472,11 @@ Numerology 1–9: A good match (good, 75 of 100). Compared: Life Path and birthd
     }
   ],
   "together": {
-    "family": "good 0.48, 3/4 agree [chinese 0.93, korean 0.5, thaiIndian -1.5, western 2]",
-    "money": "veryGood 0.59, 3/4 agree [chinese 0.17, korean -1.5, thaiIndian 2, western 1.67]",
-    "overall": "veryGood 1.38, 4/4 agree [chinese 0.75, korean 1.5, thaiIndian 1.25, western 2]",
-    "passion": "veryGood 1.47, 4/4 agree [chinese 0.64, korean 2, thaiIndian 1.25, western 2]",
-    "talking": "veryGood 1.04, 4/4 agree [chinese 0.17, korean 2, thaiIndian 1, western 1]"
+    "family": "good 0.33, 3/5 agree [chinese 1.17, japanese -0.5, korean 0.5, thaiIndian -1.5, western 2]",
+    "money": "good 0.43, 3/5 agree [chinese 0.5, japanese -0.5, korean -1.5, thaiIndian 2, western 1.67]",
+    "overall": "veryGood 1.08, 4/5 agree [chinese 1.17, japanese -0.5, korean 1.5, thaiIndian 1.25, western 2]",
+    "passion": "veryGood 1.12, 4/5 agree [chinese 0.83, japanese -0.5, korean 2, thaiIndian 1.25, western 2]",
+    "talking": "veryGood 0.8, 4/5 agree [chinese 0.5, japanese -0.5, korean 2, thaiIndian 1, western 1]"
   },
   "tone": "good"
 }

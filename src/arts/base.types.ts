@@ -50,8 +50,9 @@ export interface ArtBase {
   culture: CultureId
   /**
    * The tradition the art is averaged in when the arts are combined (core/agree): Chinese (Bazi,
-   * Zi Wei, Flying Stars, Nine Star Ki), Korean (Saju), Thai and Indian (Thai, Vedic), Western
-   * (Western astrology, numerology). Nine Star Ki counts as Chinese: its boards are the Chinese 九宮.
+   * Zi Wei, Flying Stars), Japanese (Nine Star Ki with 六曜), Korean (Saju), Thai and Indian (Thai,
+   * Vedic), Western (Western astrology, numerology). Japanese has its own tradition so a person who
+   * follows Japanese customs can choose it (Po, 17 December 2026), though its methods came from China.
    */
   tradition: TraditionId
   names: ArtNames

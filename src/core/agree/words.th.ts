@@ -9,8 +9,8 @@ export const TH: AgreeWords = {
   topic: { work: 'การงาน', money: 'การเงิน', love: 'ความรัก', health: 'สุขภาพ', travel: 'การเดินทาง', study: 'การเรียน', home: 'บ้านและครอบครัว' },
   topicIn: { work: 'การงาน', money: 'การเงิน', love: 'ความรัก', health: 'สุขภาพ', travel: 'การเดินทาง', study: 'การเรียน', home: 'บ้านและครอบครัว' },
   match: { overall: 'ภาพรวม', talking: 'การพูดคุย', money: 'เรื่องเงิน', family: 'ครอบครัว', passion: 'ความดึงดูดใจ' },
-  tradition: { chinese: 'จีน', korean: 'เกาหลี', thaiIndian: 'ไทยและอินเดีย', western: 'ตะวันตก' },
-  traditionNative: { chinese: '中華', korean: '한국', thaiIndian: 'ไทย · भारत', western: 'Western' },
+  tradition: { chinese: 'จีน', japanese: 'ญี่ปุ่น', korean: 'เกาหลี', thaiIndian: 'ไทยและอินเดีย', western: 'ตะวันตก' },
+  traditionNative: { chinese: '中華', japanese: '日本', korean: '한국', thaiIndian: 'ไทย · भारत', western: 'Western' },
   agreeCount: (agree, total) => (total === 1 ? 'มีสายเดียวที่ดูเรื่องนี้' : `${agree} ใน ${total} สายเห็นตรงกัน`),
   onlyOne: (t) => `มีแค่สาย${t}ที่ดูเรื่องนี้`,
   forPurpose: (v, p) =>

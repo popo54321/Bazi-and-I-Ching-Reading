@@ -7,8 +7,8 @@ export interface DayRef extends YMD {
   weekday: number
 }
 
-/** Longest range the export allows, in days (a leap year). */
-export const MAX_DAYS = 366
+/** Longest range the export allows, in years. */
+export const MAX_YEARS = 10
 
 export const WEEKDAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const dayNum = (d: YMD) => Math.floor(Date.UTC(d.year, d.month - 1, d.day) / 86_400_000)
@@ -23,6 +23,9 @@ export function parseIso(s: string): YMD | null {
   const d = { year: Number(m[1]), month: Number(m[2]), day: Number(m[3]) }
   return isoOf(fromNum(dayNum(d))) === s.trim() ? d : null
 }
+
+/** True when the range runs past MAX_YEARS years from its start (10 years from 14 Dec 2026 ends on 13 Dec 2036). */
+export const tooLong = (from: YMD, to: YMD) => dayNum(to) > dayNum(addDays(addMonths(from, MAX_YEARS * 12), -1))
 
 /** Days from `from` to `to`, both included (0 or less when `to` is before `from`). */
 export const spanDays = (from: YMD, to: YMD) => dayNum(to) - dayNum(from) + 1
