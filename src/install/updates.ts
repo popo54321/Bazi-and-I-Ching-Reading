@@ -4,17 +4,20 @@
 // always gives the newest build on the site. The page itself is fetched fresh when online
 // (public/sw.js), so updating is a reload.
 import { ANDROID_PACKAGE } from './android.ts'
+import { isNative } from './native.ts'
 
 export interface BuildStamp {
   /** When the build was made, as an ISO time. */
   time: string
   /** The commit's short id, or "dev". */
   commit: string
+  /** time and commit as one name that sorts by time (vite.config.ts). */
+  build?: string
 }
 
 declare const __BUILD__: BuildStamp | undefined
 
-export const BUILD: BuildStamp = typeof __BUILD__ === 'undefined' ? { time: '', commit: 'dev' } : __BUILD__
+export const BUILD: BuildStamp = typeof __BUILD__ === 'undefined' ? { time: '', commit: 'dev', build: '' } : __BUILD__
 
 export type UpdateCheck = 'new' | 'latest' | 'failed'
 
@@ -57,6 +60,7 @@ export function appKind(opts: { referrer: string; standalone: boolean; seenAndro
 
 export function currentAppKind(): AppKind {
   if (typeof window === 'undefined') return 'website'
+  if (isNative()) return 'android'
   const nav = navigator as Navigator & { standalone?: boolean }
   let seenAndroid = false
   try {

@@ -28,5 +28,9 @@ export interface InstallWords {
   androidSteps: string
   iphoneSteps: string
   /** The link near the top of the home page that jumps to the card. */
+  justUpdated: string
+  downloadingUpdate: (percent: number) => string
+  newAndroidAppNeeded: string
+  movingFromOldApp: string
   jumpToGetTheApp: string
 }

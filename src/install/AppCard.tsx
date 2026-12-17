@@ -1,13 +1,15 @@
 // "App and updates" (bottom of the home page, on every device): which version this is, a
 // check for a new one, the update history, and the Android and iPhone downloads with the
 // steps for each. Built like the same card in Po's Money Tracking and Tally apps.
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { CHANNEL } from '../core/channel/channel.ts'
 import { pick, useLang } from '../i18n/lang.ts'
 import { ANDROID_RELEASES_PAGE, LIVE_WEB_APP, androidApkUrl, REAL_APK_RELEASED, showAndroidDownload } from './android.ts'
 import { CHANGELOG } from './changelog.ts'
 import { applyUpdate, BUILD, buildDate, checkForUpdate, currentAppKind, type AppKind, type UpdateCheck } from './updates.ts'
 import { INSTALL_WORDS as W } from './words.ts'
+import { isNative } from './native.ts'
+import type { NativeUpdateState } from './androidUpdate.ts'
 
 /** The card's id, for the "Get the app" link near the top of the home page. */
 export const APP_CARD_ID = 'app-and-updates'
@@ -29,14 +31,40 @@ interface Props {
   androidBrowser?: boolean
 }
 
+/** The Android app's update state, for the card. Nothing on the web. */
+function useNativeUpdate(): { state: NativeUpdateState; percent: number; updated: boolean } {
+  const [v, setV] = useState<{ state: NativeUpdateState; percent: number; updated: boolean }>({ state: 'none', percent: 0, updated: false })
+  useEffect(() => {
+    if (!isNative()) return
+    let off = () => {}
+    void import('./androidUpdate.ts').then((m) => {
+      const read = (updated: boolean) => {
+        const { state, progress } = m.nativeUpdateState()
+        setV((old) => ({ state, percent: progress ? Math.round((100 * progress.done) / progress.total) : 0, updated: updated || old.updated }))
+      }
+      read(m.takeUpdatedNote())
+      off = m.onNativeUpdate(() => read(false))
+    })
+    return () => off()
+  }, [])
+  return v
+}
+
 export default function AppCard({ kind = currentAppKind(), androidBrowser = onAndroidBrowser() }: Props) {
   const [lang] = useLang()
   const w = pick(W, lang)
   const [check, setCheck] = useState<UpdateCheck | 'busy' | null>(null)
   const [history, setHistory] = useState(false)
   const kindText = kind === 'android' ? w.kindAndroid : kind === 'homeScreen' ? w.kindHomeScreen : w.kindWebsite
+  const native = useNativeUpdate()
   const runCheck = async () => {
     setCheck('busy')
+    if (isNative()) {
+      const m = await import('./androidUpdate.ts')
+      const s = await m.checkNativeUpdate(true)
+      setCheck(s === 'none' ? 'latest' : s === 'error' ? 'failed' : null)
+      return
+    }
     setCheck(await checkForUpdate())
   }
 
@@ -61,6 +89,21 @@ export default function AppCard({ kind = currentAppKind(), androidBrowser = onAn
           </button>
         </p>
       )}
+      {native.updated && <p className="small app-card-status">✨ {w.justUpdated}</p>}
+      {native.state === 'downloading' && (
+        <p className="small app-card-status" role="status">
+          {w.downloadingUpdate(native.percent)}
+        </p>
+      )}
+      {native.state === 'ready' && (
+        <p className="small app-card-status">
+          {w.newVersionReady}{' '}
+          <button className="btn" onClick={() => void import('./androidUpdate.ts').then((m) => m.tryApplyNative(true))}>
+            ✨ {w.updateNow}
+          </button>
+        </p>
+      )}
+      {native.state === 'needsApk' && <p className="small app-card-status">{w.newAndroidAppNeeded}</p>}
       {check === 'latest' && <p className="small app-card-status">✅ {w.youHaveTheNewest}</p>}
       {check === 'failed' && <p className="small app-card-status">{w.couldNotCheck}</p>}
       {history && (
@@ -97,6 +140,7 @@ export default function AppCard({ kind = currentAppKind(), androidBrowser = onAn
         {w.androidSteps}
         {!REAL_APK_RELEASED && <> {w.testVersionForNow}</>}
       </p>
+      {!isNative() && <p className="small muted">{w.movingFromOldApp}</p>}
       <p className="small muted">{w.iphoneSteps}</p>
     </section>
   )

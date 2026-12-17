@@ -4,6 +4,7 @@
 // app shows the Share, then Add to Home Screen steps instead.
 import { CHANNEL, type Channel } from '../core/channel/channel.ts'
 import { createStore, useStore } from '../core/store/index.ts'
+import { isNative } from './native.ts'
 
 interface InstallPromptEvent extends Event {
   prompt: () => Promise<void>
@@ -55,6 +56,7 @@ export function installState(opts: { standalone: boolean; hasPrompt: boolean; us
 
 function current(): InstallState {
   if (typeof window === 'undefined') return 'manual'
+  if (isNative()) return 'installed'
   const nav = navigator as Navigator & { standalone?: boolean }
   return installState({
     standalone: window.matchMedia?.('(display-mode: standalone)').matches || nav.standalone === true,

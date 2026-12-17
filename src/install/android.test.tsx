@@ -2,7 +2,9 @@ import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import AppCard from './AppCard.tsx'
 import { ANDROID_PACKAGE, ANDROID_RELEASES_PAGE, androidApkUrl, LIVE_WEB_APP, showAndroidDownload } from './android.ts'
-import twaText from '../../android/twa-manifest.json?raw'
+import capText from '../../capacitor.config.ts?raw'
+import gradleText from '../../android/app/build.gradle?raw'
+import stringsText from '../../android/app/src/main/res/values/strings.xml?raw'
 import webManifestText from '../../public/manifest.webmanifest?raw'
 
 const android = 'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36'
@@ -52,16 +54,17 @@ describe('Download for Android', () => {
   })
 
   it('uses the same package id as the Android build', () => {
-    expect(JSON.parse(twaText).packageId).toBe(ANDROID_PACKAGE)
+    expect(capText).toContain(`appId: '${ANDROID_PACKAGE}'`)
+    expect(gradleText).toContain(`applicationId "${ANDROID_PACKAGE}"`)
+    expect(stringsText).toContain(`<string name="package_name">${ANDROID_PACKAGE}</string>`)
   })
 
-  it('gives the Android app the same name and colours as the web app', () => {
-    const twa = JSON.parse(twaText)
+  it('gives the Android app the same name as the web app, and its version from package.json', () => {
     const web = JSON.parse(webManifestText)
-    expect(twa.name).toBe(web.name)
-    expect(twa.launcherName).toBe(web.short_name)
-    expect(twa.themeColor).toBe(web.theme_color)
-    expect(twa.navigationColor).toBe(web.theme_color)
-    expect(twa.backgroundColor).toBe(web.background_color)
+    expect(capText).toContain(`appName: '${web.name}'`)
+    expect(stringsText).toContain(`<string name="app_name">${web.name}</string>`)
+    expect(capText).toContain(`backgroundColor: '${web.background_color}'`)
+    expect(gradleText).toContain('versionCode appVersionCode')
+    expect(gradleText).toContain("keyAlias 'destiny-atlas'")
   })
 })
