@@ -19,7 +19,7 @@ This is the project's pipeline: the remaining work, split into separate jobs, ea
 | J1 | Charms: stones and gems | `main` | Po's yes on the first list of stones (the job's first step asks) | Open |
 | J2 | Charms: make your own lucky bracelet | `main` | J1 | Waiting for J1 |
 | J3 | Places to pray: add Po's research | `main` | Po's Deep Research file | Done (#128) |
-| J4 | Dream meanings (ทำนายฝัน) | `main` | Nothing | Open |
+| J4 | Dream meanings (ทำนายฝัน) | `main` | Nothing | Taken, 17 December 2026 |
 | J5 | Signs and everyday beliefs (ลางบอกเหตุ) | `main` | Nothing | Open |
 | J6 | Lucky names and numbers (ชื่อมงคล เบอร์มงคล ทะเบียนรถ) | `main` | Nothing | Open |
 | J7 | Home (บ้านมงคล) | `main` | Nothing (add the link to the compass once J9 is done) | Open |
