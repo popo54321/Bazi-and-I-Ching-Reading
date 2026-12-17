@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import MonthStep from '../../calendar/MonthStep.tsx'
 import { KEYS, useMonthState } from '../../core/store/index.ts'
 import NumberInput from '../../shared/NumberInput.tsx'
 import { activityWord } from '../../core/almanac/almanac.ts'
@@ -72,6 +73,7 @@ export default function FlyingStarsCalendar({ day: hook }: { day?: CalendarDayHo
   return (
     <div className="calendar fs-cal">
       <h2>{pick(W, lang).flyingStarCalendar} 玄空擇日 · 通勝</h2>
+      <MonthStep year={ym.year} month={ym.month} onChange={set} />
       <div className="controls">
         <label>
           {pick(W, lang).year} <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />

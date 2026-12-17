@@ -59,9 +59,9 @@ function Cell({ d, lang, head }: { d: PlanDay; lang: Lang; head?: HeadOf }) {
 export function MonthGrid({ days, lang, head }: { days: PlanDay[]; lang: Lang; head?: HeadOf }) {
   const w = pick(PLANNER_WORDS, lang)
   if (!days.length) return null
-  // Weeks start on Monday, as on the Calendar tab.
-  const lead = (days[0].weekday + 6) % 7
-  const order = [1, 2, 3, 4, 5, 6, 0]
+  // Weeks start on Sunday, as on the Calendar tab.
+  const lead = days[0].weekday
+  const order = [0, 1, 2, 3, 4, 5, 6]
   return (
     <div className="plan-grid">
       {order.map((k) => (

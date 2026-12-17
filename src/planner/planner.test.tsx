@@ -12,6 +12,8 @@ import { computeChart } from '../chart/engine/chart.ts'
 import { gdPerson } from '../calendar/gooddays/person.ts'
 import { _resetPeopleCache } from '../people/people.ts'
 import { bestDays, monthPlan, OFFICER_ORDER } from './month.ts'
+import { MonthGrid } from './MonthGrid.tsx'
+import { renderToString } from 'react-dom/server'
 import { elementGuide } from './elements.ts'
 import { PLANNER_WORDS } from './words.ts'
 import { officerTone } from '../calendar/plainDay.ts'
@@ -53,6 +55,13 @@ describe('month plan', () => {
       expect(PLANNER_WORDS.en.tip[o]).toBeTruthy()
       expect(PLANNER_WORDS.th.tip[o]).toBeTruthy()
     }
+  })
+
+  it('starts the week on Sunday: 1 December 2026, a Tuesday, has two blank boxes before it', () => {
+    const html = renderToString(<MonthGrid days={days} lang="en" />)
+    const heads = [...html.matchAll(/class="plan-wdh"[^>]*>([^<]+)</g)].map((m) => m[1])
+    expect(heads).toEqual(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'])
+    expect(html.match(/class="plan-blank"/g)).toHaveLength(2)
   })
 })
 

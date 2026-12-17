@@ -23,6 +23,10 @@
 <div class="art-theme cal-theme" style="--accent:#1e5b3a;--gold:#a07a17;--accent3:#a07a17;--bg:#f3f0e2;--card:#fcfbf3;--border:#d4cdab;--heading:#184a2f;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif Thai&#x27;, &#x27;Sukhumvit Set&#x27;, &#x27;Leelawadee UI&#x27;, &#x27;Thonburi&#x27;, &#x27;Tahoma&#x27;, serif" data-art="thai">
 <div class="calendar">
 <h2>Thai calendar ปฏิทินโหราศาสตร์ไทย</h2>
+<div class="month-step">
+<button type="button" class="btn secondary">‹ <!-- -->Previous month</button>
+<button type="button" class="btn secondary">Next month<!-- --> ›</button>
+</div>
 <div class="controls">
 <label>Year<!-- --> <input size="6" type="text" inputMode="numeric" value="2026"/>
 </label>
@@ -271,6 +275,10 @@
 <div class="art-theme cal-theme" style="--accent:#1e5b3a;--gold:#a07a17;--accent3:#a07a17;--bg:#f3f0e2;--card:#fcfbf3;--border:#d4cdab;--heading:#184a2f;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif Thai&#x27;, &#x27;Sukhumvit Set&#x27;, &#x27;Leelawadee UI&#x27;, &#x27;Thonburi&#x27;, &#x27;Tahoma&#x27;, serif" data-art="thai">
 <div class="calendar">
 <h2>ปฏิทินโหราศาสตร์ไทย</h2>
+<div class="month-step">
+<button type="button" class="btn secondary">‹ <!-- -->Previous month</button>
+<button type="button" class="btn secondary">Next month<!-- --> ›</button>
+</div>
 <div class="controls">
 <label>ปี ค.ศ.<!-- --> <input size="6" type="text" inputMode="numeric" value="2026"/>
 </label>

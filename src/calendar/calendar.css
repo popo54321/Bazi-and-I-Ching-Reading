@@ -87,3 +87,4 @@ tr.jie td:first-child { font-weight: 600; color: var(--accent); }
 .cal-reset-help { margin: -0.4rem 0 0.4rem; }
 .cal-reset-note { margin: 0 0 0.6rem; color: var(--wood); }
 .cal-reset-note:empty { margin: 0; }
+.month-step { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.6rem; }

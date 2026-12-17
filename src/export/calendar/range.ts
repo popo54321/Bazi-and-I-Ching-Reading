@@ -67,14 +67,14 @@ export const PRESETS: { id: PresetId; label: string }[] = [
   { id: 'next12m', label: 'Next 12 months' },
 ]
 
-/** The range of a preset, counted from `today`. Weeks run Monday to Sunday. */
+/** The range of a preset, counted from `today`. Weeks run Sunday to Saturday, as on the calendars. */
 export function presetRange(id: PresetId, today: YMD): { from: YMD; to: YMD } {
   const wd = new Date(Date.UTC(today.year, today.month - 1, today.day)).getUTCDay()
   switch (id) {
     case 'today':
       return { from: today, to: today }
     case 'week': {
-      const from = addDays(today, -((wd + 6) % 7))
+      const from = addDays(today, -wd)
       return { from, to: addDays(from, 6) }
     }
     case 'month':
