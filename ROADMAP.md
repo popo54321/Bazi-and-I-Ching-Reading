@@ -28,7 +28,7 @@ This is the project's pipeline: the remaining work, split into separate jobs, ea
 | J10 | Faster long exports | `main` | Nothing | Open |
 | J11 | Tidy old notes | `main` | Nothing | Open |
 | J12 | Make Holy Moo the live app | `next` → `main` | Po's word (given 17 December 2026) | Done (#129) |
-| J13 | Buttons inside the art pages | either | Po's decision | Waiting for Po |
+| J13 | Buttons inside the art pages | either | Po's decision (given 17 December 2026: Holy Moo look) | Done (#PR) |
 | J14 | Check on a real phone | Po | Po's phone; best after J12 | Waiting for Po |
 | J15 | Your year in plain words: month grid, element guide, Print my year | `main` | Nothing | Done (#125) |
 
@@ -81,7 +81,7 @@ Several chats can work at once. Two jobs on `next` can both touch `src/sections/
 **Waiting on Po (don't start these without Po's word)**
 
 - **J12 Make Holy Moo the live app.** When Po says so, `next` replaces `main` (HANDOVER "Test version (next)"). Rename the Android app's label to Holy Moo without changing its package id `io.github.popo54321.destinyatlas`, and make a new signed release.
-- **J13 Buttons inside the art pages.** Po is to decide whether the pill-shaped buttons inside the art pages stay as they are or move to the Holy Moo look.
+- **J13 Buttons inside the art pages.** Done (#PR), 17 December 2026. Po chose the Holy Moo look, so every button and choice chip inside an art's section is now a berry pink pill like the rest of the app. The art's frame, headings and cards keep its own style.
 - **J14 Check on a real phone.** Po installs the web app and the Android app and checks them on their own phone.
 
 ## Where things stand
