@@ -84,7 +84,7 @@ Several chats can work at once. Two section jobs can both touch `src/sections/re
 ## Where things stand
 
 - **Now (17 December 2026, evening): Holy Moo is the live app** at https://popo54321.github.io/Destiny-Atlas/ (deploys on every push to `main`). The Android app is called Holy Moo too (release `android-v2`, same package id).
-- 17 December 2026, Po: Holy Moo is settled, so all work is on `main` from now on. The test branch `next`, its workflow (`next.yml`) and the /next/ address are retired, and every job on the board is a `main` job (#PR2).
+- 17 December 2026, Po: Holy Moo is settled, so all work is on `main` from now on. The test branch `next`, its workflow (`next.yml`) and the /next/ address are retired, and every job on the board is a `main` job (#137).
 - Done on 17 December 2026: J15 your year in plain words (#125), J3 places to pray from Po's research (#128), J12 Holy Moo goes live (#129), J13 Holy Moo look for the buttons inside the arts (#132). Also at Po's request: every calendar week starts on Sunday, and each art's calendar has Previous / Next month buttons (#131).
 - Po's rule from 17 December 2026: every pull request updates this file too (CLAUDE.md, "Keep the roadmap up to date").
 - Left: 11 of 15 jobs. Can start now: J1 (asks Po to approve a first list of stones), J4–J11. Waiting: J2 for J1, and J14 for Po to check the web app and the Android app on a real phone.
