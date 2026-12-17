@@ -7,15 +7,8 @@ import { officerTone } from '../../calendar/plainDay.ts'
 import { bestDays, monthPlan } from '../../planner/month.ts'
 import { BestDays, HowItWorks, MonthGrid, type HeadOf } from '../../planner/MonthGrid.tsx'
 import { PLANNER_WORDS } from '../../planner/words.ts'
+import { shiftMonth as shift, thisMonth } from '../../calendar/monthShift.ts'
 
-const thisMonth = () => {
-  const d = new Date()
-  return { year: d.getFullYear(), month: d.getMonth() + 1 }
-}
-const shift = (ym: { year: number; month: number }, by: number) => {
-  const k = ym.year * 12 + ym.month - 1 + by
-  return { year: Math.floor(k / 12), month: (k % 12) + 1 }
-}
 
 export default function PlainMonth({ head }: { head?: HeadOf }) {
   const [lang] = useLang()

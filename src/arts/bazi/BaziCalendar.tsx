@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import MonthStep from '../../calendar/MonthStep.tsx'
 import NumberInput from '../../shared/NumberInput.tsx'
 import '../../calendar/calendar.css'
 import {
@@ -294,6 +295,7 @@ export function CalendarView({ day: hook }: { day?: CalendarDayHook }) {
   return (
     <div className="calendar">
       <h2>{pick(W, lang).baziCalendar}</h2>
+      <MonthStep year={s.year} month={s.month} onChange={(ym) => update(ym)} />
       <div className="controls">
         <label>
           {pick(W, lang).year} <NumberInput value={s.year} min={MIN_YEAR} max={MAX_YEAR} size={6} onValue={(year) => update({ year })} />

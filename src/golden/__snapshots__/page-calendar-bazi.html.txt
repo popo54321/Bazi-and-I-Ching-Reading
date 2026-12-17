@@ -29,6 +29,10 @@
 <div class="art-theme cal-theme" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif" data-art="bazi">
 <div class="calendar">
 <h2>Bazi calendar 萬年曆</h2>
+<div class="month-step">
+<button type="button" class="btn secondary">‹ <!-- -->Previous month</button>
+<button type="button" class="btn secondary">Next month<!-- --> ›</button>
+</div>
 <div class="controls">
 <label>Year<!-- --> <input size="6" type="text" inputMode="numeric" value="2026"/>
 </label>
@@ -464,6 +468,10 @@
 <div class="art-theme cal-theme" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif" data-art="bazi">
 <div class="calendar">
 <h2>Bazi calendar 萬年曆</h2>
+<div class="month-step">
+<button type="button" class="btn secondary">‹ <!-- -->Previous month</button>
+<button type="button" class="btn secondary">Next month<!-- --> ›</button>
+</div>
 <div class="controls">
 <label>Year<!-- --> <input size="6" type="text" inputMode="numeric" value="2026"/>
 </label>

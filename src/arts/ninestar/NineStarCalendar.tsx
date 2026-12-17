@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import MonthStep from '../../calendar/MonthStep.tsx'
 import { KEYS, useMonthState } from '../../core/store/index.ts'
 import NumberInput from '../../shared/NumberInput.tsx'
 import { usePerson } from '../../people/usePerson.ts'
@@ -82,6 +83,7 @@ export default function NineStarCalendar({ day: hook }: { day?: CalendarDayHook 
   return (
     <div className="calendar ns-cal">
       <h2>{pick(W, lang).japaneseCalendar} 暦 · 九星 {pick(W, lang).and} 六曜</h2>
+      <MonthStep year={ym.year} month={ym.month} onChange={set} />
       <div className="controls">
         <label>
           {pick(W, lang).year} <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />

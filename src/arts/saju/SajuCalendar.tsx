@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import MonthStep from '../../calendar/MonthStep.tsx'
 import { KEYS, useMonthState } from '../../core/store/index.ts'
 import NumberInput from '../../shared/NumberInput.tsx'
 import { lifeStage, naYinOf } from '../../chart/engine/chart.ts'
@@ -74,6 +75,7 @@ export default function SajuCalendar({ day: hook }: { day?: CalendarDayHook }) {
   return (
     <div className="calendar saju-cal">
       <h2>{ui.calendarTitle}</h2>
+      <MonthStep year={ym.year} month={ym.month} onChange={set} />
       <div className="controls">
         <label>
           {ui.year} <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
@@ -86,7 +88,6 @@ export default function SajuCalendar({ day: hook }: { day?: CalendarDayHook }) {
             ))}
           </select>
         </label>
-        <button className="btn" onClick={() => set({ year: today.year, month: today.month })}>{ui.thisMonth}</button>
       </div>
       {!ok && <p className="error">{pick(W, lang).yearRange(MIN, MAX)}</p>}
       <p className="small muted">

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import MonthStep from '../../calendar/MonthStep.tsx'
 import { KEYS, useMonthState } from '../../core/store/index.ts'
 import NumberInput from '../../shared/NumberInput.tsx'
 import { useActivePerson } from '../../people/usePerson.ts'
@@ -56,6 +57,7 @@ export default function NumerologyCalendar({ day: hook }: { day?: CalendarDayHoo
   return (
     <div className="calendar nu-cal">
       <h2>{pick(W).numerologyCalendar}</h2>
+      <MonthStep year={ym.year} month={ym.month} onChange={set} />
       <div className="controls">
         <label>
           {pick(W).year} <NumberInput value={ym.year} min={1800} max={2200} size={6} onValue={(year) => set({ year })} />
