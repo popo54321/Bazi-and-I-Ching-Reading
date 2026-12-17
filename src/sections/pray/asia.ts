@@ -29,7 +29,7 @@ export const ASIA_PLACES: Place[] = [
     offerings: [b('Flowers, candles and small flags, sold on the stairs.', 'ดอกไม้ เทียน และธงเล็ก มีขายตามทางขึ้น')],
     etiquette: [b('No shoes or socks anywhere on the pagoda platform.', 'ห้ามใส่รองเท้าและถุงเท้าบนลานเจดีย์'), b('Cover your shoulders and knees; a longyi (sarong) can be borrowed at the gate.', 'แต่งกายปิดไหล่และเข่า ยืมโสร่งได้ที่ทางเข้า')],
     visitNote: b('Visitors pay an entrance fee. The stone floor gets very hot at midday, so early morning or evening is easier. Check the hours and the travel situation before you go.', 'นักท่องเที่ยวต่างชาติเสียค่าเข้า พื้นหินร้อนมากตอนเที่ยง ไปเช้าหรือเย็นจะสบายกว่า ควรเช็กเวลาและสถานการณ์การเดินทางก่อนไป'),
-    sources: [SRC.shwedagon, SRC.wongnaiRelics],
+    sources: [SRC.shwedagon, SRC.wongnaiRelics, SRC.poMushroomtrMakemeri],
   },
   {
     id: 'botahtaung-bo-bo-gyi',
@@ -47,7 +47,7 @@ export const ASIA_PLACES: Place[] = [
     offerings: [b('Flowers and fruit, such as bananas and coconuts.', 'ดอกไม้และผลไม้ เช่น กล้วยและมะพร้าว')],
     etiquette: [TEMPLE_DRESS, QUIET],
     visitNote: b('By the river in central Yangon. Check the hours and the travel situation before you go.', 'อยู่ริมแม่น้ำ กลางเมืองย่างกุ้ง ควรเช็กเวลาและสถานการณ์การเดินทางก่อนไป'),
-    sources: [SRC.ktcAsia],
+    sources: [SRC.ktcAsia, SRC.poWongnaiAsialoca, SRC.poInsurversePlacetra],
   },
   // Laos
   {
@@ -167,6 +167,7 @@ export const ASIA_PLACES: Place[] = [
     kind: 'hindu-shrine',
     country: 'malaysia',
     region: b('Gombak, Selangor (near Kuala Lumpur)', 'กอมบัก รัฐสลังงอร์ (ใกล้กัวลาลัมเปอร์)'),
+    address: 'Batu Caves, Selangor, Malaysia',
     deity: b('Lord Murugan (Skanda), son of Shiva, whose golden statue is about 43 metres tall', 'พระขันทกุมาร (มุรุกัน) โอรสพระศิวะ องค์สีทองสูงราว 43 เมตร'),
     askFor: ['protection', 'health', 'luck'],
     why: b(
@@ -177,7 +178,7 @@ export const ASIA_PLACES: Place[] = [
     offerings: [b('Flowers, fruit, milk and coconuts.', 'ดอกไม้ ผลไม้ นม และมะพร้าว'), b('No meat.', 'ห้ามของคาว')],
     etiquette: [b('Cover your shoulders and legs; a sarong can be hired at the foot of the steps if needed.', 'แต่งกายปิดไหล่และขา ถ้าไม่ได้เตรียมมา มีผ้าให้เช่าที่เชิงบันได'), b('Watch your bags and food: monkeys grab them.', 'ระวังกระเป๋าและอาหาร ลิงชอบแย่ง')],
     visitNote: b('Thaipusam (January or February) brings huge crowds. Check the hours before you go.', 'ช่วงไทปูซัม (มกราคมหรือกุมภาพันธ์) คนแน่นมาก ควรเช็กเวลาก่อนไป'),
-    sources: [SRC.batuCaves],
+    sources: [SRC.batuCaves, SRC.poTraveloka470834, SRC.poWorldstrid9stunnin],
   },
   // Singapore
   {
@@ -196,7 +197,7 @@ export const ASIA_PLACES: Place[] = [
     offerings: [b('Incense, flowers and fruit.', 'ธูป ดอกไม้ และผลไม้')],
     etiquette: [TEMPLE_DRESS, QUIET],
     visitNote: b('A national monument near Telok Ayer MRT. Check the hours before you go.', 'เป็นโบราณสถานแห่งชาติ ใกล้ MRT เตล็อกอาเยอร์ ควรเช็กเวลาก่อนไป'),
-    sources: [SRC.thianHockKeng],
+    sources: [SRC.thianHockKeng, SRC.poTrueidtravRmO090vO],
   },
   {
     id: 'kwan-im-thong-hood-cho',
@@ -214,7 +215,7 @@ export const ASIA_PLACES: Place[] = [
     offerings: [b('Flowers, fruit and incense. No meat.', 'ดอกไม้ ผลไม้ และธูป ห้ามของคาว')],
     etiquette: [TEMPLE_DRESS, QUIET],
     visitNote: b('Very crowded on the eve of Chinese New Year. Check the hours before you go.', 'คืนก่อนตรุษจีนคนแน่นมาก ควรเช็กเวลาก่อนไป'),
-    sources: [SRC.kwanIm],
+    sources: [SRC.kwanIm, SRC.poMushroomtrMakemeri],
   },
   {
     id: 'buddha-tooth-relic-temple',
@@ -232,7 +233,7 @@ export const ASIA_PLACES: Place[] = [
     offerings: [b('A donation, flowers or a lamp offering.', 'ทำบุญ ดอกไม้ หรือถวายประทีป')],
     etiquette: [b('Cover your shoulders and knees; shawls are lent at the door.', 'แต่งกายปิดไหล่และเข่า มีผ้าคลุมให้ยืมที่ประตู'), QUIET],
     visitNote: b('Check the hours before you go; the relic room keeps shorter hours.', 'ควรเช็กเวลาก่อนไป ห้องพระทันตธาตุเปิดสั้นกว่าตัววัด'),
-    sources: [SRC.ktcAsia],
+    sources: [SRC.ktcAsia, SRC.poKtcMustvisi, SRC.poInsurversePlacetra],
   },
   // Indonesia
   {
@@ -241,6 +242,7 @@ export const ASIA_PLACES: Place[] = [
     kind: 'hindu-shrine',
     country: 'indonesia',
     region: b('Karangasem, Bali', 'การังอาเซ็ม บาหลี'),
+    address: 'Mount Agung slopes, Bali, Indonesia',
     deity: b('The gods of Balinese Hinduism, above all Shiva, on the slopes of Mount Agung', 'เทพในศาสนาฮินดูแบบบาหลี โดยเฉพาะพระศิวะ บนเชิงภูเขาไฟอากุง'),
     askFor: ['luck', 'health', 'protection'],
     why: b(
@@ -251,7 +253,7 @@ export const ASIA_PLACES: Place[] = [
     offerings: [b('Clean water, fresh milk, flowers, fruit, sweets and grains.', 'น้ำสะอาด นมสด ดอกไม้ ผลไม้ ขนมหวาน และธัญพืช'), b('No meat.', 'ห้ามของคาว')],
     etiquette: [b('Wear a sarong and a sash, which can be hired at the entrance.', 'ต้องนุ่งโสร่งและคาดผ้าที่เอว มีให้เช่าที่ทางเข้า'), b('Some inner courts are for worshippers only.', 'ลานชั้นในบางส่วนเข้าได้เฉพาะคนที่มาทำพิธี')],
     visitNote: b('About two hours from the south coast. Visitors pay an entrance fee. Ceremonies can close parts of it. Check before you go.', 'ห่างจากชายฝั่งทางใต้ราวสองชั่วโมง เสียค่าเข้า บางวันมีพิธีและปิดบางส่วน ควรเช็กก่อนไป'),
-    sources: [SRC.ktcAsia],
+    sources: [SRC.ktcAsia, SRC.poKtcMustvisi, SRC.poPassionasiTop10mos],
   },
   // Philippines
   {
@@ -308,7 +310,7 @@ export const ASIA_PLACES: Place[] = [
     offerings: [b('3 sticks of incense, fruit and flowers.', 'ธูป 3 ดอก ผลไม้ และดอกไม้')],
     etiquette: [TEMPLE_DRESS, QUIET],
     visitNote: b('Open 7.00 to 17.00, and all night on Chinese New Year’s Eve. Next to Wong Tai Sin MTR. Check before you go.', 'เปิด 07.00–17.00 น. คืนก่อนตรุษจีนเปิดทั้งคืน ติดสถานี MTR หวังต้าเซียน ควรเช็กก่อนไป'),
-    sources: [SRC.wongTaiSin, SRC.ktcAsia],
+    sources: [SRC.wongTaiSin, SRC.ktcAsia, SRC.poTraveloka470834, SRC.poKtcMustvisi],
   },
   {
     id: 'man-mo-temple',
@@ -344,7 +346,7 @@ export const ASIA_PLACES: Place[] = [
     offerings: [b('Incense, flowers and fruit. No meat for Guanyin.', 'ธูป ดอกไม้ และผลไม้ ไหว้เจ้าแม่กวนอิมห้ามของคาว')],
     etiquette: [b('It is next to a public beach: cover up before you go to the shrine.', 'อยู่ติดหาด ควรแต่งตัวให้เรียบร้อยก่อนเข้าไปไหว้'), QUIET],
     visitNote: b('At the south end of the beach, by bus from Central. Check before you go.', 'อยู่สุดหาดด้านใต้ นั่งรถเมล์จากเซ็นทรัล ควรเช็กก่อนไป'),
-    sources: [SRC.wongnaiChildren],
+    sources: [SRC.wongnaiChildren, SRC.poTrueidtravRmO090vO],
   },
   // Taiwan
   {
@@ -363,7 +365,7 @@ export const ASIA_PLACES: Place[] = [
     offerings: [b('Flowers, fruit and sweets. Follow the temple’s current rules on incense.', 'ดอกไม้ ผลไม้ และขนม เรื่องจุดธูปให้ทำตามที่วัดกำหนด')],
     etiquette: [TEMPLE_DRESS, QUIET],
     visitNote: b('Near Longshan Temple MRT. Check the hours before you go.', 'ใกล้ MRT หลงซานซื่อ ควรเช็กเวลาก่อนไป'),
-    sources: [SRC.longshan],
+    sources: [SRC.longshan, SRC.poTraveloka470834, SRC.poWongnaiAsialoca],
   },
   {
     id: 'xiahai-city-god-temple',
@@ -381,7 +383,7 @@ export const ASIA_PLACES: Place[] = [
     offerings: [b('3 sticks of incense and sweets.', 'ธูป 3 ดอก และขนมหวาน'), b('If you buy the lucky shoes, carry them round the incense burner three times and keep them in your bedroom wardrobe, toes pointing in.', 'ถ้าซื้อรองเท้านำโชค ให้ถือเดินวนกระถางธูป 3 รอบ แล้วเก็บไว้ในตู้เสื้อผ้าในห้องนอน หันหัวรองเท้าเข้าตู้')],
     etiquette: [TEMPLE_DRESS, QUIET],
     visitNote: b('A small, busy temple; the staff hand out an English guide. Check the hours before you go.', 'วัดเล็กแต่คนเยอะ มีคู่มือภาษาอังกฤษให้ ควรเช็กเวลาก่อนไป'),
-    sources: [SRC.ktcAsia],
+    sources: [SRC.ktcAsia, SRC.poDaysplustr9, SRC.poKtcMustvisi],
   },
   // Japan
   {
@@ -400,7 +402,7 @@ export const ASIA_PLACES: Place[] = [
     offerings: [b('A coin in the offering box. Fox-shaped ema (wooden wish plaques) are sold to write your wish on.', 'หยอดเหรียญในกล่อง มีแผ่นไม้เอมะรูปหัวสุนัขจิ้งจอกให้เขียนคำขอ')],
     etiquette: [SHINTO_MANNERS, QUIET],
     visitNote: b('Open 24 hours with no entrance fee. Next to JR Inari Station. Very crowded by day; check before you go.', 'เปิด 24 ชั่วโมง ไม่เสียค่าเข้า ติดสถานี JR อินาริ กลางวันคนเยอะมาก ควรเช็กก่อนไป'),
-    sources: [SRC.fushimi],
+    sources: [SRC.fushimi, SRC.poMushroomtrMakemeri],
   },
   {
     id: 'tokyo-daijingu',
@@ -418,7 +420,7 @@ export const ASIA_PLACES: Place[] = [
     offerings: [b('A coin in the offering box. Love charms (omamori) and English fortune slips are sold.', 'หยอดเหรียญในกล่อง มีเครื่องรางความรัก (โอมาโมริ) และใบเซียมซีภาษาอังกฤษขาย')],
     etiquette: [SHINTO_MANNERS, b('Weddings are held here often; keep out of the way of the party.', 'มีงานแต่งงานบ่อย อย่าเดินขวางขบวน')],
     visitNote: b('About 5 minutes’ walk from Iidabashi Station. Check the hours before you go.', 'เดินจากสถานีอีดะบาชิราว 5 นาที ควรเช็กเวลาก่อนไป'),
-    sources: [SRC.tokyoDaijingu, SRC.tokyoDaijinguWiki],
+    sources: [SRC.tokyoDaijingu, SRC.tokyoDaijinguWiki, SRC.poWongnaiAsialoca],
   },
   {
     id: 'izumo-taisha',
@@ -454,7 +456,7 @@ export const ASIA_PLACES: Place[] = [
     offerings: [b('A coin in the offering box.', 'หยอดเหรียญในกล่อง')],
     etiquette: [SHINTO_MANNERS, QUIET],
     visitNote: b('The rope is changed on 5 May, 5 September and mid-December, which people say are good days to come. Check before you go.', 'มีพิธีเปลี่ยนเชือกวันที่ 5 พฤษภาคม 5 กันยายน และกลางเดือนธันวาคม ซึ่งคนนิยมมาไหว้ ควรเช็กก่อนไป'),
-    sources: [SRC.ktcAsia],
+    sources: [SRC.ktcAsia, SRC.poKtcMustvisi],
   },
   {
     id: 'kitano-tenmangu',

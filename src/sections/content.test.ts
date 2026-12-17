@@ -56,9 +56,9 @@ describe('list section data', () => {
   })
 
   it('fills the places to pray: Thailand first, then the rest of Asia, every topic covered', () => {
-    expect(PLACES.length).toBeGreaterThanOrEqual(55)
-    expect(PLACES.filter((p) => p.country === 'thailand').length).toBeGreaterThanOrEqual(30)
-    expect(PLACES.filter((p) => p.country !== 'thailand').length).toBeGreaterThanOrEqual(20)
+    expect(PLACES.length).toBeGreaterThanOrEqual(130)
+    expect(PLACES.filter((p) => p.country === 'thailand').length).toBeGreaterThanOrEqual(90)
+    expect(PLACES.filter((p) => p.country !== 'thailand').length).toBeGreaterThanOrEqual(40)
     const firstAbroad = PLACES.findIndex((p) => p.country !== 'thailand')
     expect(PLACES.slice(firstAbroad).every((p) => p.country !== 'thailand')).toBe(true)
     for (const p of PLACES) {
@@ -71,6 +71,7 @@ describe('list section data', () => {
       expect(p.offerings.length, p.id).toBeGreaterThan(0)
       expect(p.etiquette.length, p.id).toBeGreaterThan(0)
       expect(p.visitNote.en, p.id).toMatch(/check/i)
+      if (p.address) expect(p.address, p.id).not.toMatch(/unknown/i)
     }
     for (const w of PRAY_WISHES) expect(PLACES.filter((p) => p.askFor.includes(w)).length, w).toBeGreaterThanOrEqual(3)
   })
