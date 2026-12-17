@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import AndroidDownload from './AndroidDownload.tsx'
 import { ANDROID_PACKAGE, androidApkUrl, showAndroidDownload } from './android.ts'
 import twaText from '../../android/twa-manifest.json?raw'
+import webManifestText from '../../public/manifest.webmanifest?raw'
 
 const android = 'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36'
 const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Version/18.1 Mobile/15E148 Safari/604.1'
@@ -38,5 +39,15 @@ describe('Download for Android', () => {
 
   it('uses the same package id as the Android build', () => {
     expect(JSON.parse(twaText).packageId).toBe(ANDROID_PACKAGE)
+  })
+
+  it('gives the Android app the same name and colours as the web app', () => {
+    const twa = JSON.parse(twaText)
+    const web = JSON.parse(webManifestText)
+    expect(twa.name).toBe(web.name)
+    expect(twa.launcherName).toBe(web.short_name)
+    expect(twa.themeColor).toBe(web.theme_color)
+    expect(twa.navigationColor).toBe(web.theme_color)
+    expect(twa.backgroundColor).toBe(web.background_color)
   })
 })
