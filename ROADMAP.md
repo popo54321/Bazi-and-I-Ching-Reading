@@ -18,7 +18,7 @@ This is the project's pipeline: the remaining work, split into separate jobs, ea
 |---|---|---|---|---|
 | J1 | Charms: stones and gems | `next` | Po's yes on the first list of stones (the job's first step asks) | Open |
 | J2 | Charms: make your own lucky bracelet | `next` | J1 | Waiting for J1 |
-| J3 | Places to pray: add Po's research | `next` | Po's Deep Research file | Done (#PRNUM) |
+| J3 | Places to pray: add Po's research | `next` | Po's Deep Research file | Done (#128) |
 | J4 | Dream meanings (ทำนายฝัน) | `next` | Nothing | Open |
 | J5 | Signs and everyday beliefs (ลางบอกเหตุ) | `next` | Nothing | Open |
 | J6 | Lucky names and numbers (ชื่อมงคล เบอร์มงคล ทะเบียนรถ) | `next` | Nothing | Open |
@@ -56,7 +56,7 @@ Several chats can work at once. Two jobs on `next` can both touch `src/sections/
 
 - **J1 Charms: stones and gems.** Po hasn't yet chosen which stones come first, so start by proposing a first list to Po and wait for a yes. Suggested list: about 30 of the stones best known in Thai, Chinese and Western crystal beliefs, such as rose quartz, amethyst, citrine, tiger's eye, jade, black obsidian, the nine gems of นพรัตน์, and the colour and stone for each birth weekday. Then fill `src/sections/charms/data.ts`. For each stone give what each tradition says it brings, which zodiac sign, weekday or element it goes with, how to care for it and how to cleanse it, and its sources, keeping belief apart from fact as the places did. The section's types, page, filters and empty state are already built (HANDOVER "Sections on next").
 - **J2 Charms: make your own lucky bracelet.** Do this after J1. Write a step-by-step guide that picks stones and colours from the person's chart (the app already works out lucky colours and elements, step 8c), with metric bead sizes and lengths, and what each tradition says about which wrist and when to wear it.
-- **J3 Places to pray: add Po's research.** Done (#PRNUM), 17 December 2026, from Po's Deep Research file "Sacred Prayer Sites Across Asia" (251 places). Every source page the file cites was opened again; a place went in only if its own source names it and says what people ask for there.
+- **J3 Places to pray: add Po's research.** Done (#128), 17 December 2026, from Po's Deep Research file "Sacred Prayer Sites Across Asia" (251 places). Every source page the file cites was opened again; a place went in only if its own source names it and says what people ask for there.
   - 68 new places, so 133 in all: 23 in Bangkok and the centre (`thailandCentral.ts`), 17 in the east (`thailandEast.ts`), 15 in the north, Isan and the south (`thailandRegions.ts`), 13 in Vietnam, Singapore, Indonesia, China, Hong Kong, Macau, Taiwan, Japan and Korea (`asiaMore.ts`). Macau is a new country. One of the 68, Wat Khao Mai Daeng in Sriracha (blessing land deeds for sale), comes from a 2023 Pattaya Mail report rather than the file.
   - Three new topics: house and land, visas and going abroad, and charm and being liked (เมตตามหานิยม). Ten Bangkok temples and shrines now list visas, from two New Step pages for work-and-travel students.
   - 40 of the old places gained the file's sources and a street address, and the map link now searches for the address when there is no checked position. The CentralWorld shrine now says that some guides call its figure Sadashiva and point to Empire Tower for the Trimurti.
