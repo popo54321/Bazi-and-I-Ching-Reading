@@ -5,7 +5,6 @@ import { GROUPS } from '../../systems/groups.ts'
 
 const SECTIONS: HomeSection[] = [
   { id: 'charts', name: 'Destiny', note: 'Your birth chart', links: [{ id: 'today', label: 'Today', note: 'Good times', icon: '☀️' }] },
-  { id: 'herbs', name: 'Herbs and remedies', note: 'Plants', links: [{ id: 'herbs', label: 'Herbs', note: 'x', icon: '🌿' }] },
   { id: 'charms', name: 'Charms', note: 'Stones', links: [{ id: 'charms', label: 'Charms', note: 'x', icon: '📿' }] },
   { id: 'pray', name: 'Places to pray', note: 'Temples', links: [{ id: 'pray', label: 'Places to pray', note: 'x', icon: '🙏' }] },
   { id: 'dreams', name: 'Dream meanings', note: 'Dreams', placeholder: true, links: [{ id: 'dreams', label: 'Dream meanings', note: 'Planned', icon: '💭' }] },
@@ -24,8 +23,8 @@ describe('Home page', () => {
     for (const g of GROUPS) expect(html).toContain(`${g.name} readings`)
     expect(html).toContain('About the arts')
   })
-  it('gives the herbs, charms and prayer tiles their cow', () => {
-    for (const pose of ['herbs', 'bracelet', 'wai']) expect(html).toContain(`data-pose="${pose}"`)
+  it('gives the charms and prayer tiles their cow', () => {
+    for (const pose of ['bracelet', 'wai']) expect(html).toContain(`data-pose="${pose}"`)
   })
   it('puts a planned section under “Coming later”, marked as a placeholder', () => {
     expect(html).toContain('Coming later')

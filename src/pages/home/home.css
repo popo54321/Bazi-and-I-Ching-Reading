@@ -29,7 +29,6 @@
 .moo-sections { display: grid; gap: 1rem; align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
 .moo-tile { display: grid; gap: 0.9rem; align-content: start; margin: 0; padding: 1.1rem; border-width: 2px; border-radius: 24px; }
 .moo-tile-charts { border-color: var(--moo-pink-mid); }
-.moo-tile-herbs { border-color: #9fd3ad; }
 .moo-tile-charms { border-color: #ecd38a; }
 .moo-tile-pray { border-color: var(--moo-pink-mid); }
 .moo-tile-head { display: flex; align-items: center; gap: 0.9rem; }

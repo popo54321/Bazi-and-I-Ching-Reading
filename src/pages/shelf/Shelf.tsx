@@ -1,4 +1,4 @@
-// The parts the list sections share (herbs, charms, places to pray): the intro
+// The parts the list sections share (charms, places to pray): the intro
 // with the cow, the filters (pills, drop-downs and search), the cards, the empty state, the detail frame
 // and the sources.
 import type { ReactNode } from 'react'
@@ -61,16 +61,6 @@ export function Picker<T extends string>({ label, options, value, onChange }: { 
           </option>
         ))}
       </select>
-    </label>
-  )
-}
-
-/** A labelled search box. */
-export function SearchBox({ label, hint, value, onChange }: { label: string; hint: string; value: string; onChange: (v: string) => void }) {
-  return (
-    <label className="shelf-filter shelf-search">
-      <span className="small muted">{label}</span>
-      <input type="search" value={value} placeholder={hint} onChange={(e) => onChange(e.target.value)} />
     </label>
   )
 }

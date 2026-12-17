@@ -1,5 +1,5 @@
 /* The Holy Moo look, for every shared page: cream paper, berry pink, lucky gold
-   and herb green, round cards and the friendly Mitr font for headings. The
+   and leaf green, round cards and the friendly Mitr font for headings. The
    arts' own sections bring their own themes (themes.ts, artStyles.css). The
    five elements keep their traditional colours (青 Wood, 赤 Fire, 黄 Earth,
    白 Metal, 黑 Water), dark enough to read as text.
@@ -19,7 +19,7 @@
   --accent: #a3325f; /* berry pink */
   --gold: #9a6f24; /* lucky gold */
   --heading: #6b2440;
-  /* Holy Moo's own colours for the shell: soft pink, light gold and herb green. */
+  /* Holy Moo's own colours for the shell: soft pink, light gold and leaf green. */
   --moo-pink: #fde3ea;
   --moo-pink-mid: #f7b9c9;
   --moo-gold: #f6d77a;

@@ -4,9 +4,9 @@ Good fortune from every tradition. Holy Moo (มู as in มูเตลู, wi
 
 Every art has its own calendar and its own light colour theme. Other tabs show today's good and poor hours, the year ahead month by month, compatibility between two people, a good-day finder, and a page on where each art comes from. The Export tab writes a person's charts and calendar for a chosen period as one document for Claude to read. Everything runs in the browser.
 
-Fortune telling (Plum Blossom I Ching, three coins, finger reckoning and Great Six Ren) was taken out on Po's request on 16 December 2026.
+Fortune telling (Plum Blossom I Ching, three coins, finger reckoning and Great Six Ren) was taken out on Po's request on 16 December 2026. On the test version, herbs and remedies were scrapped on 17 December 2026, also at Po's request, so it is only about fortune and faith (สายมู).
 
-On the test version, three more sections are set up and waiting for their content: Herbs and remedies, Charms (lucky stones and a bracelet maker) and Places to pray. Five more are planned and have a placeholder page each: dream meanings, signs and everyday beliefs, lucky names and numbers, the home, and festivals and offerings.
+On the test version, two more sections are set up: Charms (lucky stones and a bracelet maker) and Places to pray. Five more are planned and have a placeholder page each: dream meanings, signs and everyday beliefs, lucky names and numbers, the home, and festivals and offerings.
 
 Live: https://popo54321.github.io/Destiny-Atlas/ · Test version: https://popo54321.github.io/Destiny-Atlas/next/ · Full project notes: [HANDOVER.md](HANDOVER.md)
 
@@ -25,16 +25,16 @@ npm run build    # production build
 - `src/arts/bazi/` – Bazi: chart page, almanac calendar page, analysis, reading and words, Good days, Year ahead, Compatibility, Export section, lucky colours and the chart text export for Claude (`claude/`)
 - `src/core/almanac/` – the Chinese almanac and day-by-day Bazi calendar for any year (no React; the command-line calendar `scripts/calendar.ts` uses it)
 - `src/chart/` – the birth details form; maths in `src/chart/engine/`
-- `src/pages/` – one folder per tab page (home, Today, Readings, Year ahead, Compatibility, Good days, Calendar, Herbs, Charms, Places to pray, About the arts, Export), loaded when the tab opens
+- `src/pages/` – one folder per tab page (home, Today, Readings, Year ahead, Compatibility, Good days, Calendar, Charms, Places to pray, About the arts, Export), loaded when the tab opens
 - `src/calendar/` – the day-choosing rules and words the Calendar and Good days tabs share
 - `src/export/calendar/` – the Export tab's document: one Markdown document for Claude with any arts' profiles and day-by-day calendar over a chosen period
 - `src/people/` – saved people, download and load
 - `src/systems/` – each art in its own folder, the groups by tradition (`groups.ts`), the "Read together" summary (`together.ts`; the group page is `src/pages/readings/GroupPage.tsx`) and the per-art themes (`themes.ts`)
 - `src/astro/` – Western planet positions and houses
 - `src/pages/home/` – the home page: the cow's hello with today's luck, and a tile for each section
-- `src/mascot/` – the Holy Moo cow, drawn as SVG in four poses; `scripts/make-icons.ts` draws the app icons from it
+- `src/mascot/` – the Holy Moo cow, drawn as SVG in three poses; `scripts/make-icons.ts` draws the app icons from it
 - `src/pages/today/` – the Today tab; `src/yearahead/` and `src/match/` – the Year ahead and Compatibility engines (their pages are in `src/pages/`)
-- `src/sections/` – the sections registry; `src/sections/herbs/`, `charms/` and `pray/` hold each section's data and its types, and `src/pages/shelf/` the parts their pages share; `src/sections/planned/` – the five planned sections
+- `src/sections/` – the sections registry; `src/sections/charms/` and `pray/` hold each section's data and its types, and `src/pages/shelf/` the parts their pages share; `src/sections/planned/` – the five planned sections
 - `src/learn/` – the About the arts articles list and types (the page is `src/pages/learn/`)
 - `src/install/` – the Install the app button
 - `src/shared/settings.ts` – settings shared by every page (the 23:00 day rule)

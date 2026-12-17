@@ -1,5 +1,5 @@
-// Shapes shared by the sections that hold a list of things to look up (herbs,
-// stones, places to pray). Types only, so any file may import this.
+// Shapes shared by the sections that hold a list of things to look up (charms,
+// places to pray). Types only, so any file may import this.
 
 /** A text in both languages. Unlike Tr, the Thai is required: every entry is written in both. */
 export interface Both {

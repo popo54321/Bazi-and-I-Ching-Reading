@@ -1,14 +1,14 @@
 // The shape of a section: a top level above the arts (docs/architecture.md,
-// section 8). Destiny (the chart arts), Herbs and remedies, Charms and Places to
-// pray, then five planned sections that are placeholders for now (ROADMAP step
+// section 8). Destiny (the chart arts), Charms and Places to pray,
+// then five planned sections that are placeholders for now (ROADMAP step
 // 13). Each is one folder plus one line in registry.ts. Types only, so any file
 // may import this.
 import type { ComponentType, LazyExoticComponent } from 'react'
 import type { Tr } from '../i18n/lang.ts'
 import type { PageLook } from '../systems/pageTheme.ts'
 
-/** The sections. 'fortune' (fortune telling) was removed on 16 December 2026; never reuse it. */
-type SectionId = 'charts' | 'herbs' | 'charms' | 'pray' | 'dreams' | 'signs' | 'names' | 'house' | 'festivals'
+/** The sections. 'fortune' (fortune telling) was removed on 16 December 2026 and 'herbs' (herbs and remedies) on 17 December 2026; never reuse either. */
+type SectionId = 'charts' | 'charms' | 'pray' | 'dreams' | 'signs' | 'names' | 'house' | 'festivals'
 
 /** What the shell gives every tab's page. */
 export interface TabProps {

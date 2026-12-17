@@ -16,7 +16,7 @@ export const THEMES = Object.fromEntries(ORDER.culture.map((id) => [id, ART_BASE
 /**
  * The app's own look, the Holy Moo look, for every shared page (home, Today,
  * Birth details, Good days and the rest): warm cream paper, berry pink for
- * buttons and links, gold for luck and fresh green for herbs. The headings use
+ * buttons and links, gold for luck and a fresh leaf green. The headings use
  * the friendly Mitr font (--display in index.css); `font` stays a serif because
  * it is also the root --serif, which some art pieces use for numbers and dates.
  * The arts' own sections keep their themes and styles (artStyles.css). The name
@@ -31,7 +31,7 @@ export const ATLAS: ArtTheme = {
   border: '#f0d6cc',
   heading: '#6b2440',
   font: "'Noto Serif', 'Noto Serif Thai', Georgia, serif",
-  look: 'Holy Moo: cream paper, berry pink, lucky gold and herb green, with round cards.',
+  look: 'Holy Moo: cream paper, berry pink, lucky gold and leaf green, with round cards.',
 }
 
 /** A group page header takes the colours of its first art. */

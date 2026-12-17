@@ -1,7 +1,6 @@
 // The Holy Moo cow: a round, friendly cartoon cow with a small gold halo, drawn
-// by hand as inline SVG (no image files). One body, four poses:
+// by hand as inline SVG (no image files). One body, three poses:
 //   greet     waving hello (home, loading, empty pages)
-//   herbs     holding a sprig of herbs (the herbs and remedies section, to come)
 //   bracelet  showing off a beaded bracelet (the charms section, to come)
 //   wai       hooves joined in a ไหว้ (the places to pray section, to come)
 // CowFace is the head alone, for the header; public/favicon.svg and the app
@@ -9,7 +8,7 @@
 import type { ReactNode } from 'react'
 import { COW } from './colours.ts'
 
-export type CowPose = 'greet' | 'herbs' | 'bracelet' | 'wai'
+export type CowPose = 'greet' | 'bracelet' | 'wai'
 
 const stroke = { stroke: COW.line, strokeWidth: 3, strokeLinejoin: 'round', strokeLinecap: 'round' } as const
 
@@ -81,20 +80,6 @@ function Body() {
   )
 }
 
-/** A sprig of herbs: a green stem with leaves and one small flower. */
-function Sprig() {
-  const leaves: [number, number, number][] = [[89, 166, -40], [111, 160, 40], [89, 151, -30], [111, 146, 35]]
-  return (
-    <g>
-      <path d="M100 188 Q98 166 101 143" fill="none" stroke={COW.leaf} strokeWidth="4" strokeLinecap="round" />
-      {leaves.map(([x, y, a]) => (
-        <ellipse key={`${x}-${y}`} cx={x} cy={y} rx="9" ry="5" transform={`rotate(${a} ${x} ${y})`} fill={COW.leafLight} stroke={COW.leaf} strokeWidth="2" />
-      ))}
-      <circle cx="101" cy="140" r="5" fill={COW.haloLight} stroke={COW.halo} strokeWidth="2" />
-    </g>
-  )
-}
-
 /** A bracelet of round beads around the raised wrist. */
 function Bracelet() {
   const colours = [COW.halo, COW.pinkDeep, COW.leafLight, '#9b7fd1', COW.halo, COW.pinkDeep, COW.leafLight]
@@ -121,15 +106,6 @@ const POSES: Record<CowPose, { behind?: ReactNode; front: ReactNode }> = {
         <Arm x={56} y={178} angle={200} />
         <Arm x={160} y={132} angle={35} />
         <path d="M180 104 Q188 112 186 122 M188 98 Q198 108 196 122" fill="none" stroke={COW.halo} strokeWidth="3" strokeLinecap="round" />
-      </>
-    ),
-  },
-  herbs: {
-    front: (
-      <>
-        <Sprig />
-        <Arm x={84} y={170} angle={30} />
-        <Arm x={116} y={170} angle={-30} />
       </>
     ),
   },
@@ -188,7 +164,6 @@ export function Cow({ pose = 'greet', size = 120, title, className }: CowProps) 
 }
 
 export const CowGreeting = (props: Omit<CowProps, 'pose'>) => <Cow {...props} pose="greet" />
-export const CowHerbs = (props: Omit<CowProps, 'pose'>) => <Cow {...props} pose="herbs" />
 export const CowBracelet = (props: Omit<CowProps, 'pose'>) => <Cow {...props} pose="bracelet" />
 export const CowWai = (props: Omit<CowProps, 'pose'>) => <Cow {...props} pose="wai" />
 

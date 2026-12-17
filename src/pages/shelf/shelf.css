@@ -1,4 +1,4 @@
-/* The list sections (herbs, charms, places to pray) and the planned sections. */
+/* The list sections (charms, places to pray) and the planned sections. */
 .shelf-page { display: grid; gap: 1rem; }
 .shelf-page > * { min-width: 0; margin: 0; }
 .shelf-intro { display: flex; align-items: center; gap: 1rem; border: 2px solid var(--moo-pink-mid); background: linear-gradient(135deg, var(--card) 40%, var(--moo-green-soft) 100%); }
@@ -11,8 +11,7 @@
 .shelf-switch { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .shelf-filters { display: grid; gap: 0.6rem; }
 .shelf-filter { display: grid; gap: 0.3rem; min-width: 0; }
-.shelf-pickers { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
-.shelf-picker select, .shelf-search input { width: 100%; min-width: 0; padding: 0.5rem 0.7rem; border: 2px solid var(--moo-pink-mid); border-radius: 12px; background: var(--card); }
+.shelf-picker select { width: 100%; min-width: 0; padding: 0.5rem 0.7rem; border: 2px solid var(--moo-pink-mid); border-radius: 12px; background: var(--card); }
 
 .shelf-cards { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
 .shelf-card { display: grid; gap: 0.3rem; align-content: start; margin: 0; text-align: left; font: inherit; color: var(--text); border: 2px solid var(--moo-pink); cursor: pointer; }

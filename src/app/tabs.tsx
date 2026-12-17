@@ -65,7 +65,7 @@ export function buildTabs(sections: readonly SectionModule[] = SECTIONS): Tab[] 
 
 export const TABS: readonly Tab[] = buildTabs()
 
-/** The tab an address opens: a tab's own id or one of its old aliases, else the home page (so the old #fortune and #iching, from the fortune telling that was removed, open the home page). */
+/** The tab an address opens: a tab's own id or one of its old aliases, else the home page (so the old #fortune and #iching, from the fortune telling that was removed, and #herbs, from the herbs and remedies that were scrapped, open the home page). */
 export function tabOf(hash: string, tabs: readonly Tab[] = TABS): Tab {
   const h = hash.replace(/^#/, '')
   return tabs.find((t) => t.id === h) ?? tabs.find((t) => t.aliases?.includes(h)) ?? tabs.find((t) => t.id === HOME)!

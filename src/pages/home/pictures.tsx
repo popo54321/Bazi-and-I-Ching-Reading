@@ -24,7 +24,6 @@ function DestinyPicture() {
 
 const PICTURES: Record<string, () => JSX.Element> = {
   charts: DestinyPicture,
-  herbs: () => <Cow pose="herbs" size={88} />,
   charms: () => <Cow pose="bracelet" size={88} />,
   pray: () => <Cow pose="wai" size={88} />,
 }

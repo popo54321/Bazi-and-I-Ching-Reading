@@ -1,4 +1,4 @@
-// The English words shared by the list sections (herbs, charms, places to pray).
+// The English words shared by the list sections (charms, places to pray).
 // The Thai is in words.th.ts.
 import type { ShelfWords } from './words.types.ts'
 import { TH } from './words.th.ts'
