@@ -19,12 +19,13 @@ export const THAI_PLACES: Place[] = [
     kind: 'hindu-shrine',
     country: 'thailand',
     region: b('Ratchaprasong, Bangkok', 'แยกราชประสงค์ กรุงเทพฯ'),
+    address: '494 Ratchadamri Rd, Lumphini, Pathum Wan, Bangkok 10330',
     at: { lat: 13.7443, lng: 100.5404 },
     deity: b('Phra Phrom, the Thai form of the Hindu god Brahma, with four faces', 'ท้าวมหาพรหม (พระพรหม) มีสี่หน้า'),
-    askFor: ['work', 'money', 'luck', 'love', 'health', 'children'],
+    askFor: ['work', 'money', 'luck', 'love', 'health', 'children', 'visa', 'house'],
     why: b(
-      'The shrine went up in 1956 while the Erawan Hotel was being built, after accidents on the site. It is one of the busiest shrines in Bangkok. People say each face looks after something different: the first work and study, the second money and property, the third health, love and family, the fourth luck and children.',
-      'ตั้งขึ้นในปี พ.ศ. 2499 ตอนสร้างโรงแรมเอราวัณ หลังเกิดอุบัติเหตุในที่ก่อสร้างหลายครั้ง เป็นศาลที่คนไปไหว้มากที่สุดแห่งหนึ่งในกรุงเทพฯ เชื่อกันว่าแต่ละหน้าดูแลคนละเรื่อง หน้าแรกการงานและการเรียน หน้าที่สองเงินทองและบ้านที่ดิน หน้าที่สามสุขภาพ คู่ครอง และครอบครัว หน้าที่สี่โชคลาภและการมีลูก',
+      'The shrine went up in 1956 while the Erawan Hotel was being built, after accidents on the site. It is one of the busiest shrines in Bangkok. People say each face looks after something different: the first work and study, the second money and property, the third health, love and family, the fourth luck and children. People going to the United States on a work and travel visa also pray here before the visa interview.',
+      'ตั้งขึ้นในปี พ.ศ. 2499 ตอนสร้างโรงแรมเอราวัณ หลังเกิดอุบัติเหตุในที่ก่อสร้างหลายครั้ง เป็นศาลที่คนไปไหว้มากที่สุดแห่งหนึ่งในกรุงเทพฯ เชื่อกันว่าแต่ละหน้าดูแลคนละเรื่อง หน้าแรกการงานและการเรียน หน้าที่สองเงินทองและบ้านที่ดิน หน้าที่สามสุขภาพ คู่ครอง และครอบครัว หน้าที่สี่โชคลาภและการมีลูก คนที่จะไปทำงานที่อเมริกาแบบ Work and Travel ก็นิยมมาไหว้ขอพรก่อนสัมภาษณ์วีซ่า',
     ),
     howToPray: [
       b('Buy a set of incense, candles and flowers at the stall by the gate.', 'ซื้อชุดธูปเทียนดอกไม้ที่ซุ้มข้างประตู'),
@@ -38,7 +39,7 @@ export const THAI_PLACES: Place[] = [
     ],
     etiquette: [SHRINE_DRESS, b('People say Tuesday and Thursday evenings are good times to pray, and to avoid Buddhist holy days (วันพระ).', 'คนนิยมไหว้วันอังคารหรือวันพฤหัสบดีช่วงหัวค่ำ และเลี่ยงวันพระ')],
     visitNote: b('Open every day from early morning until late evening. Check the hours before you go.', 'เปิดทุกวันตั้งแต่เช้าตรู่ถึงค่ำ ควรเช็กเวลาก่อนไป'),
-    sources: [{ title: 'Erawan Shrine', by: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Erawan_Shrine' }, SRC.wongnaiWork, SRC.wongnaiMutelu],
+    sources: [{ title: 'Erawan Shrine', by: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Erawan_Shrine' }, SRC.wongnaiWork, SRC.wongnaiMutelu, SRC.poKapook251282, SRC.poNewstepBangkokm],
   },
   {
     id: 'trimurti-shrine',
@@ -46,11 +47,12 @@ export const THAI_PLACES: Place[] = [
     kind: 'hindu-shrine',
     country: 'thailand',
     region: b('Ratchadamri Road, Bangkok', 'ถนนราชดำริ กรุงเทพฯ'),
-    deity: b('The Trimurti: the Hindu gods Brahma, Vishnu and Shiva in one figure', 'พระตรีมูรติ คือพระพรหม พระวิษณุ และพระศิวะ รวมในองค์เดียว'),
-    askFor: ['love', 'work', 'money'],
+    address: 'CentralWorld Forecourt, 89 Ratchaprasong Rd, Bangkok 10330',
+    deity: b('Most people call it the Trimurti: the Hindu gods Brahma, Vishnu and Shiva in one figure. Some guides call the five-headed figure Sadashiva, a form of Shiva, and say the Trimurti is the one in front of Empire Tower on Sathon Road.', 'คนส่วนใหญ่เรียกว่าพระตรีมูรติ คือพระพรหม พระวิษณุ และพระศิวะ รวมในองค์เดียว แต่บางแหล่งเรียกองค์ห้าเศียรนี้ว่าพระสทาศิวะ ซึ่งเป็นพระศิวะปางหนึ่ง และบอกว่าพระตรีมูรติอยู่หน้าตึกเอ็มไพร์ทาวเวอร์ ถนนสาทร'),
+    askFor: ['love', 'work', 'money', 'visa'],
     why: b(
-      'This is the best-known place in Bangkok to ask for love. Single people come to find a partner, and couples come so the relationship lasts. People also ask for work and money here.',
-      'ที่ขอความรักที่ดังที่สุดในกรุงเทพฯ คนโสดมาขอคู่ คนมีคู่มาขอให้รักกันยืดยาว ขอเรื่องงานและเงินก็ได้',
+      'This is the best-known place in Bangkok to ask for love. Single people come to find a partner, and couples come so the relationship lasts. People also ask for work and money here. People going to the United States on a work and travel visa also pray here before the visa interview.',
+      'ที่ขอความรักที่ดังที่สุดในกรุงเทพฯ คนโสดมาขอคู่ คนมีคู่มาขอให้รักกันยืดยาว ขอเรื่องงานและเงินก็ได้ คนที่จะไปทำงานที่อเมริกาแบบ Work and Travel ก็นิยมมาไหว้ขอพรก่อนสัมภาษณ์วีซ่า',
     ),
     howToPray: [
       b('Hold the incense and roses with your hands together, and say your name and where you live.', 'พนมมือถือธูปกับดอกกุหลาบ บอกชื่อ นามสกุล และที่อยู่'),
@@ -63,7 +65,7 @@ export const THAI_PLACES: Place[] = [
     ],
     etiquette: [SHRINE_DRESS, b('Bring no meat or savoury food as an offering.', 'ห้ามนำของคาวมาถวาย')],
     visitNote: b('In the square in front of CentralWorld, near BTS Chit Lom. Open day and night, but check before you go.', 'อยู่ลานหน้าเซ็นทรัลเวิลด์ ใกล้ BTS ชิดลม ไหว้ได้ทั้งวันทั้งคืน แต่ควรเช็กก่อนไป'),
-    sources: [SRC.wongnaiWork, SRC.wongnaiMutelu, SRC.krungsri],
+    sources: [SRC.wongnaiWork, SRC.wongnaiMutelu, SRC.krungsri, SRC.poKapook279982, SRC.poNewstepBangkokm],
   },
   {
     id: 'huai-khwang-ganesha',
@@ -71,11 +73,12 @@ export const THAI_PLACES: Place[] = [
     kind: 'hindu-shrine',
     country: 'thailand',
     region: b('Huai Khwang, Bangkok', 'เขตห้วยขวาง กรุงเทพฯ'),
+    address: 'Huai Khwang Intersection, Ratchadaphisek Rd, Din Daeng, Bangkok 10400',
     deity: b('Ganesha, the elephant-headed Hindu god who clears obstacles, of wisdom and the arts', 'พระพิฆเนศ เทพแห่งความรู้ สติปัญญา และศิลปะ ผู้ขจัดอุปสรรค'),
-    askFor: ['work', 'study', 'luck'],
+    askFor: ['work', 'study', 'luck', 'visa'],
     why: b(
-      'People come to ask Ganesha to clear obstacles at work or in study. The shrine was put up at this busy crossroads after many accidents there, as a reminder to drive with care.',
-      'คนมาขอให้พระพิฆเนศช่วยขจัดอุปสรรคเรื่องงานและการเรียน ศาลนี้ตั้งขึ้นที่สี่แยกเพราะเคยเกิดอุบัติเหตุบ่อย เพื่อเตือนใจคนใช้รถใช้ถนน',
+      'People come to ask Ganesha to clear obstacles at work or in study. The shrine was put up at this busy crossroads after many accidents there, as a reminder to drive with care. People going to the United States on a work and travel visa also pray here before the visa interview.',
+      'คนมาขอให้พระพิฆเนศช่วยขจัดอุปสรรคเรื่องงานและการเรียน ศาลนี้ตั้งขึ้นที่สี่แยกเพราะเคยเกิดอุบัติเหตุบ่อย เพื่อเตือนใจคนใช้รถใช้ถนน คนที่จะไปทำงานที่อเมริกาแบบ Work and Travel ก็นิยมมาไหว้ขอพรก่อนสัมภาษณ์วีซ่า',
     ),
     howToPray: [
       b('Put your garland at Ganesha’s feet and ask for one thing.', 'วางพวงมาลัยที่เท้าพระพิฆเนศ แล้วขอพรเรื่องเดียว'),
@@ -87,7 +90,7 @@ export const THAI_PLACES: Place[] = [
     ],
     etiquette: [SHRINE_DRESS, b('No meat as an offering.', 'ห้ามถวายของคาว'), b('People say the first visit is best on a Tuesday or Thursday.', 'คนนิยมไปไหว้ครั้งแรกวันอังคารหรือวันพฤหัสบดี')],
     visitNote: b('Open 24 hours, at the Huai Khwang crossroads on Ratchadaphisek Road. Check before you go.', 'เปิด 24 ชั่วโมง อยู่ที่สี่แยกห้วยขวาง ถนนรัชดาภิเษก ควรเช็กก่อนไป'),
-    sources: [SRC.wongnaiWork, SRC.trueidGanesha],
+    sources: [SRC.wongnaiWork, SRC.trueidGanesha, SRC.poNewstepBangkokm],
   },
   {
     id: 'wat-saman-rattanaram',
@@ -109,7 +112,7 @@ export const THAI_PLACES: Place[] = [
     offerings: [b('Marigold garlands, fruit, milk and sweets.', 'พวงมาลัยดาวเรือง ผลไม้ นม และขนมหวาน'), b('No meat.', 'ห้ามของคาว')],
     etiquette: [TEMPLE_DRESS, QUIET],
     visitNote: b('Open about 8.00 to 18.00. It gets very busy at weekends. Check before you go.', 'เปิดราว 08.00–18.00 น. เสาร์อาทิตย์คนเยอะมาก ควรเช็กก่อนไป'),
-    sources: [SRC.watSaman, SRC.trueidGanesha, SRC.trueidHealth],
+    sources: [SRC.watSaman, SRC.trueidGanesha, SRC.trueidHealth, SRC.poTrueidtravNgZ9RZA6],
   },
   {
     id: 'wat-khaek-silom',
@@ -117,11 +120,12 @@ export const THAI_PLACES: Place[] = [
     kind: 'hindu-shrine',
     country: 'thailand',
     region: b('Silom, Bang Rak, Bangkok', 'ถนนสีลม เขตบางรัก กรุงเทพฯ'),
+    address: '2 Pan Rd, Silom, Bang Rak, Bangkok 10500',
     deity: b('Sri Maha Mariamman (Uma Devi), with Ganesha, Shiva, Krishna, Lakshmi and other Hindu gods', 'พระศรีมหาอุมาเทวี มีพระพิฆเนศ พระศิวะ พระกฤษณะ พระแม่ลักษมี และเทพฮินดูองค์อื่นด้วย'),
-    askFor: ['love', 'work', 'money', 'children'],
+    askFor: ['love', 'work', 'money', 'children', 'visa'],
     why: b(
-      'A Tamil Hindu temple finished in 1879. Thai and Chinese visitors come to ask for a partner, help at work and in business, and a baby. People say Tuesdays and Fridays are good days to come.',
-      'วัดฮินดูของชาวทมิฬ สร้างเสร็จปี พ.ศ. 2422 คนไทยและคนจีนนิยมมาขอคู่ ขอเรื่องงาน การค้า และขอลูก คนนิยมไปวันอังคารกับวันศุกร์',
+      'A Tamil Hindu temple finished in 1879. Thai and Chinese visitors come to ask for a partner, help at work and in business, and a baby. People say Tuesdays and Fridays are good days to come. People going to the United States on a work and travel visa also pray here before the visa interview.',
+      'วัดฮินดูของชาวทมิฬ สร้างเสร็จปี พ.ศ. 2422 คนไทยและคนจีนนิยมมาขอคู่ ขอเรื่องงาน การค้า และขอลูก คนนิยมไปวันอังคารกับวันศุกร์ คนที่จะไปทำงานที่อเมริกาแบบ Work and Travel ก็นิยมมาไหว้ขอพรก่อนสัมภาษณ์วีซ่า',
     ),
     howToPray: [
       b('Take off your shoes at the entrance.', 'ถอดรองเท้าก่อนเข้า'),
@@ -134,7 +138,7 @@ export const THAI_PLACES: Place[] = [
     ],
     etiquette: [TEMPLE_DRESS, b('Photos are not allowed inside the temple.', 'ห้ามถ่ายรูปภายในวัด'), QUIET],
     visitNote: b('On the corner of Silom and Pan roads. During Navaratri (September or October) Silom Road is closed for a big procession. Check the hours before you go.', 'อยู่หัวมุมถนนสีลมตัดถนนปั้น ช่วงนวราตรี (ราวกันยายนถึงตุลาคม) มีขบวนแห่ใหญ่และปิดถนนสีลม ควรเช็กเวลาก่อนไป'),
-    sources: [SRC.sriMariamman, SRC.wongnaiMutelu, SRC.krungsri],
+    sources: [SRC.sriMariamman, SRC.wongnaiMutelu, SRC.krungsri, SRC.poThairath2761342, SRC.poNewstepBangkokm],
   },
   {
     id: 'chao-pho-suea',
@@ -142,6 +146,7 @@ export const THAI_PLACES: Place[] = [
     kind: 'chinese-shrine',
     country: 'thailand',
     region: b('Tanao Road, Phra Nakhon, Bangkok', 'ถนนตะนาว เขตพระนคร กรุงเทพฯ'),
+    address: 'Tanao Rd, San Chao Pho Suea, Phra Nakhon, Bangkok',
     deity: b('Chao Pho Suea, the Tiger God, honoured by both Thai and Chinese people, with other Chinese gods', 'เจ้าพ่อเสือ เทพที่ทั้งคนไทยและคนจีนนับถือ และเทพจีนองค์อื่น'),
     askFor: ['work', 'protection', 'court', 'money', 'children'],
     why: b(
@@ -159,7 +164,7 @@ export const THAI_PLACES: Place[] = [
     ],
     etiquette: [SHRINE_DRESS, QUIET],
     visitNote: b('Near the Giant Swing (Sao Ching Cha). Very busy around Chinese New Year. Check the hours before you go.', 'อยู่ใกล้เสาชิงช้า ช่วงตรุษจีนคนแน่นมาก ควรเช็กเวลาก่อนไป'),
-    sources: [SRC.wongnaiWork, SRC.wongnaiChildren, SRC.wongnaiMutelu],
+    sources: [SRC.wongnaiWork, SRC.wongnaiChildren, SRC.wongnaiMutelu, SRC.poCimbthai9placemu],
   },
   {
     id: 'wat-pho',
@@ -167,11 +172,12 @@ export const THAI_PLACES: Place[] = [
     kind: 'buddhist-temple',
     country: 'thailand',
     region: b('Phra Nakhon, Bangkok', 'เขตพระนคร กรุงเทพฯ'),
+    address: '2 Sanam Chai Rd, Phra Borom Maha Ratchawang, Phra Nakhon, Bangkok',
     deity: b('The great Reclining Buddha, and Phra Phuttha Lokkanat, a standing Buddha over 400 years old brought from Ayutthaya', 'พระพุทธไสยาสน์องค์ใหญ่ และพระพุทธโลกนาถ พระยืนสมัยอยุธยาอายุกว่า 400 ปี'),
-    askFor: ['children', 'love', 'health'],
+    askFor: ['children', 'love', 'health', 'visa'],
     why: b(
-      'Couples who want a baby pray to Phra Phuttha Lokkanat at the back porch on the east side. Carvings of a boy and a girl on the wall are said to be thanks from parents whose wish came true. People also come for a calm, happy life and a lasting love.',
-      'คู่ที่อยากมีลูกนิยมมาไหว้พระพุทธโลกนาถที่มุขหลังด้านทิศตะวันออก ผนังมีรูปเด็กชายเด็กหญิงที่ว่ากันว่าเป็นของแก้บนจากคนที่สมหวัง คนยังมาขอให้ชีวิตสงบ และความรักมั่นคง',
+      'Couples who want a baby pray to Phra Phuttha Lokkanat at the back porch on the east side. Carvings of a boy and a girl on the wall are said to be thanks from parents whose wish came true. People also come for a calm, happy life and a lasting love. Thai students going abroad pray here for a good memory and confidence in speaking English.',
+      'คู่ที่อยากมีลูกนิยมมาไหว้พระพุทธโลกนาถที่มุขหลังด้านทิศตะวันออก ผนังมีรูปเด็กชายเด็กหญิงที่ว่ากันว่าเป็นของแก้บนจากคนที่สมหวัง คนยังมาขอให้ชีวิตสงบ และความรักมั่นคง นักศึกษาไทยที่จะไปต่างประเทศนิยมมาขอให้ความจำดีและพูดภาษาอังกฤษได้คล่อง',
     ),
     howToPray: [
       b('Go to the back porch on the east side, where Phra Phuttha Lokkanat stands.', 'เดินไปที่มุขหลังด้านทิศตะวันออก ที่ประดิษฐานพระพุทธโลกนาถ'),
@@ -181,7 +187,7 @@ export const THAI_PLACES: Place[] = [
     offerings: [b('Incense, candles, bananas, coconuts and boiled eggs.', 'ธูป เทียน กล้วย มะพร้าว และไข่ต้ม'), b('When the baby comes, bring the child back to pay respects.', 'เมื่อสมหวัง ให้พาเด็กมาไหว้')],
     etiquette: [TEMPLE_DRESS, QUIET],
     visitNote: b('There is an entrance fee for visitors. Near MRT Sanam Chai and Tha Tien pier. Check the hours before you go.', 'นักท่องเที่ยวต่างชาติเสียค่าเข้า ใกล้ MRT สนามไชย และท่าเรือท่าเตียน ควรเช็กเวลาก่อนไป'),
-    sources: [SRC.wongnaiChildren, SRC.wongnaiMutelu],
+    sources: [SRC.wongnaiChildren, SRC.wongnaiMutelu, SRC.poKrungsrifi8locatio, SRC.poNewstep9temples],
   },
   {
     id: 'wat-phra-kaew',
@@ -190,16 +196,16 @@ export const THAI_PLACES: Place[] = [
     country: 'thailand',
     region: b('Grand Palace, Phra Nakhon, Bangkok', 'ในพระบรมมหาราชวัง เขตพระนคร กรุงเทพฯ'),
     deity: b('The Emerald Buddha (Phra Kaew Morakot), the most revered Buddha image in Thailand', 'พระแก้วมรกต พระพุทธรูปคู่บ้านคู่เมือง'),
-    askFor: ['work', 'money', 'luck'],
+    askFor: ['work', 'money', 'luck', 'visa'],
     why: b(
-      'Thai people come to the Emerald Buddha for a good start: on Buddhist holy days, at New Year and before a new job. They ask for success at work, money and a good life.',
-      'คนไทยนิยมมากราบพระแก้วมรกตในวันสำคัญทางศาสนา ช่วงปีใหม่ และก่อนเริ่มงานใหม่ ขอให้การงานรุ่งเรือง การเงินดี และชีวิตราบรื่น',
+      'Thai people come to the Emerald Buddha for a good start: on Buddhist holy days, at New Year and before a new job. They ask for success at work, money and a good life. Thai students going abroad pray here to travel safely and stay well while away.',
+      'คนไทยนิยมมากราบพระแก้วมรกตในวันสำคัญทางศาสนา ช่วงปีใหม่ และก่อนเริ่มงานใหม่ ขอให้การงานรุ่งเรือง การเงินดี และชีวิตราบรื่น นักศึกษาไทยที่จะไปต่างประเทศนิยมมาขอให้เดินทางปลอดภัยและไม่เจ็บป่วยระหว่างอยู่ที่นั่น',
     ),
     howToPray: [b('Buy flowers, incense and candles outside the chapel and light them at the place set aside.', 'ซื้อดอกไม้ธูปเทียนหน้าพระอุโบสถ จุดตรงที่จัดไว้'), b('Go inside, sit with your feet pointing away from the Buddha, bow three times and pray quietly.', 'เข้าไปข้างใน นั่งพับเพียบไม่ชี้เท้าไปทางองค์พระ กราบ 3 ครั้ง แล้วอธิษฐานเงียบ ๆ'), ONE_WISH],
     offerings: [b('Lotus flowers, incense and candles.', 'ดอกบัว ธูป และเทียน')],
     etiquette: [b('A strict dress code: long trousers or a long skirt, sleeves, no see-through clothes. Shoes off in the chapel.', 'แต่งกายสุภาพเคร่งครัด กางเกงขายาวหรือกระโปรงยาว เสื้อมีแขน ไม่บางใส ถอดรองเท้าก่อนเข้าพระอุโบสถ'), b('No photos inside the chapel.', 'ห้ามถ่ายรูปในพระอุโบสถ')],
     visitNote: b('Inside the Grand Palace, so it keeps palace hours and charges visitors an entrance fee. It can close for royal ceremonies. Check before you go.', 'อยู่ในพระบรมมหาราชวัง เปิดตามเวลาของวัง นักท่องเที่ยวต่างชาติเสียค่าเข้า และอาจปิดในวันที่มีพระราชพิธี ควรเช็กก่อนไป'),
-    sources: [SRC.krungsri],
+    sources: [SRC.krungsri, SRC.poNewstep9temples],
   },
   {
     id: 'bangkok-city-pillar',
@@ -225,6 +231,7 @@ export const THAI_PLACES: Place[] = [
     kind: 'chinese-shrine',
     country: 'thailand',
     region: b('Charoen Krung Road, Chinatown, Bangkok', 'ถนนเจริญกรุง เยาวราช กรุงเทพฯ'),
+    address: '423 Charoen Krung Rd, Pom Prap Sattru Phai, Bangkok',
     deity: b('Guanyin and many other Chinese gods, including Tai Sui, the god of the year, and A-Pua, who protects small children', 'เจ้าแม่กวนอิม และเทพจีนอีกหลายองค์ เช่น ไท่ส่วยเอี๊ยะ (เทพประจำปี) และองค์อาพั้ว ผู้ดูแลเด็ก'),
     askFor: ['protection', 'money', 'children'],
     why: b(
@@ -239,7 +246,7 @@ export const THAI_PLACES: Place[] = [
     offerings: [b('The temple’s own offering sets.', 'ชุดของไหว้ที่วัดจัดไว้'), b('For A-Pua: red-dyed boiled duck eggs, pomegranate twigs and baby clothes. People say she opens for this only on days 1 to 7 of the seventh Chinese month.', 'ของไหว้อาพั้ว ไข่เป็ดต้มย้อมแดง กิ่งทับทิม และเสื้อผ้าเด็ก ว่ากันว่าเปิดให้ขอลูกเฉพาะวันที่ 1–7 เดือน 7 ตามปฏิทินจีน')],
     etiquette: [SHRINE_DRESS, QUIET, b('Very crowded at Chinese New Year; mind the incense.', 'ช่วงตรุษจีนคนแน่นมาก ระวังธูป')],
     visitNote: b('Open about 8.00 to 16.00, near MRT Wat Mangkon. Check before you go.', 'เปิดราว 08.00–16.00 น. ใกล้ MRT วัดมังกร ควรเช็กก่อนไป'),
-    sources: [SRC.watMangkon, SRC.wongnaiMutelu, SRC.wongnaiChildren],
+    sources: [SRC.watMangkon, SRC.wongnaiMutelu, SRC.wongnaiChildren, SRC.poTripcomBesttemp, SRC.poCimbthai9placemu],
   },
   {
     id: 'ai-khai-wat-chedi',
@@ -247,6 +254,7 @@ export const THAI_PLACES: Place[] = [
     kind: 'spirit-shrine',
     country: 'thailand',
     region: b('Sichon, Nakhon Si Thammarat', 'อ.สิชล จ.นครศรีธรรมราช'),
+    address: '36/1 Tambon Chalong, Sichon, Nakhon Si Thammarat',
     deity: b('Ai Khai, the spirit of a young boy in a wooden statue. Stories differ: a pupil of Luang Pu Thuat left to guard the temple, or a local boy who drowned', 'ไอ้ไข่ ดวงวิญญาณเด็กชายที่สิงในรูปไม้แกะ เรื่องเล่ามีหลายแบบ บ้างว่าเป็นลูกศิษย์หลวงปู่ทวดที่เฝ้าวัด บ้างว่าเป็นเด็กในพื้นที่ที่จมน้ำ'),
     askFor: ['luck', 'money', 'work'],
     why: b(
@@ -264,7 +272,7 @@ export const THAI_PLACES: Place[] = [
     ],
     etiquette: [TEMPLE_DRESS, b('Keep your promise. People say an unkept vow brings bad luck.', 'บนอะไรไว้ต้องแก้ตามนั้น เชื่อกันว่าผิดคำบนแล้วไม่ดี'), b('Firecrackers go off all day; expect noise, above all on Saturdays.', 'มีเสียงประทัดทั้งวัน โดยเฉพาะวันเสาร์')],
     visitNote: b('Saturdays are the busiest. Check the hours before you go.', 'วันเสาร์คนเยอะที่สุด ควรเช็กเวลาก่อนไป'),
-    sources: [SRC.wongnaiAiKhai, SRC.wongnaiMutelu],
+    sources: [SRC.wongnaiAiKhai, SRC.wongnaiMutelu, SRC.poWongnaiTemplesn],
   },
   {
     id: 'kham-chanot',
@@ -286,7 +294,7 @@ export const THAI_PLACES: Place[] = [
       TEMPLE_DRESS,
     ],
     visitNote: b('Reached by a bridge from Wat Si Sutho. Rules and hours change; check before you go.', 'เข้าทางสะพานจากวัดศิริสุทโธ กฎและเวลาเปลี่ยนได้ ควรเช็กก่อนไป'),
-    sources: [SRC.khamChanot, SRC.wongnaiWork],
+    sources: [SRC.khamChanot, SRC.wongnaiWork, SRC.poTraveloka119444],
   },
   {
     id: 'wat-sothon',
@@ -304,7 +312,7 @@ export const THAI_PLACES: Place[] = [
     offerings: [b('Garlands and incense.', 'พวงมาลัยและธูป'), b('To give thanks: boiled eggs (often 99 or more) or a Thai dance performance.', 'แก้บนด้วยไข่ต้ม (นิยม 99 ฟองขึ้นไป) หรือละครรำ')],
     etiquette: [TEMPLE_DRESS, b('People who asked for a baby say never to step over a child’s head or hit the child, and to bring the child to pay respects every year.', 'คนที่ขอลูกเชื่อกันว่าห้ามข้ามหัวหรือตีเด็ก และควรพาเด็กมาไหว้ทุกปี')],
     visitNote: b('On the Bang Pakong River, about an hour from Bangkok. Check the hours before you go.', 'อยู่ริมแม่น้ำบางปะกง ห่างกรุงเทพฯ ราวหนึ่งชั่วโมง ควรเช็กเวลาก่อนไป'),
-    sources: [SRC.watSothon, SRC.wongnaiChildren, SRC.wongnaiWork, SRC.trueidHealth],
+    sources: [SRC.watSothon, SRC.wongnaiChildren, SRC.wongnaiWork, SRC.trueidHealth, SRC.poTrueidtravKYNbEMoz],
   },
   {
     id: 'mae-nak-phra-khanong',
@@ -312,6 +320,7 @@ export const THAI_PLACES: Place[] = [
     kind: 'spirit-shrine',
     country: 'thailand',
     region: b('Sukhumvit 77 (On Nut), Bangkok', 'ซอยสุขุมวิท 77 (อ่อนนุช) กรุงเทพฯ'),
+    address: 'Sukhumvit 77, Soi On Nut 7, Suan Luang, Bangkok',
     deity: b('Mae Nak, the ghost of a young woman who died in childbirth, from Thailand’s best-known ghost story', 'แม่นาค วิญญาณหญิงสาวที่ตายทั้งกลม จากเรื่องผีที่คนไทยรู้จักดีที่สุด'),
     askFor: ['love', 'children', 'luck', 'protection'],
     why: b(
@@ -322,7 +331,7 @@ export const THAI_PLACES: Place[] = [
     offerings: [b('Garlands and flowers.', 'พวงมาลัยและดอกไม้'), b('To give thanks: Thai dresses, baby toys, household things or a small Thai house.', 'แก้บนด้วยชุดไทย ของเล่นเด็ก ของใช้ในบ้าน หรือบ้านทรงไทยจำลอง')],
     etiquette: [TEMPLE_DRESS, QUIET],
     visitNote: b('Near BTS On Nut, exit 1. Check the hours before you go.', 'ใกล้ BTS อ่อนนุช ทางออก 1 ควรเช็กเวลาก่อนไป'),
-    sources: [SRC.maeNak, SRC.wongnaiMutelu],
+    sources: [SRC.maeNak, SRC.wongnaiMutelu, SRC.poThairath2761342],
   },
   {
     id: 'chao-mae-tuptim',
@@ -358,7 +367,7 @@ export const THAI_PLACES: Place[] = [
     offerings: [BASIC_SET],
     etiquette: [TEMPLE_DRESS, QUIET],
     visitNote: b('On the Chao Phraya River, in Ayutthaya. Open about 8.00 to 17.00 with a small entrance fee. Check before you go.', 'อยู่ริมแม่น้ำเจ้าพระยา อยุธยา เปิดราว 08.00–17.00 น. มีค่าเข้าเล็กน้อย ควรเช็กก่อนไป'),
-    sources: [SRC.phananChoeng],
+    sources: [SRC.phananChoeng, SRC.poTararomestHome],
   },
   {
     id: 'wat-chana-songkhram',
@@ -366,6 +375,7 @@ export const THAI_PLACES: Place[] = [
     kind: 'buddhist-temple',
     country: 'thailand',
     region: b('Chakkraphong Road, Banglamphu, Bangkok', 'ถนนจักรพงษ์ บางลำพู กรุงเทพฯ'),
+    address: 'Banglamphu, Phra Nakhon, Bangkok',
     deity: b('The main Buddha image of the chapel, and a statue of the Prince of the Front Palace under King Rama I', 'พระประธานในพระอุโบสถ และพระบรมรูปสมเด็จพระบวรราชเจ้ามหาสุรสิงหนาท'),
     askFor: ['court', 'work'],
     why: b(
@@ -376,7 +386,7 @@ export const THAI_PLACES: Place[] = [
     offerings: [b('Incense, candles and lotuses.', 'ธูป เทียน และดอกบัว')],
     etiquette: [TEMPLE_DRESS, QUIET],
     visitNote: b('Next to Khao San Road. Check the hours before you go.', 'อยู่ติดถนนข้าวสาร ควรเช็กเวลาก่อนไป'),
-    sources: [SRC.wongnaiMutelu],
+    sources: [SRC.wongnaiMutelu, SRC.poCimbthai9placemu],
   },
   {
     id: 'wat-rakhang',
@@ -384,17 +394,18 @@ export const THAI_PLACES: Place[] = [
     kind: 'buddhist-temple',
     country: 'thailand',
     region: b('Bangkok Noi, Bangkok (Thonburi side)', 'เขตบางกอกน้อย กรุงเทพฯ (ฝั่งธนบุรี)'),
+    address: 'Arun Amarin Rd, Siriraj, Bangkok Noi, Bangkok',
     deity: b('The main Buddha image, and Somdet To (Luang Pho To), a famous monk of the 1800s', 'พระประธานในพระอุโบสถ และสมเด็จพระพุฒาจารย์ (โต พรหมรังสี)'),
-    askFor: ['work', 'study'],
+    askFor: ['work', 'study', 'visa', 'charm'],
     why: b(
-      'Rakhang means bell. People say a wish made here spreads far like the sound of a bell, so they ask for a name at work and success in study.',
-      'ระฆังดังไปไกล คนจึงเชื่อว่าขอพรที่นี่แล้วชื่อเสียงจะขจรขจาย นิยมขอเรื่องงาน ชื่อเสียง และการเรียน',
+      'Rakhang means bell. People say a wish made here spreads far like the sound of a bell, so they ask for a name at work and success in study. Thai students going abroad pray here so that people will be kind and help them when things go wrong.',
+      'ระฆังดังไปไกล คนจึงเชื่อว่าขอพรที่นี่แล้วชื่อเสียงจะขจรขจาย นิยมขอเรื่องงาน ชื่อเสียง และการเรียน นักศึกษาไทยที่จะไปต่างประเทศนิยมมาขอให้คนรอบตัวเมตตาและช่วยเหลือเมื่อมีปัญหา',
     ),
     howToPray: [b('Chant the Chinabanchon prayer if you know it.', 'สวดคาถาชินบัญชร ถ้าสวดได้'), THREE_INCENSE, b('Press gold leaf on the image as shown.', 'ปิดทองตามจุดที่วัดจัดไว้')],
     offerings: [b('3 sticks of incense, a pair of candles and 3 sheets of gold leaf.', 'ธูป 3 ดอก เทียน 1 คู่ และทองคำเปลว 3 แผ่น')],
     etiquette: [TEMPLE_DRESS, QUIET],
     visitNote: b('Take the ferry from Tha Chang to the Wat Rakhang pier. Check the hours before you go.', 'นั่งเรือข้ามฟากจากท่าช้างมาท่าวัดระฆัง ควรเช็กเวลาก่อนไป'),
-    sources: [SRC.wongnaiMutelu, SRC.krungsri],
+    sources: [SRC.wongnaiMutelu, SRC.krungsri, SRC.poJobbkk10, SRC.poNewstep9temples],
   },
   {
     id: 'wat-kalayanamit',
@@ -402,17 +413,18 @@ export const THAI_PLACES: Place[] = [
     kind: 'buddhist-temple',
     country: 'thailand',
     region: b('Thonburi, Bangkok', 'ฝั่งธนบุรี กรุงเทพฯ'),
+    address: '371 Arun Amarin Rd, Wat Kanlaya, Thon Buri, Bangkok',
     deity: b('Phra Phuttha Trairattananayok (Luang Pho To, or Sam Po Kong to Thai-Chinese), a very large seated Buddha', 'พระพุทธไตรรัตนนายก (หลวงพ่อโต หรือซำปอกง) พระนั่งองค์ใหญ่'),
-    askFor: ['safety', 'work', 'money'],
+    askFor: ['safety', 'work', 'money', 'visa', 'charm'],
     why: b(
-      'People come to ask for a safe journey and good friends, and for success at work and in trade. It is very busy at Chinese New Year and New Year.',
-      'คนมาขอให้เดินทางปลอดภัยและได้มิตรที่ดี ขอเรื่องการงานและการค้า ช่วงตรุษจีนกับปีใหม่คนเยอะมาก',
+      'People come to ask for a safe journey and good friends, and for success at work and in trade. It is very busy at Chinese New Year and New Year. Thai students going abroad to work pray here to meet good people and get help from colleagues and bosses.',
+      'คนมาขอให้เดินทางปลอดภัยและได้มิตรที่ดี ขอเรื่องการงานและการค้า ช่วงตรุษจีนกับปีใหม่คนเยอะมาก นักศึกษาไทยที่จะไปทำงานต่างประเทศนิยมมาขอให้เจอแต่คนดี มีเพื่อนร่วมงานและหัวหน้าคอยช่วยเหลือ',
     ),
     howToPray: [NAMO, THREE_INCENSE, ONE_WISH],
     offerings: [b('3 sticks of incense, a pair of red candles and garlands.', 'ธูป 3 ดอก เทียนแดง 1 คู่ และพวงมาลัย')],
     etiquette: [TEMPLE_DRESS, QUIET],
     visitNote: b('Take the ferry across from Pak Khlong Talat or Tha Rachini. Check the hours before you go.', 'นั่งเรือข้ามฟากจากปากคลองตลาดหรือท่าราชินี ควรเช็กเวลาก่อนไป'),
-    sources: [SRC.wongnaiMutelu, SRC.krungsri],
+    sources: [SRC.wongnaiMutelu, SRC.krungsri, SRC.poTripcomBesttemp, SRC.poNewstep9temples],
   },
   {
     id: 'wat-arun',
@@ -421,16 +433,16 @@ export const THAI_PLACES: Place[] = [
     country: 'thailand',
     region: b('Bangkok Yai, Bangkok (Thonburi side)', 'เขตบางกอกใหญ่ กรุงเทพฯ (ฝั่งธนบุรี)'),
     deity: b('The main Buddha image in the chapel, below the temple’s tall spire (prang)', 'พระประธานในพระอุโบสถ ใต้พระปรางค์องค์ใหญ่'),
-    askFor: ['work', 'study'],
+    askFor: ['work', 'study', 'visa'],
     why: b(
-      'Arun means dawn, so people come to ask for a bright start: progress at work and in study. People say early morning is the best time to pray here.',
-      'อรุณแปลว่ารุ่งอรุณ คนจึงมาขอให้ชีวิตรุ่งเรือง ก้าวหน้าทั้งการงานและการเรียน เชื่อกันว่าไหว้ตอนเช้าดีที่สุด',
+      'Arun means dawn, so people come to ask for a bright start: progress at work and in study. People say early morning is the best time to pray here. Thai students going abroad to work pray here for work to go well overseas.',
+      'อรุณแปลว่ารุ่งอรุณ คนจึงมาขอให้ชีวิตรุ่งเรือง ก้าวหน้าทั้งการงานและการเรียน เชื่อกันว่าไหว้ตอนเช้าดีที่สุด นักศึกษาไทยที่จะไปทำงานต่างประเทศนิยมมาขอให้งานที่ต่างแดนราบรื่น',
     ),
     howToPray: [THREE_INCENSE, ONE_WISH],
     offerings: [BASIC_SET],
     etiquette: [TEMPLE_DRESS, QUIET],
     visitNote: b('Visitors pay an entrance fee. Ferry from Tha Tien. Check the hours before you go.', 'นักท่องเที่ยวต่างชาติเสียค่าเข้า นั่งเรือข้ามฟากจากท่าเตียน ควรเช็กเวลาก่อนไป'),
-    sources: [SRC.krungsri],
+    sources: [SRC.krungsri, SRC.poNewstep9temples],
   },
   {
     id: 'wat-saket',
@@ -484,7 +496,7 @@ export const THAI_PLACES: Place[] = [
     offerings: [b('Fresh jasmine garlands, 50 or more when giving thanks.', 'พวงมาลัยดอกมะลิสด แก้บน 50 พวงขึ้นไป')],
     etiquette: [TEMPLE_DRESS, QUIET],
     visitNote: b('On a hill south-west of Chiang Mai city, near Royal Park Rajapruek. Check the hours before you go.', 'อยู่บนดอยทางตะวันตกเฉียงใต้ของตัวเมืองเชียงใหม่ ใกล้อุทยานหลวงราชพฤกษ์ ควรเช็กเวลาก่อนไป'),
-    sources: [SRC.wongnaiMutelu, SRC.wongnaiWork, SRC.wongnaiChildren],
+    sources: [SRC.wongnaiMutelu, SRC.wongnaiWork, SRC.wongnaiChildren, SRC.poManageronl96700000],
   },
   {
     id: 'wat-phumin',
@@ -510,6 +522,7 @@ export const THAI_PLACES: Place[] = [
     kind: 'buddhist-temple',
     country: 'thailand',
     region: b('Dan Sai, Loei', 'อ.ด่านซ้าย จ.เลย'),
+    address: 'Man Riverbank, Dan Sai, Loei',
     deity: b('A chedi built in the 1500s when the kingdoms of Ayutthaya and Lan Xang swore friendship', 'พระธาตุที่สร้างขึ้นในพุทธศตวรรษที่ 21 เมื่ออยุธยากับล้านช้างทำสัญญาเป็นไมตรีกัน'),
     askFor: ['love'],
     why: b(
@@ -520,7 +533,7 @@ export const THAI_PLACES: Place[] = [
     offerings: [b('Flowers, incense and candles. Nothing red.', 'ดอกไม้ ธูป เทียน ห้ามสีแดง')],
     etiquette: [b('Don’t wear red or bring anything red: the chedi marks a peace after war, and red stands for blood.', 'ห้ามใส่เสื้อผ้าสีแดงหรือนำของสีแดงเข้าไป เพราะพระธาตุสร้างขึ้นหลังสงคราม สีแดงหมายถึงเลือด'), TEMPLE_DRESS],
     visitNote: b('The yearly festival is on the full moon of the sixth lunar month. Check the hours before you go.', 'มีงานสมโภชวันขึ้น 15 ค่ำ เดือน 6 ควรเช็กเวลาก่อนไป'),
-    sources: [SRC.ktcAsia],
+    sources: [SRC.ktcAsia, SRC.poTraveloka119444],
   },
   {
     id: 'wat-huay-mongkol',
@@ -618,6 +631,7 @@ export const THAI_PLACES: Place[] = [
     kind: 'buddhist-temple',
     country: 'thailand',
     region: b('Mueang Nakhon Si Thammarat, Nakhon Si Thammarat', 'อ.เมือง จ.นครศรีธรรมราช'),
+    address: 'Ratchadamnoen Rd, Nai Mueang, Mueang Nakhon Si Thammarat',
     deity: b('Phra Aet, a figure of the plump monk Kaccayana (พระสังกัจจายน์)', 'พระแอด (พระสังกัจจายน์)'),
     askFor: ['children'],
     why: b(
@@ -628,7 +642,7 @@ export const THAI_PLACES: Place[] = [
     offerings: [BASIC_SET],
     etiquette: [TEMPLE_DRESS, QUIET],
     visitNote: b('In the grounds of the great chedi of Nakhon Si Thammarat. Check the hours before you go.', 'อยู่ในวัดพระมหาธาตุ นครศรีธรรมราช ควรเช็กเวลาก่อนไป'),
-    sources: [SRC.wongnaiChildren],
+    sources: [SRC.wongnaiChildren, SRC.poTrueidtravRmQRBEPJ],
   },
   {
     id: 'krom-luang-chumphon',
@@ -655,16 +669,16 @@ export const THAI_PLACES: Place[] = [
     country: 'thailand',
     region: b('Phra Sumen Road, Phra Nakhon, Bangkok', 'ถนนพระสุเมรุ เขตพระนคร กรุงเทพฯ'),
     deity: b('Phra Phuttha Chinnasi, a Buddha image from about 1357, and a Sukhothai Buddha in the chapel', 'พระพุทธชินสีห์ และพระพุทธรูปสมัยสุโขทัยในพระอุโบสถ'),
-    askFor: ['protection', 'luck'],
+    askFor: ['protection', 'luck', 'visa'],
     why: b(
-      'A royal temple where several kings were ordained as monks. People come to ask for a life without obstacles and to strengthen their luck.',
-      'พระอารามหลวงที่พระมหากษัตริย์หลายพระองค์เคยผนวช คนมาขอให้ชีวิตไม่มีอุปสรรค และเสริมดวง',
+      'A royal temple where several kings were ordained as monks. People come to ask for a life without obstacles and to strengthen their luck. Thai students going abroad pray here for a clear head when making decisions.',
+      'พระอารามหลวงที่พระมหากษัตริย์หลายพระองค์เคยผนวช คนมาขอให้ชีวิตไม่มีอุปสรรค และเสริมดวง นักศึกษาไทยที่จะไปต่างประเทศนิยมมาขอให้มีสติ ตัดสินใจได้ดี',
     ),
     howToPray: [NAMO, THREE_INCENSE, ONE_WISH],
     offerings: [BASIC_SET],
     etiquette: [TEMPLE_DRESS, QUIET],
     visitNote: b('Near Banglamphu. Check the hours before you go.', 'อยู่ใกล้บางลำพู ควรเช็กเวลาก่อนไป'),
-    sources: [SRC.bowon, SRC.wongnaiMutelu],
+    sources: [SRC.bowon, SRC.wongnaiMutelu, SRC.poNewstep9temples],
   },
   {
     id: 'wat-phra-that-doi-suthep',
@@ -682,7 +696,7 @@ export const THAI_PLACES: Place[] = [
     offerings: [BASIC_SET],
     etiquette: [TEMPLE_DRESS, b('Shoes off on the chedi terrace.', 'ถอดรองเท้าบนลานพระธาตุ')],
     visitNote: b('About 15 km from Chiang Mai city, over 1,000 metres up. Visitors pay a fee. Check the hours before you go.', 'ห่างตัวเมืองเชียงใหม่ราว 15 กม. สูงกว่า 1,000 เมตร นักท่องเที่ยวต่างชาติเสียค่าเข้า ควรเช็กเวลาก่อนไป'),
-    sources: [SRC.doiSuthep, SRC.wongnaiRelics],
+    sources: [SRC.doiSuthep, SRC.wongnaiRelics, SRC.poIslandsTempless],
   },
   {
     id: 'phra-that-phanom',
@@ -690,6 +704,7 @@ export const THAI_PLACES: Place[] = [
     kind: 'buddhist-temple',
     country: 'thailand',
     region: b('That Phanom, Nakhon Phanom', 'อ.ธาตุพนม จ.นครพนม'),
+    address: 'Chayangkun Rd, That Phanom, Nakhon Phanom',
     deity: b('Phra That Phanom, a tall chedi in the Isan and Lao style', 'องค์พระธาตุพนม เจดีย์ทรงอีสานและลาว'),
     askFor: ['luck', 'protection'],
     why: b(
@@ -700,7 +715,7 @@ export const THAI_PLACES: Place[] = [
     offerings: [BASIC_SET],
     etiquette: [TEMPLE_DRESS, QUIET],
     visitNote: b('About 50 km south of Nakhon Phanom town. The yearly festival starts on the 10th day of the third lunar month and hotels fill up. Check the hours before you go.', 'ห่างตัวเมืองนครพนมไปทางใต้ราว 50 กม. งานนมัสการประจำปีเริ่มวันขึ้น 10 ค่ำ เดือน 3 ที่พักเต็มเร็ว ควรเช็กเวลาก่อนไป'),
-    sources: [SRC.thatPhanom, SRC.wongnaiRelics],
+    sources: [SRC.thatPhanom, SRC.wongnaiRelics, SRC.poTraveloka119444, SRC.poSitesmartr9],
   },
   {
     id: 'phra-phuttha-chinnarat',
@@ -736,7 +751,7 @@ export const THAI_PLACES: Place[] = [
     offerings: [b('Nine bunches of bananas, nine betel-nut sets, nine garlands and a bottle of red soft drink.', 'กล้วย 9 หวี หมากพลู 9 คำ พวงมาลัย 9 พวง และน้ำแดง 1 ขวด')],
     etiquette: [TEMPLE_DRESS, QUIET],
     visitNote: b('Check the hours before you go.', 'ควรเช็กเวลาก่อนไป'),
-    sources: [SRC.wongnaiMutelu],
+    sources: [SRC.wongnaiMutelu, SRC.poGenieprope2566174],
   },
   {
     id: 'wat-sala-chao',
@@ -744,6 +759,7 @@ export const THAI_PLACES: Place[] = [
     kind: 'buddhist-temple',
     country: 'thailand',
     region: b('Mueang Pathum Thani, Pathum Thani', 'อ.เมือง จ.ปทุมธานี'),
+    address: '2/1 M.3 Soi Wat Makham, Tiwanon Rd, Ban Klang, Mueang Pathum Thani',
     deity: b('Sian Pae Rong Si, “the old man of the rice mill”', 'เซียนแปะโรงสี'),
     askFor: ['money', 'work', 'luck'],
     why: b(
@@ -754,6 +770,6 @@ export const THAI_PLACES: Place[] = [
     offerings: [b('Incense and offerings sold at the temple.', 'ธูปและของไหว้ที่วัดมีขาย')],
     etiquette: [TEMPLE_DRESS, QUIET],
     visitNote: b('Check the hours before you go.', 'ควรเช็กเวลาก่อนไป'),
-    sources: [SRC.wongnaiWork],
+    sources: [SRC.wongnaiWork, SRC.poTrueidtravNgZ9RZA6],
   },
 ]

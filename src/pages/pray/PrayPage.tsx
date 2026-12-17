@@ -27,6 +27,9 @@ const WISH_ICON: Record<PrayWish, string> = {
   safety: '🧳',
   protection: '🛡️',
   court: '⚖️',
+  house: '🏠',
+  visa: '✈️',
+  charm: '✨',
 }
 
 function PlaceDetail({ p, onBack }: { p: Place; onBack: () => void }) {

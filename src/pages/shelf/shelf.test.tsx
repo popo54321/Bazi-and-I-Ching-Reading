@@ -89,7 +89,9 @@ describe('Places to pray', () => {
     expect(placeCountries(PLACES)).not.toContain('india')
     expect(wishCounts(PLACES, null).court).toBeGreaterThanOrEqual(3)
     expect(mapLink(PLACES[0])).toBe('https://www.google.com/maps/search/?api=1&query=13.7443,100.5404')
-    expect(mapLink(PLACES.find((p) => p.id === 'wat-pho')!)).toBe('https://www.google.com/maps/search/?api=1&query=Wat%20Pho%2C%20Phra%20Nakhon%2C%20Bangkok')
+    // With a street address, the search uses it; without one, the name and region.
+    expect(mapLink(PLACES.find((p) => p.id === 'wat-pho')!)).toBe(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Wat Pho, 2 Sanam Chai Rd, Phra Borom Maha Ratchawang, Phra Nakhon, Bangkok')}`)
+    expect(mapLink(PLACES.find((p) => p.id === 'wat-rai-khing')!)).toBe('https://www.google.com/maps/search/?api=1&query=Wat%20Rai%20Khing%2C%20Sam%20Phran%2C%20Nakhon%20Pathom')
   })
 })
 

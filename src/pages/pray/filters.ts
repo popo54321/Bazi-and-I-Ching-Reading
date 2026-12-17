@@ -19,9 +19,12 @@ export function wishCounts(list: readonly Place[], country: Country | null): Rec
   return out
 }
 
-/** A map search for the place, which opens in the phone's map app: its position if checked, else its name. */
+/**
+ * A map search for the place, which opens in the phone's map app: its position if
+ * checked, else its name with its street address, else its name and region.
+ */
 export const mapLink = (p: Place): string =>
-  `https://www.google.com/maps/search/?api=1&query=${p.at ? `${p.at.lat},${p.at.lng}` : encodeURIComponent(`${p.names.en}, ${p.region.en}`)}`
+  `https://www.google.com/maps/search/?api=1&query=${p.at ? `${p.at.lat},${p.at.lng}` : encodeURIComponent(`${p.names.en}, ${p.address ?? p.region.en}`)}`
 
 /** The countries that have at least one place, in the order of COUNTRIES, for the country filter. */
 export function placeCountries(list: readonly Place[]): Country[] {
