@@ -12,6 +12,27 @@ export const CHANGELOG: ChangeEntry[] = [
   {
     date: '2026-12-17',
     en: {
+      title: 'A real Android app',
+      notes: [
+        'The Android app is now a real app: no browser bar at the top, and it works with no connection from the first time you open it.',
+        'It downloads new versions in the background and switches over by itself, so most updates need no new install.',
+        'Printing (Print my year) and saving files now work in the Android app too.',
+        'Had the old Android app? Move your saved people once: Download all in the old app, then Load from file in the new one.',
+      ],
+    },
+    th: {
+      title: 'แอป Android ตัวจริง',
+      notes: [
+        'แอป Android เป็นแอปจริงแล้ว ไม่มีแถบเบราว์เซอร์ด้านบน และใช้ได้แม้ไม่มีเน็ตตั้งแต่เปิดครั้งแรก',
+        'แอปดาวน์โหลดรุ่นใหม่ไว้เบื้องหลังแล้วเปลี่ยนให้เอง อัปเดตส่วนใหญ่จึงไม่ต้องติดตั้งใหม่',
+        'สั่งพิมพ์ (พิมพ์ทั้งปี) และบันทึกไฟล์ในแอป Android ได้แล้ว',
+        'เคยลงแอป Android ตัวเก่า? ย้ายรายชื่อคนที่บันทึกไว้ครั้งเดียว: กดดาวน์โหลดทั้งหมดในแอปตัวเก่า แล้วกดโหลดจากไฟล์ในแอปตัวใหม่',
+      ],
+    },
+  },
+  {
+    date: '2026-12-17',
+    en: {
       title: 'Getting the app is easier to find',
       notes: [
         'A new “App and updates” card at the bottom of the home page, on every phone and computer.',

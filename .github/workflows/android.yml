@@ -1,39 +1,28 @@
-# Builds the Android app (a Trusted Web Activity that opens the live site) and puts
-# the APK on a GitHub release. See HANDOVER.md, "Android app".
-#
-# With the two secrets ANDROID_KEYSTORE_BASE64 and ANDROID_KEYSTORE_PASSWORD set:
-#   the real app, signed with Po's key, as destiny-atlas.apk on a normal release
-#   tagged android-v<versionCode>, so .../releases/latest/download/destiny-atlas.apk works.
-# Without them:
-#   a test app, signed with a throwaway key made in this job, as destiny-atlas-test.apk
-#   on the prerelease "Android test build" (tag android-test), replaced on every run.
+# The Android app (HANDOVER "Android app"): Capacitor puts the built web app inside the APK.
+# Builds a signed APK on pull requests and pushes to main that change the Android app. On main,
+# when package.json has a version with no release yet, it publishes release android-v<version>
+# with destiny-atlas.apk, marked latest, so releases/latest/download/destiny-atlas.apk is always
+# the newest. Web-only changes need no new APK: the app downloads new files by itself.
 name: Android app
 
 on:
-  workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - android/**
-      - .github/workflows/android.yml
-      - public/icons/**
+    paths: ['android/**', 'capacitor.config.ts', 'package.json', 'package-lock.json', 'src/install/**', '.github/workflows/android.yml']
+  pull_request:
+    paths: ['android/**', 'capacitor.config.ts', 'package.json', 'package-lock.json', 'src/install/**', '.github/workflows/android.yml']
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: android
+  group: android-${{ github.ref }}
   cancel-in-progress: false
-
-env:
-  KEY_ALIAS: destiny-atlas
-  # Grows by one on every run of this workflow; Android only installs an update with a bigger number.
-  VERSION_CODE: ${{ github.run_number }}
 
 jobs:
   apk:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -41,100 +30,77 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: android/package-lock.json
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Copy the web app into the Android project
+        run: npx cap sync android
 
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
+          # Keep Gradle's downloads between runs (Maven Central sometimes refuses too many requests).
+          cache: gradle
 
-      - uses: android-actions/setup-android@v3
-        with:
-          packages: platforms;android-36 build-tools;36.0.0
-
-      - name: Write the Android project
-        working-directory: android
+      - name: Signing key
         env:
-          APP_VERSION_CODE: ${{ env.VERSION_CODE }}
-          APP_VERSION_NAME: 1.0.${{ env.VERSION_CODE }}
+          KEY_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
-          npm ci
-          node make-project.mjs
-
-      - name: Build the unsigned APK
-        working-directory: android/build/twa
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon --stacktrace
-
-      - name: Get the signing key
-        id: key
-        env:
-          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-        run: |
-          set -euo pipefail
-          umask 077
-          ks="$RUNNER_TEMP/signing.p12"
-          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
-            echo "Using the real key from the repository secrets."
-            printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$ks"
-            echo "kind=real" >> "$GITHUB_OUTPUT"
+          if [ -n "$KEY_B64" ]; then
+            echo "$KEY_B64" | base64 -d > "$RUNNER_TEMP/signing.p12"
+            echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/signing.p12" >> "$GITHUB_ENV"
+            echo "HAS_KEY=true" >> "$GITHUB_ENV"
           else
-            echo "No signing secrets: making a throwaway key for a test build."
-            pass="$(openssl rand -hex 24)"
-            echo "::add-mask::$pass"
-            keytool -genkeypair -keystore "$ks" -storetype PKCS12 -alias "$KEY_ALIAS" \
-              -keyalg RSA -keysize 2048 -validity 365 \
-              -storepass "$pass" -keypass "$pass" \
-              -dname "CN=Destiny Atlas test build" -noprompt
-            echo "TEST_KEY_PASSWORD=$pass" >> "$GITHUB_ENV"
-            echo "kind=test" >> "$GITHUB_OUTPUT"
+            echo "::warning::No signing key in the secrets: building an unsigned test APK, with no release."
+            echo "HAS_KEY=false" >> "$GITHUB_ENV"
           fi
 
-      - name: Sign the APK
+      - name: Build the APK
+        working-directory: android
         env:
-          KIND: ${{ steps.key.outputs.kind }}
-          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
-          set -euo pipefail
-          if [ "$KIND" = test ]; then export KEYSTORE_PASSWORD="$TEST_KEY_PASSWORD"; fi
-          tools="$ANDROID_HOME/build-tools/36.0.0"
-          unsigned="android/build/twa/app/build/outputs/apk/release/app-release-unsigned.apk"
-          name=destiny-atlas.apk
-          if [ "$KIND" = test ]; then name=destiny-atlas-test.apk; fi
-          mkdir -p out
-          "$tools/zipalign" -p -f 4 "$unsigned" "$RUNNER_TEMP/aligned.apk"
-          "$tools/apksigner" sign \
-            --ks "$RUNNER_TEMP/signing.p12" --ks-type PKCS12 --ks-key-alias "$KEY_ALIAS" \
-            --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEYSTORE_PASSWORD \
-            --out "out/$name" "$RUNNER_TEMP/aligned.apk"
-          "$tools/apksigner" verify --print-certs "out/$name" | grep -i "SHA-256 digest"
-          echo "APK_NAME=$name" >> "$GITHUB_ENV"
+          chmod +x gradlew
+          TASK=assembleDebug
+          if [ "$HAS_KEY" = "true" ]; then TASK=assembleRelease; fi
+          # A download server busy for a moment shouldn't fail the build: try again after a pause.
+          ./gradlew --no-daemon "$TASK" || { echo "Retrying in 60 s"; sleep 60; ./gradlew --no-daemon "$TASK"; } || { echo "Retrying in 180 s"; sleep 180; ./gradlew --no-daemon "$TASK"; }
 
       - name: Remove the signing key
         if: always()
-        run: rm -f "$RUNNER_TEMP/signing.p12" "$RUNNER_TEMP/aligned.apk"
+        run: rm -f "$RUNNER_TEMP/signing.p12"
 
-      - name: Publish the test build
-        if: steps.key.outputs.kind == 'test'
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Name the APK and show its signature
         run: |
-          set -euo pipefail
-          gh release delete android-test --cleanup-tag --yes || true
-          gh release create android-test "out/$APK_NAME" \
-            --target "$GITHUB_SHA" --prerelease --latest=false \
-            --title "Android test build" \
-            --notes "Test build $VERSION_CODE of the Destiny Atlas Android app, signed with a throwaway key made for this one build. Each new test build needs the old one uninstalled first. The real app comes once the signing key is added to the repository secrets (HANDOVER.md, Android app). To install, allow your browser to install unknown apps."
+          VERSION=$(node -p "require('./package.json').version")
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          if [ "$HAS_KEY" = "true" ]; then SRC=android/app/build/outputs/apk/release/app-release.apk; else SRC=android/app/build/outputs/apk/debug/app-debug.apk; fi
+          mkdir -p out
+          cp "$SRC" out/destiny-atlas.apk
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          # The SHA-256 must match the old app's (0B:B7:3B:8D…D5:9B) or phones won't install over it.
+          "$BT/apksigner" verify --print-certs out/destiny-atlas.apk | grep -E "SHA-256|DN" || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: destiny-atlas-${{ env.VERSION }}
+          path: out/destiny-atlas.apk
+          retention-days: 14
 
       - name: Publish the release
-        if: steps.key.outputs.kind == 'real'
+        if: env.HAS_KEY == 'true' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh release create "android-v$VERSION_CODE" "out/$APK_NAME" \
+          TAG="android-v$VERSION"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "Release $TAG already exists. Raise the version in package.json to publish a new APK."
+            exit 0
+          fi
+          gh release create "$TAG" out/destiny-atlas.apk \
             --target "$GITHUB_SHA" --latest \
-            --title "Destiny Atlas for Android ($VERSION_CODE)" \
-            --notes "The Destiny Atlas Android app, version 1.0.$VERSION_CODE. It opens the live site, so new versions of the app reach you without a new download. To install, allow your browser to install unknown apps."
+            --title "Holy Moo for Android $VERSION" \
+            --notes-file .github/android-release-notes.md

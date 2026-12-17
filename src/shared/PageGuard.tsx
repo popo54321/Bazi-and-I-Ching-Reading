@@ -26,6 +26,8 @@ export default class PageGuard extends Component<Props, State> {
 
   componentDidCatch(error: Error, info: { componentStack?: string | null }) {
     console.error(`Page "${this.props.page}" crashed`, error, info.componentStack)
+    // A part of the app that failed to load (an update half-arrived): fetch good files instead of showing the error.
+    void import('../install/androidUpdate.ts').then((m) => (m.isMissingFileError(error) ? m.repairMissingFiles() : false))
   }
 
   private details(): string {

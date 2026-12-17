@@ -1,7 +1,7 @@
 {
   "name": "destiny-atlas",
   "private": true,
-  "version": "0.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,9 +11,19 @@
     "preview": "vite preview",
     "test": "vitest run",
     "contrast": "node scripts/contrast.ts",
-    "calendar": "node scripts/calendar.ts"
+    "calendar": "node scripts/calendar.ts",
+    "android": "npm run build && npx cap sync android"
+  },
+  "config": {
+    "minNativeVersion": "2.0.0"
   },
   "dependencies": {
+    "@capacitor/android": "8.5.3",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/browser": "8.0.5",
+    "@capacitor/core": "8.5.3",
+    "@capacitor/filesystem": "8.1.4",
+    "@capacitor/share": "8.0.3",
     "astronomy-engine": "^2.1.19",
     "lunar-typescript": "^1.8.8",
     "react": "^19.3.1",
@@ -21,6 +31,7 @@
     "suriyayatra": "^0.2.5"
   },
   "devDependencies": {
+    "@capacitor/cli": "8.5.3",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
