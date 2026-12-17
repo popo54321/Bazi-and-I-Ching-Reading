@@ -191,7 +191,7 @@ describe('Vedic', () => {
 
 describe('combining the arts', () => {
   const a = (art: ArtId, grade: ArtDay['grade']): ArtDay => ({ art, grade, score: 0, reasons: [], warnings: [] })
-  it('combines the arts by tradition: four traditions, each an average of its arts', () => {
+  it('combines the arts by tradition: five traditions, each an average of its arts', () => {
     const by = (g: Partial<Record<ArtId, ArtDay['grade']>>, rest: ArtDay['grade'] = 'Fair') => combine(ART_ORDER.map((id) => a(id, g[id] ?? rest)))
     // Every art Good: 1 on average, Very good (0.5 or more).
     expect(by({}, 'Good')).toMatchObject({ grade: 'Excellent', agree: 9, against: 0 })
@@ -200,8 +200,8 @@ describe('combining the arts', () => {
     // Every art Fair: no tradition has a view either way, Mixed.
     expect(by({}).grade).toBe('Fair')
     // Chinese say yes (+1), Western say no (−1), the rest neither: a split, ranked as Fair but above Mixed.
-    const split = by({ bazi: 'Good', ziwei: 'Good', flyingstars: 'Good', ninestar: 'Good', western: 'Avoid', numerology: 'Avoid' })
-    expect(split).toMatchObject({ grade: 'Fair', agree: 4, against: 2 })
+    const split = by({ bazi: 'Good', ziwei: 'Good', flyingstars: 'Good', western: 'Avoid', numerology: 'Avoid' })
+    expect(split).toMatchObject({ grade: 'Fair', agree: 3, against: 2 })
     expect(split.score).toBeGreaterThan(by({}).score)
     expect(by({}, 'Avoid').grade).toBe('Avoid')
     expect(combine([a('thai', 'Avoid')]).grade).toBe('Avoid')

@@ -15,30 +15,26 @@ verdict: {
   "against": 0,
   "agree": 3,
   "grade": "Excellent",
-  "score": 40.8
+  "score": 41.5
 }
 combined slots:
-  00:00-00:12 poor 2 of 8 arts good, 2 poor good 2-2 poor 2-2
-  00:12-01:47 fair 2 of 8 arts good, 2 to 3 poor good 2-2 poor 2-3
+  00:00-00:12 fair 2 of 8 arts good, 2 poor good 2-2 poor 2-2
+  00:12-01:00 good 2 of 8 arts good, 2 poor good 2-2 poor 2-2
+  01:00-01:47 fair 2 of 8 arts good, 3 poor good 2-2 poor 3-3
   01:47-02:19 good 3 of 8 arts good, 2 poor good 3-3 poor 2-2
   02:19-03:00 fair 2 of 8 arts good, 2 poor good 2-2 poor 2-2
-  03:00-04:26 good 4 of 8 arts good, 1 poor good 4-4 poor 1-1
-  04:26-04:58 fair 4 of 8 arts good, 2 poor good 4-4 poor 2-2
-  04:58-05:20 poor 3 of 8 arts good, 2 poor good 3-3 poor 2-2
-  05:20-05:29 fair 3 of 8 arts good, 1 poor good 3-3 poor 1-1
-  05:29-05:39 good 4 of 8 arts good, 0 poor good 4-4 poor 0-0
-  05:39-07:00 fair 3 of 8 arts good, 1 to 2 poor good 3-3 poor 1-2
-  07:00-11:00 poor 2 to 3 of 8 arts good, 2 to 5 poor good 2-3 poor 2-5
-  11:00-11:20 fair 4 of 8 arts good, 2 poor good 4-4 poor 2-2
-  11:20-13:09 good 4 to 5 of 8 arts good, 1 to 2 poor good 4-5 poor 1-2
-  13:09-14:06 fair 3 of 8 arts good, 3 poor good 3-3 poor 3-3
-  14:06-15:20 good 4 of 8 arts good, 2 poor good 4-4 poor 2-2
-  15:20-15:59 fair 3 of 8 arts good, 3 poor good 3-3 poor 3-3
-  15:59-18:56 poor 2 of 8 arts good, 3 to 4 poor good 2-2 poor 3-4
-  18:56-19:00 fair 3 of 8 arts good, 3 poor good 3-3 poor 3-3
-  19:00-00:00 good 4 to 7 of 8 arts good, 0 to 2 poor good 4-7 poor 0-2
-here: 11:20-13:09 good
-next good: 11:20-13:09 4 to 5 of 8 arts good, 1 to 2 poor
+  03:00-04:58 good 4 of 8 arts good, 1 to 2 poor good 4-4 poor 1-2
+  04:58-05:20 fair 3 of 8 arts good, 2 poor good 3-3 poor 2-2
+  05:20-07:00 good 3 to 4 of 8 arts good, 0 to 2 poor good 3-4 poor 0-2
+  07:00-09:20 fair 2 of 8 arts good, 2 to 4 poor good 2-2 poor 2-4
+  09:20-10:48 poor 2 of 8 arts good, 5 poor good 2-2 poor 5-5
+  10:48-11:00 fair 3 of 8 arts good, 4 poor good 3-3 poor 4-4
+  11:00-15:59 good 3 to 5 of 8 arts good, 1 to 3 poor good 3-5 poor 1-3
+  15:59-17:52 fair 2 of 8 arts good, 3 poor good 2-2 poor 3-3
+  17:52-18:56 poor 2 of 8 arts good, 4 poor good 2-2 poor 4-4
+  18:56-00:00 good 3 to 7 of 8 arts good, 0 to 3 poor good 3-7 poor 0-3
+here: 11:00-15:59 good
+next good: 11:00-15:59 3 to 5 of 8 arts good, 1 to 3 poor
 arts:
 [
   {
@@ -2272,13 +2268,13 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Good times: Any important matter
 BEGIN:VEVENT
-UID:20261215-any-today-680@destiny-atlas
+UID:20261215-any-today-660@destiny-atlas
 DTSTAMP:20261215T050000Z
-DTSTART:20261215T042000Z
-DTEND:20261215T060900Z
+DTSTART:20261215T040000Z
+DTEND:20261215T085900Z
 SUMMARY:Any important matter: good time
-DESCRIPTION:Picked by Holy Moo for Po\, for: Any important matter.\n4 to 5 
- of 8 arts good\, 1 to 2 poor. Times are for Bangkok.\n\nChinese: Fair. Bes
+DESCRIPTION:Picked by Holy Moo for Po\, for: Any important matter.\n3 to 5 
+ of 8 arts good\, 1 to 3 poor. Times are for Bangkok.\n\nChinese: Fair. Bes
  t time 19:00–21:00 (壬戌 hour: Yellow Path hour (金匮)) Day pillar 
  癸亥. Lucky mansion 尾. Good for you: Stem Water is favourable\, Branch
   Water is favourable. Watch: Black Path day (朱雀).\nThai: Good. Best ti
@@ -2313,54 +2309,13 @@ DESCRIPTION:Picked by Holy Moo for Po\, for: Any important matter.\n4 to 5
  ise of how things will go.
 END:VEVENT
 BEGIN:VEVENT
-UID:20261215-any-today-846@destiny-atlas
+UID:20261215-any-today-1136@destiny-atlas
 DTSTAMP:20261215T050000Z
-DTSTART:20261215T070600Z
-DTEND:20261215T082000Z
-SUMMARY:Any important matter: good time
-DESCRIPTION:Picked by Holy Moo for Po\, for: Any important matter.\n4 of 8 
- arts good\, 2 poor. Times are for Bangkok.\n\nChinese: Fair. Best time 19:
- 00–21:00 (壬戌 hour: Yellow Path hour (金匮)) Day pillar 癸亥. Luc
- ky mansion 尾. Good for you: Stem Water is favourable\, Branch Water is f
- avourable. Watch: Black Path day (朱雀).\nThai: Good. Best time 12:00–
- 13:30 (day watch 5\, ruled by จันทร์ Moon: your เดช plan
- et\, เทวีฤกษ์) Tuesday is your ศรี day (Fortune: luc
- k\, money\, charm and blessings)\, which serves this purpose. In the morni
- ng the Moon gives เทวีฤกษ์ (the goddess's star: charm\, be
- auty\, arts and the favour of women)\, which suits this purpose. Watch: Un
- lucky lunar-day names: วินาศ.\nWestern: Fair. Best time 12:12–
- 13:09 (hour of Jupiter) The Moon is waxing (37% of the way to full): good 
- for things that should grow. Transiting Saturn sextile your natal Moon: a 
- helpful link to you. Watch: The Moon is void of course 05:39–11:36: do n
- ot start then.\nJapanese: Excellent. Best time any time of day (大安 is 
- good all day) 大安 Great peace: the best of the six days\, good for ever
- ything. 一粒万倍日 One grain\, ten-thousandfold: what starts today mu
- ltiplies (also true of debts\, so do not borrow).\nKorean: Fair. Watch: 12
- 직 폐 閉 (Close) is a closing officer (avoid openings\, travel and star
- ting treatment).\nNumerology: Fair. Universal Day 1: starting things\, app
- lying\, launching\, taking the lead\, working alone. The best number for t
- his.\nFeng shui: Fair. Day star 一白 One White: one of the three white s
- tars\, auspicious for most matters. Watch: 闭 Close day: poor for new sta
- rts.\nZi Wei: Fair. A good day in general: the day's 化祿 (gain) lands o
- n 破軍 in the day's own palace\; the day's 化忌 (obstacle) on 貪狼 p
- resses on the day's palace\; helpful stars (天魁) sit in the day's palac
- e. Watch: the day stem 癸 turns 貪狼 化忌 (obstacle)\, pressing on th
- e 命宮 Life palace from 遷移 Travel.\nHindu: Good. Best time 19:27–2
- 1:00\, clear of Rahu Kalam 15:02–16:27. Panchang at sunrise (06:33): Shu
- kla Shashthi\, Dhanishtha\, Harshana yoga\, Kaulava karana. The Moon is in
-  Dhanishtha\, a movable (Chara) nakshatra\, classically suited to this. It
-  moves into Shatabhisha at 13:23. Watch: Tuesday (Mars): a harsh weekday f
- or auspicious starts.\n\nA tradition to reflect on\, not a promise of how 
- things will go.
-END:VEVENT
-BEGIN:VEVENT
-UID:20261215-any-today-1140@destiny-atlas
-DTSTAMP:20261215T050000Z
-DTSTART:20261215T120000Z
+DTSTART:20261215T115600Z
 DTEND:20261215T140000Z
 SUMMARY:Any important matter: good time
-DESCRIPTION:Picked by Holy Moo for Po\, for: Any important matter.\n4 to 7 
- of 8 arts good\, 0 to 2 poor. Times are for Bangkok.\n\nChinese: Fair. Bes
+DESCRIPTION:Picked by Holy Moo for Po\, for: Any important matter.\n3 to 7 
+ of 8 arts good\, 0 to 3 poor. Times are for Bangkok.\n\nChinese: Fair. Bes
  t time 19:00–21:00 (壬戌 hour: Yellow Path hour (金匮)) Day pillar 
  癸亥. Lucky mansion 尾. Good for you: Stem Water is favourable\, Branch
   Water is favourable. Watch: Black Path day (朱雀).\nThai: Good. Best ti
@@ -2413,30 +2368,26 @@ verdict: {
   "against": 0,
   "agree": 3,
   "grade": "Excellent",
-  "score": 40.8
+  "score": 41.5
 }
 combined slots:
-  00:00-00:12 poor ดี 2 จาก 8 ศาสตร์ ไม่ดี 2 good 2-2 poor 2-2
-  00:12-01:47 fair ดี 2 จาก 8 ศาสตร์ ไม่ดี 2 ถึง 3 good 2-2 poor 2-3
+  00:00-00:12 fair ดี 2 จาก 8 ศาสตร์ ไม่ดี 2 good 2-2 poor 2-2
+  00:12-01:00 good ดี 2 จาก 8 ศาสตร์ ไม่ดี 2 good 2-2 poor 2-2
+  01:00-01:47 fair ดี 2 จาก 8 ศาสตร์ ไม่ดี 3 good 2-2 poor 3-3
   01:47-02:19 good ดี 3 จาก 8 ศาสตร์ ไม่ดี 2 good 3-3 poor 2-2
   02:19-03:00 fair ดี 2 จาก 8 ศาสตร์ ไม่ดี 2 good 2-2 poor 2-2
-  03:00-04:26 good ดี 4 จาก 8 ศาสตร์ ไม่ดี 1 good 4-4 poor 1-1
-  04:26-04:58 fair ดี 4 จาก 8 ศาสตร์ ไม่ดี 2 good 4-4 poor 2-2
-  04:58-05:20 poor ดี 3 จาก 8 ศาสตร์ ไม่ดี 2 good 3-3 poor 2-2
-  05:20-05:29 fair ดี 3 จาก 8 ศาสตร์ ไม่ดี 1 good 3-3 poor 1-1
-  05:29-05:39 good ดี 4 จาก 8 ศาสตร์ ไม่ดี 0 good 4-4 poor 0-0
-  05:39-07:00 fair ดี 3 จาก 8 ศาสตร์ ไม่ดี 1 ถึง 2 good 3-3 poor 1-2
-  07:00-11:00 poor ดี 2 ถึง 3 จาก 8 ศาสตร์ ไม่ดี 2 ถึง 5 good 2-3 poor 2-5
-  11:00-11:20 fair ดี 4 จาก 8 ศาสตร์ ไม่ดี 2 good 4-4 poor 2-2
-  11:20-13:09 good ดี 4 ถึง 5 จาก 8 ศาสตร์ ไม่ดี 1 ถึง 2 good 4-5 poor 1-2
-  13:09-14:06 fair ดี 3 จาก 8 ศาสตร์ ไม่ดี 3 good 3-3 poor 3-3
-  14:06-15:20 good ดี 4 จาก 8 ศาสตร์ ไม่ดี 2 good 4-4 poor 2-2
-  15:20-15:59 fair ดี 3 จาก 8 ศาสตร์ ไม่ดี 3 good 3-3 poor 3-3
-  15:59-18:56 poor ดี 2 จาก 8 ศาสตร์ ไม่ดี 3 ถึง 4 good 2-2 poor 3-4
-  18:56-19:00 fair ดี 3 จาก 8 ศาสตร์ ไม่ดี 3 good 3-3 poor 3-3
-  19:00-00:00 good ดี 4 ถึง 7 จาก 8 ศาสตร์ ไม่ดี 0 ถึง 2 good 4-7 poor 0-2
-here: 11:20-13:09 good
-next good: 11:20-13:09 ดี 4 ถึง 5 จาก 8 ศาสตร์ ไม่ดี 1 ถึง 2
+  03:00-04:58 good ดี 4 จาก 8 ศาสตร์ ไม่ดี 1 ถึง 2 good 4-4 poor 1-2
+  04:58-05:20 fair ดี 3 จาก 8 ศาสตร์ ไม่ดี 2 good 3-3 poor 2-2
+  05:20-07:00 good ดี 3 ถึง 4 จาก 8 ศาสตร์ ไม่ดี 0 ถึง 2 good 3-4 poor 0-2
+  07:00-09:20 fair ดี 2 จาก 8 ศาสตร์ ไม่ดี 2 ถึง 4 good 2-2 poor 2-4
+  09:20-10:48 poor ดี 2 จาก 8 ศาสตร์ ไม่ดี 5 good 2-2 poor 5-5
+  10:48-11:00 fair ดี 3 จาก 8 ศาสตร์ ไม่ดี 4 good 3-3 poor 4-4
+  11:00-15:59 good ดี 3 ถึง 5 จาก 8 ศาสตร์ ไม่ดี 1 ถึง 3 good 3-5 poor 1-3
+  15:59-17:52 fair ดี 2 จาก 8 ศาสตร์ ไม่ดี 3 good 2-2 poor 3-3
+  17:52-18:56 poor ดี 2 จาก 8 ศาสตร์ ไม่ดี 4 good 2-2 poor 4-4
+  18:56-00:00 good ดี 3 ถึง 7 จาก 8 ศาสตร์ ไม่ดี 0 ถึง 3 good 3-7 poor 0-3
+here: 11:00-15:59 good
+next good: 11:00-15:59 ดี 3 ถึง 5 จาก 8 ศาสตร์ ไม่ดี 1 ถึง 3
 arts:
 [
   {
@@ -4678,33 +4629,26 @@ now: {
 verdict: {
   "against": 2,
   "agree": 3,
-  "grade": "Fair",
-  "score": 10
+  "grade": "Good",
+  "score": 30.3
 }
 combined slots:
-  00:00-01:16 poor 1 to 2 of 8 arts good, 3 poor good 1-2 poor 3-3
+  00:00-00:12 fair 2 of 8 arts good, 3 poor good 2-2 poor 3-3
+  00:12-01:16 poor 1 of 8 arts good, 3 poor good 1-1 poor 3-3
   01:16-01:47 fair 2 of 8 arts good, 3 poor good 2-2 poor 3-3
   01:47-02:19 good 3 of 8 arts good, 2 poor good 3-3 poor 2-2
   02:19-03:00 fair 2 of 8 arts good, 2 poor good 2-2 poor 2-2
-  03:00-04:26 good 4 to 5 of 8 arts good, 1 poor good 4-5 poor 1-1
-  04:26-04:58 fair 4 of 8 arts good, 2 poor good 4-4 poor 2-2
-  04:58-05:20 poor 3 of 8 arts good, 2 poor good 3-3 poor 2-2
-  05:20-05:29 fair 3 of 8 arts good, 1 poor good 3-3 poor 1-1
-  05:29-05:39 good 4 of 8 arts good, 0 poor good 4-4 poor 0-0
-  05:39-07:00 fair 3 of 8 arts good, 1 to 2 poor good 3-3 poor 1-2
-  07:00-11:00 poor 2 to 3 of 8 arts good, 2 to 5 poor good 2-3 poor 2-5
-  11:00-11:20 fair 5 of 8 arts good, 2 poor good 5-5 poor 2-2
-  11:20-13:09 good 5 to 6 of 8 arts good, 1 to 3 poor good 5-6 poor 1-3
-  13:09-14:06 fair 4 of 8 arts good, 4 poor good 4-4 poor 4-4
-  14:06-15:59 good 4 to 6 of 8 arts good, 2 to 3 poor good 4-6 poor 2-3
-  15:59-16:56 fair 4 of 8 arts good, 3 poor good 4-4 poor 3-3
-  16:56-17:00 good 5 of 8 arts good, 3 poor good 5-5 poor 3-3
-  17:00-17:52 fair 3 of 8 arts good, 3 poor good 3-3 poor 3-3
+  03:00-04:58 good 4 to 5 of 8 arts good, 1 to 2 poor good 4-5 poor 1-2
+  04:58-05:20 fair 3 of 8 arts good, 2 poor good 3-3 poor 2-2
+  05:20-07:00 good 3 to 4 of 8 arts good, 0 to 2 poor good 3-4 poor 0-2
+  07:00-09:20 fair 2 of 8 arts good, 2 to 4 poor good 2-2 poor 2-4
+  09:20-10:48 poor 2 of 8 arts good, 5 poor good 2-2 poor 5-5
+  10:48-11:00 fair 3 of 8 arts good, 4 poor good 3-3 poor 4-4
+  11:00-17:52 good 3 to 6 of 8 arts good, 1 to 4 poor good 3-6 poor 1-4
   17:52-18:56 poor 2 of 8 arts good, 4 poor good 2-2 poor 4-4
-  18:56-19:00 fair 3 of 8 arts good, 3 poor good 3-3 poor 3-3
-  19:00-00:00 good 4 to 7 of 8 arts good, 0 to 3 poor good 4-7 poor 0-3
-here: 11:20-13:09 good
-next good: 11:20-13:09 5 to 6 of 8 arts good, 1 to 3 poor
+  18:56-00:00 good 3 to 7 of 8 arts good, 0 to 3 poor good 3-7 poor 0-3
+here: 11:00-17:52 good
+next good: 11:00-17:52 3 to 6 of 8 arts good, 1 to 4 poor
 arts:
 [
   {
@@ -6946,13 +6890,13 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Good times: Wedding
 BEGIN:VEVENT
-UID:20261215-wedding-today-680@destiny-atlas
+UID:20261215-wedding-today-660@destiny-atlas
 DTSTAMP:20261215T050000Z
-DTSTART:20261215T042000Z
-DTEND:20261215T060900Z
+DTSTART:20261215T040000Z
+DTEND:20261215T105200Z
 SUMMARY:Wedding: good time
-DESCRIPTION:Picked by Holy Moo for Po\, for: Wedding.\n5 to 6 of 8 arts goo
- d\, 1 to 3 poor. Times are for Bangkok.\n\nChinese: Avoid. Best time 21:00
+DESCRIPTION:Picked by Holy Moo for Po\, for: Wedding.\n3 to 6 of 8 arts goo
+ d\, 1 to 4 poor. Times are for Bangkok.\n\nChinese: Avoid. Best time 21:00
  –23:00 (癸亥 hour: Yellow Path hour (天德)\, suits Wedding\, Water h
  our helps you)\; 19:00–21:00 (壬戌 hour: Yellow Path hour (金匮)\, s
  uits Wedding)\; 11:00–13:00 (戊午 hour: Yellow Path hour (青龙)\, su
@@ -6993,59 +6937,12 @@ DESCRIPTION:Picked by Holy Moo for Po\, for: Wedding.\n5 to 6 of 8 arts goo
  s will go.
 END:VEVENT
 BEGIN:VEVENT
-UID:20261215-wedding-today-846@destiny-atlas
+UID:20261215-wedding-today-1136@destiny-atlas
 DTSTAMP:20261215T050000Z
-DTSTART:20261215T070600Z
-DTEND:20261215T085900Z
-SUMMARY:Wedding: good time
-DESCRIPTION:Picked by Holy Moo for Po\, for: Wedding.\n4 to 6 of 8 arts goo
- d\, 2 to 3 poor. Times are for Bangkok.\n\nChinese: Avoid. Best time 21:00
- –23:00 (癸亥 hour: Yellow Path hour (天德)\, suits Wedding\, Water h
- our helps you)\; 19:00–21:00 (壬戌 hour: Yellow Path hour (金匮)\, s
- uits Wedding)\; 11:00–13:00 (戊午 hour: Yellow Path hour (青龙)\, su
- its Wedding) Day pillar 癸亥. Lucky mansion 尾. Good for you: Stem Wate
- r is favourable\, Branch Water is favourable. Watch: Almanac says avoid We
- dding.\nThai: Good. Best time 06:00–07:30 (day watch 1\, ruled by อั
- งคาร Mars: your ศรี planet\, เทวีฤกษ์) Tuesd
- ay is your ศรี day (Fortune: luck\, money\, charm and blessings)\, w
- hich serves this purpose. In the morning the Moon gives เทวีฤก
- ษ์ (the goddess's star: charm\, beauty\, arts and the favour of women)
- \, which suits this purpose. Watch: Unlucky lunar-day names: วินา
- ศ.\nWestern: Good. Best time 15:02–15:59 (hour of Venus) The Moon is i
- n Pisces at midday\, a sign that suits this purpose. The Moon is waxing (3
- 7% of the way to full): good for things that should grow. Transiting Satur
- n sextile your natal Moon: a helpful link to you. Watch: The Moon is void 
- of course 05:39–11:36: do not start then.\nJapanese: Excellent. Best tim
- e any time of day (大安 is good all day) 大安 Great peace: the best of
-  the six days\, good for everything. 一粒万倍日 One grain\, ten-thous
- andfold: what starts today multiplies (also true of debts\, so do not borr
- ow).\nKorean: Avoid. Watch: 12직 폐 閉 (Close): avoid openings\, travel
-  and starting treatment.\nNumerology: Fair. Personal Day 11/2: teamwork\, 
- negotiation\, listening\, detail work\, quiet talks with a partner.\nFeng 
- shui: Fair. Day star 一白 One White: one of the three white stars\, ausp
- icious for most matters. Watch: 闭 Close day: poor for new starts.\nZi We
- i: Fair. Best time 15:00–17:00 (庚申 hour: 武曲 化權\, hour palace
-  夫妻) The day falls in your 福德 Wellbeing palace\, which faces or su
- pports the 夫妻 Spouse palace. the day stem 癸 turns 破軍 化祿 (gai
- n)\, supporting the 夫妻 Spouse palace. A good day in general: the day's
-  化祿 (gain) lands on 破軍 in the day's own palace\; the day's 化忌 
- (obstacle) on 貪狼 presses on the day's palace\; helpful stars (天魁) 
- sit in the day's palace. Watch: the day stem 癸 turns 貪狼 化忌 (obst
- acle)\, pressing on the 夫妻 Spouse palace from 遷移 Travel.\nHindu: F
- air. Best time 10:48–12:12\, clear of Rahu Kalam 15:02–16:27. Panchang
-  at sunrise (06:33): Shukla Shashthi\, Dhanishtha\, Harshana yoga\, Kaulav
- a karana. The Moon is in Dhanishtha\, a movable (Chara) nakshatra. It move
- s into Shatabhisha at 13:23. Watch: Tuesday (Mars): a harsh weekday for au
- spicious starts.\n\nA tradition to reflect on\, not a promise of how thing
- s will go.
-END:VEVENT
-BEGIN:VEVENT
-UID:20261215-wedding-today-1140@destiny-atlas
-DTSTAMP:20261215T050000Z
-DTSTART:20261215T120000Z
+DTSTART:20261215T115600Z
 DTEND:20261215T170000Z
 SUMMARY:Wedding: good time
-DESCRIPTION:Picked by Holy Moo for Po\, for: Wedding.\n4 to 7 of 8 arts goo
+DESCRIPTION:Picked by Holy Moo for Po\, for: Wedding.\n3 to 7 of 8 arts goo
  d\, 0 to 3 poor. Times are for Bangkok.\n\nChinese: Avoid. Best time 21:00
  –23:00 (癸亥 hour: Yellow Path hour (天德)\, suits Wedding\, Water h
  our helps you)\; 19:00–21:00 (壬戌 hour: Yellow Path hour (金匮)\, s
@@ -7104,33 +7001,26 @@ now: {
 verdict: {
   "against": 2,
   "agree": 3,
-  "grade": "Fair",
-  "score": 10
+  "grade": "Good",
+  "score": 30.3
 }
 combined slots:
-  00:00-01:16 poor ดี 1 ถึง 2 จาก 8 ศาสตร์ ไม่ดี 3 good 1-2 poor 3-3
+  00:00-00:12 fair ดี 2 จาก 8 ศาสตร์ ไม่ดี 3 good 2-2 poor 3-3
+  00:12-01:16 poor ดี 1 จาก 8 ศาสตร์ ไม่ดี 3 good 1-1 poor 3-3
   01:16-01:47 fair ดี 2 จาก 8 ศาสตร์ ไม่ดี 3 good 2-2 poor 3-3
   01:47-02:19 good ดี 3 จาก 8 ศาสตร์ ไม่ดี 2 good 3-3 poor 2-2
   02:19-03:00 fair ดี 2 จาก 8 ศาสตร์ ไม่ดี 2 good 2-2 poor 2-2
-  03:00-04:26 good ดี 4 ถึง 5 จาก 8 ศาสตร์ ไม่ดี 1 good 4-5 poor 1-1
-  04:26-04:58 fair ดี 4 จาก 8 ศาสตร์ ไม่ดี 2 good 4-4 poor 2-2
-  04:58-05:20 poor ดี 3 จาก 8 ศาสตร์ ไม่ดี 2 good 3-3 poor 2-2
-  05:20-05:29 fair ดี 3 จาก 8 ศาสตร์ ไม่ดี 1 good 3-3 poor 1-1
-  05:29-05:39 good ดี 4 จาก 8 ศาสตร์ ไม่ดี 0 good 4-4 poor 0-0
-  05:39-07:00 fair ดี 3 จาก 8 ศาสตร์ ไม่ดี 1 ถึง 2 good 3-3 poor 1-2
-  07:00-11:00 poor ดี 2 ถึง 3 จาก 8 ศาสตร์ ไม่ดี 2 ถึง 5 good 2-3 poor 2-5
-  11:00-11:20 fair ดี 5 จาก 8 ศาสตร์ ไม่ดี 2 good 5-5 poor 2-2
-  11:20-13:09 good ดี 5 ถึง 6 จาก 8 ศาสตร์ ไม่ดี 1 ถึง 3 good 5-6 poor 1-3
-  13:09-14:06 fair ดี 4 จาก 8 ศาสตร์ ไม่ดี 4 good 4-4 poor 4-4
-  14:06-15:59 good ดี 4 ถึง 6 จาก 8 ศาสตร์ ไม่ดี 2 ถึง 3 good 4-6 poor 2-3
-  15:59-16:56 fair ดี 4 จาก 8 ศาสตร์ ไม่ดี 3 good 4-4 poor 3-3
-  16:56-17:00 good ดี 5 จาก 8 ศาสตร์ ไม่ดี 3 good 5-5 poor 3-3
-  17:00-17:52 fair ดี 3 จาก 8 ศาสตร์ ไม่ดี 3 good 3-3 poor 3-3
+  03:00-04:58 good ดี 4 ถึง 5 จาก 8 ศาสตร์ ไม่ดี 1 ถึง 2 good 4-5 poor 1-2
+  04:58-05:20 fair ดี 3 จาก 8 ศาสตร์ ไม่ดี 2 good 3-3 poor 2-2
+  05:20-07:00 good ดี 3 ถึง 4 จาก 8 ศาสตร์ ไม่ดี 0 ถึง 2 good 3-4 poor 0-2
+  07:00-09:20 fair ดี 2 จาก 8 ศาสตร์ ไม่ดี 2 ถึง 4 good 2-2 poor 2-4
+  09:20-10:48 poor ดี 2 จาก 8 ศาสตร์ ไม่ดี 5 good 2-2 poor 5-5
+  10:48-11:00 fair ดี 3 จาก 8 ศาสตร์ ไม่ดี 4 good 3-3 poor 4-4
+  11:00-17:52 good ดี 3 ถึง 6 จาก 8 ศาสตร์ ไม่ดี 1 ถึง 4 good 3-6 poor 1-4
   17:52-18:56 poor ดี 2 จาก 8 ศาสตร์ ไม่ดี 4 good 2-2 poor 4-4
-  18:56-19:00 fair ดี 3 จาก 8 ศาสตร์ ไม่ดี 3 good 3-3 poor 3-3
-  19:00-00:00 good ดี 4 ถึง 7 จาก 8 ศาสตร์ ไม่ดี 0 ถึง 3 good 4-7 poor 0-3
-here: 11:20-13:09 good
-next good: 11:20-13:09 ดี 5 ถึง 6 จาก 8 ศาสตร์ ไม่ดี 1 ถึง 3
+  18:56-00:00 good ดี 3 ถึง 7 จาก 8 ศาสตร์ ไม่ดี 0 ถึง 3 good 3-7 poor 0-3
+here: 11:00-17:52 good
+next good: 11:00-17:52 ดี 3 ถึง 6 จาก 8 ศาสตร์ ไม่ดี 1 ถึง 4
 arts:
 [
   {
@@ -9381,31 +9271,29 @@ verdict: {
   "against": 5,
   "agree": 2,
   "grade": "Avoid",
-  "score": -0.7
+  "score": -0.5
 }
 combined slots:
   00:00-01:00 poor 2 of 8 arts good, 4 poor good 2-2 poor 4-4
-  01:00-01:30 fair 3 of 8 arts good, 3 poor good 3-3 poor 3-3
-  01:30-03:00 good 4 to 5 of 8 arts good, 2 to 3 poor good 4-5 poor 2-3
-  03:00-04:36 poor 3 to 4 of 8 arts good, 3 to 4 poor good 3-4 poor 3-4
-  04:36-05:18 good 4 of 8 arts good, 1 to 3 poor good 4-4 poor 1-3
-  05:18-05:58 fair 3 of 8 arts good, 2 poor good 3-3 poor 2-2
-  05:58-06:00 poor 2 of 8 arts good, 2 poor good 2-2 poor 2-2
-  06:00-06:38 fair 3 of 8 arts good, 1 poor good 3-3 poor 1-1
-  06:38-09:00 good 4 to 6 of 8 arts good, 0 to 2 poor good 4-6 poor 0-2
-  09:00-10:56 poor 1 to 2 of 8 arts good, 4 poor good 1-2 poor 4-4
-  10:56-12:34 good 3 to 7 of 8 arts good, 0 to 3 poor good 3-7 poor 0-3
-  12:34-13:14 fair 4 to 5 of 8 arts good, 3 to 4 poor good 4-5 poor 3-4
-  13:14-15:00 good 4 to 6 of 8 arts good, 2 to 3 poor good 4-6 poor 2-3
-  15:00-15:12 poor 2 of 8 arts good, 3 poor good 2-2 poor 3-3
-  15:12-15:51 fair 3 of 8 arts good, 3 poor good 3-3 poor 3-3
+  01:00-03:00 good 3 to 5 of 8 arts good, 2 to 3 poor good 3-5 poor 2-3
+  03:00-04:30 fair 4 of 8 arts good, 3 poor good 4-4 poor 3-3
+  04:30-04:36 poor 3 of 8 arts good, 4 poor good 3-3 poor 4-4
+  04:36-05:58 good 3 to 4 of 8 arts good, 1 to 3 poor good 3-4 poor 1-3
+  05:58-06:00 fair 2 of 8 arts good, 2 poor good 2-2 poor 2-2
+  06:00-09:00 good 3 to 6 of 8 arts good, 0 to 2 poor good 3-6 poor 0-2
+  09:00-09:18 poor 1 of 8 arts good, 4 poor good 1-1 poor 4-4
+  09:18-09:57 fair 2 of 8 arts good, 4 poor good 2-2 poor 4-4
+  09:57-10:36 poor 1 of 8 arts good, 4 poor good 1-1 poor 4-4
+  10:36-10:56 fair 2 of 8 arts good, 4 poor good 2-2 poor 4-4
+  10:56-15:00 good 3 to 7 of 8 arts good, 0 to 4 poor good 3-7 poor 0-4
+  15:00-15:12 fair 2 of 8 arts good, 3 poor good 2-2 poor 3-3
+  15:12-15:51 good 3 of 8 arts good, 3 poor good 3-3 poor 3-3
   15:51-17:12 poor 2 of 8 arts good, 4 to 5 poor good 2-2 poor 4-5
-  17:12-17:52 fair 3 of 8 arts good, 4 poor good 3-3 poor 4-4
-  17:52-18:33 good 4 of 8 arts good, 3 poor good 4-4 poor 3-3
-  18:33-21:00 poor 3 to 4 of 8 arts good, 3 to 4 poor good 3-4 poor 3-4
+  17:12-18:33 good 3 to 4 of 8 arts good, 3 to 4 poor good 3-4 poor 3-4
+  18:33-21:00 fair 3 to 4 of 8 arts good, 3 to 4 poor good 3-4 poor 3-4
   21:00-00:00 good 4 to 7 of 8 arts good, 1 to 2 poor good 4-7 poor 1-2
-here: 04:36-05:18 good
-next good: 04:36-05:18 4 of 8 arts good, 1 to 3 poor
+here: 04:36-05:58 good
+next good: 04:36-05:58 3 to 4 of 8 arts good, 1 to 3 poor
 arts:
 [
   {
@@ -11671,7 +11559,7 @@ DTSTAMP:20261215T050000Z
 DTSTART:20261215T070000Z
 DTEND:20261215T090000Z
 SUMMARY:Moving house: good time
-DESCRIPTION:Picked by Holy Moo for London 1987\, for: Moving house.\n4 to 6
+DESCRIPTION:Picked by Holy Moo for London 1987\, for: Moving house.\n3 to 6
   of 8 arts good\, 0 to 2 poor. Times are for London.\n\nChinese: Avoid. Be
  st time 11:00–13:00 (戊午 hour: Yellow Path hour (青龙)\, suits Movi
  ng into a new home\, Moving house\, Fire hour helps you)\; 13:00–15:00 (
@@ -11716,57 +11604,10 @@ BEGIN:VEVENT
 UID:20261215-move-today-656@destiny-atlas
 DTSTAMP:20261215T050000Z
 DTSTART:20261215T105600Z
-DTEND:20261215T123400Z
-SUMMARY:Moving house: good time
-DESCRIPTION:Picked by Holy Moo for London 1987\, for: Moving house.\n3 to 7
-  of 8 arts good\, 0 to 3 poor. Times are for London.\n\nChinese: Avoid. Be
- st time 11:00–13:00 (戊午 hour: Yellow Path hour (青龙)\, suits Movi
- ng into a new home\, Moving house\, Fire hour helps you)\; 13:00–15:00 (
- 己未 hour: Yellow Path hour (明堂)\, suits Moving house)\; 07:00–09:
- 00 (丙辰 hour: Yellow Path hour (司命)) Day pillar 癸亥. Lucky mansi
- on 尾. Watch: Almanac says avoid Moving into a new home\, Moving house.\n
- Thai: Fair. Best time 15:00–16:30 (day watch 7\, ruled by พฤหั
- สบดี Jupiter: your ศรี planet) Tuesday is your บริว
- าร day (People around you: family\, partner\, staff and followers)\, w
- hich serves this purpose. In the morning the Moon gives เทวีฤก
- ษ์ (the goddess's star: charm\, beauty\, arts and the favour of women)
- . Watch: Unlucky lunar-day names: วินาศ.\nWestern: Fair. Best ti
- me 10:36–11:16 (hour of Moon) The Moon is waxing (39% of the way to full
- ): good for things that should grow. Transiting Saturn trine your natal As
- cendant: a helpful link to you. Watch: Transiting Venus square your natal 
- Ascendant: a touch of friction.\nJapanese: Good. Best time any time of day
-  (大安 is good all day) 大安 Great peace: the best of the six days\, g
- ood for everything. 一粒万倍日 One grain\, ten-thousandfold: what sta
- rts today multiplies (also true of debts\, so do not borrow). The day star
-  一白水星 supports your main star 四緑木星. Watch: No direction is
-  lucky for you in both this year and this month: a move now goes against N
- ine Star Ki.\nKorean: Avoid. Watch: Not a 손 없는 날: on lunar day 7 t
- he spirit 손 is in the north\, so do not move or work towards the north.\
- nNumerology: Good. Personal Day 6: home\, family\, caring\, beauty\, fixin
- g relationships\, hosting. The best number for this.\nFeng shui: Avoid. Da
- y star 一白 One White: one of the three white stars\, auspicious for mos
- t matters. Your good Ming Gua 2 directions that are clear this month: nort
- h-east (生氣 Life energy)\, west (天醫 Heavenly doctor)\, south-west (
- 伏位 Stability). Watch: 闭 Close day: the almanac says avoid 移徙\, 
- 入宅.\nZi Wei: Avoid. Best time 11:00–13:00 (戊午 hour: 貪狼 化
- 祿\, 右弼 化科) the day stem 癸 turns 破軍 化祿 (gain)\, support
- ing the 田宅 Property palace. Watch: the day stem 癸 turns 貪狼 化
- 忌 (obstacle) in your 田宅 Property palace: an obstacle falls right on 
- this matter.\nHindu: Avoid. Best time 17:52–19:53\, clear of Rahu Kalam 
- 13:53–14:52. Panchang at sunrise (07:59): Shukla Shashthi\, Shatabhisha\
- , Harshana yoga\, Taitila karana. The Moon is in Shatabhisha\, a movable (
- Chara) nakshatra. Watch: Sankranti (the Sun changes sign today): avoided f
- or muhurta.\n\nA tradition to reflect on\, not a promise of how things wil
- l go.
-END:VEVENT
-BEGIN:VEVENT
-UID:20261215-move-today-794@destiny-atlas
-DTSTAMP:20261215T050000Z
-DTSTART:20261215T131400Z
 DTEND:20261215T150000Z
 SUMMARY:Moving house: good time
-DESCRIPTION:Picked by Holy Moo for London 1987\, for: Moving house.\n4 to 6
-  of 8 arts good\, 2 to 3 poor. Times are for London.\n\nChinese: Avoid. Be
+DESCRIPTION:Picked by Holy Moo for London 1987\, for: Moving house.\n3 to 7
+  of 8 arts good\, 0 to 4 poor. Times are for London.\n\nChinese: Avoid. Be
  st time 11:00–13:00 (戊午 hour: Yellow Path hour (青龙)\, suits Movi
  ng into a new home\, Moving house\, Fire hour helps you)\; 13:00–15:00 (
  己未 hour: Yellow Path hour (明堂)\, suits Moving house)\; 07:00–09:
@@ -11807,12 +11648,12 @@ DESCRIPTION:Picked by Holy Moo for London 1987\, for: Moving house.\n4 to 6
  l go.
 END:VEVENT
 BEGIN:VEVENT
-UID:20261215-move-today-1072@destiny-atlas
+UID:20261215-move-today-912@destiny-atlas
 DTSTAMP:20261215T050000Z
-DTSTART:20261215T175200Z
-DTEND:20261215T183300Z
+DTSTART:20261215T151200Z
+DTEND:20261215T155100Z
 SUMMARY:Moving house: good time
-DESCRIPTION:Picked by Holy Moo for London 1987\, for: Moving house.\n4 of 8
+DESCRIPTION:Picked by Holy Moo for London 1987\, for: Moving house.\n3 of 8
   arts good\, 3 poor. Times are for London.\n\nChinese: Avoid. Best time 11
  :00–13:00 (戊午 hour: Yellow Path hour (青龙)\, suits Moving into a 
  new home\, Moving house\, Fire hour helps you)\; 13:00–15:00 (己未 hou
@@ -11852,6 +11693,53 @@ DESCRIPTION:Picked by Holy Moo for London 1987\, for: Moving house.\n4 of 8
  tra. Watch: Sankranti (the Sun changes sign today): avoided for muhurta.\n
  \nA tradition to reflect on\, not a promise of how things will go.
 END:VEVENT
+BEGIN:VEVENT
+UID:20261215-move-today-1032@destiny-atlas
+DTSTAMP:20261215T050000Z
+DTSTART:20261215T171200Z
+DTEND:20261215T183300Z
+SUMMARY:Moving house: good time
+DESCRIPTION:Picked by Holy Moo for London 1987\, for: Moving house.\n3 to 4
+  of 8 arts good\, 3 to 4 poor. Times are for London.\n\nChinese: Avoid. Be
+ st time 11:00–13:00 (戊午 hour: Yellow Path hour (青龙)\, suits Movi
+ ng into a new home\, Moving house\, Fire hour helps you)\; 13:00–15:00 (
+ 己未 hour: Yellow Path hour (明堂)\, suits Moving house)\; 07:00–09:
+ 00 (丙辰 hour: Yellow Path hour (司命)) Day pillar 癸亥. Lucky mansi
+ on 尾. Watch: Almanac says avoid Moving into a new home\, Moving house.\n
+ Thai: Fair. Best time 15:00–16:30 (day watch 7\, ruled by พฤหั
+ สบดี Jupiter: your ศรี planet) Tuesday is your บริว
+ าร day (People around you: family\, partner\, staff and followers)\, w
+ hich serves this purpose. In the morning the Moon gives เทวีฤก
+ ษ์ (the goddess's star: charm\, beauty\, arts and the favour of women)
+ . Watch: Unlucky lunar-day names: วินาศ.\nWestern: Fair. Best ti
+ me 10:36–11:16 (hour of Moon) The Moon is waxing (39% of the way to full
+ ): good for things that should grow. Transiting Saturn trine your natal As
+ cendant: a helpful link to you. Watch: Transiting Venus square your natal 
+ Ascendant: a touch of friction.\nJapanese: Good. Best time any time of day
+  (大安 is good all day) 大安 Great peace: the best of the six days\, g
+ ood for everything. 一粒万倍日 One grain\, ten-thousandfold: what sta
+ rts today multiplies (also true of debts\, so do not borrow). The day star
+  一白水星 supports your main star 四緑木星. Watch: No direction is
+  lucky for you in both this year and this month: a move now goes against N
+ ine Star Ki.\nKorean: Avoid. Watch: Not a 손 없는 날: on lunar day 7 t
+ he spirit 손 is in the north\, so do not move or work towards the north.\
+ nNumerology: Good. Personal Day 6: home\, family\, caring\, beauty\, fixin
+ g relationships\, hosting. The best number for this.\nFeng shui: Avoid. Da
+ y star 一白 One White: one of the three white stars\, auspicious for mos
+ t matters. Your good Ming Gua 2 directions that are clear this month: nort
+ h-east (生氣 Life energy)\, west (天醫 Heavenly doctor)\, south-west (
+ 伏位 Stability). Watch: 闭 Close day: the almanac says avoid 移徙\, 
+ 入宅.\nZi Wei: Avoid. Best time 11:00–13:00 (戊午 hour: 貪狼 化
+ 祿\, 右弼 化科) the day stem 癸 turns 破軍 化祿 (gain)\, support
+ ing the 田宅 Property palace. Watch: the day stem 癸 turns 貪狼 化
+ 忌 (obstacle) in your 田宅 Property palace: an obstacle falls right on 
+ this matter.\nHindu: Avoid. Best time 17:52–19:53\, clear of Rahu Kalam 
+ 13:53–14:52. Panchang at sunrise (07:59): Shukla Shashthi\, Shatabhisha\
+ , Harshana yoga\, Taitila karana. The Moon is in Shatabhisha\, a movable (
+ Chara) nakshatra. Watch: Sankranti (the Sun changes sign today): avoided f
+ or muhurta.\n\nA tradition to reflect on\, not a promise of how things wil
+ l go.
+END:VEVENT
 END:VCALENDAR
 
 
@@ -11871,31 +11759,29 @@ verdict: {
   "against": 5,
   "agree": 2,
   "grade": "Avoid",
-  "score": -0.7
+  "score": -0.5
 }
 combined slots:
   00:00-01:00 poor ดี 2 จาก 8 ศาสตร์ ไม่ดี 4 good 2-2 poor 4-4
-  01:00-01:30 fair ดี 3 จาก 8 ศาสตร์ ไม่ดี 3 good 3-3 poor 3-3
-  01:30-03:00 good ดี 4 ถึง 5 จาก 8 ศาสตร์ ไม่ดี 2 ถึง 3 good 4-5 poor 2-3
-  03:00-04:36 poor ดี 3 ถึง 4 จาก 8 ศาสตร์ ไม่ดี 3 ถึง 4 good 3-4 poor 3-4
-  04:36-05:18 good ดี 4 จาก 8 ศาสตร์ ไม่ดี 1 ถึง 3 good 4-4 poor 1-3
-  05:18-05:58 fair ดี 3 จาก 8 ศาสตร์ ไม่ดี 2 good 3-3 poor 2-2
-  05:58-06:00 poor ดี 2 จาก 8 ศาสตร์ ไม่ดี 2 good 2-2 poor 2-2
-  06:00-06:38 fair ดี 3 จาก 8 ศาสตร์ ไม่ดี 1 good 3-3 poor 1-1
-  06:38-09:00 good ดี 4 ถึง 6 จาก 8 ศาสตร์ ไม่ดี 0 ถึง 2 good 4-6 poor 0-2
-  09:00-10:56 poor ดี 1 ถึง 2 จาก 8 ศาสตร์ ไม่ดี 4 good 1-2 poor 4-4
-  10:56-12:34 good ดี 3 ถึง 7 จาก 8 ศาสตร์ ไม่ดี 0 ถึง 3 good 3-7 poor 0-3
-  12:34-13:14 fair ดี 4 ถึง 5 จาก 8 ศาสตร์ ไม่ดี 3 ถึง 4 good 4-5 poor 3-4
-  13:14-15:00 good ดี 4 ถึง 6 จาก 8 ศาสตร์ ไม่ดี 2 ถึง 3 good 4-6 poor 2-3
-  15:00-15:12 poor ดี 2 จาก 8 ศาสตร์ ไม่ดี 3 good 2-2 poor 3-3
-  15:12-15:51 fair ดี 3 จาก 8 ศาสตร์ ไม่ดี 3 good 3-3 poor 3-3
+  01:00-03:00 good ดี 3 ถึง 5 จาก 8 ศาสตร์ ไม่ดี 2 ถึง 3 good 3-5 poor 2-3
+  03:00-04:30 fair ดี 4 จาก 8 ศาสตร์ ไม่ดี 3 good 4-4 poor 3-3
+  04:30-04:36 poor ดี 3 จาก 8 ศาสตร์ ไม่ดี 4 good 3-3 poor 4-4
+  04:36-05:58 good ดี 3 ถึง 4 จาก 8 ศาสตร์ ไม่ดี 1 ถึง 3 good 3-4 poor 1-3
+  05:58-06:00 fair ดี 2 จาก 8 ศาสตร์ ไม่ดี 2 good 2-2 poor 2-2
+  06:00-09:00 good ดี 3 ถึง 6 จาก 8 ศาสตร์ ไม่ดี 0 ถึง 2 good 3-6 poor 0-2
+  09:00-09:18 poor ดี 1 จาก 8 ศาสตร์ ไม่ดี 4 good 1-1 poor 4-4
+  09:18-09:57 fair ดี 2 จาก 8 ศาสตร์ ไม่ดี 4 good 2-2 poor 4-4
+  09:57-10:36 poor ดี 1 จาก 8 ศาสตร์ ไม่ดี 4 good 1-1 poor 4-4
+  10:36-10:56 fair ดี 2 จาก 8 ศาสตร์ ไม่ดี 4 good 2-2 poor 4-4
+  10:56-15:00 good ดี 3 ถึง 7 จาก 8 ศาสตร์ ไม่ดี 0 ถึง 4 good 3-7 poor 0-4
+  15:00-15:12 fair ดี 2 จาก 8 ศาสตร์ ไม่ดี 3 good 2-2 poor 3-3
+  15:12-15:51 good ดี 3 จาก 8 ศาสตร์ ไม่ดี 3 good 3-3 poor 3-3
   15:51-17:12 poor ดี 2 จาก 8 ศาสตร์ ไม่ดี 4 ถึง 5 good 2-2 poor 4-5
-  17:12-17:52 fair ดี 3 จาก 8 ศาสตร์ ไม่ดี 4 good 3-3 poor 4-4
-  17:52-18:33 good ดี 4 จาก 8 ศาสตร์ ไม่ดี 3 good 4-4 poor 3-3
-  18:33-21:00 poor ดี 3 ถึง 4 จาก 8 ศาสตร์ ไม่ดี 3 ถึง 4 good 3-4 poor 3-4
+  17:12-18:33 good ดี 3 ถึง 4 จาก 8 ศาสตร์ ไม่ดี 3 ถึง 4 good 3-4 poor 3-4
+  18:33-21:00 fair ดี 3 ถึง 4 จาก 8 ศาสตร์ ไม่ดี 3 ถึง 4 good 3-4 poor 3-4
   21:00-00:00 good ดี 4 ถึง 7 จาก 8 ศาสตร์ ไม่ดี 1 ถึง 2 good 4-7 poor 1-2
-here: 04:36-05:18 good
-next good: 04:36-05:18 ดี 4 จาก 8 ศาสตร์ ไม่ดี 1 ถึง 3
+here: 04:36-05:58 good
+next good: 04:36-05:58 ดี 3 ถึง 4 จาก 8 ศาสตร์ ไม่ดี 1 ถึง 3
 arts:
 [
   {
@@ -14164,31 +14050,30 @@ now: {
 verdict: {
   "against": 2,
   "agree": 2,
-  "grade": "Avoid",
-  "score": -0.5
+  "grade": "Fair",
+  "score": 9.7
 }
 combined slots:
-  00:00-00:12 poor 2 of 7 arts good, 2 poor good 2-2 poor 2-2
-  00:12-01:20 fair 2 to 3 of 7 arts good, 2 poor good 2-3 poor 2-2
-  01:20-04:26 good 4 to 6 of 7 arts good, 0 to 2 poor good 4-6 poor 0-2
+  00:00-00:12 fair 2 of 7 arts good, 2 poor good 2-2 poor 2-2
+  00:12-04:26 good 2 to 6 of 7 arts good, 0 to 2 poor good 2-6 poor 0-2
   04:26-04:30 fair 4 of 7 arts good, 3 poor good 4-4 poor 3-3
-  04:30-05:29 poor 2 to 3 of 7 arts good, 3 to 4 poor good 2-3 poor 3-4
+  04:30-05:20 poor 2 to 3 of 7 arts good, 4 poor good 2-3 poor 4-4
+  05:20-05:29 fair 2 of 7 arts good, 3 poor good 2-2 poor 3-3
   05:29-05:39 good 3 of 7 arts good, 2 poor good 3-3 poor 2-2
-  05:39-06:00 poor 2 of 7 arts good, 3 poor good 2-2 poor 3-3
-  06:00-06:33 fair 3 of 7 arts good, 2 poor good 3-3 poor 2-2
-  06:33-07:00 poor 3 of 7 arts good, 3 poor good 3-3 poor 3-3
-  07:00-07:20 fair 4 of 7 arts good, 2 poor good 4-4 poor 2-2
-  07:20-09:00 good 5 of 7 arts good, 2 poor good 5-5 poor 2-2
+  05:39-06:00 fair 2 of 7 arts good, 3 poor good 2-2 poor 3-3
+  06:00-06:33 good 3 of 7 arts good, 2 poor good 3-3 poor 2-2
+  06:33-07:00 fair 3 of 7 arts good, 3 poor good 3-3 poor 3-3
+  07:00-09:00 good 4 to 5 of 7 arts good, 2 poor good 4-5 poor 2-2
   09:00-09:20 fair 3 of 7 arts good, 4 poor good 3-3 poor 4-4
   09:20-11:00 poor 2 to 3 of 7 arts good, 4 to 5 poor good 2-3 poor 4-5
-  11:00-11:20 fair 5 of 7 arts good, 2 poor good 5-5 poor 2-2
-  11:20-13:09 good 4 to 6 of 7 arts good, 1 to 3 poor good 4-6 poor 1-3
+  11:00-13:09 good 4 to 6 of 7 arts good, 1 to 3 poor good 4-6 poor 1-3
   13:09-13:30 fair 3 of 7 arts good, 4 poor good 3-3 poor 4-4
   13:30-15:59 good 3 to 5 of 7 arts good, 1 to 3 poor good 3-5 poor 1-3
-  15:59-18:56 poor 2 of 7 arts good, 2 to 3 poor good 2-2 poor 2-3
+  15:59-17:52 fair 2 of 7 arts good, 2 poor good 2-2 poor 2-2
+  17:52-18:56 poor 2 of 7 arts good, 3 poor good 2-2 poor 3-3
   18:56-00:00 good 3 to 6 of 7 arts good, 1 to 3 poor good 3-6 poor 1-3
-here: 11:20-13:09 good
-next good: 11:20-13:09 4 to 6 of 7 arts good, 1 to 3 poor
+here: 11:00-13:09 good
+next good: 11:00-13:09 4 to 6 of 7 arts good, 1 to 3 poor
 arts:
 [
   {
@@ -16261,9 +16146,9 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Good times: Any important matter
 BEGIN:VEVENT
-UID:20261215-any-today-680@destiny-atlas
+UID:20261215-any-today-660@destiny-atlas
 DTSTAMP:20261215T050000Z
-DTSTART:20261215T042000Z
+DTSTART:20261215T040000Z
 DTEND:20261215T060900Z
 SUMMARY:Any important matter: good time
 DESCRIPTION:Picked by Holy Moo for Tokyo 2000\, no time\, for: Any importan
@@ -16398,31 +16283,30 @@ now: {
 verdict: {
   "against": 2,
   "agree": 2,
-  "grade": "Avoid",
-  "score": -0.5
+  "grade": "Fair",
+  "score": 9.7
 }
 combined slots:
-  00:00-00:12 poor ดี 2 จาก 7 ศาสตร์ ไม่ดี 2 good 2-2 poor 2-2
-  00:12-01:20 fair ดี 2 ถึง 3 จาก 7 ศาสตร์ ไม่ดี 2 good 2-3 poor 2-2
-  01:20-04:26 good ดี 4 ถึง 6 จาก 7 ศาสตร์ ไม่ดี 0 ถึง 2 good 4-6 poor 0-2
+  00:00-00:12 fair ดี 2 จาก 7 ศาสตร์ ไม่ดี 2 good 2-2 poor 2-2
+  00:12-04:26 good ดี 2 ถึง 6 จาก 7 ศาสตร์ ไม่ดี 0 ถึง 2 good 2-6 poor 0-2
   04:26-04:30 fair ดี 4 จาก 7 ศาสตร์ ไม่ดี 3 good 4-4 poor 3-3
-  04:30-05:29 poor ดี 2 ถึง 3 จาก 7 ศาสตร์ ไม่ดี 3 ถึง 4 good 2-3 poor 3-4
+  04:30-05:20 poor ดี 2 ถึง 3 จาก 7 ศาสตร์ ไม่ดี 4 good 2-3 poor 4-4
+  05:20-05:29 fair ดี 2 จาก 7 ศาสตร์ ไม่ดี 3 good 2-2 poor 3-3
   05:29-05:39 good ดี 3 จาก 7 ศาสตร์ ไม่ดี 2 good 3-3 poor 2-2
-  05:39-06:00 poor ดี 2 จาก 7 ศาสตร์ ไม่ดี 3 good 2-2 poor 3-3
-  06:00-06:33 fair ดี 3 จาก 7 ศาสตร์ ไม่ดี 2 good 3-3 poor 2-2
-  06:33-07:00 poor ดี 3 จาก 7 ศาสตร์ ไม่ดี 3 good 3-3 poor 3-3
-  07:00-07:20 fair ดี 4 จาก 7 ศาสตร์ ไม่ดี 2 good 4-4 poor 2-2
-  07:20-09:00 good ดี 5 จาก 7 ศาสตร์ ไม่ดี 2 good 5-5 poor 2-2
+  05:39-06:00 fair ดี 2 จาก 7 ศาสตร์ ไม่ดี 3 good 2-2 poor 3-3
+  06:00-06:33 good ดี 3 จาก 7 ศาสตร์ ไม่ดี 2 good 3-3 poor 2-2
+  06:33-07:00 fair ดี 3 จาก 7 ศาสตร์ ไม่ดี 3 good 3-3 poor 3-3
+  07:00-09:00 good ดี 4 ถึง 5 จาก 7 ศาสตร์ ไม่ดี 2 good 4-5 poor 2-2
   09:00-09:20 fair ดี 3 จาก 7 ศาสตร์ ไม่ดี 4 good 3-3 poor 4-4
   09:20-11:00 poor ดี 2 ถึง 3 จาก 7 ศาสตร์ ไม่ดี 4 ถึง 5 good 2-3 poor 4-5
-  11:00-11:20 fair ดี 5 จาก 7 ศาสตร์ ไม่ดี 2 good 5-5 poor 2-2
-  11:20-13:09 good ดี 4 ถึง 6 จาก 7 ศาสตร์ ไม่ดี 1 ถึง 3 good 4-6 poor 1-3
+  11:00-13:09 good ดี 4 ถึง 6 จาก 7 ศาสตร์ ไม่ดี 1 ถึง 3 good 4-6 poor 1-3
   13:09-13:30 fair ดี 3 จาก 7 ศาสตร์ ไม่ดี 4 good 3-3 poor 4-4
   13:30-15:59 good ดี 3 ถึง 5 จาก 7 ศาสตร์ ไม่ดี 1 ถึง 3 good 3-5 poor 1-3
-  15:59-18:56 poor ดี 2 จาก 7 ศาสตร์ ไม่ดี 2 ถึง 3 good 2-2 poor 2-3
+  15:59-17:52 fair ดี 2 จาก 7 ศาสตร์ ไม่ดี 2 good 2-2 poor 2-2
+  17:52-18:56 poor ดี 2 จาก 7 ศาสตร์ ไม่ดี 3 good 2-2 poor 3-3
   18:56-00:00 good ดี 3 ถึง 6 จาก 7 ศาสตร์ ไม่ดี 1 ถึง 3 good 3-6 poor 1-3
-here: 11:20-13:09 good
-next good: 11:20-13:09 ดี 4 ถึง 6 จาก 7 ศาสตร์ ไม่ดี 1 ถึง 3
+here: 11:00-13:09 good
+next good: 11:00-13:09 ดี 4 ถึง 6 จาก 7 ศาสตร์ ไม่ดี 1 ถึง 3
 arts:
 [
   {
@@ -18504,30 +18388,28 @@ verdict: {
   "against": 1,
   "agree": 2,
   "grade": "Excellent",
-  "score": 40.5
+  "score": 40.7
 }
 combined slots:
   00:00-00:12 poor 2 of 7 arts good, 3 poor good 2-2 poor 3-3
-  00:12-01:20 fair 2 to 3 of 7 arts good, 2 to 3 poor good 2-3 poor 2-3
-  01:20-03:20 good 4 to 5 of 7 arts good, 0 to 1 poor good 4-5 poor 0-1
-  03:20-04:26 fair 3 of 7 arts good, 2 poor good 3-3 poor 2-2
-  04:26-05:29 poor 2 to 3 of 7 arts good, 2 to 3 poor good 2-3 poor 2-3
+  00:12-01:00 fair 2 of 7 arts good, 3 poor good 2-2 poor 3-3
+  01:00-04:26 good 3 to 5 of 7 arts good, 0 to 2 poor good 3-5 poor 0-2
+  04:26-04:58 fair 3 of 7 arts good, 3 poor good 3-3 poor 3-3
+  04:58-05:20 poor 2 of 7 arts good, 3 poor good 2-2 poor 3-3
+  05:20-05:29 fair 2 of 7 arts good, 2 poor good 2-2 poor 2-2
   05:29-05:39 good 3 of 7 arts good, 1 poor good 3-3 poor 1-1
-  05:39-06:00 poor 2 of 7 arts good, 2 poor good 2-2 poor 2-2
-  06:00-06:33 fair 3 of 7 arts good, 2 poor good 3-3 poor 2-2
-  06:33-07:00 poor 3 of 7 arts good, 3 poor good 3-3 poor 3-3
-  07:00-07:20 fair 4 of 7 arts good, 2 poor good 4-4 poor 2-2
-  07:20-09:00 good 5 of 7 arts good, 2 poor good 5-5 poor 2-2
+  05:39-06:00 fair 2 of 7 arts good, 2 poor good 2-2 poor 2-2
+  06:00-06:33 good 3 of 7 arts good, 2 poor good 3-3 poor 2-2
+  06:33-07:00 fair 3 of 7 arts good, 3 poor good 3-3 poor 3-3
+  07:00-09:00 good 4 to 5 of 7 arts good, 2 poor good 4-5 poor 2-2
   09:00-09:20 fair 3 of 7 arts good, 4 poor good 3-3 poor 4-4
   09:20-11:00 poor 2 to 3 of 7 arts good, 4 to 5 poor good 2-3 poor 4-5
-  11:00-11:20 fair 5 of 7 arts good, 2 poor good 5-5 poor 2-2
-  11:20-15:20 good 4 to 6 of 7 arts good, 1 to 3 poor good 4-6 poor 1-3
-  15:20-15:59 fair 3 of 7 arts good, 3 poor good 3-3 poor 3-3
-  15:59-18:56 poor 2 of 7 arts good, 3 to 4 poor good 2-2 poor 3-4
-  18:56-19:00 fair 3 of 7 arts good, 3 poor good 3-3 poor 3-3
-  19:00-00:00 good 4 to 7 of 7 arts good, 0 to 2 poor good 4-7 poor 0-2
-here: 11:20-15:20 good
-next good: 11:20-15:20 4 to 6 of 7 arts good, 1 to 3 poor
+  11:00-15:59 good 3 to 6 of 7 arts good, 1 to 3 poor good 3-6 poor 1-3
+  15:59-17:52 fair 2 of 7 arts good, 3 poor good 2-2 poor 3-3
+  17:52-18:56 poor 2 of 7 arts good, 4 poor good 2-2 poor 4-4
+  18:56-00:00 good 3 to 7 of 7 arts good, 0 to 3 poor good 3-7 poor 0-3
+here: 11:00-15:59 good
+next good: 11:00-15:59 3 to 6 of 7 arts good, 1 to 3 poor
 arts:
 [
   {
@@ -20488,12 +20370,12 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Good times: Any important matter
 BEGIN:VEVENT
-UID:20261215-any-today-680@destiny-atlas
+UID:20261215-any-today-660@destiny-atlas
 DTSTAMP:20261215T050000Z
-DTSTART:20261215T042000Z
-DTEND:20261215T082000Z
+DTSTART:20261215T040000Z
+DTEND:20261215T085900Z
 SUMMARY:Any important matter: good time
-DESCRIPTION:Picked by Holy Moo\, for: Any important matter.\n4 to 6 of 7 ar
+DESCRIPTION:Picked by Holy Moo\, for: Any important matter.\n3 to 6 of 7 ar
  ts good\, 1 to 3 poor. Times are for Bangkok.\n\nChinese: Avoid. Best time
   07:00–09:00 (丙辰 hour: Yellow Path hour (司命))\; 11:00–13:00 (
  戊午 hour: Yellow Path hour (青龙))\; 13:00–15:00 (己未 hour: Yell
@@ -20522,13 +20404,13 @@ DESCRIPTION:Picked by Holy Moo\, for: Any important matter.\n4 to 6 of 7 ar
  nA tradition to reflect on\, not a promise of how things will go.
 END:VEVENT
 BEGIN:VEVENT
-UID:20261215-any-today-1140@destiny-atlas
+UID:20261215-any-today-1136@destiny-atlas
 DTSTAMP:20261215T050000Z
-DTSTART:20261215T120000Z
+DTSTART:20261215T115600Z
 DTEND:20261215T140000Z
 SUMMARY:Any important matter: good time
-DESCRIPTION:Picked by Holy Moo\, for: Any important matter.\n4 to 7 of 7 ar
- ts good\, 0 to 2 poor. Times are for Bangkok.\n\nChinese: Avoid. Best time
+DESCRIPTION:Picked by Holy Moo\, for: Any important matter.\n3 to 7 of 7 ar
+ ts good\, 0 to 3 poor. Times are for Bangkok.\n\nChinese: Avoid. Best time
   07:00–09:00 (丙辰 hour: Yellow Path hour (司命))\; 11:00–13:00 (
  戊午 hour: Yellow Path hour (青龙))\; 13:00–15:00 (己未 hour: Yell
  ow Path hour (明堂)) Day pillar 癸亥. Lucky mansion 尾. Watch: Black 
@@ -20574,30 +20456,28 @@ verdict: {
   "against": 1,
   "agree": 2,
   "grade": "Excellent",
-  "score": 40.5
+  "score": 40.7
 }
 combined slots:
   00:00-00:12 poor ดี 2 จาก 7 ศาสตร์ ไม่ดี 3 good 2-2 poor 3-3
-  00:12-01:20 fair ดี 2 ถึง 3 จาก 7 ศาสตร์ ไม่ดี 2 ถึง 3 good 2-3 poor 2-3
-  01:20-03:20 good ดี 4 ถึง 5 จาก 7 ศาสตร์ ไม่ดี 0 ถึง 1 good 4-5 poor 0-1
-  03:20-04:26 fair ดี 3 จาก 7 ศาสตร์ ไม่ดี 2 good 3-3 poor 2-2
-  04:26-05:29 poor ดี 2 ถึง 3 จาก 7 ศาสตร์ ไม่ดี 2 ถึง 3 good 2-3 poor 2-3
+  00:12-01:00 fair ดี 2 จาก 7 ศาสตร์ ไม่ดี 3 good 2-2 poor 3-3
+  01:00-04:26 good ดี 3 ถึง 5 จาก 7 ศาสตร์ ไม่ดี 0 ถึง 2 good 3-5 poor 0-2
+  04:26-04:58 fair ดี 3 จาก 7 ศาสตร์ ไม่ดี 3 good 3-3 poor 3-3
+  04:58-05:20 poor ดี 2 จาก 7 ศาสตร์ ไม่ดี 3 good 2-2 poor 3-3
+  05:20-05:29 fair ดี 2 จาก 7 ศาสตร์ ไม่ดี 2 good 2-2 poor 2-2
   05:29-05:39 good ดี 3 จาก 7 ศาสตร์ ไม่ดี 1 good 3-3 poor 1-1
-  05:39-06:00 poor ดี 2 จาก 7 ศาสตร์ ไม่ดี 2 good 2-2 poor 2-2
-  06:00-06:33 fair ดี 3 จาก 7 ศาสตร์ ไม่ดี 2 good 3-3 poor 2-2
-  06:33-07:00 poor ดี 3 จาก 7 ศาสตร์ ไม่ดี 3 good 3-3 poor 3-3
-  07:00-07:20 fair ดี 4 จาก 7 ศาสตร์ ไม่ดี 2 good 4-4 poor 2-2
-  07:20-09:00 good ดี 5 จาก 7 ศาสตร์ ไม่ดี 2 good 5-5 poor 2-2
+  05:39-06:00 fair ดี 2 จาก 7 ศาสตร์ ไม่ดี 2 good 2-2 poor 2-2
+  06:00-06:33 good ดี 3 จาก 7 ศาสตร์ ไม่ดี 2 good 3-3 poor 2-2
+  06:33-07:00 fair ดี 3 จาก 7 ศาสตร์ ไม่ดี 3 good 3-3 poor 3-3
+  07:00-09:00 good ดี 4 ถึง 5 จาก 7 ศาสตร์ ไม่ดี 2 good 4-5 poor 2-2
   09:00-09:20 fair ดี 3 จาก 7 ศาสตร์ ไม่ดี 4 good 3-3 poor 4-4
   09:20-11:00 poor ดี 2 ถึง 3 จาก 7 ศาสตร์ ไม่ดี 4 ถึง 5 good 2-3 poor 4-5
-  11:00-11:20 fair ดี 5 จาก 7 ศาสตร์ ไม่ดี 2 good 5-5 poor 2-2
-  11:20-15:20 good ดี 4 ถึง 6 จาก 7 ศาสตร์ ไม่ดี 1 ถึง 3 good 4-6 poor 1-3
-  15:20-15:59 fair ดี 3 จาก 7 ศาสตร์ ไม่ดี 3 good 3-3 poor 3-3
-  15:59-18:56 poor ดี 2 จาก 7 ศาสตร์ ไม่ดี 3 ถึง 4 good 2-2 poor 3-4
-  18:56-19:00 fair ดี 3 จาก 7 ศาสตร์ ไม่ดี 3 good 3-3 poor 3-3
-  19:00-00:00 good ดี 4 ถึง 7 จาก 7 ศาสตร์ ไม่ดี 0 ถึง 2 good 4-7 poor 0-2
-here: 11:20-15:20 good
-next good: 11:20-15:20 ดี 4 ถึง 6 จาก 7 ศาสตร์ ไม่ดี 1 ถึง 3
+  11:00-15:59 good ดี 3 ถึง 6 จาก 7 ศาสตร์ ไม่ดี 1 ถึง 3 good 3-6 poor 1-3
+  15:59-17:52 fair ดี 2 จาก 7 ศาสตร์ ไม่ดี 3 good 2-2 poor 3-3
+  17:52-18:56 poor ดี 2 จาก 7 ศาสตร์ ไม่ดี 4 good 2-2 poor 4-4
+  18:56-00:00 good ดี 3 ถึง 7 จาก 7 ศาสตร์ ไม่ดี 0 ถึง 3 good 3-7 poor 0-3
+here: 11:00-15:59 good
+next good: 11:00-15:59 ดี 3 ถึง 6 จาก 7 ศาสตร์ ไม่ดี 1 ถึง 3
 arts:
 [
   {

@@ -11,7 +11,7 @@ import { usePageArt } from '../../systems/pageTheme.ts'
 import { loadHomes, useNameEntry } from '../../arts/personData.ts'
 import { birthPlace, type ExportPerson } from '../../export/calendar/context.ts'
 import { checkRequest, estimateChars, exportTasks, type ExportRequest, type Include } from '../../export/calendar/document.ts'
-import { MAX_DAYS, parseIso, presetRange, spanDays } from '../../export/calendar/range.ts'
+import { MAX_YEARS, parseIso, presetRange, spanDays } from '../../export/calendar/range.ts'
 import { isoOf } from '../../core/time/index.ts'
 import type { ArtId } from '../../arts/types.ts'
 import { ALL_ARTS, BIG, exportPerson, fileSafe, loadOptions, saveOptions, todayYmd, type Options, type Part } from './options.ts'
@@ -69,7 +69,7 @@ export default function ExportPage() {
   const days = range ? spanDays(range.from, range.to) : 0
   const rangeProblem = range ? checkRequest({ ...range, arts: opts.arts }) : null
   // The page shows the reason in its own language; checkRequest's English stays the export's rule.
-  const rangeProblemTh = !rangeProblem ? null : days < 1 ? 'วันสิ้นสุดอยู่ก่อนวันเริ่มต้น' : days > MAX_DAYS ? `ช่วงนี้ยาว ${days} วัน ทำได้มากที่สุด ${MAX_DAYS} วัน` : 'ติ๊กอย่างน้อยหนึ่งศาสตร์'
+  const rangeProblemTh = !rangeProblem ? null : days < 1 ? 'วันสิ้นสุดอยู่ก่อนวันเริ่มต้น' : rangeProblem.startsWith('The range') ? `ช่วงนี้ยาว ${days} วัน ทำได้มากที่สุด ${MAX_YEARS} ปี` : 'ติ๊กอย่างน้อยหนึ่งศาสตร์'
   const problem = !range ? w.enterBothDates : (rangeProblem && t(rangeProblem, rangeProblemTh!)) ?? main.error ?? second.error ?? null
   const estimate = range && days > 0 ? estimateChars({ ...range, arts: opts.arts, include: opts.include, second: second.person }) : 0
   const noBirthPlace = main.person && opts.place === 'birth' && !birthPlace(main.person.chart)

@@ -31,7 +31,7 @@ export interface Saved {
   hidden: ArtId[]
 }
 export function load(): Saved {
-  const d: Saved = { purpose: 'any', place: 'bangkok', waking: true, hidden: [] }
+  const d: Saved = { purpose: 'any', place: 'bangkok', waking: false, hidden: [] }
   try {
     const v = readJson<Partial<Saved>>(KEYS.today, {})
     return {

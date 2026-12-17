@@ -1,5 +1,5 @@
 import { isoOf, type YMD } from '../../core/time/index.ts'
-import { MAX_DAYS, PRESETS } from '../../export/calendar/range.ts'
+import { MAX_YEARS, PRESETS } from '../../export/calendar/range.ts'
 import type { Lang } from '../../i18n/lang.ts'
 import { PRESET_TH, type Options } from './options.ts'
 import { EXPORT_PAGE_WORDS as W } from './words.ts'
@@ -42,7 +42,7 @@ export default function TimeFrameFieldset({ opts, update, range, days, noBirthPl
         )
       )}
       <p className="small muted">
-        {w.maxDays(days > 0 ? `${days} day${days === 1 ? '' : 's'}. ` : '', MAX_DAYS, days > 0 ? `${days} วัน ` : '')}
+        {w.maxDays(days > 0 ? `${days} day${days === 1 ? '' : 's'}. ` : '', MAX_YEARS, days > 0 ? `${days} วัน ` : '')}
       </p>
       <div className="small">
         {w.timesOnTheCalendar}{' '}

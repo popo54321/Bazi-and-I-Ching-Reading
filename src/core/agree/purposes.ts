@@ -86,14 +86,15 @@ export function purposeTopics(p: PurposeLike | null | undefined): DayTopic[] {
  * Traditions known for choosing days for a purpose (×2 weight). Weddings, moving house and
  * opening a business are what the Chinese almanac (擇日, 宜 and 忌) and the Thai ฤกษ์ are best
  * known for, and the Hindu muhurta books (Thai & Indian) list the same rites. Korea's 손 없는 날
- * is the custom for moving house. Merit-making and ordination are Thai and Indian matters, and the
+ * is the custom for moving house, and Japan's 六曜 is what Japanese families check for weddings
+ * (大安) and funerals (no funeral on 友引). Merit-making and ordination are Thai and Indian matters, and the
  * almanac's 安葬 rules govern funerals.
  */
 const BOOST_GROUP: Record<string, TraditionId[]> = {
-  love: ['chinese', 'thaiIndian'],
+  love: ['chinese', 'thaiIndian', 'japanese'],
   home: ['chinese', 'thaiIndian'],
   faith: ['thaiIndian'],
-  endings: ['chinese', 'thaiIndian'],
+  endings: ['chinese', 'thaiIndian', 'japanese'],
 }
 const BOOST_ID: Record<string, TraditionId[]> = {
   firstdate: [],

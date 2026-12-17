@@ -307,7 +307,7 @@ describe('purpose tables', () => {
   })
 
   it('doubles the traditions known for the purpose', () => {
-    expect(purposeBoost(P('wedding', 'love'))).toEqual(['chinese', 'thaiIndian'])
+    expect(purposeBoost(P('wedding', 'love'))).toEqual(['chinese', 'thaiIndian', 'japanese'])
     expect(purposeBoost(P('move', 'home'))).toEqual(['chinese', 'thaiIndian', 'korean'])
     expect(purposeBoost(P('business', 'money'))).toEqual(['chinese', 'thaiIndian'])
     expect(purposeBoost(P('firstdate', 'modern'))).toEqual([])

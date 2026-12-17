@@ -9,7 +9,7 @@ import type { ArtExport, ArtState } from './arts/types.ts'
 import { demote, offsetLabel, pickPlace, readingText, type ExportCtx, type ExportPerson, type PlaceChoice } from './context.ts'
 import { dashList as list } from '../../core/text/index.ts'
 import { daysInMonth, isoOf, pad2, type YMD } from '../../core/time/index.ts'
-import { MAX_DAYS, WEEKDAY, daysBetween, monthsOf, spanDays } from './range.ts'
+import { MAX_YEARS, WEEKDAY, daysBetween, monthsOf, spanDays, tooLong } from './range.ts'
 import { ARTS, ORDER } from '../../arts/registry.ts'
 import type { ArtId } from '../../arts/types.ts'
 
@@ -93,7 +93,7 @@ const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Se
 export function checkRequest(req: Pick<ExportRequest, 'from' | 'to' | 'arts'>): string | null {
   const n = spanDays(req.from, req.to)
   if (n < 1) return 'The end date is before the start date.'
-  if (n > MAX_DAYS) return `The range is ${n} days; the most is ${MAX_DAYS}.`
+  if (tooLong(req.from, req.to)) return `The range is ${n} days; the most is ${MAX_YEARS} years.`
   if (!req.arts.length) return 'Tick at least one art.'
   return null
 }

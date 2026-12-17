@@ -17,7 +17,7 @@ export const TH: ExportPageWords = {
   from: 'ตั้งแต่',
   toLabel: 'ถึง',
   to: 'ถึง',
-  maxDays: (_x, MAX_DAYS, x2) => `${x2}ทำได้ครั้งละไม่เกิน ${MAX_DAYS} วัน`,
+  maxDays: (_x, MAX_YEARS, x2) => `${x2}ทำได้ครั้งละไม่เกิน ${MAX_YEARS} ปี`,
   timesOnTheCalendar: 'เวลาในปฏิทินคิดตาม',
   theBirthPlace: 'สถานที่เกิด',
   bangkok: 'กรุงเทพฯ',

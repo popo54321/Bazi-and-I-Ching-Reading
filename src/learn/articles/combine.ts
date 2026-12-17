@@ -17,10 +17,11 @@ export const COMBINE_EN: Article = {
       ],
     },
     {
-      heading: 'The arts are grouped into four traditions',
-      paras: ['Arts from the same tradition often share their roots, so they are averaged together first. The four Chinese arts count as one voice, the same as the two Western ones.'],
+      heading: 'The arts are grouped into five traditions',
+      paras: ['Arts from the same tradition often share their roots, so they are averaged together first. The three Chinese arts count as one voice, the same as the two Western ones or the single Korean one.'],
       list: [
-        { lead: 'Chinese', term: '中華', text: 'Bazi with the Chinese almanac, Zi Wei Dou Shu, feng shui and Nine Star Ki (used in Japan, but built on Chinese books).' },
+        { lead: 'Chinese', term: '中華', text: 'Bazi with the Chinese almanac, Zi Wei Dou Shu and feng shui.' },
+        { lead: 'Japanese', term: '日本', text: 'Nine Star Ki with the 六曜 days. Both came to Japan from Chinese books, but Japan uses them in its own way, so it has its own voice.' },
         { lead: 'Korean', term: '한국', text: 'Saju.' },
         { lead: 'Thai and Indian', term: 'ไทย · भारत', text: 'Thai astrology and Vedic astrology.' },
         { lead: 'Western', text: 'Western astrology and numerology.' },
@@ -29,7 +30,7 @@ export const COMBINE_EN: Article = {
     {
       heading: 'Some traditions count double',
       paras: [
-        'When you pick a purpose, traditions known for it count double. Chinese and Thai and Indian count double for love and marriage, home and building, opening a business and funerals; Korean counts double as well for moving house. Thai and Indian count double for faith and merit-making.',
+        'When you pick a purpose, traditions known for it count double. Chinese and Thai and Indian count double for love and marriage, home and building, opening a business and funerals; Japanese counts double as well for love and marriage and for funerals; Korean counts double as well for moving house. Thai and Indian count double for faith and merit-making.',
         'You can also say which tradition you follow most, under Birth details or on the Today page. Your tradition counts double too.',
       ],
     },

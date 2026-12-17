@@ -157,7 +157,9 @@ describe('ranges', () => {
   })
   it('caps the range and needs an art', () => {
     expect(checkRequest({ ...week })).toBeNull()
-    expect(checkRequest({ ...week, to: { year: 2027, month: 12, day: 17 } })).toMatch(/most is 366/)
+    expect(checkRequest({ ...week, to: { year: 2027, month: 12, day: 17 } })).toBeNull()
+    expect(checkRequest({ ...week, to: { year: 2036, month: 12, day: 14 } })).toBeNull()
+    expect(checkRequest({ ...week, to: { year: 2036, month: 12, day: 15 } })).toMatch(/most is 10 years/)
     expect(checkRequest({ ...week, to: { year: 2026, month: 12, day: 1 } })).toMatch(/before the start/)
     expect(checkRequest({ ...week, arts: [] })).toMatch(/Tick at least one art/)
     expect(() => exportTasks({ ...week, arts: [] })).toThrow()

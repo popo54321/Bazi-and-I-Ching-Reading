@@ -99,17 +99,134 @@
           ],
           "mixed": [],
           "none": [],
-          "result": "veryGood 0.72, 2/3 agree [chinese 1.24, thaiIndian 0.2, western 0]",
+          "result": "veryGood 1.11, 3/4 agree [chinese 1.14, japanese 2, thaiIndian 0.2, western 0]",
           "split": []
         },
         "topics": {
           "health": "veryGood 1.5, 2/3 agree [chinese 1, thaiIndian 2, western 0]",
           "home": "good 0.25, 1/3 agree [chinese 1.5, thaiIndian -1, western 0]",
-          "love": "veryGood 1.33, 1/1 agree [chinese 1.33]",
-          "money": "good 0.17, 1/2 agree [chinese 1.33, thaiIndian -1]",
+          "love": "veryGood 1.5, 2/2 agree [chinese 1, japanese 2]",
+          "money": "veryGood 0.67, 2/3 agree [chinese 1, japanese 2, thaiIndian -1]",
           "study": "good 0.25, 1/2 agree [chinese 1.5, thaiIndian -1]",
           "travel": "veryGood 1, 1/1 agree [chinese 1]",
           "work": "veryGood 1.5, 2/2 agree [chinese 1, thaiIndian 2]"
+        }
+      },
+      "tone": "good",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "term": "Month pillar 癸卯 (月柱). The Chinese month starts about the 6th.",
+          "text": "Early in the month: creativity, enjoyment and better health. Later: opportunities, side income and a busy social life. Both go your way. Take care with work. Help comes through home life, work and family.",
+          "title": "Talent first, then opportunity",
+          "tone": "good",
+          "topics": {
+            "health": 1,
+            "home": 1,
+            "love": 1,
+            "money": 2,
+            "study": 2,
+            "travel": 1,
+            "work": 1
+          }
+        },
+        {
+          "art": "vedic",
+          "term": "Jupiter mahadasha, opening Jupiter antardasha (Vimshottari)",
+          "text": "Until 19 Apr 2027, watch for poor advice or overconfidence. Find a good mentor, and be one for someone else.",
+          "title": "Growth and learning",
+          "tone": "hard",
+          "topics": {
+            "home": -2,
+            "money": -2,
+            "study": -2
+          }
+        },
+        {
+          "art": "western",
+          "term": "Jupiter sextile your rising sign (transits)",
+          "text": "A season of growth and luck is opening chances for your first impression, and it is building.",
+          "title": "Focus on your first impression",
+          "tone": "good",
+          "topics": {
+            "health": 1
+          }
+        },
+        {
+          "art": "ninestar",
+          "term": "Your star sits in the west square of the month’s board",
+          "text": "Money and fun flow more easily and romance is likely. Enjoy it, but keep spending in check.",
+          "title": "A time of harvest and enjoyment",
+          "tone": "good",
+          "topics": {
+            "love": 2,
+            "money": 2
+          }
+        },
+        {
+          "art": "ziwei",
+          "term": "Month palace (流月) 命宮, Life, by the lunar month",
+          "text": "8 good days and no days to take care.",
+          "title": "The month puts you yourself at the centre: a time of personal direction and new starts",
+          "tone": "good",
+          "topics": {
+            "health": 2,
+            "home": 2,
+            "love": 2,
+            "money": 2,
+            "study": 2,
+            "travel": 2,
+            "work": 2
+          }
+        },
+        {
+          "art": "numerology",
+          "term": "Personal Month 6",
+          "text": "",
+          "title": "A month to focus on home, family and responsibilities",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "term": "Saturn in Pisces joins (กุม) your Mars and Mercury (ดาวจร)",
+          "text": "11 to 19 Mar 2027: news or changes around partner, loss, wealth and children.",
+          "title": "Changes around partner, loss and wealth",
+          "tone": "neutral"
+        }
+      ],
+      "good": 4,
+      "hard": 1,
+      "label": "March 2027",
+      "month": 3,
+      "together": {
+        "overall": {
+          "avoid": [],
+          "good": [
+            "work",
+            "money",
+            "love",
+            "health",
+            "travel"
+          ],
+          "mixed": [],
+          "none": [],
+          "result": "veryGood 0.66, 3/4 agree [chinese 1.64, japanese 2, thaiIndian -2, western 1]",
+          "split": [
+            "study",
+            "home"
+          ]
+        },
+        "topics": {
+          "health": "veryGood 1.25, 2/2 agree [chinese 1.5, western 1]",
+          "home": "split -0.25, 1/2 agree [chinese 1.5, thaiIndian -2]",
+          "love": "veryGood 1.75, 2/2 agree [chinese 1.5, japanese 2]",
+          "money": "veryGood 0.67, 2/3 agree [chinese 2, japanese 2, thaiIndian -2]",
+          "study": "split 0, 1/2 agree [chinese 2, thaiIndian -2]",
+          "travel": "veryGood 1.5, 1/1 agree [chinese 1.5]",
+          "work": "veryGood 1.5, 1/1 agree [chinese 1.5]"
         }
       },
       "tone": "good",
@@ -218,7 +335,7 @@
             "travel"
           ],
           "none": [],
-          "result": "veryGood 0.57, 2/3 agree [chinese 0, thaiIndian 0.2, western 1.5]",
+          "result": "veryGood 0.66, 3/4 agree [chinese -0.07, japanese 1, thaiIndian 0.2, western 1.5]",
           "split": [
             "home"
           ]
@@ -230,131 +347,7 @@
           "money": "avoid -0.75, 2/2 agree [chinese -0.5, thaiIndian -1]",
           "study": "avoid -0.5, 1/2 agree [chinese 0, thaiIndian -1]",
           "travel": "mixed 0, 1/1 agree [chinese 0]",
-          "work": "veryGood 1, 1/2 agree [chinese 0, thaiIndian 2]"
-        }
-      },
-      "tone": "good",
-      "year": 2027
-    },
-    {
-      "arts": [
-        {
-          "art": "bazi",
-          "term": "Month pillar 辛亥 (月柱). The Chinese month starts about the 6th.",
-          "text": "Early in the month: friends, partners and some healthy competition, and it takes extra effort. Later: fresh ideas and breaking out of old routines, and it goes your way. Take care with future plans.",
-          "title": "Friends first, then new ideas",
-          "tone": "mixed",
-          "topics": {
-            "health": 0,
-            "home": 0,
-            "love": 0,
-            "money": 0,
-            "study": 0,
-            "travel": 0,
-            "work": 0
-          }
-        },
-        {
-          "art": "vedic",
-          "term": "Jupiter mahadasha, Saturn antardasha (Vimshottari)",
-          "text": "Until 30 Oct 2029, expect patience, steadiness and results that last. Choose long projects and keep showing up.",
-          "title": "Growth and learning, with a turn of hard work that lasts",
-          "tone": "mixed",
-          "topics": {
-            "health": 2,
-            "home": -1,
-            "money": -1,
-            "study": -1,
-            "work": 2
-          }
-        },
-        {
-          "art": "western",
-          "term": "Uranus conjunction your Moon, Uranus sextile your Mercury and Uranus square your Midheaven (career point) (transits)",
-          "text": "A wave of sudden change is landing right on your feelings, though it is fading. A wave of sudden change is opening chances for your thinking, though it is fading. A wave of sudden change is putting pressure on your public image, though it is fading.",
-          "title": "Focus on your feelings, thinking and public image",
-          "tone": "mixed",
-          "topics": {
-            "health": 0,
-            "home": 0,
-            "study": 1,
-            "travel": 1,
-            "work": -1
-          }
-        },
-        {
-          "art": "ninestar",
-          "term": "Your star sits in the north-west square of the month’s board",
-          "text": "Work grows and people above you notice your effort. Push ahead, but watch for overwork.",
-          "title": "A busy, productive time",
-          "tone": "good",
-          "topics": {
-            "health": -1,
-            "work": 2
-          }
-        },
-        {
-          "art": "ziwei",
-          "term": "Month palace (流月) 財帛, Wealth, by the lunar month",
-          "text": "3 good days and 2 days to take care.",
-          "title": "The month brings money and earning to the fore",
-          "tone": "good",
-          "topics": {
-            "health": 1,
-            "home": 1,
-            "love": 1,
-            "money": 2,
-            "study": 1,
-            "travel": 1,
-            "work": 1
-          }
-        },
-        {
-          "art": "numerology",
-          "term": "Personal Month 5",
-          "text": "",
-          "title": "A month to expect change, movement and new contacts",
-          "tone": "neutral"
-        },
-        {
-          "art": "thai",
-          "term": "Jupiter in Virgo faces (เล็ง) your Mars and Mercury. Saturn in Pisces joins (กุม) your Mars and Mercury. Ketu in Pisces joins (กุม) your Mars and Mercury (ดาวจร)",
-          "text": "13 to 21 Nov 2027: news or changes around partner, loss, wealth and children.",
-          "title": "Changes around partner, loss and wealth",
-          "tone": "neutral"
-        }
-      ],
-      "good": 2,
-      "hard": 0,
-      "label": "November 2027",
-      "month": 11,
-      "together": {
-        "overall": {
-          "avoid": [],
-          "good": [
-            "work",
-            "love",
-            "health",
-            "travel",
-            "study"
-          ],
-          "mixed": [
-            "home"
-          ],
-          "none": [],
-          "result": "good 0.32, 3/3 agree [chinese 0.57, thaiIndian 0.2, western 0.2]",
-          "split": [
-            "money"
-          ]
-        },
-        "topics": {
-          "health": "veryGood 1, 1/3 agree [chinese 0, thaiIndian 2, western 0]",
-          "home": "mixed -0.25, 1/3 agree [chinese 0.5, thaiIndian -1, western 0]",
-          "love": "veryGood 0.5, 1/1 agree [chinese 0.5]",
-          "money": "split 0, 1/2 agree [chinese 1, thaiIndian -1]",
-          "study": "good 0.17, 2/3 agree [chinese 0.5, thaiIndian -1, western 1]",
-          "travel": "veryGood 0.75, 2/2 agree [chinese 0.5, western 1]",
-          "work": "veryGood 0.67, 2/3 agree [chinese 1, thaiIndian 2, western -1]"
+          "work": "veryGood 0.83, 2/3 agree [chinese -0.5, japanese 1, thaiIndian 2]"
         }
       },
       "tone": "good",
@@ -571,15 +564,15 @@
             "study"
           ],
           "good": [
-            "work",
             "health"
           ],
           "mixed": [
             "love"
           ],
           "none": [],
-          "result": "avoid -0.69, 1/3 agree [chinese -0.28, thaiIndian -2, western 0.2]",
+          "result": "avoid -0.73, 2/4 agree [chinese -0.14, japanese -1, thaiIndian -2, western 0.2]",
           "split": [
+            "work",
             "home"
           ]
         },
@@ -587,10 +580,10 @@
           "health": "good 0.25, 1/2 agree [chinese -0.5, western 1]",
           "home": "split -0.33, 1/3 agree [chinese 0, thaiIndian -2, western 1]",
           "love": "mixed 0, 1/1 agree [chinese 0]",
-          "money": "avoid -1.16, 1/2 agree [chinese -0.33, thaiIndian -2]",
+          "money": "avoid -1, 2/3 agree [chinese 0, japanese -1, thaiIndian -2]",
           "study": "avoid -1.17, 3/3 agree [chinese -0.5, thaiIndian -2, western -1]",
-          "travel": "avoid -0.66, 1/2 agree [chinese -0.33, western -1]",
-          "work": "good 0.34, 1/2 agree [chinese -0.33, western 1]"
+          "travel": "avoid -0.67, 2/3 agree [chinese 0, japanese -1, western -1]",
+          "work": "split 0, 1/3 agree [chinese 0, japanese -1, western 1]"
         }
       },
       "tone": "hard",
@@ -701,132 +694,17 @@
             "travel"
           ],
           "none": [],
-          "result": "avoid -0.48, 1/3 agree [chinese -0.19, thaiIndian -2, western 0.75]",
+          "result": "avoid -0.49, 1/4 agree [chinese -0.21, japanese 0, thaiIndian -2, western 0.75]",
           "split": []
         },
         "topics": {
           "health": "veryGood 0.75, 1/2 agree [chinese -0.5, western 2]",
-          "home": "avoid -0.44, 1/3 agree [chinese -0.33, thaiIndian -2, western 1]",
+          "home": "avoid -0.5, 2/4 agree [chinese -0.5, japanese 0, thaiIndian -2, western 1]",
           "love": "mixed 0, 2/2 agree [chinese 0, western 0]",
           "money": "avoid -1.25, 2/3 agree [chinese -0.5, thaiIndian -2, western 0]",
           "study": "avoid -1, 1/2 agree [chinese 0, thaiIndian -2]",
           "travel": "mixed 0, 1/1 agree [chinese 0]",
-          "work": "mixed 0, 1/1 agree [chinese 0]"
-        }
-      },
-      "tone": "hard",
-      "year": 2027
-    },
-    {
-      "arts": [
-        {
-          "art": "bazi",
-          "term": "Month pillar 壬寅 (月柱). The Chinese month starts about the 6th.",
-          "text": "Early in the month: fresh ideas and breaking out of old routines. Later: steady earnings and responsibility. Both go your way. Take care with future plans.",
-          "title": "New ideas first, then steady money",
-          "tone": "good",
-          "topics": {
-            "health": 1,
-            "home": 1,
-            "love": 1,
-            "money": 2,
-            "study": 2,
-            "travel": 1,
-            "work": 1
-          }
-        },
-        {
-          "art": "vedic",
-          "term": "Jupiter mahadasha, opening Jupiter antardasha (Vimshottari)",
-          "text": "Until 19 Apr 2027, watch for poor advice or overconfidence. Find a good mentor, and be one for someone else.",
-          "title": "Growth and learning",
-          "tone": "hard",
-          "topics": {
-            "home": -2,
-            "money": -2,
-            "study": -2
-          }
-        },
-        {
-          "art": "western",
-          "term": "No close slow transits to your personal planets",
-          "text": "Nothing big pushes on you from outside, so the month runs on your own steam.",
-          "title": "A quiet month",
-          "tone": "neutral",
-          "topics": {}
-        },
-        {
-          "art": "ninestar",
-          "term": "Your star sits in the north-west square of the month’s board",
-          "text": "Work grows and people above you notice your effort. Push ahead, but watch for overwork.",
-          "title": "A busy, productive time",
-          "tone": "good",
-          "topics": {
-            "health": -1,
-            "work": 2
-          }
-        },
-        {
-          "art": "ziwei",
-          "term": "Month palace (流月) 兄弟, Siblings, by the lunar month",
-          "text": "2 good days and 1 day to take care.",
-          "title": "The month brings siblings, partners and cash flow to the fore",
-          "tone": "good",
-          "topics": {
-            "health": 1,
-            "home": 2,
-            "love": 1,
-            "money": 1,
-            "study": 1,
-            "travel": 1,
-            "work": 1
-          }
-        },
-        {
-          "art": "numerology",
-          "term": "Personal Month 5",
-          "text": "",
-          "title": "A month to expect change, movement and new contacts",
-          "tone": "neutral"
-        },
-        {
-          "art": "thai",
-          "term": "Ketu in Leo faces (เล็ง) your Saturn. Mars in Leo faces (เล็ง) your Saturn (ดาวจร)",
-          "text": "9 to 17 Feb 2027: news or changes around fortune and work.",
-          "title": "Changes around fortune and work",
-          "tone": "neutral"
-        }
-      ],
-      "good": 3,
-      "hard": 1,
-      "label": "February 2027",
-      "month": 2,
-      "together": {
-        "overall": {
-          "avoid": [],
-          "good": [
-            "work",
-            "love",
-            "health",
-            "travel"
-          ],
-          "mixed": [],
-          "none": [],
-          "result": "avoid -0.41, 1/2 agree [chinese 1.17, thaiIndian -2]",
-          "split": [
-            "money",
-            "study",
-            "home"
-          ]
-        },
-        "topics": {
-          "health": "good 0.33, 1/1 agree [chinese 0.33]",
-          "home": "split -0.25, 1/2 agree [chinese 1.5, thaiIndian -2]",
-          "love": "veryGood 1, 1/1 agree [chinese 1]",
-          "money": "split -0.25, 1/2 agree [chinese 1.5, thaiIndian -2]",
-          "study": "split -0.25, 1/2 agree [chinese 1.5, thaiIndian -2]",
-          "travel": "veryGood 1, 1/1 agree [chinese 1]",
-          "work": "veryGood 1.33, 1/1 agree [chinese 1.33]"
+          "work": "mixed 0, 2/2 agree [chinese 0, japanese 0]"
         }
       },
       "tone": "hard",
@@ -933,15 +811,15 @@
             "study"
           ],
           "good": [
-            "work",
             "health"
           ],
           "mixed": [
             "love"
           ],
           "none": [],
-          "result": "avoid -0.69, 1/3 agree [chinese -0.28, thaiIndian -2, western 0.2]",
+          "result": "avoid -0.73, 2/4 agree [chinese -0.14, japanese -1, thaiIndian -2, western 0.2]",
           "split": [
+            "work",
             "home"
           ]
         },
@@ -949,10 +827,10 @@
           "health": "good 0.25, 1/2 agree [chinese -0.5, western 1]",
           "home": "split -0.33, 1/3 agree [chinese 0, thaiIndian -2, western 1]",
           "love": "mixed 0, 1/1 agree [chinese 0]",
-          "money": "avoid -1.16, 1/2 agree [chinese -0.33, thaiIndian -2]",
+          "money": "avoid -1, 2/3 agree [chinese 0, japanese -1, thaiIndian -2]",
           "study": "avoid -1.17, 3/3 agree [chinese -0.5, thaiIndian -2, western -1]",
-          "travel": "avoid -0.66, 1/2 agree [chinese -0.33, western -1]",
-          "work": "good 0.34, 1/2 agree [chinese -0.33, western 1]"
+          "travel": "avoid -0.67, 2/3 agree [chinese 0, japanese -1, western -1]",
+          "work": "split 0, 1/3 agree [chinese 0, japanese -1, western 1]"
         }
       },
       "tone": "hard",
@@ -1048,29 +926,29 @@
           "good": [
             "work",
             "love",
-            "health",
             "travel"
           ],
           "mixed": [],
           "none": [],
-          "result": "avoid -0.41, 1/2 agree [chinese 1.17, thaiIndian -2]",
+          "result": "split -0.1, 2/3 agree [chinese 1.21, japanese 0.5, thaiIndian -2]",
           "split": [
             "money",
+            "health",
             "study",
             "home"
           ]
         },
         "topics": {
-          "health": "good 0.33, 1/1 agree [chinese 0.33]",
+          "health": "split 0, 1/2 agree [chinese 1, japanese -1]",
           "home": "split -0.25, 1/2 agree [chinese 1.5, thaiIndian -2]",
           "love": "veryGood 1, 1/1 agree [chinese 1]",
           "money": "split -0.25, 1/2 agree [chinese 1.5, thaiIndian -2]",
           "study": "split -0.25, 1/2 agree [chinese 1.5, thaiIndian -2]",
           "travel": "veryGood 1, 1/1 agree [chinese 1]",
-          "work": "veryGood 1.33, 1/1 agree [chinese 1.33]"
+          "work": "veryGood 1.5, 2/2 agree [chinese 1, japanese 2]"
         }
       },
-      "tone": "hard",
+      "tone": "mixed",
       "year": 2027
     },
     {
@@ -1164,15 +1042,15 @@
           "avoid": [],
           "good": [
             "work",
+            "money",
             "love",
             "health",
             "travel"
           ],
           "mixed": [],
           "none": [],
-          "result": "good 0.22, 2/3 agree [chinese 1.67, thaiIndian -2, western 1]",
+          "result": "veryGood 0.66, 3/4 agree [chinese 1.64, japanese 2, thaiIndian -2, western 1]",
           "split": [
-            "money",
             "study",
             "home"
           ]
@@ -1180,8 +1058,8 @@
         "topics": {
           "health": "veryGood 1.25, 2/2 agree [chinese 1.5, western 1]",
           "home": "split -0.25, 1/2 agree [chinese 1.5, thaiIndian -2]",
-          "love": "veryGood 1.67, 1/1 agree [chinese 1.67]",
-          "money": "split 0, 1/2 agree [chinese 2, thaiIndian -2]",
+          "love": "veryGood 1.75, 2/2 agree [chinese 1.5, japanese 2]",
+          "money": "veryGood 0.67, 2/3 agree [chinese 2, japanese 2, thaiIndian -2]",
           "study": "split 0, 1/2 agree [chinese 2, thaiIndian -2]",
           "travel": "veryGood 1.5, 1/1 agree [chinese 1.5]",
           "work": "veryGood 1.5, 1/1 agree [chinese 1.5]"
@@ -1295,17 +1173,17 @@
             "travel"
           ],
           "none": [],
-          "result": "avoid -0.48, 1/3 agree [chinese -0.19, thaiIndian -2, western 0.75]",
+          "result": "avoid -0.49, 1/4 agree [chinese -0.21, japanese 0, thaiIndian -2, western 0.75]",
           "split": []
         },
         "topics": {
           "health": "veryGood 0.75, 1/2 agree [chinese -0.5, western 2]",
-          "home": "avoid -0.44, 1/3 agree [chinese -0.33, thaiIndian -2, western 1]",
+          "home": "avoid -0.5, 2/4 agree [chinese -0.5, japanese 0, thaiIndian -2, western 1]",
           "love": "mixed 0, 2/2 agree [chinese 0, western 0]",
           "money": "avoid -1.25, 2/3 agree [chinese -0.5, thaiIndian -2, western 0]",
           "study": "avoid -1, 1/2 agree [chinese 0, thaiIndian -2]",
           "travel": "mixed 0, 1/1 agree [chinese 0]",
-          "work": "mixed 0, 1/1 agree [chinese 0]"
+          "work": "mixed 0, 2/2 agree [chinese 0, japanese 0]"
         }
       },
       "tone": "hard",
@@ -1414,7 +1292,7 @@
             "travel"
           ],
           "none": [],
-          "result": "veryGood 0.57, 2/3 agree [chinese 0, thaiIndian 0.2, western 1.5]",
+          "result": "veryGood 0.66, 3/4 agree [chinese -0.07, japanese 1, thaiIndian 0.2, western 1.5]",
           "split": [
             "home"
           ]
@@ -1426,7 +1304,7 @@
           "money": "avoid -0.75, 2/2 agree [chinese -0.5, thaiIndian -1]",
           "study": "avoid -0.5, 1/2 agree [chinese 0, thaiIndian -1]",
           "travel": "mixed 0, 1/1 agree [chinese 0]",
-          "work": "veryGood 1, 1/2 agree [chinese 0, thaiIndian 2]"
+          "work": "veryGood 0.83, 2/3 agree [chinese -0.5, japanese 1, thaiIndian 2]"
         }
       },
       "tone": "good",
@@ -1534,25 +1412,24 @@
             "work",
             "love",
             "health",
-            "travel"
-          ],
-          "mixed": [
+            "travel",
             "study"
           ],
+          "mixed": [],
           "none": [],
-          "result": "mixed 0.09, 1/3 agree [chinese 0.41, thaiIndian 0.2, western -0.33]",
+          "result": "mixed 0.06, 2/4 agree [chinese 0.57, japanese -0.2, thaiIndian 0.2, western -0.33]",
           "split": [
             "home"
           ]
         },
         "topics": {
-          "health": "veryGood 1, 1/3 agree [chinese 0, thaiIndian 2, western 0]",
+          "health": "veryGood 0.5, 2/4 agree [chinese 0.5, japanese -1, thaiIndian 2, western 0]",
           "home": "split 0, 1/3 agree [chinese 1, thaiIndian -1, western 0]",
-          "love": "veryGood 0.67, 1/1 agree [chinese 0.67]",
-          "money": "avoid -0.5, 1/2 agree [chinese 0, thaiIndian -1]",
-          "study": "mixed -0.16, 0/2 agree [chinese 0.67, thaiIndian -1]",
+          "love": "veryGood 0.75, 2/2 agree [chinese 0.5, japanese 1]",
+          "money": "avoid -0.5, 2/3 agree [chinese 0.5, japanese -1, thaiIndian -1]",
+          "study": "good 0.17, 2/3 agree [chinese 0.5, japanese 1, thaiIndian -1]",
           "travel": "veryGood 0.5, 1/1 agree [chinese 0.5]",
-          "work": "good 0.33, 1/3 agree [chinese 0, thaiIndian 2, western -1]"
+          "work": "good 0.13, 2/4 agree [chinese 0.5, japanese -1, thaiIndian 2, western -1]"
         }
       },
       "tone": "mixed",
@@ -1655,8 +1532,7 @@
       "together": {
         "overall": {
           "avoid": [
-            "money",
-            "home"
+            "money"
           ],
           "good": [
             "work",
@@ -1667,22 +1543,23 @@
             "love"
           ],
           "none": [],
-          "result": "mixed 0.04, 2/3 agree [chinese -0.07, thaiIndian 0.2, western 0]",
+          "result": "good 0.12, 2/4 agree [chinese -0.21, japanese 0.5, thaiIndian 0.2, western 0]",
           "split": [
-            "study"
+            "study",
+            "home"
           ]
         },
         "topics": {
-          "health": "veryGood 1, 1/3 agree [chinese 0, thaiIndian 2, western 0]",
-          "home": "avoid -0.5, 1/3 agree [chinese 0, thaiIndian -1, western 0]",
+          "health": "veryGood 0.83, 2/4 agree [chinese -0.5, japanese 1, thaiIndian 2, western 0]",
+          "home": "split -0.17, 2/4 agree [chinese -0.5, japanese 1, thaiIndian -1, western 0]",
           "love": "mixed 0, 1/1 agree [chinese 0]",
-          "money": "avoid -0.66, 1/2 agree [chinese -0.33, thaiIndian -1]",
+          "money": "avoid -0.67, 2/3 agree [chinese 0, japanese -1, thaiIndian -1]",
           "study": "split -0.17, 2/3 agree [chinese -0.5, thaiIndian -1, western 1]",
           "travel": "veryGood 0.5, 1/2 agree [chinese 0, western 1]",
-          "work": "good 0.11, 2/3 agree [chinese 0.33, thaiIndian 2, western -2]"
+          "work": "good 0.25, 2/4 agree [chinese 0, japanese 1, thaiIndian 2, western -2]"
         }
       },
-      "tone": "mixed",
+      "tone": "good",
       "year": 2027
     },
     {
@@ -1787,25 +1664,24 @@
           "good": [
             "work",
             "health",
-            "travel"
+            "travel",
+            "study"
           ],
           "mixed": [
             "love"
           ],
           "none": [],
-          "result": "good 0.13, 2/3 agree [chinese -0.02, thaiIndian 0.2, western 0.2]",
-          "split": [
-            "study"
-          ]
+          "result": "good 0.38, 3/4 agree [chinese -0.21, japanese 1.33, thaiIndian 0.2, western 0.2]",
+          "split": []
         },
         "topics": {
           "health": "veryGood 0.75, 1/3 agree [chinese -0.5, thaiIndian 2, western 0]",
           "home": "avoid -0.75, 2/3 agree [chinese -0.5, thaiIndian -1, western 0]",
           "love": "mixed 0, 1/1 agree [chinese 0]",
           "money": "avoid -0.75, 2/2 agree [chinese -0.5, thaiIndian -1]",
-          "study": "split 0, 1/3 agree [chinese 0, thaiIndian -1, western 1]",
-          "travel": "veryGood 0.67, 2/2 agree [chinese 0.33, western 1]",
-          "work": "veryGood 0.67, 2/3 agree [chinese 1, thaiIndian 2, western -1]"
+          "study": "good 0.13, 2/4 agree [chinese -0.5, japanese 1, thaiIndian -1, western 1]",
+          "travel": "veryGood 0.67, 2/3 agree [chinese 0, japanese 1, western 1]",
+          "work": "veryGood 0.88, 3/4 agree [chinese 0.5, japanese 2, thaiIndian 2, western -1]"
         }
       },
       "tone": "good",
@@ -1916,23 +1792,22 @@
             "health",
             "travel"
           ],
-          "mixed": [
-            "money"
-          ],
+          "mixed": [],
           "none": [],
-          "result": "good 0.11, 2/3 agree [chinese 0.12, thaiIndian 0.2, western 0]",
+          "result": "good 0.39, 2/4 agree [chinese -0.14, japanese 1.5, thaiIndian 0.2, western 0]",
           "split": [
+            "money",
             "study"
           ]
         },
         "topics": {
           "health": "veryGood 0.75, 1/3 agree [chinese -0.5, thaiIndian 2, western 0]",
           "home": "avoid -0.75, 2/3 agree [chinese -0.5, thaiIndian -1, western 0]",
-          "love": "veryGood 0.67, 1/1 agree [chinese 0.67]",
-          "money": "mixed -0.33, 0/2 agree [chinese 0.33, thaiIndian -1]",
+          "love": "veryGood 1, 1/2 agree [chinese 0, japanese 2]",
+          "money": "split 0, 1/3 agree [chinese 0, japanese 1, thaiIndian -1]",
           "study": "split -0.17, 2/3 agree [chinese -0.5, thaiIndian -1, western 1]",
-          "travel": "veryGood 1, 2/2 agree [chinese 1, western 1]",
-          "work": "good 0.11, 2/3 agree [chinese 0.33, thaiIndian 2, western -2]"
+          "travel": "veryGood 1.17, 3/3 agree [chinese 0.5, japanese 2, western 1]",
+          "work": "good 0.25, 2/4 agree [chinese 0, japanese 1, thaiIndian 2, western -2]"
         }
       },
       "tone": "good",
@@ -2036,19 +1911,19 @@
       "together": {
         "overall": {
           "avoid": [
+            "money",
             "home"
           ],
           "good": [
             "love",
-            "health",
-            "travel"
+            "health"
           ],
           "mixed": [],
           "none": [],
-          "result": "mixed 0.05, 1/3 agree [chinese -0.33, thaiIndian 0.2, western 0.29]",
+          "result": "mixed -0.18, 1/4 agree [chinese -0.21, japanese -1, thaiIndian 0.2, western 0.29]",
           "split": [
             "work",
-            "money",
+            "travel",
             "study"
           ]
         },
@@ -2056,10 +1931,10 @@
           "health": "veryGood 1, 1/3 agree [chinese 0, thaiIndian 2, western 0]",
           "home": "avoid -0.75, 2/3 agree [chinese -0.5, thaiIndian -1, western 0]",
           "love": "veryGood 0.5, 1/2 agree [chinese 0, western 1]",
-          "money": "split -0.22, 2/3 agree [chinese -0.67, thaiIndian -1, western 1]",
+          "money": "avoid -0.37, 3/4 agree [chinese -0.5, japanese -1, thaiIndian -1, western 1]",
           "study": "split -0.17, 2/3 agree [chinese -0.5, thaiIndian -1, western 1]",
-          "travel": "good 0.34, 1/2 agree [chinese -0.33, western 1]",
-          "work": "split -0.11, 1/3 agree [chinese -0.33, thaiIndian 2, western -2]"
+          "travel": "split 0, 1/3 agree [chinese 0, japanese -1, western 1]",
+          "work": "split -0.25, 2/4 agree [chinese 0, japanese -1, thaiIndian 2, western -2]"
         }
       },
       "tone": "mixed",
@@ -2171,19 +2046,19 @@
             "home"
           ],
           "none": [],
-          "result": "good 0.32, 3/3 agree [chinese 0.57, thaiIndian 0.2, western 0.2]",
+          "result": "good 0.37, 4/4 agree [chinese 0.57, japanese 0.5, thaiIndian 0.2, western 0.2]",
           "split": [
             "money"
           ]
         },
         "topics": {
-          "health": "veryGood 1, 1/3 agree [chinese 0, thaiIndian 2, western 0]",
+          "health": "veryGood 0.5, 2/4 agree [chinese 0.5, japanese -1, thaiIndian 2, western 0]",
           "home": "mixed -0.25, 1/3 agree [chinese 0.5, thaiIndian -1, western 0]",
           "love": "veryGood 0.5, 1/1 agree [chinese 0.5]",
           "money": "split 0, 1/2 agree [chinese 1, thaiIndian -1]",
           "study": "good 0.17, 2/3 agree [chinese 0.5, thaiIndian -1, western 1]",
           "travel": "veryGood 0.75, 2/2 agree [chinese 0.5, western 1]",
-          "work": "veryGood 0.67, 2/3 agree [chinese 1, thaiIndian 2, western -1]"
+          "work": "veryGood 0.88, 3/4 agree [chinese 0.5, japanese 2, thaiIndian 2, western -1]"
         }
       },
       "tone": "good",
@@ -2285,14 +2160,14 @@
           ],
           "mixed": [],
           "none": [],
-          "result": "veryGood 0.72, 2/3 agree [chinese 1.24, thaiIndian 0.2, western 0]",
+          "result": "veryGood 1.11, 3/4 agree [chinese 1.14, japanese 2, thaiIndian 0.2, western 0]",
           "split": []
         },
         "topics": {
           "health": "veryGood 1.5, 2/3 agree [chinese 1, thaiIndian 2, western 0]",
           "home": "good 0.25, 1/3 agree [chinese 1.5, thaiIndian -1, western 0]",
-          "love": "veryGood 1.33, 1/1 agree [chinese 1.33]",
-          "money": "good 0.17, 1/2 agree [chinese 1.33, thaiIndian -1]",
+          "love": "veryGood 1.5, 2/2 agree [chinese 1, japanese 2]",
+          "money": "veryGood 0.67, 2/3 agree [chinese 1, japanese 2, thaiIndian -1]",
           "study": "good 0.25, 1/2 agree [chinese 1.5, thaiIndian -1]",
           "travel": "veryGood 1, 1/1 agree [chinese 1]",
           "work": "veryGood 1.5, 2/2 agree [chinese 1, thaiIndian 2]"
@@ -2408,17 +2283,134 @@
           ],
           "mixed": [],
           "none": [],
-          "result": "veryGood 0.72, 2/3 agree [chinese 1.24, thaiIndian 0.2, western 0]",
+          "result": "veryGood 1.11, 3/4 agree [chinese 1.14, japanese 2, thaiIndian 0.2, western 0]",
           "split": []
         },
         "topics": {
           "health": "veryGood 1.5, 2/3 agree [chinese 1, thaiIndian 2, western 0]",
           "home": "good 0.25, 1/3 agree [chinese 1.5, thaiIndian -1, western 0]",
-          "love": "veryGood 1.33, 1/1 agree [chinese 1.33]",
-          "money": "good 0.17, 1/2 agree [chinese 1.33, thaiIndian -1]",
+          "love": "veryGood 1.5, 2/2 agree [chinese 1, japanese 2]",
+          "money": "veryGood 0.67, 2/3 agree [chinese 1, japanese 2, thaiIndian -1]",
           "study": "good 0.25, 1/2 agree [chinese 1.5, thaiIndian -1]",
           "travel": "veryGood 1, 1/1 agree [chinese 1]",
           "work": "veryGood 1.5, 2/2 agree [chinese 1, thaiIndian 2]"
+        }
+      },
+      "tone": "good",
+      "year": 2027
+    },
+    {
+      "arts": [
+        {
+          "art": "bazi",
+          "term": "เสาเดือน 癸卯 (月柱) เดือนจีนเริ่มราววันที่ 6",
+          "text": "ต้นเดือนเด่นเรื่องความคิดสร้างสรรค์ ความสุขใจ และสุขภาพที่ดีขึ้น ปลายเดือนเด่นเรื่องโอกาส รายได้เสริม และชีวิตสังคมที่คึกคัก ทั้งสองช่วงไปได้ดี ระวังเรื่องงาน มีคนช่วยในเรื่องบ้านและคู่ครอง เรื่องงาน และเรื่องครอบครัวและผู้ใหญ่",
+          "title": "เรื่องฝีมือมาก่อน แล้วตามด้วยเรื่องโอกาส",
+          "tone": "good",
+          "topics": {
+            "health": 1,
+            "home": 1,
+            "love": 1,
+            "money": 2,
+            "study": 2,
+            "travel": 1,
+            "work": 1
+          }
+        },
+        {
+          "art": "vedic",
+          "term": "มหาทศาดาวพฤหัสบดี อันตรทศาแรก (ดาวพฤหัสบดี) (วิมโศตรี)",
+          "text": "ไปจนถึง 19 เม.ย. 2027 ระวังได้คำแนะนำผิดๆ หรือมั่นใจเกินไป หาผู้ใหญ่ดีๆ สักคนไว้ปรึกษา และเป็นแบบนั้นให้คนอื่นด้วย",
+          "title": "ช่วงการเติบโตและการเรียนรู้",
+          "tone": "hard",
+          "topics": {
+            "home": -2,
+            "money": -2,
+            "study": -2
+          }
+        },
+        {
+          "art": "western",
+          "term": "ดาวพฤหัสบดีจรทำมุมโยคกับลัคนาของคุณ (ดาวจร)",
+          "text": "ช่วงเติบโตและมีโชค เปิดโอกาสให้ภาพแรกที่คนเห็นของคุณ และกำลังแรงขึ้น",
+          "title": "เรื่องที่เด่น: ภาพแรกที่คนเห็น",
+          "tone": "good",
+          "topics": {
+            "health": 1
+          }
+        },
+        {
+          "art": "ninestar",
+          "term": "ดาวของคุณอยู่ช่องตะวันตกในผังของเดือน",
+          "text": "เงินและความสนุกมาง่ายขึ้น และมีโอกาสเรื่องความรัก สนุกได้ แต่คุมการใช้เงินไว้",
+          "title": "ช่วงเก็บเกี่ยวและความสนุก",
+          "tone": "good",
+          "topics": {
+            "love": 2,
+            "money": 2
+          }
+        },
+        {
+          "art": "ziwei",
+          "term": "ตำหนักประจำเดือน (流月) 命宮 ตำหนักชีวิต นับตามเดือนจันทรคติ",
+          "text": "มีวันดี 8 วัน และไม่มีวันที่ต้องระวัง",
+          "title": "เดือนนี้ตัวคุณเองคือศูนย์กลาง เป็นช่วงตั้งทิศทางของตัวเองและเริ่มต้นใหม่",
+          "tone": "good",
+          "topics": {
+            "health": 2,
+            "home": 2,
+            "love": 2,
+            "money": 2,
+            "study": 2,
+            "travel": 2,
+            "work": 2
+          }
+        },
+        {
+          "art": "numerology",
+          "term": "เลขเดือนส่วนตัว 6",
+          "text": "",
+          "title": "เดือนนี้เหมาะจะใส่ใจบ้าน ครอบครัว และหน้าที่",
+          "tone": "neutral"
+        },
+        {
+          "art": "thai",
+          "term": "ดาวจร: ดาวเสาร์ในราศีมีน กุมดาวอังคาร และดาวพุธของคุณ",
+          "text": "11 ถึง 19 มี.ค. 2027 มีความเคลื่อนไหวเรื่องคู่ครอง ความสูญเสีย การเงิน และบุตร",
+          "title": "เรื่องคู่ครอง ความสูญเสีย และการเงินมีความเคลื่อนไหว",
+          "tone": "neutral"
+        }
+      ],
+      "good": 4,
+      "hard": 1,
+      "label": "มีนาคม 2027",
+      "month": 3,
+      "together": {
+        "overall": {
+          "avoid": [],
+          "good": [
+            "work",
+            "money",
+            "love",
+            "health",
+            "travel"
+          ],
+          "mixed": [],
+          "none": [],
+          "result": "veryGood 0.66, 3/4 agree [chinese 1.64, japanese 2, thaiIndian -2, western 1]",
+          "split": [
+            "study",
+            "home"
+          ]
+        },
+        "topics": {
+          "health": "veryGood 1.25, 2/2 agree [chinese 1.5, western 1]",
+          "home": "split -0.25, 1/2 agree [chinese 1.5, thaiIndian -2]",
+          "love": "veryGood 1.75, 2/2 agree [chinese 1.5, japanese 2]",
+          "money": "veryGood 0.67, 2/3 agree [chinese 2, japanese 2, thaiIndian -2]",
+          "study": "split 0, 1/2 agree [chinese 2, thaiIndian -2]",
+          "travel": "veryGood 1.5, 1/1 agree [chinese 1.5]",
+          "work": "veryGood 1.5, 1/1 agree [chinese 1.5]"
         }
       },
       "tone": "good",
@@ -2527,7 +2519,7 @@
             "travel"
           ],
           "none": [],
-          "result": "veryGood 0.57, 2/3 agree [chinese 0, thaiIndian 0.2, western 1.5]",
+          "result": "veryGood 0.66, 3/4 agree [chinese -0.07, japanese 1, thaiIndian 0.2, western 1.5]",
           "split": [
             "home"
           ]
@@ -2539,131 +2531,7 @@
           "money": "avoid -0.75, 2/2 agree [chinese -0.5, thaiIndian -1]",
           "study": "avoid -0.5, 1/2 agree [chinese 0, thaiIndian -1]",
           "travel": "mixed 0, 1/1 agree [chinese 0]",
-          "work": "veryGood 1, 1/2 agree [chinese 0, thaiIndian 2]"
-        }
-      },
-      "tone": "good",
-      "year": 2027
-    },
-    {
-      "arts": [
-        {
-          "art": "bazi",
-          "term": "เสาเดือน 辛亥 (月柱) เดือนจีนเริ่มราววันที่ 6",
-          "text": "ต้นเดือนเด่นเรื่องเพื่อน หุ้นส่วน และการแข่งขันพอดีๆ ช่วงนี้ต้องออกแรงมากกว่าปกติ ปลายเดือนเด่นเรื่องไอเดียใหม่และการหลุดจากกิจวัตรเดิม ช่วงนี้ไปได้ดี ระวังเรื่องลูกและแผนข้างหน้า",
-          "title": "เรื่องเพื่อนมาก่อน แล้วตามด้วยเรื่องไอเดียใหม่",
-          "tone": "mixed",
-          "topics": {
-            "health": 0,
-            "home": 0,
-            "love": 0,
-            "money": 0,
-            "study": 0,
-            "travel": 0,
-            "work": 0
-          }
-        },
-        {
-          "art": "vedic",
-          "term": "มหาทศาดาวพฤหัสบดี อันตรทศาดาวเสาร์ (วิมโศตรี)",
-          "text": "ไปจนถึง 30 ต.ค. 2029 จะได้ความอดทน ความมั่นคง และผลงานที่อยู่ได้นาน เลือกงานระยะยาว แล้วทำต่อเนื่องไปเรื่อยๆ",
-          "title": "ช่วงการเติบโตและการเรียนรู้ มีเรื่องงานหนักที่อยู่ได้นานแทรกเข้ามา",
-          "tone": "mixed",
-          "topics": {
-            "health": 2,
-            "home": -1,
-            "money": -1,
-            "study": -1,
-            "work": 2
-          }
-        },
-        {
-          "art": "western",
-          "term": "ดาวยูเรนัสจรกุมดาวจันทร์ของคุณ, ดาวยูเรนัสจรทำมุมโยคกับดาวพุธของคุณ และดาวยูเรนัสจรทำมุมจตุโกณกับจุดกลางฟ้า (จุดการงาน)ของคุณ (ดาวจร)",
-          "text": "คลื่นความเปลี่ยนแปลงกะทันหัน มาตกตรงที่ความรู้สึกของคุณ แต่เริ่มจางลงแล้ว คลื่นความเปลี่ยนแปลงกะทันหัน เปิดโอกาสให้ความคิดของคุณ แต่เริ่มจางลงแล้ว คลื่นความเปลี่ยนแปลงกะทันหัน กดดันภาพลักษณ์ในสายตาคนอื่นของคุณ แต่เริ่มจางลงแล้ว",
-          "title": "เรื่องที่เด่น: ความรู้สึก ความคิด และภาพลักษณ์ในสายตาคนอื่น",
-          "tone": "mixed",
-          "topics": {
-            "health": 0,
-            "home": 0,
-            "study": 1,
-            "travel": 1,
-            "work": -1
-          }
-        },
-        {
-          "art": "ninestar",
-          "term": "ดาวของคุณอยู่ช่องตะวันตกเฉียงเหนือในผังของเดือน",
-          "text": "งานเพิ่มขึ้นและผู้ใหญ่เห็นความพยายามของคุณ เดินหน้าได้ แต่ระวังทำงานหนักเกินไป",
-          "title": "ช่วงงานยุ่งและได้ผล",
-          "tone": "good",
-          "topics": {
-            "health": -1,
-            "work": 2
-          }
-        },
-        {
-          "art": "ziwei",
-          "term": "ตำหนักประจำเดือน (流月) 財帛 ตำหนักทรัพย์ นับตามเดือนจันทรคติ",
-          "text": "มีวันดี 3 วัน และมีวันที่ต้องระวัง 2 วัน",
-          "title": "เดือนนี้เรื่องเงินและการหารายได้เด่นขึ้นมา",
-          "tone": "good",
-          "topics": {
-            "health": 1,
-            "home": 1,
-            "love": 1,
-            "money": 2,
-            "study": 1,
-            "travel": 1,
-            "work": 1
-          }
-        },
-        {
-          "art": "numerology",
-          "term": "เลขเดือนส่วนตัว 5",
-          "text": "",
-          "title": "เดือนนี้เหมาะจะเตรียมรับความเปลี่ยนแปลง การเคลื่อนไหว และคนรู้จักใหม่",
-          "tone": "neutral"
-        },
-        {
-          "art": "thai",
-          "term": "ดาวจร: ดาวพฤหัสบดีในราศีกันย์ เล็งดาวอังคาร และดาวพุธของคุณ ดาวเสาร์ในราศีมีน กุมดาวอังคาร และดาวพุธของคุณ ดาวเกตุในราศีมีน กุมดาวอังคาร และดาวพุธของคุณ",
-          "text": "13 ถึง 21 พ.ย. 2027 มีความเคลื่อนไหวเรื่องคู่ครอง ความสูญเสีย การเงิน และบุตร",
-          "title": "เรื่องคู่ครอง ความสูญเสีย และการเงินมีความเคลื่อนไหว",
-          "tone": "neutral"
-        }
-      ],
-      "good": 2,
-      "hard": 0,
-      "label": "พฤศจิกายน 2027",
-      "month": 11,
-      "together": {
-        "overall": {
-          "avoid": [],
-          "good": [
-            "work",
-            "love",
-            "health",
-            "travel",
-            "study"
-          ],
-          "mixed": [
-            "home"
-          ],
-          "none": [],
-          "result": "good 0.32, 3/3 agree [chinese 0.57, thaiIndian 0.2, western 0.2]",
-          "split": [
-            "money"
-          ]
-        },
-        "topics": {
-          "health": "veryGood 1, 1/3 agree [chinese 0, thaiIndian 2, western 0]",
-          "home": "mixed -0.25, 1/3 agree [chinese 0.5, thaiIndian -1, western 0]",
-          "love": "veryGood 0.5, 1/1 agree [chinese 0.5]",
-          "money": "split 0, 1/2 agree [chinese 1, thaiIndian -1]",
-          "study": "good 0.17, 2/3 agree [chinese 0.5, thaiIndian -1, western 1]",
-          "travel": "veryGood 0.75, 2/2 agree [chinese 0.5, western 1]",
-          "work": "veryGood 0.67, 2/3 agree [chinese 1, thaiIndian 2, western -1]"
+          "work": "veryGood 0.83, 2/3 agree [chinese -0.5, japanese 1, thaiIndian 2]"
         }
       },
       "tone": "good",
@@ -2880,15 +2748,15 @@
             "study"
           ],
           "good": [
-            "work",
             "health"
           ],
           "mixed": [
             "love"
           ],
           "none": [],
-          "result": "avoid -0.69, 1/3 agree [chinese -0.28, thaiIndian -2, western 0.2]",
+          "result": "avoid -0.73, 2/4 agree [chinese -0.14, japanese -1, thaiIndian -2, western 0.2]",
           "split": [
+            "work",
             "home"
           ]
         },
@@ -2896,10 +2764,10 @@
           "health": "good 0.25, 1/2 agree [chinese -0.5, western 1]",
           "home": "split -0.33, 1/3 agree [chinese 0, thaiIndian -2, western 1]",
           "love": "mixed 0, 1/1 agree [chinese 0]",
-          "money": "avoid -1.16, 1/2 agree [chinese -0.33, thaiIndian -2]",
+          "money": "avoid -1, 2/3 agree [chinese 0, japanese -1, thaiIndian -2]",
           "study": "avoid -1.17, 3/3 agree [chinese -0.5, thaiIndian -2, western -1]",
-          "travel": "avoid -0.66, 1/2 agree [chinese -0.33, western -1]",
-          "work": "good 0.34, 1/2 agree [chinese -0.33, western 1]"
+          "travel": "avoid -0.67, 2/3 agree [chinese 0, japanese -1, western -1]",
+          "work": "split 0, 1/3 agree [chinese 0, japanese -1, western 1]"
         }
       },
       "tone": "hard",
@@ -3010,132 +2878,17 @@
             "travel"
           ],
           "none": [],
-          "result": "avoid -0.48, 1/3 agree [chinese -0.19, thaiIndian -2, western 0.75]",
+          "result": "avoid -0.49, 1/4 agree [chinese -0.21, japanese 0, thaiIndian -2, western 0.75]",
           "split": []
         },
         "topics": {
           "health": "veryGood 0.75, 1/2 agree [chinese -0.5, western 2]",
-          "home": "avoid -0.44, 1/3 agree [chinese -0.33, thaiIndian -2, western 1]",
+          "home": "avoid -0.5, 2/4 agree [chinese -0.5, japanese 0, thaiIndian -2, western 1]",
           "love": "mixed 0, 2/2 agree [chinese 0, western 0]",
           "money": "avoid -1.25, 2/3 agree [chinese -0.5, thaiIndian -2, western 0]",
           "study": "avoid -1, 1/2 agree [chinese 0, thaiIndian -2]",
           "travel": "mixed 0, 1/1 agree [chinese 0]",
-          "work": "mixed 0, 1/1 agree [chinese 0]"
-        }
-      },
-      "tone": "hard",
-      "year": 2027
-    },
-    {
-      "arts": [
-        {
-          "art": "bazi",
-          "term": "เสาเดือน 壬寅 (月柱) เดือนจีนเริ่มราววันที่ 6",
-          "text": "ต้นเดือนเด่นเรื่องไอเดียใหม่และการหลุดจากกิจวัตรเดิม ปลายเดือนเด่นเรื่องรายได้ที่มั่นคงและความรับผิดชอบ ทั้งสองช่วงไปได้ดี ระวังเรื่องลูกและแผนข้างหน้า",
-          "title": "เรื่องไอเดียใหม่มาก่อน แล้วตามด้วยเรื่องเงินประจำ",
-          "tone": "good",
-          "topics": {
-            "health": 1,
-            "home": 1,
-            "love": 1,
-            "money": 2,
-            "study": 2,
-            "travel": 1,
-            "work": 1
-          }
-        },
-        {
-          "art": "vedic",
-          "term": "มหาทศาดาวพฤหัสบดี อันตรทศาแรก (ดาวพฤหัสบดี) (วิมโศตรี)",
-          "text": "ไปจนถึง 19 เม.ย. 2027 ระวังได้คำแนะนำผิดๆ หรือมั่นใจเกินไป หาผู้ใหญ่ดีๆ สักคนไว้ปรึกษา และเป็นแบบนั้นให้คนอื่นด้วย",
-          "title": "ช่วงการเติบโตและการเรียนรู้",
-          "tone": "hard",
-          "topics": {
-            "home": -2,
-            "money": -2,
-            "study": -2
-          }
-        },
-        {
-          "art": "western",
-          "term": "ไม่มีดาวเดินช้าทำมุมใกล้กับดาวส่วนตัวของคุณ",
-          "text": "ไม่มีแรงใหญ่จากข้างนอกมากระทบ เดือนนี้จึงไปตามแรงของคุณเอง",
-          "title": "เดือนที่นิ่ง",
-          "tone": "neutral",
-          "topics": {}
-        },
-        {
-          "art": "ninestar",
-          "term": "ดาวของคุณอยู่ช่องตะวันตกเฉียงเหนือในผังของเดือน",
-          "text": "งานเพิ่มขึ้นและผู้ใหญ่เห็นความพยายามของคุณ เดินหน้าได้ แต่ระวังทำงานหนักเกินไป",
-          "title": "ช่วงงานยุ่งและได้ผล",
-          "tone": "good",
-          "topics": {
-            "health": -1,
-            "work": 2
-          }
-        },
-        {
-          "art": "ziwei",
-          "term": "ตำหนักประจำเดือน (流月) 兄弟 ตำหนักพี่น้อง นับตามเดือนจันทรคติ",
-          "text": "มีวันดี 2 วัน และมีวันที่ต้องระวัง 1 วัน",
-          "title": "เดือนนี้เรื่องพี่น้อง หุ้นส่วน และเงินหมุนเวียนเด่นขึ้นมา",
-          "tone": "good",
-          "topics": {
-            "health": 1,
-            "home": 2,
-            "love": 1,
-            "money": 1,
-            "study": 1,
-            "travel": 1,
-            "work": 1
-          }
-        },
-        {
-          "art": "numerology",
-          "term": "เลขเดือนส่วนตัว 5",
-          "text": "",
-          "title": "เดือนนี้เหมาะจะเตรียมรับความเปลี่ยนแปลง การเคลื่อนไหว และคนรู้จักใหม่",
-          "tone": "neutral"
-        },
-        {
-          "art": "thai",
-          "term": "ดาวจร: ดาวเกตุในราศีสิงห์ เล็งดาวเสาร์ของคุณ ดาวอังคารในราศีสิงห์ เล็งดาวเสาร์ของคุณ",
-          "text": "9 ถึง 17 ก.พ. 2027 มีความเคลื่อนไหวเรื่องโชคลาภ และการงาน",
-          "title": "เรื่องโชคลาภ และการงานมีความเคลื่อนไหว",
-          "tone": "neutral"
-        }
-      ],
-      "good": 3,
-      "hard": 1,
-      "label": "กุมภาพันธ์ 2027",
-      "month": 2,
-      "together": {
-        "overall": {
-          "avoid": [],
-          "good": [
-            "work",
-            "love",
-            "health",
-            "travel"
-          ],
-          "mixed": [],
-          "none": [],
-          "result": "avoid -0.41, 1/2 agree [chinese 1.17, thaiIndian -2]",
-          "split": [
-            "money",
-            "study",
-            "home"
-          ]
-        },
-        "topics": {
-          "health": "good 0.33, 1/1 agree [chinese 0.33]",
-          "home": "split -0.25, 1/2 agree [chinese 1.5, thaiIndian -2]",
-          "love": "veryGood 1, 1/1 agree [chinese 1]",
-          "money": "split -0.25, 1/2 agree [chinese 1.5, thaiIndian -2]",
-          "study": "split -0.25, 1/2 agree [chinese 1.5, thaiIndian -2]",
-          "travel": "veryGood 1, 1/1 agree [chinese 1]",
-          "work": "veryGood 1.33, 1/1 agree [chinese 1.33]"
+          "work": "mixed 0, 2/2 agree [chinese 0, japanese 0]"
         }
       },
       "tone": "hard",
@@ -3242,15 +2995,15 @@
             "study"
           ],
           "good": [
-            "work",
             "health"
           ],
           "mixed": [
             "love"
           ],
           "none": [],
-          "result": "avoid -0.69, 1/3 agree [chinese -0.28, thaiIndian -2, western 0.2]",
+          "result": "avoid -0.73, 2/4 agree [chinese -0.14, japanese -1, thaiIndian -2, western 0.2]",
           "split": [
+            "work",
             "home"
           ]
         },
@@ -3258,10 +3011,10 @@
           "health": "good 0.25, 1/2 agree [chinese -0.5, western 1]",
           "home": "split -0.33, 1/3 agree [chinese 0, thaiIndian -2, western 1]",
           "love": "mixed 0, 1/1 agree [chinese 0]",
-          "money": "avoid -1.16, 1/2 agree [chinese -0.33, thaiIndian -2]",
+          "money": "avoid -1, 2/3 agree [chinese 0, japanese -1, thaiIndian -2]",
           "study": "avoid -1.17, 3/3 agree [chinese -0.5, thaiIndian -2, western -1]",
-          "travel": "avoid -0.66, 1/2 agree [chinese -0.33, western -1]",
-          "work": "good 0.34, 1/2 agree [chinese -0.33, western 1]"
+          "travel": "avoid -0.67, 2/3 agree [chinese 0, japanese -1, western -1]",
+          "work": "split 0, 1/3 agree [chinese 0, japanese -1, western 1]"
         }
       },
       "tone": "hard",
@@ -3357,29 +3110,29 @@
           "good": [
             "work",
             "love",
-            "health",
             "travel"
           ],
           "mixed": [],
           "none": [],
-          "result": "avoid -0.41, 1/2 agree [chinese 1.17, thaiIndian -2]",
+          "result": "split -0.1, 2/3 agree [chinese 1.21, japanese 0.5, thaiIndian -2]",
           "split": [
             "money",
+            "health",
             "study",
             "home"
           ]
         },
         "topics": {
-          "health": "good 0.33, 1/1 agree [chinese 0.33]",
+          "health": "split 0, 1/2 agree [chinese 1, japanese -1]",
           "home": "split -0.25, 1/2 agree [chinese 1.5, thaiIndian -2]",
           "love": "veryGood 1, 1/1 agree [chinese 1]",
           "money": "split -0.25, 1/2 agree [chinese 1.5, thaiIndian -2]",
           "study": "split -0.25, 1/2 agree [chinese 1.5, thaiIndian -2]",
           "travel": "veryGood 1, 1/1 agree [chinese 1]",
-          "work": "veryGood 1.33, 1/1 agree [chinese 1.33]"
+          "work": "veryGood 1.5, 2/2 agree [chinese 1, japanese 2]"
         }
       },
-      "tone": "hard",
+      "tone": "mixed",
       "year": 2027
     },
     {
@@ -3473,15 +3226,15 @@
           "avoid": [],
           "good": [
             "work",
+            "money",
             "love",
             "health",
             "travel"
           ],
           "mixed": [],
           "none": [],
-          "result": "good 0.22, 2/3 agree [chinese 1.67, thaiIndian -2, western 1]",
+          "result": "veryGood 0.66, 3/4 agree [chinese 1.64, japanese 2, thaiIndian -2, western 1]",
           "split": [
-            "money",
             "study",
             "home"
           ]
@@ -3489,8 +3242,8 @@
         "topics": {
           "health": "veryGood 1.25, 2/2 agree [chinese 1.5, western 1]",
           "home": "split -0.25, 1/2 agree [chinese 1.5, thaiIndian -2]",
-          "love": "veryGood 1.67, 1/1 agree [chinese 1.67]",
-          "money": "split 0, 1/2 agree [chinese 2, thaiIndian -2]",
+          "love": "veryGood 1.75, 2/2 agree [chinese 1.5, japanese 2]",
+          "money": "veryGood 0.67, 2/3 agree [chinese 2, japanese 2, thaiIndian -2]",
           "study": "split 0, 1/2 agree [chinese 2, thaiIndian -2]",
           "travel": "veryGood 1.5, 1/1 agree [chinese 1.5]",
           "work": "veryGood 1.5, 1/1 agree [chinese 1.5]"
@@ -3604,17 +3357,17 @@
             "travel"
           ],
           "none": [],
-          "result": "avoid -0.48, 1/3 agree [chinese -0.19, thaiIndian -2, western 0.75]",
+          "result": "avoid -0.49, 1/4 agree [chinese -0.21, japanese 0, thaiIndian -2, western 0.75]",
           "split": []
         },
         "topics": {
           "health": "veryGood 0.75, 1/2 agree [chinese -0.5, western 2]",
-          "home": "avoid -0.44, 1/3 agree [chinese -0.33, thaiIndian -2, western 1]",
+          "home": "avoid -0.5, 2/4 agree [chinese -0.5, japanese 0, thaiIndian -2, western 1]",
           "love": "mixed 0, 2/2 agree [chinese 0, western 0]",
           "money": "avoid -1.25, 2/3 agree [chinese -0.5, thaiIndian -2, western 0]",
           "study": "avoid -1, 1/2 agree [chinese 0, thaiIndian -2]",
           "travel": "mixed 0, 1/1 agree [chinese 0]",
-          "work": "mixed 0, 1/1 agree [chinese 0]"
+          "work": "mixed 0, 2/2 agree [chinese 0, japanese 0]"
         }
       },
       "tone": "hard",
@@ -3723,7 +3476,7 @@
             "travel"
           ],
           "none": [],
-          "result": "veryGood 0.57, 2/3 agree [chinese 0, thaiIndian 0.2, western 1.5]",
+          "result": "veryGood 0.66, 3/4 agree [chinese -0.07, japanese 1, thaiIndian 0.2, western 1.5]",
           "split": [
             "home"
           ]
@@ -3735,7 +3488,7 @@
           "money": "avoid -0.75, 2/2 agree [chinese -0.5, thaiIndian -1]",
           "study": "avoid -0.5, 1/2 agree [chinese 0, thaiIndian -1]",
           "travel": "mixed 0, 1/1 agree [chinese 0]",
-          "work": "veryGood 1, 1/2 agree [chinese 0, thaiIndian 2]"
+          "work": "veryGood 0.83, 2/3 agree [chinese -0.5, japanese 1, thaiIndian 2]"
         }
       },
       "tone": "good",
@@ -3843,25 +3596,24 @@
             "work",
             "love",
             "health",
-            "travel"
-          ],
-          "mixed": [
+            "travel",
             "study"
           ],
+          "mixed": [],
           "none": [],
-          "result": "mixed 0.09, 1/3 agree [chinese 0.41, thaiIndian 0.2, western -0.33]",
+          "result": "mixed 0.06, 2/4 agree [chinese 0.57, japanese -0.2, thaiIndian 0.2, western -0.33]",
           "split": [
             "home"
           ]
         },
         "topics": {
-          "health": "veryGood 1, 1/3 agree [chinese 0, thaiIndian 2, western 0]",
+          "health": "veryGood 0.5, 2/4 agree [chinese 0.5, japanese -1, thaiIndian 2, western 0]",
           "home": "split 0, 1/3 agree [chinese 1, thaiIndian -1, western 0]",
-          "love": "veryGood 0.67, 1/1 agree [chinese 0.67]",
-          "money": "avoid -0.5, 1/2 agree [chinese 0, thaiIndian -1]",
-          "study": "mixed -0.16, 0/2 agree [chinese 0.67, thaiIndian -1]",
+          "love": "veryGood 0.75, 2/2 agree [chinese 0.5, japanese 1]",
+          "money": "avoid -0.5, 2/3 agree [chinese 0.5, japanese -1, thaiIndian -1]",
+          "study": "good 0.17, 2/3 agree [chinese 0.5, japanese 1, thaiIndian -1]",
           "travel": "veryGood 0.5, 1/1 agree [chinese 0.5]",
-          "work": "good 0.33, 1/3 agree [chinese 0, thaiIndian 2, western -1]"
+          "work": "good 0.13, 2/4 agree [chinese 0.5, japanese -1, thaiIndian 2, western -1]"
         }
       },
       "tone": "mixed",
@@ -3964,8 +3716,7 @@
       "together": {
         "overall": {
           "avoid": [
-            "money",
-            "home"
+            "money"
           ],
           "good": [
             "work",
@@ -3976,22 +3727,23 @@
             "love"
           ],
           "none": [],
-          "result": "mixed 0.04, 2/3 agree [chinese -0.07, thaiIndian 0.2, western 0]",
+          "result": "good 0.12, 2/4 agree [chinese -0.21, japanese 0.5, thaiIndian 0.2, western 0]",
           "split": [
-            "study"
+            "study",
+            "home"
           ]
         },
         "topics": {
-          "health": "veryGood 1, 1/3 agree [chinese 0, thaiIndian 2, western 0]",
-          "home": "avoid -0.5, 1/3 agree [chinese 0, thaiIndian -1, western 0]",
+          "health": "veryGood 0.83, 2/4 agree [chinese -0.5, japanese 1, thaiIndian 2, western 0]",
+          "home": "split -0.17, 2/4 agree [chinese -0.5, japanese 1, thaiIndian -1, western 0]",
           "love": "mixed 0, 1/1 agree [chinese 0]",
-          "money": "avoid -0.66, 1/2 agree [chinese -0.33, thaiIndian -1]",
+          "money": "avoid -0.67, 2/3 agree [chinese 0, japanese -1, thaiIndian -1]",
           "study": "split -0.17, 2/3 agree [chinese -0.5, thaiIndian -1, western 1]",
           "travel": "veryGood 0.5, 1/2 agree [chinese 0, western 1]",
-          "work": "good 0.11, 2/3 agree [chinese 0.33, thaiIndian 2, western -2]"
+          "work": "good 0.25, 2/4 agree [chinese 0, japanese 1, thaiIndian 2, western -2]"
         }
       },
-      "tone": "mixed",
+      "tone": "good",
       "year": 2027
     },
     {
@@ -4096,25 +3848,24 @@
           "good": [
             "work",
             "health",
-            "travel"
+            "travel",
+            "study"
           ],
           "mixed": [
             "love"
           ],
           "none": [],
-          "result": "good 0.13, 2/3 agree [chinese -0.02, thaiIndian 0.2, western 0.2]",
-          "split": [
-            "study"
-          ]
+          "result": "good 0.38, 3/4 agree [chinese -0.21, japanese 1.33, thaiIndian 0.2, western 0.2]",
+          "split": []
         },
         "topics": {
           "health": "veryGood 0.75, 1/3 agree [chinese -0.5, thaiIndian 2, western 0]",
           "home": "avoid -0.75, 2/3 agree [chinese -0.5, thaiIndian -1, western 0]",
           "love": "mixed 0, 1/1 agree [chinese 0]",
           "money": "avoid -0.75, 2/2 agree [chinese -0.5, thaiIndian -1]",
-          "study": "split 0, 1/3 agree [chinese 0, thaiIndian -1, western 1]",
-          "travel": "veryGood 0.67, 2/2 agree [chinese 0.33, western 1]",
-          "work": "veryGood 0.67, 2/3 agree [chinese 1, thaiIndian 2, western -1]"
+          "study": "good 0.13, 2/4 agree [chinese -0.5, japanese 1, thaiIndian -1, western 1]",
+          "travel": "veryGood 0.67, 2/3 agree [chinese 0, japanese 1, western 1]",
+          "work": "veryGood 0.88, 3/4 agree [chinese 0.5, japanese 2, thaiIndian 2, western -1]"
         }
       },
       "tone": "good",
@@ -4225,23 +3976,22 @@
             "health",
             "travel"
           ],
-          "mixed": [
-            "money"
-          ],
+          "mixed": [],
           "none": [],
-          "result": "good 0.11, 2/3 agree [chinese 0.12, thaiIndian 0.2, western 0]",
+          "result": "good 0.39, 2/4 agree [chinese -0.14, japanese 1.5, thaiIndian 0.2, western 0]",
           "split": [
+            "money",
             "study"
           ]
         },
         "topics": {
           "health": "veryGood 0.75, 1/3 agree [chinese -0.5, thaiIndian 2, western 0]",
           "home": "avoid -0.75, 2/3 agree [chinese -0.5, thaiIndian -1, western 0]",
-          "love": "veryGood 0.67, 1/1 agree [chinese 0.67]",
-          "money": "mixed -0.33, 0/2 agree [chinese 0.33, thaiIndian -1]",
+          "love": "veryGood 1, 1/2 agree [chinese 0, japanese 2]",
+          "money": "split 0, 1/3 agree [chinese 0, japanese 1, thaiIndian -1]",
           "study": "split -0.17, 2/3 agree [chinese -0.5, thaiIndian -1, western 1]",
-          "travel": "veryGood 1, 2/2 agree [chinese 1, western 1]",
-          "work": "good 0.11, 2/3 agree [chinese 0.33, thaiIndian 2, western -2]"
+          "travel": "veryGood 1.17, 3/3 agree [chinese 0.5, japanese 2, western 1]",
+          "work": "good 0.25, 2/4 agree [chinese 0, japanese 1, thaiIndian 2, western -2]"
         }
       },
       "tone": "good",
@@ -4345,19 +4095,19 @@
       "together": {
         "overall": {
           "avoid": [
+            "money",
             "home"
           ],
           "good": [
             "love",
-            "health",
-            "travel"
+            "health"
           ],
           "mixed": [],
           "none": [],
-          "result": "mixed 0.05, 1/3 agree [chinese -0.33, thaiIndian 0.2, western 0.29]",
+          "result": "mixed -0.18, 1/4 agree [chinese -0.21, japanese -1, thaiIndian 0.2, western 0.29]",
           "split": [
             "work",
-            "money",
+            "travel",
             "study"
           ]
         },
@@ -4365,10 +4115,10 @@
           "health": "veryGood 1, 1/3 agree [chinese 0, thaiIndian 2, western 0]",
           "home": "avoid -0.75, 2/3 agree [chinese -0.5, thaiIndian -1, western 0]",
           "love": "veryGood 0.5, 1/2 agree [chinese 0, western 1]",
-          "money": "split -0.22, 2/3 agree [chinese -0.67, thaiIndian -1, western 1]",
+          "money": "avoid -0.37, 3/4 agree [chinese -0.5, japanese -1, thaiIndian -1, western 1]",
           "study": "split -0.17, 2/3 agree [chinese -0.5, thaiIndian -1, western 1]",
-          "travel": "good 0.34, 1/2 agree [chinese -0.33, western 1]",
-          "work": "split -0.11, 1/3 agree [chinese -0.33, thaiIndian 2, western -2]"
+          "travel": "split 0, 1/3 agree [chinese 0, japanese -1, western 1]",
+          "work": "split -0.25, 2/4 agree [chinese 0, japanese -1, thaiIndian 2, western -2]"
         }
       },
       "tone": "mixed",
@@ -4480,19 +4230,19 @@
             "home"
           ],
           "none": [],
-          "result": "good 0.32, 3/3 agree [chinese 0.57, thaiIndian 0.2, western 0.2]",
+          "result": "good 0.37, 4/4 agree [chinese 0.57, japanese 0.5, thaiIndian 0.2, western 0.2]",
           "split": [
             "money"
           ]
         },
         "topics": {
-          "health": "veryGood 1, 1/3 agree [chinese 0, thaiIndian 2, western 0]",
+          "health": "veryGood 0.5, 2/4 agree [chinese 0.5, japanese -1, thaiIndian 2, western 0]",
           "home": "mixed -0.25, 1/3 agree [chinese 0.5, thaiIndian -1, western 0]",
           "love": "veryGood 0.5, 1/1 agree [chinese 0.5]",
           "money": "split 0, 1/2 agree [chinese 1, thaiIndian -1]",
           "study": "good 0.17, 2/3 agree [chinese 0.5, thaiIndian -1, western 1]",
           "travel": "veryGood 0.75, 2/2 agree [chinese 0.5, western 1]",
-          "work": "veryGood 0.67, 2/3 agree [chinese 1, thaiIndian 2, western -1]"
+          "work": "veryGood 0.88, 3/4 agree [chinese 0.5, japanese 2, thaiIndian 2, western -1]"
         }
       },
       "tone": "good",
@@ -4594,14 +4344,14 @@
           ],
           "mixed": [],
           "none": [],
-          "result": "veryGood 0.72, 2/3 agree [chinese 1.24, thaiIndian 0.2, western 0]",
+          "result": "veryGood 1.11, 3/4 agree [chinese 1.14, japanese 2, thaiIndian 0.2, western 0]",
           "split": []
         },
         "topics": {
           "health": "veryGood 1.5, 2/3 agree [chinese 1, thaiIndian 2, western 0]",
           "home": "good 0.25, 1/3 agree [chinese 1.5, thaiIndian -1, western 0]",
-          "love": "veryGood 1.33, 1/1 agree [chinese 1.33]",
-          "money": "good 0.17, 1/2 agree [chinese 1.33, thaiIndian -1]",
+          "love": "veryGood 1.5, 2/2 agree [chinese 1, japanese 2]",
+          "money": "veryGood 0.67, 2/3 agree [chinese 1, japanese 2, thaiIndian -1]",
           "study": "good 0.25, 1/2 agree [chinese 1.5, thaiIndian -1]",
           "travel": "veryGood 1, 1/1 agree [chinese 1]",
           "work": "veryGood 1.5, 2/2 agree [chinese 1, thaiIndian 2]"

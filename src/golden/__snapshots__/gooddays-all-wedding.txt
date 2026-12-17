@@ -1,8 +1,8 @@
 
 ==================== en, daytime only true ====================
 
-2027-01-01 wd5: Avoid score -0.6 (agree 0, against 4)
-  together: avoid -0.57, 2/4 agree [chinese -0.75×2, korean 0, thaiIndian -0.5×2, western -0.33] firm: ninestar
+2027-01-01 wd5: Avoid score -0.9 (agree 0, against 4)
+  together: avoid -0.86, 2/5 agree [chinese -0.33×2, japanese -2×2, korean 0, thaiIndian -0.5×2, western -0.33] firm: ninestar
   [bazi] Avoid -4.5 best 15:00–17:00 (甲申 hour: Yellow Path hour (金匮), suits Wedding); 17:00–19:00 (乙酉 hour: Yellow Path hour (天德), suits Wedding); 09:00–11:00 (辛巳 hour: Yellow Path hour (明堂), suits Wedding)
     + Day pillar 庚辰.
     + Almanac says suitable for Wedding.
@@ -50,7 +50,7 @@
     ! Atiganda yoga at sunrise: counted inauspicious.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
 2027-01-02 wd6: Avoid score -0.4 (agree 2, against 2)
-  together: avoid -0.43, 1/4 agree [chinese 0.25×2, korean 0, thaiIndian -1.5×2, western 0.33] firm: thai
+  together: avoid -0.4, 1/5 agree [chinese 0.33×2, japanese 0×2, korean 0, thaiIndian -1.5×2, western 0.33] firm: thai
   [bazi] Fair 2 best 07:00–09:00 (壬辰 hour: Yellow Path hour (司命), suits Wedding); 13:00–15:00 (乙未 hour: Yellow Path hour (明堂), suits Wedding); 19:00–21:00 (戊戌 hour: Yellow Path hour (金匮), suits Wedding)
     + Day pillar 辛巳.
     + Almanac says suitable for Wedding.
@@ -95,8 +95,8 @@
     ! Vishti (Bhadra) karana 00:00–15:54: no auspicious work in that time.
     ! Tara Bala: Vipat (danger) from your birth star, obstacles and losses; avoid new starts.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
-2027-01-03 wd0: Avoid score -1.6 (agree 0, against 6)
-  together: avoid -1.6, 3/4 agree [chinese -1.5×2, korean -2, thaiIndian -1.5×2, western 0] firm: bazi, thai, saju, flyingstars, ziwei
+2027-01-03 wd0: Avoid score -1.8 (agree 0, against 6)
+  together: avoid -1.8, 3/5 agree [chinese -2×2, japanese 0×2, korean -2, thaiIndian -1.5×2, western 0] firm: bazi, thai, saju, flyingstars, ziwei
   [bazi] Avoid -99 best 15:00–17:00 (戊申 hour: Yellow Path hour (青龙), suits Wedding); 17:00–19:00 (己酉 hour: Yellow Path hour (明堂), suits Wedding)
     + Day pillar 壬午.
     + Yellow Path day (司命).
@@ -140,7 +140,7 @@
     ! Krishna Ekadashi: late in the waning fortnight, weaker for weddings and house-warming.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
 2027-01-04 wd1: Avoid score -0.6 (agree 1, against 2)
-  together: avoid -0.62, 1/4 agree [chinese 0.25×2, korean 0, thaiIndian -1.5×2, western 0] firm: thai, thai
+  together: avoid -0.58, 1/5 agree [chinese 0.33×2, japanese 0×2, korean 0, thaiIndian -1.5×2, western 0] firm: thai, thai
   [bazi] Fair -1.2 best 19:00–21:00 (壬戌 hour: Yellow Path hour (青龙), suits Wedding); 09:00–11:00 (丁巳 hour: Yellow Path hour (玉堂), suits Wedding); 15:00–17:00 (庚申 hour: Yellow Path hour (司命), suits Wedding)
     + Day pillar 癸未.
     + Officer 危 Danger is a good officer.
@@ -181,8 +181,8 @@
     ! Shula yoga at sunrise: counted inauspicious.
     ! Tara Bala: Pratyak (obstruction) from your birth star, opposition and delays.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
-2027-01-05 wd2: Fair score 9.8 (agree 1, against 2)
-  together: mixed -0.17, 2/4 agree [chinese 0.25×2, korean 0, thaiIndian -0.5×2, western -0.33]
+2027-01-05 wd2: Fair score 9.9 (agree 1, against 2)
+  together: mixed -0.13, 3/5 agree [chinese 0.33×2, japanese 0×2, korean 0, thaiIndian -0.5×2, western -0.33]
   [bazi] Good 6.3 best 19:00–21:00 (甲戌 hour: Yellow Path hour (司命), suits Wedding); 07:00–09:00 (戊辰 hour: Yellow Path hour (金匮), suits Wedding); 13:00–15:00 (辛未 hour: Yellow Path hour (玉堂), suits Wedding)
     + Day pillar 甲申.
     + Almanac says suitable for Wedding.
@@ -221,8 +221,8 @@
     ! Tuesday (Mars): a harsh weekday for auspicious starts.
     ! Ganda yoga at sunrise: counted inauspicious.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
-2027-01-06 wd3: Avoid score -0.5 (agree 2, against 4)
-  together: avoid -0.47, 1/4 agree [chinese -0.25×2, korean 1, thaiIndian -1.5×2, western -0.33] firm: ninestar, vedic, vedic
+2027-01-06 wd3: Avoid score -0.7 (agree 2, against 4)
+  together: avoid -0.71, 2/5 agree [chinese 0.33×2, japanese -2×2, korean 1, thaiIndian -1.5×2, western -0.33] firm: ninestar, vedic, vedic
   [bazi] Fair -1 best 11:00–13:00 (壬午 hour: Yellow Path hour (金匮), suits Wedding); 13:00–15:00 (癸未 hour: Yellow Path hour (天德), suits Wedding); 17:00–19:00 (乙酉 hour: Yellow Path hour (玉堂))
     + Day pillar 乙酉.
     + Officer 成 Success is a good officer.
@@ -264,8 +264,8 @@
     ! Tara Bala: Naidhana (destruction) from your birth star, the most difficult star; rest and avoid risks.
     ! Chandrashtama: the Moon is in the 8th sign from your Moon, the most sensitive days of the month.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
-2027-01-07 wd4: Avoid score -1.6 (agree 0, against 5)
-  together: avoid -1.62, 2/4 agree [chinese -1.25×2, korean 0, thaiIndian -2×2, western 0] firm: thai, ninestar, flyingstars, vedic, vedic
+2027-01-07 wd4: Avoid score -1.7 (agree 0, against 5)
+  together: avoid -1.67, 3/5 agree [chinese -1×2, japanese -2×2, korean 0, thaiIndian -2×2, western 0] firm: thai, ninestar, flyingstars, vedic, vedic
   [bazi] Avoid -2.5 best 09:00–11:00 (癸巳 hour: Yellow Path hour (明堂), suits Wedding); 15:00–17:00 (丙申 hour: Yellow Path hour (金匮), suits Wedding)
     + Day pillar 丙戌.
     + Yellow Path day (青龙).
@@ -308,7 +308,7 @@
     ! Chandrashtama: the Moon is in the 8th sign from your Moon, the most sensitive days of the month.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
 2027-01-08 wd5: Fair score 9.8 (agree 3, against 3)
-  together: mixed -0.19, 1/4 agree [chinese -0.25×2, korean 1, thaiIndian -0.5×2, western -0.67] firm: bazi, vedic
+  together: mixed -0.22, 2/5 agree [chinese -0.33×2, japanese 0×2, korean 1, thaiIndian -0.5×2, western -0.67] firm: bazi, vedic
   [bazi] Avoid -99 best 07:00–09:00 (甲辰 hour: Yellow Path hour (司命), suits Wedding); 11:00–13:00 (丙午 hour: Yellow Path hour (青龙), suits Wedding); 19:00–21:00 (庚戌 hour: Yellow Path hour (金匮), suits Wedding)
     + Day pillar 丁亥.
     + Yellow Path day (明堂).
@@ -350,8 +350,8 @@
     ! Vyaghata yoga at sunrise: counted inauspicious.
     ! Chandrashtama: the Moon is in the 8th sign from your Moon, the most sensitive days of the month.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
-2027-01-09 wd6: Avoid score -0.5 (agree 3, against 4)
-  together: avoid -0.47, 2/4 agree [chinese -0.25×2, korean -1, thaiIndian -1×2, western 0.67] firm: bazi, thai, flyingstars
+2027-01-09 wd6: Fair score 9.8 (agree 3, against 4)
+  together: mixed (was split) -0.21, 0/5 agree [chinese -0.67×2, japanese 1×2, korean -1, thaiIndian -1×2, western 0.67] firm: bazi, thai, flyingstars
   [bazi] Avoid -99 best 15:00–17:00 (庚申 hour: Yellow Path hour (青龙), suits Wedding); 17:00–19:00 (辛酉 hour: Yellow Path hour (明堂), suits Wedding)
     + Day pillar 戊子.
     ! Almanac says avoid Wedding.
@@ -392,8 +392,8 @@
     + Tara Bala: Parama Mitra (best friend) from your birth star Rohini, very favourable.
     ! Saturday (Saturn): a harsh weekday for auspicious starts.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
-2027-01-10 wd0: Avoid score -1 (agree 2, against 6)
-  together: avoid -1.03, 3/4 agree [chinese -0.75×2, korean -2, thaiIndian -1.5×2, western 0.33] firm: bazi, bazi, thai, saju, ziwei
+2027-01-10 wd0: Avoid score -0.7 (agree 2, against 6)
+  together: avoid -0.67, 3/5 agree [chinese -1.33×2, japanese 1×2, korean -2, thaiIndian -1.5×2, western 0.33] firm: bazi, bazi, thai, saju, ziwei
   [bazi] Avoid -99 best 19:00–21:00 (甲戌 hour: Yellow Path hour (青龙), suits Wedding); 15:00–17:00 (壬申 hour: Yellow Path hour (司命))
     + Day pillar 己丑.
     + Lucky mansion 房.
@@ -431,8 +431,8 @@
     ! Vajra yoga at sunrise: counted inauspicious.
     ! Tara Bala: Janma (birth star), the star of your birth: sensitive, keep the day steady.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
-2027-01-11 wd1: Fair score 19.7 (agree 3, against 3)
-  together: split -0.33, 2/4 agree [chinese 0×2, korean -1, thaiIndian -1×2, western 1] firm: thai, thai
+2027-01-11 wd1: Avoid score -0.4 (agree 3, against 3)
+  together: avoid -0.42, 3/5 agree [chinese 0.33×2, japanese -1×2, korean -1, thaiIndian -1×2, western 1] firm: thai, thai
   [bazi] Fair 1.5 best 13:00–15:00 (癸未 hour: Yellow Path hour (玉堂), suits Wedding); 07:00–09:00 (庚辰 hour: Yellow Path hour (金匮), suits Wedding); 09:00–11:00 (辛巳 hour: Yellow Path hour (天德), suits Wedding)
     + Day pillar 庚寅.
     + Yellow Path day (金匮).
@@ -477,8 +477,8 @@
     + Tara Bala: Sampat (wealth) from your birth star Rohini, favours gains and good news.
     + Chandra Bala: the Moon is 10th from your Moon, a strong Moon for you.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
-2027-01-12 wd2: Fair score 9.9 (agree 3, against 2)
-  together: mixed -0.07, 2/4 agree [chinese 0×2, korean 0, thaiIndian -0.5×2, western 0.67] firm: ninestar, vedic
+2027-01-12 wd2: Avoid score -0.4 (agree 3, against 2)
+  together: avoid -0.43, 2/5 agree [chinese 0.67×2, japanese -2×2, korean 0, thaiIndian -0.5×2, western 0.67] firm: ninestar, vedic
   [bazi] Excellent 8.3 best 11:00–13:00 (甲午 hour: Yellow Path hour (金匮), suits Wedding); 13:00–15:00 (乙未 hour: Yellow Path hour (天德))
     + Day pillar 辛卯.
     + Almanac says suitable for Wedding.
@@ -520,8 +520,8 @@
     ! Vishti (Bhadra) karana 00:00–12:59: no auspicious work in that time.
     ! Tara Bala: Vipat (danger) from your birth star, obstacles and losses; avoid new starts.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
-2027-01-13 wd3: Avoid score -0.7 (agree 1, against 6)
-  together: avoid -0.72, 3/4 agree [chinese -1.5×2, korean -1, thaiIndian -0.5×2, western 0.67] firm: ninestar, ziwei
+2027-01-13 wd3: Avoid score -1 (agree 1, against 6)
+  together: avoid -1, 4/5 agree [chinese -1.33×2, japanese -2×2, korean -1, thaiIndian -0.5×2, western 0.67] firm: ninestar, ziwei
   [bazi] Avoid -6 best 07:00–09:00 (甲辰 hour: Yellow Path hour (青龙), suits Wedding); 09:00–11:00 (乙巳 hour: Yellow Path hour (明堂), suits Wedding); 17:00–19:00 (己酉 hour: Yellow Path hour (天德), suits Wedding)
     + Day pillar 壬辰.
     + Lucky mansion 箕.
@@ -564,8 +564,8 @@
     + Chandra Bala: the Moon is 10th from your Moon, a strong Moon for you.
     ! The Moon is in Purva Bhadrapada, a fierce (Ugra) nakshatra, avoided for gentle and auspicious work.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
-2027-01-14 wd4: Good score 30.1 (agree 3, against 3)
-  together: good 0.14, 3/4 agree [chinese 0.25×2, korean 1, thaiIndian -0.5×2, western 0.33]
+2027-01-14 wd4: Fair score 20 (agree 3, against 3)
+  together: split -0.04, 3/5 agree [chinese 0.67×2, japanese -1×2, korean 1, thaiIndian -0.5×2, western 0.33]
   [bazi] Excellent 8.3 best 19:00–21:00 (壬戌 hour: Yellow Path hour (金匮), suits Wedding); 07:00–09:00 (丙辰 hour: Yellow Path hour (司命), suits Wedding); 11:00–13:00 (戊午 hour: Yellow Path hour (青龙), suits Wedding)
     + Day pillar 癸巳.
     + Almanac says suitable for Wedding.
@@ -610,7 +610,7 @@
     ! Tara Bala: Pratyak (obstruction) from your birth star, opposition and delays.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
 2027-01-15 wd5: Good score 30.3 (agree 4, against 2)
-  together: good 0.27, 2/4 agree [chinese 0.5×2, korean 0, thaiIndian 0×2, western 0.33] firm: thai
+  together: good 0.33, 2/5 agree [chinese 0.67×2, japanese 0×2, korean 0, thaiIndian 0×2, western 0.33] firm: thai
   [bazi] Good 5.8 best 15:00–17:00 (壬申 hour: Yellow Path hour (青龙), suits Wedding); 17:00–19:00 (癸酉 hour: Yellow Path hour (明堂), suits Wedding); 11:00–13:00 (庚午 hour: Yellow Path hour (司命), suits Wedding)
     + Day pillar 甲午.
     + Almanac says suitable for Wedding.
@@ -654,8 +654,8 @@
     + Tara Bala: Sadhana (achievement) from your birth star Rohini, efforts succeed.
     + Chandra Bala: the Moon is 11th from your Moon, a strong Moon for you.
     ! Vishti (Bhadra) karana 15:44–after midnight: no auspicious work in that time.
-2027-01-16 wd6: Avoid score -1 (agree 2, against 5)
-  together: avoid -1.05, 3/4 agree [chinese -0.5×2, korean -2, thaiIndian -2×2, western 0.67] firm: thai, saju, flyingstars, vedic
+2027-01-16 wd6: Avoid score -0.7 (agree 2, against 5)
+  together: avoid -0.67, 3/5 agree [chinese -1×2, japanese 1×2, korean -2, thaiIndian -2×2, western 0.67] firm: thai, saju, flyingstars, vedic
   [bazi] Avoid -6 best 15:00–17:00 (甲申 hour: Yellow Path hour (司命), suits Wedding); 09:00–11:00 (辛巳 hour: Yellow Path hour (玉堂), suits Wedding); 19:00–21:00 (丙戌 hour: Yellow Path hour (青龙), suits Wedding)
     + Day pillar 乙未.
     + The day's Ten Gods bring Wealth, which helps this purpose.
@@ -697,7 +697,7 @@
     ! Tara Bala: Naidhana (destruction) from your birth star, the most difficult star; rest and avoid risks.
     ! Chandra Bala: weak Moon (12th from your Moon).
 2027-01-17 wd0: Fair score 19.8 (agree 2, against 2)
-  together: split -0.23, 2/4 agree [chinese 0.25×2, korean 0, thaiIndian -1.5×2, western 1.33] firm: thai
+  together: split -0.2, 2/5 agree [chinese 0.33×2, japanese 0×2, korean 0, thaiIndian -1.5×2, western 1.33] firm: thai
   [bazi] Good 4.8 best 07:00–09:00 (壬辰 hour: Yellow Path hour (金匮), suits Wedding); 09:00–11:00 (癸巳 hour: Yellow Path hour (天德), suits Wedding); 13:00–15:00 (乙未 hour: Yellow Path hour (玉堂), suits Wedding)
     + Day pillar 丙申.
     + Almanac says suitable for Wedding.
@@ -739,8 +739,8 @@
     ! Shukla Navami is a Rikta (empty) tithi: avoided for auspicious starts.
     ! The Moon is in Bharani, a fierce (Ugra) nakshatra, avoided for gentle and auspicious work.
     ! Chandra Bala: weak Moon (12th from your Moon).
-2027-01-18 wd1: Fair score 10 (agree 3, against 3)
-  together: mixed (was split) -0.05, 1/4 agree [chinese -1×2, korean 1, thaiIndian 0×2, western 0.67] firm: bazi, thai, ninestar
+2027-01-18 wd1: Avoid score -0.5 (agree 3, against 3)
+  together: avoid -0.46, 2/5 agree [chinese -0.67×2, japanese -2×2, korean 1, thaiIndian 0×2, western 0.67] firm: bazi, thai, ninestar
   [bazi] Avoid -99 best 11:00–13:00 (丙午 hour: Yellow Path hour (金匮), suits Wedding); 13:00–15:00 (丁未 hour: Yellow Path hour (天德), suits Wedding)
     + Day pillar 丁酉.
     + Officer 成 Success is a good officer.
@@ -783,8 +783,8 @@
     + Shubha yoga: an auspicious yoga.
     + Tara Bala: Parama Mitra (best friend) from your birth star Rohini, very favourable.
     + Chandra Bala: the Moon is 1st from your Moon, a strong Moon for you.
-2027-01-19 wd2: Fair score 9.8 (agree 3, against 3)
-  together: mixed -0.23, 2/4 agree [chinese -0.25×2, korean 0, thaiIndian -0.5×2, western 0.33] firm: bazi, thai
+2027-01-19 wd2: Fair score 10 (agree 3, against 3)
+  together: mixed 0, 1/5 agree [chinese -0.67×2, japanese 1×2, korean 0, thaiIndian -0.5×2, western 0.33] firm: bazi, thai
   [bazi] Avoid -99 best 09:00–11:00 (丁巳 hour: Yellow Path hour (明堂), suits Wedding); 15:00–17:00 (庚申 hour: Yellow Path hour (金匮), suits Wedding); 17:00–19:00 (辛酉 hour: Yellow Path hour (天德), suits Wedding)
     + Day pillar 戊戌.
     + Yellow Path day (青龙).
@@ -822,8 +822,8 @@
     ! Tuesday (Mars): a harsh weekday for auspicious starts.
     ! Vishti (Bhadra) karana 00:00–09:19: no auspicious work in that time.
     ! Tara Bala: Janma (birth star), the star of your birth: sensitive, keep the day steady.
-2027-01-20 wd3: Fair score 20.1 (agree 4, against 4)
-  together: split 0.06, 3/4 agree [chinese -1×2, korean 1, thaiIndian 0.5×2, western 0.33] firm: bazi, ziwei
+2027-01-20 wd3: Fair score 19.8 (agree 4, against 4)
+  together: split -0.21, 3/5 agree [chinese -1×2, japanese -1×2, korean 1, thaiIndian 0.5×2, western 0.33] firm: bazi, ziwei
   [bazi] Avoid -99 best 19:00–21:00 (甲戌 hour: Yellow Path hour (金匮), suits Wedding); 07:00–09:00 (戊辰 hour: Yellow Path hour (司命), suits Wedding); 11:00–13:00 (庚午 hour: Yellow Path hour (青龙), suits Wedding)
     + Day pillar 己亥.
     + Yellow Path day (明堂).
@@ -866,8 +866,8 @@
     + Wednesday (Mercury): a benefic weekday.
     + Tara Bala: Sampat (wealth) from your birth star Rohini, favours gains and good news.
     + Chandra Bala: the Moon is 1st from your Moon, a strong Moon for you.
-2027-01-21 wd4: Avoid score -0.6 (agree 3, against 5)
-  together: avoid -0.56, 3/4 agree [chinese -1×2, korean -1, thaiIndian -0.5×2, western 0.67] firm: bazi, ninestar, flyingstars, vedic
+2027-01-21 wd4: Avoid score -0.8 (agree 3, against 5)
+  together: avoid -0.83, 4/5 agree [chinese -0.67×2, japanese -2×2, korean -1, thaiIndian -0.5×2, western 0.67] firm: bazi, ninestar, flyingstars, vedic
   [bazi] Avoid -99 best 15:00–17:00 (甲申 hour: Yellow Path hour (青龙), suits Wedding); 17:00–19:00 (乙酉 hour: Yellow Path hour (明堂), suits Wedding)
     + Day pillar 庚子.
     ! Almanac says avoid Wedding.
@@ -909,8 +909,8 @@
     ! The Moon is in Ardra, a sharp (Tikshna) nakshatra, avoided for gentle and auspicious work.
     ! Vaidhriti yoga: one of the two great evil yogas (Mahapata), never used for muhurta.
     ! Tara Bala: Vipat (danger) from your birth star, obstacles and losses; avoid new starts.
-2027-01-22 wd5: Fair score 9.9 (agree 3, against 2)
-  together: mixed -0.14, 1/4 agree [chinese -0.25×2, korean -2, thaiIndian 0.5×2, western 0.67] firm: bazi, bazi, saju
+2027-01-22 wd5: Fair score 10 (agree 3, against 2)
+  together: mixed (was split) 0.04, 0/5 agree [chinese -0.67×2, japanese 1×2, korean -2, thaiIndian 0.5×2, western 0.67] firm: bazi, bazi, saju
   [bazi] Avoid -99 best 15:00–17:00 (丙申 hour: Yellow Path hour (司命), suits Wedding); 19:00–21:00 (戊戌 hour: Yellow Path hour (青龙), suits Wedding); 09:00–11:00 (癸巳 hour: Yellow Path hour (玉堂))
     + Day pillar 辛丑.
     + Lucky mansion 娄.
@@ -955,7 +955,7 @@
     ! Vishkambha yoga at sunrise: counted inauspicious.
     ! Vishti (Bhadra) karana 00:00–09:08: no auspicious work in that time.
 2027-01-23 wd6: Avoid score -0.5 (agree 1, against 5)
-  together: avoid -0.47, 2/4 agree [chinese -0.25×2, korean -1, thaiIndian -0.5×2, western -0.33] firm: ziwei
+  together: avoid -0.54, 3/5 agree [chinese 0×2, japanese -1×2, korean -1, thaiIndian -0.5×2, western -0.33] firm: ziwei
   [bazi] Excellent 10 best 07:00–09:00 (甲辰 hour: Yellow Path hour (金匮), suits Wedding); 09:00–11:00 (乙巳 hour: Yellow Path hour (天德), suits Wedding); 13:00–15:00 (丁未 hour: Yellow Path hour (玉堂), suits Wedding)
     + Day pillar 壬寅.
     + Almanac says suitable for Wedding.
@@ -994,8 +994,8 @@
     + Chandra Bala: the Moon is 3rd from your Moon, a strong Moon for you.
     ! Saturday (Saturn): a harsh weekday for auspicious starts.
     ! Tara Bala: Pratyak (obstruction) from your birth star, opposition and delays.
-2027-01-24 wd0: Avoid score -0.9 (agree 1, against 4)
-  together: avoid -0.87, 1/4 agree [chinese 0×2, korean 0, thaiIndian -2×2, western -0.33] firm: thai, ninestar, vedic
+2027-01-24 wd0: Avoid score -1 (agree 1, against 4)
+  together: avoid -1, 2/5 agree [chinese 0.67×2, japanese -2×2, korean 0, thaiIndian -2×2, western -0.33] firm: thai, ninestar, vedic
   [bazi] Excellent 9.5 best 11:00–13:00 (戊午 hour: Yellow Path hour (金匮), suits Wedding)
     + Day pillar 癸卯.
     + Almanac says suitable for Wedding.
@@ -1035,8 +1035,8 @@
     + It moves into Purva Phalguni at 04:11.
     ! Tara Bala: Naidhana (destruction) from your birth star, the most difficult star; rest and avoid risks.
     ! Chandra Bala: weak Moon (4th from your Moon).
-2027-01-25 wd1: Avoid score -0.7 (agree 2, against 4)
-  together: avoid -0.7, 2/4 agree [chinese -0.25×2, korean -1, thaiIndian -1×2, western 0] firm: bazi, thai
+2027-01-25 wd1: Fair score 9.7 (agree 2, against 4)
+  together: mixed (was split) -0.33, 1/5 agree [chinese -0.67×2, japanese 1×2, korean -1, thaiIndian -1×2, western 0] firm: bazi, thai
   [bazi] Avoid -99 best 17:00–19:00 (癸酉 hour: Yellow Path hour (天德), suits Wedding); 07:00–09:00 (戊辰 hour: Yellow Path hour (青龙), suits Wedding); 09:00–11:00 (己巳 hour: Yellow Path hour (明堂), suits Wedding)
     + Day pillar 甲辰.
     + Lucky mansion 毕.
@@ -1082,8 +1082,8 @@
     ! The Moon is in Purva Phalguni, a fierce (Ugra) nakshatra, avoided for gentle and auspicious work.
     ! Vishti (Bhadra) karana 00:00–09:41: no auspicious work in that time.
     ! Chandra Bala: weak Moon (4th from your Moon).
-2027-01-26 wd2: Fair score 19.8 (agree 3, against 2)
-  together: split -0.2, 2/4 agree [chinese 0.5×2, korean 1, thaiIndian -1.5×2, western 0] firm: thai
+2027-01-26 wd2: Fair score 19.9 (agree 3, against 2)
+  together: split -0.13, 2/5 agree [chinese 0.67×2, japanese 0×2, korean 1, thaiIndian -1.5×2, western 0] firm: thai
   [bazi] Good 6.5 best 11:00–13:00 (壬午 hour: Yellow Path hour (青龙), suits Wedding); 13:00–15:00 (癸未 hour: Yellow Path hour (明堂), suits Wedding); 07:00–09:00 (庚辰 hour: Yellow Path hour (司命), suits Wedding)
     + Day pillar 乙巳.
     + Almanac says suitable for Wedding.
@@ -1127,7 +1127,7 @@
     ! Atiganda yoga at sunrise: counted inauspicious.
     ! Chandra Bala: weak Moon (4th from your Moon).
 2027-01-27 wd3: Fair score 9.9 (agree 2, against 2)
-  together: mixed -0.07, 2/4 agree [chinese -0.5×2, korean 0, thaiIndian 0×2, western 0.67] firm: bazi
+  together: mixed -0.13, 3/5 agree [chinese -0.67×2, japanese 0×2, korean 0, thaiIndian 0×2, western 0.67] firm: bazi
   [bazi] Avoid -99 best 11:00–13:00 (甲午 hour: Yellow Path hour (司命), suits Wedding); 15:00–17:00 (丙申 hour: Yellow Path hour (青龙), suits Wedding); 17:00–19:00 (丁酉 hour: Yellow Path hour (明堂), suits Wedding)
     + Day pillar 丙午.
     + Officer 执 Initiate is a good officer.
@@ -1169,8 +1169,8 @@
     + Wednesday (Mercury): a benefic weekday.
     ! Krishna Shashthi: late in the waning fortnight, weaker for weddings and house-warming.
     ! Tara Bala: Janma (birth star), the star of your birth: sensitive, keep the day steady.
-2027-01-28 wd4: Avoid score -1 (agree 1, against 4)
-  together: avoid -0.96, 2/4 agree [chinese -0.75×2, korean -2, thaiIndian 0×2, western -0.33] firm: bazi, saju, flyingstars
+2027-01-28 wd4: Avoid score -0.5 (agree 1, against 4)
+  together: avoid -0.5, 2/5 agree [chinese -1.33×2, japanese 1×2, korean -2, thaiIndian 0×2, western -0.33] firm: bazi, saju, flyingstars
   [bazi] Avoid -99 best 09:00–11:00 (乙巳 hour: Yellow Path hour (玉堂), suits Wedding); 15:00–17:00 (戊申 hour: Yellow Path hour (司命), suits Wedding); 19:00–21:00 (庚戌 hour: Yellow Path hour (青龙), suits Wedding)
     + Day pillar 丁未.
     + Lucky mansion 井.
@@ -1212,8 +1212,8 @@
     + Tara Bala: Sampat (wealth) from your birth star Rohini, favours gains and good news.
     ! Krishna Saptami: late in the waning fortnight, weaker for weddings and house-warming.
     ! Vishti (Bhadra) karana 00:00–17:22: no auspicious work in that time.
-2027-01-29 wd5: Fair score 9.7 (agree 3, against 3)
-  together: mixed -0.33, 1/4 agree [chinese -0.5×2, korean 0, thaiIndian -0.5×2, western 0.33] firm: bazi, ninestar
+2027-01-29 wd5: Avoid score -0.7 (agree 3, against 3)
+  together: avoid -0.67, 2/5 agree [chinese 0×2, japanese -2×2, korean 0, thaiIndian -0.5×2, western 0.33] firm: bazi, ninestar
   [bazi] Avoid -99 best 19:00–21:00 (壬戌 hour: Yellow Path hour (司命), suits Wedding); 07:00–09:00 (丙辰 hour: Yellow Path hour (金匮), suits Wedding); 09:00–11:00 (丁巳 hour: Yellow Path hour (天德), suits Wedding)
     + Day pillar 戊申.
     + Yellow Path day (司命).
@@ -1259,8 +1259,8 @@
     ! Krishna Ashtami: late in the waning fortnight, weaker for weddings and house-warming.
     ! Shula yoga at sunrise: counted inauspicious.
     ! Tara Bala: Vipat (danger) from your birth star, obstacles and losses; avoid new starts.
-2027-01-30 wd6: Avoid score -0.5 (agree 2, against 4)
-  together: avoid -0.5, 2/4 agree [chinese -1.25×2, korean 1, thaiIndian -0.5×2, western 0] firm: bazi, ninestar, ziwei
+2027-01-30 wd6: Avoid score -0.9 (agree 2, against 4)
+  together: avoid -0.86, 3/5 agree [chinese -1×2, japanese -2×2, korean 1, thaiIndian -0.5×2, western 0] firm: bazi, ninestar, ziwei
   [bazi] Avoid -99 best 17:00–19:00 (癸酉 hour: Yellow Path hour (玉堂), suits Wedding); 11:00–13:00 (庚午 hour: Yellow Path hour (金匮), suits Wedding); 13:00–15:00 (辛未 hour: Yellow Path hour (天德), suits Wedding)
     + Day pillar 己酉.
     + Officer 成 Success is a good officer.
@@ -1304,8 +1304,8 @@
     ! Krishna Navami: late in the waning fortnight, weaker for weddings and house-warming.
     ! Saturday (Saturn): a harsh weekday for auspicious starts.
     ! Ganda yoga at sunrise: counted inauspicious.
-2027-01-31 wd0: Avoid score -0.6 (agree 1, against 2)
-  together: avoid -0.62, 1/4 agree [chinese 0.25×2, korean 0, thaiIndian -1.5×2, western 0] firm: thai, thai
+2027-01-31 wd0: Fair score 19.8 (agree 1, against 2)
+  together: split -0.25, 1/5 agree [chinese 0×2, japanese 1×2, korean 0, thaiIndian -1.5×2, western 0] firm: thai, thai
   [bazi] Fair 0 best 15:00–17:00 (甲申 hour: Yellow Path hour (金匮), suits Wedding); 09:00–11:00 (辛巳 hour: Yellow Path hour (明堂), suits Wedding); 17:00–19:00 (乙酉 hour: Yellow Path hour (天德))
     + Day pillar 庚戌.
     + Almanac says suitable for Wedding.
@@ -1344,24 +1344,23 @@
 ==================== en, daytime only true: ranked ====================
 
 2027-01-15 Good 30.3
-2027-01-14 Good 30.1
-2027-01-20 Fair 20.1
+2027-01-14 Fair 20
+2027-01-26 Fair 19.9
 2027-01-17 Fair 19.8
-2027-01-26 Fair 19.8
-2027-01-11 Fair 19.7
-2027-01-18 Fair 10
-2027-01-12 Fair 9.9
-2027-01-22 Fair 9.9
+2027-01-20 Fair 19.8
+2027-01-31 Fair 19.8
+2027-01-19 Fair 10
+2027-01-22 Fair 10
+2027-01-05 Fair 9.9
 2027-01-27 Fair 9.9
-2027-01-05 Fair 9.8
 2027-01-08 Fair 9.8
-2027-01-19 Fair 9.8
-2027-01-29 Fair 9.7
+2027-01-09 Fair 9.8
+2027-01-25 Fair 9.7
 
 ==================== en, daytime only false ====================
 
-2027-01-01 wd5: Avoid score -0.6 (agree 0, against 4)
-  together: avoid -0.57, 2/4 agree [chinese -0.75×2, korean 0, thaiIndian -0.5×2, western -0.33] firm: ninestar
+2027-01-01 wd5: Avoid score -0.9 (agree 0, against 4)
+  together: avoid -0.86, 2/5 agree [chinese -0.33×2, japanese -2×2, korean 0, thaiIndian -0.5×2, western -0.33] firm: ninestar
   [bazi] Avoid -4.5 best 03:00–05:00 (戊寅 hour: Yellow Path hour (司命), suits Wedding, Wood hour helps you); 21:00–23:00 (丁亥 hour: Yellow Path hour (玉堂), suits Wedding, Water hour helps you); 15:00–17:00 (甲申 hour: Yellow Path hour (金匮), suits Wedding)
     + Day pillar 庚辰.
     + Almanac says suitable for Wedding.
@@ -1409,7 +1408,7 @@
     ! Atiganda yoga at sunrise: counted inauspicious.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
 2027-01-02 wd6: Avoid score -0.4 (agree 2, against 2)
-  together: avoid -0.43, 1/4 agree [chinese 0.25×2, korean 0, thaiIndian -1.5×2, western 0.33] firm: thai
+  together: avoid -0.4, 1/5 agree [chinese 0.33×2, japanese 0×2, korean 0, thaiIndian -1.5×2, western 0.33] firm: thai
   [bazi] Fair 2 best 07:00–09:00 (壬辰 hour: Yellow Path hour (司命), suits Wedding); 13:00–15:00 (乙未 hour: Yellow Path hour (明堂), suits Wedding); 19:00–21:00 (戊戌 hour: Yellow Path hour (金匮), suits Wedding)
     + Day pillar 辛巳.
     + Almanac says suitable for Wedding.
@@ -1454,8 +1453,8 @@
     ! Vishti (Bhadra) karana 00:00–15:54: no auspicious work in that time.
     ! Tara Bala: Vipat (danger) from your birth star, obstacles and losses; avoid new starts.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
-2027-01-03 wd0: Avoid score -1.6 (agree 0, against 6)
-  together: avoid -1.6, 3/4 agree [chinese -1.5×2, korean -2, thaiIndian -1.5×2, western 0] firm: bazi, thai, saju, flyingstars, ziwei
+2027-01-03 wd0: Avoid score -1.8 (agree 0, against 6)
+  together: avoid -1.8, 3/5 agree [chinese -2×2, japanese 0×2, korean -2, thaiIndian -1.5×2, western 0] firm: bazi, thai, saju, flyingstars, ziwei
   [bazi] Avoid -99 best 05:00–07:00 (癸卯 hour: Yellow Path hour (玉堂), suits Wedding, Wood hour helps you); 15:00–17:00 (戊申 hour: Yellow Path hour (青龙), suits Wedding); 17:00–19:00 (己酉 hour: Yellow Path hour (明堂), suits Wedding)
     + Day pillar 壬午.
     + Yellow Path day (司命).
@@ -1498,7 +1497,7 @@
     ! Krishna Ekadashi: late in the waning fortnight, weaker for weddings and house-warming.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
 2027-01-04 wd1: Avoid score -0.6 (agree 1, against 2)
-  together: avoid -0.62, 1/4 agree [chinese 0.25×2, korean 0, thaiIndian -1.5×2, western 0] firm: thai, thai
+  together: avoid -0.58, 1/5 agree [chinese 0.33×2, japanese 0×2, korean 0, thaiIndian -1.5×2, western 0] firm: thai, thai
   [bazi] Fair -1.2 best 03:00–05:00 (甲寅 hour: Yellow Path hour (金匮), suits Wedding, Wood hour helps you); 05:00–07:00 (乙卯 hour: Yellow Path hour (天德), suits Wedding, Wood hour helps you); 21:00–23:00 (癸亥 hour: Yellow Path hour (明堂), Water hour helps you)
     + Day pillar 癸未.
     + Officer 危 Danger is a good officer.
@@ -1539,8 +1538,8 @@
     ! Shula yoga at sunrise: counted inauspicious.
     ! Tara Bala: Pratyak (obstruction) from your birth star, opposition and delays.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
-2027-01-05 wd2: Fair score 9.8 (agree 1, against 2)
-  together: mixed -0.17, 2/4 agree [chinese 0.25×2, korean 0, thaiIndian -0.5×2, western -0.33]
+2027-01-05 wd2: Fair score 9.9 (agree 1, against 2)
+  together: mixed -0.13, 3/5 agree [chinese 0.33×2, japanese 0×2, korean 0, thaiIndian -0.5×2, western -0.33]
   [bazi] Good 6.3 best 23:00–01:00 (甲子 hour: Yellow Path hour (青龙), Water hour helps you); 19:00–21:00 (甲戌 hour: Yellow Path hour (司命), suits Wedding); 07:00–09:00 (戊辰 hour: Yellow Path hour (金匮), suits Wedding)
     + Day pillar 甲申.
     + Almanac says suitable for Wedding.
@@ -1579,8 +1578,8 @@
     ! Tuesday (Mars): a harsh weekday for auspicious starts.
     ! Ganda yoga at sunrise: counted inauspicious.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
-2027-01-06 wd3: Avoid score -0.5 (agree 2, against 4)
-  together: avoid -0.47, 1/4 agree [chinese -0.25×2, korean 1, thaiIndian -1.5×2, western -0.33] firm: ninestar, vedic, vedic
+2027-01-06 wd3: Avoid score -0.7 (agree 2, against 4)
+  together: avoid -0.71, 2/5 agree [chinese 0.33×2, japanese -2×2, korean 1, thaiIndian -1.5×2, western -0.33] firm: ninestar, vedic, vedic
   [bazi] Fair -1 best 23:00–01:00 (丙子 hour: Yellow Path hour (司命), suits Wedding, Water hour helps you); 03:00–05:00 (戊寅 hour: Yellow Path hour (青龙), suits Wedding, Wood hour helps you); 11:00–13:00 (壬午 hour: Yellow Path hour (金匮), suits Wedding)
     + Day pillar 乙酉.
     + Officer 成 Success is a good officer.
@@ -1622,8 +1621,8 @@
     ! Tara Bala: Naidhana (destruction) from your birth star, the most difficult star; rest and avoid risks.
     ! Chandrashtama: the Moon is in the 8th sign from your Moon, the most sensitive days of the month.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
-2027-01-07 wd4: Avoid score -1.6 (agree 0, against 5)
-  together: avoid -1.62, 2/4 agree [chinese -1.25×2, korean 0, thaiIndian -2×2, western 0] firm: thai, ninestar, flyingstars, vedic, vedic
+2027-01-07 wd4: Avoid score -1.7 (agree 0, against 5)
+  together: avoid -1.67, 3/5 agree [chinese -1×2, japanese -2×2, korean 0, thaiIndian -2×2, western 0] firm: thai, ninestar, flyingstars, vedic, vedic
   [bazi] Avoid -2.5 best 21:00–23:00 (己亥 hour: Yellow Path hour (玉堂), suits Wedding, Water hour helps you); 03:00–05:00 (庚寅 hour: Yellow Path hour (司命), Wood hour helps you); 09:00–11:00 (癸巳 hour: Yellow Path hour (明堂), suits Wedding)
     + Day pillar 丙戌.
     + Yellow Path day (青龙).
@@ -1666,7 +1665,7 @@
     ! Chandrashtama: the Moon is in the 8th sign from your Moon, the most sensitive days of the month.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
 2027-01-08 wd5: Fair score 9.8 (agree 3, against 3)
-  together: mixed -0.19, 1/4 agree [chinese -0.25×2, korean 1, thaiIndian -0.5×2, western -0.67] firm: bazi, vedic
+  together: mixed -0.22, 2/5 agree [chinese -0.33×2, japanese 0×2, korean 1, thaiIndian -0.5×2, western -0.67] firm: bazi, vedic
   [bazi] Avoid -99 best 21:00–23:00 (辛亥 hour: Yellow Path hour (天德), suits Wedding, Water hour helps you); 07:00–09:00 (甲辰 hour: Yellow Path hour (司命), suits Wedding); 11:00–13:00 (丙午 hour: Yellow Path hour (青龙), suits Wedding)
     + Day pillar 丁亥.
     + Yellow Path day (明堂).
@@ -1708,8 +1707,8 @@
     ! Vyaghata yoga at sunrise: counted inauspicious.
     ! Chandrashtama: the Moon is in the 8th sign from your Moon, the most sensitive days of the month.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
-2027-01-09 wd6: Avoid score -0.5 (agree 3, against 4)
-  together: avoid -0.47, 2/4 agree [chinese -0.25×2, korean -1, thaiIndian -1×2, western 0.67] firm: bazi, thai, flyingstars
+2027-01-09 wd6: Fair score 9.8 (agree 3, against 4)
+  together: mixed (was split) -0.21, 0/5 agree [chinese -0.67×2, japanese 1×2, korean -1, thaiIndian -1×2, western 0.67] firm: bazi, thai, flyingstars
   [bazi] Avoid -99 best 05:00–07:00 (乙卯 hour: Yellow Path hour (玉堂), suits Wedding, Wood hour helps you); 23:00–01:00 (壬子 hour: Yellow Path hour (金匮), Water hour helps you); 15:00–17:00 (庚申 hour: Yellow Path hour (青龙), suits Wedding)
     + Day pillar 戊子.
     ! Almanac says avoid Wedding.
@@ -1750,8 +1749,8 @@
     + Tara Bala: Parama Mitra (best friend) from your birth star Rohini, very favourable.
     ! Saturday (Saturn): a harsh weekday for auspicious starts.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
-2027-01-10 wd0: Avoid score -1 (agree 2, against 6)
-  together: avoid -1.03, 3/4 agree [chinese -0.75×2, korean -2, thaiIndian -1.5×2, western 0.33] firm: bazi, bazi, thai, saju, ziwei
+2027-01-10 wd0: Avoid score -0.7 (agree 2, against 6)
+  together: avoid -0.67, 3/5 agree [chinese -1.33×2, japanese 1×2, korean -2, thaiIndian -1.5×2, western 0.33] firm: bazi, bazi, thai, saju, ziwei
   [bazi] Avoid -99 best 03:00–05:00 (丙寅 hour: Yellow Path hour (金匮), suits Wedding, Wood hour helps you); 05:00–07:00 (丁卯 hour: Yellow Path hour (天德), suits Wedding, Wood hour helps you); 21:00–23:00 (乙亥 hour: Yellow Path hour (明堂), Water hour helps you)
     + Day pillar 己丑.
     + Lucky mansion 房.
@@ -1789,8 +1788,8 @@
     ! Vajra yoga at sunrise: counted inauspicious.
     ! Tara Bala: Janma (birth star), the star of your birth: sensitive, keep the day steady.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
-2027-01-11 wd1: Fair score 19.7 (agree 3, against 3)
-  together: split -0.33, 2/4 agree [chinese 0×2, korean -1, thaiIndian -1×2, western 1] firm: thai, thai
+2027-01-11 wd1: Avoid score -0.4 (agree 3, against 3)
+  together: avoid -0.42, 3/5 agree [chinese 0.33×2, japanese -1×2, korean -1, thaiIndian -1×2, western 1] firm: thai, thai
   [bazi] Fair 1.5 best 23:00–01:00 (丙子 hour: Yellow Path hour (青龙), suits Wedding, Water hour helps you); 13:00–15:00 (癸未 hour: Yellow Path hour (玉堂), suits Wedding); 07:00–09:00 (庚辰 hour: Yellow Path hour (金匮), suits Wedding)
     + Day pillar 庚寅.
     + Yellow Path day (金匮).
@@ -1835,8 +1834,8 @@
     + Tara Bala: Sampat (wealth) from your birth star Rohini, favours gains and good news.
     + Chandra Bala: the Moon is 10th from your Moon, a strong Moon for you.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
-2027-01-12 wd2: Fair score 9.9 (agree 3, against 2)
-  together: mixed -0.07, 2/4 agree [chinese 0×2, korean 0, thaiIndian -0.5×2, western 0.67] firm: ninestar, vedic
+2027-01-12 wd2: Avoid score -0.4 (agree 3, against 2)
+  together: avoid -0.43, 2/5 agree [chinese 0.67×2, japanese -2×2, korean 0, thaiIndian -0.5×2, western 0.67] firm: ninestar, vedic
   [bazi] Excellent 8.3 best 23:00–01:00 (戊子 hour: Yellow Path hour (司命), suits Wedding, Water hour helps you); 03:00–05:00 (庚寅 hour: Yellow Path hour (青龙), suits Wedding, Wood hour helps you); 05:00–07:00 (辛卯 hour: Yellow Path hour (明堂), suits Wedding, Wood hour helps you)
     + Day pillar 辛卯.
     + Almanac says suitable for Wedding.
@@ -1878,8 +1877,8 @@
     ! Vishti (Bhadra) karana 00:00–12:59: no auspicious work in that time.
     ! Tara Bala: Vipat (danger) from your birth star, obstacles and losses; avoid new starts.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
-2027-01-13 wd3: Avoid score -0.7 (agree 1, against 6)
-  together: avoid -0.72, 3/4 agree [chinese -1.5×2, korean -1, thaiIndian -0.5×2, western 0.67] firm: ninestar, ziwei
+2027-01-13 wd3: Avoid score -1 (agree 1, against 6)
+  together: avoid -1, 4/5 agree [chinese -1.33×2, japanese -2×2, korean -1, thaiIndian -0.5×2, western 0.67] firm: ninestar, ziwei
   [bazi] Avoid -6 best 03:00–05:00 (壬寅 hour: Yellow Path hour (司命), suits Wedding, Wood hour helps you); 21:00–23:00 (辛亥 hour: Yellow Path hour (玉堂), suits Wedding, Water hour helps you); 07:00–09:00 (甲辰 hour: Yellow Path hour (青龙), suits Wedding)
     + Day pillar 壬辰.
     + Lucky mansion 箕.
@@ -1922,8 +1921,8 @@
     + Chandra Bala: the Moon is 10th from your Moon, a strong Moon for you.
     ! The Moon is in Purva Bhadrapada, a fierce (Ugra) nakshatra, avoided for gentle and auspicious work.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
-2027-01-14 wd4: Good score 30.1 (agree 3, against 3)
-  together: good 0.14, 3/4 agree [chinese 0.25×2, korean 1, thaiIndian -0.5×2, western 0.33]
+2027-01-14 wd4: Fair score 20 (agree 3, against 3)
+  together: split -0.04, 3/5 agree [chinese 0.67×2, japanese -1×2, korean 1, thaiIndian -0.5×2, western 0.33]
   [bazi] Excellent 8.3 best 19:00–21:00 (壬戌 hour: Yellow Path hour (金匮), suits Wedding); 07:00–09:00 (丙辰 hour: Yellow Path hour (司命), suits Wedding); 11:00–13:00 (戊午 hour: Yellow Path hour (青龙), suits Wedding)
     + Day pillar 癸巳.
     + Almanac says suitable for Wedding.
@@ -1968,7 +1967,7 @@
     ! Tara Bala: Pratyak (obstruction) from your birth star, opposition and delays.
     ! Kharmas: the Sun is in Dhanu (Sagittarius), a month when weddings and house-warming are not held.
 2027-01-15 wd5: Good score 30.3 (agree 4, against 2)
-  together: good 0.27, 2/4 agree [chinese 0.5×2, korean 0, thaiIndian 0×2, western 0.33] firm: thai
+  together: good 0.33, 2/5 agree [chinese 0.67×2, japanese 0×2, korean 0, thaiIndian 0×2, western 0.33] firm: thai
   [bazi] Good 5.8 best 05:00–07:00 (丁卯 hour: Yellow Path hour (玉堂), suits Wedding, Wood hour helps you); 15:00–17:00 (壬申 hour: Yellow Path hour (青龙), suits Wedding); 17:00–19:00 (癸酉 hour: Yellow Path hour (明堂), suits Wedding)
     + Day pillar 甲午.
     + Almanac says suitable for Wedding.
@@ -2012,8 +2011,8 @@
     + Tara Bala: Sadhana (achievement) from your birth star Rohini, efforts succeed.
     + Chandra Bala: the Moon is 11th from your Moon, a strong Moon for you.
     ! Vishti (Bhadra) karana 15:44–after midnight: no auspicious work in that time.
-2027-01-16 wd6: Avoid score -1 (agree 2, against 5)
-  together: avoid -1.05, 3/4 agree [chinese -0.5×2, korean -2, thaiIndian -2×2, western 0.67] firm: thai, saju, flyingstars, vedic
+2027-01-16 wd6: Avoid score -0.7 (agree 2, against 5)
+  together: avoid -0.67, 3/5 agree [chinese -1×2, japanese 1×2, korean -2, thaiIndian -2×2, western 0.67] firm: thai, saju, flyingstars, vedic
   [bazi] Avoid -6 best 05:00–07:00 (己卯 hour: Yellow Path hour (天德), suits Wedding, Wood hour helps you); 03:00–05:00 (戊寅 hour: Yellow Path hour (金匮), Wood hour helps you); 15:00–17:00 (甲申 hour: Yellow Path hour (司命), suits Wedding)
     + Day pillar 乙未.
     + The day's Ten Gods bring Wealth, which helps this purpose.
@@ -2055,7 +2054,7 @@
     ! Tara Bala: Naidhana (destruction) from your birth star, the most difficult star; rest and avoid risks.
     ! Chandra Bala: weak Moon (12th from your Moon).
 2027-01-17 wd0: Fair score 19.8 (agree 2, against 2)
-  together: split -0.23, 2/4 agree [chinese 0.25×2, korean 0, thaiIndian -1.5×2, western 1.33] firm: thai
+  together: split -0.2, 2/5 agree [chinese 0.33×2, japanese 0×2, korean 0, thaiIndian -1.5×2, western 1.33] firm: thai
   [bazi] Good 4.8 best 23:00–01:00 (戊子 hour: Yellow Path hour (青龙), Water hour helps you); 07:00–09:00 (壬辰 hour: Yellow Path hour (金匮), suits Wedding); 09:00–11:00 (癸巳 hour: Yellow Path hour (天德), suits Wedding)
     + Day pillar 丙申.
     + Almanac says suitable for Wedding.
@@ -2097,8 +2096,8 @@
     ! Shukla Navami is a Rikta (empty) tithi: avoided for auspicious starts.
     ! The Moon is in Bharani, a fierce (Ugra) nakshatra, avoided for gentle and auspicious work.
     ! Chandra Bala: weak Moon (12th from your Moon).
-2027-01-18 wd1: Fair score 10 (agree 3, against 3)
-  together: mixed (was split) -0.05, 1/4 agree [chinese -1×2, korean 1, thaiIndian 0×2, western 0.67] firm: bazi, thai, ninestar
+2027-01-18 wd1: Avoid score -0.5 (agree 3, against 3)
+  together: avoid -0.46, 2/5 agree [chinese -0.67×2, japanese -2×2, korean 1, thaiIndian 0×2, western 0.67] firm: bazi, thai, ninestar
   [bazi] Avoid -99 best 03:00–05:00 (壬寅 hour: Yellow Path hour (青龙), suits Wedding, Wood hour helps you); 23:00–01:00 (庚子 hour: Yellow Path hour (司命), suits Wedding, Water hour helps you); 05:00–07:00 (癸卯 hour: Yellow Path hour (明堂), suits Wedding, Wood hour helps you)
     + Day pillar 丁酉.
     + Officer 成 Success is a good officer.
@@ -2141,8 +2140,8 @@
     + Shubha yoga: an auspicious yoga.
     + Tara Bala: Parama Mitra (best friend) from your birth star Rohini, very favourable.
     + Chandra Bala: the Moon is 1st from your Moon, a strong Moon for you.
-2027-01-19 wd2: Fair score 9.8 (agree 3, against 3)
-  together: mixed -0.23, 2/4 agree [chinese -0.25×2, korean 0, thaiIndian -0.5×2, western 0.33] firm: bazi, thai
+2027-01-19 wd2: Fair score 10 (agree 3, against 3)
+  together: mixed 0, 1/5 agree [chinese -0.67×2, japanese 1×2, korean 0, thaiIndian -0.5×2, western 0.33] firm: bazi, thai
   [bazi] Avoid -99 best 21:00–23:00 (癸亥 hour: Yellow Path hour (玉堂), suits Wedding, Water hour helps you); 03:00–05:00 (甲寅 hour: Yellow Path hour (司命), Wood hour helps you); 09:00–11:00 (丁巳 hour: Yellow Path hour (明堂), suits Wedding)
     + Day pillar 戊戌.
     + Yellow Path day (青龙).
@@ -2180,8 +2179,8 @@
     ! Tuesday (Mars): a harsh weekday for auspicious starts.
     ! Vishti (Bhadra) karana 00:00–09:19: no auspicious work in that time.
     ! Tara Bala: Janma (birth star), the star of your birth: sensitive, keep the day steady.
-2027-01-20 wd3: Fair score 20.1 (agree 4, against 4)
-  together: split 0.06, 3/4 agree [chinese -1×2, korean 1, thaiIndian 0.5×2, western 0.33] firm: bazi, ziwei
+2027-01-20 wd3: Fair score 19.8 (agree 4, against 4)
+  together: split -0.21, 3/5 agree [chinese -1×2, japanese -1×2, korean 1, thaiIndian 0.5×2, western 0.33] firm: bazi, ziwei
   [bazi] Avoid -99 best 21:00–23:00 (乙亥 hour: Yellow Path hour (天德), Water hour helps you); 19:00–21:00 (甲戌 hour: Yellow Path hour (金匮), suits Wedding); 07:00–09:00 (戊辰 hour: Yellow Path hour (司命), suits Wedding)
     + Day pillar 己亥.
     + Yellow Path day (明堂).
@@ -2224,8 +2223,8 @@
     + Wednesday (Mercury): a benefic weekday.
     + Tara Bala: Sampat (wealth) from your birth star Rohini, favours gains and good news.
     + Chandra Bala: the Moon is 1st from your Moon, a strong Moon for you.
-2027-01-21 wd4: Avoid score -0.6 (agree 3, against 5)
-  together: avoid -0.56, 3/4 agree [chinese -1×2, korean -1, thaiIndian -0.5×2, western 0.67] firm: bazi, ninestar, flyingstars, vedic
+2027-01-21 wd4: Avoid score -0.8 (agree 3, against 5)
+  together: avoid -0.83, 4/5 agree [chinese -0.67×2, japanese -2×2, korean -1, thaiIndian -0.5×2, western 0.67] firm: bazi, ninestar, flyingstars, vedic
   [bazi] Avoid -99 best 23:00–01:00 (丙子 hour: Yellow Path hour (金匮), suits Wedding, Water hour helps you); 05:00–07:00 (己卯 hour: Yellow Path hour (玉堂), suits Wedding, Wood hour helps you); 15:00–17:00 (甲申 hour: Yellow Path hour (青龙), suits Wedding)
     + Day pillar 庚子.
     ! Almanac says avoid Wedding.
@@ -2267,8 +2266,8 @@
     ! The Moon is in Ardra, a sharp (Tikshna) nakshatra, avoided for gentle and auspicious work.
     ! Vaidhriti yoga: one of the two great evil yogas (Mahapata), never used for muhurta.
     ! Tara Bala: Vipat (danger) from your birth star, obstacles and losses; avoid new starts.
-2027-01-22 wd5: Fair score 9.9 (agree 3, against 2)
-  together: mixed -0.14, 1/4 agree [chinese -0.25×2, korean -2, thaiIndian 0.5×2, western 0.67] firm: bazi, bazi, saju
+2027-01-22 wd5: Fair score 10 (agree 3, against 2)
+  together: mixed (was split) 0.04, 0/5 agree [chinese -0.67×2, japanese 1×2, korean -2, thaiIndian 0.5×2, western 0.67] firm: bazi, bazi, saju
   [bazi] Avoid -99 best 03:00–05:00 (庚寅 hour: Yellow Path hour (金匮), suits Wedding, Wood hour helps you); 05:00–07:00 (辛卯 hour: Yellow Path hour (天德), suits Wedding, Wood hour helps you); 21:00–23:00 (己亥 hour: Yellow Path hour (明堂), Water hour helps you)
     + Day pillar 辛丑.
     + Lucky mansion 娄.
@@ -2313,7 +2312,7 @@
     ! Vishkambha yoga at sunrise: counted inauspicious.
     ! Vishti (Bhadra) karana 00:00–09:08: no auspicious work in that time.
 2027-01-23 wd6: Avoid score -0.5 (agree 1, against 5)
-  together: avoid -0.47, 2/4 agree [chinese -0.25×2, korean -1, thaiIndian -0.5×2, western -0.33] firm: ziwei
+  together: avoid -0.54, 3/5 agree [chinese 0×2, japanese -1×2, korean -1, thaiIndian -0.5×2, western -0.33] firm: ziwei
   [bazi] Excellent 10 best 23:00–01:00 (庚子 hour: Yellow Path hour (青龙), suits Wedding, Water hour helps you); 07:00–09:00 (甲辰 hour: Yellow Path hour (金匮), suits Wedding); 09:00–11:00 (乙巳 hour: Yellow Path hour (天德), suits Wedding)
     + Day pillar 壬寅.
     + Almanac says suitable for Wedding.
@@ -2352,8 +2351,8 @@
     + Chandra Bala: the Moon is 3rd from your Moon, a strong Moon for you.
     ! Saturday (Saturn): a harsh weekday for auspicious starts.
     ! Tara Bala: Pratyak (obstruction) from your birth star, opposition and delays.
-2027-01-24 wd0: Avoid score -0.9 (agree 1, against 4)
-  together: avoid -0.87, 1/4 agree [chinese 0×2, korean 0, thaiIndian -2×2, western -0.33] firm: thai, ninestar, vedic
+2027-01-24 wd0: Avoid score -1 (agree 1, against 4)
+  together: avoid -1, 2/5 agree [chinese 0.67×2, japanese -2×2, korean 0, thaiIndian -2×2, western -0.33] firm: thai, ninestar, vedic
   [bazi] Excellent 9.5 best 23:00–01:00 (壬子 hour: Yellow Path hour (司命), suits Wedding, Water hour helps you); 03:00–05:00 (甲寅 hour: Yellow Path hour (青龙), suits Wedding, Wood hour helps you); 05:00–07:00 (乙卯 hour: Yellow Path hour (明堂), Wood hour helps you)
     + Day pillar 癸卯.
     + Almanac says suitable for Wedding.
@@ -2393,8 +2392,8 @@
     + It moves into Purva Phalguni at 04:11.
     ! Tara Bala: Naidhana (destruction) from your birth star, the most difficult star; rest and avoid risks.
     ! Chandra Bala: weak Moon (4th from your Moon).
-2027-01-25 wd1: Avoid score -0.7 (agree 2, against 4)
-  together: avoid -0.7, 2/4 agree [chinese -0.25×2, korean -1, thaiIndian -1×2, western 0] firm: bazi, thai
+2027-01-25 wd1: Fair score 9.7 (agree 2, against 4)
+  together: mixed (was split) -0.33, 1/5 agree [chinese -0.67×2, japanese 1×2, korean -1, thaiIndian -1×2, western 0] firm: bazi, thai
   [bazi] Avoid -99 best 21:00–23:00 (乙亥 hour: Yellow Path hour (玉堂), suits Wedding, Water hour helps you); 03:00–05:00 (丙寅 hour: Yellow Path hour (司命), Wood hour helps you); 17:00–19:00 (癸酉 hour: Yellow Path hour (天德), suits Wedding)
     + Day pillar 甲辰.
     + Lucky mansion 毕.
@@ -2440,8 +2439,8 @@
     ! The Moon is in Purva Phalguni, a fierce (Ugra) nakshatra, avoided for gentle and auspicious work.
     ! Vishti (Bhadra) karana 00:00–09:41: no auspicious work in that time.
     ! Chandra Bala: weak Moon (4th from your Moon).
-2027-01-26 wd2: Fair score 19.8 (agree 3, against 2)
-  together: split -0.2, 2/4 agree [chinese 0.5×2, korean 1, thaiIndian -1.5×2, western 0] firm: thai
+2027-01-26 wd2: Fair score 19.9 (agree 3, against 2)
+  together: split -0.13, 2/5 agree [chinese 0.67×2, japanese 0×2, korean 1, thaiIndian -1.5×2, western 0] firm: thai
   [bazi] Good 6.5 best 11:00–13:00 (壬午 hour: Yellow Path hour (青龙), suits Wedding); 13:00–15:00 (癸未 hour: Yellow Path hour (明堂), suits Wedding); 07:00–09:00 (庚辰 hour: Yellow Path hour (司命), suits Wedding)
     + Day pillar 乙巳.
     + Almanac says suitable for Wedding.
@@ -2485,7 +2484,7 @@
     ! Atiganda yoga at sunrise: counted inauspicious.
     ! Chandra Bala: weak Moon (4th from your Moon).
 2027-01-27 wd3: Fair score 9.9 (agree 2, against 2)
-  together: mixed -0.07, 2/4 agree [chinese -0.5×2, korean 0, thaiIndian 0×2, western 0.67] firm: bazi
+  together: mixed -0.13, 3/5 agree [chinese -0.67×2, japanese 0×2, korean 0, thaiIndian 0×2, western 0.67] firm: bazi
   [bazi] Avoid -99 best 05:00–07:00 (辛卯 hour: Yellow Path hour (玉堂), suits Wedding, Wood hour helps you); 11:00–13:00 (甲午 hour: Yellow Path hour (司命), suits Wedding); 15:00–17:00 (丙申 hour: Yellow Path hour (青龙), suits Wedding)
     + Day pillar 丙午.
     + Officer 执 Initiate is a good officer.
@@ -2527,8 +2526,8 @@
     + Wednesday (Mercury): a benefic weekday.
     ! Krishna Shashthi: late in the waning fortnight, weaker for weddings and house-warming.
     ! Tara Bala: Janma (birth star), the star of your birth: sensitive, keep the day steady.
-2027-01-28 wd4: Avoid score -1 (agree 1, against 4)
-  together: avoid -0.96, 2/4 agree [chinese -0.75×2, korean -2, thaiIndian 0×2, western -0.33] firm: bazi, saju, flyingstars
+2027-01-28 wd4: Avoid score -0.5 (agree 1, against 4)
+  together: avoid -0.5, 2/5 agree [chinese -1.33×2, japanese 1×2, korean -2, thaiIndian 0×2, western -0.33] firm: bazi, saju, flyingstars
   [bazi] Avoid -99 best 03:00–05:00 (壬寅 hour: Yellow Path hour (金匮), suits Wedding, Wood hour helps you); 05:00–07:00 (癸卯 hour: Yellow Path hour (天德), suits Wedding, Wood hour helps you); 09:00–11:00 (乙巳 hour: Yellow Path hour (玉堂), suits Wedding)
     + Day pillar 丁未.
     + Lucky mansion 井.
@@ -2570,8 +2569,8 @@
     + Tara Bala: Sampat (wealth) from your birth star Rohini, favours gains and good news.
     ! Krishna Saptami: late in the waning fortnight, weaker for weddings and house-warming.
     ! Vishti (Bhadra) karana 00:00–17:22: no auspicious work in that time.
-2027-01-29 wd5: Fair score 9.7 (agree 3, against 3)
-  together: mixed -0.33, 1/4 agree [chinese -0.5×2, korean 0, thaiIndian -0.5×2, western 0.33] firm: bazi, ninestar
+2027-01-29 wd5: Avoid score -0.7 (agree 3, against 3)
+  together: avoid -0.67, 2/5 agree [chinese 0×2, japanese -2×2, korean 0, thaiIndian -0.5×2, western 0.33] firm: bazi, ninestar
   [bazi] Avoid -99 best 23:00–01:00 (壬子 hour: Yellow Path hour (青龙), Water hour helps you); 19:00–21:00 (壬戌 hour: Yellow Path hour (司命), suits Wedding); 07:00–09:00 (丙辰 hour: Yellow Path hour (金匮), suits Wedding)
     + Day pillar 戊申.
     + Yellow Path day (司命).
@@ -2617,8 +2616,8 @@
     ! Krishna Ashtami: late in the waning fortnight, weaker for weddings and house-warming.
     ! Shula yoga at sunrise: counted inauspicious.
     ! Tara Bala: Vipat (danger) from your birth star, obstacles and losses; avoid new starts.
-2027-01-30 wd6: Avoid score -0.5 (agree 2, against 4)
-  together: avoid -0.5, 2/4 agree [chinese -1.25×2, korean 1, thaiIndian -0.5×2, western 0] firm: bazi, ninestar, ziwei
+2027-01-30 wd6: Avoid score -0.9 (agree 2, against 4)
+  together: avoid -0.86, 3/5 agree [chinese -1×2, japanese -2×2, korean 1, thaiIndian -0.5×2, western 0] firm: bazi, ninestar, ziwei
   [bazi] Avoid -99 best 23:00–01:00 (甲子 hour: Yellow Path hour (司命), Water hour helps you); 03:00–05:00 (丙寅 hour: Yellow Path hour (青龙), Wood hour helps you); 17:00–19:00 (癸酉 hour: Yellow Path hour (玉堂), suits Wedding)
     + Day pillar 己酉.
     + Officer 成 Success is a good officer.
@@ -2662,8 +2661,8 @@
     ! Krishna Navami: late in the waning fortnight, weaker for weddings and house-warming.
     ! Saturday (Saturn): a harsh weekday for auspicious starts.
     ! Ganda yoga at sunrise: counted inauspicious.
-2027-01-31 wd0: Avoid score -0.6 (agree 1, against 2)
-  together: avoid -0.62, 1/4 agree [chinese 0.25×2, korean 0, thaiIndian -1.5×2, western 0] firm: thai, thai
+2027-01-31 wd0: Fair score 19.8 (agree 1, against 2)
+  together: split -0.25, 1/5 agree [chinese 0×2, japanese 1×2, korean 0, thaiIndian -1.5×2, western 0] firm: thai, thai
   [bazi] Fair 0 best 21:00–23:00 (丁亥 hour: Yellow Path hour (玉堂), suits Wedding, Water hour helps you); 03:00–05:00 (戊寅 hour: Yellow Path hour (司命), Wood hour helps you); 15:00–17:00 (甲申 hour: Yellow Path hour (金匮), suits Wedding)
     + Day pillar 庚戌.
     + Almanac says suitable for Wedding.
@@ -2702,24 +2701,23 @@
 ==================== en, daytime only false: ranked ====================
 
 2027-01-15 Good 30.3
-2027-01-14 Good 30.1
-2027-01-20 Fair 20.1
+2027-01-14 Fair 20
+2027-01-26 Fair 19.9
 2027-01-17 Fair 19.8
-2027-01-26 Fair 19.8
-2027-01-11 Fair 19.7
-2027-01-18 Fair 10
-2027-01-12 Fair 9.9
-2027-01-22 Fair 9.9
+2027-01-20 Fair 19.8
+2027-01-31 Fair 19.8
+2027-01-19 Fair 10
+2027-01-22 Fair 10
+2027-01-05 Fair 9.9
 2027-01-27 Fair 9.9
-2027-01-05 Fair 9.8
 2027-01-08 Fair 9.8
-2027-01-19 Fair 9.8
-2027-01-29 Fair 9.7
+2027-01-09 Fair 9.8
+2027-01-25 Fair 9.7
 
 ==================== th, daytime only true ====================
 
-2027-01-01 wd5: Avoid score -0.6 (agree 0, against 4)
-  together: avoid -0.57, 2/4 agree [chinese -0.75×2, korean 0, thaiIndian -0.5×2, western -0.33] firm: ninestar
+2027-01-01 wd5: Avoid score -0.9 (agree 0, against 4)
+  together: avoid -0.86, 2/5 agree [chinese -0.33×2, japanese -2×2, korean 0, thaiIndian -0.5×2, western -0.33] firm: ninestar
   [bazi] Avoid -4.5 best 15:00–17:00 (ยาม 甲申: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน) · 17:00–19:00 (ยาม 乙酉: ยามทางเหลือง (天德 (คุณธรรมสวรรค์)) และเหมาะกับแต่งงาน) · 09:00–11:00 (ยาม 辛巳: ยามทางเหลือง (明堂 (หอสว่าง)) และเหมาะกับแต่งงาน)
     + เสาวัน 庚辰
     + ปฏิทินจีนว่าเหมาะกับแต่งงาน
@@ -2767,7 +2765,7 @@
     ! โยคอติคัณฑะตอนอาทิตย์ขึ้น นับเป็นโยคไม่ดี
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
 2027-01-02 wd6: Avoid score -0.4 (agree 2, against 2)
-  together: avoid -0.43, 1/4 agree [chinese 0.25×2, korean 0, thaiIndian -1.5×2, western 0.33] firm: thai
+  together: avoid -0.4, 1/5 agree [chinese 0.33×2, japanese 0×2, korean 0, thaiIndian -1.5×2, western 0.33] firm: thai
   [bazi] Fair 2 best 07:00–09:00 (ยาม 壬辰: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และเหมาะกับแต่งงาน) · 13:00–15:00 (ยาม 乙未: ยามทางเหลือง (明堂 (หอสว่าง)) และเหมาะกับแต่งงาน) · 19:00–21:00 (ยาม 戊戌: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน)
     + เสาวัน 辛巳
     + ปฏิทินจีนว่าเหมาะกับแต่งงาน
@@ -2812,8 +2810,8 @@
     ! กรณะวิษฏิ (ภัทรา) 00:00–15:54: ห้ามทำงานมงคลในช่วงนั้น
     ! ตาราพละ: วิปัต (อันตราย) นับจากนักษัตรเกิดของคุณ อุปสรรคและการสูญเสีย เลี่ยงการเริ่มเรื่องใหม่
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
-2027-01-03 wd0: Avoid score -1.6 (agree 0, against 6)
-  together: avoid -1.6, 3/4 agree [chinese -1.5×2, korean -2, thaiIndian -1.5×2, western 0] firm: bazi, thai, saju, flyingstars, ziwei
+2027-01-03 wd0: Avoid score -1.8 (agree 0, against 6)
+  together: avoid -1.8, 3/5 agree [chinese -2×2, japanese 0×2, korean -2, thaiIndian -1.5×2, western 0] firm: bazi, thai, saju, flyingstars, ziwei
   [bazi] Avoid -99 best 15:00–17:00 (ยาม 戊申: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน) · 17:00–19:00 (ยาม 己酉: ยามทางเหลือง (明堂 (หอสว่าง)) และเหมาะกับแต่งงาน)
     + เสาวัน 壬午
     + วันทางเหลือง (黃道) 司命 (ผู้คุมชะตา)
@@ -2857,7 +2855,7 @@
     ! กฤษณปักษ์ เอกาทศี: ปลายข้างแรม กำลังอ่อนสำหรับงานแต่งและขึ้นบ้านใหม่
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
 2027-01-04 wd1: Avoid score -0.6 (agree 1, against 2)
-  together: avoid -0.62, 1/4 agree [chinese 0.25×2, korean 0, thaiIndian -1.5×2, western 0] firm: thai, thai
+  together: avoid -0.58, 1/5 agree [chinese 0.33×2, japanese 0×2, korean 0, thaiIndian -1.5×2, western 0] firm: thai, thai
   [bazi] Fair -1.2 best 19:00–21:00 (ยาม 壬戌: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน) · 09:00–11:00 (ยาม 丁巳: ยามทางเหลือง (玉堂 (หอหยก)) และเหมาะกับแต่งงาน) · 15:00–17:00 (ยาม 庚申: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และเหมาะกับแต่งงาน)
     + เสาวัน 癸未
     + เทพประจำวัน 危 (ภัย) เป็นฝ่ายดี
@@ -2898,8 +2896,8 @@
     ! โยคศูละตอนอาทิตย์ขึ้น นับเป็นโยคไม่ดี
     ! ตาราพละ: ประตยัก (การขัดขวาง) นับจากนักษัตรเกิดของคุณ มีแรงต้านและความล่าช้า
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
-2027-01-05 wd2: Fair score 9.8 (agree 1, against 2)
-  together: mixed -0.17, 2/4 agree [chinese 0.25×2, korean 0, thaiIndian -0.5×2, western -0.33]
+2027-01-05 wd2: Fair score 9.9 (agree 1, against 2)
+  together: mixed -0.13, 3/5 agree [chinese 0.33×2, japanese 0×2, korean 0, thaiIndian -0.5×2, western -0.33]
   [bazi] Good 6.3 best 19:00–21:00 (ยาม 甲戌: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และเหมาะกับแต่งงาน) · 07:00–09:00 (ยาม 戊辰: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน) · 13:00–15:00 (ยาม 辛未: ยามทางเหลือง (玉堂 (หอหยก)) และเหมาะกับแต่งงาน)
     + เสาวัน 甲申
     + ปฏิทินจีนว่าเหมาะกับแต่งงาน
@@ -2938,8 +2936,8 @@
     ! วันอังคาร (มังคลวาร) วันของดาวบาปเคราะห์ ไม่เหมาะกับเริ่มงานมงคล
     ! โยคคัณฑะตอนอาทิตย์ขึ้น นับเป็นโยคไม่ดี
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
-2027-01-06 wd3: Avoid score -0.5 (agree 2, against 4)
-  together: avoid -0.47, 1/4 agree [chinese -0.25×2, korean 1, thaiIndian -1.5×2, western -0.33] firm: ninestar, vedic, vedic
+2027-01-06 wd3: Avoid score -0.7 (agree 2, against 4)
+  together: avoid -0.71, 2/5 agree [chinese 0.33×2, japanese -2×2, korean 1, thaiIndian -1.5×2, western -0.33] firm: ninestar, vedic, vedic
   [bazi] Fair -1 best 11:00–13:00 (ยาม 壬午: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน) · 13:00–15:00 (ยาม 癸未: ยามทางเหลือง (天德 (คุณธรรมสวรรค์)) และเหมาะกับแต่งงาน) · 17:00–19:00 (ยาม 乙酉: ยามทางเหลือง (玉堂 (หอหยก)))
     + เสาวัน 乙酉
     + เทพประจำวัน 成 (สำเร็จ) เป็นฝ่ายดี
@@ -2981,8 +2979,8 @@
     ! ตาราพละ: ไนธนะ (ความพินาศ) นับจากนักษัตรเกิดของคุณ ฤกษ์ที่ยากที่สุด ควรพักและเลี่ยงความเสี่ยง
     ! จันทราษฏมะ: ดวงจันทร์อยู่ราศีที่ 8 จากดวงจันทร์กำเนิดของคุณ ช่วงที่อ่อนไหวที่สุดของเดือน
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
-2027-01-07 wd4: Avoid score -1.6 (agree 0, against 5)
-  together: avoid -1.62, 2/4 agree [chinese -1.25×2, korean 0, thaiIndian -2×2, western 0] firm: thai, ninestar, flyingstars, vedic, vedic
+2027-01-07 wd4: Avoid score -1.7 (agree 0, against 5)
+  together: avoid -1.67, 3/5 agree [chinese -1×2, japanese -2×2, korean 0, thaiIndian -2×2, western 0] firm: thai, ninestar, flyingstars, vedic, vedic
   [bazi] Avoid -2.5 best 09:00–11:00 (ยาม 癸巳: ยามทางเหลือง (明堂 (หอสว่าง)) และเหมาะกับแต่งงาน) · 15:00–17:00 (ยาม 丙申: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน)
     + เสาวัน 丙戌
     + วันทางเหลือง (黃道) 青龙 (มังกรเขียว)
@@ -3025,7 +3023,7 @@
     ! จันทราษฏมะ: ดวงจันทร์อยู่ราศีที่ 8 จากดวงจันทร์กำเนิดของคุณ ช่วงที่อ่อนไหวที่สุดของเดือน
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
 2027-01-08 wd5: Fair score 9.8 (agree 3, against 3)
-  together: mixed -0.19, 1/4 agree [chinese -0.25×2, korean 1, thaiIndian -0.5×2, western -0.67] firm: bazi, vedic
+  together: mixed -0.22, 2/5 agree [chinese -0.33×2, japanese 0×2, korean 1, thaiIndian -0.5×2, western -0.67] firm: bazi, vedic
   [bazi] Avoid -99 best 07:00–09:00 (ยาม 甲辰: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และเหมาะกับแต่งงาน) · 11:00–13:00 (ยาม 丙午: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน) · 19:00–21:00 (ยาม 庚戌: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน)
     + เสาวัน 丁亥
     + วันทางเหลือง (黃道) 明堂 (หอสว่าง)
@@ -3067,8 +3065,8 @@
     ! โยควยาฆาตะตอนอาทิตย์ขึ้น นับเป็นโยคไม่ดี
     ! จันทราษฏมะ: ดวงจันทร์อยู่ราศีที่ 8 จากดวงจันทร์กำเนิดของคุณ ช่วงที่อ่อนไหวที่สุดของเดือน
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
-2027-01-09 wd6: Avoid score -0.5 (agree 3, against 4)
-  together: avoid -0.47, 2/4 agree [chinese -0.25×2, korean -1, thaiIndian -1×2, western 0.67] firm: bazi, thai, flyingstars
+2027-01-09 wd6: Fair score 9.8 (agree 3, against 4)
+  together: mixed (was split) -0.21, 0/5 agree [chinese -0.67×2, japanese 1×2, korean -1, thaiIndian -1×2, western 0.67] firm: bazi, thai, flyingstars
   [bazi] Avoid -99 best 15:00–17:00 (ยาม 庚申: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน) · 17:00–19:00 (ยาม 辛酉: ยามทางเหลือง (明堂 (หอสว่าง)) และเหมาะกับแต่งงาน)
     + เสาวัน 戊子
     ! ปฏิทินจีนให้เลี่ยงแต่งงาน
@@ -3109,8 +3107,8 @@
     + ตาราพละ: ปรมมิตระ (มิตรแท้) นับจากนักษัตรเกิดโรหิณีของคุณ ดีมาก
     ! วันเสาร์ (ศนิวาร) วันของดาวบาปเคราะห์ ไม่เหมาะกับเริ่มงานมงคล
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
-2027-01-10 wd0: Avoid score -1 (agree 2, against 6)
-  together: avoid -1.03, 3/4 agree [chinese -0.75×2, korean -2, thaiIndian -1.5×2, western 0.33] firm: bazi, bazi, thai, saju, ziwei
+2027-01-10 wd0: Avoid score -0.7 (agree 2, against 6)
+  together: avoid -0.67, 3/5 agree [chinese -1.33×2, japanese 1×2, korean -2, thaiIndian -1.5×2, western 0.33] firm: bazi, bazi, thai, saju, ziwei
   [bazi] Avoid -99 best 19:00–21:00 (ยาม 甲戌: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน) · 15:00–17:00 (ยาม 壬申: ยามทางเหลือง (司命 (ผู้คุมชะตา)))
     + เสาวัน 己丑
     + ดาวฤกษ์ประจำวัน 房 เป็นดาวดี
@@ -3148,8 +3146,8 @@
     ! โยควัชระตอนอาทิตย์ขึ้น นับเป็นโยคไม่ดี
     ! ตาราพละ: ชันมะ (ดาวเกิด) ฤกษ์เกิดของคุณเอง อ่อนไหว ให้วันนี้เรียบๆ ไว้
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
-2027-01-11 wd1: Fair score 19.7 (agree 3, against 3)
-  together: split -0.33, 2/4 agree [chinese 0×2, korean -1, thaiIndian -1×2, western 1] firm: thai, thai
+2027-01-11 wd1: Avoid score -0.4 (agree 3, against 3)
+  together: avoid -0.42, 3/5 agree [chinese 0.33×2, japanese -1×2, korean -1, thaiIndian -1×2, western 1] firm: thai, thai
   [bazi] Fair 1.5 best 13:00–15:00 (ยาม 癸未: ยามทางเหลือง (玉堂 (หอหยก)) และเหมาะกับแต่งงาน) · 07:00–09:00 (ยาม 庚辰: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน) · 09:00–11:00 (ยาม 辛巳: ยามทางเหลือง (天德 (คุณธรรมสวรรค์)) และเหมาะกับแต่งงาน)
     + เสาวัน 庚寅
     + วันทางเหลือง (黃道) 金匮 (หีบทอง)
@@ -3194,8 +3192,8 @@
     + ตาราพละ: สัมปัต (ทรัพย์) นับจากนักษัตรเกิดโรหิณีของคุณ หนุนเรื่องผลได้และข่าวดี
     + จันทรพละ: ดวงจันทร์อยู่ราศีที่ 10 จากดวงจันทร์กำเนิดของคุณ เป็นดวงจันทร์ที่มีกำลังสำหรับคุณ
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
-2027-01-12 wd2: Fair score 9.9 (agree 3, against 2)
-  together: mixed -0.07, 2/4 agree [chinese 0×2, korean 0, thaiIndian -0.5×2, western 0.67] firm: ninestar, vedic
+2027-01-12 wd2: Avoid score -0.4 (agree 3, against 2)
+  together: avoid -0.43, 2/5 agree [chinese 0.67×2, japanese -2×2, korean 0, thaiIndian -0.5×2, western 0.67] firm: ninestar, vedic
   [bazi] Excellent 8.3 best 11:00–13:00 (ยาม 甲午: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน) · 13:00–15:00 (ยาม 乙未: ยามทางเหลือง (天德 (คุณธรรมสวรรค์)))
     + เสาวัน 辛卯
     + ปฏิทินจีนว่าเหมาะกับแต่งงาน
@@ -3237,8 +3235,8 @@
     ! กรณะวิษฏิ (ภัทรา) 00:00–12:59: ห้ามทำงานมงคลในช่วงนั้น
     ! ตาราพละ: วิปัต (อันตราย) นับจากนักษัตรเกิดของคุณ อุปสรรคและการสูญเสีย เลี่ยงการเริ่มเรื่องใหม่
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
-2027-01-13 wd3: Avoid score -0.7 (agree 1, against 6)
-  together: avoid -0.72, 3/4 agree [chinese -1.5×2, korean -1, thaiIndian -0.5×2, western 0.67] firm: ninestar, ziwei
+2027-01-13 wd3: Avoid score -1 (agree 1, against 6)
+  together: avoid -1, 4/5 agree [chinese -1.33×2, japanese -2×2, korean -1, thaiIndian -0.5×2, western 0.67] firm: ninestar, ziwei
   [bazi] Avoid -6 best 07:00–09:00 (ยาม 甲辰: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน) · 09:00–11:00 (ยาม 乙巳: ยามทางเหลือง (明堂 (หอสว่าง)) และเหมาะกับแต่งงาน) · 17:00–19:00 (ยาม 己酉: ยามทางเหลือง (天德 (คุณธรรมสวรรค์)) และเหมาะกับแต่งงาน)
     + เสาวัน 壬辰
     + ดาวฤกษ์ประจำวัน 箕 เป็นดาวดี
@@ -3281,8 +3279,8 @@
     + จันทรพละ: ดวงจันทร์อยู่ราศีที่ 10 จากดวงจันทร์กำเนิดของคุณ เป็นดวงจันทร์ที่มีกำลังสำหรับคุณ
     ! ดวงจันทร์อยู่นักษัตรปุรพภัทรบท กลุ่มดุร้าย (อุคระ) ตำราเลี่ยงสำหรับงานอ่อนโยนและงานมงคล
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
-2027-01-14 wd4: Good score 30.1 (agree 3, against 3)
-  together: good 0.14, 3/4 agree [chinese 0.25×2, korean 1, thaiIndian -0.5×2, western 0.33]
+2027-01-14 wd4: Fair score 20 (agree 3, against 3)
+  together: split -0.04, 3/5 agree [chinese 0.67×2, japanese -1×2, korean 1, thaiIndian -0.5×2, western 0.33]
   [bazi] Excellent 8.3 best 19:00–21:00 (ยาม 壬戌: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน) · 07:00–09:00 (ยาม 丙辰: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และเหมาะกับแต่งงาน) · 11:00–13:00 (ยาม 戊午: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน)
     + เสาวัน 癸巳
     + ปฏิทินจีนว่าเหมาะกับแต่งงาน
@@ -3327,7 +3325,7 @@
     ! ตาราพละ: ประตยัก (การขัดขวาง) นับจากนักษัตรเกิดของคุณ มีแรงต้านและความล่าช้า
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
 2027-01-15 wd5: Good score 30.3 (agree 4, against 2)
-  together: good 0.27, 2/4 agree [chinese 0.5×2, korean 0, thaiIndian 0×2, western 0.33] firm: thai
+  together: good 0.33, 2/5 agree [chinese 0.67×2, japanese 0×2, korean 0, thaiIndian 0×2, western 0.33] firm: thai
   [bazi] Good 5.8 best 15:00–17:00 (ยาม 壬申: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน) · 17:00–19:00 (ยาม 癸酉: ยามทางเหลือง (明堂 (หอสว่าง)) และเหมาะกับแต่งงาน) · 11:00–13:00 (ยาม 庚午: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และเหมาะกับแต่งงาน)
     + เสาวัน 甲午
     + ปฏิทินจีนว่าเหมาะกับแต่งงาน
@@ -3371,8 +3369,8 @@
     + ตาราพละ: สาธนะ (ความสำเร็จ) นับจากนักษัตรเกิดโรหิณีของคุณ ความพยายามได้ผล
     + จันทรพละ: ดวงจันทร์อยู่ราศีที่ 11 จากดวงจันทร์กำเนิดของคุณ เป็นดวงจันทร์ที่มีกำลังสำหรับคุณ
     ! กรณะวิษฏิ (ภัทรา) 15:44–หลังเที่ยงคืน: ห้ามทำงานมงคลในช่วงนั้น
-2027-01-16 wd6: Avoid score -1 (agree 2, against 5)
-  together: avoid -1.05, 3/4 agree [chinese -0.5×2, korean -2, thaiIndian -2×2, western 0.67] firm: thai, saju, flyingstars, vedic
+2027-01-16 wd6: Avoid score -0.7 (agree 2, against 5)
+  together: avoid -0.67, 3/5 agree [chinese -1×2, japanese 1×2, korean -2, thaiIndian -2×2, western 0.67] firm: thai, saju, flyingstars, vedic
   [bazi] Avoid -6 best 15:00–17:00 (ยาม 甲申: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และเหมาะกับแต่งงาน) · 09:00–11:00 (ยาม 辛巳: ยามทางเหลือง (玉堂 (หอหยก)) และเหมาะกับแต่งงาน) · 19:00–21:00 (ยาม 丙戌: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน)
     + เสาวัน 乙未
     + สิบเทพของวันนำธาตุทรัพย์มา ช่วยเรื่องนี้
@@ -3414,7 +3412,7 @@
     ! ตาราพละ: ไนธนะ (ความพินาศ) นับจากนักษัตรเกิดของคุณ ฤกษ์ที่ยากที่สุด ควรพักและเลี่ยงความเสี่ยง
     ! จันทรพละ: ดวงจันทร์อ่อนกำลัง (ราศีที่ 12 จากดวงจันทร์กำเนิดของคุณ)
 2027-01-17 wd0: Fair score 19.8 (agree 2, against 2)
-  together: split -0.23, 2/4 agree [chinese 0.25×2, korean 0, thaiIndian -1.5×2, western 1.33] firm: thai
+  together: split -0.2, 2/5 agree [chinese 0.33×2, japanese 0×2, korean 0, thaiIndian -1.5×2, western 1.33] firm: thai
   [bazi] Good 4.8 best 07:00–09:00 (ยาม 壬辰: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน) · 09:00–11:00 (ยาม 癸巳: ยามทางเหลือง (天德 (คุณธรรมสวรรค์)) และเหมาะกับแต่งงาน) · 13:00–15:00 (ยาม 乙未: ยามทางเหลือง (玉堂 (หอหยก)) และเหมาะกับแต่งงาน)
     + เสาวัน 丙申
     + ปฏิทินจีนว่าเหมาะกับแต่งงาน
@@ -3456,8 +3454,8 @@
     ! ศุกลปักษ์ นวมี เป็นดิถีริกตา (ดิถีว่าง) เลี่ยงการเริ่มงานมงคล
     ! ดวงจันทร์อยู่นักษัตรภรณี กลุ่มดุร้าย (อุคระ) ตำราเลี่ยงสำหรับงานอ่อนโยนและงานมงคล
     ! จันทรพละ: ดวงจันทร์อ่อนกำลัง (ราศีที่ 12 จากดวงจันทร์กำเนิดของคุณ)
-2027-01-18 wd1: Fair score 10 (agree 3, against 3)
-  together: mixed (was split) -0.05, 1/4 agree [chinese -1×2, korean 1, thaiIndian 0×2, western 0.67] firm: bazi, thai, ninestar
+2027-01-18 wd1: Avoid score -0.5 (agree 3, against 3)
+  together: avoid -0.46, 2/5 agree [chinese -0.67×2, japanese -2×2, korean 1, thaiIndian 0×2, western 0.67] firm: bazi, thai, ninestar
   [bazi] Avoid -99 best 11:00–13:00 (ยาม 丙午: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน) · 13:00–15:00 (ยาม 丁未: ยามทางเหลือง (天德 (คุณธรรมสวรรค์)) และเหมาะกับแต่งงาน)
     + เสาวัน 丁酉
     + เทพประจำวัน 成 (สำเร็จ) เป็นฝ่ายดี
@@ -3500,8 +3498,8 @@
     + โยคศุภะ: โยคมงคล
     + ตาราพละ: ปรมมิตระ (มิตรแท้) นับจากนักษัตรเกิดโรหิณีของคุณ ดีมาก
     + จันทรพละ: ดวงจันทร์อยู่ราศีที่ 1 จากดวงจันทร์กำเนิดของคุณ เป็นดวงจันทร์ที่มีกำลังสำหรับคุณ
-2027-01-19 wd2: Fair score 9.8 (agree 3, against 3)
-  together: mixed -0.23, 2/4 agree [chinese -0.25×2, korean 0, thaiIndian -0.5×2, western 0.33] firm: bazi, thai
+2027-01-19 wd2: Fair score 10 (agree 3, against 3)
+  together: mixed 0, 1/5 agree [chinese -0.67×2, japanese 1×2, korean 0, thaiIndian -0.5×2, western 0.33] firm: bazi, thai
   [bazi] Avoid -99 best 09:00–11:00 (ยาม 丁巳: ยามทางเหลือง (明堂 (หอสว่าง)) และเหมาะกับแต่งงาน) · 15:00–17:00 (ยาม 庚申: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน) · 17:00–19:00 (ยาม 辛酉: ยามทางเหลือง (天德 (คุณธรรมสวรรค์)) และเหมาะกับแต่งงาน)
     + เสาวัน 戊戌
     + วันทางเหลือง (黃道) 青龙 (มังกรเขียว)
@@ -3539,8 +3537,8 @@
     ! วันอังคาร (มังคลวาร) วันของดาวบาปเคราะห์ ไม่เหมาะกับเริ่มงานมงคล
     ! กรณะวิษฏิ (ภัทรา) 00:00–09:19: ห้ามทำงานมงคลในช่วงนั้น
     ! ตาราพละ: ชันมะ (ดาวเกิด) ฤกษ์เกิดของคุณเอง อ่อนไหว ให้วันนี้เรียบๆ ไว้
-2027-01-20 wd3: Fair score 20.1 (agree 4, against 4)
-  together: split 0.06, 3/4 agree [chinese -1×2, korean 1, thaiIndian 0.5×2, western 0.33] firm: bazi, ziwei
+2027-01-20 wd3: Fair score 19.8 (agree 4, against 4)
+  together: split -0.21, 3/5 agree [chinese -1×2, japanese -1×2, korean 1, thaiIndian 0.5×2, western 0.33] firm: bazi, ziwei
   [bazi] Avoid -99 best 19:00–21:00 (ยาม 甲戌: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน) · 07:00–09:00 (ยาม 戊辰: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และเหมาะกับแต่งงาน) · 11:00–13:00 (ยาม 庚午: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน)
     + เสาวัน 己亥
     + วันทางเหลือง (黃道) 明堂 (หอสว่าง)
@@ -3583,8 +3581,8 @@
     + วันพุธ (พุธวาร) วันของดาวศุภเคราะห์
     + ตาราพละ: สัมปัต (ทรัพย์) นับจากนักษัตรเกิดโรหิณีของคุณ หนุนเรื่องผลได้และข่าวดี
     + จันทรพละ: ดวงจันทร์อยู่ราศีที่ 1 จากดวงจันทร์กำเนิดของคุณ เป็นดวงจันทร์ที่มีกำลังสำหรับคุณ
-2027-01-21 wd4: Avoid score -0.6 (agree 3, against 5)
-  together: avoid -0.56, 3/4 agree [chinese -1×2, korean -1, thaiIndian -0.5×2, western 0.67] firm: bazi, ninestar, flyingstars, vedic
+2027-01-21 wd4: Avoid score -0.8 (agree 3, against 5)
+  together: avoid -0.83, 4/5 agree [chinese -0.67×2, japanese -2×2, korean -1, thaiIndian -0.5×2, western 0.67] firm: bazi, ninestar, flyingstars, vedic
   [bazi] Avoid -99 best 15:00–17:00 (ยาม 甲申: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน) · 17:00–19:00 (ยาม 乙酉: ยามทางเหลือง (明堂 (หอสว่าง)) และเหมาะกับแต่งงาน)
     + เสาวัน 庚子
     ! ปฏิทินจีนให้เลี่ยงแต่งงาน
@@ -3626,8 +3624,8 @@
     ! ดวงจันทร์อยู่นักษัตรอารทรา กลุ่มแหลมคม (ตีกษณะ) ตำราเลี่ยงสำหรับงานอ่อนโยนและงานมงคล
     ! โยคไวธฤติ: หนึ่งในสองโยคร้ายใหญ่ (มหาปาตะ) ไม่ใช้หาฤกษ์เลย
     ! ตาราพละ: วิปัต (อันตราย) นับจากนักษัตรเกิดของคุณ อุปสรรคและการสูญเสีย เลี่ยงการเริ่มเรื่องใหม่
-2027-01-22 wd5: Fair score 9.9 (agree 3, against 2)
-  together: mixed -0.14, 1/4 agree [chinese -0.25×2, korean -2, thaiIndian 0.5×2, western 0.67] firm: bazi, bazi, saju
+2027-01-22 wd5: Fair score 10 (agree 3, against 2)
+  together: mixed (was split) 0.04, 0/5 agree [chinese -0.67×2, japanese 1×2, korean -2, thaiIndian 0.5×2, western 0.67] firm: bazi, bazi, saju
   [bazi] Avoid -99 best 15:00–17:00 (ยาม 丙申: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และเหมาะกับแต่งงาน) · 19:00–21:00 (ยาม 戊戌: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน) · 09:00–11:00 (ยาม 癸巳: ยามทางเหลือง (玉堂 (หอหยก)))
     + เสาวัน 辛丑
     + ดาวฤกษ์ประจำวัน 娄 เป็นดาวดี
@@ -3672,7 +3670,7 @@
     ! โยควิษกัมภะตอนอาทิตย์ขึ้น นับเป็นโยคไม่ดี
     ! กรณะวิษฏิ (ภัทรา) 00:00–09:08: ห้ามทำงานมงคลในช่วงนั้น
 2027-01-23 wd6: Avoid score -0.5 (agree 1, against 5)
-  together: avoid -0.47, 2/4 agree [chinese -0.25×2, korean -1, thaiIndian -0.5×2, western -0.33] firm: ziwei
+  together: avoid -0.54, 3/5 agree [chinese 0×2, japanese -1×2, korean -1, thaiIndian -0.5×2, western -0.33] firm: ziwei
   [bazi] Excellent 10 best 07:00–09:00 (ยาม 甲辰: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน) · 09:00–11:00 (ยาม 乙巳: ยามทางเหลือง (天德 (คุณธรรมสวรรค์)) และเหมาะกับแต่งงาน) · 13:00–15:00 (ยาม 丁未: ยามทางเหลือง (玉堂 (หอหยก)) และเหมาะกับแต่งงาน)
     + เสาวัน 壬寅
     + ปฏิทินจีนว่าเหมาะกับแต่งงาน
@@ -3711,8 +3709,8 @@
     + จันทรพละ: ดวงจันทร์อยู่ราศีที่ 3 จากดวงจันทร์กำเนิดของคุณ เป็นดวงจันทร์ที่มีกำลังสำหรับคุณ
     ! วันเสาร์ (ศนิวาร) วันของดาวบาปเคราะห์ ไม่เหมาะกับเริ่มงานมงคล
     ! ตาราพละ: ประตยัก (การขัดขวาง) นับจากนักษัตรเกิดของคุณ มีแรงต้านและความล่าช้า
-2027-01-24 wd0: Avoid score -0.9 (agree 1, against 4)
-  together: avoid -0.87, 1/4 agree [chinese 0×2, korean 0, thaiIndian -2×2, western -0.33] firm: thai, ninestar, vedic
+2027-01-24 wd0: Avoid score -1 (agree 1, against 4)
+  together: avoid -1, 2/5 agree [chinese 0.67×2, japanese -2×2, korean 0, thaiIndian -2×2, western -0.33] firm: thai, ninestar, vedic
   [bazi] Excellent 9.5 best 11:00–13:00 (ยาม 戊午: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน)
     + เสาวัน 癸卯
     + ปฏิทินจีนว่าเหมาะกับแต่งงาน
@@ -3752,8 +3750,8 @@
     + ย้ายเข้านักษัตรปุรพผลคุนี เวลา 04:11
     ! ตาราพละ: ไนธนะ (ความพินาศ) นับจากนักษัตรเกิดของคุณ ฤกษ์ที่ยากที่สุด ควรพักและเลี่ยงความเสี่ยง
     ! จันทรพละ: ดวงจันทร์อ่อนกำลัง (ราศีที่ 4 จากดวงจันทร์กำเนิดของคุณ)
-2027-01-25 wd1: Avoid score -0.7 (agree 2, against 4)
-  together: avoid -0.7, 2/4 agree [chinese -0.25×2, korean -1, thaiIndian -1×2, western 0] firm: bazi, thai
+2027-01-25 wd1: Fair score 9.7 (agree 2, against 4)
+  together: mixed (was split) -0.33, 1/5 agree [chinese -0.67×2, japanese 1×2, korean -1, thaiIndian -1×2, western 0] firm: bazi, thai
   [bazi] Avoid -99 best 17:00–19:00 (ยาม 癸酉: ยามทางเหลือง (天德 (คุณธรรมสวรรค์)) และเหมาะกับแต่งงาน) · 07:00–09:00 (ยาม 戊辰: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน) · 09:00–11:00 (ยาม 己巳: ยามทางเหลือง (明堂 (หอสว่าง)) และเหมาะกับแต่งงาน)
     + เสาวัน 甲辰
     + ดาวฤกษ์ประจำวัน 毕 เป็นดาวดี
@@ -3799,8 +3797,8 @@
     ! ดวงจันทร์อยู่นักษัตรปุรพผลคุนี กลุ่มดุร้าย (อุคระ) ตำราเลี่ยงสำหรับงานอ่อนโยนและงานมงคล
     ! กรณะวิษฏิ (ภัทรา) 00:00–09:41: ห้ามทำงานมงคลในช่วงนั้น
     ! จันทรพละ: ดวงจันทร์อ่อนกำลัง (ราศีที่ 4 จากดวงจันทร์กำเนิดของคุณ)
-2027-01-26 wd2: Fair score 19.8 (agree 3, against 2)
-  together: split -0.2, 2/4 agree [chinese 0.5×2, korean 1, thaiIndian -1.5×2, western 0] firm: thai
+2027-01-26 wd2: Fair score 19.9 (agree 3, against 2)
+  together: split -0.13, 2/5 agree [chinese 0.67×2, japanese 0×2, korean 1, thaiIndian -1.5×2, western 0] firm: thai
   [bazi] Good 6.5 best 11:00–13:00 (ยาม 壬午: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน) · 13:00–15:00 (ยาม 癸未: ยามทางเหลือง (明堂 (หอสว่าง)) และเหมาะกับแต่งงาน) · 07:00–09:00 (ยาม 庚辰: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และเหมาะกับแต่งงาน)
     + เสาวัน 乙巳
     + ปฏิทินจีนว่าเหมาะกับแต่งงาน
@@ -3844,7 +3842,7 @@
     ! โยคอติคัณฑะตอนอาทิตย์ขึ้น นับเป็นโยคไม่ดี
     ! จันทรพละ: ดวงจันทร์อ่อนกำลัง (ราศีที่ 4 จากดวงจันทร์กำเนิดของคุณ)
 2027-01-27 wd3: Fair score 9.9 (agree 2, against 2)
-  together: mixed -0.07, 2/4 agree [chinese -0.5×2, korean 0, thaiIndian 0×2, western 0.67] firm: bazi
+  together: mixed -0.13, 3/5 agree [chinese -0.67×2, japanese 0×2, korean 0, thaiIndian 0×2, western 0.67] firm: bazi
   [bazi] Avoid -99 best 11:00–13:00 (ยาม 甲午: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และเหมาะกับแต่งงาน) · 15:00–17:00 (ยาม 丙申: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน) · 17:00–19:00 (ยาม 丁酉: ยามทางเหลือง (明堂 (หอสว่าง)) และเหมาะกับแต่งงาน)
     + เสาวัน 丙午
     + เทพประจำวัน 执 (ยึด) เป็นฝ่ายดี
@@ -3886,8 +3884,8 @@
     + วันพุธ (พุธวาร) วันของดาวศุภเคราะห์
     ! กฤษณปักษ์ ษัษฐี: ปลายข้างแรม กำลังอ่อนสำหรับงานแต่งและขึ้นบ้านใหม่
     ! ตาราพละ: ชันมะ (ดาวเกิด) ฤกษ์เกิดของคุณเอง อ่อนไหว ให้วันนี้เรียบๆ ไว้
-2027-01-28 wd4: Avoid score -1 (agree 1, against 4)
-  together: avoid -0.96, 2/4 agree [chinese -0.75×2, korean -2, thaiIndian 0×2, western -0.33] firm: bazi, saju, flyingstars
+2027-01-28 wd4: Avoid score -0.5 (agree 1, against 4)
+  together: avoid -0.5, 2/5 agree [chinese -1.33×2, japanese 1×2, korean -2, thaiIndian 0×2, western -0.33] firm: bazi, saju, flyingstars
   [bazi] Avoid -99 best 09:00–11:00 (ยาม 乙巳: ยามทางเหลือง (玉堂 (หอหยก)) และเหมาะกับแต่งงาน) · 15:00–17:00 (ยาม 戊申: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และเหมาะกับแต่งงาน) · 19:00–21:00 (ยาม 庚戌: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน)
     + เสาวัน 丁未
     + ดาวฤกษ์ประจำวัน 井 เป็นดาวดี
@@ -3929,8 +3927,8 @@
     + ตาราพละ: สัมปัต (ทรัพย์) นับจากนักษัตรเกิดโรหิณีของคุณ หนุนเรื่องผลได้และข่าวดี
     ! กฤษณปักษ์ สัปตมี: ปลายข้างแรม กำลังอ่อนสำหรับงานแต่งและขึ้นบ้านใหม่
     ! กรณะวิษฏิ (ภัทรา) 00:00–17:22: ห้ามทำงานมงคลในช่วงนั้น
-2027-01-29 wd5: Fair score 9.7 (agree 3, against 3)
-  together: mixed -0.33, 1/4 agree [chinese -0.5×2, korean 0, thaiIndian -0.5×2, western 0.33] firm: bazi, ninestar
+2027-01-29 wd5: Avoid score -0.7 (agree 3, against 3)
+  together: avoid -0.67, 2/5 agree [chinese 0×2, japanese -2×2, korean 0, thaiIndian -0.5×2, western 0.33] firm: bazi, ninestar
   [bazi] Avoid -99 best 19:00–21:00 (ยาม 壬戌: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และเหมาะกับแต่งงาน) · 07:00–09:00 (ยาม 丙辰: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน) · 09:00–11:00 (ยาม 丁巳: ยามทางเหลือง (天德 (คุณธรรมสวรรค์)) และเหมาะกับแต่งงาน)
     + เสาวัน 戊申
     + วันทางเหลือง (黃道) 司命 (ผู้คุมชะตา)
@@ -3976,8 +3974,8 @@
     ! กฤษณปักษ์ อัษฏมี: ปลายข้างแรม กำลังอ่อนสำหรับงานแต่งและขึ้นบ้านใหม่
     ! โยคศูละตอนอาทิตย์ขึ้น นับเป็นโยคไม่ดี
     ! ตาราพละ: วิปัต (อันตราย) นับจากนักษัตรเกิดของคุณ อุปสรรคและการสูญเสีย เลี่ยงการเริ่มเรื่องใหม่
-2027-01-30 wd6: Avoid score -0.5 (agree 2, against 4)
-  together: avoid -0.5, 2/4 agree [chinese -1.25×2, korean 1, thaiIndian -0.5×2, western 0] firm: bazi, ninestar, ziwei
+2027-01-30 wd6: Avoid score -0.9 (agree 2, against 4)
+  together: avoid -0.86, 3/5 agree [chinese -1×2, japanese -2×2, korean 1, thaiIndian -0.5×2, western 0] firm: bazi, ninestar, ziwei
   [bazi] Avoid -99 best 17:00–19:00 (ยาม 癸酉: ยามทางเหลือง (玉堂 (หอหยก)) และเหมาะกับแต่งงาน) · 11:00–13:00 (ยาม 庚午: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน) · 13:00–15:00 (ยาม 辛未: ยามทางเหลือง (天德 (คุณธรรมสวรรค์)) และเหมาะกับแต่งงาน)
     + เสาวัน 己酉
     + เทพประจำวัน 成 (สำเร็จ) เป็นฝ่ายดี
@@ -4021,8 +4019,8 @@
     ! กฤษณปักษ์ นวมี: ปลายข้างแรม กำลังอ่อนสำหรับงานแต่งและขึ้นบ้านใหม่
     ! วันเสาร์ (ศนิวาร) วันของดาวบาปเคราะห์ ไม่เหมาะกับเริ่มงานมงคล
     ! โยคคัณฑะตอนอาทิตย์ขึ้น นับเป็นโยคไม่ดี
-2027-01-31 wd0: Avoid score -0.6 (agree 1, against 2)
-  together: avoid -0.62, 1/4 agree [chinese 0.25×2, korean 0, thaiIndian -1.5×2, western 0] firm: thai, thai
+2027-01-31 wd0: Fair score 19.8 (agree 1, against 2)
+  together: split -0.25, 1/5 agree [chinese 0×2, japanese 1×2, korean 0, thaiIndian -1.5×2, western 0] firm: thai, thai
   [bazi] Fair 0 best 15:00–17:00 (ยาม 甲申: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน) · 09:00–11:00 (ยาม 辛巳: ยามทางเหลือง (明堂 (หอสว่าง)) และเหมาะกับแต่งงาน) · 17:00–19:00 (ยาม 乙酉: ยามทางเหลือง (天德 (คุณธรรมสวรรค์)))
     + เสาวัน 庚戌
     + ปฏิทินจีนว่าเหมาะกับแต่งงาน
@@ -4061,24 +4059,23 @@
 ==================== th, daytime only true: ranked ====================
 
 2027-01-15 Good 30.3
-2027-01-14 Good 30.1
-2027-01-20 Fair 20.1
+2027-01-14 Fair 20
+2027-01-26 Fair 19.9
 2027-01-17 Fair 19.8
-2027-01-26 Fair 19.8
-2027-01-11 Fair 19.7
-2027-01-18 Fair 10
-2027-01-12 Fair 9.9
-2027-01-22 Fair 9.9
+2027-01-20 Fair 19.8
+2027-01-31 Fair 19.8
+2027-01-19 Fair 10
+2027-01-22 Fair 10
+2027-01-05 Fair 9.9
 2027-01-27 Fair 9.9
-2027-01-05 Fair 9.8
 2027-01-08 Fair 9.8
-2027-01-19 Fair 9.8
-2027-01-29 Fair 9.7
+2027-01-09 Fair 9.8
+2027-01-25 Fair 9.7
 
 ==================== th, daytime only false ====================
 
-2027-01-01 wd5: Avoid score -0.6 (agree 0, against 4)
-  together: avoid -0.57, 2/4 agree [chinese -0.75×2, korean 0, thaiIndian -0.5×2, western -0.33] firm: ninestar
+2027-01-01 wd5: Avoid score -0.9 (agree 0, against 4)
+  together: avoid -0.86, 2/5 agree [chinese -0.33×2, japanese -2×2, korean 0, thaiIndian -0.5×2, western -0.33] firm: ninestar
   [bazi] Avoid -4.5 best 03:00–05:00 (ยาม 戊寅: ยามทางเหลือง (司命 (ผู้คุมชะตา)), เหมาะกับแต่งงาน และยามธาตุไม้ช่วยคุณ) · 21:00–23:00 (ยาม 丁亥: ยามทางเหลือง (玉堂 (หอหยก)), เหมาะกับแต่งงาน และยามธาตุน้ำช่วยคุณ) · 15:00–17:00 (ยาม 甲申: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน)
     + เสาวัน 庚辰
     + ปฏิทินจีนว่าเหมาะกับแต่งงาน
@@ -4126,7 +4123,7 @@
     ! โยคอติคัณฑะตอนอาทิตย์ขึ้น นับเป็นโยคไม่ดี
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
 2027-01-02 wd6: Avoid score -0.4 (agree 2, against 2)
-  together: avoid -0.43, 1/4 agree [chinese 0.25×2, korean 0, thaiIndian -1.5×2, western 0.33] firm: thai
+  together: avoid -0.4, 1/5 agree [chinese 0.33×2, japanese 0×2, korean 0, thaiIndian -1.5×2, western 0.33] firm: thai
   [bazi] Fair 2 best 07:00–09:00 (ยาม 壬辰: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และเหมาะกับแต่งงาน) · 13:00–15:00 (ยาม 乙未: ยามทางเหลือง (明堂 (หอสว่าง)) และเหมาะกับแต่งงาน) · 19:00–21:00 (ยาม 戊戌: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน)
     + เสาวัน 辛巳
     + ปฏิทินจีนว่าเหมาะกับแต่งงาน
@@ -4171,8 +4168,8 @@
     ! กรณะวิษฏิ (ภัทรา) 00:00–15:54: ห้ามทำงานมงคลในช่วงนั้น
     ! ตาราพละ: วิปัต (อันตราย) นับจากนักษัตรเกิดของคุณ อุปสรรคและการสูญเสีย เลี่ยงการเริ่มเรื่องใหม่
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
-2027-01-03 wd0: Avoid score -1.6 (agree 0, against 6)
-  together: avoid -1.6, 3/4 agree [chinese -1.5×2, korean -2, thaiIndian -1.5×2, western 0] firm: bazi, thai, saju, flyingstars, ziwei
+2027-01-03 wd0: Avoid score -1.8 (agree 0, against 6)
+  together: avoid -1.8, 3/5 agree [chinese -2×2, japanese 0×2, korean -2, thaiIndian -1.5×2, western 0] firm: bazi, thai, saju, flyingstars, ziwei
   [bazi] Avoid -99 best 05:00–07:00 (ยาม 癸卯: ยามทางเหลือง (玉堂 (หอหยก)), เหมาะกับแต่งงาน และยามธาตุไม้ช่วยคุณ) · 15:00–17:00 (ยาม 戊申: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน) · 17:00–19:00 (ยาม 己酉: ยามทางเหลือง (明堂 (หอสว่าง)) และเหมาะกับแต่งงาน)
     + เสาวัน 壬午
     + วันทางเหลือง (黃道) 司命 (ผู้คุมชะตา)
@@ -4215,7 +4212,7 @@
     ! กฤษณปักษ์ เอกาทศี: ปลายข้างแรม กำลังอ่อนสำหรับงานแต่งและขึ้นบ้านใหม่
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
 2027-01-04 wd1: Avoid score -0.6 (agree 1, against 2)
-  together: avoid -0.62, 1/4 agree [chinese 0.25×2, korean 0, thaiIndian -1.5×2, western 0] firm: thai, thai
+  together: avoid -0.58, 1/5 agree [chinese 0.33×2, japanese 0×2, korean 0, thaiIndian -1.5×2, western 0] firm: thai, thai
   [bazi] Fair -1.2 best 03:00–05:00 (ยาม 甲寅: ยามทางเหลือง (金匮 (หีบทอง)), เหมาะกับแต่งงาน และยามธาตุไม้ช่วยคุณ) · 05:00–07:00 (ยาม 乙卯: ยามทางเหลือง (天德 (คุณธรรมสวรรค์)), เหมาะกับแต่งงาน และยามธาตุไม้ช่วยคุณ) · 21:00–23:00 (ยาม 癸亥: ยามทางเหลือง (明堂 (หอสว่าง)) และยามธาตุน้ำช่วยคุณ)
     + เสาวัน 癸未
     + เทพประจำวัน 危 (ภัย) เป็นฝ่ายดี
@@ -4256,8 +4253,8 @@
     ! โยคศูละตอนอาทิตย์ขึ้น นับเป็นโยคไม่ดี
     ! ตาราพละ: ประตยัก (การขัดขวาง) นับจากนักษัตรเกิดของคุณ มีแรงต้านและความล่าช้า
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
-2027-01-05 wd2: Fair score 9.8 (agree 1, against 2)
-  together: mixed -0.17, 2/4 agree [chinese 0.25×2, korean 0, thaiIndian -0.5×2, western -0.33]
+2027-01-05 wd2: Fair score 9.9 (agree 1, against 2)
+  together: mixed -0.13, 3/5 agree [chinese 0.33×2, japanese 0×2, korean 0, thaiIndian -0.5×2, western -0.33]
   [bazi] Good 6.3 best 23:00–01:00 (ยาม 甲子: ยามทางเหลือง (青龙 (มังกรเขียว)) และยามธาตุน้ำช่วยคุณ) · 19:00–21:00 (ยาม 甲戌: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และเหมาะกับแต่งงาน) · 07:00–09:00 (ยาม 戊辰: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน)
     + เสาวัน 甲申
     + ปฏิทินจีนว่าเหมาะกับแต่งงาน
@@ -4296,8 +4293,8 @@
     ! วันอังคาร (มังคลวาร) วันของดาวบาปเคราะห์ ไม่เหมาะกับเริ่มงานมงคล
     ! โยคคัณฑะตอนอาทิตย์ขึ้น นับเป็นโยคไม่ดี
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
-2027-01-06 wd3: Avoid score -0.5 (agree 2, against 4)
-  together: avoid -0.47, 1/4 agree [chinese -0.25×2, korean 1, thaiIndian -1.5×2, western -0.33] firm: ninestar, vedic, vedic
+2027-01-06 wd3: Avoid score -0.7 (agree 2, against 4)
+  together: avoid -0.71, 2/5 agree [chinese 0.33×2, japanese -2×2, korean 1, thaiIndian -1.5×2, western -0.33] firm: ninestar, vedic, vedic
   [bazi] Fair -1 best 23:00–01:00 (ยาม 丙子: ยามทางเหลือง (司命 (ผู้คุมชะตา)), เหมาะกับแต่งงาน และยามธาตุน้ำช่วยคุณ) · 03:00–05:00 (ยาม 戊寅: ยามทางเหลือง (青龙 (มังกรเขียว)), เหมาะกับแต่งงาน และยามธาตุไม้ช่วยคุณ) · 11:00–13:00 (ยาม 壬午: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน)
     + เสาวัน 乙酉
     + เทพประจำวัน 成 (สำเร็จ) เป็นฝ่ายดี
@@ -4339,8 +4336,8 @@
     ! ตาราพละ: ไนธนะ (ความพินาศ) นับจากนักษัตรเกิดของคุณ ฤกษ์ที่ยากที่สุด ควรพักและเลี่ยงความเสี่ยง
     ! จันทราษฏมะ: ดวงจันทร์อยู่ราศีที่ 8 จากดวงจันทร์กำเนิดของคุณ ช่วงที่อ่อนไหวที่สุดของเดือน
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
-2027-01-07 wd4: Avoid score -1.6 (agree 0, against 5)
-  together: avoid -1.62, 2/4 agree [chinese -1.25×2, korean 0, thaiIndian -2×2, western 0] firm: thai, ninestar, flyingstars, vedic, vedic
+2027-01-07 wd4: Avoid score -1.7 (agree 0, against 5)
+  together: avoid -1.67, 3/5 agree [chinese -1×2, japanese -2×2, korean 0, thaiIndian -2×2, western 0] firm: thai, ninestar, flyingstars, vedic, vedic
   [bazi] Avoid -2.5 best 21:00–23:00 (ยาม 己亥: ยามทางเหลือง (玉堂 (หอหยก)), เหมาะกับแต่งงาน และยามธาตุน้ำช่วยคุณ) · 03:00–05:00 (ยาม 庚寅: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และยามธาตุไม้ช่วยคุณ) · 09:00–11:00 (ยาม 癸巳: ยามทางเหลือง (明堂 (หอสว่าง)) และเหมาะกับแต่งงาน)
     + เสาวัน 丙戌
     + วันทางเหลือง (黃道) 青龙 (มังกรเขียว)
@@ -4383,7 +4380,7 @@
     ! จันทราษฏมะ: ดวงจันทร์อยู่ราศีที่ 8 จากดวงจันทร์กำเนิดของคุณ ช่วงที่อ่อนไหวที่สุดของเดือน
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
 2027-01-08 wd5: Fair score 9.8 (agree 3, against 3)
-  together: mixed -0.19, 1/4 agree [chinese -0.25×2, korean 1, thaiIndian -0.5×2, western -0.67] firm: bazi, vedic
+  together: mixed -0.22, 2/5 agree [chinese -0.33×2, japanese 0×2, korean 1, thaiIndian -0.5×2, western -0.67] firm: bazi, vedic
   [bazi] Avoid -99 best 21:00–23:00 (ยาม 辛亥: ยามทางเหลือง (天德 (คุณธรรมสวรรค์)), เหมาะกับแต่งงาน และยามธาตุน้ำช่วยคุณ) · 07:00–09:00 (ยาม 甲辰: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และเหมาะกับแต่งงาน) · 11:00–13:00 (ยาม 丙午: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน)
     + เสาวัน 丁亥
     + วันทางเหลือง (黃道) 明堂 (หอสว่าง)
@@ -4425,8 +4422,8 @@
     ! โยควยาฆาตะตอนอาทิตย์ขึ้น นับเป็นโยคไม่ดี
     ! จันทราษฏมะ: ดวงจันทร์อยู่ราศีที่ 8 จากดวงจันทร์กำเนิดของคุณ ช่วงที่อ่อนไหวที่สุดของเดือน
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
-2027-01-09 wd6: Avoid score -0.5 (agree 3, against 4)
-  together: avoid -0.47, 2/4 agree [chinese -0.25×2, korean -1, thaiIndian -1×2, western 0.67] firm: bazi, thai, flyingstars
+2027-01-09 wd6: Fair score 9.8 (agree 3, against 4)
+  together: mixed (was split) -0.21, 0/5 agree [chinese -0.67×2, japanese 1×2, korean -1, thaiIndian -1×2, western 0.67] firm: bazi, thai, flyingstars
   [bazi] Avoid -99 best 05:00–07:00 (ยาม 乙卯: ยามทางเหลือง (玉堂 (หอหยก)), เหมาะกับแต่งงาน และยามธาตุไม้ช่วยคุณ) · 23:00–01:00 (ยาม 壬子: ยามทางเหลือง (金匮 (หีบทอง)) และยามธาตุน้ำช่วยคุณ) · 15:00–17:00 (ยาม 庚申: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน)
     + เสาวัน 戊子
     ! ปฏิทินจีนให้เลี่ยงแต่งงาน
@@ -4467,8 +4464,8 @@
     + ตาราพละ: ปรมมิตระ (มิตรแท้) นับจากนักษัตรเกิดโรหิณีของคุณ ดีมาก
     ! วันเสาร์ (ศนิวาร) วันของดาวบาปเคราะห์ ไม่เหมาะกับเริ่มงานมงคล
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
-2027-01-10 wd0: Avoid score -1 (agree 2, against 6)
-  together: avoid -1.03, 3/4 agree [chinese -0.75×2, korean -2, thaiIndian -1.5×2, western 0.33] firm: bazi, bazi, thai, saju, ziwei
+2027-01-10 wd0: Avoid score -0.7 (agree 2, against 6)
+  together: avoid -0.67, 3/5 agree [chinese -1.33×2, japanese 1×2, korean -2, thaiIndian -1.5×2, western 0.33] firm: bazi, bazi, thai, saju, ziwei
   [bazi] Avoid -99 best 03:00–05:00 (ยาม 丙寅: ยามทางเหลือง (金匮 (หีบทอง)), เหมาะกับแต่งงาน และยามธาตุไม้ช่วยคุณ) · 05:00–07:00 (ยาม 丁卯: ยามทางเหลือง (天德 (คุณธรรมสวรรค์)), เหมาะกับแต่งงาน และยามธาตุไม้ช่วยคุณ) · 21:00–23:00 (ยาม 乙亥: ยามทางเหลือง (明堂 (หอสว่าง)) และยามธาตุน้ำช่วยคุณ)
     + เสาวัน 己丑
     + ดาวฤกษ์ประจำวัน 房 เป็นดาวดี
@@ -4506,8 +4503,8 @@
     ! โยควัชระตอนอาทิตย์ขึ้น นับเป็นโยคไม่ดี
     ! ตาราพละ: ชันมะ (ดาวเกิด) ฤกษ์เกิดของคุณเอง อ่อนไหว ให้วันนี้เรียบๆ ไว้
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
-2027-01-11 wd1: Fair score 19.7 (agree 3, against 3)
-  together: split -0.33, 2/4 agree [chinese 0×2, korean -1, thaiIndian -1×2, western 1] firm: thai, thai
+2027-01-11 wd1: Avoid score -0.4 (agree 3, against 3)
+  together: avoid -0.42, 3/5 agree [chinese 0.33×2, japanese -1×2, korean -1, thaiIndian -1×2, western 1] firm: thai, thai
   [bazi] Fair 1.5 best 23:00–01:00 (ยาม 丙子: ยามทางเหลือง (青龙 (มังกรเขียว)), เหมาะกับแต่งงาน และยามธาตุน้ำช่วยคุณ) · 13:00–15:00 (ยาม 癸未: ยามทางเหลือง (玉堂 (หอหยก)) และเหมาะกับแต่งงาน) · 07:00–09:00 (ยาม 庚辰: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน)
     + เสาวัน 庚寅
     + วันทางเหลือง (黃道) 金匮 (หีบทอง)
@@ -4552,8 +4549,8 @@
     + ตาราพละ: สัมปัต (ทรัพย์) นับจากนักษัตรเกิดโรหิณีของคุณ หนุนเรื่องผลได้และข่าวดี
     + จันทรพละ: ดวงจันทร์อยู่ราศีที่ 10 จากดวงจันทร์กำเนิดของคุณ เป็นดวงจันทร์ที่มีกำลังสำหรับคุณ
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
-2027-01-12 wd2: Fair score 9.9 (agree 3, against 2)
-  together: mixed -0.07, 2/4 agree [chinese 0×2, korean 0, thaiIndian -0.5×2, western 0.67] firm: ninestar, vedic
+2027-01-12 wd2: Avoid score -0.4 (agree 3, against 2)
+  together: avoid -0.43, 2/5 agree [chinese 0.67×2, japanese -2×2, korean 0, thaiIndian -0.5×2, western 0.67] firm: ninestar, vedic
   [bazi] Excellent 8.3 best 23:00–01:00 (ยาม 戊子: ยามทางเหลือง (司命 (ผู้คุมชะตา)), เหมาะกับแต่งงาน และยามธาตุน้ำช่วยคุณ) · 03:00–05:00 (ยาม 庚寅: ยามทางเหลือง (青龙 (มังกรเขียว)), เหมาะกับแต่งงาน และยามธาตุไม้ช่วยคุณ) · 05:00–07:00 (ยาม 辛卯: ยามทางเหลือง (明堂 (หอสว่าง)), เหมาะกับแต่งงาน และยามธาตุไม้ช่วยคุณ)
     + เสาวัน 辛卯
     + ปฏิทินจีนว่าเหมาะกับแต่งงาน
@@ -4595,8 +4592,8 @@
     ! กรณะวิษฏิ (ภัทรา) 00:00–12:59: ห้ามทำงานมงคลในช่วงนั้น
     ! ตาราพละ: วิปัต (อันตราย) นับจากนักษัตรเกิดของคุณ อุปสรรคและการสูญเสีย เลี่ยงการเริ่มเรื่องใหม่
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
-2027-01-13 wd3: Avoid score -0.7 (agree 1, against 6)
-  together: avoid -0.72, 3/4 agree [chinese -1.5×2, korean -1, thaiIndian -0.5×2, western 0.67] firm: ninestar, ziwei
+2027-01-13 wd3: Avoid score -1 (agree 1, against 6)
+  together: avoid -1, 4/5 agree [chinese -1.33×2, japanese -2×2, korean -1, thaiIndian -0.5×2, western 0.67] firm: ninestar, ziwei
   [bazi] Avoid -6 best 03:00–05:00 (ยาม 壬寅: ยามทางเหลือง (司命 (ผู้คุมชะตา)), เหมาะกับแต่งงาน และยามธาตุไม้ช่วยคุณ) · 21:00–23:00 (ยาม 辛亥: ยามทางเหลือง (玉堂 (หอหยก)), เหมาะกับแต่งงาน และยามธาตุน้ำช่วยคุณ) · 07:00–09:00 (ยาม 甲辰: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน)
     + เสาวัน 壬辰
     + ดาวฤกษ์ประจำวัน 箕 เป็นดาวดี
@@ -4639,8 +4636,8 @@
     + จันทรพละ: ดวงจันทร์อยู่ราศีที่ 10 จากดวงจันทร์กำเนิดของคุณ เป็นดวงจันทร์ที่มีกำลังสำหรับคุณ
     ! ดวงจันทร์อยู่นักษัตรปุรพภัทรบท กลุ่มดุร้าย (อุคระ) ตำราเลี่ยงสำหรับงานอ่อนโยนและงานมงคล
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
-2027-01-14 wd4: Good score 30.1 (agree 3, against 3)
-  together: good 0.14, 3/4 agree [chinese 0.25×2, korean 1, thaiIndian -0.5×2, western 0.33]
+2027-01-14 wd4: Fair score 20 (agree 3, against 3)
+  together: split -0.04, 3/5 agree [chinese 0.67×2, japanese -1×2, korean 1, thaiIndian -0.5×2, western 0.33]
   [bazi] Excellent 8.3 best 19:00–21:00 (ยาม 壬戌: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน) · 07:00–09:00 (ยาม 丙辰: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และเหมาะกับแต่งงาน) · 11:00–13:00 (ยาม 戊午: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน)
     + เสาวัน 癸巳
     + ปฏิทินจีนว่าเหมาะกับแต่งงาน
@@ -4685,7 +4682,7 @@
     ! ตาราพละ: ประตยัก (การขัดขวาง) นับจากนักษัตรเกิดของคุณ มีแรงต้านและความล่าช้า
     ! ขรมาส: ดวงอาทิตย์อยู่ราศีธนู เดือนที่ไม่จัดงานแต่งและขึ้นบ้านใหม่
 2027-01-15 wd5: Good score 30.3 (agree 4, against 2)
-  together: good 0.27, 2/4 agree [chinese 0.5×2, korean 0, thaiIndian 0×2, western 0.33] firm: thai
+  together: good 0.33, 2/5 agree [chinese 0.67×2, japanese 0×2, korean 0, thaiIndian 0×2, western 0.33] firm: thai
   [bazi] Good 5.8 best 05:00–07:00 (ยาม 丁卯: ยามทางเหลือง (玉堂 (หอหยก)), เหมาะกับแต่งงาน และยามธาตุไม้ช่วยคุณ) · 15:00–17:00 (ยาม 壬申: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน) · 17:00–19:00 (ยาม 癸酉: ยามทางเหลือง (明堂 (หอสว่าง)) และเหมาะกับแต่งงาน)
     + เสาวัน 甲午
     + ปฏิทินจีนว่าเหมาะกับแต่งงาน
@@ -4729,8 +4726,8 @@
     + ตาราพละ: สาธนะ (ความสำเร็จ) นับจากนักษัตรเกิดโรหิณีของคุณ ความพยายามได้ผล
     + จันทรพละ: ดวงจันทร์อยู่ราศีที่ 11 จากดวงจันทร์กำเนิดของคุณ เป็นดวงจันทร์ที่มีกำลังสำหรับคุณ
     ! กรณะวิษฏิ (ภัทรา) 15:44–หลังเที่ยงคืน: ห้ามทำงานมงคลในช่วงนั้น
-2027-01-16 wd6: Avoid score -1 (agree 2, against 5)
-  together: avoid -1.05, 3/4 agree [chinese -0.5×2, korean -2, thaiIndian -2×2, western 0.67] firm: thai, saju, flyingstars, vedic
+2027-01-16 wd6: Avoid score -0.7 (agree 2, against 5)
+  together: avoid -0.67, 3/5 agree [chinese -1×2, japanese 1×2, korean -2, thaiIndian -2×2, western 0.67] firm: thai, saju, flyingstars, vedic
   [bazi] Avoid -6 best 05:00–07:00 (ยาม 己卯: ยามทางเหลือง (天德 (คุณธรรมสวรรค์)), เหมาะกับแต่งงาน และยามธาตุไม้ช่วยคุณ) · 03:00–05:00 (ยาม 戊寅: ยามทางเหลือง (金匮 (หีบทอง)) และยามธาตุไม้ช่วยคุณ) · 15:00–17:00 (ยาม 甲申: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และเหมาะกับแต่งงาน)
     + เสาวัน 乙未
     + สิบเทพของวันนำธาตุทรัพย์มา ช่วยเรื่องนี้
@@ -4772,7 +4769,7 @@
     ! ตาราพละ: ไนธนะ (ความพินาศ) นับจากนักษัตรเกิดของคุณ ฤกษ์ที่ยากที่สุด ควรพักและเลี่ยงความเสี่ยง
     ! จันทรพละ: ดวงจันทร์อ่อนกำลัง (ราศีที่ 12 จากดวงจันทร์กำเนิดของคุณ)
 2027-01-17 wd0: Fair score 19.8 (agree 2, against 2)
-  together: split -0.23, 2/4 agree [chinese 0.25×2, korean 0, thaiIndian -1.5×2, western 1.33] firm: thai
+  together: split -0.2, 2/5 agree [chinese 0.33×2, japanese 0×2, korean 0, thaiIndian -1.5×2, western 1.33] firm: thai
   [bazi] Good 4.8 best 23:00–01:00 (ยาม 戊子: ยามทางเหลือง (青龙 (มังกรเขียว)) และยามธาตุน้ำช่วยคุณ) · 07:00–09:00 (ยาม 壬辰: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน) · 09:00–11:00 (ยาม 癸巳: ยามทางเหลือง (天德 (คุณธรรมสวรรค์)) และเหมาะกับแต่งงาน)
     + เสาวัน 丙申
     + ปฏิทินจีนว่าเหมาะกับแต่งงาน
@@ -4814,8 +4811,8 @@
     ! ศุกลปักษ์ นวมี เป็นดิถีริกตา (ดิถีว่าง) เลี่ยงการเริ่มงานมงคล
     ! ดวงจันทร์อยู่นักษัตรภรณี กลุ่มดุร้าย (อุคระ) ตำราเลี่ยงสำหรับงานอ่อนโยนและงานมงคล
     ! จันทรพละ: ดวงจันทร์อ่อนกำลัง (ราศีที่ 12 จากดวงจันทร์กำเนิดของคุณ)
-2027-01-18 wd1: Fair score 10 (agree 3, against 3)
-  together: mixed (was split) -0.05, 1/4 agree [chinese -1×2, korean 1, thaiIndian 0×2, western 0.67] firm: bazi, thai, ninestar
+2027-01-18 wd1: Avoid score -0.5 (agree 3, against 3)
+  together: avoid -0.46, 2/5 agree [chinese -0.67×2, japanese -2×2, korean 1, thaiIndian 0×2, western 0.67] firm: bazi, thai, ninestar
   [bazi] Avoid -99 best 03:00–05:00 (ยาม 壬寅: ยามทางเหลือง (青龙 (มังกรเขียว)), เหมาะกับแต่งงาน และยามธาตุไม้ช่วยคุณ) · 23:00–01:00 (ยาม 庚子: ยามทางเหลือง (司命 (ผู้คุมชะตา)), เหมาะกับแต่งงาน และยามธาตุน้ำช่วยคุณ) · 05:00–07:00 (ยาม 癸卯: ยามทางเหลือง (明堂 (หอสว่าง)), เหมาะกับแต่งงาน และยามธาตุไม้ช่วยคุณ)
     + เสาวัน 丁酉
     + เทพประจำวัน 成 (สำเร็จ) เป็นฝ่ายดี
@@ -4858,8 +4855,8 @@
     + โยคศุภะ: โยคมงคล
     + ตาราพละ: ปรมมิตระ (มิตรแท้) นับจากนักษัตรเกิดโรหิณีของคุณ ดีมาก
     + จันทรพละ: ดวงจันทร์อยู่ราศีที่ 1 จากดวงจันทร์กำเนิดของคุณ เป็นดวงจันทร์ที่มีกำลังสำหรับคุณ
-2027-01-19 wd2: Fair score 9.8 (agree 3, against 3)
-  together: mixed -0.23, 2/4 agree [chinese -0.25×2, korean 0, thaiIndian -0.5×2, western 0.33] firm: bazi, thai
+2027-01-19 wd2: Fair score 10 (agree 3, against 3)
+  together: mixed 0, 1/5 agree [chinese -0.67×2, japanese 1×2, korean 0, thaiIndian -0.5×2, western 0.33] firm: bazi, thai
   [bazi] Avoid -99 best 21:00–23:00 (ยาม 癸亥: ยามทางเหลือง (玉堂 (หอหยก)), เหมาะกับแต่งงาน และยามธาตุน้ำช่วยคุณ) · 03:00–05:00 (ยาม 甲寅: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และยามธาตุไม้ช่วยคุณ) · 09:00–11:00 (ยาม 丁巳: ยามทางเหลือง (明堂 (หอสว่าง)) และเหมาะกับแต่งงาน)
     + เสาวัน 戊戌
     + วันทางเหลือง (黃道) 青龙 (มังกรเขียว)
@@ -4897,8 +4894,8 @@
     ! วันอังคาร (มังคลวาร) วันของดาวบาปเคราะห์ ไม่เหมาะกับเริ่มงานมงคล
     ! กรณะวิษฏิ (ภัทรา) 00:00–09:19: ห้ามทำงานมงคลในช่วงนั้น
     ! ตาราพละ: ชันมะ (ดาวเกิด) ฤกษ์เกิดของคุณเอง อ่อนไหว ให้วันนี้เรียบๆ ไว้
-2027-01-20 wd3: Fair score 20.1 (agree 4, against 4)
-  together: split 0.06, 3/4 agree [chinese -1×2, korean 1, thaiIndian 0.5×2, western 0.33] firm: bazi, ziwei
+2027-01-20 wd3: Fair score 19.8 (agree 4, against 4)
+  together: split -0.21, 3/5 agree [chinese -1×2, japanese -1×2, korean 1, thaiIndian 0.5×2, western 0.33] firm: bazi, ziwei
   [bazi] Avoid -99 best 21:00–23:00 (ยาม 乙亥: ยามทางเหลือง (天德 (คุณธรรมสวรรค์)) และยามธาตุน้ำช่วยคุณ) · 19:00–21:00 (ยาม 甲戌: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน) · 07:00–09:00 (ยาม 戊辰: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และเหมาะกับแต่งงาน)
     + เสาวัน 己亥
     + วันทางเหลือง (黃道) 明堂 (หอสว่าง)
@@ -4941,8 +4938,8 @@
     + วันพุธ (พุธวาร) วันของดาวศุภเคราะห์
     + ตาราพละ: สัมปัต (ทรัพย์) นับจากนักษัตรเกิดโรหิณีของคุณ หนุนเรื่องผลได้และข่าวดี
     + จันทรพละ: ดวงจันทร์อยู่ราศีที่ 1 จากดวงจันทร์กำเนิดของคุณ เป็นดวงจันทร์ที่มีกำลังสำหรับคุณ
-2027-01-21 wd4: Avoid score -0.6 (agree 3, against 5)
-  together: avoid -0.56, 3/4 agree [chinese -1×2, korean -1, thaiIndian -0.5×2, western 0.67] firm: bazi, ninestar, flyingstars, vedic
+2027-01-21 wd4: Avoid score -0.8 (agree 3, against 5)
+  together: avoid -0.83, 4/5 agree [chinese -0.67×2, japanese -2×2, korean -1, thaiIndian -0.5×2, western 0.67] firm: bazi, ninestar, flyingstars, vedic
   [bazi] Avoid -99 best 23:00–01:00 (ยาม 丙子: ยามทางเหลือง (金匮 (หีบทอง)), เหมาะกับแต่งงาน และยามธาตุน้ำช่วยคุณ) · 05:00–07:00 (ยาม 己卯: ยามทางเหลือง (玉堂 (หอหยก)), เหมาะกับแต่งงาน และยามธาตุไม้ช่วยคุณ) · 15:00–17:00 (ยาม 甲申: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน)
     + เสาวัน 庚子
     ! ปฏิทินจีนให้เลี่ยงแต่งงาน
@@ -4984,8 +4981,8 @@
     ! ดวงจันทร์อยู่นักษัตรอารทรา กลุ่มแหลมคม (ตีกษณะ) ตำราเลี่ยงสำหรับงานอ่อนโยนและงานมงคล
     ! โยคไวธฤติ: หนึ่งในสองโยคร้ายใหญ่ (มหาปาตะ) ไม่ใช้หาฤกษ์เลย
     ! ตาราพละ: วิปัต (อันตราย) นับจากนักษัตรเกิดของคุณ อุปสรรคและการสูญเสีย เลี่ยงการเริ่มเรื่องใหม่
-2027-01-22 wd5: Fair score 9.9 (agree 3, against 2)
-  together: mixed -0.14, 1/4 agree [chinese -0.25×2, korean -2, thaiIndian 0.5×2, western 0.67] firm: bazi, bazi, saju
+2027-01-22 wd5: Fair score 10 (agree 3, against 2)
+  together: mixed (was split) 0.04, 0/5 agree [chinese -0.67×2, japanese 1×2, korean -2, thaiIndian 0.5×2, western 0.67] firm: bazi, bazi, saju
   [bazi] Avoid -99 best 03:00–05:00 (ยาม 庚寅: ยามทางเหลือง (金匮 (หีบทอง)), เหมาะกับแต่งงาน และยามธาตุไม้ช่วยคุณ) · 05:00–07:00 (ยาม 辛卯: ยามทางเหลือง (天德 (คุณธรรมสวรรค์)), เหมาะกับแต่งงาน และยามธาตุไม้ช่วยคุณ) · 21:00–23:00 (ยาม 己亥: ยามทางเหลือง (明堂 (หอสว่าง)) และยามธาตุน้ำช่วยคุณ)
     + เสาวัน 辛丑
     + ดาวฤกษ์ประจำวัน 娄 เป็นดาวดี
@@ -5030,7 +5027,7 @@
     ! โยควิษกัมภะตอนอาทิตย์ขึ้น นับเป็นโยคไม่ดี
     ! กรณะวิษฏิ (ภัทรา) 00:00–09:08: ห้ามทำงานมงคลในช่วงนั้น
 2027-01-23 wd6: Avoid score -0.5 (agree 1, against 5)
-  together: avoid -0.47, 2/4 agree [chinese -0.25×2, korean -1, thaiIndian -0.5×2, western -0.33] firm: ziwei
+  together: avoid -0.54, 3/5 agree [chinese 0×2, japanese -1×2, korean -1, thaiIndian -0.5×2, western -0.33] firm: ziwei
   [bazi] Excellent 10 best 23:00–01:00 (ยาม 庚子: ยามทางเหลือง (青龙 (มังกรเขียว)), เหมาะกับแต่งงาน และยามธาตุน้ำช่วยคุณ) · 07:00–09:00 (ยาม 甲辰: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน) · 09:00–11:00 (ยาม 乙巳: ยามทางเหลือง (天德 (คุณธรรมสวรรค์)) และเหมาะกับแต่งงาน)
     + เสาวัน 壬寅
     + ปฏิทินจีนว่าเหมาะกับแต่งงาน
@@ -5069,8 +5066,8 @@
     + จันทรพละ: ดวงจันทร์อยู่ราศีที่ 3 จากดวงจันทร์กำเนิดของคุณ เป็นดวงจันทร์ที่มีกำลังสำหรับคุณ
     ! วันเสาร์ (ศนิวาร) วันของดาวบาปเคราะห์ ไม่เหมาะกับเริ่มงานมงคล
     ! ตาราพละ: ประตยัก (การขัดขวาง) นับจากนักษัตรเกิดของคุณ มีแรงต้านและความล่าช้า
-2027-01-24 wd0: Avoid score -0.9 (agree 1, against 4)
-  together: avoid -0.87, 1/4 agree [chinese 0×2, korean 0, thaiIndian -2×2, western -0.33] firm: thai, ninestar, vedic
+2027-01-24 wd0: Avoid score -1 (agree 1, against 4)
+  together: avoid -1, 2/5 agree [chinese 0.67×2, japanese -2×2, korean 0, thaiIndian -2×2, western -0.33] firm: thai, ninestar, vedic
   [bazi] Excellent 9.5 best 23:00–01:00 (ยาม 壬子: ยามทางเหลือง (司命 (ผู้คุมชะตา)), เหมาะกับแต่งงาน และยามธาตุน้ำช่วยคุณ) · 03:00–05:00 (ยาม 甲寅: ยามทางเหลือง (青龙 (มังกรเขียว)), เหมาะกับแต่งงาน และยามธาตุไม้ช่วยคุณ) · 05:00–07:00 (ยาม 乙卯: ยามทางเหลือง (明堂 (หอสว่าง)) และยามธาตุไม้ช่วยคุณ)
     + เสาวัน 癸卯
     + ปฏิทินจีนว่าเหมาะกับแต่งงาน
@@ -5110,8 +5107,8 @@
     + ย้ายเข้านักษัตรปุรพผลคุนี เวลา 04:11
     ! ตาราพละ: ไนธนะ (ความพินาศ) นับจากนักษัตรเกิดของคุณ ฤกษ์ที่ยากที่สุด ควรพักและเลี่ยงความเสี่ยง
     ! จันทรพละ: ดวงจันทร์อ่อนกำลัง (ราศีที่ 4 จากดวงจันทร์กำเนิดของคุณ)
-2027-01-25 wd1: Avoid score -0.7 (agree 2, against 4)
-  together: avoid -0.7, 2/4 agree [chinese -0.25×2, korean -1, thaiIndian -1×2, western 0] firm: bazi, thai
+2027-01-25 wd1: Fair score 9.7 (agree 2, against 4)
+  together: mixed (was split) -0.33, 1/5 agree [chinese -0.67×2, japanese 1×2, korean -1, thaiIndian -1×2, western 0] firm: bazi, thai
   [bazi] Avoid -99 best 21:00–23:00 (ยาม 乙亥: ยามทางเหลือง (玉堂 (หอหยก)), เหมาะกับแต่งงาน และยามธาตุน้ำช่วยคุณ) · 03:00–05:00 (ยาม 丙寅: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และยามธาตุไม้ช่วยคุณ) · 17:00–19:00 (ยาม 癸酉: ยามทางเหลือง (天德 (คุณธรรมสวรรค์)) และเหมาะกับแต่งงาน)
     + เสาวัน 甲辰
     + ดาวฤกษ์ประจำวัน 毕 เป็นดาวดี
@@ -5157,8 +5154,8 @@
     ! ดวงจันทร์อยู่นักษัตรปุรพผลคุนี กลุ่มดุร้าย (อุคระ) ตำราเลี่ยงสำหรับงานอ่อนโยนและงานมงคล
     ! กรณะวิษฏิ (ภัทรา) 00:00–09:41: ห้ามทำงานมงคลในช่วงนั้น
     ! จันทรพละ: ดวงจันทร์อ่อนกำลัง (ราศีที่ 4 จากดวงจันทร์กำเนิดของคุณ)
-2027-01-26 wd2: Fair score 19.8 (agree 3, against 2)
-  together: split -0.2, 2/4 agree [chinese 0.5×2, korean 1, thaiIndian -1.5×2, western 0] firm: thai
+2027-01-26 wd2: Fair score 19.9 (agree 3, against 2)
+  together: split -0.13, 2/5 agree [chinese 0.67×2, japanese 0×2, korean 1, thaiIndian -1.5×2, western 0] firm: thai
   [bazi] Good 6.5 best 11:00–13:00 (ยาม 壬午: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน) · 13:00–15:00 (ยาม 癸未: ยามทางเหลือง (明堂 (หอสว่าง)) และเหมาะกับแต่งงาน) · 07:00–09:00 (ยาม 庚辰: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และเหมาะกับแต่งงาน)
     + เสาวัน 乙巳
     + ปฏิทินจีนว่าเหมาะกับแต่งงาน
@@ -5202,7 +5199,7 @@
     ! โยคอติคัณฑะตอนอาทิตย์ขึ้น นับเป็นโยคไม่ดี
     ! จันทรพละ: ดวงจันทร์อ่อนกำลัง (ราศีที่ 4 จากดวงจันทร์กำเนิดของคุณ)
 2027-01-27 wd3: Fair score 9.9 (agree 2, against 2)
-  together: mixed -0.07, 2/4 agree [chinese -0.5×2, korean 0, thaiIndian 0×2, western 0.67] firm: bazi
+  together: mixed -0.13, 3/5 agree [chinese -0.67×2, japanese 0×2, korean 0, thaiIndian 0×2, western 0.67] firm: bazi
   [bazi] Avoid -99 best 05:00–07:00 (ยาม 辛卯: ยามทางเหลือง (玉堂 (หอหยก)), เหมาะกับแต่งงาน และยามธาตุไม้ช่วยคุณ) · 11:00–13:00 (ยาม 甲午: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และเหมาะกับแต่งงาน) · 15:00–17:00 (ยาม 丙申: ยามทางเหลือง (青龙 (มังกรเขียว)) และเหมาะกับแต่งงาน)
     + เสาวัน 丙午
     + เทพประจำวัน 执 (ยึด) เป็นฝ่ายดี
@@ -5244,8 +5241,8 @@
     + วันพุธ (พุธวาร) วันของดาวศุภเคราะห์
     ! กฤษณปักษ์ ษัษฐี: ปลายข้างแรม กำลังอ่อนสำหรับงานแต่งและขึ้นบ้านใหม่
     ! ตาราพละ: ชันมะ (ดาวเกิด) ฤกษ์เกิดของคุณเอง อ่อนไหว ให้วันนี้เรียบๆ ไว้
-2027-01-28 wd4: Avoid score -1 (agree 1, against 4)
-  together: avoid -0.96, 2/4 agree [chinese -0.75×2, korean -2, thaiIndian 0×2, western -0.33] firm: bazi, saju, flyingstars
+2027-01-28 wd4: Avoid score -0.5 (agree 1, against 4)
+  together: avoid -0.5, 2/5 agree [chinese -1.33×2, japanese 1×2, korean -2, thaiIndian 0×2, western -0.33] firm: bazi, saju, flyingstars
   [bazi] Avoid -99 best 03:00–05:00 (ยาม 壬寅: ยามทางเหลือง (金匮 (หีบทอง)), เหมาะกับแต่งงาน และยามธาตุไม้ช่วยคุณ) · 05:00–07:00 (ยาม 癸卯: ยามทางเหลือง (天德 (คุณธรรมสวรรค์)), เหมาะกับแต่งงาน และยามธาตุไม้ช่วยคุณ) · 09:00–11:00 (ยาม 乙巳: ยามทางเหลือง (玉堂 (หอหยก)) และเหมาะกับแต่งงาน)
     + เสาวัน 丁未
     + ดาวฤกษ์ประจำวัน 井 เป็นดาวดี
@@ -5287,8 +5284,8 @@
     + ตาราพละ: สัมปัต (ทรัพย์) นับจากนักษัตรเกิดโรหิณีของคุณ หนุนเรื่องผลได้และข่าวดี
     ! กฤษณปักษ์ สัปตมี: ปลายข้างแรม กำลังอ่อนสำหรับงานแต่งและขึ้นบ้านใหม่
     ! กรณะวิษฏิ (ภัทรา) 00:00–17:22: ห้ามทำงานมงคลในช่วงนั้น
-2027-01-29 wd5: Fair score 9.7 (agree 3, against 3)
-  together: mixed -0.33, 1/4 agree [chinese -0.5×2, korean 0, thaiIndian -0.5×2, western 0.33] firm: bazi, ninestar
+2027-01-29 wd5: Avoid score -0.7 (agree 3, against 3)
+  together: avoid -0.67, 2/5 agree [chinese 0×2, japanese -2×2, korean 0, thaiIndian -0.5×2, western 0.33] firm: bazi, ninestar
   [bazi] Avoid -99 best 23:00–01:00 (ยาม 壬子: ยามทางเหลือง (青龙 (มังกรเขียว)) และยามธาตุน้ำช่วยคุณ) · 19:00–21:00 (ยาม 壬戌: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และเหมาะกับแต่งงาน) · 07:00–09:00 (ยาม 丙辰: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน)
     + เสาวัน 戊申
     + วันทางเหลือง (黃道) 司命 (ผู้คุมชะตา)
@@ -5334,8 +5331,8 @@
     ! กฤษณปักษ์ อัษฏมี: ปลายข้างแรม กำลังอ่อนสำหรับงานแต่งและขึ้นบ้านใหม่
     ! โยคศูละตอนอาทิตย์ขึ้น นับเป็นโยคไม่ดี
     ! ตาราพละ: วิปัต (อันตราย) นับจากนักษัตรเกิดของคุณ อุปสรรคและการสูญเสีย เลี่ยงการเริ่มเรื่องใหม่
-2027-01-30 wd6: Avoid score -0.5 (agree 2, against 4)
-  together: avoid -0.5, 2/4 agree [chinese -1.25×2, korean 1, thaiIndian -0.5×2, western 0] firm: bazi, ninestar, ziwei
+2027-01-30 wd6: Avoid score -0.9 (agree 2, against 4)
+  together: avoid -0.86, 3/5 agree [chinese -1×2, japanese -2×2, korean 1, thaiIndian -0.5×2, western 0] firm: bazi, ninestar, ziwei
   [bazi] Avoid -99 best 23:00–01:00 (ยาม 甲子: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และยามธาตุน้ำช่วยคุณ) · 03:00–05:00 (ยาม 丙寅: ยามทางเหลือง (青龙 (มังกรเขียว)) และยามธาตุไม้ช่วยคุณ) · 17:00–19:00 (ยาม 癸酉: ยามทางเหลือง (玉堂 (หอหยก)) และเหมาะกับแต่งงาน)
     + เสาวัน 己酉
     + เทพประจำวัน 成 (สำเร็จ) เป็นฝ่ายดี
@@ -5379,8 +5376,8 @@
     ! กฤษณปักษ์ นวมี: ปลายข้างแรม กำลังอ่อนสำหรับงานแต่งและขึ้นบ้านใหม่
     ! วันเสาร์ (ศนิวาร) วันของดาวบาปเคราะห์ ไม่เหมาะกับเริ่มงานมงคล
     ! โยคคัณฑะตอนอาทิตย์ขึ้น นับเป็นโยคไม่ดี
-2027-01-31 wd0: Avoid score -0.6 (agree 1, against 2)
-  together: avoid -0.62, 1/4 agree [chinese 0.25×2, korean 0, thaiIndian -1.5×2, western 0] firm: thai, thai
+2027-01-31 wd0: Fair score 19.8 (agree 1, against 2)
+  together: split -0.25, 1/5 agree [chinese 0×2, japanese 1×2, korean 0, thaiIndian -1.5×2, western 0] firm: thai, thai
   [bazi] Fair 0 best 21:00–23:00 (ยาม 丁亥: ยามทางเหลือง (玉堂 (หอหยก)), เหมาะกับแต่งงาน และยามธาตุน้ำช่วยคุณ) · 03:00–05:00 (ยาม 戊寅: ยามทางเหลือง (司命 (ผู้คุมชะตา)) และยามธาตุไม้ช่วยคุณ) · 15:00–17:00 (ยาม 甲申: ยามทางเหลือง (金匮 (หีบทอง)) และเหมาะกับแต่งงาน)
     + เสาวัน 庚戌
     + ปฏิทินจีนว่าเหมาะกับแต่งงาน
@@ -5419,16 +5416,15 @@
 ==================== th, daytime only false: ranked ====================
 
 2027-01-15 Good 30.3
-2027-01-14 Good 30.1
-2027-01-20 Fair 20.1
+2027-01-14 Fair 20
+2027-01-26 Fair 19.9
 2027-01-17 Fair 19.8
-2027-01-26 Fair 19.8
-2027-01-11 Fair 19.7
-2027-01-18 Fair 10
-2027-01-12 Fair 9.9
-2027-01-22 Fair 9.9
+2027-01-20 Fair 19.8
+2027-01-31 Fair 19.8
+2027-01-19 Fair 10
+2027-01-22 Fair 10
+2027-01-05 Fair 9.9
 2027-01-27 Fair 9.9
-2027-01-05 Fair 9.8
 2027-01-08 Fair 9.8
-2027-01-19 Fair 9.8
-2027-01-29 Fair 9.7
+2027-01-09 Fair 9.8
+2027-01-25 Fair 9.7
