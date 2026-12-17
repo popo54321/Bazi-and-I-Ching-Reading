@@ -317,6 +317,18 @@ async function main() {
               await audit(`${tab}, first entry`)
             }
           }
+          // Festivals and offerings: the list, one tradition, and the first festival with its Good days links.
+          await go('festivals')
+          await audit('festivals')
+          const tradition = page.locator('.shelf-filter .system-pills button:not(.active)').first()
+          if (await tradition.count()) {
+            await tradition.click()
+            await settle(page)
+            await audit('festivals, one tradition')
+          }
+          await page.locator('.festival-next').click()
+          await settle(page)
+          await audit('festivals, next festival')
           // How the traditions agree (core/agree): an opened topic row, and the split states. A split
           // depends on the day, so a copy of the first row is drawn split (two-colour badge and border).
           await go('today')

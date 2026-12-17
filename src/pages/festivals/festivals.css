@@ -1,0 +1,8 @@
+/* Festivals and offerings: the year switch, the "next up" button and the Good days links. */
+.festival-year { display: flex; align-items: center; justify-content: center; gap: 0.6rem; flex-wrap: wrap; }
+.festival-year-now { font-family: var(--display); font-size: 1.4rem; color: var(--heading); min-width: 3.5rem; text-align: center; }
+.festival-next { justify-self: start; margin: 0; padding: 0.5rem 0.9rem; font: inherit; font-weight: 600; text-align: left; color: var(--text); background: var(--moo-gold-soft); border: 2px solid var(--moo-gold); border-radius: 14px; cursor: pointer; }
+.festival-next:hover, .festival-next:focus-visible { border-color: var(--accent); }
+.festival-goodday-list { list-style: none; padding: 0; }
+.festival-goodday-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem; padding: 0.35rem 0; border-top: 1px dashed var(--moo-pink-mid); }
+.festivals-page .shelf-card-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }

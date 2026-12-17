@@ -2,7 +2,7 @@
 // need not import each other.
 
 /** The five planned sections (ROADMAP step 13, placeholders). */
-export type PlannedId = 'dreams' | 'signs' | 'names' | 'house' | 'festivals'
+export type PlannedId = 'dreams' | 'signs' | 'names' | 'house'
 
 export interface PlannedWords {
   planned: string
