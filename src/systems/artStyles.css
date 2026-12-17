@@ -1,7 +1,13 @@
 /* Each art's own style, not only its colours. It applies to the art's
    section on the Readings page and to its calendar (wrappers with
    data-art), and the headings and cards inside them. Shared pages keep the
-   atlas look from index.css. Colours still come from themes.ts. */
+   Holy Moo look from index.css. Colours still come from themes.ts. */
+
+/* Buttons and choice chips inside an art keep the Holy Moo look (Po, job J13,
+   17 December 2026): berry pink pills with a pink edge, the same as on the
+   shared pages. Only the frame, headings and cards around them follow the
+   art. */
+.art-theme :is(.btn, .person-chip, .mode-switch, .copy-for-claude button) { --accent: var(--moo-berry); --border: var(--moo-pink-mid); border-radius: 999px; }
 
 /* ---------- Bazi 八字: ink, rice paper and a cinnabar seal ---------- */
 .art-theme:is(.art-section, .cal-theme)[data-art='bazi'] {
@@ -33,7 +39,6 @@
 .art-theme[data-art='bazi'] h3 { padding-left: 0.9rem; position: relative; }
 .art-theme[data-art='bazi'] h3::before { content: ''; position: absolute; left: 0; top: 0.35em; width: 0.45rem; height: 0.45rem; background: var(--accent); }
 .art-theme[data-art='bazi'] .card { border-radius: 2px; box-shadow: none; border-color: var(--border); }
-.art-theme[data-art='bazi'] :is(.btn, .person-chip) { border-radius: 3px; }
 
 /* ---------- Zi Wei 紫微斗數: the Pole Star's palace, a field of stars ---------- */
 .art-theme:is(.art-section, .cal-theme)[data-art='ziwei'] {
@@ -61,7 +66,6 @@
 .art-theme[data-art='flyingstars'] .art-head h2::before { content: '☰ '; color: var(--gold); font-weight: 400; }
 .art-theme[data-art='flyingstars'] h3 { border-bottom: 1px dashed color-mix(in srgb, var(--gold) 60%, transparent); padding-bottom: 0.2rem; }
 .art-theme[data-art='flyingstars'] .card { border-radius: 18px; border-style: dashed; border-color: color-mix(in srgb, var(--gold) 50%, var(--border)); }
-.art-theme[data-art='flyingstars'] :is(.btn, .person-chip) { border-radius: 999px; }
 
 /* ---------- Nine Star Ki 九星気学: washi paper, hairlines and a red sun ---------- */
 .art-theme:is(.art-section, .cal-theme)[data-art='ninestar'] {
@@ -84,7 +88,6 @@
 .art-theme[data-art='ninestar'] :is(h2, h3, h4) { font-weight: 400; letter-spacing: 0.06em; }
 .art-theme[data-art='ninestar'] .art-head { border-bottom-style: dotted; }
 .art-theme[data-art='ninestar'] .card { border: 0; border-bottom: 1px solid var(--border); border-radius: 0; box-shadow: none; background: transparent; padding-left: 0; padding-right: 0; }
-.art-theme[data-art='ninestar'] :is(.btn, .person-chip) { border-radius: 0; }
 
 /* ---------- Saju 사주: 단청, the five colours painted on palace eaves ---------- */
 .art-theme:is(.art-section, .cal-theme)[data-art='saju'] {
@@ -161,7 +164,6 @@
 .art-theme[data-art='western'] .art-head { border-bottom: 3px double var(--heading); }
 .art-theme[data-art='western'] h3::after { content: ' ❦'; color: var(--gold); font-variant: normal; }
 .art-theme[data-art='western'] .card { border-radius: 0; border-color: var(--heading); box-shadow: none; }
-.art-theme[data-art='western'] :is(.btn, .person-chip) { border-radius: 0; }
 
 /* ---------- Numerology: graph paper and numbered steps ---------- */
 .art-theme:is(.art-section, .cal-theme)[data-art='numerology'] {
@@ -190,4 +192,3 @@
   vertical-align: 0.1rem;
 }
 .art-theme[data-art='numerology'] .card { border-radius: 14px; box-shadow: 0 4px 14px -10px rgb(20 50 80 / 0.5); }
-.art-theme[data-art='numerology'] :is(.btn, .person-chip) { border-radius: 10px; }
