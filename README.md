@@ -8,7 +8,7 @@ Fortune telling (Plum Blossom I Ching, three coins, finger reckoning and Great S
 
 Two more sections are set up: Charms (lucky stones and a bracelet maker) and Places to pray. Five more are planned and have a placeholder page each: dream meanings, signs and everyday beliefs, lucky names and numbers, the home, and festivals and offerings.
 
-Live: https://popo54321.github.io/Destiny-Atlas/ · Test version: https://popo54321.github.io/Destiny-Atlas/next/ · Full project notes: [HANDOVER.md](HANDOVER.md)
+Live: https://popo54321.github.io/Destiny-Atlas/ · Full project notes: [HANDOVER.md](HANDOVER.md)
 
 Stack: Vite + React + TypeScript, tests with Vitest, calendar maths with [lunar-typescript](https://github.com/6tail/lunar-typescript), planets with [astronomy-engine](https://github.com/cosinekitty/astronomy), Thai calculations with [suriyayatra](https://www.npmjs.com/package/suriyayatra).
 

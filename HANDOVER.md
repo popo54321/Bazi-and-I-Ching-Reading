@@ -549,7 +549,9 @@ Po saw an advert for a printed personal year planner (a book with the person's c
 - **Tests:** `src/planner/planner.test.tsx` (Po's December 2026 facts checked against the pillars: 5 December 丑 clashes his 未 day, 8 December 辰 clashes his 戌 year, 7 December 卯 is friendly to both; the best days; Gua 6 directions; the three pages in English and Thai, the badge filling in, the print page building all 12 months and its Back button). The golden calendar and Year ahead pages gained only the view switch and the Print button.
 - **Limits:** the day words are the Chinese reading only (the badge is the one place the other traditions show on the grid); the Thai month labels on the print page follow Year ahead's own labels; colours on paper need "Background graphics" in some browsers' print windows, although the page asks for exact colours.
 
-## Test version (next) (added 16 December 2026)
+## Test version (next) (added 16 December 2026, retired 17 December 2026)
+
+**Retired.** On 17 December 2026 Po said Holy Moo is settled and all work is on `main` from now on. The branch `next`, `.github/workflows/next.yml` and the /next/ build in `deploy.yml` are gone, so the /next/ address goes away with the next deploy. The `next` channel code (`src/core/channel/channel.ts`, `.env.next`, `npm run build:next`, `contrast -- --next`, the `next:` storage prefix and `sw.js?channel=next`) is left in place but unused; it costs nothing and could bring a test version back. What follows is kept as history.
 
 Po wants to turn the app into Holy Moo (ROADMAP step 13) without touching the app everyone uses until it is ready. So there are two versions of the app on the same site:
 
@@ -593,6 +595,8 @@ ROADMAP step 13: the rename and the new look. Po asked for a warm, playful feel 
 - **Checks.** `npm run contrast` and `npm run contrast -- --next` pass with the new colours, and no tab scrolls sideways at 320, 390 or 820 px wide, in either language. Tests: `src/mascot/cow.test.tsx`, `src/pages/home/home.test.tsx`, and the Thai home page in `src/pages/readings/thai.test.tsx`.
 
 ## Sections on next (added 16 December 2026)
+
+These are on `main` since Holy Moo went live (J12); new section work goes to `main` too.
 
 Po, 16 December 2026: "Just prepare section for everything we planned. And yes scrap the fortune telling." Then: "Not just that three new. Also the one you proposed to me. But mark it as place holder." All of this is on `next` only. `main` took fortune telling out the same day on its own (see "Fortune telling removed"), and that change and the combined arts were merged into `next`.
 
