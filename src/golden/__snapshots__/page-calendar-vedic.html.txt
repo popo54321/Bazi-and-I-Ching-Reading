@@ -1,6 +1,10 @@
 
 ==================== en ====================
 
+<div class="plan-view-switch" role="group">
+<button class="person-chip" aria-pressed="false">For you, in plain words</button>
+<button class="person-chip active" aria-pressed="true">Each art’s calendar</button>
+</div>
 <div class="cal-groups">
 <span class="small muted">Calendar of:</span>
 <button class="person-chip" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif">East Asian<!-- --> <span class="small">中 · 한 · 日</span>
@@ -257,6 +261,10 @@
 
 ==================== th ====================
 
+<div class="plan-view-switch" role="group">
+<button class="person-chip" aria-pressed="false">For you, in plain words</button>
+<button class="person-chip active" aria-pressed="true">Each art’s calendar</button>
+</div>
 <div class="cal-groups">
 <span class="small muted">Calendar of:</span>
 <button class="person-chip" style="--accent:#a8281e;--gold:#a87a1f;--accent3:#a87a1f;--bg:#f4ecdc;--card:#fbf6ec;--border:#d9c9a8;--heading:#a8281e;--heading-font:&#x27;Noto Serif&#x27;, Georgia, &#x27;Noto Serif SC&#x27;, &#x27;Noto Serif TC&#x27;, &#x27;Songti SC&#x27;, &#x27;SimSun&#x27;, serif">East Asian<!-- --> <span class="small">中 · 한 · 日</span>

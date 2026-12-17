@@ -27,6 +27,7 @@ afterEach(() => {
 function show(art: string, lang: 'en' | 'th') {
   localStorage.setItem('bazi.lang.v1', lang)
   localStorage.setItem('bazi.calendarArt', art)
+  localStorage.setItem('bazi.calendarView.v1', 'arts')
   box = document.createElement('div')
   document.body.append(box)
   root = createRoot(box)

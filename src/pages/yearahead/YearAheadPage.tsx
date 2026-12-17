@@ -18,6 +18,8 @@ import { AGREE_WORDS, allAgree, DAY_TOPICS, type DayTopic } from '../../core/agr
 import { AgreeHeadline, AgreeRows, TraditionPicker, type FindNearest } from '../../shared/agree/AgreeBlock.tsx'
 import { monthRows, overallSentence } from '../../shared/agree/rows.ts'
 import { useTradition } from '../../shared/tradition.ts'
+import PrintYear from './PrintYear.tsx'
+import { PLANNER_WORDS } from '../../planner/words.ts'
 
 const toneWord = (t: Tone) => tr(YEAR_TONE_WORD[t])
 
@@ -182,6 +184,7 @@ export default function YearAheadPage() {
   const allArts = full ? yearArts(full) : []
   const artName = (a: ArtId) => w.art[a]?.name ?? a
   const title = <Head l={[pick(W).yearAhead, '流年']} />
+  const [printing, setPrinting] = useState(false)
 
   if (!who || !person || !ya) {
     return (
@@ -193,6 +196,8 @@ export default function YearAheadPage() {
       </div>
     )
   }
+
+  if (printing) return <PrintYear who={who} ya={ya} lang={lang} onBack={() => setPrinting(false)} />
 
   const shown = Object.entries(w.art).filter(([id]) => id !== 'ziwei' || (person.timeKnown && person.ziwei))
   return (
@@ -213,6 +218,12 @@ export default function YearAheadPage() {
           </select>
         </label>
         <TraditionPicker lang={lang} compact />
+      </div>
+      <div className="print-offer">
+        <button className="btn" onClick={() => setPrinting(true)}>
+          {pick(PLANNER_WORDS, lang).printButton}
+        </button>
+        <span className="small muted">{pick(PLANNER_WORDS, lang).printHelp}</span>
       </div>
 
       <div className="ya-filter" role="group" aria-label={pick(W).artsToShow}>
